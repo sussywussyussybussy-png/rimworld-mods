@@ -164,4 +164,37 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 46: the fire mouths round the pottery's bottle kiln, cold by day and glowing at night (art_firemouth.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Firemouth</defName>
+    <label>kiln fire mouth</label>
+    <description>One of the little brick arches round the oven of the bottle kiln, where the firemen stoked through a firing that went on for days. The grate is cold and black, and there is still a heap of coal by it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Firemouth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FiremouthLit</defName>
+    <label>kiln fire mouth, glowing</label>
+    <description>The fire mouth at night, glowing orange behind its grate, as if the firemen had only just stoked it and gone round to the next. It is warm. Nobody has stoked it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FiremouthLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,150,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

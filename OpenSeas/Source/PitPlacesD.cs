@@ -175,6 +175,8 @@ namespace OpenSeas
             p.Disc(k, 8.5f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
             RoundRoom(p, k, 9f, new float[] { 180f }, 1.6f);
             for (int a = 0; a < 360; a += 40) if (Mathf.Abs(Mathf.DeltaAngle(a, 180f)) > 25f) Pad(p, k + Vector3Utility.FromAngleFlat(a) * 10.6f, 1.2f, p.lo);   // the fire mouths
+            for (int a = 0; a < 360; a += 40)
+                if (Mathf.Abs(Mathf.DeltaAngle(a, 180f)) > 25f) { IntVec3 c = (k + Vector3Utility.FromAngleFlat(a) * 10.6f).ToIntVec3(); Put(p, F("Firemouth"), c.x, c.z); }   // (round 46) glowing at night
             foreach (float r in new[] { 2.2f, 4.4f, 6.6f })
                 for (float a = 0f; a < 360f; a += 360f / Mathf.Max(4f, r * 2.2f))
                     if (Mathf.Abs(Mathf.DeltaAngle(a, 180f)) > 22f) { IntVec3 c = (k + Vector3Utility.FromAngleFlat(a) * r).ToIntVec3(); Put(p, saggar, c.x, c.z); }
