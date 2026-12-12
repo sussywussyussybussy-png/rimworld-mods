@@ -150,6 +150,16 @@ namespace OpenSeas
                     for (int x = kg.minX + 3; x <= kg.maxX - 3; x++) if (Mathf.Abs(x - mx) > 2) p.Floor(new IntVec3(x, 0, z), p.lo);
                 for (int z = kg.minZ + 3; z <= kg.maxZ - 3; z += 6) { Put(p, F("BeanCanes"), kg.minX + 2, z); Put(p, F("BeanCanes"), kg.maxX - 2, z); }
                 Put(p, F("WaterButt"), kg.minX + 1, kg.maxZ - 1); Put(p, F("WaterButt"), kg.maxX - 1, kg.maxZ - 1);
+                // (round 87) what grew in the beds for the wards' dinners: cabbages and rhubarb down the rows, cold frames
+                // along the south wall either side of the gate
+                for (int z = kg.minZ + 3; z <= kg.maxZ - 3; z += 3)
+                    for (int x = kg.minX + 5; x <= kg.maxX - 5; x += 2)
+                    {
+                        if (Mathf.Abs(x - mx) <= 3) continue;
+                        if (((z - kg.minZ) / 3) % 3 == 2) { if ((x & 3) == 1) Most(p, F("RhubarbPots"), x, z, 0.8f); }
+                        else Most(p, F("CabbageRow"), x, z, 0.7f);
+                    }
+                for (int x = kg.minX + 4; x <= kg.maxX - 4; x += 3) if (Mathf.Abs(x - mx) > 4) Most(p, F("ColdFrame"), x, kg.minZ + 1, 0.85f);
                 Strip(p, new Vector3(mx + 0.5f, 0f, th.maxZ), new Vector3(mx + 0.5f, 0f, kg.minZ), 2f, tile);
                 Gap(p, new IntVec3(mx, 0, th.maxZ), true, 1);
             }
@@ -188,6 +198,39 @@ namespace OpenSeas
             CellRect lodge = Span(mx + 6, site.minZ + 2, mx + 14, site.minZ + 9);
             Walls(p, lodge, tile); Gap(p, new IntVec3(lodge.minX, 0, lodge.CenterCell.z), false, 1);
             Put(p, bench, lodge.CenterCell.x + 1, lodge.maxZ - 1); Put(p, F("Counter"), lodge.CenterCell.x, lodge.minZ + 2);
+            // (round 87) the nurses' home on the lawn south-east, off the drive: a row of bedsits along the south, each with its
+            // iron bedstead and a chair, the corridor behind them, and the sitting room across the north end
+            {
+                CellRect nh = Span(mx + 30, site.minZ + 16, Mathf.Min(mx + 82, site.maxX - 16), site.minZ + 40);
+                bool ok = nh.Width >= 34;
+                if (ok) foreach (IntVec3 c in nh.ExpandedBy(2)) if (!c.InBounds(p.map) || !Free(p, c) || c.GetTerrain(p.map) != lawn) { ok = false; break; }
+                if (ok)
+                {
+                    Walls(p, nh, lino);
+                    int rz = nh.minZ + 9;
+                    HWall(p, nh.minX, nh.maxX, rz);
+                    HWall(p, nh.minX, nh.maxX, rz + 4);
+                    int lastWall = nh.minX;
+                    for (int x = nh.minX + 7; x < nh.maxX - 3; x += 7)
+                    {
+                        lastWall = x;
+                        VWall(p, x, nh.minZ, rz);
+                        Gap(p, new IntVec3(x - 3, 0, rz), true, 1);
+                        PutBig(p, F("IronBedstead"), new IntVec3(x - 5, 0, nh.minZ + 2));
+                        Put(p, F("BentwoodChair"), x - 2, nh.minZ + 1);
+                    }
+                    Gap(p, new IntVec3((lastWall + nh.maxX) / 2, 0, rz), true, 1);                           // the end room: the matron's own
+                    PutBig(p, F("IronBedstead"), new IntVec3(nh.maxX - 2, 0, nh.minZ + 2)); Put(p, F("Armchair"), lastWall + 2, nh.minZ + 1);
+                    Gap(p, new IntVec3(nh.minX, 0, rz + 2), false, 1);                                          // in from the lawn
+                    Gap(p, new IntVec3(nh.CenterCell.x, 0, rz + 4), true, 3);                                // into the sitting room
+                    for (int x = nh.minX + 4; x <= nh.maxX - 4; x += 5)
+                    {
+                        Most(p, F("Armchair"), x, nh.maxZ - 2, 0.8f);
+                        Most(p, F("Armchair"), x + 1, rz + 7, 0.6f);
+                    }
+                    Strip(p, new Vector3(nh.minX - 1f, 0f, rz + 2.5f), new Vector3(mx + 3f, 0f, rz + 2.5f), 2f, tile);   // the path to the drive
+                }
+            }
             // the walk round the lawns, benches along it, a bath chair here and there
             CellRect walk = site.ContractedBy(10);
             int step = 0;

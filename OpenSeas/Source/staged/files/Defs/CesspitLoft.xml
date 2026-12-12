@@ -43,7 +43,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_CabbageRow</defName>
     <label>cabbages</label>
-    <description>A row of cabbages on an allotment, blue-green and heavy, nibbled by slugs, one or two gone to seed and flowering yellow. Nobody will cut them now, and they will not stop growing.</description>
+    <description>A row of cabbages, blue-green and heavy, nibbled by slugs, one or two gone to seed and flowering yellow. Nobody will cut them now, and they will not stop growing.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CabbageRow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
