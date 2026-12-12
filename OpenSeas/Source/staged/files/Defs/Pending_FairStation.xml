@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE COCONUT SHY (round 1569, PitFair.ShyUp, Shy): the drowned fairground's coconut shy, put up on the boardwalk
+       each dive like the strongman's bell; three balls a diver a dive, by day -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoconutShy</defName>
+    <label>coconut shy</label>
+    <description>A coconut shy under a striped awning gone soft in the water: a row of wooden cups on poles, a hairy coconut sitting in each, crusted white with barnacles. The sign says THREE BALLS A PENNY. Nobody is taking the pennies.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoconutShy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,1.8)</drawSize>
+      <drawOffset>(0,0,0.35)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <!-- round 1569: a coconut won at the shy (PitFair.Shy), something sweet to eat at home -->
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>OS_PitBarnacleCoconut</defName>
+    <label>barnacle coconut</label>
+    <description>A coconut won at the drowned fairground's shy, hairy and brown and crusted all over with little white barnacles, as if it had sat on its cup a very long time waiting for someone to aim straight. Shaken, it still sloshes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBarnacleCoconut</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <stackLimit>25</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+      <preferability>RawTasty</preferability>
+      <joy>0.12</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.4</Mass>
+      <Nutrition>0.25</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CoconutShy</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>knocked a coconut off</label>
+        <description>Three balls at the coconut shy at the drowned fair, and one of them went clonk and the coconut came off its cup and rolled to my feet. I won a coconut. At the bottom of the sea.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>three coconuts, three balls</label>
+        <description>Three balls at the coconut shy and three coconuts off their cups, one after another, clonk, clonk, clonk. Nobody does that. I did that.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
