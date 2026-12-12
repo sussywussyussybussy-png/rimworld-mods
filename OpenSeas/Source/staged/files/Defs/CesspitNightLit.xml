@@ -253,4 +253,23 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 61: the pawnshop at night (art_nightlit3.py): open late, the lantern lit and the balls shining gold -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThreeBallsLit</defName>
+    <label>three brass balls, lit</label>
+    <description>The pawnbroker's sign at night: a lantern lit on the bracket, and the three balls that were green all day shining gold, as if somebody had been out with the polish. The shop is open late, the way pawnshops were on a Saturday night, for the ones who cannot come by day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThreeBallsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

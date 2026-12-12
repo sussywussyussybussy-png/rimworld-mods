@@ -100,6 +100,22 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 61: the pawnbroker's three balls, by day and by night
+            { "ThreeBalls",    new[] { Y("Steel", 2, 4), Y("Gold", 0, 1) } },
+            { "ThreeBallsLit", new[] { Y("Steel", 2, 4), Y("Gold", 0, 1) } },
+            // round 60: the upturned aquarium; what is in the sealed dry rooms is worth breaking in for
+            { "TapNotice",     new[] { Y("Steel", 2, 4) } },
+            { "TankLabel",     new[] { Y("Steel", 0, 1), Y("Gold", 0, 1) } },
+            { "Turnstile",     new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1), Y("Silver", 2, 12) } },
+            { "PottedPalm",    new[] { Y("Steel", 1, 2) } },
+            { "ExhibitTable",  new[] { Y("WoodLog", 1, 3), Y("@snack", 1, 2) } },
+            { "ExhibitChair",  new[] { Y("WoodLog", 2, 4), Y("Cloth", 0, 2) } },
+            { "ExhibitBed",    new[] { Y("Steel", 3, 6), Y("Cloth", 3, 6) } },
+            { "ExhibitLamp",   new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 1) } },
+            { "ExhibitLampLit", new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 1) } },
+            // round 59: the library's returns trolley and the globe
+            { "BookTrolley",   new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 2) } },
+            { "SchoolGlobe",   new[] { Y("WoodLog", 1, 3), Y("Cloth", 0, 2) } },
             // round 58: the egg orchard's packing shed (eggs left lying about hatch: PitOrchard)
             { "GradingTable",  new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 2, 4) } },
             { "EggCrate",      new[] { Y("OS_PitEggs", 2, 6), Y("WoodLog", 1, 2) } },
