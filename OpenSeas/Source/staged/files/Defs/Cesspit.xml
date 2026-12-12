@@ -19061,7 +19061,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_DivingBoard</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19981,7 +19981,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_ToyShelf</feature>
-      <features>9</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22467,7 +22467,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_WardBed</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -36258,5 +36258,138 @@
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <!-- the lido and the toyshop furnished (the user, 11 Dec; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClockPole</defName>
+    <label>lido clock</label>
+    <description>The lido's clock on its iron pole above the terraces, where everyone could see how long they had left in the water. It stopped at a quarter past three on a summer afternoon.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClockPole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Turnstile</defName>
+    <label>turnstile</label>
+    <description>An iron turnstile at the lido's gate with its little till box beside it. It still turns, with a click, for anybody who pushes it, and nobody has paid.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Turnstile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CafeTable</defName>
+    <label>café table</label>
+    <description>A café table under a striped parasol, two chairs pulled up to it, a cup and saucer still on it, at the café on the lido's terrace.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CafeTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunLounger</defName>
+    <label>sun lounger</label>
+    <description>A sun lounger on the lido's white terrace, striped canvas on a painted frame, tilted back for a sun that is a very long way up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunLounger</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DollsHouse</defName>
+    <label>dolls' house</label>
+    <description>A dolls' house at the back of the drowned toyshop, three storeys, a red roof, a front that opens on its hinge, and its lights on in every window, though there is nothing to make them burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DollsHouse</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrainTable</defName>
+    <label>train table</label>
+    <description>A table laid out as the countryside, with a little station and an oval of track round it, and on the track a clockwork engine and its carriages still going round, very slowly, under the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrainTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <!-- the cottage hospital furnished (the user, 11 Dec: "super empty, no reception"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DripStand</defName>
+    <label>drip stand</label>
+    <description>A drip stand beside a bed in the drowned cottage hospital, the bottle still hung on its hook, the tube still running down to nobody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DripStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WardScreen</defName>
+    <label>ward screen</label>
+    <description>A folding screen of green cloth on a wheeled frame, pulled round a bed for privacy the night the water came, and never pulled back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WardScreen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DispensaryShelf</defName>
+    <label>dispensary shelves</label>
+    <description>The dispensary's shelves of brown bottles, each with its handwritten label: tinctures, tonics, syrups, salts, the medicines of a small country hospital, all of them long past their date.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DispensaryShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MatronDesk</defName>
+    <label>matron's desk</label>
+    <description>The matron's desk at the head of the ward, a green lamp still lit on it, the register of patients open at the last night, a brass bell to call a nurse.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MatronDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Trolley</defName>
+    <label>hospital trolley</label>
+    <description>A steel trolley with an enamel basin and instruments laid out on a cloth, one wheel squeaking very faintly whenever the water moves it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Trolley</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
   </ThingDef>
 </Defs>

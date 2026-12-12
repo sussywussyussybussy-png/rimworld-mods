@@ -575,10 +575,7 @@ namespace OpenSeas
                         for (int s = 0; s < 14; s++) { at += Vector3Utility.FromAngleFlat(a) * 2.5f; a += Rand.Range(-15f, 15f); Pad(p, at, 1f, p.hi); }
                     }
                     break;
-                case "Lido":
-                    // sunbathing terraces
-                    for (int k = 0; k < 4; k++) PadRect(p, RectAt(PlaceSpot(p, 14, 10f), 8, 3), p.hi);
-                    break;
+                // (Lido: its own layout places the real things now)
                 case "Lighthouse":
                     // the keeper's cottage
                     Hut(p, PlaceSpot(p, 14, 14f), 8, 6, 1, 0.1f);
@@ -739,10 +736,7 @@ namespace OpenSeas
                         p.Ring(at, 3.6f, 3, 2f, delegate(IntVec3 c) { if (Chance(0.6f)) p.Rock(c); });
                     }
                     break;
-                case "Toyshop":
-                    // a toy railway: a ring of track
-                    for (int k = 0; k < 2; k++) p.Ring(PlaceSpot(p, 16, 12f), 6f, 0, 0f, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi); });
-                    break;
+                // (Toyshop: its own layout places the real things now)
                 case "Twilight":
                     // long shadows, all thrown the same way
                     {
@@ -877,7 +871,7 @@ namespace OpenSeas
                 case "Menagerie": Lattice(p, 10, 6, true, false); return true;
                 case "Station": Rows(p, 11, false, true, true, true); return true;
                 case "Lighthouse": Spiral(p, 3.2f, true); return true;
-                case "Lido": Tanks(p, 26, 14, 8, true); return true;
+                case "Lido": LidoLayout(p); return true;
                 case "Store": Lattice(p, 9, 4, true, true); return true;
                 case "Planetarium": Domes(p, 1, 0.38f, 0.38f); return true;
                 case "Ballroom": BallroomHall(p); return true;
@@ -885,7 +879,7 @@ namespace OpenSeas
                 case "School": Complex(p, 13, 11, 5); Furnish(p, key); return true;
                 case "Greenhouse": Rows(p, 6, true, false, true, false); return true;
                 case "Cinema": Auditoria(p); return true;
-                case "Toyshop": Courtyards(p, 4, 9); return true;
+                case "Toyshop": ToyshopLayout(p); return true;
                 case "Bakery": BakeryLayout(p); return true;
                 case "Studio": Complex(p, 18, 14, 6); return true;
                 case "Hotel": HotelLayout(p); return true;
@@ -901,7 +895,7 @@ namespace OpenSeas
                 case "FireStation": Complex(p, 16, 18, 7); Furnish(p, key); return true;
                 case "Pawnshop": Maze(p, 4, true, 0.1f); return true;
                 case "Lanes": Alley(p); return true;
-                case "Hospital": Complex(p, 15, 9, 5); return true;
+                case "Hospital": HospitalLayout(p); return true;
                 case "Weather": Shelf(p, 5, true); return true;
                 case "TownHall": TownHallLayout(p); return true;
                 case "Garage": Lattice(p, 14, 8, true, false); return true;
@@ -2328,6 +2322,111 @@ namespace OpenSeas
                 int lx = ((c.x - ox) % Bay + Bay) % Bay, lz = ((c.z - oz) % Bay + Bay) % Bay;
                 if ((lx == 0 || lx == Bay / 2) && lz % 4 == 0) { if (!Chance(0.06f)) Post(p, c); continue; }   // the colonnades, a few fallen
                 if ((lx == 3 || lx == Bay - 3 || lx == Bay / 2 + 3 || lx == Bay / 2 - 3) && lz % 3 == 1 && Chance(0.9f)) Put(p, statue, c.x, c.z);
+            }
+            p.Rim(4f);
+        }
+
+        // THE LIDO ("nothing but floor"). Open air inside a low wall with turnstiles at the gate: white terraces, the pools
+        // of air laid in pale-blue tile (OS_PitLidoPool, PitLido) with their diving boards at the deep ends and a
+        // lifeguard's high chair at each, sun loungers along the terraces, a row of striped changing huts, the café with
+        // its tables under parasols, and the clock on its pole.
+        static void LidoLayout(PitPlan p)
+        {
+            TerrainDef air = DefDatabase<TerrainDef>.GetNamedSilentFail(PitLido.PoolFloor);
+            CellRect b = Centred(p, Mathf.Min(p.W - 24, 150), Mathf.Min(p.H - 24, 120));
+            p.NoiseFloor(0.05f);
+            foreach (IntVec3 c in b) p.Floor(c, p.hi);
+            foreach (IntVec3 c in b.EdgeCells) p.Wall(c);
+            int cx = b.CenterCell.x;
+            Gap(p, new IntVec3(cx, 0, b.minZ), true, 7);
+            for (int x = cx - 3; x <= cx + 3; x += 2) Put(p, F("Turnstile"), x, b.minZ + 1);
+            ThingDef board = F(PitLido.BoardDef), chair = F(PitLido.HighChairDef), hut = F(PitLido.HutDef), lounger = F("SunLounger");
+            // two pools, west and east of the hole, the boards at their west (deep) ends
+            for (int s = -1; s <= 1; s += 2)
+            {
+                int pw = Mathf.Min(40, b.Width / 2 - 20), ph = Mathf.Min(24, b.Height / 2 - 6);
+                int px0 = s < 0 ? b.minX + 10 : b.maxX - 9 - pw, pz0 = b.CenterCell.z - ph / 2;
+                CellRect pool = new CellRect(px0, pz0, pw, ph);
+                foreach (IntVec3 c in pool.ExpandedBy(1)) if (!p.Middle(c)) p.Floor(c, p.main);              // the tiled edge
+                foreach (IntVec3 c in pool) if (!p.Middle(c) && air != null) p.Floor(c, air);
+                for (int z = pool.minZ + 3; z <= pool.maxZ - 3; z += 6) Put(p, board, pool.minX - 1, z);
+                Put(p, chair, pool.CenterCell.x, pool.maxZ + 2); Put(p, chair, pool.CenterCell.x, pool.minZ - 2);
+                for (int x = pool.minX + 2; x <= pool.maxX - 2; x += 3) { if (Chance(0.7f)) Put(p, lounger, x, pool.maxZ + 4); if (Chance(0.7f)) Put(p, lounger, x, pool.minZ - 4); }
+            }
+            // the changing huts along the back wall, the café in the north-east corner, the clock by the gate
+            for (int x = b.minX + 3; x < b.maxX - 30; x += 3) Put(p, hut, x, b.maxZ - 2);
+            CellRect cafe = new CellRect(b.maxX - 26, b.maxZ - 14, 25, 13);
+            foreach (IntVec3 c in cafe) p.Floor(c, p.main);
+            for (int x = cafe.minX + 2; x < cafe.maxX - 1; x++) Put(p, F("Counter"), x, cafe.maxZ - 1);
+            for (int x = cafe.minX + 3; x < cafe.maxX - 2; x += 5) for (int z = cafe.minZ + 2; z < cafe.maxZ - 3; z += 4) Put(p, F("CafeTable"), x, z);
+            Put(p, F("ClockPole"), cx + 6, b.minZ + 6);
+            p.Rim(4f);
+        }
+
+        // THE TOYSHOP ("just as lame as the smithery and bakery"). One tall shop: the window along the front, the rocking
+        // horse in it (PitToyshop's), the door, the counter by it; aisles of tall shelves of toys going back into the dark
+        // (PitToyshop's toy shelves); at the back the dolls' house with its lights on and the train going round its table.
+        static void ToyshopLayout(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = Centred(p, Mathf.Min(p.W - 24, 120), Mathf.Min(p.H - 24, 110));
+            Walls(p, b, p.main);
+            int cx = b.CenterCell.x;
+            Gap(p, new IntVec3(cx, 0, b.minZ), true, 3);
+            ThingDef shelf = F(PitToyshop.ShelfDef), horse = F(PitToyshop.HorseDef);
+            for (int x = b.minX + 1; x < b.maxX; x++) p.Floor(new IntVec3(x, 0, b.minZ + 1), p.hi);       // the window
+            Put(p, horse, cx - 8, b.minZ + 1); Put(p, F("TrainTable"), cx + 8, b.minZ + 1);
+            for (int x = b.maxX - 12; x < b.maxX - 2; x++) Put(p, F("Counter"), x, b.minZ + 6);
+            for (int x = b.minX + 4; x < b.maxX - 3; x += 6)
+                for (int z = b.minZ + 10; z < b.maxZ - 12; z++)
+                {
+                    if ((z - b.minZ) % 16 < 2) continue;                       // cross aisles
+                    Put(p, shelf, x, z); Put(p, shelf, x + 1, z);
+                }
+            for (int z = b.minZ + 10; z < b.maxZ - 1; z += 2) { Put(p, shelf, b.minX + 1, z); Put(p, shelf, b.maxX - 1, z); }
+            Put(p, F("DollsHouse"), cx, b.maxZ - 4);
+            Put(p, F("TrainTable"), cx - 6, b.maxZ - 5); Put(p, F("TrainTable"), cx + 6, b.maxZ - 5);
+            p.Rim(4f);
+        }
+
+        // THE COTTAGE HOSPITAL ("super empty besides lay out and there is also no reception"). Wards off corridors
+        // (Complex), and round the hole the entrance hall: the reception counter, the matron's desk, benches to wait on.
+        // Every ward: iron beds down both long walls with a chart at the foot (PitHospital's beds), a drip stand and a
+        // screen between them, a trolley; one room in five the dispensary, shelves of brown bottles.
+        static void HospitalLayout(PitPlan p)
+        {
+            Complex(p, 21, 13, 5);
+            CellRect hall = Centred(p, 36, 26);
+            foreach (IntVec3 c in hall) { p.Clear(c); p.Floor(c, p.hi); }
+            Walls(p, hall, null);
+            int cx = hall.CenterCell.x;
+            Gap(p, new IntVec3(cx, 0, hall.minZ), true, 5); Gap(p, new IntVec3(cx, 0, hall.maxZ), true, 3);
+            Gap(p, new IntVec3(hall.minX, 0, hall.CenterCell.z), false, 3); Gap(p, new IntVec3(hall.maxX, 0, hall.CenterCell.z), false, 3);
+            for (int x = cx - 7; x <= cx + 7; x++) if (Mathf.Abs(x - cx) > 1) Put(p, F("Counter"), x, hall.maxZ - 4);
+            Put(p, F("MatronDesk"), hall.minX + 4, hall.maxZ - 2); Put(p, F("DispensaryShelf"), hall.maxX - 2, hall.maxZ - 1);
+            for (int x = hall.minX + 3; x < hall.maxX - 2; x += 2) if (Mathf.Abs(x - cx) > 3) Put(p, F("CouncilBench"), x, hall.minZ + 3);
+            Put(p, F("PottedPalm"), hall.minX + 1, hall.minZ + 1); Put(p, F("PottedPalm"), hall.maxX - 1, hall.minZ + 1);
+            for (int i = p.rooms.Count - 1; i >= 0; i--) if (p.rooms[i].Overlaps(hall.ExpandedBy(1))) { p.rooms.RemoveAt(i); p.roomDoorNorth.RemoveAt(i); }
+            ThingDef bed = F(PitHospital.BedDef), drip = F("DripStand"), screen = F("WardScreen"), trolley = F("Trolley"), disp = F("DispensaryShelf");
+            for (int i = 0; i < p.rooms.Count; i++)
+            {
+                CellRect r = p.rooms[i];
+                bool doorNorth = p.roomDoorNorth[i];
+                int back = doorNorth ? r.minZ + 1 : r.maxZ - 1, front = doorNorth ? r.maxZ - 1 : r.minZ + 1, cxr = r.CenterCell.x;
+                if (Chance(0.2f))
+                {
+                    for (int x = r.minX + 1; x <= r.maxX - 1; x++) Put(p, disp, x, back);
+                    for (int x = r.minX + 3; x <= r.maxX - 3; x += 4) Put(p, F("SortingTable"), x, (back + front) / 2);
+                    continue;
+                }
+                for (int x = r.minX + 2; x <= r.maxX - 2; x += 3)
+                {
+                    Put(p, bed, x, back);
+                    if (Mathf.Abs(x - cxr) > 2) Put(p, bed, x, front);
+                    Put(p, Chance(0.5f) ? drip : screen, x + 1, back);
+                }
+                Put(p, F("MatronDesk"), cxr, (back + front) / 2);
+                if (Chance(0.6f)) Put(p, trolley, cxr + 3, (back + front) / 2);
             }
             p.Rim(4f);
         }

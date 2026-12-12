@@ -226,6 +226,8 @@ namespace OpenSeas
         {
             TerrainDef pool = DefDatabase<TerrainDef>.GetNamedSilentFail(PoolFloor);
             if (pool == null) return;
+            IntVec3 first = new IntVec3(board.x + 1, 0, board.z);
+            if (first.InBounds(map) && first.GetTerrain(map) == pool) return;      // the layout laid this pool, its chairs and huts (PitLayouts.LidoLayout)
             foreach (IntVec3 c in PoolCells(board))
             {
                 if (!c.InBounds(map) || c.GetEdifice(map) != null) continue;

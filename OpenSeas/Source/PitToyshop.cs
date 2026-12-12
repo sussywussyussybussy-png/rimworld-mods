@@ -301,6 +301,7 @@ namespace OpenSeas
             if (!mem.horsePlaced)
             {
                 mem.horsePlaced = true;
+                if (map.listerThings.ThingsOfDef(hd).Count > 0) return;          // already in the window (PitLayouts.ToyshopLayout)
                 for (int tries = 0; tries < 400; tries++)
                 {
                     IntVec3 c = CellFinder.RandomCell(map);
