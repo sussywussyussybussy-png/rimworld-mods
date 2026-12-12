@@ -526,7 +526,7 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
             }
             if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += DeckRest;
-            PitThoughts.Give(p, "OS_PitThought_Deckchair");
+            PitThoughts.Give(p, "OS_PitThought_HiredDeckchair");
             if (!p.Drafted)
             {
                 try

@@ -1661,3 +1661,63 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 373: changing huts and the striped costume (phase 2, parallel batch)
 - Design round 1486. Each pool at the drowned lido now has a striped changing hut beside it (OS_PitFeature_ChangingHut).
 - Files: Source/PitLido.cs (Huts, ChangeBack, InCostume), Source/PitMapMemory.cs (hutChanged), Source/PitMenagerie.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Lido.py, Textures/OpenSeas/Cesspit/PitBathingCostume.png, Worn/, Features/ChangingHut/. Compiled clean.
+
+## 2026-12-12, round 374: tumbled by the tumble sea snake (phase 2, parallel batch 2)
+- Design round 1487. A hunting tumble sea snake that reaches a standing diver does not bite: it wraps them and rolls them across the lino like washing in a dryer and lets go five to nine cells away.
+- Files: Source/PitLaunderette.cs (Tumble, Landing), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 375: a pair when they're low (phase 2, parallel batch 2)
+- Design round 1488. When a colonist on the sock drawer's map has a minor break, now and then someone awake takes a pair from the drawer and brings it to them; they put the socks on and the break passes, at most once a day a drawer (OS_PitThought_SocksWhenLow, +3; the giver +2)..
+- Files: Source/PitLaunderette.cs (Building_PitSockDrawer: Comfort, Minor, lastComfort), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 376: the truant (phase 2, parallel batch 2)
+- Design round 1489. When the register is called at nine one name is never answered, the truant clownfish's, and it is marked absent.
+- Files: Source/PitSchool.cs (Truant), Source/PitMapMemory.cs (truantAbsent, truantFound), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 377: the school photograph (phase 2, parallel batch 2)
+- Design round 1490. At ten, on a dive when the register was called, the whole school sits for its photograph in the playground with the divers, before a camera with nobody under its cloth.
+- Files: Source/PitSchool.cs (Building_PitSchoolPhoto, Photograph), Source/PitLog.cs (schoolPhoto, photoIds, photoNames), Source/PitMapMemory.cs (photoDay), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_School.py, Textures/OpenSeas/Cesspit/PitSchoolPhoto.png. Compiled clean.
+
+## 2026-12-12, round 378: the claw machine (phase 2, parallel batch 2)
+- Design round 1491. At the start of a toyshop dive a claw machine (OS_PitFeature_ClawMachine) stands by a wall near the fortune machine.
+- Files: Source/PitToyshop.cs (ClawMachine, Spend), Source/PitMapMemory.cs (clawPlaced, clawNear, clawGoes, clawWon), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Toyshop.py, Textures/OpenSeas/Cesspit/Features/ClawMachine/. Compiled clean.
+
+## 2026-12-12, round 379: the puppet's strings (phase 2, parallel batch 2)
+- Design round 1492. At night a puppet chameleon that comes up behind a diver begins to copy them, a step behind, once a dive each.
+- Files: Source/PitToyshop.cs (Puppet), Source/PitMapMemory.cs (puppetOn, puppetSince, puppeted), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 380: skates at home (phase 2, parallel batch 2)
+- Design round 1493. A pair of rink skates brought home can be laced up: the colonist goes round and round the room holding on to the furniture (OS_PitThought_SkatedAtHome, +2, or +4 skating under the rink's little mirrorball in the same room), once a day each; the skates are kept.
+- Files: Source/PitRink.cs (CompUseEffect_PitRinkSkates), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 381: deckchairs, twopence (phase 2, parallel batch 2)
+- Design round 1494. By day a diver who stands about among the folding chairs round the drowned park's bandstand is hired a deckchair by an attendant nobody sees, once a dive: a sit facing the band, a little rest, a ticket in their pocket (OS_PitDeckchairTicket; OS_PitThought_Deckchair, +2), and the tune Deckchairs, Twopence if the colony has not heard it.
+- Files: Source/PitBandstand.cs (Deckchairs, Playable, Known), Source/PitMapMemory.cs (deckNear, deckchairFor), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_RinkPark.py, Textures/OpenSeas/Cesspit/PitDeckchairTicket.png. Compiled clean.
+
+## 2026-12-12, round 382: the loaves that never stop rising (phase 2, parallel batch 2)
+- Design round 1495. An oven a diver has opened in the drowned bakery goes on rising with its door open: an hour later the dough heaves out over the hearth, and every hour after for the rest of the dive, shoving everything within reach three cells back, hunters too (stunned), only the great ones holding their place (OS_PitThought_PushedByDough, +1).
+- Files: Source/PitBakery.cs (Rising, Spill), Source/PitMapMemory.cs (ovenRising), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 383: a taste from the ladle (phase 2, parallel batch 2)
+- Design round 1496. By day a ladle shoveler in the drowned kitchen that comes near a diver, once a dive each, paddles out of the great pots and holds up its full bill for a taste, one of eight (old brown stock, custard too hot, gravy with the sea under it...): a little food and cooking practice (OS_PitThought_TasteFromTheLadle, +3).
+- Files: Source/PitKitchen.cs (Shovelers, Tastes), Source/PitMapMemory.cs (ladleTasted, potPutRight), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 384: choosing the reel (phase 2, parallel batch 2)
+- Design round 1497. A row of the drowned cinema's seats now shows what is on the screen, the reel asked for and how many of the sixteen films the colony has seen, and has a Choose the next reel button (the films not yet seen are marked).
+- Files: Source/PitCinema.cs (CompPitCinemaScreen), Source/PitMapMemory.cs (reelWanted), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 385: the house (theatre fix) (phase 2, parallel batch 2)
+- Design round 1498. A downed creature or one out hunting no longer counts in the drowned theatre's house (a hunting understudy could make a standing ovation and call for an encore).
+- Files: Source/PitStage.cs (InTheHouse, CompPitStageHouse), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 386: a star lost (phase 2, parallel batch 2)
+- Design round 1499. A named sushi bar that loses a whole star under its name now says so quietly, and its paid staff take it to heart (OS_Bar_StarLost, -3); win the star back within a season and the chime plays with a message of its own and the staff are proud (OS_Bar_StarWonBack, +4, five days).
+- Files: Source/SushiBar.cs (StarCheck, StaffMemory, starLostFrom, starLostTick), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 387: wet floor (phase 2, parallel batch 2)
+- Design round 1500. For an hour after the mop and bucket clears filth from a bar's ring the floor is wet, and the bucket stands with a yellow folding wet-floor sign and a puddle (MopBucket_Wet).
+- Files: Source/SushiBar.cs (wetUntil, WetFloor, Building_MopBucket), Source/staged/files/Defs/Cooking.xml, Cesspit.xml, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/MopBucket_Wet.png. Compiled clean.
+
+## 2026-12-12, round 388: the bar's descriptions, second pass (phase 2, parallel batch 2)
+- Design round 1501. 41 sushi bar items in Cooking.xml whose short descriptions still explained what they did at the bar (seat cells, six cells, a tenth more, half a star, keeps N days, prices to traders) were rewritten as flavour only, the last of the description cleanup..
+- Files: Source/staged/files/Defs/Cooking.xml. Compiled clean.

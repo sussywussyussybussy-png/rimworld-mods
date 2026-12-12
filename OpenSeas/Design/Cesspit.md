@@ -839,18 +839,18 @@ What it means for the build:
 - For the ballroom: a stranger seen in the mirror turns up later as a wanderer who joins, and knows the diver's name
 - For the ballroom: break a gilt mirror (seven bad dives) or carry one home (it shows the room fuller than it is)
 - For the ballroom: sequin fish served at a dinner dance scatter sequins on the plates (beauty for the dining room)
-- For the launderette: a spin cycle that sends every diver on the floor round the room once an hour, and a lost sock keepsake that pairs with another from a different dive
-- For the launderette: a dryer that is warm all night, and something curled up in it that should not be woken
+- ~~For the launderette: a spin cycle that sends every diver on the floor round the room once an hour, and a lost sock keepsake that pairs with another from a different dive~~ Built in round 783 (the spin cycle) and 780 (lost socks).
+- ~~For the launderette: a dryer that is warm all night, and something curled up in it that should not be woken~~ Built in round 781.
 - For the launderette: wash a diver's clothes in a drowned machine and they come out better quality, or come out someone else's
 - For the school: a blackboard that sets the colony a question each dive, and a right answer brings a gold star
-- For the launderette: a sock drawer at home that shows every pair the colony has found, and is warm to put on in winter
-- For the launderette: the tumble shark tumbles a caught diver round the room instead of biting, dizzy and sick, and drops them somewhere else
-- For the launderette: change for the machines: a diver who feeds one a silver coin gets a wash, and their gear comes out cleaner
-- For the launderette: tiptoe past the dryer seal and take a warm towel from under it, a towel that dries a wet diver at once at home
+- ~~For the launderette: a sock drawer at home that shows every pair the colony has found, and is warm to put on in winter~~ Built in round 784.
+- ~~For the launderette: the tumble shark tumbles a caught diver round the room instead of biting, dizzy and sick, and drops them somewhere else~~ Done in round 1487.
+- ~~For the launderette: change for the machines: a diver who feeds one a silver coin gets a wash, and their gear comes out cleaner~~ Built in round 787 (a service wash).
+- ~~For the launderette: tiptoe past the dryer seal and take a warm towel from under it, a towel that dries a wet diver at once at home~~ Built in round 786.
 - For the launderette: a hot-iron ray keepsake for home, that mends a little of whatever a colonist wears when they stand at it in the morning
 - For the launderette: a coin in a machine stops its spin cycle, or sets one off early
-- For the launderette: give a pair of socks to a colonist as a gift (a good opinion of the giver)
-- For the launderette: a sock given to a colonist who is sad lifts them out of a minor break
+- ~~For the launderette: give a pair of socks to a colonist as a gift (a good opinion of the giver)~~ Built in round 785.
+- ~~For the launderette: a sock given to a colonist who is sad lifts them out of a minor break~~ Done in round 1488.
 - For the launderette: a towel rail at home that keeps every warm towel warm and dries a wet colonist who walks past
 - For the launderette: a load that comes out someone else's: a stranger's coat, too big, with a letter in the pocket
 - For the launderette: lint fish drifts that block a doorway in the dryer room until swept, and lint felt from them for warm hats
@@ -861,7 +861,7 @@ What it means for the build:
 - For the school: the lollipop whale sees a diver safely across the corridor: the hunters stop while it holds up its fin
 - For the school: a hunter kept in detention three dives running becomes a pupil, and sits in the front row and does not hunt again
 - A diver absent from the register (dead on this dive) answered for at once by a pencil fish.
-- Truant squid skipping the register: one missing name, found hiding later for a bonus.
+- ~~Truant squid skipping the register: one missing name, found hiding later for a bonus.~~ Done in round 1489.
 - Killing the lollipop whale: every hunter on the layer turns at once, and a mood penalty for the whole dive.
 - A lollipop sign keepsake from the whale, set up at home as a crossing that slows raiders.
 - Parents' evening: a night when something large and patient sits at a little desk and wants to talk about the colony.
@@ -875,7 +875,7 @@ What it means for the build:
 - The last day of term (799): the school lets out, everything swims up out of the gate, and the colony is given a leavers' book signed by the creatures.
 - A cardboard crown keepsake from the truant squid.
 - The drowned cinema (810): velvet seats, a projector running a film nobody made, an usherette with a torch, ices at the interval.
-- A school photograph at home, the whole school in rows, the colony's divers among them.
+- ~~A school photograph at home, the whole school in rows, the colony's divers among them.~~ Done in round 1490.
 - The gardener's shed at the far end, and what lives in it (a hermit crab in a watering can, or the gardener's ghost in wellingtons).
 - Sowing the packets at home: a seed tray building that grows one strange plant per packet.
 - The orchid whale on the roof turns the whole house pink: hunters cannot see in the pink light.
@@ -901,7 +901,7 @@ What it means for the build:
 - The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
 - The interval: at a set hour the lights come up, the ices jellies come round, and every creature stops for ten minutes.
 - The projection room: a diver who climbs up finds the reel snail threading the projector, and can change the film.
-- The projection room: up a ladder by a wall, the reel snail threading the projector; a diver can change the reel and choose which film plays on the seats.
+- ~~The projection room: up a ladder by a wall, the reel snail threading the projector; a diver can change the reel and choose which film plays on the seats.~~ Done in round 1497.
 - The late show at eleven at night: the late show shark takes a seat and watches, and does not hunt anyone sitting in its row.
 - The silver screen whale lies on its side and the film plays on its flank; watching it counts every film it shows as seen.
 - The late show at eleven at night: the late show shark takes a seat and watches, and does not hunt anyone sitting in its row.
@@ -948,17 +948,17 @@ What it means for the build:
 - The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
 - Marble jellies roll underfoot: a diver who steps among them slips, or comes up with a marble for luck.
 - The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
-- A claw machine beside the fortune teller: a coin for a go; usually nothing, sometimes a toy from an earlier stratum.
+- ~~A claw machine beside the fortune teller: a coin for a go; usually nothing, sometimes a toy from an earlier stratum.~~ Done in round 1491.
 - The finale at 829: every toy wound, and the toyshop's owner comes down the stairs at closing time, and gives the colony the shop's music box for home.
-- A claw machine beside the fortune teller: a coin for a go; usually nothing, sometimes a toy from an earlier stratum.
-- Puppet cuttles: at night a puppet cuttle with its strings leading up into the dark copies whatever a diver does, a step behind, until the diver turns round.
+- ~~A claw machine beside the fortune teller: a coin for a go; usually nothing, sometimes a toy from an earlier stratum.~~ Done in round 1491.
+- ~~Puppet cuttles: at night a puppet cuttle with its strings leading up into the dark copies whatever a diver does, a step behind, until the diver turns round.~~ Done in round 1492.
 - The drowned bakery at 830: ovens still warm under the water, loaves that rise and rise, a baker's dozen that is always thirteen; a diver who opens an oven finds a loaf the colony has never tasted.
 - Bakery creatures: a crusty crab, a dough jelly, a bun snail by day; a yeast squid, a flour cuttle, a rolling-pin shark (hunter) by night; the wedding-cake whale, rare.
 - The bakery's sushi bar link: bread from the drowned ovens as a side at the bar, the review better for every loaf the colony has tasted.
 - A baker's dozen: the thirteenth time the colony opens an oven, a thirteenth loaf comes out with it, and the colony owes the bakery nothing; or a baker's dozen of rolls at once.
-- The loaves that never stop rising: an oven left open rises out over the hearth, and a diver who stands by it too long is pushed back by dough.
+- ~~The loaves that never stop rising: an oven left open rises out over the hearth, and a diver who stands by it too long is pushed back by dough.~~ Done in round 1495.
 - The wedding cake whale waiting to be cut: a diver who cuts it gets a slice of wedding cake for two colonists at home, a romance nudge.
-- The loaves that never stop rising: an oven a diver has opened goes on rising, and an hour later dough comes out over the hearth and pushes back anything standing in front of it, hunters too.
+- ~~The loaves that never stop rising: an oven a diver has opened goes on rising, and an hour later dough comes out over the hearth and pushes back anything standing in front of it, hunters too.~~ Done in round 1495.
 - The wedding cake whale waiting to be cut: a diver who cuts it gets a slice of wedding cake for two colonists at home, a romance nudge.
 - Bread at the sushi bar: a loaf from the drowned oven within reach of a sushi bar, a side of bread, the review better for every loaf tasted.
 - - The loaves that never stop rising: a loaf left on the layer swells each hour and shoves creatures and divers aside.
@@ -1102,7 +1102,7 @@ What it means for the build:
 - The park keeper locks the gates at dusk. The cornet crabs' fanfare. The euphonium whale's song. The finale at 919: The Last Tune.
 - You can hear the tuba shark's oom-pah coming. Deckchairs for hire. The interval, with ices. Sheet music to take home.
 - The park keeper locks the gates at dusk. The cornet crabs' fanfare. The euphonium whale's song. The finale at 919: The Last Tune.
-- Deckchairs for hire (a ticket, and rest). The interval, with ices. Sheet music to take home. The park keeper locks the gates at dusk.
+- Deckchairs for hire (a ticket, and rest). The interval, with ices. Sheet music to take home. The park keeper locks the gates at dusk. (Round 1494: deckchairs for hire are built.)
 - The cornet crabs' fanfare. The euphonium whale's song that makes everyone sit down. The finale at 919: The Last Tune.
 - The interval: the band stops and everyone sits down. The park keeper locks the gates at dusk. The cornet crabs' fanfare for a diver.
 - The euphonium whale's song that makes everyone sit down. The boathouse. The finale at 919: The Last Tune.
@@ -4550,6 +4550,66 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1501 (12 Dec), the bar's descriptions, second pass
+41 sushi bar items in Cooking.xml whose short descriptions still explained what they did at the bar (seat cells, six cells, a tenth more, half a star, keeps N days, prices to traders) were rewritten as flavour only, the last of the description cleanup.
+Files: Source/staged/files/Defs/Cooking.xml.
+
+### Round 1500 (12 Dec), wet floor
+For an hour after the mop and bucket clears filth from a bar's ring the floor is wet, and the bucket stands with a yellow folding wet-floor sign and a puddle (MopBucket_Wet). A diner sitting down may slip, stagger and cry out, never at a banquet and never the patron; nobody is hurt, someone at the bar laughs (OS_Bar_SlippedOnTheWet, -2; OS_Bar_SawASlip, +2). CookingBacklog item 21.
+Files: Source/SushiBar.cs (wetUntil, WetFloor, Building_MopBucket), Source/staged/files/Defs/Cooking.xml, Cesspit.xml, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/MopBucket_Wet.png.
+
+### Round 1499 (12 Dec), a star lost
+A named sushi bar that loses a whole star under its name now says so quietly, and its paid staff take it to heart (OS_Bar_StarLost, -3); win the star back within a season and the chime plays with a message of its own and the staff are proud (OS_Bar_StarWonBack, +4, five days). After a season the lost star is just lost; the inspect pane counts the days left. CookingBacklog item 89.
+Files: Source/SushiBar.cs (StarCheck, StaffMemory, starLostFrom, starLostTick), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1498 (12 Dec), the house (theatre fix)
+A downed creature or one out hunting no longer counts in the drowned theatre's house (a hunting understudy could make a standing ovation and call for an encore). The stage gets an inspect line: the house by day and whether it is enough for an ovation, the prompt mockingbird in its box, who is on the boards and at which scene, the ghost light by night, and programmes collected.
+Files: Source/PitStage.cs (InTheHouse, CompPitStageHouse), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1497 (12 Dec), choosing the reel
+A row of the drowned cinema's seats now shows what is on the screen, the reel asked for and how many of the sixteen films the colony has seen, and has a Choose the next reel button (the films not yet seen are marked). The next diver who follows a reel millipede up to the projection room that dive threads the film the colony asked for, an old favourite or a new one.
+Files: Source/PitCinema.cs (CompPitCinemaScreen), Source/PitMapMemory.cs (reelWanted), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1496 (12 Dec), a taste from the ladle
+By day a ladle shoveler in the drowned kitchen that comes near a diver, once a dive each, paddles out of the great pots and holds up its full bill for a taste, one of eight (old brown stock, custard too hot, gravy with the sea under it...): a little food and cooking practice (OS_PitThought_TasteFromTheLadle, +3). A good cook knows what the pot wants, and the first time in a dive the whole kitchen's smell comes right for everyone (OS_PitThought_PotPutRight, +2).
+Files: Source/PitKitchen.cs (Shovelers, Tastes), Source/PitMapMemory.cs (ladleTasted, potPutRight), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1495 (12 Dec), the loaves that never stop rising
+An oven a diver has opened in the drowned bakery goes on rising with its door open: an hour later the dough heaves out over the hearth, and every hour after for the rest of the dive, shoving everything within reach three cells back, hunters too (stunned), only the great ones holding their place (OS_PitThought_PushedByDough, +1). It stops once the baker has shut the ovens.
+Files: Source/PitBakery.cs (Rising, Spill), Source/PitMapMemory.cs (ovenRising), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1494 (12 Dec), deckchairs, twopence
+By day a diver who stands about among the folding chairs round the drowned park's bandstand is hired a deckchair by an attendant nobody sees, once a dive: a sit facing the band, a little rest, a ticket in their pocket (OS_PitDeckchairTicket; OS_PitThought_Deckchair, +2), and the tune Deckchairs, Twopence if the colony has not heard it. Also fixed: The Last Tune could be had by request, sheet music or the euphonium and counted towards the finale; now only the other fifteen can, the finale comes when those fifteen are heard, and it adds The Last Tune itself.
+Files: Source/PitBandstand.cs (Deckchairs, Playable, Known), Source/PitMapMemory.cs (deckNear, deckchairFor), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_RinkPark.py, Textures/OpenSeas/Cesspit/PitDeckchairTicket.png.
+
+### Round 1493 (12 Dec), skates at home
+A pair of rink skates brought home can be laced up: the colonist goes round and round the room holding on to the furniture (OS_PitThought_SkatedAtHome, +2, or +4 skating under the rink's little mirrorball in the same room), once a day each; the skates are kept. Two stale stage labels of the roller race that still said crab now say stoat.
+Files: Source/PitRink.cs (CompUseEffect_PitRinkSkates), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1492 (12 Dec), the puppet's strings
+At night a puppet chameleon that comes up behind a diver begins to copy them, a step behind, once a dive each. If the diver turns round and catches it, it freezes like a toy caught moving (OS_PitThought_Puppet, +2); if they never turn round, after an hour it is lifted off them and walks away, and they feel something was a step behind (-1).
+Files: Source/PitToyshop.cs (Puppet), Source/PitMapMemory.cs (puppetOn, puppetSince, puppeted), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1491 (12 Dec), the claw machine
+At the start of a toyshop dive a claw machine (OS_PitFeature_ClawMachine) stands by a wall near the fortune machine. A diver with a coin can have up to three goes a dive; mostly the claw drops what it picked up, but now and then down the chute comes a toy from a stratum above that was not in the case: a rattle box, a goldfish in a bag, a snow globe, fair tickets or a lollipop (OS_PitThought_ClawMachine, won +3, or three goes and nothing -1).
+Files: Source/PitToyshop.cs (ClawMachine, Spend), Source/PitMapMemory.cs (clawPlaced, clawNear, clawGoes, clawWon), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Toyshop.py, Textures/OpenSeas/Cesspit/Features/ClawMachine/.
+
+### Round 1490 (12 Dec), the school photograph
+At ten, on a dive when the register was called, the whole school sits for its photograph in the playground with the divers, before a camera with nobody under its cloth. The first time the framed photograph comes home (OS_PitSchoolPhoto); new divers appear in it on later dives, its inspect pane names everyone, the dead and gone marked, and every evening it gives its room a small thought (OS_PitThought_SchoolPhoto, three stages).
+Files: Source/PitSchool.cs (Building_PitSchoolPhoto, Photograph), Source/PitLog.cs (schoolPhoto, photoIds, photoNames), Source/PitMapMemory.cs (photoDay), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_School.py, Textures/OpenSeas/Cesspit/PitSchoolPhoto.png.
+
+### Round 1489 (12 Dec), the truant
+When the register is called at nine one name is never answered, the truant clownfish's, and it is marked absent. It only comes in at night; the first diver who finds one later that dive has it marked present, late: the colony gets a gold star (which can bring the school report home) and the finder has found the truant (OS_PitThought_FoundTheTruant, +3, two days).
+Files: Source/PitSchool.cs (Truant), Source/PitMapMemory.cs (truantAbsent, truantFound), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1488 (12 Dec), a pair when they're low
+When a colonist on the sock drawer's map has a minor break, now and then someone awake takes a pair from the drawer and brings it to them; they put the socks on and the break passes, at most once a day a drawer (OS_PitThought_SocksWhenLow, +3; the giver +2).
+Files: Source/PitLaunderette.cs (Building_PitSockDrawer: Comfort, Minor, lastComfort), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1487 (12 Dec), tumbled by the tumble sea snake
+A hunting tumble sea snake that reaches a standing diver does not bite: it wraps them and rolls them across the lino like washing in a dryer and lets go five to nine cells away. The diver is stunned, dizzy and sick for a while (OS_PitTumbled) and tumbled (OS_PitThought_Tumbled, -3); a diver still dizzy is not tumbled again.
+Files: Source/PitLaunderette.cs (Tumble, Landing), Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1486 (12 Dec), changing huts and the striped costume
 Each pool at the drowned lido now has a striped changing hut beside it (OS_PitFeature_ChangingHut). A diver who comes by one, once a dive, bangs about inside and comes out in a striped bathing costume (OS_PitBathingCostume, on a layer of its own over the pit suit; OS_PitThought_ChangingHut, +2), which earns a point more from the judges. Going up out of the lido the costumes come off and are folded into their packs to keep. Also fixed: two ThoughtDefs were both named OS_PitThought_Encore; the menagerie parade's is now OS_PitThought_ParadeEncore.
