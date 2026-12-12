@@ -144,7 +144,11 @@ namespace OpenSeas
                 {
                     for (int o = 1; o <= 3; o++) Put(p, F(trade == 1 ? "ShopCounter" : "PubBar"), X(o), Z(4));
                     if (trade == 2) { Most(p, F("BentwoodChair"), X(4), Z(2), 0.8f); Most(p, F("BentwoodChair"), X(6), Z(3), 0.8f); }
-                    else Most(p, F("Aspidistra"), X(6), Z(1), 0.6f);
+                    else
+                    {
+                        Most(p, F("Aspidistra"), X(6), Z(1), 0.6f);
+                        for (int o = 1; o <= 3; o++) Most(p, F("PantryShelf"), X(o), Z(5), 0.85f);       // (round 128) the shelves behind the counter
+                    }
                 }
                 Put(p, F("KitchenRange"), X(1), Z(8));
                 Put(p, F("KitchenTable"), X(3), Z(8));
