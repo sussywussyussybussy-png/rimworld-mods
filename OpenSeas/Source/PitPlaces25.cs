@@ -93,10 +93,9 @@ namespace OpenSeas
             for (int x = mx - 6; x <= mx + 6; x += 3) Most(p, sacks, x, yd.maxZ - 1, 0.7f);
             Gap(p, new IntVec3(b.minX, 0, yd.CenterCell.z), false, 5);
 
-            // ---- the street
-            for (int z = b.minZ - 12; z < b.minZ; z++)
-                for (int x = b.minX - 6; x <= b.maxX + 6; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
-            for (int x = b.minX - 2; x <= b.maxX + 2; x += 14) Most(p, lamp, x, b.minZ - 11, 0.9f);
+            // ---- the street (round 71): the bakery stands in its town, the high street past the shop door, the terraces
+            // round about, the back lane past the yard
+            T_Around(p, new List<CellRect> { b });
 
             ClearDoors(p);
             p.Rim(4f);

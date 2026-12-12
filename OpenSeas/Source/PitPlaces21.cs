@@ -118,10 +118,9 @@ namespace OpenSeas
             Islands(Span(mx + 6, dollsRoom.minZ + 7, dollsRoom.maxX - 4, dollsRoom.maxZ - 4));
             Aisles(back, 6, 0.85f);
 
-            // ---- the street outside
-            for (int z = zs[0] - 12; z < zs[0]; z++)
-                for (int x = xs[0] - 8; x <= xs[3] + 8; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
-            for (int x = xs[0] - 4; x <= xs[3] + 4; x += 14) Most(p, lamp, x, zs[0] - 11, 0.9f);
+            // ---- the street outside (round 71): the toyshop stands in its town, the high street past its windows, the
+            // terraces round about
+            T_Around(p, new List<CellRect> { b });
 
             ClearDoors(p);
             p.Rim(4f);
