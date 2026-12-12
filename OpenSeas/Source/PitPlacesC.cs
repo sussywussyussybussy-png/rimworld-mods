@@ -431,6 +431,9 @@ namespace OpenSeas
                 // a sorting table in the cross aisle of some rooms, a pledge or two set down on it to be shelved
                 if (r.Width > 12 && r.Height > 12 && Chance(0.5f)) Most(p, F("PawnSortingTable"), mid, r.CenterCell.z, 1f);
             }
+            // (round 101) the pawnshop stands in its town: its own street and the shops across it kept, and round the rest the
+            // back lanes and terraces of the streets behind
+            T_Around(p, new List<CellRect> { b, Span(Mathf.Max(1, b.minX - 14), Mathf.Max(1, b.minZ - 30), Mathf.Min(p.W - 2, b.maxX + 14), b.minZ - 1) });
             ClearDoors(p);
             for (int x = br.minX + 1; x <= br.maxX - 1; x += 2) Most(p, F("BrokersShelf"), x, br.maxZ - 1, 0.95f);
             for (int z = br.minZ + 3; z <= br.maxZ - 2; z += 2) Most(p, F("BrokersShelf"), br.maxX - 1, z, 0.9f);
