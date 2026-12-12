@@ -20716,6 +20716,17 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <!-- round 1493: skates at home (PitRink, CompUseEffect_PitRinkSkates) -->
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Lace up the rink skates and go round</useLabel>
+        <useDuration>900</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitRinkSkates</compClass>
+      </li>
+    </comps>
   </ThingDef>
   <ThoughtDef>
     <defName>OS_PitThought_LacedUp</defName>
@@ -20865,12 +20876,12 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>beaten by a crab</label>
+        <label>beaten by a stoat</label>
         <description>I raced a stoat a lap of a drowned roller rink and it beat me by a whisker, fair and square. Then it did a little dance. I would have danced too.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
       <li>
-        <label>beat a crab</label>
+        <label>beat a stoat</label>
         <description>I raced a stoat a lap of a drowned roller rink, leaning into the turns, and I won, just, and somebody pinned a badge on me. Nobody else has beaten a stoat.</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>

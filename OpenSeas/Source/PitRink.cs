@@ -55,6 +55,11 @@
 //    new art): every evening at BallHour it turns by itself, and everyone awake in its room gains recreation (BallJoy)
 //    and OS_PitThought_UnderTheMirrorball (+2). From then on nothing hunts on the rink (PitRink.Closed, in PitHunt).
 //    PitLog.rinkClosed. ErrorOnce 81224189.
+//  - SKATES AT HOME (round 1493). A pair of rink skates (OS_PitRinkSkates) can be used at home, "Lace up the rink
+//    skates" (CompUseEffect_PitRinkSkates): the colonist laces up somebody else's skates and goes round and round the
+//    room holding on to the furniture. SkateJoy recreation and OS_PitThought_SkatedAtHome (+2, a day), or stage 1 (+4)
+//    if the rink's little mirrorball (OS_PitMirrorball) is in the same room. Once a day each (while the thought lasts).
+//    The skates are not used up. ErrorOnce 81237250.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -546,6 +551,56 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             string mine = "Skates from the drowned rink: " + (log != null ? log.skatesHired.Count : 0) + " of " + PitRink.Pairs.Length + "\nSongs the organ played: " + (log != null ? log.songsPlayed.Count : 0) + "\nRaces won against stoats: " + (log != null ? log.racesWon : 0) + "\nEvenings it has turned: " + nights;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A pair of rink skates, at home (round 1493): lace them up and go round the room, holding on to the furniture.
+    public class CompUseEffect_PitRinkSkates : CompUseEffect
+    {
+        public const string ThoughtName = "OS_PitThought_SkatedAtHome";
+        public const float SkateJoy = 0.25f;
+
+        static bool SkatedToday(Pawn p)
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ThoughtName);
+            return th != null && p.needs != null && p.needs.mood != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null;
+        }
+
+        static Thing BallIn(Room room, Map map)
+        {
+            if (room == null || map == null || room.PsychologicallyOutdoors) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitRink.HomeBallDef);
+            if (def == null) return null;
+            foreach (Thing t in map.listerThings.ThingsOfDef(def)) if (t.Spawned && t.GetRoom() == room) return t;
+            return null;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (SkatedToday(p)) return "Has been round in the skates already today; their ankles are still telling them about it.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                Room room = usedBy.Spawned ? usedBy.GetRoom() : null;
+                Thing ball = BallIn(room, map);
+                bool outside = room == null || room.PsychologicallyOutdoors;
+                if (usedBy.needs != null && usedBy.needs.joy != null)
+                {
+                    JoyKindDef kind = DefDatabase<JoyKindDef>.GetNamedSilentFail("Gaming_Dexterity");
+                    usedBy.needs.joy.GainJoy(SkateJoy, kind != null ? kind : JoyKindDefOf.Social);
+                }
+                PitThoughts.Give(usedBy, ThoughtName, ball != null ? 1 : 0);
+                if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, ball != null ? "*sparkle*" : "*round and round*", 4f);
+                string where = outside ? "round and round outside, wobbling on the bumps, arms out" : "round and round the room, holding on to the furniture, the wheels rumbling on the floor";
+                Messages.Message(usedBy.LabelShort + " laced up a pair of skates from the drowned roller rink, somebody else's, with the name still inked inside the tongue, and went " + where + (ball != null ? "; and the little mirrorball from the rink turned over them once, by itself, though it was not evening, and the walls filled with moving spots of light." : ", humming the organ's tune under their breath.") + " They had forgotten they could do that.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the rink skates at home: " + e, 81237250); } catch { } }
         }
     }
 }

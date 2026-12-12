@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1493: skates at home (PitRink, CompUseEffect_PitRinkSkates) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SkatedAtHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>went round in the rink skates</label>
+        <description>I laced up a pair of skates from a drowned roller rink, somebody else's, and went round and round, holding on to things. My ankles will have something to say about it tomorrow.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>skated under the mirrorball</label>
+        <description>I went round in the rink skates under the little mirrorball, and it turned for me, though it was not evening, and the walls were full of moving light. For a moment it was Saturday afternoon.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
