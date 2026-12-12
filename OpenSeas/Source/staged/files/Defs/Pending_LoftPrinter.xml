@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- the drowned pigeon loft: word home (round 1540; PitLoft.WordHome). Stage 0 for those at home, 1 for the diver. -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WordFromTheLoft</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>word from the loft</label>
+        <description>A note turned up on the windowsill, folded small, on a page torn from an old race book, in the hand of somebody who is down in the cesspit. Nobody saw what brought it. It said they were all right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>sent word home</label>
+        <description>A basket pika in the drowned pigeon loft took a note up for me, the way the birds took word home. They will know I am all right.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

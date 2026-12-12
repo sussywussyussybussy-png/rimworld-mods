@@ -113,6 +113,7 @@ namespace OpenSeas
         public bool jumboLay;                                                   // round 1424: old jumbo has lain down by his resting favourite this dive
         public bool stoopTold, stoopCoverTold;
         public bool cornRattled;
+        public bool wordSentHome;                               // round 1540: a basket pika has carried a diver's note up to the colony, this dive
         public bool dodoHomed;                                  // round 1118: the homing dodo has brought stragglers home, this dive                                // round 1117: the corn tin has been rattled at the fancier's hour, this dive                  // round 1116: the peregrine marten has stooped on a diver / been balked by cover, this dive
         public Dictionary<int, int> patting = new Dictionary<int, int>();  // round 712: diver -> looks beside old jumbo
         public List<int> patted = new List<int>();
@@ -850,6 +851,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stoopCoverTold, "osStoopCoverTold", false);
             Scribe_Values.Look(ref cornRattled, "osCornRattled", false);
             Scribe_Values.Look(ref dodoHomed, "osDodoHomed", false);
+            Scribe_Values.Look(ref wordSentHome, "osWordSentHome", false);
             Scribe_Collections.Look(ref patting, "osPatting", LookMode.Value, LookMode.Value);
             if (patting == null) patting = new Dictionary<int, int>();
             Scribe_Collections.Look(ref patted, "osPatted", LookMode.Value);

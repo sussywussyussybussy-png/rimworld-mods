@@ -33,6 +33,11 @@
 //    (packedBy), gets their pack taken in hand: it darts in and out of it, eep, eep, shifting everything, and when it has
 //    gone the pack sits as neat as a pigeon basket packed for the train, everything in its place. For a good while they
 //    carry more (OS_PitPackedBasket, CarryingCapacity x1.3, in the hediff). ErrorOnce 81237093.
+//  - Word home (round 1540, WordHome). The first time in a dive that a basket pika packs a diver's pack (wordSentHome),
+//    it takes a page torn from the race book with it too, with a line on it in the diver's hand, and goes up into the
+//    dark the way the birds went home; and at the colony, a little later, the note is found folded on a windowsill.
+//    Everyone at home gets "word from the loft" (OS_PitThought_WordFromTheLoft stage 0, +3, a day) and the diver who
+//    wrote it "sent word home" (stage 1, +2). Only if somebody is at home to read it. ErrorOnce 81237480.
 //  - The stoop (round 1116). At night the peregrine pine marten hunts the way a peregrine does, from above: a hunting
 //    one within StoopRange of a diver out in the open (no roof, nothing built within a step) may stoop, StoopOdds a
 //    look, and is on them in a moment (moved beside them, "*STOOP!*"). A diver in cover (under a roof, or against
@@ -288,7 +293,40 @@ namespace OpenSeas
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(k.DrawPos, map, "*eep! eep!*", 4f);
                 Messages.Message("A basket pika darted into " + p.LabelShort + "'s pack in the dark of the drowned pigeon loft, eep, eep, and out again, and in again, shifting everything about, and was gone. When " + p.LabelShort + " looked, the pack was as neat as a pigeon basket packed for the train, everything in its place and room to spare. For a good while they will carry more: packed for the train.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (!mem.wordSentHome)
+                {
+                    try { WordHome(p, k, map, mem); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLoft.WordHome: " + e, 81237480); } catch { } }
+                }
             }
+        }
+
+        // ---------------------------------------------------------------- word home (round 1540)
+        public const string WordDef = "OS_PitThought_WordFromTheLoft";
+
+        // what the diver had time to write on the page torn from the race book: {0} is their name
+        static readonly string[] Notes = {
+            "All well. The birds are coming home. {0}",
+            "Found the old loft. Keep the kettle on. {0}",
+            "Cold down here, but all right. Do not wait up. {0}",
+            "Thinking of you all. Back soon. {0}",
+            "The pigeons send their regards. {0}"
+        };
+
+        static void WordHome(Pawn p, Pawn pika, Map map, PitMapMemory mem)
+        {
+            var home = new List<Pawn>();
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                if (c != p && c.Spawned && c.Map != map && c.Map.IsPlayerHome) home.Add(c);
+            if (home.Count == 0) return;
+            mem.wordSentHome = true;
+            string note = string.Format(Notes[Rand.Range(0, Notes.Length)], p.LabelShort);
+            foreach (Pawn c in home) PitThoughts.Give(c, WordDef, 0);
+            PitThoughts.Give(p, WordDef, 1);
+            MoteMaker.ThrowText(pika.DrawPos, map, "*a note, folded small*", 4f);
+            var names = new List<string>();
+            foreach (Pawn c in home) names.Add(c.LabelShort);
+            Messages.Message("Before it went, the basket pika took one more thing: a page torn from the race book, which " + p.LabelShort + " had just time to write on, and it went up into the dark with it the way the birds went home. At the colony, a little later, the note was found folded small on a windowsill, in " + p.LabelShort + "'s hand: \"" + note + "\" It was passed round: " + names.ToCommaList(true) + ".", new LookTargets(home[0]), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the homing dodo (round 1118)
