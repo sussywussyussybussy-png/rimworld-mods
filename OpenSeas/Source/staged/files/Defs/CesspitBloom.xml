@@ -31,4 +31,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 213: the jelly-catcher's crock. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JellyCrock</defName>
+    <label>crock of salted jellyfish</label>
+    <description>A stoneware crock standing open on the pale silt, packed to the brim with jellyfish cut into strips and laid down in salt, the way they keep them in the coast towns where people eat them, crisp and sharp with vinegar. Its lid lies beside it with the stone that held it down. A hoop net on a long pole is stuck upright in the silt, and a jelly is still caught in the mesh. The bloom is so thick here that whoever comes only has to hold the net still. Taken apart: what is in the crock, and the net.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JellyCrock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+  </ThingDef>
 </Defs>

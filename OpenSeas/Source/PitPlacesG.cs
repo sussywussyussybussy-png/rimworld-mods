@@ -857,6 +857,22 @@ namespace OpenSeas
                 }
                 drifts++;
             }
+            // (round 213) the jelly-catchers' crocks: out on the pale silt of the arms, where the bloom drifts thickest
+            // over it, a crock of jellyfish salted down in strips with the hoop net stuck up beside it. Few, and far apart:
+            // the bloom stays open.
+            ThingDef crock = F("JellyCrock");
+            var crocks = new List<IntVec3>();
+            int wantCrocks = Rand.RangeInclusive(3, 5);
+            for (int t = 0; t < 400 && crock != null && crocks.Count < wantCrocks; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(12, p.W - 12), 0, Rand.Range(12, p.H - 12));
+                if (c.GetTerrain(p.map) != p.hi || (p.V(c) - p.MidV).magnitude < 18f || !G_Room(p, crock, c, 1)) continue;
+                bool near = false;
+                foreach (IntVec3 o in crocks) if (o.InHorDistOf(c, 30f)) near = true;
+                if (near) continue;
+                Put(p, crock, c.x, c.z);
+                crocks.Add(c);
+            }
             G_End(p, 3f);
         }
 
