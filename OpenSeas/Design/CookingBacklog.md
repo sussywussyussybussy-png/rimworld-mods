@@ -5931,7 +5931,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 87. **A lamp for the reader.** A lantern within two cells of the reading chair makes an evening's reading count half again as much, and readers stay to the end of the hour.
 88. **Reading together.** Two chairs by the guest book let two colonists read at once; doing so they talk about what is written and think better of each other.
 89. ~~**A star lost.**~~ Done in round 1499. Losing a whole star is marked too: a quiet message, the staff are a little low for a day, and winning it back within a season is remembered gladly.
-90. **Stars on the ledger.** The ledger's heading draws the same gold stars beside the reputation number, with the points still needed for the next half star.
+90. ~~**Stars on the ledger.**~~ Done in round 1514. The ledger's heading draws the same gold stars beside the reputation number, with the points still needed for the next half star.
 91. **Back in an hour.** A bar that is sold out with a cook at work on its bills shows "more coming" instead, and queueing guests wait half as long again before giving up.
 92. **The shutters.** A bar that is shut or on its day off is drawn with wooden shutters across the counter instead of only the small closed sign.
 93. **A truce on prices.** After a price war the ledger offers a truce: both bars hold their markup for five days, and if they do the lost reputation comes back.
@@ -6154,7 +6154,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 256. **The door bell.** A small bell on the door (a buildable): the host seeing a regular out rings it, and everyone seated thinks a little better of a house that sees its guests off.
 257. **A second round.** A diner who had a drink with their snack and then waits half their patience again orders another, at the same price, and is a little merrier when the plate comes (a quarter star).
 258. **Dry snacks only.** A tick on the menu to keep drinks for the plate: snacks then sell alone, for a bar short of sake.
-259. **The bowl says how full.** The snack bowl has its own text when selected (portions in reach of its bar) and is drawn empty when there are none.
+259. ~~**The bowl says how full.**~~ Done in round 1515. The snack bowl has its own text when selected (portions in reach of its bar) and is drawn empty when there are none.
 260. **Refill order.** When the bowl is down to five portions a counted bill for bar snacks is topped up at the nearest counter, as the staff meal is on standing order.
 261. **Broth as doctoring work.** The carrying becomes a proper WorkGiver on the Doctor work type, so it obeys priorities and can be forced by right-click on the patient.
 262. **Warm from the stove.** Broth carried from a pot lying within three cells of a lit stove is hot: the patient's lift lasts half as long again.

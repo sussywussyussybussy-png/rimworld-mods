@@ -657,7 +657,7 @@ What it means for the build:
 - ~~The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.~~ Done in round 705.
 - ~~The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.~~ Done in round 706.
 - ~~A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").~~ Done in round 1338.
-- Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.
+- ~~Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize.~~ Done in round 1507.
 - ~~The barker shark comes for a diver who has won something, as if they owed it.~~ Done in round 1343.
 - ~~A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.~~ Done in round 1405.
 - ~~Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.~~ Done in round 1406 (the hoopla crab is a penguin now, so berries instead of claws).
@@ -710,7 +710,7 @@ What it means for the build:
 - ~~A peanut-crab vendor's tray found in a cage: carried, peanut crabs in the pack never spoil.~~ Done in round 1422.
 - ~~The menagerie's finale (719): every cage opened in one dive, and the menagerie's last parade goes round the ring.~~ Done in round 719.
 - ~~The mermaid seen again: a diver who carries her scale back to the menagerie meets her by the cage at night, and she takes it back, and gives something else.~~ Done in round 1423.
-- The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.
+- ~~The mermaid's scale set in a ring at the jeweller's: a colonist wearing it can breathe a little longer under the water.~~ Done in round 1506.
 - ~~A new board in the boards list each time the colony finds a true one: THE MERMAID (GENUINE, REALLY).~~ Done in round 1426.
 - ~~The drum beaten at the menagerie itself calls everything that was let out back to the ring for one more go round.~~ Done in round 1425.
 - ~~A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.~~ Done in round 1427.
@@ -1199,8 +1199,8 @@ What it means for the build:
 - The eyes that do not turn: one figure's eyes never move, and it is not a figure.
 - A sealed letter home: a diver who seals a letter with a seal snail can send it to a colonist on another map, who gets a mood boost when it arrives.
 - Wax seals of the town's old families, one on each figure's card, collectable as little curios.
-- The drip jelly (still only scenery): it could drip warm wax over a diver's cold hands on the chilly layer, a small comfort thought.
-- Wax flowers: the drip jelly's drips set into little flowers on the floor that a diver can pick and take home, and they never wilt.
+- ~~The drip jelly (still only scenery): it could drip warm wax over a diver's cold hands on the chilly layer, a small comfort thought.~~ Done in round 1508.
+- ~~Wax flowers: the drip jelly's drips set into little flowers on the floor that a diver can pick and take home, and they never wilt.~~ Done in round 1508.
 - The fire station: sixteen rescues written up in the day book that nobody was ever thanked for, read at last and thanked.
 - Sliding down the brass pole: a diver who does it is somewhere else on the layer in a moment.
 - The alarm bell, which every hunter turns towards when it rings.
@@ -4550,6 +4550,62 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1515 (12 Dec), the bowl says how full
+The snack bowl knows its bar: selected, it says how many portions of bar snacks are in reach and when they run low, and with none it is drawn empty (SnackBowl_Empty). Also fixed: the bar's own inspect line counted only the first stack of snacks it found.
+Files: Source/SushiBar.cs (SnacksInReach, Building_SnackBowl), Source/staged/files/Defs/Cooking.xml, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/SnackBowl_Empty.png.
+
+### Round 1514 (12 Dec), stars on the ledger
+The bar ledger's reputation figure now has the bar's own gold stars drawn under it, the same as under its name on the map, with a caption of the points still wanted for the next half star; the reputation gauge says the same, with a faint gold tick where the next half star is won.
+Files: Source/SushiBar.cs (PointsToNextHalf, Dialog_BarLedger.RepChip, BarMap.PaintedStars), Source/BarStyle.cs.
+
+### Round 1513 (12 Dec), the docent's tour
+By day in the upturned aquarium a diver who keeps beside a calm docent for a while is taken round: a letter gives the labels on three tanks, and the docent leads them to the last and shows them the cracks in the glass, so for the rest of the dive their breath comes back twice as fast against the dry tanks (OS_PitThought_DocentsTour, +3), once a dive. The labelled thought no longer describes the curator as a ray.
+Files: Source/PitAquarium.cs (Tour, Walk), Source/PitMapMemory.cs (toured), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1512 (12 Dec), the archivist's page
+In the drowned library, once a diver has stood at an unread shelf a while, a calm archivist orangutan walks over with its armful of fallen books and holds out a book open at the right page: the shelf is read on the spot, by any diver who can read at all (OS_PitThought_ArchivistsPage, +4), once a visit. The ink squids' index no longer calls the page cockroaches lice.
+Files: Source/PitLibrary.cs (FindArchivist, Fetch), Source/PitInkMarks.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1511 (12 Dec), the brood oviraptor sits on the eggs
+By night a wild brood oviraptor walks to pit eggs lying on the egg orchard's floor and settles over them, feathered arms spread; divers who see it are touched (OS_PitThought_OviraptorBrooding, +2). Eggs it sits on hatch four times as often, and it gets up at dawn. Take the eggs out from under it and it goes for whoever has them.
+Files: Source/PitOrchard.cs (Brood, Sit, Robbed, Hatch), Source/PitMapMemory.cs (brooding, toldBrood), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1510 (12 Dec), saved seed, and the whole tray
+When the sixteenth packet comes up in the seed tray at home a letter comes, The whole tray, and everyone is glad (OS_PitThought_WholeTrayUp, +3). After that the tray keeps going only if the colony has heard the shed's advice on saving seed: every three days one of the packets comes up again, from seed dried in paper and kept in the dark, as the voice in the shed said. Without it the tray sits idle.
+Files: Source/PitGreenhouse.cs (Building_PitSeedTray.Again, SaveAdvice), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1509 (12 Dec), the lullaby pipefish's tune
+At night a diver who comes near a lullaby pipefish in the drowned nursery hears it humming the tune the cradles rock to and hums along for the rest of the dive: they rock a cradle sooner, and their lullaby, from a cradle or the rocking horse, carries further and puts more of the layer to sleep.
+Files: Source/PitNursery.cs (Tune, Lullaby), Source/PitMapMemory.cs (tuneHeard, toldTune).
+
+### Round 1508 (12 Dec), warm wax and wax flowers
+By day a diver who comes close to a drip mealybug in the drowned waxworks holds out their cold hands and the mealybugs let fall warm wax over them until both are gloved in it (OS_PitThought_WarmWaxHands, +2; a little less cold), once a dive each; the drops that missed have set on the carpet into a wax flower, which the diver picks up (OS_PitWaxFlower).
+Files: Source/PitWaxworks.cs (Drip), Source/PitMapMemory.cs (dripBy), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_NurseryWaxworks.py, Textures/OpenSeas/Cesspit/PitWaxFlower.png.
+
+### Round 1507 (12 Dec), test your strength
+Each dive a strongman's bell (OS_PitFeature_HighStriker) goes up on the drowned fairground near a carousel horse. By day, not in winter, a diver has one go a dive: strength and luck, and the bell rings (OS_PitThought_StrikerBell, +4, and fair tickets), or the puck stops at WEAKLING (-1), NOT BAD, STRONG ARM or MIGHTY.
+Files: Source/PitFair.cs (StrikerUp, Strength, Strongman, Ticket), Source/PitMapMemory.cs (strongman), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_MenagerieFair.py, Textures/OpenSeas/Cesspit/Features/HighStriker.png.
+
+### Round 1506 (12 Dec), the mermaid's ring
+The mermaid's scale can be set in silver at a smithy as a ring for the right hand (OS_PitMermaidRing): an hour more air in the cesspit, and at home whoever sleeps wearing it dreams of the mermaid, as if the scale were in the room. A scale set in a ring no longer counts for the mermaid seen again.
+Files: Source/PitMenagerie.cs (Rings), Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_MenagerieFair.py, Textures/OpenSeas/Cesspit/PitMermaidRing.png.
+
+### Round 1505 (12 Dec), a thimble to keep
+The thimble chinchilla's thimble is now a real thimble (OS_PitShopThimble) that goes straight onto the diver's finger; at home it helps a little with handwork, and on later dives the needle hornet will not start after anyone who has one.
+Files: Source/PitTailor.cs (HasThimble, Thimbled), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Tailor.py, Textures/OpenSeas/Cesspit/PitShopThimble.png.
+
+### Round 1504 (12 Dec), the Last Suit only at the end
+The Last Suit could come off the rail at an ordinary fitting or be hung up by the bolt merino, spoiling the drowned tailor's finale. Fittings and the merino now pick only from the ordinary suits, the finale comes when those are all measured and adds The Last Suit itself, and a sixteenth ordinary suit was added (a cricket blazer striped like a deckchair, for the second eleven's new wicketkeeper) so the letter's all sixteen of them is true again.
+Files: Source/PitTailor.cs (Fittable, Known).
+
+### Round 1503 (12 Dec), closed for the season
+After check-out a diver could still ring a desk bell at night and set the do-not-disturb cassowary hunting, though the letter says nothing there will hunt again. Now there is no bell: a card, CLOSED FOR THE SEASON, and the guest book with checked out beside every name, theirs too; and if the colony has lost someone, their name is further up in their own hand, checked out at last (OS_PitThought_ClosedForTheSeason, +1 or +4).
+Files: Source/PitHotel.cs (Closed), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1502 (12 Dec), through the keyhole at home
+A room key from the drowned hotel can be used at home: the colonist looks through the keyhole on the fob into one of the rooms the colony holds the key to, a little later than when it was first seen (the bath gone cold, the letter finished with their own name on the envelope, the clocks at home time), a quiet pleasure (OS_PitThought_ThroughTheKeyhole, +2), or -1 for the three rooms that look back. Once a day each; the key is kept.
+Files: Source/PitHotel.cs (HomeRooms, CompUseEffect_PitRoomKey), Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1501 (12 Dec), the bar's descriptions, second pass
 41 sushi bar items in Cooking.xml whose short descriptions still explained what they did at the bar (seat cells, six cells, a tenth more, half a star, keeps N days, prices to traders) were rewritten as flavour only, the last of the description cleanup.

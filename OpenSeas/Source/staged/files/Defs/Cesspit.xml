@@ -32566,4 +32566,283 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Saved seed (round 1510): the sixteenth packet up in the seed tray at home (PitGreenhouse.cs, Building_PitSeedTray.WholeTray). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WholeTrayUp</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the whole tray came up</label>
+        <description>Every packet out of the drowned greenhouse has come up in the seed tray now, all sixteen, green together. Somebody meant to sow those a hundred years ago. It feels like finishing a letter for someone.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- The oviraptor sits (round 1511): a brood oviraptor settles over pit eggs lying on the orchard's floor (PitOrchard.Brood). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_OviraptorBrooding</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a brood oviraptor on the eggs</label>
+        <description>I watched a brood oviraptor in the egg orchard settle down over some eggs on the floor, arms spread, very carefully, as if they were its own. They weren't. I don't think it minded.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1502: through the keyhole of a hotel room key, at home (PitHotel, CompUseEffect_PitRoomKey) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ThroughTheKeyhole</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked through the keyhole</label>
+        <description>I looked through the keyhole on the hotel key again, at home. The room was still there, a little later than before. Somebody is keeping it nice.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>looked through the keyhole, and it looked back</label>
+        <description>I looked through the keyhole on the hotel key again, at home. I knew which room it would be. I looked anyway. I don't know why I keep doing that.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 1503: closed for the season, the front desk after check-out (PitHotel.Closed) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ClosedForTheSeason</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>closed for the season</label>
+        <description>The drowned hotel is closed for the season. There is a card on the desk where the bell was, and in the guest book, beside my name, somebody has written that I checked out. That's all right, then.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>they checked out too</label>
+        <description>Their name was in the drowned hotel's guest book, in their own handwriting, and beside it, at last, somebody had written that they checked out. They were only staying. They got to go.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE ARCHIVIST'S PAGE (round 1512, PitLibrary.Fetch): an archivist orangutan hands a diver at a shelf the right book -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ArchivistsPage</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>handed the right page</label>
+        <description>An old orangutan in the drowned library put a book into my hands, already open, and waited while I read. I could not tell you what it said. I know it was the page I was looking for.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE DOCENT'S TOUR (round 1513, PitAquarium.Tour): the docent takes a diver round the tanks -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DocentsTour</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shown round the tanks</label>
+        <description>A fish took me round the aquarium. It stopped at every tank and waited for me to read the label, and at the end it showed me where the glass was cracked. I have been on worse tours.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE MERMAID'S RING (round 1506, PitMenagerie.Rings): the mermaid's scale set in silver at a smithy. Worn on the right
+       hand (no worn graphic), it carries a little more air in the cesspit (PitGear); asleep at night, its wearer dreams of her. -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitMermaidRing</defName>
+    <label>mermaid's ring</label>
+    <description>A plain silver band with a piece of the mermaid's scale set in it like a stone, cut small, green shading to pale and every colour when the hand moves. It is always cold, the way the sea is, and a little damp.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMermaidRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <MarketValue>700</MarketValue>
+      <Mass>0.05</Mass>
+      <EquipDelay>1</EquipDelay>
+      <Beauty>10</Beauty>
+    </statBases>
+    <costList>
+      <OS_PitMermaidScale>1</OS_PitMermaidScale>
+      <Silver>30</Silver>
+    </costList>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>RightHand</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>640</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <air>2500</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- TEST YOUR STRENGTH (round 1507, PitFair.StrikerUp, Strongman): the drowned fairground's strongman's bell, put up near
+       a carousel horse each dive; one go a diver a dive, by day -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HighStriker</defName>
+    <label>strongman's bell</label>
+    <description>A test-your-strength post, red with a white track up the front, painted off in levels from WEAKLING at the bottom to the brass bell at the top. The mallet leans against it where the last strong man left it. The iron puck is stuck halfway, and has been for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HighStriker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,2.4)</drawSize>
+      <drawOffset>(0,0,0.6)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StrikerBell</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the strongman's bell</label>
+        <description>I swung the mallet at the drowned fair and the puck went all the way up and rang the bell, and the sound went out over the whole sunken fairground. I've still got it in my arms.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StrikerWeakling</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>only got to WEAKLING</label>
+        <description>I had a go at the strongman's bell at the drowned fair and the puck barely got off the ground. WEAKLING, it said, in green. A cormorant laughed at me. A cormorant.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- WARM WAX (round 1508, PitWaxworks.Drip): the drip mealybugs glove a diver's cold hands in warm wax -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WarmWaxHands</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warm wax on cold hands</label>
+        <description>The drip mealybugs in the drowned waxworks let fall warm wax over my hands until they were gloved in it. It was the warmest I had been all dive. When it set I peeled it off whole, like a glove.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a wax flower, set where the drips fell (round 1508, PitWaxworks.Drip) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitWaxFlower</defName>
+    <label>wax flower</label>
+    <description>A little white flower of candle wax, no bigger than a thumbnail, set where a drip mealybug's drop fell on the carpet of the drowned waxworks. Every petal is a drip. It will never wilt, and never smell of anything, which seems a fair exchange.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWaxFlower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>1</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 1505: the thimble chinchilla's thimble, kept (PitTailor.Thimble, GiveThimble, HasThimble). Given, not made.
+       Worn on the hands on the belt layer, with nothing drawn on the pawn. A diver who wears or carries one is never
+       hunted by the needle hornet in the drowned tailor's shop. -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitShopThimble</defName>
+    <label>tailor's thimble</label>
+    <description>A hard silver-grey thimble, dimpled all over, given out of a thimble chinchilla's fur in the drowned tailor's shop. It fits one finger exactly, and nobody else's, and when it is tapped on a table it rings like a very small bell.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShopThimble</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>45</MarketValue>
+      <Mass>0.02</Mass>
+      <Beauty>1</Beauty>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <GeneralLaborSpeed>0.05</GeneralLaborSpeed>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Hands</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
 </Defs>

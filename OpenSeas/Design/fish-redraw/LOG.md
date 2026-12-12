@@ -1721,3 +1721,59 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 388: the bar's descriptions, second pass (phase 2, parallel batch 2)
 - Design round 1501. 41 sushi bar items in Cooking.xml whose short descriptions still explained what they did at the bar (seat cells, six cells, a tenth more, half a star, keeps N days, prices to traders) were rewritten as flavour only, the last of the description cleanup..
 - Files: Source/staged/files/Defs/Cooking.xml. Compiled clean.
+
+## 2026-12-12, round 389: through the keyhole at home (phase 2, parallel batch 3)
+- Design round 1502. A room key from the drowned hotel can be used at home: the colonist looks through the keyhole on the fob into one of the rooms the colony holds the key to, a little later than when it was first seen (the bath gone cold, the letter finished with their own name on the envelope, the clocks at home time), a quiet pleasure (OS_PitThought_ThroughTheKeyhole, +2), or -1 for the three rooms that look back.
+- Files: Source/PitHotel.cs (HomeRooms, CompUseEffect_PitRoomKey), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 390: closed for the season (phase 2, parallel batch 3)
+- Design round 1503. After check-out a diver could still ring a desk bell at night and set the do-not-disturb cassowary hunting, though the letter says nothing there will hunt again.
+- Files: Source/PitHotel.cs (Closed), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 391: the Last Suit only at the end (phase 2, parallel batch 3)
+- Design round 1504. The Last Suit could come off the rail at an ordinary fitting or be hung up by the bolt merino, spoiling the drowned tailor's finale.
+- Files: Source/PitTailor.cs (Fittable, Known). Compiled clean.
+
+## 2026-12-12, round 392: a thimble to keep (phase 2, parallel batch 3)
+- Design round 1505. The thimble chinchilla's thimble is now a real thimble (OS_PitShopThimble) that goes straight onto the diver's finger; at home it helps a little with handwork, and on later dives the needle hornet will not start after anyone who has one..
+- Files: Source/PitTailor.cs (HasThimble, Thimbled), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Tailor.py, Textures/OpenSeas/Cesspit/PitShopThimble.png. Compiled clean.
+
+## 2026-12-12, round 393: the mermaid's ring (phase 2, parallel batch 3)
+- Design round 1506. The mermaid's scale can be set in silver at a smithy as a ring for the right hand (OS_PitMermaidRing): an hour more air in the cesspit, and at home whoever sleeps wearing it dreams of the mermaid, as if the scale were in the room.
+- Files: Source/PitMenagerie.cs (Rings), Source/PitBottles.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_MenagerieFair.py, Textures/OpenSeas/Cesspit/PitMermaidRing.png. Compiled clean.
+
+## 2026-12-12, round 394: test your strength (phase 2, parallel batch 3)
+- Design round 1507. Each dive a strongman's bell (OS_PitFeature_HighStriker) goes up on the drowned fairground near a carousel horse.
+- Files: Source/PitFair.cs (StrikerUp, Strength, Strongman, Ticket), Source/PitMapMemory.cs (strongman), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_MenagerieFair.py, Textures/OpenSeas/Cesspit/Features/HighStriker.png. Compiled clean.
+
+## 2026-12-12, round 395: warm wax and wax flowers (phase 2, parallel batch 3)
+- Design round 1508. By day a diver who comes close to a drip mealybug in the drowned waxworks holds out their cold hands and the mealybugs let fall warm wax over them until both are gloved in it (OS_PitThought_WarmWaxHands, +2; a little less cold), once a dive each; the drops that missed have set on the carpet into a wax flower, which the diver picks up (OS_PitWaxFlower)..
+- Files: Source/PitWaxworks.cs (Drip), Source/PitMapMemory.cs (dripBy), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_NurseryWaxworks.py, Textures/OpenSeas/Cesspit/PitWaxFlower.png. Compiled clean.
+
+## 2026-12-12, round 396: the lullaby pipefish's tune (phase 2, parallel batch 3)
+- Design round 1509. At night a diver who comes near a lullaby pipefish in the drowned nursery hears it humming the tune the cradles rock to and hums along for the rest of the dive: they rock a cradle sooner, and their lullaby, from a cradle or the rocking horse, carries further and puts more of the layer to sleep..
+- Files: Source/PitNursery.cs (Tune, Lullaby), Source/PitMapMemory.cs (tuneHeard, toldTune). Compiled clean.
+
+## 2026-12-12, round 397: saved seed, and the whole tray (phase 2, parallel batch 3)
+- Design round 1510. When the sixteenth packet comes up in the seed tray at home a letter comes, The whole tray, and everyone is glad (OS_PitThought_WholeTrayUp, +3).
+- Files: Source/PitGreenhouse.cs (Building_PitSeedTray.Again, SaveAdvice), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 398: the brood oviraptor sits on the eggs (phase 2, parallel batch 3)
+- Design round 1511. By night a wild brood oviraptor walks to pit eggs lying on the egg orchard's floor and settles over them, feathered arms spread; divers who see it are touched (OS_PitThought_OviraptorBrooding, +2).
+- Files: Source/PitOrchard.cs (Brood, Sit, Robbed, Hatch), Source/PitMapMemory.cs (brooding, toldBrood), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 399: the archivist's page (phase 2, parallel batch 3)
+- Design round 1512. In the drowned library, once a diver has stood at an unread shelf a while, a calm archivist orangutan walks over with its armful of fallen books and holds out a book open at the right page: the shelf is read on the spot, by any diver who can read at all (OS_PitThought_ArchivistsPage, +4), once a visit.
+- Files: Source/PitLibrary.cs (FindArchivist, Fetch), Source/PitInkMarks.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 400: the docent's tour (phase 2, parallel batch 3)
+- Design round 1513. By day in the upturned aquarium a diver who keeps beside a calm docent for a while is taken round: a letter gives the labels on three tanks, and the docent leads them to the last and shows them the cracks in the glass, so for the rest of the dive their breath comes back twice as fast against the dry tanks (OS_PitThought_DocentsTour, +3), once a dive.
+- Files: Source/PitAquarium.cs (Tour, Walk), Source/PitMapMemory.cs (toured), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 401: stars on the ledger (phase 2, parallel batch 3)
+- Design round 1514. The bar ledger's reputation figure now has the bar's own gold stars drawn under it, the same as under its name on the map, with a caption of the points still wanted for the next half star; the reputation gauge says the same, with a faint gold tick where the next half star is won..
+- Files: Source/SushiBar.cs (PointsToNextHalf, Dialog_BarLedger.RepChip, BarMap.PaintedStars), Source/BarStyle.cs. Compiled clean.
+
+## 2026-12-12, round 402: the bowl says how full (phase 2, parallel batch 3)
+- Design round 1515. The snack bowl knows its bar: selected, it says how many portions of bar snacks are in reach and when they run low, and with none it is drawn empty (SnackBowl_Empty).
+- Files: Source/SushiBar.cs (SnacksInReach, Building_SnackBowl), Source/staged/files/Defs/Cooking.xml, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/SnackBowl_Empty.png. Compiled clean.
