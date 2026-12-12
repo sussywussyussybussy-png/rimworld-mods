@@ -94,6 +94,20 @@ namespace OpenSeas
                     {
                         TerrainDef lawn = C_Terrain("OS_PitParkLawn", p.lo);
                         int gx = x + 14, gz = (z0 + z1) / 2;
+                        if (((n + z0) & 1) == 0)
+                        {
+                            // (round 132) or the market square: cobbles from the street through to the lane, the town well in
+                            // the middle, the greengrocers' stalls in a row either side of it, a lamp post at the street end
+                            foreach (IntVec3 c in gr) { p.Clear(c); p.Floor(c, p.hi); }
+                            for (int zz = z0; zz <= z1; zz++) { p.Wall(new IntVec3(gr.minX, 0, zz)); p.Wall(new IntVec3(gr.maxX, 0, zz)); }
+                            PutBig(p, F("TownWell"), new IntVec3(gx, 0, gz));
+                            foreach (int sx in new[] { x + 3, x + 7, x + 19, x + 23 })
+                                foreach (int sz in new[] { gz - 4, gz + 4 })
+                                    if (Chance(0.85f)) PutBig(p, F("MarketStall"), new IntVec3(sx, 0, sz));
+                            Put(p, F("IronLamppost"), gx - 3, frontSouth ? z0 + 1 : z1 - 1);
+                            chapelLeft = 3;
+                            continue;
+                        }
                         foreach (IntVec3 c in gr) { p.Clear(c); p.Floor(c, lawn); }
                         foreach (IntVec3 c in gr.EdgeCells)                                   // the railings front and back, a gate in each
                         {

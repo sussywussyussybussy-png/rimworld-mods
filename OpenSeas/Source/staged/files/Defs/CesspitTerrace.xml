@@ -176,4 +176,17 @@
     <fillPercent>0.2</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarketStall</defName>
+    <label>market stall</label>
+    <description>A greengrocer's stall in the market square under its green and white awning, the trestle heaped in boxes of apples, cabbages, potatoes and oranges with the prices stuck in on cards, the hand scale hung at the corner. It was set out for market day. Nobody came to buy, and nothing in the boxes has gone off. Taken apart: the potatoes, the trestle, the awning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarketStall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,1.2)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
