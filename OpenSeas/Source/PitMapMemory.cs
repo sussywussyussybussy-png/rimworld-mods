@@ -74,6 +74,8 @@ namespace OpenSeas
         public bool toldNursery, blanketTaken, toldNursemaid, toldShy, toldMobile;
         public List<int> tuneHeard = new List<int>();                       // round 1509: divers who have picked up the lullaby pipefish's tune, this dive
         public bool toldTune;
+        public List<int> rattledFor = new List<int>();                      // round 1582: divers a rattle boxfish has rattled at, this dive
+        public bool toldRattle;
         public Dictionary<int, int> sorting = new Dictionary<int, int>();   // the sea's post office (round 690): diver -> looks at the pigeonholes
         public List<int> sortedHoles = new List<int>();                     // pigeonhole racks a letter has been taken from this dive
         public bool toldPost, postedHere;
@@ -819,6 +821,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref tuneHeard, "osTuneHeard", LookMode.Value);
             if (tuneHeard == null) tuneHeard = new List<int>();
             Scribe_Values.Look(ref toldTune, "osToldTune", false);
+            Scribe_Collections.Look(ref rattledFor, "osRattledFor", LookMode.Value);
+            if (rattledFor == null) rattledFor = new List<int>();
+            Scribe_Values.Look(ref toldRattle, "osToldRattle", false);
             Scribe_Collections.Look(ref sorting, "osSorting", LookMode.Value, LookMode.Value);
             if (sorting == null) sorting = new Dictionary<int, int>();
             Scribe_Collections.Look(ref sortedHoles, "osSortedHoles", LookMode.Value);

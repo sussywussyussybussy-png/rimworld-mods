@@ -62,6 +62,11 @@
 //    asks for a number, once a dive (numberAsked): a dance not yet on the colony's card if there is one (it goes on
 //    the card, and can bring on the last waltz), and then slow ones for RequestTicks (requestUntil), when the hunters
 //    sway and do not hunt (Slow). "asked the band for a number" (OS_PitThought_AskedTheBand, +5).
+//  - A MASKED BALL AT HOME (round 1581). The masquerade masks had no use at home. Now masks set out where a party is
+//    (anywhere in a gathering's area, on the floor or a shelf) are worn: one guest to each mask, in a fixed order
+//    (CompPitMaskedBall, a rare tick on the mask), and each of them has "a masked ball" (OS_PitThought_MaskedBall, +5)
+//    and a little more recreation (BallJoy) while the party lasts, and now and then says "who is that?". A message
+//    once a party (lordSeen). ErrorOnce 81237680.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -69,6 +74,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace OpenSeas
 {
@@ -735,6 +741,65 @@ namespace OpenSeas
         }
     }
 
+
+    // A masked ball at home (round 1581): masquerade masks set out at a party are worn, one guest to a mask, and the guests
+    // in them have "a masked ball" and a little more fun. Each mask ticks for itself; the masks and the guests are put in
+    // the same fixed order (by id) so that no guest wears two.
+    public class CompPitMaskedBall : ThingComp
+    {
+        public const float BallJoy = 0.01f;
+        int lordSeen = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref lordSeen, "osMaskedBallLord", -1);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                Thing t = parent;
+                if (!t.Spawned || t.Map.lordManager == null) return;
+                Map map = t.Map;
+                List<Lord> lords = map.lordManager.lords;
+                for (int i = 0; i < lords.Count; i++)
+                {
+                    LordJob_Joinable_Gathering g = lords[i].LordJob as LordJob_Joinable_Gathering;
+                    if (g == null) continue;
+                    IntVec3 spot = g.Spot;
+                    if (!spot.IsValid || !GatheringsUtility.InGatheringArea(t.Position, spot, map)) continue;
+                    var masks = new List<Thing>();
+                    foreach (Thing m in map.listerThings.ThingsOfDef(t.def))
+                        if (m.Spawned && GatheringsUtility.InGatheringArea(m.Position, spot, map)) masks.Add(m);
+                    masks.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
+                    var guests = new List<Pawn>();
+                    foreach (Pawn p in lords[i].ownedPawns)
+                        if (p.Spawned && !p.Dead && p.RaceProps.Humanlike && p.Awake() && GatheringsUtility.InGatheringArea(p.Position, spot, map)) guests.Add(p);
+                    guests.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
+                    int idx = masks.IndexOf(t);
+                    if (idx < 0 || idx >= guests.Count) return;
+                    Pawn guest = guests[idx];
+                    PitThoughts.Give(guest, "OS_PitThought_MaskedBall");
+                    if (guest.needs != null && guest.needs.joy != null) guest.needs.joy.GainJoy(BallJoy, JoyKindDefOf.Social);
+                    if (Rand.Chance(0.15f)) MoteMaker.ThrowText(guest.DrawPos, map, "*who is that?*", 3f);
+                    if (idx == 0 && lordSeen != lords[i].loadID)
+                    {
+                        lordSeen = lords[i].loadID;
+                        Messages.Message("There are masquerade masks from the drowned ballroom set out at the party, and " + guest.LabelShort + (masks.Count > 1 ? " and some of the others have" : " has") + " put them on. Nobody is quite sure who anybody is, and people who see each other every day are dancing as if they had only just been introduced.", new LookTargets(guest), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a masked ball at home: " + e, 81237680); }
+        }
+
+        public override string CompInspectStringExtra() { return "Set out at a party, one of the guests will wear it."; }
+    }
+
+    public class CompProperties_PitMaskedBall : CompProperties { public CompProperties_PitMaskedBall() { compClass = typeof(CompPitMaskedBall); } }
 
     // The band's gramophone, from the last waltz (round 779): of an evening it plays a dance off the colony's card.
     public class Building_PitGramophone : Building
