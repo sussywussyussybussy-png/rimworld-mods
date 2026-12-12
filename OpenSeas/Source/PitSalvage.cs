@@ -97,6 +97,10 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the observatory: brass and lenses
+            { "Telescope",      new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },
+            { "Orrery",         new[] { Y("Steel", 6, 12), Y("Gold", 1, 2) } },
+            { "ChartChest",     new[] { Y("WoodLog", 4, 8) } },
             // the theatre: the takings, the interval, the gilt, the velvet
             { "BoxOffice",      new[] { Y("Silver", 25, 70) } },
             { "IntervalBar",    new[] { Y("@alcohol", 2, 5), Y("OS_PitIntervalIce", 2, 5) } },

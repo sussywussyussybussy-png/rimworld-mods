@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 16 of the perfect cesspit: the drowned observatory's points of light in the floor, laid in their constellations
+     by StarsLayout (PitPlaces17.cs), brighter at night (PitNightShift). Art: tools/cesspit-art/art_stars.py. -->
+<Defs>
+
+  <ThingDef Name="OS_PitFloorStarBase" ParentName="OS_PitFeatureBase" Abstract="True">
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFloorStarBase">
+    <defName>OS_PitFeature_FloorStar</defName>
+    <label>point of light</label>
+    <description>A point of light set into the drowned observatory's slate floor, one of thousands, in patterns, like a night sky seen from above. It is not a lamp: there is nothing under it but more slate. By day it is faint.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FloorStar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(170,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFloorStarBase">
+    <defName>OS_PitFeature_FloorStarBright</defName>
+    <label>point of light, bright</label>
+    <description>A point of light in the drowned observatory's slate floor, burning bright now that it is night, as the stars do. All the telescopes are pointing at it, or at its neighbours.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FloorStarBright</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(200,215,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
