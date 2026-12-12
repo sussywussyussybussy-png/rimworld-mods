@@ -96,12 +96,16 @@
 //  - THE MERMAID'S RING (round 1506, Rings). Her scale set in silver at a smithy (OS_PitMermaidRing: the scale and 30
 //    silver, Crafting 6) makes a ring worn on the right hand: in the cesspit its wearer's air lasts an hour longer (PitGear
 //    air 2500), and at home, asleep at night, they dream of her ("dreamt of the mermaid", checked hourly from PitBottles).
+//  - THE KEEPER'S KEYS AT HOME (round 1583, KeysButton, Rattle). In a prison break, a colonist carrying the keeper's keys
+//    has a button to rattle them: every prisoner breaking out within KeysEarshot stops dead at the sound, drops out of
+//    the break, and waits where they stand to be taken back in. "rattled the keeper's keys" (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 using HarmonyLib;
 using System.Reflection;
 using System.Text;
@@ -503,6 +507,9 @@ namespace OpenSeas
             MethodInfo m = AccessTools.Method(typeof(PrisonBreakUtility), "InitiatePrisonBreakMtbDays");
             if (m != null) h.Patch(m, null, new HarmonyMethod(typeof(PitMenagerie), "Bars_Post"));
             else notes.Add("eel bars: the prison-break timing was not found, so eel bars do nothing");
+            MethodInfo giz = AccessTools.Method(typeof(Pawn), "GetGizmos");        // the keeper's keys at home (round 1583)
+            if (giz != null) h.Patch(giz, null, new HarmonyMethod(typeof(PitMenagerie), "KeysGizmos_Post"));
+            else notes.Add("the keeper's keys: the colonists' buttons were not found, so the keys cannot be rattled at home");
         }
 
         static ThingDef eelBar;
@@ -522,6 +529,84 @@ namespace OpenSeas
                 if (sb != null) { sb.AppendLine(); sb.Append("  Eel bars: x" + BarsFactor.ToString("0.#")); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] eel bars in a cell: " + e, 81237139); }
+        }
+
+        // ---------------------------------------------------------------- the keeper's keys at home (round 1583)
+        // In a prison break at home, a colonist carrying the keeper's keys (KeysDef, in their pack or in their hands) has a
+        // button: rattle them. Every prisoner breaking out within KeysEarshot of them stops dead at the sound, the way the
+        // menagerie's animals stopped for the keeper, and gives the break up: they are out of the break's lord, stand a
+        // moment (KeysStun), and then wait where they are to be taken back in (the game's own waiting-instead-of-escaping,
+        // which the wardens come and escort them from). "rattled the keeper's keys" (OS_PitThought_KeysRattled, +3, a day)
+        // for the one who did it, a "*jangle*", and a message. Only while somebody is breaking out. ErrorOnce 81237690-1.
+        public const float KeysEarshot = 14f;
+        public const int KeysStun = 180;
+        public const string KeysThought = "OS_PitThought_KeysRattled";
+
+        static IEnumerable<Gizmo> KeysGizmos_Post(IEnumerable<Gizmo> __result, Pawn __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            Command c = null;
+            try { c = KeysButton(__instance); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the keeper's keys' button: " + e, 81237690); }
+            if (c != null) yield return c;
+        }
+
+        static List<Pawn> Breakers(Map map, IntVec3 at, float within)
+        {
+            var list = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn q = all[i];
+                if (q.Dead || q.Downed || !q.IsPrisonerOfColony || !PrisonBreakUtility.IsPrisonBreaking(q)) continue;
+                if (within > 0f && !q.Position.InHorDistOf(at, within)) continue;
+                list.Add(q);
+            }
+            return list;
+        }
+
+        static Command KeysButton(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.Map == null || p.Downed || !p.IsColonistPlayerControlled || Find.Selector.SingleSelectedThing != p) return null;
+            if (!Carrying(p, KeysDef)) return null;
+            if (Breakers(p.Map, p.Position, 0f).Count == 0) return null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(KeysDef);
+            Pawn by = p;
+            var cmd = new Command_Action
+            {
+                defaultLabel = "Rattle the keeper's keys",
+                defaultDesc = "Take out the menagerie keeper's ring of keys and shake it, the way the keeper did at feeding time. Every prisoner breaking out within " + (int)KeysEarshot + " cells stops at the sound, gives it up, and waits where they stand to be taken back in.",
+                icon = def != null ? def.uiIcon : BaseContent.BadTex,
+                action = delegate
+                {
+                    try { Rattle(by); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] rattling the keeper's keys: " + e, 81237691); }
+                }
+            };
+            if (Breakers(p.Map, p.Position, KeysEarshot).Count == 0) cmd.Disable("Nobody breaking out is near enough to hear them (within " + (int)KeysEarshot + " cells).");
+            return cmd;
+        }
+
+        static void Rattle(Pawn by)
+        {
+            if (by == null || !by.Spawned) return;
+            Map map = by.Map;
+            List<Pawn> near = Breakers(map, by.Position, KeysEarshot);
+            if (near.Count == 0) return;
+            var names = new List<string>();
+            for (int i = 0; i < near.Count; i++)
+            {
+                Pawn q = near[i];
+                Lord l = q.GetLord();
+                if (l != null) l.Notify_PawnLost(q, PawnLostCondition.ForcedByPlayerAction, null);
+                if (q.jobs != null) q.jobs.EndCurrentJob(JobCondition.InterruptForced, true, true);
+                if (q.guest != null) { q.guest.WaitInsteadOfEscapingForDefaultTicks(); q.guest.spotToWaitInsteadOfEscaping = q.Position; }
+                if (q.stances != null && q.stances.stunner != null) q.stances.stunner.StunFor(KeysStun, by, false, false, false);
+                names.Add(q.LabelShort);
+            }
+            PitThoughts.Give(by, KeysThought);
+            MoteMaker.ThrowText(by.DrawPos, map, "*jangle, jangle*", 3.5f);
+            Messages.Message(by.LabelShort + " took out the menagerie keeper's keys and shook them, and " + names.ToCommaList(true) + (near.Count == 1 ? " stopped" : " all stopped") + " dead at the sound, the way the animals used to when it meant supper. " + (near.Count == 1 ? "They are" : "They are all") + " standing where they are now, waiting to be taken back in.", new LookTargets(near), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // THE ESCAPOLOGIST'S JOKE (round 1394). At night, a diver standing in the doorway of a cage that has been opened

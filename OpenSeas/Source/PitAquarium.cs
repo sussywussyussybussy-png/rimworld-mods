@@ -52,6 +52,10 @@
 //    the best bit: it shows them the cracks in the glass, and for the rest of the dive that diver's breath comes back
 //    twice as fast at the dry tanks (Air x2, PitMapMemory.toured). "shown round the tanks" (OS_PitThought_DocentsTour,
 //    +3, two days). Once a dive. ErrorOnce 81237341.
+//  - THE SNORER (round 1584, Snoring, Snores). At night the snorer grouper sleeps on the floor and snores. The turnkey
+//    hunts by listening at the glass for breathing, and a diver keeping still beside a sleeping snorer (SnoreCover)
+//    cannot be heard over it: the turnkey does not turn on them, and one already hunting that comes near them loses
+//    them ("hid in the snoring", +2; a message once a dive, PitMapMemory.toldSnore).
 // What it remembers is kept with the layer (PitMapMemory.fedDay, labelled, toured). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -80,11 +84,73 @@ namespace OpenSeas
             return false;
         }
 
-        // for PitHunt.Watch: this hunter will not turn on this diver (everything but the turnkey crab)
+        // for PitHunt.Watch: this hunter will not turn on this diver (everything but the turnkey, at a tank; the turnkey, beside a snorer at night)
         public static bool Refuge(Pawn d, FishPawn hunter, Map map)
         {
-            if (hunter == null || hunter.Fish == null || hunter.Fish.defName == Turnkey) return false;
+            if (hunter == null || hunter.Fish == null) return false;
+            if (hunter.Fish.defName == Turnkey) return Snoring(d, map);        // the turnkey listens; the snorer drowns them out (round 1584)
             return Sheltered(d, map);
+        }
+
+        // ---------------------------------------------------------------- the snorer (round 1584)
+        // At night the snorer grouper sleeps on the aquarium floor and snores, and the snoring fills the aisles. The turnkey
+        // dimetrodon, which a tank does not stop, goes round at night listening at the glass for anybody breathing; a diver
+        // keeping still beside a sleeping snorer (within SnoreCover) cannot be heard over it. The turnkey does not turn on them
+        // (Refuge, for PitHunt.Watch), and one already hunting that comes within Calm of them loses them and goes off
+        // (Snores). "hid in the snoring" (OS_PitThought_HidInSnoring, +2), a message once a dive (PitMapMemory.toldSnore),
+        // and the snorers snore ("*hrrrnk*") now and then. ErrorOnce 81237692.
+        public const string SnorerDef = "Fish_Pit_Snorer", SnoreThought = "OS_PitThought_HidInSnoring";
+        public const float SnoreCover = 2.5f, SnoreMote = 0.2f;
+
+        static FishPawn SnorerNear(Map map, IntVec3 at)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != SnorerDef || f.InMentalState) continue;
+                if (f.Position.InHorDistOf(at, SnoreCover)) return f;
+            }
+            return null;
+        }
+
+        // a diver beside a sleeping snorer, at night, on the aquarium
+        public static bool Snoring(Pawn d, Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (d == null || map == null || cd == null || cd.layer != map || cd.biome != Key || !PitBiomes.NightNow()) return false;
+            return SnorerNear(map, d.Position) != null;
+        }
+
+        static void Snores(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn s = all[i] as FishPawn;
+                if (s != null && !s.Dead && !s.Downed && s.Fish != null && s.Fish.defName == SnorerDef && Rand.Chance(SnoreMote))
+                    MoteMaker.ThrowText(s.DrawPos, map, Rand.Bool ? "*hrrrnk*" : "*hrrr... phew*", 2.5f);
+            }
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                FishPawn snorer = SnorerNear(map, d.Position);
+                if (snorer == null) continue;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    FishPawn f = all[i] as FishPawn;
+                    if (f == null || !f.Spawned || f.Dead || f.Fish == null || f.Fish.defName != Turnkey || !f.Position.InHorDistOf(d.Position, Calm)) continue;
+                    if (f.MentalStateDef != MentalStateDefOf.Manhunter && f.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
+                    f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                    PitThoughts.Give(d, SnoreThought);
+                    MoteMaker.ThrowText(f.DrawPos, map, "*listens*", 3f);
+                    if (!mem.toldSnore)
+                    {
+                        mem.toldSnore = true;
+                        Messages.Message("The turnkey dimetrodon came down the aisle in the dark, slowly, listening at the glass for breathing, the key in its jaws. " + d.LabelShort + " kept very still beside the snorer, which did not wake, and it snored, and the turnkey stood a long time listening to it, and went on past.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
         }
 
         static void Calming(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
@@ -101,6 +167,7 @@ namespace OpenSeas
                     if (f.MentalStateDef != MentalStateDefOf.Manhunter && f.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
                     if (f.Fish.defName == Turnkey)
                     {
+                        if (Snoring(d, map)) continue;        // the snoring hides them from it (round 1584, Snores)
                         if (!mem.toldKey)
                         {
                             mem.toldKey = true;
@@ -350,6 +417,11 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] behind the aquarium's glass: " + e, 81224016); }
             try { Inspect(map, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's inspection: " + e, 81224014); }
+            if (night)
+            {
+                try { Snores(map, ours, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the snorer's snoring: " + e, 81237692); }
+            }
             if (!night) Visit(map, ours, mem);
             if (!night && mem.toured < 0)
             {

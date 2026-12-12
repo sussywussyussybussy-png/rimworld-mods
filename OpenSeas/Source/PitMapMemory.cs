@@ -670,6 +670,7 @@ namespace OpenSeas
         public bool toldKey, toldGlass;                                     // behind the aquarium's glass (round 626)
         public int labelled = -1;                                           // the diver the curator ibis labelled (round 624; the curator ray until redesign 87)
         public int toured = -1;                                             // the diver the docent took round the tanks (round 1513)
+        public bool toldSnore;                                              // hidden from the turnkey in the snorer's snoring (round 1584)
         public int coins;                                                   // handfuls of coins taken from the wishing floor (round 618)
         public List<int> buckets = new List<int>();                         // well buckets that have let something down (round 618)
         public bool toldDark;                                               // a diver with the light-eater's eyes went unseen (round 617)
@@ -750,6 +751,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldTank, "osToldTank", false);
             Scribe_Values.Look(ref labelled, "osLabelled", -1);
             Scribe_Values.Look(ref toured, "osDocentToured", -1);
+            Scribe_Values.Look(ref toldSnore, "osToldSnore", false);
             Scribe_Values.Look(ref toldKey, "osToldKey", false);
             Scribe_Values.Look(ref toldGlass, "osToldGlass", false);
             Scribe_Values.Look(ref lostFinds, "osLostFinds", 0);
