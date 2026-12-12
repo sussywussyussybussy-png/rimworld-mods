@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 32 of the perfect cesspit: the drowned menagerie's naphtha flares, cook fire and feed barrow, laid by
+     MenagerieLayout (PitPlaces2.cs). Art: tools/cesspit-art/art_menagerie.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NaphthaFlare</defName>
+    <label>naphtha flare</label>
+    <description>A naphtha flare on its iron pole beside the drowned menagerie's cages, the burner bowl cold by day, the can of naphtha on its arm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NaphthaFlare</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NaphthaFlareLit</defName>
+    <label>naphtha flare, flaring</label>
+    <description>The menagerie's naphtha flares at night, roaring yellow on their poles round the ring of cages the way they did for the evening show, and throwing the shadows of the bars across the straw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NaphthaFlareLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,170,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CookFire</defName>
+    <label>cook fire</label>
+    <description>The showmen's cook fire between the living vans, a ring of stones, the ash still warm, a black kettle on its tripod. Something in the kettle is still hot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CookFire</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FeedBarrow</defName>
+    <label>feed barrow</label>
+    <description>The keepers' feed barrow, loaded with hay and sacks of bran for the cages and never wheeled round. Taken apart: hay.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FeedBarrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

@@ -420,8 +420,14 @@ namespace OpenSeas
                 float roll = Rand.Value;
                 if (roll < 0.2f) Put(p, bale, f.x, f.z); else if (roll < 0.32f) Put(p, trough, f.x, f.z);
             }
-            // the living vans, north
+            // the naphtha flares on their poles just outside the cages (round 32 of the perfect cesspit), flaring at night
+            for (float a = 15f; a < 360f; a += 30f) { IntVec3 c = At(p, a, R + 4f); Put(p, F("NaphthaFlare"), c.x, c.z); }
+            // the living vans, north, and the showmen's camp among them: the cook fire, benches round it, the feed barrows
             for (float a = -55f; a <= 55f; a += 11f) PutBig(p, wagon, At(p, a + Rand.Range(-2f, 2f), 56f + Rand.Range(-2f, 2f)));
+            IntVec3 camp = At(p, 0f, 48f);
+            Put(p, F("CookFire"), camp.x, camp.z);
+            for (float a = 0f; a < 360f; a += 60f) { IntVec3 c = (p.V(camp) + Vector3Utility.FromAngleFlat(a) * 3.5f).ToIntVec3(); Most(p, bench, c.x, c.z, 0.8f); }
+            foreach (float a in new[] { 40f, 140f, 220f, 320f }) { IntVec3 c = At(p, a, R + 7f); Put(p, F("FeedBarrow"), c.x, c.z); }
             // the feed store, north-west
             CellRect store = new CellRect(p.mid.x - 74, p.mid.z + 46, 22, 14);
             Walls(p, store, p.lo);
