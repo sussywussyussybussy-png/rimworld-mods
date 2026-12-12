@@ -4,7 +4,8 @@
 // bar's count of clean bills and how many it has had in a row. While the bar's last inspection was clean it keeps
 // its shine: a gold seal is drawn on it (BarMap.DrawCertificates) and it is worth six more beauty
 // (StatPart_FameScroll). A failed inspection takes the shine off until the next clean one. Three clean bills in a
-// row are worth something too: the next fine, when it comes, is halved (cleanRun, in Inspection).
+// row are worth something too: the next fine, when it comes, is halved (cleanRun, in Inspection). Four clean bills
+// inside a year with no fine between are a spotless year (round 1662): the text counts towards it, and says so.
 // C# 5.
 using System;
 using System.Collections.Generic;
@@ -58,6 +59,14 @@ namespace OpenSeas
                     sb.AppendLine(bar.cleanNow ? "The seal shines: the last inspection was clean (beauty +6)." : "The seal is dull: the last inspection found fault.");
                     sb.AppendLine(bar.cleanBills >= GiltAt ? "The frame is gilt: ten clean bills. The inspector sends word a week ahead." : "At " + GiltAt + " clean bills the frame is gilded and the inspector sends word a week ahead.");
                     sb.AppendLine(bar.cleanRun >= RunForHalf ? "Three in a row: the next fine, if there is one, is halved." : "At " + RunForHalf + " in a row the next fine is halved.");
+                    // THE SPOTLESS YEAR (round 1662, SushiBar.cs)
+                    if (bar.spotless) sb.AppendLine("A blue ribbon across the corner: a spotless year. Until the next fine, diners are more patient with the house.");
+                    else
+                    {
+                        int inYear = 0, now = Find.TickManager.TicksGame;
+                        if (bar.cleanTicks != null) for (int i = 0; i < bar.cleanTicks.Count; i++) if (bar.cleanTicks[i] >= now - GenDate.TicksPerYear) inYear++;
+                        sb.AppendLine("Clean bills inside the last year, with no fine since: " + inYear + " of " + Building_SushiBar.SpotlessBills + " for a spotless year.");
+                    }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the certificate: " + e, 81223479); }

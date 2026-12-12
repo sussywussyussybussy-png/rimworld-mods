@@ -131,6 +131,45 @@ def shutters():
     _shutters(480, 52, 428, (132, 150, 140, 255), (72, 88, 84, 255), (188, 206, 196, 255), (60, 76, 78, 255), OUTLINE).save(COOKING + 'ShuttersPit.png')
 
 
+def certribbon():
+    # round 1662, THE SPOTLESS YEAR: a blue silk ribbon tied across the top-left corner of the certificate's frame,
+    # drawn over Certificate.png (and the gilt frame) at the same size: a diagonal band with a pale stripe down it,
+    # swallowtail ends standing a little past the frame's edges, and a small silver star where it crosses the corner
+    S = 512
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    blue, dark, light, stripe = (52, 94, 168, 255), (30, 56, 110, 255), (120, 162, 222, 255), (226, 232, 244, 255)
+    import math
+    ax, ay, bx, by = 40, 226, 254, 12            # the band's centre line, end to end
+    ux, uy = bx - ax, by - ay
+    L = math.hypot(ux, uy); ux, uy = ux / L, uy / L
+    nx, ny = -uy, ux                              # across the band
+    w = 30
+    def pt(t, k): return (ax + ux * t + nx * k, ay + uy * t + ny * k)
+    band = [pt(0, -w), pt(L, -w), pt(L, w), pt(0, w)]
+    d.polygon([pt(10, w), pt(L - 10, w), pt(L - 10, w + 8), pt(10, w + 8)], fill=(0, 0, 0, 70))      # its shadow on the frame
+    d.polygon(band, fill=blue)
+    d.polygon([pt(0, w), pt(L, w), pt(L, w - 12), pt(0, w - 12)], fill=dark)                          # the shaded fold, lower right
+    d.polygon([pt(0, -w), pt(L, -w), pt(L, -w + 9), pt(0, -w + 9)], fill=light)                      # light, upper left
+    d.polygon([pt(0, -5), pt(L, -5), pt(L, 5), pt(0, 5)], fill=stripe)                               # the pale stripe
+    # swallowtail notches cut into both ends
+    for (t0, t1) in ((0, 26), (L, L - 26)):
+        d.polygon([pt(t0, -w - 2), pt(t1, 0), pt(t0, w + 2), pt(t0 - (t1 - t0) * 0.1, w + 2), pt(t0 - (t1 - t0) * 0.1, -w - 2)], fill=(0, 0, 0, 0))
+    outline = [pt(0, -w), pt(L, -w), pt(L - 26, 0), pt(L, w), pt(0, w), pt(26, 0), pt(0, -w)]
+    d.line(outline, fill=OUTLINE, width=10, joint='curve')
+    # the star where it crosses the corner
+    cx, cy = pt(L * 0.5, 0)
+    star = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        r = 30 if i % 2 == 0 else 13
+        star.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+    d.polygon(star, fill=(222, 226, 232, 255), outline=OUTLINE)
+    d.line(star + [star[0]], fill=OUTLINE, width=7, joint='curve')
+    d.line([star[8], star[9], star[0]], fill=(255, 255, 255, 255), width=4)                          # light on the upper-left points
+    im.resize((128, 128), Image.LANCZOS).save(COOKING + 'CertificateRibbon.png')
+
+
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['mopbucketwet']:
         globals()[n]()
