@@ -36,6 +36,10 @@
 //    have been rocked in one dive, by lullaby or by fry: every cradle stops, the painted ceiling sails away, a letter,
 //    every colonist "the drowned nursery sleeps" (+3, three days), and a painted wooden boat (OS_PitToyBoat): sailed
 //    along the floor at home once a day, everyone awake within ten cells gains recreation.
+//  - THE PIPEFISH'S TUNE (round 1509, Tune). The lullaby pipefish were only scenery. Now at night a diver who comes
+//    within TuneReach of one hears it humming the tune the cradles rock to and picks it up without meaning to, for the
+//    rest of the dive (tuneHeard): they rock a cradle in TuneLooks looks, not three, and their lullaby (at a cradle or
+//    on the rocking horse) carries TuneRange cells, not twelve. A message the first time (toldTune). ErrorOnce 81237321.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -281,10 +285,11 @@ namespace OpenSeas
             {
                 try { Nightlights(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey frogfish and the light: " + e, 81224074); }
+                try { Tune(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the lullaby pipefish's tune: " + e, 81237321); }
             }
             try { Horse(map, mem, cradles, night); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the nursery's rocking horse: " + e, 81237060); }
-            int looks = maid != null ? 1 : Looks;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -315,13 +320,14 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                int looks = maid != null ? 1 : (mem.tuneHeard.Contains(p.thingIDNumber) ? TuneLooks : Looks);
                 int n;
                 mem.rocking.TryGetValue(p.thingIDNumber, out n);
                 mem.rocking[p.thingIDNumber] = ++n;
                 if (n < looks) { MoteMaker.ThrowText(cradle.DrawPos, map, "*rock, rock*", 2f); continue; }
                 mem.rocking.Remove(p.thingIDNumber);
                 mem.rocked.Add(cradle.thingIDNumber);
-                Lullaby(p, cradle, map);
+                Lullaby(p, cradle, map, mem);
             }
             PitLog log = PitLog.Get;
             if (log != null && !log.nurseryAsleep && mem.rocked.Count >= Math.Min(cradles.Count, AllCradles))
@@ -541,7 +547,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(cradles[i].DrawPos, map, night ? "*rock, rock*" : "*creak*", 3f);
                     if (night && !mem.rocked.Contains(cradles[i].thingIDNumber)) { mem.rocked.Add(cradles[i].thingIDNumber); rocked++; }
                 }
-                if (night) { Lullaby(p, horse, map); return; }
+                if (night) { Lullaby(p, horse, map, mem); return; }
                 Messages.Message(p.LabelShort + " has climbed up onto the rocking horse among the drowned nursery's cradles, far too big for it, and rocked, and every cradle in the room creaked along with it, a little, the way they do by day. At night, they say, they would all rock.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
@@ -565,6 +571,32 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("The nursery sleeps", "Every cradle in the drowned nursery has been rocked, and now they have all stopped, at once, and the lullaby pipefish have stopped humming, and there is no sound at all down there.\n\nThen the painted ducks and boats on the ceiling came loose, one by one, and sailed away up into the dark, very slowly, the ducks in a line, the boats after them, until the ceiling was bare board.\n\nIn the last cradle, under the blanket, there was something after all: a little painted wooden boat, to bring home." + (by != null ? " " + by.LabelShort + " has it." : ""), LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
         }
 
+        // THE PIPEFISH'S TUNE (round 1509): at night a diver who comes within TuneReach of a lullaby pipefish hears it
+        // humming, very low, the tune the cradles rock to, and picks it up without meaning to, for the rest of the dive
+        // (tuneHeard): a cradle rocks for them in TuneLooks looks, not Looks, and their lullaby carries TuneRange cells.
+        public const string PipefishDef = "Fish_Pit_LullabyEel";
+        public const float TuneReach = 4f, TuneRange = 18f;
+        public const int TuneLooks = 2;
+
+        static void Tune(Map map, PitMapMemory mem)
+        {
+            List<Pawn> pipes = PitLido.Alive(map, PipefishDef);
+            if (pipes.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.tuneHeard.Contains(p.thingIDNumber)) continue;
+                Pawn f = null;
+                for (int i = 0; i < pipes.Count; i++) if (pipes[i].Position.InHorDistOf(p.Position, TuneReach)) { f = pipes[i]; break; }
+                if (f == null) continue;
+                mem.tuneHeard.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(f.DrawPos, map, "*hmm, hmm-hmm*", 2.5f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*hums along*", 3f);
+                if (mem.toldTune) continue;
+                mem.toldTune = true;
+                Messages.Message(p.LabelShort + " has come close by a lullaby pipefish in the drowned nursery, upright in the dark between the cradles, and heard it humming, very low, the tune the cradles rock to, and has picked it up without meaning to. With the tune in their head, a cradle will rock for " + p.LabelShort + " sooner, and their lullaby will carry further, for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
         public const string BlanketDef = "OS_PitDrownedBlanket";
         public const float BlanketChance = 0.25f;
@@ -578,13 +610,15 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has lifted the faded blanket out of one of the drowned nursery's cradles. It is soft, still, after everything, and warm, which it should not be. The cradle stopped rocking.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        static void Lullaby(Pawn p, Thing cradle, Map map)
+        static void Lullaby(Pawn p, Thing cradle, Map map, PitMapMemory mem)
         {
             int slept = 0; bool bogey = false;
+            bool tune = mem != null && mem.tuneHeard.Contains(p.thingIDNumber);
+            float range = tune ? TuneRange : LullabyRange;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
-                if (f == null || f.Dead || f.stances == null || f.stances.stunner == null || !f.Position.InHorDistOf(cradle.Position, LullabyRange)) continue;
+                if (f == null || f.Dead || f.stances == null || f.stances.stunner == null || !f.Position.InHorDistOf(cradle.Position, range)) continue;
                 f.stances.stunner.StunFor(Asleep, null, false, false, false);
                 if (f.Fish != null && f.Fish.defName == "Fish_Pit_BogeyShark") bogey = true;
                 slept++;
@@ -593,10 +627,10 @@ namespace OpenSeas
             MoteMaker.ThrowText(p.DrawPos, map, "*hush now*", 4f);
             if (cradle.def.defName != CradleDef)        // the rocking horse (round 1329)
             {
-                Messages.Message(p.LabelShort + " has climbed up onto the rocking horse in the drowned nursery and rocked, and every cradle in the room rocked with it, all at once, creaking together like a ship, and " + p.LabelShort + " found themselves singing the lullaby. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " has climbed up onto the rocking horse in the drowned nursery and rocked, and every cradle in the room rocked with it, all at once, creaking together like a ship, and " + p.LabelShort + " found themselves singing the lullaby. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour." + (tune ? " They had the pipefish's tune exactly, and it carried a long way." : "")), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
-            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour." + (tune ? " They had the pipefish's tune exactly, and it carried a long way." : "")), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 }

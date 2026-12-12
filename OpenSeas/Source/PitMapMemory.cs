@@ -66,6 +66,8 @@ namespace OpenSeas
         public Dictionary<int, int> rocking = new Dictionary<int, int>();   // the drowned nursery (round 680): diver -> looks at a cradle
         public List<int> rocked = new List<int>();                          // cradles rocked this dive
         public bool toldNursery, blanketTaken, toldNursemaid, toldShy, toldMobile;
+        public List<int> tuneHeard = new List<int>();                       // round 1509: divers who have picked up the lullaby pipefish's tune, this dive
+        public bool toldTune;
         public Dictionary<int, int> sorting = new Dictionary<int, int>();   // the sea's post office (round 690): diver -> looks at the pigeonholes
         public List<int> sortedHoles = new List<int>();                     // pigeonhole racks a letter has been taken from this dive
         public bool toldPost, postedHere;
@@ -274,6 +276,7 @@ namespace OpenSeas
         public List<int> crossedUsed = new List<int>();                         // round 921: cord velvet worms that have crossed a hunter's line, this dive
         public bool effigySeen;                                                 // round 948: the effigy moa has gone by, this dive
         public List<int> sealUsed = new List<int>();                            // round 947: seal hyraxes pressed to a figure's card, this dive
+        public List<int> dripBy = new List<int>();                              // round 1508: divers the drip mealybugs have warmed with wax, this dive
         public List<int> mouldUsed = new List<int>();                           // round 945: mould house martins that have set a hunter in plaster, this dive
         public bool softDone;                                                   // round 944: the waxworks has gone soft, this dive
         public int softUntil;                                                   // round 944: the figures are slumped until (tick)
@@ -753,6 +756,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldNursemaid, "osToldNursemaid", false);
             Scribe_Values.Look(ref toldShy, "osToldShy", false);
             Scribe_Values.Look(ref toldMobile, "osToldMobile", false);
+            Scribe_Collections.Look(ref tuneHeard, "osTuneHeard", LookMode.Value);
+            if (tuneHeard == null) tuneHeard = new List<int>();
+            Scribe_Values.Look(ref toldTune, "osToldTune", false);
             Scribe_Collections.Look(ref sorting, "osSorting", LookMode.Value, LookMode.Value);
             if (sorting == null) sorting = new Dictionary<int, int>();
             Scribe_Collections.Look(ref sortedHoles, "osSortedHoles", LookMode.Value);
@@ -1447,6 +1453,8 @@ namespace OpenSeas
             if (mouldUsed == null) mouldUsed = new List<int>();
             Scribe_Collections.Look(ref sealUsed, "osSealUsed", LookMode.Value);
             if (sealUsed == null) sealUsed = new List<int>();
+            Scribe_Collections.Look(ref dripBy, "osDripBy", LookMode.Value);
+            if (dripBy == null) dripBy = new List<int>();
             Scribe_Values.Look(ref effigySeen, "osEffigySeen", false);
             Scribe_Collections.Look(ref pressedBy, "osPressedBy", LookMode.Value);
             if (pressedBy == null) pressedBy = new List<int>();
