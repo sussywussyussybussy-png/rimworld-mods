@@ -23,6 +23,7 @@ namespace OpenSeas
         public bool toldTidy, warnedTrigger;
         public IntVec3 marchTo = IntVec3.Invalid;                           // the snow crabs' edge tonight
         public int marchNight = -1;
+        public int marchTold = -1;                                          // round 1656: the night the march was last told of
         public Dictionary<int, int> hatched = new Dictionary<int, int>();   // the egg orchard's hatchlings: first seen tick (round 595)
         public Dictionary<int, int> gazed = new Dictionary<int, int>();     // the upside-down sea: steps by the moon-gazers, or -1 (round 597)
         public bool toldBubbles;
@@ -714,6 +715,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref warnedTrigger, "osWarnedTrigger", false);
             Scribe_Values.Look(ref marchTo, "osMarchTo", IntVec3.Invalid);
             Scribe_Values.Look(ref marchNight, "osMarchNight", -1);
+            Scribe_Values.Look(ref marchTold, "osMarchTold", -1);
             Scribe_Collections.Look(ref hatched, "osHatched", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref grown, "osGrown", 0);
             Scribe_Collections.Look(ref gazed, "osGazed", LookMode.Value, LookMode.Value);

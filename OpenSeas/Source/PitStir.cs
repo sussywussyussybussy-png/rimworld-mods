@@ -38,7 +38,8 @@ using Verse.Sound;
 //  - Rounds 88-90: the town hall's bell rings the hour, lit windows by night in the city, a chandelier in the hall, a
 //    ripple of light across the curtains.
 //  - Round 1655: when the clockwork snail stops (PitTricks), every diving bell on the field rings at once: a ring of
-//    light from each, a few heard knocking (Peal).
+//    light from each, a few heard knocking (Peal). Round 1656: the snow crabs leave a little rime behind them as they
+//    march across the ice grotto at night (PitMarch).
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -222,6 +223,16 @@ namespace OpenSeas
                 if (info.size >= 1.5f && Rand.Chance(0.4f) && back.ShouldSpawnMotesAt(map))      // round 66: the big ones stir the silt as they pass
                     FleckMaker.ThrowDustPuffThick(back + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, Mathf.Clamp(info.size * 0.5f, 0.8f, 2f), new Color(0.45f, 0.4f, 0.32f, 0.45f));
             }
+            // round 1656: the snow crabs marching across the ice grotto at night kick up a little rime as they go
+            if (place == "Ice" && PitBiomes.NightNow())
+                foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f == null || f.Dead || f.Fish == null || f.Fish.defName != PitMarch.Crab || f.pather == null || !f.pather.Moving) continue;
+                    if (!view.Contains(f.Position) || !Rand.Chance(0.3f)) continue;
+                    Vector3 heel = f.DrawPos - f.Rotation.FacingCell.ToVector3() * 0.3f + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, Rand.Range(-0.2f, 0.2f));
+                    if (heel.ShouldSpawnMotesAt(map)) FleckMaker.ThrowDustPuffThick(heel, map, Rand.Range(0.3f, 0.5f), new Color(0.9f, 0.95f, 1f, 0.55f));
+                }
             // round 69: a creature that is bleeding leaves faint red clouds behind it in the water
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {

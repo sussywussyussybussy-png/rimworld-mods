@@ -5,6 +5,8 @@
 #    mantel clock would sound with its case full of water.
 #  - SnailHurry1 (round 1655): the same works near the end of their spring, ticking fast and a little unevenly.
 #  - SnailStop1 (round 1655): the spring running out: a last few ticks slowing, a soft whirr and a dull click.
+#  - CrabMarch1/2 (round 1656): the snow crabs marching across the ice grotto, heard close: a dry pattering of
+#    hundreds of pointed legs on ice, coming up out of nothing, passing from one side to the other, and going.
 import math, os, random, struct, wave
 
 RATE = 32000
@@ -75,7 +77,25 @@ def snail_stop(name, seed):
         l[c0 + j] += v; r[c0 + j] += v
     save(name, lowpass(l, 2200), lowpass(r, 2200))
 
+def crab_march(name, seed):
+    rnd = random.Random(seed); dur = 3.6; n = int(dur * RATE)
+    l = [0.0] * n; r = [0.0] * n
+    left_to_right = rnd.random() < 0.5
+    for _ in range(1400):                               # every leg a tiny hard click on the ice
+        t = rnd.uniform(0.0, dur - 0.02); u = t / dur
+        swell = math.sin(math.pi * u) ** 1.5
+        if rnd.random() > swell: continue
+        pan = u if left_to_right else 1 - u
+        pan = min(1.0, max(0.0, pan + rnd.uniform(-0.2, 0.2)))
+        f = rnd.uniform(3000, 5200); a = rnd.uniform(0.2, 0.6); i0 = int(t * RATE)
+        for j in range(int(0.012 * RATE)):
+            tt = j / RATE
+            v = a * (math.sin(2 * math.pi * f * tt) * 0.6 + rnd.uniform(-1, 1) * 0.4) * math.exp(-tt * 900)
+            l[i0 + j] += v * (1 - pan); r[i0 + j] += v * pan
+    save(name, lowpass(l, 3800, 1), lowpass(r, 3800, 1))
+
 if __name__ == '__main__':
     snail_tick('SnailTick1', 1655); snail_tick('SnailTick2', 1656)
     snail_hurry('SnailHurry1', 1657)
     snail_stop('SnailStop1', 1658)
+    crab_march('CrabMarch1', 1661); crab_march('CrabMarch2', 1662)
