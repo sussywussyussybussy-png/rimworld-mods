@@ -395,4 +395,23 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 74: the aquarium after hours (art_tankglassnight.py): the tank lamps on behind the glass, a fish asleep -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TankGlassLit</defName>
+    <label>tank glass, lit</label>
+    <description>A pane of the thick old glass that fronts a tank, at night, the tank's lamp on behind it and the water lit green-blue. A fish is asleep against the glass, still, with its eyes open, as fish sleep. It is watching you anyway.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TankGlassLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(120,240,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
