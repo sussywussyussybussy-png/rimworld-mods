@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- PADDLING IN THE SHALLOWS (round 1551, PitPaddle.cs): on the cesspit's own sea on a warm dry day, a colonist
+       wades out ankle deep into the crystal water by the sand and stands there a while -->
+  <JobDef>
+    <defName>OS_PitPaddle</defName>
+    <driverClass>OpenSeas.JobDriver_PitPaddle</driverClass>
+    <reportString>paddling in the crystal water.</reportString>
+    <joyDuration>2200</joyDuration>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>OS_PitPaddleJoy</defName>
+    <giverClass>OpenSeas.JoyGiver_PitPaddle</giverClass>
+    <baseChance>2</baseChance>
+    <jobDef>OS_PitPaddle</jobDef>
+    <joyKind>Meditative</joyKind>
+    <requiredCapacities>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MinnowNibble</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the minnows nibbled my toes</label>
+        <description>I stood still in the clear water long enough for the little glass fish to stop minding me. Then they came and nibbled my toes. It tickled. I tried not to laugh in case they went.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SunsuckerUnderfoot</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>trod on something warm</label>
+        <description>The sand under my foot was warm, and then it was a fish, and then it was gone in a cloud. A sunsucker, lying in the sun. I think I frightened it more than it frightened me, but not by much.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE VELVET RAYS LIE UNDER THE SILT (round 1552, PitVelvetRay.cs): stroked with the nap or against it -->
+  <ThoughtDef>
+    <defName>OS_PitThought_VelvetRayStroked</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stroked a velvet ray</label>
+        <description>It was lying under the silt like a cushion somebody had dropped. I stroked it the way the nap lay, and it let me. It was the softest thing I have touched in a long time, and it was a fish.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>rubbed a velvet ray the wrong way</label>
+        <description>I stroked a velvet ray against the nap. It shivered all over, lifted off the floor like a blanket and left. I still feel I ought to apologise.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitVelvetRayPurse</defName>
+    <label>velvet ray's purse</label>
+    <description>An empty egg case from the drowned garden, plum-dark and soft as an old glove, with a curling tendril at each corner. The velvet rays lie on them in the silt. Whoever was inside this one let themselves out long ago.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitVelvetRayPurse</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Mass>0.05</Mass>
+      <Beauty>3</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>

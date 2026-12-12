@@ -1246,6 +1246,10 @@ namespace OpenSeas
             try { escort = PitEscort.Button(__instance); }   // swim with the leatherback (PitEscort.cs, round 1255)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the swim-with-the-leatherback button: " + e, 81224479); }
             if (escort != null) mine.Add(escort);
+            Command stroke = null;
+            try { stroke = PitVelvetRay.Button(__instance); }  // stroke the velvet ray (PitVelvetRay.cs, round 1552)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stroke-the-velvet-ray button: " + e, 81237533); }
+            if (stroke != null) mine.Add(stroke);
             Command wash = null;
             try { wash = PitStingWash.Button(__instance); }  // vinegar for a jelly sting (PitStingWash.cs, round 1264)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wash-the-sting button: " + e, 81224487); }

@@ -1097,7 +1097,7 @@ namespace OpenSeas
                         FleckMaker.ThrowMicroSparks(near.DrawPos, map);
                         MoteMaker.ThrowText(near.DrawPos, map, "Zap!", new Color(0.7f, 0.9f, 1f), 2f);
                     }
-                    if ((w & Shy) != 0 && dist <= ShyRange) Flee(f, near, 12f);
+                    if ((w & Shy) != 0 && dist <= ShyRange && !PitPaddle.Calm(f, near)) Flee(f, near, 12f);     // not shy of a paddler keeping still (PitPaddle, round 1551)
                     else if ((w & Curious) != 0 && dist <= CuriousRange && dist > 2.5f && f.jobs != null && f.CurJobDef != JobDefOf.Flee)
                     {
                         IntVec3 to = CellFinder.RandomClosewalkCellNear(near.Position, map, 2);
