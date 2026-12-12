@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================ the crownfish's favour (PitCrown.cs, round 1668) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCrownSpine</defName>
+    <label>crownfish spine</label>
+    <description>One of the spines from a crownfish's crown, deep purple at the root and gold at the tip, let fall at a diver's feet in the unbottom. Nobody is sure whether it was a gift or a claim.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCrownSpine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>
