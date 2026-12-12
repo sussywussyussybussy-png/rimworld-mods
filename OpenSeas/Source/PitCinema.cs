@@ -140,14 +140,22 @@ namespace OpenSeas
                 if (p.Downed || mem.watched.Contains(p.thingIDNumber)) continue;
                 Thing s = Near(seats, p.Position, Reach);
                 if (s == null) { mem.seatNear.Remove(p.thingIDNumber); continue; }
-                if (mem.film < 0) mem.film = Pick();
+                // the screening rooms (PitCinemaScreens.cs): the film on this room's own screen; static, nothing to watch
+                Building_PitCinemaScreen scr = ScreenFor(s.Position, map);
+                int f;
+                if (scr != null)
+                {
+                    if (scr.Static) { mem.seatNear.Remove(p.thingIDNumber); if (Rand.Chance(0.3f)) MoteMaker.ThrowText(s.DrawPos, map, "*static*", 2.5f); continue; }
+                    f = scr.film;
+                }
+                else { if (mem.film < 0) mem.film = Pick(); f = mem.film; }
                 int n;
                 mem.seatNear.TryGetValue(p.thingIDNumber, out n);
                 mem.seatNear[p.thingIDNumber] = ++n;
-                if (n < SeatLooks) { MoteMaker.ThrowText(s.DrawPos, map, "*" + Title(mem.film) + "*", 3f); continue; }
+                if (n < SeatLooks) { MoteMaker.ThrowText(s.DrawPos, map, "*" + Title(f) + "*", 3f); continue; }
                 mem.seatNear.Remove(p.thingIDNumber);
                 mem.watched.Add(p.thingIDNumber);
-                Watch(p, map, mem.film);
+                Watch(p, map, f);
             }
         }
 
@@ -322,6 +330,7 @@ namespace OpenSeas
             for (int k = 0; k < 8 && f == old; k++) f = Pick();
             if (f == old) f = (old + 1) % Films.Length;
             mem.film = f;
+            Thread(map, f, divers[0]);
             mem.watched.Clear();
             mem.seatNear.Clear();
             int seated = 0;
@@ -381,6 +390,7 @@ namespace OpenSeas
                 }
                 mem.reelWanted = -1;
                 mem.film = f;
+                Thread(map, f, p);
                 mem.watched.Clear();
                 mem.seatNear.Clear();
                 PitThoughts.Give(p, "OS_PitThought_ChangedTheReel");
@@ -536,6 +546,53 @@ namespace OpenSeas
             return true;
         }
 
+        // ---------------------------------------------------------------- the screening rooms (PitCinemaScreens.cs)
+        // The screen in front of this cell: the screening room's own, on its north wall a few rows up and not further
+        // across than the room is wide (PitLayouts.Auditorium), else the nearest within ScreenReach; null on a layer
+        // without screens (an old save's cinema). The rooms' doorways are open, so the game's rooms do not tell them apart.
+        public const float ScreenReach = 16f;
+        public static Building_PitCinemaScreen ScreenFor(IntVec3 at, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PitCinemaScreen.Def);
+            if (def == null || map == null) return null;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            if (all.Count == 0) return null;
+            Building_PitCinemaScreen best = null, ahead = null; float bestD = ScreenReach * ScreenReach, aheadD = float.MaxValue;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_PitCinemaScreen s = all[i] as Building_PitCinemaScreen;
+                if (s == null) continue;
+                int dx = Math.Abs(s.Position.x - at.x), dz = s.Position.z - at.z;
+                float d = s.Position.DistanceToSquared(at);
+                if (dz >= 0 && dz <= 12 && dx <= 7 && d < aheadD) { aheadD = d; ahead = s; }
+                if (d < bestD) { bestD = d; best = s; }
+            }
+            return ahead ?? best;
+        }
+
+        // a new reel goes up on a screen of static if there is one (the nearest to whoever threaded it), and its room lights
+        static void Thread(Map map, int f, Pawn by)
+        {
+            try
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PitCinemaScreen.Def);
+                if (def == null) return;
+                Building_PitCinemaScreen pick = null; float bestD = float.MaxValue;
+                foreach (Thing t in map.listerThings.ThingsOfDef(def))
+                {
+                    Building_PitCinemaScreen s = t as Building_PitCinemaScreen;
+                    if (s == null || !s.Static) continue;
+                    float d = by != null ? s.Position.DistanceToSquared(by.Position) : 0f;
+                    if (d < bestD) { bestD = d; pick = s; }
+                }
+                if (pick == null && by != null) pick = ScreenFor(by.Position, map);
+                if (pick == null) return;
+                pick.Show(f);
+                MoteMaker.ThrowText(pick.DrawPos, map, "*" + Title(f) + "*", new Color(0.95f, 0.93f, 0.85f), 4f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] threading a reel onto a drowned cinema screen: " + e, 81240133); }
+        }
+
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
@@ -570,7 +627,9 @@ namespace OpenSeas
                 PitMapMemory mem = Mem();
                 if (mem == null) return null;
                 PitLog log = PitLog.Get;
-                string s = mem.film >= 0 && mem.film < PitCinema.Films.Length ? "On the screen: \"" + PitCinema.Title(mem.film) + "\"" : "On the screen: a flicker, waiting for somebody to sit down";
+                Building_PitCinemaScreen scr = PitCinema.ScreenFor(parent.Position, parent.Map);
+                string s = scr != null ? (scr.Static ? "On this room's screen: nothing but static" : "On this room's screen: \"" + PitCinema.Title(scr.film) + "\"")
+                    : mem.film >= 0 && mem.film < PitCinema.Films.Length ? "On the screen: \"" + PitCinema.Title(mem.film) + "\"" : "On the screen: a flicker, waiting for somebody to sit down";
                 if (mem.reelWanted >= 0 && mem.reelWanted < PitCinema.Films.Length) s += "\nAsked for on the next reel: \"" + PitCinema.Title(mem.reelWanted) + "\"";
                 s += "\nFilms seen: " + (log != null ? log.filmsSeen.Count : 0) + " of " + PitCinema.Films.Length;
                 return s;
