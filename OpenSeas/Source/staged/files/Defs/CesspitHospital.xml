@@ -95,6 +95,12 @@
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,210,140,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_WashingLine</defName>
