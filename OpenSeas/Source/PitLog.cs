@@ -33,6 +33,7 @@ namespace OpenSeas
         public List<string> pitBorn = new List<string>();                            // divers with ten marks, by name (PitHardened, round 1251)
         public List<string> yolkScarred = new List<string>();                     // creatures seen grown out of an orchard hatchling (PitOrchard, round 1280)
         public int inkRead;                                                        // lines of the ink squids' marks copied (PitInkMarks, round 1272)
+        public bool libraryCandle;                                                 // the librarian's candle end has come home (PitLibrary, round 1571)
         public bool answered;                                                      // the open eye has been found (PitEye, round 601)
         public bool ladleLeft;                                                     // the pale cook has left its ladle (PitKitchen, round 1299)
         public bool duskTold, dawnTold;                                            // the first dusk and dawn below (PitDuskDawn, round 1181)
@@ -247,6 +248,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref seen, "osPitLogSeen", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref deepest, "osPitLogDeepest", 0);
             Scribe_Values.Look(ref inkRead, "osPitLogInkRead", 0);
+            Scribe_Values.Look(ref libraryCandle, "osPitLogLibraryCandle", false);
             Scribe_Collections.Look(ref yolkScarred, "osPitLogYolkScarred", LookMode.Value);
             if (yolkScarred == null) yolkScarred = new List<string>();
             if (seen == null) seen = new Dictionary<string, int>();

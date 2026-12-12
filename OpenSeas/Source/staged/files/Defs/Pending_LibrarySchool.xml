@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1571: following the candle honeyguide to the librarian's drawer of candle ends (PitLibrary.Honeyguide) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FollowedTheHoneyguide</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>followed the honeyguide</label>
+        <description>A little olive bird chattered at me in the dark and flew off down an aisle, and came back, and went again, until I followed it. Behind the books there was a drawer of candle ends. It had the wax. That seemed to be the arrangement, and I kept my side.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1571: the librarian's candle, given the first time a honeyguide leads a diver to the drawer; not built, only given (Building_PitLibraryCandle) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLibraryCandle</defName>
+    <label>librarian's candle</label>
+    <description>A stub of yellow wax in a dented tin holder, from a drawer of them hidden behind the books of the drowned library. It was alight under all that water, and it has not burned any lower since.</description>
+    <thingClass>OpenSeas.Building_PitLibraryCandle</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLibraryCandle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>0.4</Mass>
+      <MarketValue>180</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- round 1571: reading a while by the librarian's candle, last thing at night (Building_PitLibraryCandle) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ReadAfterHours</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read after hours</label>
+        <description>I sat up and read a while by the candle from the drowned library, after the others had gone to bed. It doesn't burn down, so there was never a reason to stop, only that I was tired.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1572: a prefect caddisfly kept cave for a diver, when the headmaster marabou would have turned on them (PitSchool.Cave) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeptCave</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>someone kept cave</label>
+        <description>A caddisfly in a little blazer case hissed "cave" at me in the drowned school, just before the headmaster marabou came round the corner. A prefect. They are meant to be on the other side. I won't tell anyone.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
