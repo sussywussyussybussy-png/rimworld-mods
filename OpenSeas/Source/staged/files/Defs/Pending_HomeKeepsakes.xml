@@ -28,4 +28,27 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1626: the shelled ones' shells kept in a colonist's own bedroom (ThoughtWorker_PitShellsByBed, PitKeepsakes.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ShellsByBed</defName>
+    <workerClass>OpenSeas.ThoughtWorker_PitShellsByBed</workerClass>
+    <stages>
+      <li>
+        <label>a shell by my bed</label>
+        <description>At night it is quiet enough to hear the shell on the sill. It does not sound like the sea. It sounds like something a long way down, breathing slowly.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>shells by my bed</label>
+        <description>Two shells from the cesspit where I can see them from the pillow, each with its own small sound. I fall asleep listening for which is which.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the three shells by my bed</label>
+        <description>The nautilus, the ammonite and the long orthocone, all three, in a row by my bed. The whole bottom of the cesspit, emptied out and quiet, keeping me company.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
