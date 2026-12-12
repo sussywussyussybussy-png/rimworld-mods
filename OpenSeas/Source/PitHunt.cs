@@ -164,6 +164,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the black maw closing: " + e, 81224399); }
             try { PitTarPools.Tick(map); }        // tar pools hold on (PitTarPools.cs, round 1143)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tar pools: " + e, 81224398); }
+            try { PitBasilosaurus.Tick(map); }        // the basilosaurus takes what is stuck in the tar (PitBasilosaurus.cs, round 1597)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the basilosaurus at the tar: " + e, 81237760); }
             try { PitLightEater.Tick(map); }        // the light-eaters darken the garden (PitLightEater.cs, round 1140)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the light-eaters: " + e, 81224396); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
@@ -433,6 +435,7 @@ namespace OpenSeas
                 if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)
                 if (sight <= 0f) continue;
                 if (PitFlares.Keeps(f, map)) continue;
+                if (PitBasilosaurus.Feeding(f)) continue;  // busy with what it took from the tar (round 1597)
                 if (PitBait.Drawn(f, map)) continue;       // gone after a bait line (round 1194)     // a burning flare keeps the smaller hunters off (round 1189)
                 for (int j = 0; j < ours.Count; j++)
                 {
@@ -457,6 +460,7 @@ namespace OpenSeas
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in the chimney swifts' cloud (round 1092)
                     seen *= PitDiverLamp.Seen(d, night);                                                  // a lit lamp in the dark is seen from further (round 1193)
                     seen *= PitBlindMaw.Felt(d, f, map);                                                  // the blind maw feels for a diver's push, eyeless (round 1564)
+                    seen *= PitBasilosaurus.Struggling(d, f, map);                                        // a diver stuck in tar is felt from further off (round 1597)
                     seen *= PitWishes.Still(d, f, map);                                                   // the penny shark hunts by the jingle of pockets (round 1307)
                     seen *= PitFair.Owed(d, f);                                                           // the barker cormorant comes for winnings (round 1343)
                     seen *= PitStage.Painted(d, f);                                                       // the understudy knows its own colours (round 1353)
