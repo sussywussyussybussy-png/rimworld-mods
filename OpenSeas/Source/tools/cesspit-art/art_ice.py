@@ -2,6 +2,7 @@
 #   FrozenTent.png     (2x2, drawn at 2.6) a pyramid tent of green canvas, seen from the front: the door sleeve tied
 #                      shut, frost white along its seams, snow and ice banked round its skirt, the guys out to their
 #                      pegs, icicles from the peak where the poles cross.
+#   FrozenTentLit.png  its night twin (round 168), below.
 #   ManhaulSledge.png  (2x1, drawn at 2.6: the sledge fills the middle band of the square) a man-hauling sledge from
 #                      above: two long ash runners curled up at the front, the slatted bed, the load lashed on it
 #                      (canvas sacks, a tin box, a pair of skis), the harness traces lying slack in front of it.
@@ -56,6 +57,37 @@ for (x, l) in ((58, 9), (62, 6), (67, 10), (70, 5)):
 d.polygon(sc([(14, 104), (30, 96), (48, 104), (64, 100), (82, 106), (100, 96), (116, 104), (112, 114), (16, 114)]), fill=FROST, outline=OL, width=2 * S)
 d.line(sc([(22, 110), (106, 110)]), fill=ICE2, width=S)
 save(im, 'FrozenTent')
+
+# Round 168: its night twin, FrozenTentLit.png: dusked, and a lamp lit inside, the canvas glowing warm from within and
+# on it the shadow of somebody sitting up, head bowed, as if writing.
+lit = im.copy(); px = lit.load()
+inside = Image.new('L', im.size, 0)
+ImageDraw.Draw(inside).polygon(sc([(64, 16), (22, 101), (106, 101)]), fill=255)
+ins = inside.load()
+for y in range(lit.height):
+    for x in range(lit.width):
+        r, g, b, a = px[x, y]
+        if not a: continue
+        if ins[x, y] and (r, g, b) != OL[:3] and g < 200:
+            px[x, y] = (min(255, int(r * 0.6 + 100)), min(255, int(g * 0.6 + 70)), min(255, int(b * 0.4 + 16)), a)
+        else:
+            px[x, y] = (int(r * 0.5), int(g * 0.52), int(b * 0.66), a)
+from PIL import ImageFilter
+lamp = Image.new('RGBA', lit.size, (0, 0, 0, 0))                                       # brighter round the lamp
+ImageDraw.Draw(lamp).ellipse(sc([(36, 62), (84, 104)]), fill=(255, 236, 170, 120))
+lamp = lamp.filter(ImageFilter.GaussianBlur(9 * S))
+lit.paste(Image.alpha_composite(lit, lamp), (0, 0), inside)
+fig = Image.new('RGBA', lit.size, (0, 0, 0, 0))
+f = ImageDraw.Draw(fig)
+f.ellipse(sc([(71, 55), (80, 64)]), fill=(70, 46, 26, 190))                           # the head, bowed
+f.polygon(sc([(70, 64), (81, 64), (88, 74), (91, 97), (61, 97), (64, 76)]), fill=(70, 46, 26, 190))   # the back, hunched
+f.line(sc([(66, 74), (58, 82), (52, 84)]), fill=(70, 46, 26, 190), width=int(3 * S), joint='curve')    # an arm, writing
+fig = fig.filter(ImageFilter.GaussianBlur(1.6 * S))
+lit.paste(Image.alpha_composite(lit, fig), (0, 0), inside)
+glow = Image.new('RGBA', lit.size, (0, 0, 0, 0))
+ImageDraw.Draw(glow).ellipse(sc([(14, 60), (114, 128)]), fill=(255, 190, 110, 60))
+glow = glow.filter(ImageFilter.GaussianBlur(8 * S))
+save(Image.alpha_composite(glow, lit), 'FrozenTentLit')
 
 # ---------------------------------------------------------------- the sledge
 im, d = canvas()
