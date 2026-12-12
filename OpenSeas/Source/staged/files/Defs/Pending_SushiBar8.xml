@@ -16,4 +16,19 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE LAST OF THE MATCHA (round 1620; SushiBar.cs, LastMatcha): the guest who had the last measure in reach,
+       told so by the host. -->
+  <ThoughtDef>
+    <defName>OS_Bar_LastOfTheMatcha</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last of the matcha</label>
+        <description>The host leaned over and said it quietly: that was the last of the matcha, and it had gone to me. I cannot say why that should please me so much, but it did.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

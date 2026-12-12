@@ -2165,6 +2165,11 @@
 // before it will take a pot, and tea whisked from it is worth half a star more than tea poured ("whisked matcha").
 // And a dusting of it goes out with a raw dish as a garnish, after aged soy and before plain wasabi and soy:
 // worth three quarters of a star where the plain set is worth half.
+// THE LAST OF THE MATCHA (round 1620; LastMatcha after each measure used: the ceremony, the dusting, the tea
+// pairing; matchaLasts, saved; the ledger; OS_Bar_LastOfTheMatcha). The guest who has the very last matcha in the
+// bar's reach is told so by the host, when the host is about: a note over the host, a small good memory for the
+// guest (+2, a day), and the dusting and the pairing say so in the review. A message tells the colony there is
+// none left in reach, whether or not anybody was told. ErrorOnce 81237872.
 //
 // THE TEA SET (OS_TeaSet; TeaSetName, in Finished with the ceremony). A set of jade cups and a pot, carved at a
 // crafting spot. It is not used up. With one lying within the bar's ring, the tea ceremony is worth a star and a
@@ -2586,6 +2591,7 @@ namespace OpenSeas
         public bool holdFestival = true;
         public bool teaCeremony = true;
         public bool keepMatcha;                     // MATCHA FOR THE CEREMONY ONLY: do not dust raw dishes with it
+        public int matchaLasts;                     // THE LAST OF THE MATCHA (round 1620): times the last measure in reach went out
         public bool loyaltyCard = true;
         public int standing;                            // standing orders: keep this many of each dish that sold (0: off)
         public int standingDay = -1, lastDay = -1;      // the day they were last placed; the day lastDefs is the list of
@@ -5809,6 +5815,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
             Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
             Scribe_Values.Look(ref keepMatcha, "keepMatcha");
+            Scribe_Values.Look(ref matchaLasts, "matchaLasts");         // THE LAST OF THE MATCHA (round 1620)
             Scribe_Values.Look(ref loyaltyCard, "loyaltyCard", true);
             Scribe_Values.Look(ref standing, "standing");
             Scribe_Values.Look(ref standingDay, "standingDay", -1);
@@ -11473,6 +11480,25 @@ namespace OpenSeas
         // ---- the tea ceremony
         public const string TeaSetName = "OS_TeaSet";
         public const string MatchaName = "OS_Matcha";
+
+        // THE LAST OF THE MATCHA (round 1620): a measure of matcha has just gone to this diner. If it was the last in
+        // the bar's reach the host tells them so (a small good memory, if the host is about to say it) and the colony
+        // hears there is none left. True if the diner was told. Once each time the stock runs out: with none in
+        // reach there is nothing more to use until some is brought.
+        bool LastMatcha(Pawn diner)
+        {
+            if (!Spawned || diner == null || InReach(MatchaName) != null) return false;
+            matchaLasts++;
+            bool told = host != null && host.Spawned && host.Map == Map && !host.Dead && !host.Downed && host != diner;
+            if (told)
+            {
+                MoteMaker.ThrowText(host.DrawPos, Map, "The last of the matcha", new Color(0.7f, 0.95f, 0.6f), 4f);
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_LastOfTheMatcha");
+                if (th != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(th);
+            }
+            Messages.Message((told ? host.LabelShort + " has told " + diner.LabelShort + " that theirs was the last of the matcha at " : diner.LabelShort + " has had the last of the matcha at ") + Label + ". There is none left in reach until more is ground.", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+            return told;
+        }
         public const string SweetName = "OS_MatchaSweet";
         public const string IceName = "OS_ShavedIce";
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
@@ -11505,6 +11531,11 @@ namespace OpenSeas
             Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
             MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + (lastMatcha ? " whisks matcha" : " makes tea"), new Color(0.8f, 1f, 0.8f), 5f);
+            if (lastMatcha)
+            {
+                try { LastMatcha(guest); }          // THE LAST OF THE MATCHA (round 1620)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the matcha: " + e, 81237872); }
+            }
             Sound(lastMatcha ? "OS_Bar_Whisk" : "OS_Bar_Kettle");      // KETTLE ON
             if (forRegular)
             {
@@ -13257,6 +13288,11 @@ namespace OpenSeas
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                     stars += twoYearSet ? 1.5f : used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : limp ? 0.25f : 0.5f;
                     why += ", " + sideWords + (pickedToday ? ", picked this morning" : limp ? ", gone limp" : "");
+                    if (used.def.defName == MatchaName)
+                    {
+                        try { if (LastMatcha(diner)) why += ", the last of the matcha, as the host told them"; }      // THE LAST OF THE MATCHA (round 1620)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the matcha: " + e, 81237872); }
+                    }
                 }
                 else if (setCondiments)
                 {
@@ -13444,6 +13480,8 @@ namespace OpenSeas
                             if (!bowl.Destroyed) bowl.Destroy(DestroyMode.Vanish);
                             teaPaired = true; teaPairings++;
                             why += ", each plate with its own small cup of tea: matcha, green, and iced";
+                            try { if (LastMatcha(diner)) why += " (the matcha the last there was, as the host told them)"; }      // THE LAST OF THE MATCHA (round 1620)
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the matcha: " + e, 81237872); }
                             if (Critic.Is(diner)) { stars += 0.25f; why += " (the critic notes the care of it)"; }
                         }
                     }
@@ -16966,6 +17004,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
             if (bar.owlBottles + bar.owlTeas > 0) houseLines.Add("Bottles opened for night owls: " + bar.owlBottles + " (" + bar.owlAfterMidnight + " after midnight)" + (bar.owlTeas > 0 ? "; " + bar.owlTeas + " asked and had to take tea." : "."));
+            if (bar.matchaLasts > 0) houseLines.Add("Times the last of the matcha went out, and the guest was told: " + bar.matchaLasts + ".");      // THE LAST OF THE MATCHA (round 1620)
             if (bar.owlCorners > 0) houseLines.Add("Night owls who took the far end of the bar: " + bar.owlCorners + (bar.owlShares > 0 ? "; " + bar.owlShares + (bar.owlShares == 1 ? " bottle" : " bottles") + " shared between two of them." : "."));       // THE OWL'S CORNER (round 1619)
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
