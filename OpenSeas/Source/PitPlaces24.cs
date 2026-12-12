@@ -117,6 +117,11 @@ namespace OpenSeas
             for (int x = mx - sh - 44; x <= mx + sh + 44; x += 14) Most(p, lamp, x, l1 + 1, 0.85f);
             Put(p, mile, mx - sh - 46, l0 + 2); Put(p, mile, mx + sh + 46, l0 + 2);
 
+            // (round 84) the village stands in its country: the lane runs on out of the village both ways, and round about
+            // are the hedged fields the smith's horses came in from
+            for (int z = l0; z <= l1; z++) for (int x = 1; x < p.W - 1; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c) && c.GetEdifice(p.map) == null) p.Floor(c, p.hi); }
+            V_Around(p, new List<CellRect> { S.ExpandedBy(5), W, E, I, C, Span(mx - 80, l0 - 18, mx + 80, l0 - 3), Span(mx - sh - 30, S.maxZ + 6, mx + sh + 30, S.maxZ + 34) },
+                new List<CellRect> { Span(1, l0, p.W - 2, l1) });
             ClearDoors(p);
             p.Rim(4f);
             Unshut(p);

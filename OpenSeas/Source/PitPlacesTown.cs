@@ -103,6 +103,34 @@ namespace OpenSeas
             T_Town(p, x0, x1, sN + 1, occ.maxZ + 3, 1, pad);
         }
 
+        // (round 84) A place that stands in the country, not in bare silt: keep is the place itself, its yards and lanes.
+        // Every kept piece gets a strip of open ground round it; beyond that the land is cut into hedged fields (the
+        // dairy's R3_Farmland: meadows with their ricks, ploughland, standing corn with its scarecrow, the lanes between
+        // the hedges, every field with its gate), in four bands round the place.
+        // lanes are its paths and tracks out to the edge: kept clear of fields, but not part of the place's own bounds.
+        static void V_Around(PitPlan p, List<CellRect> keep, List<CellRect> lanes)
+        {
+            if (keep == null || keep.Count == 0) return;
+            bool[] m = R3_Mask(p);
+            CellRect occ = keep[0];
+            foreach (CellRect r in keep)
+            {
+                occ = CellRect.FromLimits(Mathf.Min(occ.minX, r.minX), Mathf.Min(occ.minZ, r.minZ), Mathf.Max(occ.maxX, r.maxX), Mathf.Max(occ.maxZ, r.maxZ));
+                foreach (IntVec3 c in r.ExpandedBy(4)) if (c.InBounds(p.map)) m[c.z * p.W + c.x] = true;
+            }
+            if (lanes != null) foreach (CellRect r in lanes) foreach (IntVec3 c in r.ExpandedBy(2)) if (c.InBounds(p.map)) m[c.z * p.W + c.x] = true;
+            int x0 = 6, x1 = p.W - 7, z0 = 6, z1 = p.H - 7;
+            int s = occ.minZ - 5, n = occ.maxZ + 5, w = occ.minX - 5, e = occ.maxX + 5;
+            if (s - z0 >= 18) R3_Farmland(p, m, Span(x0, z0, x1, s), 18, 34);
+            if (z1 - n >= 18) R3_Farmland(p, m, Span(x0, n, x1, z1), 18, 34);
+            int sz = Mathf.Max(z0, s + 1), nz = Mathf.Min(z1, n - 1);
+            if (nz - sz >= 18)
+            {
+                if (w - x0 >= 18) R3_Farmland(p, m, Span(x0, sz, w, nz), 18, 34);
+                if (x1 - e >= 18) R3_Farmland(p, m, Span(e, sz, x1, nz), 18, 34);
+            }
+        }
+
         // Streets of terraces outward from a main street's edge at zFrom, north (dir 1) or south (dir -1), as far as zTo:
         // the terrace fronting the main street, the back lane, the terrace backing onto it, the next street, and again.
         // Anything in keep is left alone. Returns how far it got.

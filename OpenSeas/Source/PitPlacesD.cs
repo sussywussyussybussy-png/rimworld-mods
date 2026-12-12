@@ -245,6 +245,11 @@ namespace OpenSeas
             Walls(p, gate, p.main);
             Gap(p, new IntVec3(gate.minX, 0, gate.CenterCell.z), false, 1);
             Put(p, F("LedgerDesk"), gate.CenterCell.x + 1, gate.maxZ - 1);
+            // (round 84) the pottery stands in its country: the lanes from the side gates, and hedged fields round about
+            Strip(p, new Vector3(works.minX, 0f, cz - 17.5f), new Vector3(1f, 0f, cz - 17.5f), 3f, p.hi);
+            Strip(p, new Vector3(works.maxX, 0f, cz - 17.5f), new Vector3(p.W - 2f, 0f, cz - 17.5f), 3f, p.hi);
+            V_Around(p, new List<CellRect> { works, Span(cx + 10, works.maxZ, cx + 70, works.maxZ + 60) },
+                new List<CellRect> { Span(cx - 3, 1, cx + 3, works.minZ), Span(1, cz - 20, works.minX, cz - 15), Span(works.maxX, cz - 20, p.W - 2, cz - 15) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -409,6 +414,9 @@ namespace OpenSeas
                 IntVec3 c = new IntVec3(Rand.Range(6, p.W - 6), 0, Rand.Range(6, p.H - 6));
                 if (!g.ExpandedBy(3).Contains(c)) Put(p, lime, c.x, c.z);
             }
+            // (round 84) the apiary stands in its country: hedged fields round the walled garden, the paths running on
+            // between them, so that the bees have something to fly to
+            V_Around(p, new List<CellRect> { g }, new List<CellRect> { Span(cx - 2, 1, cx + 2, g.minZ), Span(g.maxX, cz - 21, p.W - 1, cz - 18) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
