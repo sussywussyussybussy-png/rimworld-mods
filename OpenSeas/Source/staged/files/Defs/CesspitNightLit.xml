@@ -355,4 +355,24 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 70: the planet walk's sun at night (art_sunnight.py): lit from inside, as for the evening show -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlanetSunLit</defName>
+    <label>sun of the planet walk, lit</label>
+    <description>The sun at the head of the planet walk at night, the gilt globe lit from inside the way it was for the evening show, throwing its light down the path to the planets. It is warm to the hand now, properly warm, like a stove.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlanetSunLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.7</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(255,220,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
