@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Deckchair</defName>
+    <label>deckchair</label>
+    <description>A deckchair in a row of deckchairs facing the bandstand, its striped canvas gone soft and pale. There is a ticket for it tucked in the frame, twopence, and the date has washed off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Deckchair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MusicStand</defName>
+    <label>music stand</label>
+    <description>A folding iron music stand on the bandstand, the sheet music still clipped to it and lifting in the current, page by page, as if somebody were reading it through to the end.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MusicStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RowingBoat</defName>
+    <label>rowing boat</label>
+    <description>One of the park's rowing boats, number painted on the bow, oars shipped, drawn up where the lake used to be. Somebody's hour was up a very long time ago.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RowingBoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.2,4.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(2,4)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnMower</defName>
+    <label>lawn mower</label>
+    <description>The park keeper's push mower, its grass box full, left at the end of a stripe. The stripes are still in the grass, all the way down to it, and none after.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnMower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlowerUrn</defName>
+    <label>flower urn</label>
+    <description>A stone urn on a plinth at the corner of a bed, its geraniums gone to weed and to something else, flowers nobody planted, opening a little when the band plays.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlowerUrn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronLamppost</defName>
+    <label>lamp post</label>
+    <description>A cast-iron lamp post, its glass clean and its lamp lit, though there is no gas down here and never was. Small fish wait under it in the evenings, as if for somebody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronLamppost</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,224,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RopePost</defName>
+    <label>rope post</label>
+    <description>A brass post and a swag of red velvet rope, to keep the public back from the figures. Nobody has touched the figures. The rope has been moved, though, a little further back each time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RopePost</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HorrorsCurtain</defName>
+    <label>black curtain</label>
+    <description>A heavy velvet curtain across a doorway, and a card pinned to it: CHAMBER OF HORRORS, NOT SUITABLE FOR CHILDREN OR NERVOUS PERSONS. It sways a little, as if somebody had just gone through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HorrorsCurtain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HeadShelf</defName>
+    <label>shelf of wax heads</label>
+    <description>Shelves of wax heads waiting for their bodies, each with its glass eyes in and its hair half pinned, each with a name on a slip under it. Several of the names are of people still living. One is yours.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HeadShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaxPot</defName>
+    <label>wax pot</label>
+    <description>A great iron pot of wax on its burner, still warm, still liquid, a ladle standing in it. A skin forms on it and breaks and forms again, like breathing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaxPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,170,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EyeTray</defName>
+    <label>tray of glass eyes</label>
+    <description>A velvet-lined tray of glass eyes, sorted by colour, blue and green and brown and grey. They all look the same way, whichever way you turn the tray.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EyeTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaxBench</defName>
+    <label>modeller's bench</label>
+    <description>The modeller's bench, a half-finished head on its turntable, one eye in, the other socket waiting. The spatulas are laid out in order. The wax on them has the print of a thumb.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaxBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CellTableau</defName>
+    <label>horror tableau</label>
+    <description>A scene behind bars: a man in a prison cell with a lantern, waiting to be hanged for something everybody has forgotten. His wax face has run in the water until he looks as if he is sorry.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CellTableau</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThreeBalls</defName>
+    <label>three brass balls</label>
+    <description>The pawnbroker's sign, three brass balls hanging from a bracket over the door, gone green. They swing very slightly, out of time with each other.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThreeBalls</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PledgeShelf</defName>
+    <label>shelf of pledges</label>
+    <description>Shelves to the ceiling of things pledged and never redeemed: a fiddle, a clock, a box of buttons, a doll with a china face, each with its ticket tied on with string, each ticket made out to a name.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PledgeShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PledgedCoats</defName>
+    <label>rail of Sunday coats</label>
+    <description>A rail of Sunday coats pawned on a Monday to be fetched back on a Saturday, each with its ticket on the sleeve. These were never fetched back. They still smell faintly of church.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PledgedCoats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FiddleRack</defName>
+    <label>rack of fiddles</label>
+    <description>Fiddles and a banjo hung up by their scrolls on the wall, pledged by men who played on the piers and the boats. The strings are slack. Now and then one of them hums.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FiddleRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindowDisplay</defName>
+    <label>window display</label>
+    <description>The shop window: wedding rings and pocket watches laid out on purple velvet, every one forfeit, the price tickets turned face down. The glass is still clean on the inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindowDisplay</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PawnSafe</defName>
+    <label>pawnbroker's safe</label>
+    <description>A green iron safe, its door shut, its dial at nought. Whatever was too dear to put on the shelves is in there. It has never been opened, and it ticks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PawnSafe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrokersShelf</defName>
+    <label>the broker's shelf</label>
+    <description>A shelf of parcels in brown paper, each tied with string and with a name on it. The broker redeemed these himself, out of his own pocket, and kept them for the people who pawned them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrokersShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainGauge</defName>
+    <label>rain gauge</label>
+    <description>A copper rain gauge sunk in the turf, its funnel full to the brim with sea, its measuring glass beside it. The last reading in the book is a little under a tenth of an inch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainGauge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Anemometer</defName>
+    <label>anemometer</label>
+    <description>Three cups on a white mast, turning in the current, the counter in its box still clicking off the miles of wind. A small red vane beside it points out to sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Anemometer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Barometer</defName>
+    <label>barometer</label>
+    <description>A banjo barometer on the station wall, its needle steady between CHANGE and FAIR, the brass set-hand left where somebody last tapped the glass and set it, as if to see.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Barometer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChartChest</defName>
+    <label>chart drawers</label>
+    <description>A plan chest of shallow drawers full of weather charts, isobars drawn on them in blue pencil day after day, and one chart half pulled out with a low drawn on it that never arrived.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChartChest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ForecastDesk</defName>
+    <label>forecaster's desk</label>
+    <description>The desk with the forecast book open on it, every forecast written out in a careful hand, wind and weather and visibility, and none of them ever read out. The pen is still wet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ForecastDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(150,220,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunshineRecorder</defName>
+    <label>sunshine recorder</label>
+    <description>A glass ball on a stone pillar, that burns a line on a card when the sun is out. The card in it now is scorched in a short bright stripe, a little after noon, on a day down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunshineRecorder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StormCone</defName>
+    <label>storm cone</label>
+    <description>The signal mast, with a black canvas cone hoisted on it point down: gale expected from the south. It has been hoisted for a very long time. The gale has not come.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StormCone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WirelessSet</defName>
+    <label>wireless set</label>
+    <description>The station's wireless in its walnut cabinet, its dial lit, tuned between stations. Very faintly, if you put your ear to the cloth, there are the pips before the shipping forecast, and then nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WirelessSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MotorCar</defName>
+    <label>motor car</label>
+    <description>A motor car booked in for a service and never collected, its paint gone dull, a cardboard tag on the steering wheel with the owner's name and BRAKES, CLUTCH, SEE ME.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MotorCar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,5)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CarOnRamp</defName>
+    <label>car on the ramp</label>
+    <description>A car still up on the ramp, its wheels hanging, its sump drained into a tray underneath. The work on it is half done. The spanner is still on the nut.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CarOnRamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,5)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TyreStack</defName>
+    <label>stack of tyres</label>
+    <description>A stack of motor tyres, some new with their paper still on and some worn bald, waiting to go on cars that are never coming in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TyreStack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OilDrum</defName>
+    <label>oil drum</label>
+    <description>A forty-gallon drum of engine oil with a funnel in the bung. The oil has not mixed with the sea. It lies in the drum, black and patient, under the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OilDrum</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MechanicsBench</defName>
+    <label>mechanic's bench</label>
+    <description>The mechanic's bench, every spanner laid out in order of size on the board behind it, a vice at the end with a part still in its jaws, and a mug of tea gone cold, very cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MechanicsBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BandInstruments</defName>
+    <label>the band's instruments</label>
+    <description>The band's instruments, left on their chairs on the bandstand as if for the interval: a euphonium, a cornet, a side drum with its sticks crossed on the skin. The interval has gone on a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BandInstruments</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KeepersTools</defName>
+    <label>rack of tools</label>
+    <description>A rake, a broom, a hoe and a spade hung up on their pegs in order, a ball of twine on a nail at the end. Each one has a name burnt into the handle, and it is the same name.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KeepersTools</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaxThrone</defName>
+    <label>wax king's throne</label>
+    <description>A gilt throne at the end of the hall of kings, its red plush gone dark, a paste crown left on the seat. The king who sat on it has been taken down for mending, the card says, and will return shortly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaxThrone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JobBoard</defName>
+    <label>job board</label>
+    <description>The garage's job board, a card on a hook for every car booked in: the name, the make, what wants doing, the day it was promised for. Every card is still on its hook.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JobBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LookoutGlass</defName>
+    <label>lookout glass</label>
+    <description>The coastguard's long glass on its tripod at the lookout window, trained out to sea on a bearing written on a card beside it. Whatever it was watching for has not come in sight yet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LookoutGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Gramophone</defName>
+    <label>pledged gramophone</label>
+    <description>A gramophone with a green horn, pledged with a record still on it, its ticket tied to the crank. Wind it and it plays a dance tune at the wrong speed, slower and slower, and does not quite stop.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Gramophone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MantelClocks</defName>
+    <label>shelf of mantel clocks</label>
+    <description>A shelf of pledged mantel clocks, every one ticking and every one telling a different time, as if they had been pawned on different days and were each still waiting for theirs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MantelClocks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquareClock</defName>
+    <label>square clock</label>
+    <description>The clock on its iron pillar in the middle of the square, where people said they would meet. Both its faces say the same time, and it is not the time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquareClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+</Defs>

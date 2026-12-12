@@ -19952,6 +19952,13 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThoughtDef>
     <defName>OS_PitThought_DollsHouse</defName>
@@ -22115,7 +22122,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Bandstand</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22578,7 +22585,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_InstrumentScreen</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -23258,7 +23265,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PetrolPump</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25455,7 +25462,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PawnCounter</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25783,7 +25790,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_WaxFigure</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -36335,23 +36342,6 @@
     </graphicData>
     <fillPercent>0.2</fillPercent>
     <passability>PassThroughOnly</passability>
-  </ThingDef>
-  <ThingDef ParentName="OS_PitFeatureBase">
-    <defName>OS_PitFeature_DollsHouse</defName>
-    <label>dolls' house</label>
-    <description>A dolls' house at the back of the drowned toyshop, three storeys, a red roof, a front that opens on its hinge, and its lights on in every window, though there is nothing to make them burn.</description>
-    <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/DollsHouse</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.4,1.4)</drawSize>
-    </graphicData>
-    <fillPercent>0.5</fillPercent>
-    <comps>
-      <li Class="CompProperties_Glower">
-        <glowRadius>4</glowRadius>
-        <glowColor>(255,214,130,0)</glowColor>
-      </li>
-    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_TrainTable</defName>
