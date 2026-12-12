@@ -1034,6 +1034,13 @@
 // job) takes half as long, and while the bar is open somebody runs the mop round between plates: every two
 // hours one piece of filth in the ring is gone. That stands in for "filth builds half as fast", since the dirt
 // itself is the game's and not the bar's to slow.
+// THE BEST SEAT (round 1596; BestSeat, BestFor, SeatOpen; in the critic's seating, the queue's and the walk-ins' in
+// BarTick, and the tip in Finished). The seat nearest the host's post, across the counter from where the host works,
+// is the best in the house. A critic, or a wealthy or magnate diner, sat down at the bar goes to it instead when it
+// is free and nothing else keeps it (the corner, a held, booked or kept last seat). One seated there with the host at
+// the post tips a tenth more, "in the best seat, across from the host". A party of two sitting side by side does not
+// move for it. ErrorOnce 81237751 (seating), 81237752 (the tip).
+//
 // WET FLOOR (round 1500; wetUntil, Wet, WetFloor from Seat; Building_MopBucket). For an hour (WetFor) after the mop
 // has cleared something from the ring, the floor is wet, and the bucket stands with a yellow wet-floor sign beside it
 // (MopBucket_Wet). A diner walking in to sit down may slip on it (WetSlipChance; not at a banquet, never the patron):
@@ -9479,7 +9486,14 @@ namespace OpenSeas
             try
             {
                 Pawn critic = BanquetOn ? null : Critic.Tick(this, now);
+                int bestFirst = -1;
                 if (critic != null)
+                {
+                    try { bestFirst = BestFor(critic, -1, now); }        // THE BEST SEAT (round 1596)
+                    catch (Exception e) { bestFirst = -1; Log.ErrorOnce("[Open Seas] the best seat for the critic: " + e, 81237751); }
+                }
+                if (bestFirst >= 0) Seat(critic, bestFirst);
+                else if (critic != null)
                     for (int i = 0; i < SeatCount; i++)
                         if (SeatFree(i) && !(i == SeatCount - 1 && WhaleStoolKept) && critic.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some)) { Seat(critic, i); break; }
             }
@@ -9568,7 +9582,13 @@ namespace OpenSeas
                     if (first.CanReach(SeatCell(i), PathEndMode.OnCell, Danger.Some))
                     {
                         if (earlyIds.Remove(first.thingIDNumber)) earlySeated++;
-                        Seat(first, i);
+                        int firstAt = i;
+                        if (pairHalf == null)
+                        {
+                            try { firstAt = BestFor(first, i, now); }       // THE BEST SEAT (round 1596)
+                            catch (Exception e) { firstAt = i; Log.ErrorOnce("[Open Seas] the best seat from the queue: " + e, 81237751); }
+                        }
+                        Seat(first, firstAt);
                         if (pairHalf != null && pairAt >= 0)
                         {
                             try
@@ -9590,7 +9610,10 @@ namespace OpenSeas
                 if (!Rand.Chance(chance)) continue;
                 Pawn guest = BarMap.Of(Map).PickGuest(this, SeatCell(i));
                 if (guest == null) break;
-                Seat(guest, i);
+                int guestAt = i;
+                try { guestAt = BestFor(guest, i, now); }       // THE BEST SEAT (round 1596)
+                catch (Exception e) { guestAt = i; Log.ErrorOnce("[Open Seas] the best seat for a walk-in: " + e, 81237751); }
+                Seat(guest, guestAt);
                 try { GoldSeated(guest, now); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223491); }
                 if (missed)
@@ -9618,6 +9641,53 @@ namespace OpenSeas
                     }
                 }
             }
+        }
+
+        // THE BEST SEAT (round 1596): the seat nearest the host's post (the first of them on a tie), or -1.
+        public int BestSeat()
+        {
+            if (!Spawned) return -1;
+            IntVec3 post = InteractionCell;
+            int best = -1; float bestD = float.MaxValue;
+            for (int i = 0; i < SeatCount; i++)
+            {
+                IntVec3 c = SeatCell(i);
+                if (!c.IsValid) continue;
+                float d = c.DistanceToSquared(post);
+                if (d < bestD) { bestD = d; best = i; }
+            }
+            return best;
+        }
+
+        // Whether a new diner may be put in seat i now (the same keeps as the seating loop in BarTick).
+        bool SeatOpen(int i, int now)
+        {
+            if (i < 0 || i >= SeatCount || !SeatFree(i)) return false;
+            int last = SeatCount - 1;
+            if (heldUntil > now && i == last && !BanquetOn) return false;
+            if (i == last && !BanquetOn && !WeddingNow && HouseSeatKept) return false;
+            if (i == last && WhaleStoolKept) return false;
+            if (i == 0 && CornerOn) return false;
+            return true;
+        }
+
+        public static bool WantsBestSeat(Pawn p)
+        {
+            if (p == null) return false;
+            if (Critic.Is(p)) return true;
+            int purse = Diners.Purse(p);
+            return purse == Diners.Wealthy || purse == Diners.Magnate;
+        }
+
+        // The seat this diner takes: the best seat if they are one who wants it and it is open and in reach, else
+        // the seat they were given (seat; -1 for none, as for the critic, who then finds their own).
+        int BestFor(Pawn p, int seat, int now)
+        {
+            if (BanquetOn || !WantsBestSeat(p)) return seat;
+            int b = BestSeat();
+            if (b < 0 || b == seat || !SeatOpen(b, now) || !p.CanReach(SeatCell(b), PathEndMode.OnCell, Danger.Some)) return seat;
+            if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "Takes the best seat", new Color(1f, 0.9f, 0.65f), 3.5f);
+            return b;
         }
 
         // The gold card. Where in the queue a gold-card regular is waiting (the first of them), or -1.
@@ -14086,6 +14156,12 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cushion's second plate: " + e, 81223723); }
             try { if (rota != 0 && apprentice != null && Regulars.Is(diner) && Favours(diner) && BarProgress.RotaBoardNear(this)) { tip = Mathf.Max(tip, 0.1f) * 1.1f; why += ", having seen on the board who was serving"; } }       // ROTA ON THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rota board at the tip: " + e, 81223720); }
+            try       // THE BEST SEAT (round 1596)
+            {
+                if (!feast && !BanquetOn && HostAtPost && Diners.Purse(diner) >= Diners.Wealthy && seats.IndexOf(diner) >= 0 && seats.IndexOf(diner) == BestSeat())
+                { tip = Mathf.Max(tip, 0.1f) * 1.1f; why += ", in the best seat, across from the host"; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the best seat at the tip: " + e, 81237752); }
             if (dining != null && dining.booked) { tip = Mathf.Max(tip, 0.1f) * 1.33f; why += ", at the seat they had booked"; }
             if (dining != null && dining.wish > 0 && !feast)
             {

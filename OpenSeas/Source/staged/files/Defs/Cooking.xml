@@ -6206,13 +6206,13 @@
   </ThoughtDef>
 
   <!-- A READING CORNER (GuestBook.cs): with a chair next to the guest book, reading it is a recreation. Uses the game's own
-       classes, as the chess table does. -->
+       classes, as the chess table does. Two may read at once (READING TOGETHER, round 1595). -->
   <JobDef>
     <defName>OS_ReadGuestBookSit</defName>
     <driverClass>JobDriver_SitFacingBuilding</driverClass>
     <reportString>reading the guest book.</reportString>
     <joyDuration>2500</joyDuration>
-    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyMaxParticipants>2</joyMaxParticipants>
     <joyKind>Meditative</joyKind>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
