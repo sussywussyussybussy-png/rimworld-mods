@@ -133,7 +133,8 @@ namespace OpenSeas
             Most(p, trolley, cx - 12, con.minZ - 5, 0.7f); Most(p, trolley, cx + 15, con.minZ - 8, 0.7f);
             // the station approach going off south, lamps down both sides, and the cabmen's shelter
             for (int z = 3; z < con.minZ - 12; z++) for (int k = -4; k <= 4; k++) A_Floor(p, new IntVec3(cx + k, 0, z), Mathf.Abs(k) == 4 ? p.lo : p.hi);
-            for (int z = con.minZ - 22; z > 6; z -= 12) { Post(p, new IntVec3(cx - 6, 0, z)); Post(p, new IntVec3(cx + 6, 0, z)); }
+            for (int z = con.minZ - 22; z > 6; z -= 12) { Put(p, F("IronLamppost"), cx - 6, z); Put(p, F("IronLamppost"), cx + 6, z); }   // (round 49) lamps that light at dusk
+            for (int x = cx + 9; x + 3 <= cx + 29; x += 5) if (Chance(0.8f)) PutBig(p, F("Taxicab"), new IntVec3(x, 0, con.minZ - 6));    // the cabs on the rank, waiting for the last train
             CellRect cab = new CellRect(cx + 14, con.minZ - 24, 9, 6);
             Walls(p, cab, p.main); Gap(p, new IntVec3(cab.minX, 0, cab.CenterCell.z), false, 1);
             for (int x = cab.minX + 2; x < cab.maxX; x++) Put(p, bench, x, cab.maxZ - 1);

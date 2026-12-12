@@ -42,7 +42,6 @@ namespace OpenSeas
             new Shift("LanternPane", "LanternPaneLit", 1f, false, "Dusk, and the drowned lighthouse has lit its lamp. The tanks are dry and the keeper is long gone. The beam goes round over the water anyway.", null),
             new Shift("TeaShutter", "TeaShutterOpen", 1f, false, "Dusk at the drowned station: the tea room's shutter has gone up with a rattle, the urn is on, the cups are set out on their saucers. Open for the last train.", null),
             new Shift("MusicStand", "MusicStandLit", 1f, false, "Dusk in the drowned park: the little lamps have come on over the music stands on the bandstand, and the lampposts along the avenues, one after another. The music is open at a waltz.", null),
-            new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("MotorCar", "MotorCarLit", 0.25f, false, "Dusk at the drowned garage, and some of the cars that were never collected have put their headlamps on. Engines cold. The same ones as last night.", null),
             new Shift("Taxicab", "TaxicabLit", 1f, false, "Dusk outside the drowned hotel, and the cabs on the rank have put their lamps on, FOR HIRE, every one, their drivers still in at their tea.", null),
             new Shift("ReflectedChair", "ReflectedSitter", 0.6f, false, "Dusk at the drowned barber's. In the shops on the other side of the mirrors somebody has sat down in most of the chairs, under a white cape, face to the glass, waiting to be seen to.", "Morning at the drowned barber's, and the chairs in the mirrors are empty again."),
@@ -85,7 +84,8 @@ namespace OpenSeas
             new Shift("WardTable", "WardTableNight", 1f, false, "Night in the drowned hospital, and the flowers have been taken out of the wards, as they always were, and a lamp lit on every ward table for the night nurse. Her chair is pushed back from it. She will be back in a minute.", "Morning in the drowned hospital: the lamps are out on the ward tables and the flowers are back, fresh, in water that nobody changed."),
             new Shift("Firemouth", "FiremouthLit", 1f, false, "Night at the drowned pottery, and the fire mouths round the bottle kiln are glowing, every one, orange behind their grates, as if for a firing. Nobody is stoking them.", "Morning at the drowned pottery. The fire mouths have gone cold and black, and there is less coal by them than there was."),
             new Shift("CoatPegs", "CoatPegsEmpty", 1f, false, "Dusk in the drowned school, and the coats have gone from the pegs: every coat, every satchel, every cap, as if it were home time.", "Morning in the drowned school, and the coats are back on their pegs, every one, a little damp."),
-            // the general ones last (round 45), so that a layer's own piece speaks first at dusk
+            // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
+            new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
             new Shift("Gasolier", "GasolierLit", 1f, false, "Night, and the gasoliers have been lit, one after another, hissing softly over the counters, for customers who are not coming.", "Morning, and the gasoliers are out."),
         };
@@ -108,11 +108,14 @@ namespace OpenSeas
                 if (map == null || cd == null || cd.layer != map) return;
                 bool night = PitBiomes.NightNow(), winter = PitBiomes.SeasonNow() == 3;
                 string say = null;
+                int owner = -1;             // the layer's own shift: the first in the list with words and any of its pieces here (round 49)
+                bool any = false;
                 for (int i = 0; i < Shifts.Length; i++)
                 {
                     Shift s = Shifts[i];
                     ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(s.day), nd = DefDatabase<ThingDef>.GetNamedSilentFail(s.night);
                     if (dd == null || nd == null) continue;
+                    if (owner < 0 && s.dusk != null && (map.listerThings.ThingsOfDef(dd).Count > 0 || map.listerThings.ThingsOfDef(nd).Count > 0)) owner = i;
                     bool lit = night && !(s.winterOff && winter);
                     List<Thing> from = map.listerThings.ThingsOfDef(lit ? dd : nd);
                     if (from.Count == 0) continue;
@@ -124,11 +127,15 @@ namespace OpenSeas
                         if (!Rand.Chance(Step)) continue;
                         if (Swap(t, lit ? nd : dd, map)) changed++;
                     }
-                    if (changed > 0 && say == null) say = lit ? s.dusk : s.dawn;
+                    if (changed > 0) any = true;
                 }
-                if (say == null) return;
+                // only the layer's own words, whichever of its pieces changed: a piece shared between layers (the lamp post,
+                // the gasolier, the cab) must not tell the station it is the hotel
+                if (!any || owner < 0) return;
+                say = night && !(Shifts[owner].winterOff && winter) ? Shifts[owner].dusk : Shifts[owner].dawn;
                 string[] own;
                 if (LayerSays.TryGetValue(cd.biome, out own) && own[night ? 0 : 1] != null) say = own[night ? 0 : 1];
+                if (say == null) return;
                 int day = GenDate.DaysPassed;
                 Dictionary<int, int> told = night ? toldDusk : toldDawn;
                 int was;
