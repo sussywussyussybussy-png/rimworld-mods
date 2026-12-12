@@ -356,6 +356,12 @@ namespace OpenSeas
             { "Flagstaff",     new[] { Y("WoodLog", 4, 8), Y("Cloth", 1, 2) } },
             { "ChainDown",     new[] { Y("Steel", 4, 10) } },
             { "CarboyGreen",   new[] { Y("Chemfuel", 2, 5) } },
+            { "CarboyBlue",    new[] { Y("Chemfuel", 2, 5) } },                                    // round 151: the coloured water burns
+            { "CarboyRed",     new[] { Y("Chemfuel", 2, 5) } },
+            { "InkSlab",       new[] { Y("Steel", 1, 2) } },                                       // round 151: the brayer
+            { "PaperBales",    new[] { Y("Steel", 1, 2) } },                                       // round 151: the straps
+            { "RhubarbPots",   new[] { Y("RawBerries", 2, 5) } },                                  // round 151: the forced stalks
+            { "TomatoVines",   new[] { Y("RawBerries", 2, 6) } },                                  // round 151: the red ones
             { "FallenBooks",   new[] { Y("WoodLog", 3, 6) } },
             { "CharredBeam",   new[] { Y("WoodLog", 2, 5) } },
             { "CharredBeamGlow",  new[] { Y("WoodLog", 2, 5) } },
