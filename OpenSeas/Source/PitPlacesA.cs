@@ -313,6 +313,19 @@ namespace OpenSeas
             Put(p, F("Sink"), wall1 + 2, cot.maxZ - 1); Put(p, F("Sink"), wall1 + 3, cot.maxZ - 1);
             for (int z = cot.minZ + 1; z <= cot.maxZ - 1; z++) { Most(p, F("OilCans"), cot.maxX - 1, z, 0.85f); }
             Post(p, new IntVec3(yard.minX + 4, 0, yard.minZ + 4));                                           // the flagstaff
+            // (round 33 of the perfect cesspit) the cottage lived in, not just a desk and a sink: the keepers' bunks, the
+            // range and the table with its chairs, the barometer by the door; in the yard the vegetable beds, the washing
+            // line, the telescope on the wall looking out to sea; a boat at the jetty and another drawn up on the shore
+            Put(p, F("BunkBed"), cot.minX + 2, cot.minZ + 2); Put(p, F("BunkBed"), cot.minX + 5, cot.minZ + 2);
+            Put(p, F("KitchenRange"), cot.minX + 9, cot.maxZ - 1);
+            Put(p, F("KitchenTable"), cot.minX + 7, cot.CenterCell.z); Put(p, F("BentwoodChair"), cot.minX + 6, cot.CenterCell.z); Put(p, F("BentwoodChair"), cot.minX + 8, cot.CenterCell.z);
+            Put(p, F("Barometer"), cot.minX + 1, cot.CenterCell.z);
+            for (int x = yard.minX + 8; x <= yard.maxX - 4; x++)
+                for (int z = yard.minZ + 2; z <= cot.minZ - 2; z++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c) && !p.Solid(c)) p.Floor(c, (z - yard.minZ) % 3 == 0 ? p.hi : p.lo); }
+            Put(p, F("WashingLine"), yard.minX + 3, cot.minZ - 2);
+            Put(p, F("Telescope"), yard.maxX - 2, yard.maxZ - 1);
+            PutBig(p, F("RowingBoat"), new IntVec3((int)jetty.x + 6, 0, (int)jetty.z - 10));
+            PutBig(p, F("LaidUpBoat"), new IntVec3((int)jetty.x - 10, 0, (int)jetty.z + 8));
             // the fog horn on the seaward side, in its little house
             CellRect fog = new CellRect(p.mid.x + 34, p.mid.z + 30, 9, 7);
             foreach (IntVec3 c in fog.ExpandedBy(2)) if (p.In(c)) { p.Clear(c); p.Floor(c, p.main); }

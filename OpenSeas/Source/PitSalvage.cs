@@ -100,6 +100,12 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the lighthouse
+            { "OilCans",        new[] { Y("Chemfuel", 3, 8) } },
+            // the ice-cream parlour, the waxworks
+            { "IceTubs",        new[] { Y("@snack", 1, 3) } },
+            { "SodaFountain",   new[] { Y("Steel", 4, 8), Y("Silver", 0, 5) } },
+            { "WaxFigure",      new[] { Y("Cloth", 1, 3) } },
             // the menagerie
             { "FeedBarrow",     new[] { Y("Hay", 10, 25), Y("WoodLog", 2, 4) } },
             { "StrawBale",      new[] { Y("Hay", 6, 14) } },
