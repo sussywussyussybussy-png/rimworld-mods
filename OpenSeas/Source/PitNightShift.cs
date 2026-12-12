@@ -87,6 +87,14 @@ namespace OpenSeas
 
         static readonly Dictionary<int, int> toldDusk = new Dictionary<int, int>(), toldDawn = new Dictionary<int, int>();   // map -> day told
 
+        // a layer's own words at dusk and dawn, over whichever piece's (round 45: a piece shared between layers, such as the
+        // naphtha flare, would otherwise tell the fair that it is the menagerie)
+        static readonly Dictionary<string, string[]> LayerSays = new Dictionary<string, string[]>
+        {
+            { "Fair", new[] { "Dusk at the drowned fair, and the naphtha flares have caught all down the midways, roaring yellow on their poles. The stalls are lit, and somewhere the organ has started on its three notes again.",
+                              "Morning at the drowned fair. The flares are out, and the prizes on the stalls have been moved about in the night." } },
+        };
+
         public static void Tick(Map map)
         {
             try
@@ -114,6 +122,8 @@ namespace OpenSeas
                     if (changed > 0 && say == null) say = lit ? s.dusk : s.dawn;
                 }
                 if (say == null) return;
+                string[] own;
+                if (LayerSays.TryGetValue(cd.biome, out own) && own[night ? 0 : 1] != null) say = own[night ? 0 : 1];
                 int day = GenDate.DaysPassed;
                 Dictionary<int, int> told = night ? toldDusk : toldDawn;
                 int was;

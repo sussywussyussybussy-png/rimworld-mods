@@ -335,6 +335,7 @@ namespace OpenSeas
             ThingDef stall = F("PrizeStall"), booth = F("TicketBooth"), bench = F("Bench");
             Put(p, booth, cx - 6, area.minZ + 2); Put(p, booth, cx + 6, area.minZ + 2);
             Post(p, new IntVec3(cx - 4, 0, area.minZ)); Post(p, new IntVec3(cx + 4, 0, area.minZ));          // the arch over the gate
+            Put(p, F("IceCreamKiosk"), cx - 10, area.minZ + 6); Put(p, F("CinemaKiosk"), cx + 10, area.minZ + 6);  // ices and sweets inside the gate
             // the midways
             for (int x = area.minX + 1; x < area.maxX; x++) for (int k = -3; k <= 3; k++) p.Floor(new IntVec3(x, 0, cz + k), p.hi);
             for (int z = area.minZ + 1; z < area.maxZ; z++) for (int k = -3; k <= 3; k++) p.Floor(new IntVec3(cx + k, 0, z), p.hi);
@@ -345,7 +346,7 @@ namespace OpenSeas
                     if (Chance(0.85f)) PutBig(p, stall, new IntVec3(cx + s * t, 0, cz - 5));
                     if (Chance(0.85f)) PutBig(p, stall, new IntVec3(cx + 6, 0, cz + s * t));
                     if (Chance(0.85f)) PutBig(p, stall, new IntVec3(cx - 6, 0, cz + s * t));
-                    if (t % 12 == 3) { Post(p, new IntVec3(cx + s * t, 0, cz + 3)); Post(p, new IntVec3(cx + 3, 0, cz + s * t)); }
+                    if (t % 12 == 3) { Put(p, F("NaphthaFlare"), cx + s * t, cz + 3); Put(p, F("NaphthaFlare"), cx + 3, cz + s * t); }     // the flares down the midways (round 45), lit at night
                 }
             ThingDef wagon = F("ShowmansWagon");
             for (int x = area.minX + 6; x < area.maxX - 6; x += 7) if (Mathf.Abs(x - cx) > 12 && Chance(0.75f)) PutBig(p, wagon, new IntVec3(x, 0, area.maxZ - 3));
