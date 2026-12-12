@@ -79,6 +79,30 @@ namespace OpenSeas
             }
         }
 
+        // (round 71) A place that stands in its town, not in bare silt: keep is the place itself, its buildings and its own
+        // forecourt or square. Every kept piece gets a lane round it (no terrace may back onto a door); the main street runs
+        // the width of the map along the front, with the town beyond it; a back lane along the back, the town beyond that;
+        // and the blocks either side of the place filled with terraces and their lanes, fronting the main street.
+        static void T_Around(PitPlan p, List<CellRect> keep)
+        {
+            if (keep == null || keep.Count == 0) return;
+            int x0 = 6, x1 = p.W - 7, zLo = 5, zHi = p.H - 6;
+            CellRect occ = keep[0];
+            List<CellRect> pad = new List<CellRect>();
+            foreach (CellRect r in keep)
+            {
+                occ = CellRect.FromLimits(Mathf.Min(occ.minX, r.minX), Mathf.Min(occ.minZ, r.minZ), Mathf.Max(occ.maxX, r.maxX), Mathf.Max(occ.maxZ, r.maxZ));
+                CellRect e = r.ExpandedBy(3);
+                pad.Add(e);
+                foreach (IntVec3 c in e) if (c.InBounds(p.map) && !p.Middle(c) && !T_Kept(keep, c) && c.GetEdifice(p.map) == null) p.Floor(c, p.hi);
+            }
+            int sN = occ.minZ - 4, sS = sN - 8;
+            if (sS - 1 - zLo >= 15) { T_Street(p, x0, x1, sS, sN, pad); T_Town(p, x0, x1, sS - 1, zLo, -1, pad); }
+            else if (sN >= zLo) T_Ground(p, Span(x0, zLo, x1, sN), p.hi, pad);
+            if (zHi - (occ.maxZ + 4) >= 18) { T_Ground(p, Span(x0, occ.maxZ + 4, x1, occ.maxZ + 6), p.hi, pad); T_Town(p, x0, x1, occ.maxZ + 7, zHi, 1, pad); }
+            T_Town(p, x0, x1, sN + 1, occ.maxZ + 3, 1, pad);
+        }
+
         // Streets of terraces outward from a main street's edge at zFrom, north (dir 1) or south (dir -1), as far as zTo:
         // the terrace fronting the main street, the back lane, the terrace backing onto it, the next street, and again.
         // Anything in keep is left alone. Returns how far it got.
