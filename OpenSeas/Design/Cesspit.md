@@ -701,7 +701,7 @@ What it means for the build:
 - ~~Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.~~ Done in round 1459.
 - ~~An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.~~ Done in round 1460.
 - ~~The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.~~ Done in round 1404.
-- The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
+- The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone). (Round 1583: the prison-break half is built; the keys rattled stop escaping prisoners. No locked doors to open.)
 - ~~A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.~~ Done in round 1409.
 - ~~Feed the man-eater at seven on three dives running and it stops hunting that diver for good: it follows them like a dog.~~ Done in round 1403.
 - ~~A feeding bucket from the keeper's cage that holds meat for the man-eater and makes feeding work from further away.~~ Done in round 1421.
