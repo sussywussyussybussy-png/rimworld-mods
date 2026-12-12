@@ -55,6 +55,12 @@
 //    finale comes when those sixteen are given (Known), and The Last Prescription goes into PitLog.remediesGiven at
 //    the finale. Saved lists keep the remedies by name, so an old save that already had The Last Prescription from the
 //    bell simply needs the ordinary ones it is missing.
+//  - AS REQUIRED (round 1530). The little blue bottles (OS_PitRemedy) were a food nobody would eat but the starving; now
+//    a colonist at home can take one ("Take the remedy, as required", CompUseEffect_PitRemedy). The label is one of the
+//    remedies the colony has been given (Label). If they have a hangover or food poisoning (Ailments), it turns out to
+//    be for exactly that after all, whatever the label says, and it goes; otherwise it is for something they have never
+//    had, and they still have not had it, so it must be working. OS_PitThought_TookRemedy (+2, or +4 when it cured
+//    something). ErrorOnce 81237430.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -484,6 +490,50 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A drowned remedy taken at home, as required (round 1530).
+    public class CompUseEffect_PitRemedy : CompUseEffect
+    {
+        // What the remedy turns out to be for after all, if the colonist has it.
+        static readonly string[] Ailments = { "Hangover", "FoodPoisoning" };
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                int i = Label();
+                Hediff cured = null;
+                if (usedBy.health != null && usedBy.health.hediffSet != null)
+                {
+                    foreach (Hediff h in usedBy.health.hediffSet.hediffs)
+                    {
+                        if (h == null || h.def == null || Array.IndexOf(Ailments, h.def.defName) < 0) continue;
+                        cured = h;
+                        break;
+                    }
+                }
+                string what = cured != null ? cured.LabelBase : null;
+                if (cured != null) usedBy.health.RemoveHediff(cured);
+                if (parent.stackCount > 1) parent.SplitOff(1).Destroy(DestroyMode.Vanish); else parent.Destroy(DestroyMode.Vanish);
+                PitThoughts.Give(usedBy, "OS_PitThought_TookRemedy", cured != null ? 1 : 0);
+                if (map != null) MoteMaker.ThrowText(usedBy.DrawPos, map, "*as required*", 3.5f);
+                string label = PitChemist.Remedy(i) + ", " + PitChemist.For(i);
+                Messages.Message(usedBy.LabelShort + " took one of the little blue bottles from the drowned chemist's shop, as required. The label said " + label + "." + (what != null ? " It turned out to be for " + what + " after all, whatever the label said, and the " + what + " went, quietly, as if it had been asked to leave." : " They have never had that, and they still have not had it, so it must be working."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] taking a drowned remedy: " + e, 81237430); } catch { } }
+        }
+
+        // One of the ordinary remedies the colony has been given, if any; else any ordinary one.
+        static int Label()
+        {
+            PitLog log = PitLog.Get;
+            var had = new List<int>();
+            for (int i = 0; i < PitChemist.Dispensable; i++) if (log != null && log.remediesGiven.Contains(PitChemist.Remedy(i))) had.Add(i);
+            return had.Count > 0 ? had.RandomElement() : Rand.Range(0, PitChemist.Dispensable);
         }
     }
 
