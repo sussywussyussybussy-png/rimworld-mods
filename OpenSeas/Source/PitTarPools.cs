@@ -3,6 +3,7 @@
 // not fly gets "stuck in tar" (OS_PitTarStuck: moving halved, wearing off about twenty seconds after it gets out), and
 // a diver newly stuck has "stuck!" over them. A creature that wanders into a pool is stuck there the same way, slow
 // enough to be caught or speared. ErrorOnce 81224398. Not tested in the game. C# 5.
+// Round 1597: whatever is stuck draws the basilosaurus, which takes it and eats it without looking up (PitBasilosaurus.cs).
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
