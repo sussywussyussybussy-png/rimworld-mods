@@ -454,6 +454,16 @@ namespace OpenSeas
                 IntVec3 c = new IntVec3(Rand.Range(q.minX + 2, q.maxX - 1), 0, Rand.Range(q.minZ + 2, q.maxZ - 1));
                 if (Chance(0.5f)) Put(p, F("Topiary"), c.x, c.z); else p.Disc(p.V(c), 1.2f, delegate(IntVec3 d) { p.Rock(d); });
             }
+            // (round 44) the bee boles along the garden wall: the old straw skeps and a white hive or two, gone wild
+            bool westQ = q.CenterCell.x < p.mid.x;
+            for (int k = 0; k < 6; k++)
+            {
+                int x = westQ ? q.minX + 3 + k * 5 : q.maxX - 3 - k * 5;
+                if (x <= q.minX || x >= q.maxX) break;
+                IntVec3 c = new IntVec3(x, 0, q.minZ + 1);
+                F_Floor(p, c, p.main);
+                Put(p, k % 3 == 1 ? F("BeeHive") : F("Skep"), c.x, c.z);
+            }
         }
         static void F_Kitchen(PitPlan p, CellRect q)
         {
@@ -472,6 +482,9 @@ namespace OpenSeas
             Put(p, F("WaterTrough"), sx, q.minZ + 10);
             Put(p, F("Bench"), sx + (west ? 3 : -3), q.minZ + 6);
             for (int z = q.minZ + 14; z <= q.maxZ - 4; z += 3) Most(p, F("GardenUrn"), sx, z, 0.4f);        // pots stood out in a row
+            // (round 44) the potting bench by the shed, and the cold frames in a line beside the pots
+            Put(p, F("PottingBench"), sx + (west ? 3 : -3), q.minZ + 10);
+            for (int z = q.minZ + 14; z <= q.maxZ - 4; z += 3) Most(p, F("ColdFrame"), sx + (west ? 3 : -3), z, 0.8f);
         }
 
         // ---------------------------------------------------------------- THE GLASS GARDEN
