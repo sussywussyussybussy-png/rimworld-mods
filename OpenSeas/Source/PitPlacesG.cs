@@ -998,6 +998,29 @@ namespace OpenSeas
                 foreach (IntVec3 d in GenAdj.CardinalDirections) if (p.In(g + d) && !p.Solid(g + d)) open++;
                 if (open >= 2) Put(p, geyser, g.x, g.z);
             }
+            // (round 176) fields of dead chimneys out on the plains, where the vents were before the heat moved on
+            ThingDef cold = F("ColdChimney"), fallen = F("FallenChimney");
+            int fields = 0;
+            for (int k = 0; k < 12 && fields < 4; k++)
+            {
+                Vector3 at = PlaceSpot(p, 16, 22f);
+                if (Mathf.Abs(G_Dot(at - o, side)) < 24f) continue;
+                fields++;
+                int n = Rand.RangeInclusive(5, 9);
+                for (int i = 0; i < n; i++)
+                {
+                    Vector3 q = at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 7f);
+                    IntVec3 c = q.ToIntVec3();
+                    if (!G_Room(p, cold, c, 1)) continue;
+                    if (Chance(0.6f)) Pad(p, q, Rand.Range(1.2f, 2f), crust);
+                    Put(p, cold, c.x, c.z);
+                }
+                for (int i = 0; i < 2; i++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(3f, 8f)).ToIntVec3();
+                    if (Chance(0.75f) && G_Room(p, fallen, c, 1)) PutBig(p, fallen, c);
+                }
+            }
             G_End(p, 4f);
         }
 

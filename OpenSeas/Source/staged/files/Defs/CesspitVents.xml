@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 176 of the perfect cesspit: the fields of dead chimneys on the brine vents' plains (PitPlacesG.cs, VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ColdChimney</defName>
+    <label>cold chimney</label>
+    <description>A knobbly spire of black mineral, taller than a man, built up lump by lump by a vent that breathed here once and then moved on. It is dead now and cold to the touch, its throat choked, but the hot water left its metal in it: rust-red and ochre crusts, and brassy glints of ore that catch the light. Taken apart: the metal in it, iron mostly, and a little gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ColdChimney</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenChimney</defName>
+    <label>fallen chimney</label>
+    <description>A dead vent chimney that broke off at the foot and fell, and lies on its side on the plain. The broken end shows how it grew: ring inside ring of copper and gold-coloured ore round the hollow where the hot water ran. Chunks of it lie scattered where it hit. Taken apart: a good deal of iron and some gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenChimney</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+</Defs>

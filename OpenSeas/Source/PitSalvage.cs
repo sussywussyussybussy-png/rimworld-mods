@@ -323,6 +323,8 @@ namespace OpenSeas
             { "SieveCradle",    new[] { Y("WoodLog", 4, 7), Y("Steel", 1, 2), Y("Jade", 1, 3) } },
             { "TallyStone",     new[] { Y("BlocksSlate", 10, 18) } },                       // round 175: the aurora shelf
             { "LightJars",      new[] { Y("OS_PitGlass", 2, 4) } },
+            { "ColdChimney",    new[] { Y("Steel", 8, 14), Y("Gold", 0, 2) } },                // round 176: the brine vents
+            { "FallenChimney",  new[] { Y("Steel", 14, 24), Y("Gold", 1, 4) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them
