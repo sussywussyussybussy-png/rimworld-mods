@@ -38,4 +38,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- ============================================================ a pair when you're low (PitLaunderette.cs, round 1488) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SocksWhenLow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a pair when I was low</label>
+        <description>I was in a bad way, and someone brought me a pair of socks out of the sock drawer and didn't say anything, just put them in my hands. Two socks that were lost for years in a drowned launderette and found each other again. I put them on. It helped more than it should have.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

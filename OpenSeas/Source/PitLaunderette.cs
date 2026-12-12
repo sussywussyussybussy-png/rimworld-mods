@@ -50,6 +50,11 @@
 //    lets go TumbleFrom to TumbleTo cells away, somewhere they can still walk back from (Landing). They are stunned
 //    TumbleStun ticks, "tumbled" (-3), and dizzy and sick for an hour or so (OS_PitTumbled: slower, a little dazed,
 //    and liable to be sick); a dizzy diver is not tumbled again until it wears off. The snake stays where it was.
+//  - A PAIR WHEN YOU'RE LOW (round 1488). When a colonist on the sock drawer's map is in a minor break (sad wandering,
+//    a food binge, hiding in their room and the like: any break the game counts as minor), now and then (ComfortOdds a
+//    check) someone else awake takes a pair out of the drawer and brings it to them, at most once in ComfortDays days:
+//    they put the socks on and the break passes. They have "a pair when I was low" (+3) and think the better of the
+//    giver ("gave me socks", OS_PitThought_GiftSocks), and the giver has "gave a pair of socks" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -475,12 +480,16 @@ namespace OpenSeas
         public const int ColdFrom = 6, ColdTo = 9, PairsPerStep = 4;
         public const float Freezing = 0f;
         public const int GiftDays = 4, GiftFrom = 7, GiftTo = 10;
-        int lastGift = -1;
+        public const int ComfortDays = 1;
+        public const float ComfortOdds = 0.1f;
+        int lastGift = -1, lastComfort = -1;
+        static HashSet<MentalStateDef> minor;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastGift, "osSockGiftDay", -1);
+            Scribe_Values.Look(ref lastComfort, "osSockComfortDay", -1);
         }
 
         public override void TickRare()
@@ -493,6 +502,7 @@ namespace OpenSeas
                 if (log == null || log.socksPaired.Count == 0) return;
                 int hour = GenLocalDate.HourOfDay(Map);
                 Gift(log, hour);
+                Comfort(log);
                 if (hour < ColdFrom || hour > ColdTo || Map.mapTemperature.OutdoorTemp >= Freezing) return;
                 Room room = this.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors) return;
@@ -525,6 +535,44 @@ namespace OpenSeas
             string pair = log.socksPaired[Rand.Range(0, log.socksPaired.Count)];
             MoteMaker.ThrowText(DrawPos, Map, "*a pair for you*", 3f);
             Messages.Message(giver.LabelShort + " has taken a pair of socks out of the sock drawer (" + pair + ", and its other one, found dives apart in the drowned launderette) and given them to " + to.LabelShort + ".", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a pair when you're low (round 1488)
+        void Comfort(PitLog log)
+        {
+            int day = GenDate.DaysPassed;
+            if (lastComfort >= 0 && day - lastComfort < ComfortDays) return;
+            Pawn low = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (!p.Dead && p.MentalState != null && Minor(p.MentalState.def)) { low = p; break; }
+            if (low == null || !Rand.Chance(ComfortOdds)) return;
+            var givers = new List<Pawn>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p != low && p.Awake() && !p.Downed && !p.InMentalState) givers.Add(p);
+            if (givers.Count == 0) return;
+            Pawn giver = givers.RandomElement();
+            string state = low.MentalState.def.label;
+            try { low.MentalState.RecoverFromState(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sock drawer's comfort: " + e, 81237221); return; }
+            lastComfort = day;
+            PitThoughts.Give(low, "OS_PitThought_SocksWhenLow");
+            ThoughtDef gd = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_GiftSocks");
+            if (gd != null && low.needs != null && low.needs.mood != null) low.needs.mood.thoughts.memories.TryGainMemory(gd, giver);
+            PitThoughts.Give(giver, "OS_PitThought_GaveSocks");
+            string pair = log.socksPaired[Rand.Range(0, log.socksPaired.Count)];
+            MoteMaker.ThrowText(low.DrawPos, Map, "*socks*", 3f);
+            Messages.Message(giver.LabelShort + " has seen how low " + low.LabelShort + " is" + (string.IsNullOrEmpty(state) ? "" : " (" + state + ")") + ", and gone to the sock drawer and taken out a pair (" + pair + ", and its other one) and put them in " + low.LabelShort + "'s hands without a word. " + low.LabelShort + " sat down and put them on, and it has passed.", new LookTargets(low), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static bool Minor(MentalStateDef def)
+        {
+            if (minor == null)
+            {
+                minor = new HashSet<MentalStateDef>();
+                foreach (MentalBreakDef b in DefDatabase<MentalBreakDef>.AllDefs)
+                    if (b.intensity == MentalBreakIntensity.Minor && b.mentalState != null) minor.Add(b.mentalState);
+            }
+            return def != null && minor.Contains(def);
         }
 
         public override string GetInspectString()
