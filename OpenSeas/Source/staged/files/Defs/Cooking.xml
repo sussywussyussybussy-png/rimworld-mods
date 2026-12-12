@@ -6851,7 +6851,8 @@
     <defName>OS_SnackBowl</defName>
     <label>snack bowl</label>
     <description>A wide lacquered bowl on a low stand, for the bar's snacks, passed along the queue to those still waiting for a seat. It is never quite as full as it was a moment ago.</description>
-    <thingClass>Building</thingClass>
+    <thingClass>OpenSeas.Building_SnackBowl</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/SnackBowl</texPath>
       <graphicClass>Graphic_Single</graphicClass>
