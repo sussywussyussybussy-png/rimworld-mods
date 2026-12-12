@@ -4230,6 +4230,7 @@ namespace OpenSeas
             if (thinCheckDay == today) return;
             thinCheckDay = today;
             if (!BarProgress.TankNear(this) || tankFedDay < 0 || tankFedDay >= today - 1) { starveRun = 0; return; }
+            if (!open) return;                                    // a bar shut by the player pauses the count: nobody is there to forget the tank
             starveRun++;
             if (starveRun < ThinDays || thinned) return;
             thinned = true;
