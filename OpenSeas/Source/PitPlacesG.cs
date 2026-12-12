@@ -1072,6 +1072,18 @@ namespace OpenSeas
                 foreach (IntVec3 d in GenAdj.CardinalDirections) if (p.In(g + d) && !p.Solid(g + d)) open++;
                 if (open >= 2) Put(p, geyser, g.x, g.z);
             }
+            // (round 211) where the cooks come: an egg basket let down on a rope into a hot crack on the rift's crust, the
+            // pole leaned out over it, the eggs still to go in on a cloth beside. Lantern-lit at night.
+            ThingDef eggs = F("EggBasket");
+            int baskets = 0, want = Rand.RangeInclusive(2, 4);
+            for (int t = 0; t < 300 && eggs != null && baskets < want; t++)
+            {
+                Vector3 at = o + dir * Rand.Range(-p.Reach * 1.2f, p.Reach * 1.2f) + side * Rand.Range(5f, 7.5f) * (Chance(0.5f) ? 1f : -1f);
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 8 || !G_Room(p, eggs, c, 1)) continue;
+                Put(p, eggs, c.x, c.z);
+                baskets++;
+            }
             // (round 176) fields of dead chimneys out on the plains, where the vents were before the heat moved on
             ThingDef cold = F("ColdChimney"), fallen = F("FallenChimney");
             int fields = 0;

@@ -24,4 +24,37 @@
     <fillPercent>0.4</fillPercent>
     <size>(2,1)</size>
   </ThingDef>
+  <!-- Round 211: the vent cooks' egg basket, and its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggBasket</defName>
+    <label>egg basket in a hot crack</label>
+    <description>A crack in the crust beside the rift, with the heat coming up red in it and steam going up off it. A pole is leaned out over it, weighted at the foot with a stone, and a rope runs down from its tip to a wicker basket sitting in the steam. Four of the pit's soft-shelled eggs lie on a red cloth beside it, still to go in. Somebody comes here to cook what they find, and does not stay to watch it. Taken apart: the basket, the pole, the cloth, and the eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggBasket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggBasketLit</defName>
+    <label>egg basket in a hot crack, a lantern by it</label>
+    <description>The cooks' crack at night, a lantern stood on the corner of the red cloth. The crack glows on its own in the dark, and the steam goes up through the lantern light and out of it. The basket is down. Taken apart: the basket, the pole, the cloth, and the eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggBasketLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,170,100,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
