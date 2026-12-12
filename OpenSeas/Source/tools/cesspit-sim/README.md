@@ -9,7 +9,9 @@ Runs a cesspit layer's layout offline and draws it, so a layout change can be ch
 
 It compiles the real `PitLayouts.cs` and `PitPlaces*.cs` from `OpenSeas/Source` against `Stubs.cs` (a small stand-in
 for Verse/RimWorld), reads defs from `OpenSeas/Defs` and `Source/staged/files/Defs`, and writes `Consts.cs` itself.
-`SIM_SRC` points it at another copy of Source; `SIM_CSC` picks the compiler. On Windows it uses the .NET Framework
+`SIM_SRC` points it at another copy of Source; `SIM_CSC` picks the compiler. A spring layer of the first eight (Garden, Glass, Twilight, Vents, Dark,
+Bone, Mirror, Unbottom) is made by its layer's plain genstep, `OS_CesspitLayerN`; run.py finds those from PitBiomes.cs
+(`GENSTEP` overrides). On Windows it uses the .NET Framework
 csc; elsewhere it needs mono (`mcs`, `mono`) and System.Drawing (libgdiplus). Only tested on Windows.
 It builds `sim.exe` next to itself (git-ignored). On the player's machine, don't run it inside the live mod folder:
 copy this folder somewhere else and set `SIM_SRC` to the mod's Source, so no stray .exe sits in the mod.

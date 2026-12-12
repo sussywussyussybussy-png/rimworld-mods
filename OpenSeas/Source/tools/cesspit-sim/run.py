@@ -60,6 +60,13 @@ if '--seed' in args: i = args.index('--seed'); seed = args[i + 1]; del args[i:i 
 if '--size' in args: i = args.index('--size'); size = args[i + 1]; del args[i:i + 2]
 build()
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+# A spring layer of the first eight (Garden, Glass, Twilight, Vents, Dark, Bone, Mirror, Unbottom) has no genstep of its
+# own: it is made by the layer's plain one, OS_CesspitLayerN (PitBiome.GeneratorName). Find those from PitBiomes.cs.
+BASE = {}
+for m in re.finditer(r'new PitBiome\((\d+),\s*(-?\d+),\s*"(\w+)"', open(SRC + '/PitBiomes.cs', encoding='utf-8').read()):
+    if int(m.group(2)) <= 0 and int(m.group(1)) <= 8: BASE[m.group(3)] = 'OS_CesspitLayer' + m.group(1)
 for k in args:
-    r = subprocess.run(RUN + [os.path.join(HERE, 'sim.exe'), k, seed, size, os.path.join(HERE, 'out', k + '.png')] + DEFS, capture_output=True, text=True, env=env)
+    kenv = dict(env)
+    if k in BASE and 'GENSTEP' not in env: kenv['GENSTEP'] = BASE[k]
+    r = subprocess.run(RUN + [os.path.join(HERE, 'sim.exe'), k, seed, size, os.path.join(HERE, 'out', k + '.png')] + DEFS, capture_output=True, text=True, env=kenv)
     print(r.stdout.strip()); print('\n'.join(r.stderr.strip().splitlines()[:6]))
