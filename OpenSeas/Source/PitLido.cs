@@ -32,6 +32,9 @@
 //    one each dive, and one diver orders it (Special): a bubble wafer (full of air: breath topped right up), a
 //    sixpence sundae (a coin in it: a little silver), an ink ripple (their tongue goes black, "my tongue's gone
 //    black", +1), or a knickerbocker gloom (it tastes of rain, "the knickerbocker gloom", -1).
+//  - THE SCOREBOARD (round 1464, Scoreboard). The humbugs' scores are kept on the big scoreboard by the deep end,
+//    across every dive ever (PitLog.bestIds, bestScores, lidoRecord, lidoRecordBy): a diver who beats their own best,
+//    or the lido record, is told so and gets "a personal best" (+3).
 //  - THE COIN BOX (round 1463). A turnstile caecilian butchered leaves the turnstile's coin box (OS_PitCoinBox,
 //    PitKeepsakes, CompPitCoinBox). Set down at home, it fills slowly: every CoinDays days a few silver (CoinDrop) turn
 //    up in it, spilled at its foot, change from bathers a hundred years gone.
@@ -286,7 +289,36 @@ namespace OpenSeas
                 Pawn j = judges[i % judges.Count];
                 MoteMaker.ThrowText(j.DrawPos + new UnityEngine.Vector3(i * 0.4f - 0.4f, 0f, 0.4f), map, cards[i], 4f);
             }
-            return " The costume humbugs by the pool, in their striped costumes, held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + (sum / 3f).ToString("0.0") + ".";
+            float mean = sum / 3f;
+            string board = "";
+            try { board = Scoreboard(p, mean); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's scoreboard: " + e, 81237143); }
+            return " The costume humbugs by the pool, in their striped costumes, held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + mean.ToString("0.0") + "." + board;
+        }
+
+        // the scoreboard by the deep end remembers every diver's best, and the lido record (round 1464)
+        static string Scoreboard(Pawn p, float mean)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return "";
+            string s = "";
+            int k = log.bestIds.IndexOf(p.thingIDNumber);
+            if (k < 0) { log.bestIds.Add(p.thingIDNumber); log.bestScores.Add(mean); }
+            else if (mean > log.bestScores[k] + 0.001f)
+            {
+                s += " On the big black scoreboard by the deep end, the little white numbers beside " + p.LabelShort + "'s name rattled round: a personal best (it was " + log.bestScores[k].ToString("0.0") + ").";
+                log.bestScores[k] = mean;
+                PitThoughts.Give(p, "OS_PitThought_PersonalBest");
+            }
+            if (mean > log.lidoRecord + 0.001f)
+            {
+                bool had = log.lidoRecordBy != null;
+                s += had ? " And it beats the lido record, " + log.lidoRecord.ToString("0.0") + " by " + log.lidoRecordBy + ": the top line of the scoreboard turns over to " + p.LabelShort.ToUpper() + ", " + mean.ToString("0.0") + ", and somewhere a bell rings." : " The scoreboard's top line, LIDO RECORD, blank for a hundred years, turns over to " + p.LabelShort.ToUpper() + ", " + mean.ToString("0.0") + ".";
+                log.lidoRecord = mean;
+                log.lidoRecordBy = p.LabelShort;
+                if (had) PitThoughts.Give(p, "OS_PitThought_PersonalBest");
+            }
+            return s;
         }
 
         static void Gala(Pawn p, Map map, PitLog log)

@@ -188,6 +188,7 @@ namespace OpenSeas
         public bool neverGlobe;                                                     // the celestial globe of the sky that never was has been given (round 763)
         public bool storeClosed;                                                    // the drowned department store's closing-down sale has been (PitStore, round 759)
         public int storeDeepest;                                                    // the deepest floor of the drowned department store reached, ever (PitStore, round 750)
+        public List<int> bestIds = new List<int>(); public List<float> bestScores = new List<float>(); public float lidoRecord; public string lidoRecordBy;   // round 1464: the lido's scoreboard
         public int galaDives;                                                       // dives off the drowned lido's boards, ever (PitLido, round 749)
         public bool freezerGot;                                                     // the lido cafe's freezer brought home (round 1451)
         public bool lidoPulled;                                                     // a drowning diver pulled out by the lifeguard (round 1448)
@@ -352,6 +353,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref stairSteps, "osPitLogStairSteps", 0);
             Scribe_Values.Look(ref keeperRelieved, "osPitLogKeeperRelieved", false);
             Scribe_Values.Look(ref galaDives, "osPitLogGalaDives", 0);
+            Scribe_Collections.Look(ref bestIds, "osPitLogBestIds", LookMode.Value);
+            Scribe_Collections.Look(ref bestScores, "osPitLogBestScores", LookMode.Value);
+            if (bestIds == null || bestScores == null || bestIds.Count != bestScores.Count) { bestIds = new List<int>(); bestScores = new List<float>(); }
+            Scribe_Values.Look(ref lidoRecord, "osPitLogLidoRecord", 0f);
+            Scribe_Values.Look(ref lidoRecordBy, "osPitLogLidoRecordBy", null);
             Scribe_Values.Look(ref storeDeepest, "osPitLogStoreDeepest", 0);
             Scribe_Values.Look(ref storeClosed, "osPitLogStoreClosed", false);
             Scribe_Values.Look(ref neverGlobe, "osPitLogNeverGlobe", false);

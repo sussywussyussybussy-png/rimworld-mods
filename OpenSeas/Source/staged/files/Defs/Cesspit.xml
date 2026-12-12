@@ -31748,4 +31748,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </comps>
   </ThingDef>
 
+
+  <!-- THE LIDO'S SCOREBOARD (round 1464, PitLido.cs Scoreboard) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PersonalBest</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a personal best</label>
+        <description>A personal best off the boards at the drowned lido, up on the big scoreboard in little white numbers for anybody to see. The humbugs held their cards up very high.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

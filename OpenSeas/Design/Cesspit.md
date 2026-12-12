@@ -748,7 +748,7 @@ What it means for the build:
 - A ticket machine eel that prints platform tickets if fed silver, so the station and the lido feed each other
 - ~~The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home~~ Done in round 1463.
 - Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
-- A high-diving championship scoreboard that remembers each colonist's best dive across all dives
+- ~~A high-diving championship scoreboard that remembers each colonist's best dive across all dives~~ Done in round 1464.
 - A lilo crab that a diver can float on across a pool of air, drifting with the waves
 - Changing huts that swap a diver's outfit for a striped bathing costume (and back at the surface)
 - ~~A lost-property box in the attendant's hut holding one thing from every earlier stratum~~ Done in round 748 (the drain snakehead holds it).
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1464 (12 Dec), the scoreboard
+The costume humbugs' scores for a dive off the boards are now kept on the big scoreboard by the deep end, across every dive ever: each diver's best and the lido record (who, and how much). Beating your own best, or the record, is said in the dive's message (the record line, blank for a hundred years, turns over to the diver's name) and gives "a personal best" (+3, two days).
+Files: Source/PitLido.cs (Scores, Scoreboard), Source/PitLog.cs (bestIds, bestScores, lidoRecord, lidoRecordBy), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_PersonalBest).
 
 ### Round 1463 (12 Dec), the turnstile's coin box
 A turnstile caecilian butchered now leaves the turnstile's coin box (OS_PitCoinBox, new art: a rusted iron box with a brass slot and its little door open on silver). Wherever it is set down it fills slowly: every two days 3 to 9 silver turn up at its foot (*clink*), change from bathers a hundred years gone. Inspect: "Something rattles in it."
