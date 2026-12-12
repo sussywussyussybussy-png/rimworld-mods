@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- the bubble carp hides behind its bubble (round 1607, PitBubble.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CarpBubbleHid</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the carp hid behind its bubble</label>
+        <description>A little pink fish saw me coming, blew a bubble and sat very still inside it, quite sure I could not see it. I did not have the heart to say.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the bubble carp blowing its bubble, and the bubble bursting (round 1607, PitBubble.cs; Source/AudioGen/cloud/PitShoreAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_CarpBubbleBlow</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpBlow1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpBlow2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpBlow3</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>19</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <distRange><min>8</min><max>35</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Pit_CarpBubblePop</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpPop1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpPop2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpPop3</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>19</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.1</max></pitchRange>
+        <distRange><min>8</min><max>35</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>
