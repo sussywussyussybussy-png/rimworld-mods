@@ -186,6 +186,7 @@ namespace OpenSeas
             { "WatchDesk",     new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 2) } },
             { "WatchDeskLit",  new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 2), Y("Chemfuel", 0, 1) } },
             { "KeepersDesk",   new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },
+            { "KeepersDeskLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },            // round 217: its night twin
             { "LedgerDesk",    new[] { Y("WoodLog", 3, 6), Y("Silver", 0, 3) } },
             { "LedgerDeskLit", new[] { Y("WoodLog", 3, 6), Y("Silver", 0, 3) } },            // round 214: its night twin
             { "MatronDesk",    new[] { Y("WoodLog", 3, 6), Y("MedicineIndustrial", 0, 1) } },
@@ -798,6 +799,7 @@ namespace OpenSeas
             { "LaneBar",        new[] { Y("@alcohol", 2, 5), Y("@snack", 2, 5) } },
             { "ShoeRack",       new[] { Y("Leather_Plain", 3, 8) } },
             { "CinemaPaybox",   new[] { Y("Silver", 15, 45) } },
+            { "CinemaPayboxLit", new[] { Y("Silver", 15, 45) } },                           // round 217: its night twin
             { "BalconyFront",   new[] { Y("Gold", 0, 2), Y("WoodLog", 2, 4) } },
             // the post office: what people send to those they love
             { "ParcelRack",     new[] { Y("Silver", 0, 12), Y("MedicineIndustrial", 0, 2), Y("Cloth", 0, 15), Y("ComponentIndustrial", 0, 1), Y("@snack", 0, 4) } },

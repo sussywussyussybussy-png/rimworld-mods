@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drowned lighthouse's own pieces. Round 217: the keeper's desk's night twin (PitNightShift). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KeepersDeskLit</defName>
+    <label>keeper's desk, its lamp lit</label>
+    <description>The lightkeeper's desk at night, the reading lamp on its stand lit over the log, the way it was every night while the light went round overhead. A fresh line is in the log under the last one, in the same hand: LAMP LIT. The barometer still says Fair. Taken apart: the desk, and its brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KeepersDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,214,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -64,4 +64,21 @@
     </graphicData>
   </ThingDef>
 
+  <!-- Round 217: the paybox's night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CinemaPayboxLit</defName>
+    <label>paybox, lit up</label>
+    <description>The drowned cinema's paybox at night, open for the late showing: every bulb round its sign lit and a lamp on inside the booth behind the glass, the tickets laid out on the ledge, the float in the till. Nobody is in the booth to take the money. The next ticket on the roll has already been torn off. Taken apart: the float.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CinemaPayboxLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(255,210,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
