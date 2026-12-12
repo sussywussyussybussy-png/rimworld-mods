@@ -169,6 +169,9 @@ namespace OpenSeas
         public bool lastDayOfTerm;                                                   // every lesson learned: the school let out (round 799)
         public int rosettes;                                                         // sports days won in the drowned school (round 797)
         public bool schoolReport;                                                    // the school report has come home (round 794)
+        public bool schoolPhoto;                                                     // the school photograph has come home (round 1490)
+        public List<int> photoIds = new List<int>();                                 // divers in the school photograph, and their names
+        public List<string> photoNames = new List<string>();
         public int goldStars;                                                        // right answers on the drowned school's blackboards (round 790)
         public List<string> lessonsLearned = new List<string>();                     // questions the colony has answered right, ever
         public bool allPaired;                                                       // every sock of the launderette paired: the last basket (round 789)
@@ -390,6 +393,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref allPaired, "osPitLogAllPaired", false);
             Scribe_Values.Look(ref goldStars, "osPitLogGoldStars", 0);
             Scribe_Values.Look(ref schoolReport, "osPitLogSchoolReport", false);
+            Scribe_Values.Look(ref schoolPhoto, "osPitLogSchoolPhoto", false);
+            Scribe_Collections.Look(ref photoIds, "osPitLogPhotoIds", LookMode.Value);
+            if (photoIds == null) photoIds = new List<int>();
+            Scribe_Collections.Look(ref photoNames, "osPitLogPhotoNames", LookMode.Value);
+            if (photoNames == null) photoNames = new List<string>();
             Scribe_Values.Look(ref rosettes, "osPitLogRosettes", 0);
             Scribe_Values.Look(ref lastDayOfTerm, "osPitLogLastDayOfTerm", false);
             Scribe_Collections.Look(ref seedPackets, "osPitLogSeedPackets", LookMode.Value);

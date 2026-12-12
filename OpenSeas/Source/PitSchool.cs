@@ -54,6 +54,18 @@
 //    +3 elsewhere), the diver gets the leavers' book (OS_PitLeaversBook, Building_PitLeaversBook: every day at HomeTime,
 //    everyone in its room has "home time" +2 and HomeXp Intellectual; ErrorOnce 81224164), and from then on the school
 //    is on holiday: nothing hunts on its layer ever again (PitSchool.Holiday, a map-wide hush in PitHunt).
+//  - THE TRUANT (round 1489). When the register is called, one name is never answered: the truant clownfish's, marked
+//    absent (mem.truantAbsent). It only comes in at night. The first diver who comes within TruantReach of a truant
+//    clownfish later that dive has found it (mem.truantFound, once a dive): it is marked "present, late", the colony has
+//    a gold star for it (PitLog.goldStars, which can bring the school report home), and the finder has "found the
+//    truant" (OS_PitThought_FoundTheTruant, +3).
+//  - THE SCHOOL PHOTOGRAPH (round 1490). At PhotoHour, on a dive when the register has been called, once a dive
+//    (mem.photoDay), the whole school sits for its photograph in the playground, and the divers on the layer with it.
+//    The first time, the photograph comes home (PitLog.schoolPhoto; OS_PitSchoolPhoto, Building_PitSchoolPhoto, given
+//    minified to a diver, with a letter); after that, divers not yet in it appear in it at home (PitLog.photoIds,
+//    photoNames). Its inspect string names everyone in it, and who is gone. Every evening at LookHour everyone in its
+//    room looks at it: OS_PitThought_SchoolPhoto, "the school photograph" (+1), "in the school photograph" (+2, if they
+//    are in it) or "faces in the photograph" (+1, if someone in it has died or left). ErrorOnce 81237230.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -97,6 +109,69 @@ namespace OpenSeas
                 if (n > 0) MoteMaker.ThrowText(DrawPos, Map, "*home time*", 3f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leavers' book: " + e, 81224164); }
+        }
+    }
+
+    // The school photograph at home (round 1490).
+    public class Building_PitSchoolPhoto : Building
+    {
+        public const int LookHour = 19;
+        int lastDay = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref lastDay, "osSchoolPhotoDay", -1);
+        }
+
+        // Ids of the colonists alive and still the colony's, to tell who in the photograph is gone.
+        static HashSet<int> Here()
+        {
+            var here = new HashSet<int>();
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists) here.Add(c.thingIDNumber);
+            return here;
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            PitLog log = PitLog.Get;
+            if (log == null || log.photoNames.Count == 0) return s;
+            HashSet<int> here = Here();
+            string names = "";
+            int n = Math.Min(log.photoIds.Count, log.photoNames.Count);
+            for (int i = 0; i < n; i++)
+                names += (i == 0 ? "" : i == n - 1 ? " and " : ", ") + log.photoNames[i] + (here.Contains(log.photoIds[i]) ? "" : " (gone)");
+            string add = "The whole drowned school in rows, and among them: " + names + ".";
+            return s.NullOrEmpty() ? add : s + "\n" + add;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay || GenLocalDate.HourOfDay(Map) != LookHour) return;
+                lastDay = day;
+                PitLog log = PitLog.Get;
+                if (log == null || log.photoIds.Count == 0) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                HashSet<int> here = Here();
+                bool gone = false;
+                foreach (int id in log.photoIds) if (!here.Contains(id)) { gone = true; break; }
+                int looked = 0;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.GetRoom() != room) continue;
+                    PitThoughts.Give(p, "OS_PitThought_SchoolPhoto", gone ? 2 : log.photoIds.Contains(p.thingIDNumber) ? 1 : 0);
+                    looked++;
+                }
+                if (looked > 0) MoteMaker.ThrowText(DrawPos, Map, gone ? "*still there, in the back row*" : "*say cheese*", 3f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the school photograph: " + e, 81237230); }
         }
     }
 
@@ -167,6 +242,9 @@ namespace OpenSeas
         public const float PlayXp = 400f;
         public const string TruantDef = "Fish_Pit_TruantSquid";
         public const string BookDef = "OS_PitLeaversBook";
+        public const float TruantReach = 2.5f;
+        public const int PhotoHour = 10;
+        public const string PhotoDef = "OS_PitSchoolPhoto";
 
         // The parts in the drowned school's play, "The Sea Comes In", handed out from a cardboard box.
         public static readonly string[] Parts =
@@ -214,6 +292,8 @@ namespace OpenSeas
             SportsDay(map, mem);
             SchoolPlay(map, mem);
             Register(map, mem);
+            Truant(map, mem);
+            Photograph(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -283,7 +363,72 @@ namespace OpenSeas
             for (int i = 0; i < divers.Count; i++) names += (i == 0 ? "" : i == divers.Count - 1 ? " and " : ", ") + divers[i].LabelShort;
             string them = "";
             for (int i = 0; i < answered.Count; i++) them += (i == 0 ? "" : i == answered.Count - 1 ? " and " : ", ") + answered[i];
-            Messages.Message("Nine o'clock, and a voice through the drowned school is calling the register, name by name, and " + names + " answered \"present\"." + (answered.Count > 0 ? " Then it called " + them + ", who are dead; and each time, from somewhere in the school, a pencil fish answered \"present\" for them." : ""), new LookTargets(divers[0]), MessageTypeDefOf.NeutralEvent, false);
+            mem.truantAbsent = true;
+            Messages.Message("Nine o'clock, and a voice through the drowned school is calling the register, name by name, and " + names + " answered \"present\"." + (answered.Count > 0 ? " Then it called " + them + ", who are dead; and each time, from somewhere in the school, a pencil fish answered \"present\" for them." : "") + " One name nobody answered to, though it was called twice. The voice sighed, and a pen scratched: the truant clownfish, absent again.", new LookTargets(divers[0]), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the school photograph (round 1490)
+        static void Photograph(Map map, PitMapMemory mem)
+        {
+            if (mem.photoDay || !mem.registerCalled || GenLocalDate.HourOfDay(map) != PhotoHour) return;
+            var sitters = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && !p.InMentalState) sitters.Add(p);
+            if (sitters.Count == 0) return;
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            mem.photoDay = true;
+            var fresh = new List<Pawn>();
+            foreach (Pawn p in sitters)
+            {
+                MoteMaker.ThrowText(p.DrawPos, map, "*click*", 3f);
+                if (log.photoIds.Contains(p.thingIDNumber)) continue;
+                log.photoIds.Add(p.thingIDNumber);
+                log.photoNames.Add(p.LabelShort);
+                fresh.Add(p);
+            }
+            string names = "";
+            for (int i = 0; i < fresh.Count; i++) names += (i == 0 ? "" : i == fresh.Count - 1 ? " and " : ", ") + fresh[i].LabelShort;
+            if (!log.schoolPhoto)
+            {
+                log.schoolPhoto = true;
+                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(PhotoDef);
+                if (pd == null) return;
+                Thing ph = ThingMaker.MakeThing(pd);
+                Thing mini = pd.Minifiable ? MinifyUtility.MakeMinified(ph) : ph;
+                Pawn by = sitters[0];
+                if (by.inventory == null || !by.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, by.PositionHeld, map, ThingPlaceMode.Near);
+                Find.LetterStack.ReceiveLetter("The school photograph", "Ten o'clock in the drowned school, and out in the playground someone has set up benches in rows, and a big wooden camera on a tripod with a black cloth over the back of it, and nobody under the cloth.\n\nThe whole school came and sat for it. The chalk forams along the front. The pencil fish in straight lines. The hopscotch frog, cross-legged. The headmaster marabou at the end of the back row, very tall, in its gown. And " + names + ", who were told where to sit by nobody and sat there, squinting, though there is no sun down there to squint at.\n\nThe shutter went, slowly. Afterwards the photograph was lying on the bench, already printed and framed. " + by.LabelShort + " has it. Anyone who sits for the school photograph on a later dive will be in it, at home, the next time someone looks.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            }
+            else if (fresh.Count > 0)
+                Messages.Message("Ten o'clock in the drowned school: photograph day, benches in rows in the playground and the camera with nobody under its cloth. " + names + " sat in the back row, squinting. At home, in the school photograph, there " + (fresh.Count == 1 ? "is a new face" : "are new faces") + " in the back row now.", new LookTargets(fresh[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the truant (round 1489)
+        static void Truant(Map map, PitMapMemory mem)
+        {
+            if (!mem.truantAbsent || mem.truantFound) return;
+            List<Pawn> clowns = PitLido.Alive(map, TruantDef);
+            if (clowns.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn c = null;
+                for (int i = 0; i < clowns.Count; i++) if (clowns[i].Position.InHorDistOf(p.Position, TruantReach)) { c = clowns[i]; break; }
+                if (c == null) continue;
+                mem.truantFound = true;
+                if (c.InMentalState && c.MentalState != null) c.MentalState.RecoverFromState();
+                PitLog log = PitLog.Get;
+                if (log != null)
+                {
+                    log.goldStars++;
+                    if (!log.schoolReport && log.goldStars >= ReportStars) GiveReport(p, map, log);
+                }
+                PitThoughts.Give(p, "OS_PitThought_FoundTheTruant");
+                MoteMaker.ThrowText(c.DrawPos, map, "*present, late*", 4f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*a gold star*", 3f);
+                Messages.Message(p.LabelShort + " has found the truant clownfish, at the back of an empty classroom with its chin on the windowsill, looking out at the dark water as if it were a playground. It came along quietly enough. Somewhere a pen scratched in the register: present, late. A gold star for " + p.LabelShort + ", for attendance. (" + (log != null ? log.goldStars : 0) + " gold stars for the colony.)", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- detention (round 791)
