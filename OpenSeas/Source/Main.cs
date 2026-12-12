@@ -69,6 +69,7 @@ namespace OpenSeas
             try { DeckLevels.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] keeping ships' decks to one level: " + e.Message); }
             try { SunkCrew.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] a sunken ship's people: " + e.Message); }
             try { SmoothSailing.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] ships under way with no path: " + e.Message); }
+            try { InteriorPortals.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] ships' decks and Vehicle Interior Framework: " + e.Message); }
             SeaWeather.Patch(h, notes);
             Surfacing.Patch(h, notes);
             Diving.Patch(h, notes);
