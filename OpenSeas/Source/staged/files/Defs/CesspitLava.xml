@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 177 of the perfect cesspit: the cone's thrown rocks and somebody's cooking in the lava gardens (PitPlacesG.cs, LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VolcanicBomb</defName>
+    <label>volcanic bomb</label>
+    <description>A spindle of lava the size of a sheep, thrown out of the cone and spun into shape in flight, with twisted tails where it tore free. Its skin cooled to black glass before it landed and then split like the crust of a loaf as the inside swelled, and the splits still glow. It sits in the little crater of ash it made. Taken apart: dark stone, and the glass of its skin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VolcanicBomb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,130,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrackPot</defName>
+    <label>pot on a crack</label>
+    <description>A black iron pot wedged with two stones over a glowing crack in the glass, the cheapest stove anyone ever had. The water in it is at a rolling boil and there are eggs in it, boiled hard long ago and still boiling, and the lid has been pushed aside and leant against the pot by someone who meant to come back. Taken apart: the pot's iron, and the eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrackPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,140,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

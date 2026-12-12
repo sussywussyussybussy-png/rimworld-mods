@@ -1102,6 +1102,31 @@ namespace OpenSeas
                     p.Rock((a + d * u + sd * 2.6f).ToIntVec3()); p.Rock((a + d * u - sd * 2.6f).ToIntVec3());
                 }
             }
+            // (round 177) the cone's thrown rocks, lying in their ash craters round it, thicker near the cone
+            ThingDef bomb = F("VolcanicBomb"), pot = F("CrackPot");
+            int thrown = Rand.RangeInclusive(9, 14);
+            for (int k = 0; k < thrown * 3 && thrown > 0; k++)
+            {
+                IntVec3 c = (cone + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (13f + Mathf.Pow(Rand.Value, 1.6f) * 26f)).ToIntVec3();
+                if (!G_Room(p, bomb, c, 1)) continue;
+                Put(p, bomb, c.x, c.z);
+                thrown--;
+            }
+            // and two or three pots of eggs left boiling on the hot cracks, away from the cone
+            int pots = Rand.RangeInclusive(2, 3);
+            for (int k = 0; k < 40 && pots > 0; k++)
+            {
+                IntVec3 c = PlaceSpot(p, 12, 18f).ToIntVec3();
+                if ((p.V(c) - cone).magnitude < 22f) continue;
+                for (int t = 0; t < 30; t++)
+                {
+                    IntVec3 q = c + new IntVec3(Rand.RangeInclusive(-5, 5), 0, Rand.RangeInclusive(-5, 5));
+                    if (!q.InBounds(p.map) || q.GetTerrain(p.map) != ember || !G_Room(p, pot, q, 1)) continue;
+                    Put(p, pot, q.x, q.z);
+                    pots--;
+                    break;
+                }
+            }
             G_End(p, 4f);
         }
 
