@@ -25,8 +25,7 @@ namespace OpenSeas
         //    behind it the cooling room with its cane couches and towels;
         //  - the east wing: the slipper baths, a corridor of cubicles each with its own deep enamel bath;
         //  - the back: two steam rooms in the corners, and between them the towel store.
-        // (not finished: named so PitLayouts does not find it yet; its side rooms come out with no way in)
-        static void BathLayoutUnfinished(PitPlan p)
+        static void BathLayout(PitPlan p)
         {
             p.ownExtras = true;
             p.NoiseFloor(0.03f);
@@ -144,28 +143,57 @@ namespace OpenSeas
             CellRect store = Span(b.minX + G(30) + 2, back + 1, b.maxX - G(30) - 2, b.maxZ - 1);
             for (int z = store.minZ + 3; z <= store.maxZ - 1; z += 3)
                 for (int x = store.minX + 2; x <= store.maxX - 2; x += 3)
-                    if (Mathf.Abs(x - mx) > 3) Most(p, towels, x, z, 0.4f);
+                    if (Mathf.Abs(x - mx) > 3) Most(p, towels, x, z, 0.25f);
 
             // ---- the great hall: the plunge round the hole, and the pools in rows going off into the dark
             CellRect hall = Span(west + 1, front + 1, east - 1, back - 1);
             p.Disc(p.MidV, p.keep + 3f, delegate(IntVec3 q) { if (!p.Middle(q)) p.Floor(q, dark); });
             p.Ring(p.MidV, p.keep + 3.5f, 0, 0f, delegate(IntVec3 q) { p.Floor(q, white); });
             for (float a = 0f; a < 360f; a += 30f) Post(p, At(p, a, p.keep + 6f));
+            // two walks through the hall, crossing at the plunge: from the changing rooms to the back, and across from the hot
+            // room to the slipper baths, each laid in white with a colonnade either side
+            for (int z = hall.minZ; z <= hall.maxZ; z++)
+                for (int x = mx - 2; x <= mx + 2; x++) { IntVec3 c = new IntVec3(x, 0, z); if (!p.Middle(c)) p.Floor(c, x == mx - 2 || x == mx + 2 ? green : white); }
+            for (int x = hall.minX; x <= hall.maxX; x++)
+                for (int z = mz - 2; z <= mz + 2; z++) { IntVec3 c = new IntVec3(x, 0, z); if (!p.Middle(c)) p.Floor(c, z == mz - 2 || z == mz + 2 ? green : white); }
+            for (int z = hall.minZ + 3; z <= hall.maxZ - 3; z += 6)
+            {
+                if (Mathf.Abs(z - mz) < p.keep + 7f) continue;
+                Post(p, new IntVec3(mx - 4, 0, z)); Post(p, new IntVec3(mx + 4, 0, z));
+            }
+            for (int x = hall.minX + 3; x <= hall.maxX - 3; x += 6)
+            {
+                if (Mathf.Abs(x - mx) < p.keep + 7f) continue;
+                Post(p, new IntVec3(x, 0, mz - 4)); Post(p, new IntVec3(x, 0, mz + 4));
+            }
             for (int z = hall.minZ + 6; z <= hall.maxZ - 4; z += 10)
                 for (int x = hall.minX + 6; x <= hall.maxX - 4; x += 10)
                 {
                     IntVec3 c = new IntVec3(x, 0, z);
                     if (c.InHorDistOf(p.mid, p.keep + 10f)) continue;
+                    if (Mathf.Abs(x - mx) <= 6 || Mathf.Abs(z - mz) <= 6) continue;
                     p.Ring(p.V(c), 2.6f, 0, 0f, delegate(IntVec3 q) { if (!p.Solid(q)) p.Floor(q, white); });
                     PutBig(p, pool, c);
                     if (!new IntVec3(x + 5, 0, z + 5).InHorDistOf(p.mid, p.keep + 7f)) Post(p, new IntVec3(x + 5, 0, z + 5));
                     if (Chance(0.35f)) Put(p, steam, x + 5, z);
-                    if (Chance(0.12f)) Put(p, towels, x, z + 3);
+                    if (Chance(0.06f)) Put(p, towels, x, z + 3);
                 }
 
+            // side doors out of the hot room, the cooling room and the towel store, and the bathhouse's pavement all round it
+            // (the cave's edge came in and touched the walls, and cut the ground outside into pockets nobody could reach)
+            Gap(p, new IntVec3(b.minX, 0, hot.CenterCell.z), false, 3);
+            Gap(p, new IntVec3(b.minX, 0, cool.CenterCell.z), false, 3);
+            Gap(p, new IntVec3(mx, 0, b.maxZ), true, 3);
+            Gap(p, new IntVec3(cor, 0, back), true, 3);
             ClearDoors(p);
-            Unshut(p);
             p.Rim(4f);
+            foreach (IntVec3 c in b.ExpandedBy(3))
+            {
+                if (b.Contains(c) || !p.In(c)) continue;
+                p.Clear(c);
+                p.Floor(c, white);
+            }
+            Unshut(p);
         }
     }
 }
