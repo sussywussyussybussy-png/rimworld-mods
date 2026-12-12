@@ -98,6 +98,10 @@ namespace OpenSeas
         {
             { "Fair", new[] { "Dusk at the drowned fair, and the naphtha flares have caught all down the midways, roaring yellow on their poles. The stalls are lit, and somewhere the organ has started on its three notes again.",
                               "Morning at the drowned fair. The flares are out, and the prizes on the stalls have been moved about in the night." } },
+            // round 49: the ballroom shares the park's music stands, the canal the bakery's kneading troughs
+            { "Ballroom", new[] { "Night in the drowned ballroom, and the little lamps have come on over the music stands on the band's dais, the music open at a waltz. The floor has been chalked for dancing. Nobody has come.",
+                                  "Morning in the drowned ballroom: the lamps over the music stands are out, and there are scuff marks in the chalk on the floor that were not there last night." } },
+            { "Canal",    new[] { "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null } },
         };
 
         public static void Tick(Map map)
@@ -134,7 +138,7 @@ namespace OpenSeas
                 if (!any || owner < 0) return;
                 say = night && !(Shifts[owner].winterOff && winter) ? Shifts[owner].dusk : Shifts[owner].dawn;
                 string[] own;
-                if (LayerSays.TryGetValue(cd.biome, out own) && own[night ? 0 : 1] != null) say = own[night ? 0 : 1];
+                if (LayerSays.TryGetValue(cd.biome, out own)) say = own[night ? 0 : 1];       // a layer's own words are final: null is silence
                 if (say == null) return;
                 int day = GenDate.DaysPassed;
                 Dictionary<int, int> told = night ? toldDusk : toldDawn;
