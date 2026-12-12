@@ -350,6 +350,8 @@ namespace OpenSeas
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
+            { "LensGrinder",    new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 189: the prism caves
+            { "PackedLenses",   new[] { Y("OS_PitGlass", 10, 16), Y("WoodLog", 2, 3) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

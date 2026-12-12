@@ -439,13 +439,41 @@ namespace OpenSeas
             {
                 if (!p.In(c) || p.Solid(c) || p.Middle(c) || !Chance(0.1f)) continue;
                 bool wall = false;
-                for (int i = 0; i < 4; i++) { IntVec3 o = c + GenAdj.CardinalDirections[i]; if (o.InBounds(p.map) && p.Solid(o)) wall = true; }
+                // (round 189) the rock wall only: counting crystals already grown as wall let them chain right across a
+                // passage and shut a chamber off
+                for (int i = 0; i < 4; i++) { IntVec3 o = c + GenAdj.CardinalDirections[i]; if (o.InBounds(p.map) && p.Solid(o) && (o.GetEdifice(p.map) == null || o.GetEdifice(p.map).def != prism)) wall = true; }
                 if (wall && (p.V(c) - p.MidV).magnitude > p.keep + 3f) Put(p, prism, c.x, c.z);
             }
             for (int i = 1; i < rooms.Count; i++)
                 if (sizes[i] > 10f) for (int k = 0; k < 5; k++) H_Put(p, prism, rooms[i] + Vector3Utility.FromAngleFlat(k * 72f + Rand.Range(-20f, 20f)) * Rand.Range(0.5f, 2.2f));
             Unshut(p);
             p.Rim(3f);
+            // (round 189) the lens grinders' workshops: in two or three of the bigger chambers, a treadle grinder off to one
+            // side of the crystals in the middle, and a crate or two of lenses packed beside it
+            ThingDef grinder = F("LensGrinder"), packed = F("PackedLenses");
+            List<int> order = new List<int>();
+            for (int i = 1; i < rooms.Count; i++) if (sizes[i] > 14f) order.Add(i);
+            order.Shuffle();
+            int shops = Rand.RangeInclusive(2, 3);
+            foreach (int i in order)
+            {
+                if (shops <= 0) break;
+                for (int t = 0; t < 12; t++)
+                {
+                    Vector3 at = rooms[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(5f, 8f);
+                    IntVec3 c = at.ToIntVec3();
+                    if (!G_Room(p, grinder, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, grinder, c.x, c.z); shops--;
+                    int n = Rand.RangeInclusive(1, 2);
+                    for (int u = 0; u < 12 && n > 0; u++)
+                    {
+                        IntVec3 b2 = c + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                        if (b2.InHorDistOf(c, 1.5f) || !G_Room(p, packed, b2, 1) || !G_Joined(p, b2, 60)) continue;
+                        Put(p, packed, b2.x, b2.z); n--;
+                    }
+                    break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the fossil bed
