@@ -97,6 +97,10 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the post office: what people send to those they love
+            { "ParcelRack",     new[] { Y("Silver", 0, 12), Y("MedicineIndustrial", 0, 2), Y("Cloth", 0, 15), Y("ComponentIndustrial", 0, 1), Y("@snack", 0, 4) } },
+            { "PillarBox",      new[] { Y("Steel", 8, 15) } },
+            { "PostCounter",    new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
             // the observatory: brass and lenses
             { "Telescope",      new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },
             { "Orrery",         new[] { Y("Steel", 6, 12), Y("Gold", 1, 2) } },

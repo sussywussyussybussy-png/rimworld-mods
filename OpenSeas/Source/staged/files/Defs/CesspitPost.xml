@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 17 of the perfect cesspit: the sea's post office pieces, laid by PostLayout (PitPlaces18.cs).
+     Art: tools/cesspit-art/art_post.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PostCounter</defName>
+    <label>post office counter</label>
+    <description>A length of the sea's post office counter, polished wood worn pale where elbows leaned, a brass grille above it with a gap at the bottom to pass things through. A letter waits on it to be weighed, and a parcel tied with string. Nobody is behind the grille. Something is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PostCounter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PillarBox</defName>
+    <label>pillar box</label>
+    <description>A red cast-iron pillar box on the drowned street outside the sea's post office, its slot black, its collection times still legible: the last collection was a long time ago, and the box is full to the slot. Some of the letters in it are very recent.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PillarBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParcelRack</defName>
+    <label>rack of parcels</label>
+    <description>Shelves of undelivered parcels in the sea's post office, brown paper and string, stamps from everywhere, addressed to people the sea took. Nobody is coming for them. Taken down and opened, they hold whatever people send to those they love: money, medicine, warm things, odd things.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParcelRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WritingDesk</defName>
+    <label>writing desk</label>
+    <description>A writing desk in the public side of the sea's post office, green leather, an inkwell, a pen, and a letter on it begun and not finished. Read over its shoulder, it is an answer to one of the letters in the pigeonholes. By day the lamp is out and nobody writes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WritingDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WritingDeskLit</defName>
+    <label>writing desk, lamp lit</label>
+    <description>The writing desk at night: its lamp is lit and the letter on it is longer than it was. The pen is in the ink. Nobody is sitting there. This is how some of the letters in the pigeonholes have been answered.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WritingDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
