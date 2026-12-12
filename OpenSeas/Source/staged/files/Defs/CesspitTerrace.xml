@@ -361,4 +361,21 @@
     <fillPercent>0.4</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoardedDoorLit</defName>
+    <label>boarded-up door, a light behind it</label>
+    <description>The boarded-up front door of a shut-up house at night, and a light showing in the house behind it: a line of it under the door, a gleam down its edges, the bill on the letterbox lit from behind. Somebody is in there, moving from room to room. Taken apart: the planks, the nails, the knocker.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoardedDoorLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

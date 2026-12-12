@@ -156,6 +156,7 @@ namespace OpenSeas
             new Shift("WatchmansHut", "WatchmansHutLit", 1f, false, null, null),               // round 149: the watchman's fire
             new Shift("Scarecrow", "ScarecrowLantern", 0.6f, false, null, null),               // round 152: the turnip lanterns
             new Shift("Headstone", "HeadstoneCandle", 0.3f, false, null, null),                 // round 154: lights left on the graves
+            new Shift("BoardedDoor", "BoardedDoorLit", 0.15f, false, null, null),              // round 159: somebody in the shut-up house
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

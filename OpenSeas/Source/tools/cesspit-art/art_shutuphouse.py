@@ -1,6 +1,8 @@
 # Round 155 of the perfect cesspit: the shut-up house's two pieces, 128x128 each, in the cesspit features' flat style.
 #   BoardedDoor.png  the front door of a house shut up: green paint flaking, planks nailed across it, the knocker still
 #                    on, a bill pasted over the letterbox (blocky strokes for lettering nobody can read now).
+#   BoardedDoorLit.png (round 159) the same door at night, a light showing in the house behind it: a line of it under
+#                    the door, a gleam through the cracks between the boards, the bill lit from behind.
 #   DustSheets.png   furniture under dust sheets: the hump of an armchair, a little table, a standard lamp's shade
 #                    poking up, all of it in grey-white cloth gone slack, its folds shadowed.
 #   python art_shutuphouse.py "<staged Textures>/OpenSeas/Cesspit/Features"
@@ -26,6 +28,22 @@ d.rectangle((48, 72, 80, 92), fill=(236, 226, 196, 255), outline=(90, 80, 70, 25
 for i, y in enumerate((76, 81, 86)):
     d.line((52, y, 76 - i * 6, y), fill=(160, 50, 40, 255) if i == 0 else (80, 70, 60, 255), width=2)
 im.save(os.path.join(D, 'BoardedDoor.png'))
+
+# (round 159) the night twin: everything in the dusk, and lamplight from inside showing round the door
+lit = im.copy()
+px = lit.load()
+for y in range(128):
+    for x in range(128):
+        r, g, b, a = px[x, y]
+        if a: px[x, y] = (int(r * 0.6), int(g * 0.6), int(b * 0.7), a)
+d = ImageDraw.Draw(lit)
+d.rectangle((34, 114, 94, 118), fill=(255, 214, 140, 255))                                   # the light under the door
+for (x0, y0, x1, y1) in ((35, 17, 36, 113), (92, 17, 93, 113)):                             # and down its edges
+    d.rectangle((x0, y0, x1, y1), fill=(240, 190, 110, 255))
+d.rectangle((48, 72, 80, 92), fill=(250, 226, 170, 255), outline=(120, 90, 60, 255))         # the bill, lit from behind
+for i, y in enumerate((76, 81, 86)):
+    d.line((52, y, 76 - i * 6, y), fill=(150, 60, 40, 255) if i == 0 else (110, 90, 70, 255), width=2)
+lit.save(os.path.join(D, 'BoardedDoorLit.png'))
 
 im = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
 d = ImageDraw.Draw(im)
