@@ -15,4 +15,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- the evening gourami's bubble nest (round 1590, PitUnderside.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_BubbleNest</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>breathed a bubble nest</label>
+        <description>A fish the size of a cow and the colour of a sunset blew a raft of bubbles over me, and I put my head in it and breathed. The air in it was warm, and it tasted of evening.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

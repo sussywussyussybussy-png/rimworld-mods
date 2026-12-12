@@ -26,6 +26,7 @@ namespace OpenSeas
         public Dictionary<int, int> hatched = new Dictionary<int, int>();   // the egg orchard's hatchlings: first seen tick (round 595)
         public Dictionary<int, int> gazed = new Dictionary<int, int>();     // the upside-down sea: steps by the moon-gazers, or -1 (round 597)
         public bool toldBubbles;
+        public List<int> nested = new List<int>();                          // the upside-down sea: divers given a bubble nest by the evening gourami (round 1590)
         public List<int> picked = new List<int>();                          // egg trees that have dropped their ripe eggs (round 598)
         public List<int> wardensDead = new List<int>();                     // egg wardens whose deaths have been seen to (PitEggWarden, round 1279)
         public List<int> unguarded = new List<int>();                       // egg trees left unguarded by a dead warden, till morning (round 1279)
@@ -699,6 +700,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref grown, "osGrown", 0);
             Scribe_Collections.Look(ref gazed, "osGazed", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref toldBubbles, "osToldBubbles", false);
+            Scribe_Collections.Look(ref nested, "osNested", LookMode.Value);
             Scribe_Collections.Look(ref picked, "osPicked", LookMode.Value);
             Scribe_Collections.Look(ref wardensDead, "osWardensDead", LookMode.Value);
             if (wardensDead == null) wardensDead = new List<int>();
@@ -1836,6 +1838,7 @@ namespace OpenSeas
                 if (looked == null) looked = new Dictionary<int, int>();
                 if (hatched == null) hatched = new Dictionary<int, int>();
                 if (gazed == null) gazed = new Dictionary<int, int>();
+                if (nested == null) nested = new List<int>();
                 if (picked == null) picked = new List<int>();
                 if (cards == null) cards = new List<int>();
                 if (jars == null) jars = new List<int>();
