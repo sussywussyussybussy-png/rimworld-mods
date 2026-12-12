@@ -296,6 +296,8 @@ namespace OpenSeas
         public List<int> likenessUsed = new List<int>();                        // round 942: likeness shield bugs that have taken a diver's face, this dive
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
+        public List<int> poseHeld = new List<int>();                            // round 1562: divers holding a pose the curtain devil has been fooled by
+        public List<int> poseSpent = new List<int>();                           // divers whose pose has been broken, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
         public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin cranes back up, this dive
         public List<int> splitBy = new List<int>();                             // round 1536: divers who have made the seven-ten split between two tenpin cranes, this dive
@@ -557,6 +559,8 @@ namespace OpenSeas
         public Dictionary<int, int> ovenNear = new Dictionary<int, int>();    // round 830: diver -> looks at a bread oven
         public List<int> ovenOpened = new List<int>();                          // divers who have opened an oven, this dive
         public Dictionary<int, int> ovenRising = new Dictionary<int, int>();  // round 1495: an opened oven -> its dough comes out at (tick)
+        public Dictionary<int, int> topNear = new Dictionary<int, int>();     // round 1561: diver -> looks at a spinning top phalarope, standing still
+        public List<int> topWatched = new List<int>();                          // divers a spinning top phalarope has spun round, this dive
         public List<int> marbled = new List<int>();                             // round 828: divers who stepped among the marble volvoxes, this dive
         public bool fortunePlaced;                                              // round 827: the fortune machine stood by a wall, this dive
         public Dictionary<int, int> fortuneNear = new Dictionary<int, int>(); // diver -> looks at it
@@ -1052,6 +1056,10 @@ namespace OpenSeas
             if (puppetSince == null) puppetSince = new Dictionary<int, int>();
             Scribe_Collections.Look(ref puppeted, "osPuppeted", LookMode.Value);
             if (puppeted == null) puppeted = new List<int>();
+            Scribe_Collections.Look(ref topNear, "osTopNear", LookMode.Value, LookMode.Value);
+            if (topNear == null) topNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref topWatched, "osTopWatched", LookMode.Value);
+            if (topWatched == null) topWatched = new List<int>();
             Scribe_Collections.Look(ref marbled, "osMarbled", LookMode.Value);
             Scribe_Collections.Look(ref ovenNear, "osOvenNear", LookMode.Value, LookMode.Value);
             if (ovenNear == null) ovenNear = new Dictionary<int, int>();
@@ -1528,6 +1536,10 @@ namespace OpenSeas
             if (stillSince == null) stillSince = new Dictionary<int, int>();
             Scribe_Collections.Look(ref stillTold, "osStillTold", LookMode.Value);
             if (stillTold == null) stillTold = new List<int>();
+            Scribe_Collections.Look(ref poseHeld, "osPoseHeld", LookMode.Value);
+            if (poseHeld == null) poseHeld = new List<int>();
+            Scribe_Collections.Look(ref poseSpent, "osPoseSpent", LookMode.Value);
+            if (poseSpent == null) poseSpent = new List<int>();
             Scribe_Collections.Look(ref likenessUsed, "osLikenessUsed", LookMode.Value);
             if (likenessUsed == null) likenessUsed = new List<int>();
             Scribe_Values.Look(ref curtainWarned, "osCurtainWarned", false);

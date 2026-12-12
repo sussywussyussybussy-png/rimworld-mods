@@ -71,6 +71,13 @@
 //    behind it swims back to them, by day and by night, and since nothing slips away with a diver near, it stays after
 //    dusk; Candlelit then keeps the curtain devil off that diver all night. It is lost if they get WickLost away from
 //    it, or it dies. OS_PitThought_CandleCarried (+2). ErrorOnce 81237510.
+//  - HOLDING A POSE (round 1562). Standing stock still fooled everything but the curtain Tasmanian devil, which knows
+//    every figure in the place. But a diver with an artist's eye (Artistic PoseSkill or more) who has stood still
+//    among the figures for StillTicks is not only standing still: they are holding a pose, chin up, one hand just so,
+//    and the first time the curtain devil sees them so (PitWaxworks.Still, now also for it), it stops, and looks, and
+//    goes by, taking them for a figure it had somehow missed; and while they hold the pose it does not start after
+//    them (poseHeld). Once a dive each: when they move the pose is broken (poseSpent), and the devil is not fooled by
+//    them twice. OS_PitThought_HeldAPose (+3) and PoseXp Artistic. Soft wax still gives everyone away. ErrorOnce 81237581.
 //  - Also (round 1517): The Last Figure, the last of the list, is the finale's own and can no longer come up
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.figuresNamed at the finale. Saved lists keep them by
@@ -533,29 +540,69 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 bool still = !p.Downed && (p.pather == null || !p.pather.Moving) && Near(figures, p.Position, StillReach) != null;
-                if (!still) { mem.stillSince.Remove(p.thingIDNumber); continue; }
+                if (!still)
+                {
+                    mem.stillSince.Remove(p.thingIDNumber);
+                    if (mem.poseHeld.Remove(p.thingIDNumber))                   // the pose is broken (round 1562)
+                    {
+                        mem.poseSpent.Add(p.thingIDNumber);
+                        MoteMaker.ThrowText(p.DrawPos, map, "*breathes out*", 3f);
+                    }
+                    continue;
+                }
                 int since;
                 if (!mem.stillSince.TryGetValue(p.thingIDNumber, out since)) { mem.stillSince[p.thingIDNumber] = now; continue; }
                 if (now - since >= StillTicks && !mem.stillTold.Contains(p.thingIDNumber))
                 {
                     mem.stillTold.Add(p.thingIDNumber);
                     MoteMaker.ThrowText(p.DrawPos, map, "*stock still*", 4f);
-                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain Tasmanian devil, which knows every figure in the place.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain Tasmanian devil, which knows every figure in the place." + (Artist(p) && !mem.poseSpent.Contains(p.thingIDNumber) ? " But " + p.LabelShort + " has an artist's eye, and is not just standing still: they are holding a pose, chin up, one hand just so, as good as any figure in the gallery. That might fool even the curtain devil, once." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
             }
         }
 
-        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain Tasmanian devil.
+        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain Tasmanian
+        // devil; against the devil too while an artist holds a pose, the first time it sees them so in a dive (round 1562).
         public static bool Still(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || PitHunt.FishName(f) == SharkDef) return false;
+            if (d == null || f == null || map == null) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             if (d.pather != null && d.pather.Moving) return false;
             PitMapMemory mem = PitMapMemory.Of(map);
-            if (mem != null && Find.TickManager.TicksGame < mem.softUntil) return false;
+            if (mem == null || Find.TickManager.TicksGame < mem.softUntil) return false;
             int since;
-            return mem != null && mem.stillSince.TryGetValue(d.thingIDNumber, out since) && Find.TickManager.TicksGame - since >= StillTicks;
+            if (!mem.stillSince.TryGetValue(d.thingIDNumber, out since) || Find.TickManager.TicksGame - since < StillTicks) return false;
+            if (PitHunt.FishName(f) != SharkDef) return true;
+            return Posed(d, f, map, mem);
+        }
+
+        // ---------------------------------------------------------------- holding a pose (round 1562)
+        public const int PoseSkill = 8;
+        public const float PoseXp = 400f;
+
+        static bool Artist(Pawn p)
+        {
+            if (p.skills == null) return false;
+            SkillRecord art = p.skills.GetSkill(SkillDefOf.Artistic);
+            return art != null && !art.TotallyDisabled && art.Level >= PoseSkill;
+        }
+
+        static bool Posed(Pawn d, Pawn f, Map map, PitMapMemory mem)
+        {
+            int id = d.thingIDNumber;
+            if (mem.poseHeld.Contains(id)) return true;
+            if (mem.poseSpent.Contains(id) || !Artist(d)) return false;
+            mem.poseHeld.Add(id);
+            try
+            {
+                d.skills.Learn(SkillDefOf.Artistic, PoseXp);
+                PitThoughts.Give(d, "OS_PitThought_HeldAPose");
+                MoteMaker.ThrowText(f.DrawPos, map, "*sniff... sniff*", 4f);
+                Messages.Message("The curtain Tasmanian devil came along the gallery of the drowned waxworks the way it does, looking at every figure for the new one, and stopped in front of " + d.LabelShort + ", who was holding a pose at the end of a row, chin up, one hand just so, not breathing. It looked for a long time. It sniffed at the card. And it went by, as if it had found a figure it had somehow missed all these years, and was a little ashamed. While " + d.LabelShort + " holds the pose it will not start after them; but it will not be fooled by them twice.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Posed: " + e, 81237581); }
+            return true;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
