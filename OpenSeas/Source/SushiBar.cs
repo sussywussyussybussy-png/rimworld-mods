@@ -2007,6 +2007,13 @@
 // fish only among all the fish there are. One order a diner. A cook still has to make it in time; the order
 // stays on the list if they do not, and can be deleted like any bill.
 //
+// TIDY THE POINTED FISH (round 1543; pointBillList, pointBillWho, pointBillFish; TidyPointBill, called from
+// Walkout). When the diner who pointed leaves unserved (their patience ran out, or there was nothing for
+// them), the bill the bar put on the counter for their fish is taken off again, with a quiet message, so the
+// fish stays in the tank rather than being cut for nobody. A bill a cook is already working is left alone,
+// and one already made or deleted is simply forgotten. A diner served something else leaves the order on the
+// list as before. Not kept across a save.
+//
 // FOLLOWERS' NIGHT (fansNightDay, fansNightTick, fansNightMade; FansNight; the gizmo, PickGuest, Finished). A bar
 // with ten or more in its following (so: on a map with two bars) can hold an evening for them, once a season,
 // from a button on the bar. Until the day is over its followers are picked for its seats before almost
@@ -3980,11 +3987,48 @@ namespace OpenSeas
 
         public bool cookPointed = true;                     // a pointed-at fish with no dish of it is ordered from the kitchen
         List<int> pointOrdered = new List<int>();           // diners whose pointed-at fish has been ordered already (not saved)
+        List<Bill_Production> pointBillList = new List<Bill_Production>();     // TIDY THE POINTED FISH (round 1543, not saved):
+        List<int> pointBillWho = new List<int>();                               // each pointed-at bill, the diner it was for,
+        List<ThingDef> pointBillFish = new List<ThingDef>();                    // and the fish
+
+        // TIDY THE POINTED FISH: the diner who pointed has left unserved, so their order comes off the bills
+        // unless a cook is already at it.
+        void TidyPointBill(Pawn diner)
+        {
+            if (diner == null || pointBillList.Count == 0) return;
+            for (int i = pointBillList.Count - 1; i >= 0; i--)
+            {
+                Bill_Production b = pointBillList[i];
+                bool gone = b == null || b.DeletedOrDereferenced || b.billStack == null || b.repeatMode != BillRepeatModeDefOf.RepeatCount || b.repeatCount <= 0;
+                if (!gone && pointBillWho[i] != diner.thingIDNumber) continue;
+                ThingDef fish = pointBillFish[i];
+                pointBillList.RemoveAt(i); pointBillWho.RemoveAt(i); pointBillFish.RemoveAt(i);
+                if (gone) continue;
+                if (BillInHand(b)) continue;
+                b.billStack.Delete(b);
+                pointBills.Remove(b);
+                Messages.Message(diner.LabelShort + " left " + Label + " without being served: the order for the " + (fish == null ? "fish" : fish.label) + " they pointed at has been taken off the bills, and the fish stays in the tank.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            }
+        }
+
+        // Is a colonist on this map working this bill just now?
+        bool BillInHand(Bill b)
+        {
+            if (b == null || Map == null) return false;
+            List<Pawn> all = Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Job j = all[i].CurJob;
+                if (j != null && j.bill == b) return true;
+            }
+            return false;
+        }
 
         void PointOrders()
         {
             if (!cookPointed || !Spawned || !open || BanquetOn) return;
             if (pointOrdered.Count > 40) pointOrdered.RemoveRange(0, 20);
+            if (pointBillList.Count > 40) { pointBillList.RemoveRange(0, 20); pointBillWho.RemoveRange(0, 20); pointBillFish.RemoveRange(0, 20); }
             for (int i = 0; i < seats.Count; i++)
             {
                 Pawn p = seats[i];
@@ -4009,6 +4053,7 @@ namespace OpenSeas
                 bill.ingredientFilter.SetAllow(fish, true);
                 table.billStack.AddBill(bill);
                 pointBills.Add(bill);
+                pointBillList.Add(bill); pointBillWho.Add(p.thingIDNumber); pointBillFish.Add(fish);      // TIDY THE POINTED FISH
                 int at = table.billStack.IndexOf(bill);
                 if (at > 0) table.billStack.Reorder(bill, -at);
                 MoteMaker.ThrowText(p.DrawPos, Map, "Ordered: the " + fish.label, new Color(0.8f, 0.95f, 1f), 3.5f);
@@ -14196,6 +14241,8 @@ namespace OpenSeas
         public void Walkout(Pawn diner, bool empty)
         {
             if (diner == null) return;
+            try { TidyPointBill(diner); }              // TIDY THE POINTED FISH
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying a pointed-at fish's order: " + e, 81237490); }
             if (DietWalkout(diner)) return;             // DIET RULES (BarMenu.cs): nothing they could eat
             walkouts++;
             try { GuestBook.Scrawl(Map, diner); }       // A PAGE TORN OUT
