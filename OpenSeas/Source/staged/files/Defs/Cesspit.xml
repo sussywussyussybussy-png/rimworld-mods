@@ -726,6 +726,7 @@
   </ThoughtDef>
   <ThoughtDef>
     <defName>OS_PitFeast_Rare</defName>
+    <thoughtClass>OpenSeas.Thought_PitRareDish</thoughtClass>   <!-- round 1632: names the rare one -->
     <durationDays>1.5</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

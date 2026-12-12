@@ -500,9 +500,14 @@ namespace OpenSeas
         // A wish on a shooting star: an inspiration, if one is to be had. True if it came.
         static bool Wish(Pawn p, string reason)
         {
-            if (p.mindState == null || p.mindState.inspirationHandler == null || p.mindState.inspirationHandler.Inspired) return false;
-            InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
-            return d != null && p.mindState.inspirationHandler.TryStartInspiration(d, reason);
+            bool came = false;
+            if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
+            {
+                InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+                came = d != null && p.mindState.inspirationHandler.TryStartInspiration(d, reason);
+            }
+            PitWishes.Write(p, null, "on a shooting star under the dome of the drowned planetarium, not out loud", -1, came);     // the wish book (round 1631)
+            return came;
         }
 
         // ---------------------------------------------------------------- the meteor shower (round 1477)

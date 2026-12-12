@@ -235,9 +235,11 @@ namespace OpenSeas
             if (foretold) head += "It was the night the great star chart at home said it would be. A wish on a foretold comet does not go astray.\n\n";
             if (home == null || (!foretold && !Rand.Chance(CometTrue)))
             {
+                PitWishes.Write(p, PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))], "on a comet flying fish in the drowned observatory", kind, false);     // the wish book (round 1631)
                 Find.LetterStack.ReceiveLetter("A wish on a comet", head + "It was only a flying fish. But it was a very fine one, and " + p.LabelShort + " is glad to have seen it.", LetterDefOf.NeutralEvent, new LookTargets(p));
                 return;
             }
+            PitWishes.Write(p, PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))], "on a comet flying fish in the drowned observatory", kind, true);     // the wish book (round 1631)
             Find.LetterStack.ReceiveLetter("A wish on a comet", head + PitWishes.Come(home, kind), LetterDefOf.PositiveEvent, new LookTargets(p));
             PitLog log = PitLog.Get;
             if (log != null && !log.cometThanks.Contains(p.thingIDNumber)) log.cometThanks.Add(p.thingIDNumber);     // owes the wishing floor a coin (round 1385)

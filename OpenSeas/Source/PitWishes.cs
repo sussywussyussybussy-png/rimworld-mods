@@ -15,6 +15,12 @@
 //    cells of one hears it before it can see them (it sees six at night): "*rattle*" over the diver, and once a shark a
 //    message says which way it is. A manhunting one rattles louder: a diver it is coming for hears it every few seconds.
 // (Round 676: what a wish does at home is Come, so the drowned observatory's comet flying fish can grant one too.)
+//  - THE WISH BOOK (round 1631, Write, BookTick). Every wish made below is written down (PitLog.wishBook): on a comet,
+//    on a shooting star, on the colony's own coin, on a stranger's. The first bucket a diver waits by on the wishing
+//    floor lets down the book itself (OS_PitWishBook), already written up to the day, in a hand nobody has. Kept at
+//    home, a wish in it that did not come true has a second chance, once, twenty to forty days after it was made:
+//    one time in two it comes true then (Come; an unspoken one, an inspiration for whoever made it), with a letter and
+//    "a wish in the book came true" (+5). "Read the wish book" lists them all, with the day and what became of each.
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -255,9 +261,12 @@ namespace OpenSeas
             if (home == null) home = Find.AnyPlayerHomeMap;
             if (home == null || Rand.Chance(0.25f))
             {
-                Find.LetterStack.ReceiveLetter("A wish, found", head + "It is only a coin. Whatever the well does with wishes, it has not done it with this one. " + diver.LabelShort + ifNot, LetterDefOf.NeutralEvent, new LookTargets(diver));
+                bool booked = Found(false);
+                Find.LetterStack.ReceiveLetter("A wish, found", head + "It is only a coin. Whatever the well does with wishes, it has not done it with this one. " + diver.LabelShort + ifNot
+                    + (booked ? "\n\nIt is written in the wish book at home all the same, and the book is in no hurry." : ""), LetterDefOf.NeutralEvent, new LookTargets(diver));
                 return;
             }
+            Found(true);
             string what = Come(home, kind);
             Pawn thrower = null;
             foreach (Pawn c in home.mapPawns.FreeColonistsSpawned) if (c.LabelShort == by) { thrower = c; break; }
@@ -303,9 +312,154 @@ namespace OpenSeas
             return what;
         }
 
+        // ------------------------------------------------------------------ the wish book (round 1631)
+        // Every wish made below is written down, the moment it is made, in a book the colony may not have yet. It comes
+        // down a bucket on the wishing floor already written up to the day. Kept at home, a wish in it that did not come
+        // true has one more chance, LaterMin to LaterMax days on.
+        public const string BookDef = "OS_PitWishBook", BookThought = "OS_PitThought_WishBookTrue";
+        public const int Waiting = 0, CameTrue = 1, CameLater = 2, OnFloor = 3, NotYet = 4;
+        public const float LaterChance = 0.5f;
+        public const int LaterMin = 20, LaterMax = 40;
+
+        public static PitWishEntry Write(Pawn p, string what, string where, int kind, int state)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null) return null;
+            var e = new PitWishEntry();
+            e.who = p.LabelShort; e.whoId = p.thingIDNumber; e.what = what; e.where = where; e.kind = kind; e.state = state;
+            e.made = GenTicks.TicksAbs;
+            if (state == Waiting) e.due = Find.TickManager.TicksGame + Rand.RangeInclusive(LaterMin, LaterMax) * GenDate.TicksPerDay;
+            log.wishBook.Add(e);
+            return e;
+        }
+
+        // for the comet (PitStars) and the shooting stars (PitPlanetarium): did it come true there and then
+        public static void Write(Pawn p, string what, string where, int kind, bool came)
+        {
+            try { Write(p, what, where, kind, came ? CameTrue : Waiting); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] writing a wish in the wish book: " + e, 81237930); }
+        }
+
+        // the colony's coin, found on the floor (or in the penny gharial): its line in the book. True if there was one.
+        static bool Found(bool came)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return false;
+            for (int i = log.wishBook.Count - 1; i >= 0; i--)
+            {
+                PitWishEntry e = log.wishBook[i];
+                if (e.state != OnFloor) continue;
+                e.state = came ? CameTrue : Waiting;
+                if (!came) e.due = Find.TickManager.TicksGame + Rand.RangeInclusive(LaterMin, LaterMax) * GenDate.TicksPerDay;
+                return log.wishBookSent;
+            }
+            return false;
+        }
+
+        // the first bucket waited by lets down the book, once (again only if it is ever destroyed)
+        static bool BookDown(Map map, Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BookDef);
+            if (log == null || def == null || log.wishBookSent) return false;
+            Thing book = ThingMaker.MakeThing(def);
+            if (!GenPlace.TryPlaceThing(book, p.Position, map, ThingPlaceMode.Near)) return false;
+            log.wishBookSent = true;
+            int n = log.wishBook.Count;
+            Find.LetterStack.ReceiveLetter("Something down the well: a book",
+                p.LabelShort + " has waited by one of the hanging buckets on the wishing floor. The rope jerked, twice, and when " + p.LabelShort + " looked in, there was a book in it, bound in oilcloth and tied up with string, with WISHES painted on the cover in white.\n\n"
+                + (n == 0 ? "Inside, the pages are ruled and empty, but for one line on the first, in a hand nobody in the colony has: \"that whoever finds this is happy.\""
+                          : "Inside, in a hand nobody in the colony has, are the colony's own wishes, every one made below, " + n + " of them, in order, with the day and the place. The last line is hardly dry.")
+                + "\n\nFrom now on, whatever is wished down here will be in it. Kept at home, it seems to think some wishes only take longer than others.",
+                LetterDefOf.PositiveEvent, new LookTargets(book));
+            return true;
+        }
+
+        // one waiting wish a look, at most, and only while the book is at home
+        public static void BookTick(Thing book)
+        {
+            Map home = book.MapHeld;
+            PitLog log = PitLog.Get;
+            if (home == null || !home.IsPlayerHome || log == null) return;
+            int now = Find.TickManager.TicksGame;
+            for (int i = 0; i < log.wishBook.Count; i++)
+            {
+                PitWishEntry e = log.wishBook[i];
+                if (e.state != Waiting || e.due < 0 || e.due > now) continue;
+                if (Rand.Chance(LaterChance)) Later(e, home, book);
+                else e.state = NotYet;
+                return;
+            }
+        }
+
+        static void Later(PitWishEntry e, Map home, Thing book)
+        {
+            Pawn wisher = null;
+            foreach (Pawn c in home.mapPawns.FreeColonistsSpawned) if (c.thingIDNumber == e.whoId) { wisher = c; break; }
+            string what = null;
+            if (e.kind >= 0) what = Come(home, e.kind);
+            else if (wisher != null && wisher.mindState != null && wisher.mindState.inspirationHandler != null && !wisher.mindState.inspirationHandler.Inspired)
+            {
+                InspirationDef d = wisher.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+                if (d != null && wisher.mindState.inspirationHandler.TryStartInspiration(d, "A wish of " + wisher.LabelShort + "'s, written in the wish book, came true."))
+                    what = wisher.LabelShort + " has had an idea today, out of nowhere, the kind a wish turns into when it has waited long enough.";
+            }
+            if (what == null) what = Come(home, Choose(home));
+            e.state = CameLater; e.came = GenTicks.TicksAbs;
+            if (wisher != null) PitThoughts.Give(wisher, BookThought);
+            int days = Math.Max(1, (GenTicks.TicksAbs - e.made) / GenDate.TicksPerDay);
+            Find.LetterStack.ReceiveLetter("A wish in the book",
+                "In the wish book, " + days + " days back, in the same hand as all the rest: " + Line(e) + "\n\nToday there is a small tick beside it, in the same ink. Nobody in the colony made it.\n\n" + what,
+                LetterDefOf.PositiveEvent, new LookTargets(book));
+        }
+
+        static string Line(PitWishEntry e)
+        {
+            return (e.who ?? "Somebody") + " wished " + (e.what == null ? "" : "\"" + e.what + "\" ") + (e.where ?? "below") + ".";
+        }
+
+        static string Status(PitWishEntry e)
+        {
+            switch (e.state)
+            {
+                case CameTrue: return "It came true.";
+                case CameLater: return "It came true, later.";
+                case OnFloor: return "The coin is still on its way down.";
+                case NotYet: return "Not yet, and the ink has gone pale.";
+                default: return "Not yet.";
+            }
+        }
+
+        public static string BookText(Thing book)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("WISHES");
+            sb.AppendLine();
+            PitLog log = PitLog.Get;
+            if (log == null || log.wishBook.Count == 0)
+            {
+                sb.AppendLine("The pages are ruled and empty, but for one line on the first: \"that whoever finds this is happy.\"");
+                return sb.ToString();
+            }
+            Map m = book == null ? null : book.MapHeld;
+            int came = 0;
+            for (int i = 0; i < log.wishBook.Count; i++)
+            {
+                PitWishEntry e = log.wishBook[i];
+                if (e.state == CameTrue || e.state == CameLater) came++;
+                string day = "";
+                if (m != null) { try { day = GenDate.DateFullStringAt(e.made, Find.WorldGrid.LongLatOf(m.Tile)) + ". "; } catch (Exception) { day = ""; } }
+                sb.AppendLine(day + Line(e) + " " + Status(e));
+                sb.AppendLine();
+            }
+            sb.AppendLine(log.wishBook.Count + " wish" + (log.wishBook.Count == 1 ? "" : "es") + " written; " + came + " come true.");
+            return sb.ToString();
+        }
+
         // what comes down in a bucket
         static void Down(Map map, Thing bucket, Pawn p)
         {
+            if (BookDown(map, p)) return;
             ThingDef def = null; int count = 1; string what;
             float r = Rand.Value;
             if (r < 0.2f) { def = ThingDefOf.Gold; count = Rand.RangeInclusive(3, 8); what = "a ring, and some gold crumbs, as if somebody had wished a ring down and then thought better of it"; }
@@ -346,6 +500,7 @@ namespace OpenSeas
             if (pb == null || usedBy == null) return;
             pb.wishKind = PitWishes.Choose(usedBy.MapHeld);
             pb.wishBy = usedBy.LabelShort;
+            PitWishes.Write(usedBy, PitWishes.KindWords[pb.wishKind], "on a blank coin, and threw it into the crystal water from the beach", pb.wishKind, PitWishes.OnFloor);
             Find.LetterStack.ReceiveLetter("A wish down the well",
                 usedBy.LabelShort + " has scratched a wish on the blank coin, \"" + PitWishes.KindWords[pb.wishKind] + "\", and thrown it into the crystal water. It went down and down, glinting, and did not stop.\n\nSomewhere below the unbottom is a floor of every coin ever thrown down a well. When a diver next scoops up coins there, this one will be among them.",
                 LetterDefOf.NeutralEvent, usedBy);
@@ -406,10 +561,84 @@ namespace OpenSeas
             {
                 try { c.faction.TryAffectGoodwillWith(Faction.OfPlayer, PitWishes.StrangerGoodwill, false, false); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a stranger's wish: " + e, 81224523); }
+                PitWishes.Write(usedBy, c.wish, "for somebody in " + (c.place ?? "a place the colony knows") + ", on their coin, and threw it back into the crystal water", -1, PitWishes.CameTrue);
                 body += "\n\nFar off, in " + (c.place ?? "a place the colony knows") + ", something has gone right for somebody, and nobody there can say why. But they have started to think a little better of the colony by the sea. (" + c.faction.Name + ": goodwill +" + PitWishes.StrangerGoodwill + ")";
             }
-            else body += "\n\nWhoever wished it is gone now, and so are the people they wished it for. Still.";
+            else
+            {
+                body += "\n\nWhoever wished it is gone now, and so are the people they wished it for. Still.";
+                PitWishes.Write(usedBy, c.wish, "for somebody in " + (c.place ?? "a place that is gone") + ", on their coin, and threw it back into the crystal water", -1, PitWishes.NotYet);
+            }
             Find.LetterStack.ReceiveLetter("A stranger's wish", body, LetterDefOf.PositiveEvent, usedBy);
+        }
+    }
+
+    // A WISH, WRITTEN DOWN (round 1631): one line of the wish book (PitLog.wishBook)
+    public class PitWishEntry : IExposable
+    {
+        public string who, what, where;
+        public int whoId = -1, kind = -1, state, made, came = -1, due = -1;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref who, "who");
+            Scribe_Values.Look(ref what, "what");
+            Scribe_Values.Look(ref where, "where");
+            Scribe_Values.Look(ref whoId, "whoId", -1);
+            Scribe_Values.Look(ref kind, "kind", -1);
+            Scribe_Values.Look(ref state, "state", 0);
+            Scribe_Values.Look(ref made, "made", 0);
+            Scribe_Values.Look(ref came, "came", -1);
+            Scribe_Values.Look(ref due, "due", -1);
+        }
+    }
+
+    // THE WISH BOOK (round 1631): read it; kept at home, it sees to the wishes still waiting in it
+    public class CompProperties_PitWishBook : CompProperties
+    {
+        public CompProperties_PitWishBook() { compClass = typeof(CompPitWishBook); }
+    }
+
+    public class CompPitWishBook : ThingComp
+    {
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try { PitWishes.BookTick(parent); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the wish book: " + e, 81237931); }
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+            yield return new Command_Action
+            {
+                defaultLabel = "Read the wish book",
+                defaultDesc = "Every wish made below, with the day and the place, and what became of it.",
+                icon = parent.def.uiIcon,
+                action = delegate { Find.WindowStack.Add(new Dialog_MessageBox(PitWishes.BookText(parent))); }
+            };
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return null;
+            int came = 0, waiting = 0;
+            for (int i = 0; i < log.wishBook.Count; i++)
+            {
+                int st = log.wishBook[i].state;
+                if (st == PitWishes.CameTrue || st == PitWishes.CameLater) came++;
+                else if (st == PitWishes.Waiting || st == PitWishes.OnFloor) waiting++;
+            }
+            return "Wishes written in it: " + log.wishBook.Count + ", of which " + came + " have come true" + (waiting > 0 ? " and " + waiting + " are waiting." : ".");
+        }
+
+        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        {
+            base.PostDestroy(mode, previousMap);
+            PitLog log = PitLog.Get;
+            if (log != null) log.wishBookSent = false;      // the well may send another
         }
     }
 }
