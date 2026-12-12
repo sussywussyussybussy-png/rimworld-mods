@@ -100,6 +100,44 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 36: the ship graveyard
+            { "SunkDinghy",      new[] { Y("WoodLog", 3, 6) } },
+            { "SunkDinghyLantern", new[] { Y("WoodLog", 3, 6), Y("Chemfuel", 1, 3) } },
+            { "ChainHeap",       new[] { Y("Steel", 8, 16) } },
+            { "ShipsWheel",      new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 2) } },
+            { "Figurehead",      new[] { Y("WoodLog", 6, 10) } },
+            // round 36: the bell field
+            { "Bathysphere",     new[] { Y("Steel", 20, 40), Y("ComponentIndustrial", 1, 3) } },
+            { "BallastWeights",  new[] { Y("Steel", 8, 16) } },
+            // round 36: the farms and the mill
+            { "Haystack",        new[] { Y("Hay", 10, 20) } },
+            { "GrainSacks",      new[] { Y("RawCorn", 4, 10) } },
+            // round 36: the ropewalk
+            { "HempHanks",       new[] { Y("Cloth", 3, 6) } },
+            { "HawserCoil",      new[] { Y("Cloth", 4, 8) } },
+            // round 36: the lost property office
+            { "LostHeap",        new[] { Y("Cloth", 2, 6), Y("Silver", 0, 6) } },
+            { "UmbrellaStand",   new[] { Y("Cloth", 1, 3), Y("Steel", 1, 2) } },
+            // round 36: the department store, the studio
+            { "CoatRail",        new[] { Y("Cloth", 1, 3) } },
+            { "HatStand",        new[] { Y("Cloth", 0, 2), Y("WoodLog", 1, 1) } },
+            { "CostumeRail",     new[] { Y("Cloth", 2, 5) } },
+            // round 36: the nursery
+            { "Wardrobe",        new[] { Y("WoodLog", 3, 6), Y("Cloth", 1, 4) } },
+            { "ToyChest",        new[] { Y("WoodLog", 2, 3) } },
+            // round 36: the terraces (fire station, launderette, loft)
+            { "KitchenRange",    new[] { Y("Steel", 2, 4) } },
+            { "WashingLine",     new[] { Y("Cloth", 1, 2) } },
+            // round 36: the ballroom, the bandstand, the barber's
+            { "EveningCloaks",   new[] { Y("Cloth", 2, 5) } },
+            { "SupperTable",     new[] { Y("WoodLog", 3, 5), Y("@snack", 0, 1) } },
+            { "Deckchair",       new[] { Y("Cloth", 1, 2), Y("WoodLog", 1, 2) } },
+            { "BandInstruments", new[] { Y("Steel", 2, 5), Y("Silver", 0, 5) } },
+            { "ShavingStand",    new[] { Y("Steel", 1, 2) } },
+            // round 36: every ticket booth
+            { "TicketBooth",     new[] { Y("Silver", 3, 12) } },
+            // round 36: the library
+            { "CardCatalogue",   new[] { Y("WoodLog", 2, 4) } },
             // the lighthouse
             { "OilCans",        new[] { Y("Chemfuel", 3, 8) } },
             // the ice-cream parlour, the waxworks
