@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE OWL'S CORNER (round 1619; SushiBar.cs, OwlSharesBottle): two night owls side by side at the far end of
+       the bar, one bottle between them. -->
+  <ThoughtDef>
+    <defName>OS_Bar_OwlsSharedABottle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared a bottle at the far end</label>
+        <description>Somebody else who could not sleep sat down beside me at the far end of the bar. We split a bottle and hardly said a word, and that was the right number of words.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
