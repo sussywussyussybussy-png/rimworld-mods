@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TumbleDryer</defName>
+    <label>tumble dryer</label>
+    <description>A tumble dryer in the row along the back wall of the launderette, its door shut on a load nobody came back for, the drum still, the glass misted from inside. Thirty minutes for a shilling.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TumbleDryer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TumbleDryerOn</defName>
+    <label>tumble dryer, going</label>
+    <description>A tumble dryer at night, lit inside and going round by itself, somebody's shirts and a red jumper and one sock tumbling over and over in the warm, and the whole row of them going, a soft roaring, like a sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TumbleDryerOn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BigDryer</defName>
+    <label>the biggest dryer</label>
+    <description>The big drum dryer in the corner, for blankets and eiderdowns, twice the size of the rest, its door ajar and something big and warm and brown asleep inside it, breathing slowly. Let it sleep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BigDryer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoapDispenser</defName>
+    <label>soap machine</label>
+    <description>A red vending machine of little boxes of soap powder behind glass, a sixpence a box, one box dropped in the tray and never taken. The powder smells of a clean that is not quite like anything else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoapDispenser</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChangeMachine</defName>
+    <label>change machine</label>
+    <description>A steel change machine on the wall that took a ten-shilling note and gave back shillings for the machines, and the cup is full of them, cold and heavy, nobody's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChangeMachine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NoticeBoard</defName>
+    <label>notice board</label>
+    <description>The cork board by the door with its cards: ironing done, reasonable; room to let, no pets; cat lost, answers to Sixpence; and one in a child's writing: FOUND, ONE SOCK, BLUE, ASK AT COUNTER.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NoticeBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ServiceWashBags</defName>
+    <label>service wash</label>
+    <description>The service-wash counter, the bags of laundry on it washed and dried and folded, each with its ticket and a name, waiting to be collected. Some of the names are of people in the colony.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ServiceWashBags</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Boiler</defName>
+    <label>boiler</label>
+    <description>The launderette's boiler in its back room, copper and iron, the pressure gauge just in the green, the pilot light blue in its little window. It keeps every machine in the place hot, and it has never once gone out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Boiler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RollerShutter</defName>
+    <label>shop, shuttered</label>
+    <description>A shop on the parade with its roller shutter down and padlocked, a bill half torn off it, hopscotch chalked at its foot. It is Sunday on the parade, and it has been Sunday for a very long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RollerShutter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BelishaBeacon</defName>
+    <label>Belisha beacon</label>
+    <description>An amber globe on a black-and-white pole at the zebra crossing, blinking slowly on and off, on and off, for nobody crossing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BelishaBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(250,170,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PhoneBox</defName>
+    <label>telephone box</label>
+    <description>A red telephone box on the corner by the launderette, the directory on its shelf, the receiver on its hook. It takes four pennies. There are four pennies on the shelf.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PhoneBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PhoneBoxLit</defName>
+    <label>telephone box, lit</label>
+    <description>The red telephone box at night, lit up inside, and the telephone in it ringing and ringing. If anybody answered it, it would be for them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PhoneBoxLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,236,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BusShelter</defName>
+    <label>bus shelter</label>
+    <description>A glass bus shelter with a bench in it and the timetable in its frame. The last bus was the 11.10. A ticket from it is lying on the floor, clipped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BusShelter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

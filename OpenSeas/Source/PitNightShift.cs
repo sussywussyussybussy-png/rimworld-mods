@@ -49,6 +49,8 @@ namespace OpenSeas
             new Shift("WatchDesk", "WatchDeskLit", 1f, false, null, null),
             new Shift("CharredBeam", "CharredBeamGlow", 1f, false, "Night across the road from the drowned fire station, and the burnt house has caught again: the beams are glowing red in their cracks, and there is smoke under the water.", "Morning, and the burnt house across from the fire station is out again. They got it out."),
             new Shift("CowStall", "CowStallCow", 0.85f, false, "Dusk at the drowned dairy, and the herd has come in for milking: in nearly every stall in the byre there is a cow, pale as milk, chewing, her name on the board over her. Nobody fetched them.", "Morning at the drowned dairy, and the byre is empty again, the straw still warm."),
+            new Shift("TumbleDryer", "TumbleDryerOn", 0.8f, false, "Night at the drowned launderette, and the dryers have started by themselves, the whole row of them lit and going round, somebody's washing tumbling in the warm.", null),
+            new Shift("PhoneBox", "PhoneBoxLit", 1f, false, null, null),
             new Shift("Narrowboat", "NarrowboatLit", 1f, false, "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null),
             new Shift("HouseHearth", "HouseHearthLit", 0.6f, false, "Dusk in the drowned town, and there are fires in the hearths of the empty houses. Good fires, banked up. The chairs are pulled up close to them.", null),
             new Shift("GreatEgg", "GreatEggGlow", 1f, false, "Dusk in the drowned orchard, and the great eggs have begun to glow from inside. You can see the shapes in them now. One of them moved.", null),

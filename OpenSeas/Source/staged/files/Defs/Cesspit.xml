@@ -19183,7 +19183,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_WashingMachine</feature>
-      <features>10</features>
+      <features>0</features>
       <featureCluster>5</featureCluster>
     </genStep>
   </GenStepDef>
