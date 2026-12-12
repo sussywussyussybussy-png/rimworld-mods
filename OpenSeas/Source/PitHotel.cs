@@ -61,6 +61,13 @@
 //    dinner is served beside it, a fine meal (a lavish one every BellLavishEvery'th), unless BellKeep meals are there
 //    already, and everyone awake in its room has OS_PitThought_DinnerIsServed (+2). From then on nothing hunts in the
 //    hotel (PitHotel.CheckedOut, in PitHunt). PitLog.hotelCheckedOut. ErrorOnce 81224186.
+//  - THROUGH THE KEYHOLE, AT HOME (round 1502). A room key from the hotel can be used at home (CompUseEffect_PitRoomKey):
+//    a colonist sits down and puts their eye to the keyhole on the fob, as they wished they could again, and sees one of
+//    the rooms the colony holds the key to (PitLog.roomKeys), a little later than when it was first seen (HomeRooms, the
+//    same order as Rooms): the bath gone cold, the letter finished with their own name on the envelope, the clocks all
+//    saying the time it is at home. Recreation (KeyholeJoy, Meditative) and OS_PitThought_ThroughTheKeyhole: stage 0
+//    (+2); stage 1 (-1) for the three rooms that look back (Uncanny). Once a day each (while the thought lasts); the
+//    key is kept. ErrorOnce 81237290.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -118,6 +125,27 @@ namespace OpenSeas
             "Room 112|a library of guest books, every one signed by the same hand, and the last signature is fresh",
             "the Penthouse|the whole of the night sky, through a roof of glass, and the stars of a sky that never was going slowly round",
         };
+        // The same rooms through the keyhole at home, a little later (round 1502); {0} is whoever is looking.
+        public static readonly string[] HomeRooms =
+        {
+            "the bed slept in now, the sheets thrown back, the little shell gone from the pillow, and the window still open on that other sea",
+            "the bath gone cold, the towel folded on the rail, and the wet footprints coming back from the door now, and stopping at the bath",
+            "the letter finished, folded and sealed, propped against the inkwell, and the name on the envelope is {0}",
+            "the bare room, and the eye on the other side of the keyhole, very close, and it blinks, slowly, as if it knows {0}",
+            "the candles blown out, the cake cut, and one paper hat gone from its chair, as if somebody came after all",
+            "one hook empty among the costumes, and the light round the mirror on, and the chair in front of it still turning",
+            "the petals swept into a heap, the champagne finished, and the two glasses side by side on the sill, rinsed",
+            "the cradle still and the mobile stopped, and the lullaby finished, so that whoever it was for is asleep at last",
+            "every clock going now, and every one saying the same time, which is the time it is at home",
+            "the card game played out, the chairs pushed in, and one hand left face up on the table, and it is a winning hand",
+            "the colony's own dining room, and {0} at the table in it, from behind, eating; and then the chair is empty, and the dinner still warm",
+            "the surface from below, bright and rippling, and the boat going over again, the other way, towards home",
+            "the wardrobe shut now, and the sea inside it going on quietly behind the door, the way a sea does at night",
+            "the chair facing the wall, and someone in it, and this time it has turned a little, towards the door",
+            "the library of guest books, and the last signature in the last book is fresh, and it is {0}'s own",
+            "the night sky through the glass roof, and the stars going slowly round, and they are the stars over the colony tonight",
+        };
+        public static readonly int[] Uncanny = { 3, 10, 13 };   // Room 13, Room 77, Room 101: the ones that look back
         public static string Room(int i) { string s = Rooms[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Inside(int i) { string s = Rooms[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
@@ -642,6 +670,49 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             string mine = "Room keys from the drowned hotel: " + (log != null ? log.roomKeys.Count : 0) + " of " + PitHotel.Rooms.Length + "\nGuests in the guest book: " + (log != null ? log.guestBook.Count : 0) + "\nDinners served: " + meals;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A room key from the drowned hotel, at home (round 1502): put an eye to the keyhole on the fob and look again.
+    public class CompUseEffect_PitRoomKey : CompUseEffect
+    {
+        public const string ThoughtName = "OS_PitThought_ThroughTheKeyhole";
+        public const float KeyholeJoy = 0.15f;
+
+        static bool LookedToday(Pawn p)
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ThoughtName);
+            return th != null && p.needs != null && p.needs.mood != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (LookedToday(p)) return "Has looked through the keyhole already today. The room will keep.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                // one of the rooms the colony holds the key to; any room if the log has none
+                PitLog log = PitLog.Get;
+                var held = new List<int>();
+                for (int i = 0; i < PitHotel.Rooms.Length; i++) if (log != null && log.roomKeys.Contains(PitHotel.Room(i))) held.Add(i);
+                int r = held.Count > 0 ? held.RandomElement() : Rand.Range(0, PitHotel.Rooms.Length);
+                bool uncanny = Array.IndexOf(PitHotel.Uncanny, r) >= 0;
+                string seen = r < PitHotel.HomeRooms.Length ? string.Format(PitHotel.HomeRooms[r], usedBy.LabelShort) : PitHotel.Inside(r);
+                if (usedBy.needs != null && usedBy.needs.joy != null)
+                {
+                    JoyKindDef kind = DefDatabase<JoyKindDef>.GetNamedSilentFail("Meditative");
+                    usedBy.needs.joy.GainJoy(KeyholeJoy, kind != null ? kind : JoyKindDefOf.Social);
+                }
+                PitThoughts.Give(usedBy, ThoughtName, uncanny ? 1 : 0);
+                if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, uncanny ? "*looks away*" : "*peeks*", 4f);
+                Messages.Message(usedBy.LabelShort + " sat down with a room key from the drowned grand hotel and put their eye to the keyhole on the brass fob, which is not how keys work, and looked into " + PitHotel.Room(r) + " again. It was a little later there than last time: " + seen + "." + (uncanny ? " They put the key down for a while after that." : " They watched it for a long time, quite happily."), new LookTargets(usedBy), uncanny ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] a hotel room key at home: " + e, 81237290); } catch { } }
         }
     }
 }

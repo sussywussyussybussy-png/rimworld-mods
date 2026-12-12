@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1502: through the keyhole of a hotel room key, at home (PitHotel, CompUseEffect_PitRoomKey) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ThroughTheKeyhole</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked through the keyhole</label>
+        <description>I looked through the keyhole on the hotel key again, at home. The room was still there, a little later than before. Somebody is keeping it nice.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>looked through the keyhole, and it looked back</label>
+        <description>I looked through the keyhole on the hotel key again, at home. I knew which room it would be. I looked anyway. I don't know why I keep doing that.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

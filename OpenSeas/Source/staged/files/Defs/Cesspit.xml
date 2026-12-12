@@ -20433,6 +20433,17 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <!-- round 1502: through the keyhole at home (PitHotel, CompUseEffect_PitRoomKey; thought in Pending_Hotel.xml) -->
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Look through the keyhole on the fob</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitRoomKey</compClass>
+      </li>
+    </comps>
   </ThingDef>
   <ThoughtDef>
     <defName>OS_PitThought_RangForService</defName>
