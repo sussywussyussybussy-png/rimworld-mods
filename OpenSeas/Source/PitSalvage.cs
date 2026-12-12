@@ -100,6 +100,11 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 80: the garden's urns in flower at night
+            { "GardenUrnBloom", new[] { Y("BlocksLimestone", 2, 5), Y("MedicineHerbal", 0, 1) } },
+            // round 79: the greenhouse's paraffin heaters, cold by day and lit at night: the paraffin left in their tanks
+            { "ParaffinHeater",    new[] { Y("Steel", 3, 6), Y("Chemfuel", 1, 3) } },
+            { "ParaffinHeaterLit", new[] { Y("Steel", 3, 6), Y("Chemfuel", 1, 2) } },
             // round 78: the clockworks' great wheel with its jewels glowing: the gold of their settings comes away with it
             { "GearWheelJewelled", new[] { Y("Steel", 10, 20), Y("Gold", 1, 2) } },
             // round 77: the orchard's grading table, candling at night

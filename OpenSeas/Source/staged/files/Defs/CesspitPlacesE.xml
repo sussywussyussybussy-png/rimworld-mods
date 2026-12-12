@@ -347,4 +347,17 @@
     <fillPercent>0.2</fillPercent>
   </ThingDef>
 
+  <!-- Round 79: the greenhouse's paraffin heater (art_paraffinheater.py), lit at night (ParaffinHeaterLit) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParaffinHeater</defName>
+    <label>paraffin heater</label>
+    <description>A tall green enamel paraffin heater on three legs, stood in the aisle to keep the frost off the tender plants, its mica window dark by day and its pierced top cold. The tank still sloshes when you nudge it, full.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParaffinHeater</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+
 </Defs>

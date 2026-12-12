@@ -473,4 +473,42 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 79: the greenhouse at night (art_paraffinheater.py): the paraffin heaters lit down the aisles -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParaffinHeaterLit</defName>
+    <label>paraffin heater, lit</label>
+    <description>A tall green enamel paraffin heater at night, lit, its mica window glowing orange and its pierced top throwing a ring of little lights up into the glass. It keeps the frost off, though there is no frost down here and never was. The vines lean toward it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParaffinHeaterLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,170,80,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Round 80: the drowned garden at night (art_urnnight.py): the weed in the urns in flower -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenUrnBloom</defName>
+    <label>stone urn, in flower</label>
+    <description>A stone urn on a plinth at the corner of a walk, at night. The light from far above has gone out, and the weed in it has stopped leaning and put out pale trumpet flowers at the tip of every strand, open only in the dark and glowing faintly, like something somebody planted it with once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenUrnBloom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(200,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
