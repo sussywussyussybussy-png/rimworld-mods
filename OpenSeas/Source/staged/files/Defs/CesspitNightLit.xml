@@ -304,4 +304,23 @@
     <fillPercent>0.3</fillPercent>
   </ThingDef>
 
+  <!-- Round 66: the tailor's at night (art_sewingnight.py): the machines running under their work lamps -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SewingMachineLit</defName>
+    <label>sewing machine, running</label>
+    <description>A black and gold sewing machine at night, running by itself under a little green work lamp, the stitches going down the cloth in a straight line, the treadle rocking with nobody's foot on it. A waistcoat is finished and folded beside it, to measurements nobody gave.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SewingMachineLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,230,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
