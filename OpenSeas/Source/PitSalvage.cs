@@ -100,6 +100,13 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the pawnshop
+            { "PawnSortingTable", new[] { Y("Silver", 4, 14), Y("Gold", 0, 2), Y("WoodLog", 2, 4) } },
+            { "PawnSafe",       new[] { Y("Steel", 6, 12), Y("Silver", 0, 4) } },
+            { "MantelClocks",   new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },
+            // the apiary
+            { "BeeHive",        new[] { Y("WoodLog", 2, 5), Y("OS_PitLimeHoney", 0, 2) } },
+            { "HoneyFrames",    new[] { Y("WoodLog", 1, 3), Y("OS_PitLimeHoney", 1, 3) } },
             // the chemist's
             { "MedicineCabinet", new[] { Y("MedicineIndustrial", 1, 3), Y("MedicineHerbal", 1, 4) } },
             // the lido

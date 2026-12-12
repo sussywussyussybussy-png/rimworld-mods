@@ -476,4 +476,15 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PawnSortingTable</defName>
+    <label>sorting table</label>
+    <description>A table in the drowned pawnshop's stores with pledges set down on it to be shelved, a parcel, a mantel clock, a watch, a ring, each with its ticket tied on with string, and the shelving never done. Taken apart: whatever is on it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PawnSortingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

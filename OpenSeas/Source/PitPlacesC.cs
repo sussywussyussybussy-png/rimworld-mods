@@ -376,17 +376,22 @@ namespace OpenSeas
                 int kind = Rand.Range(0, 6);
                 if (kind == 2) Along(p, fiddles, r, 1, 0.85f);
                 else if (kind == 3) Along(p, safe, r, 3, 0.8f);
-                else Along(p, shelf, r, 1, 0.9f);
-                for (int z = r.minZ + 3; z <= r.maxZ - 3; z += (kind == 4 ? 4 : 3))
-                    for (int x = r.minX + 3; x <= r.maxX - 3; x++)
+                else Along(p, shelf, r, 1, 0.55f);
+                // (round 30 of the perfect cesspit: the rows a stride apart and broken by a cross aisle down the middle of
+                //  every room, not packed three to a stride wall to wall: there were 4600 shelves, nowhere to stand)
+                int mid = (r.minX + r.maxX) / 2;
+                for (int z = r.minZ + 4; z <= r.maxZ - 4; z += 5)
+                    for (int x = r.minX + 4; x <= r.maxX - 4; x++)
                     {
-                        if (new IntVec3(x, 0, z).InHorDistOf(p.mid, 14f)) continue;
-                        if (kind == 4) { if ((x - r.minX) % 3 == 0) Most(p, furniture[Rand.Range(0, furniture.Length)], x, z, 0.65f); }
-                        else if (kind == 1) Most(p, coats, x, z, 0.9f);
-                        else if (kind == 3) { if ((x - r.minX) % 4 == 0) Most(p, F("MantelClocks"), x, z, 0.8f); }
-                        else if (kind == 5 && (x - r.minX) % 7 == 0) continue;
-                        else Most(p, shelf, x, z, 0.93f);
+                        if (new IntVec3(x, 0, z).InHorDistOf(p.mid, 14f) || Mathf.Abs(x - mid) <= 1) continue;
+                        if (kind == 4) { if ((x - r.minX) % 4 == 0) Most(p, furniture[Rand.Range(0, furniture.Length)], x, z, 0.6f); }
+                        else if (kind == 1) Most(p, coats, x, z, 0.8f);
+                        else if (kind == 3) { if ((x - r.minX) % 4 == 0) Most(p, F("MantelClocks"), x, z, 0.75f); }
+                        else if (kind == 5 && (x - r.minX) % 6 == 0) continue;
+                        else Most(p, shelf, x, z, 0.8f);
                     }
+                // a sorting table in the cross aisle of some rooms, a pledge or two set down on it to be shelved
+                if (r.Width > 12 && r.Height > 12 && Chance(0.5f)) Most(p, F("PawnSortingTable"), mid, r.CenterCell.z, 1f);
             }
             ClearDoors(p);
             for (int x = br.minX + 1; x <= br.maxX - 1; x += 2) Most(p, F("BrokersShelf"), x, br.maxZ - 1, 0.95f);
