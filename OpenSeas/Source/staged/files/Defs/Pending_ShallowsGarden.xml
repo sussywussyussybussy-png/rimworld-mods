@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- PADDLING IN THE SHALLOWS (round 1551, PitPaddle.cs): on the cesspit's own sea on a warm dry day, a colonist
+       wades out ankle deep into the crystal water by the sand and stands there a while -->
+  <JobDef>
+    <defName>OS_PitPaddle</defName>
+    <driverClass>OpenSeas.JobDriver_PitPaddle</driverClass>
+    <reportString>paddling in the crystal water.</reportString>
+    <joyDuration>2200</joyDuration>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>OS_PitPaddleJoy</defName>
+    <giverClass>OpenSeas.JoyGiver_PitPaddle</giverClass>
+    <baseChance>2</baseChance>
+    <jobDef>OS_PitPaddle</jobDef>
+    <joyKind>Meditative</joyKind>
+    <requiredCapacities>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MinnowNibble</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the minnows nibbled my toes</label>
+        <description>I stood still in the clear water long enough for the little glass fish to stop minding me. Then they came and nibbled my toes. It tickled. I tried not to laugh in case they went.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SunsuckerUnderfoot</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>trod on something warm</label>
+        <description>The sand under my foot was warm, and then it was a fish, and then it was gone in a cloud. A sunsucker, lying in the sun. I think I frightened it more than it frightened me, but not by much.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
