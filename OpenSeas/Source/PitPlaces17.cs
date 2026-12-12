@@ -45,7 +45,7 @@ namespace OpenSeas
             int mx = p.mid.x, mz = p.mid.z;
             TerrainDef slate = p.main, tile = p.hi, dark = p.lo;
             ThingDef scope = F(PitStars.ScopeDef), star = F("FloorStar"), shelf = F("Bookshelf"), desk = F("ReadingDesk"),
-                books = F("FallenBooks"), charts = F("ChartChest"), orrery = F("Orrery");
+                books = F("FallenBooks"), charts = F("StarChartDrawers") ?? F("ChartChest"), orrery = F("Orrery");
             float big = Mathf.Min(p.Reach - 2f, Mathf.Min(p.W, p.H) / 2f - 13f), rIn = big - Mathf.Clamp(big * 0.15f, 10f, 17f);
             float K = p.keep;
             Func<IntVec3, float> D = delegate(IntVec3 c) { return (p.V(c) - p.MidV).magnitude; };
@@ -94,6 +94,10 @@ namespace OpenSeas
                 }
                 IntVec3 mid = (p.MidV + Dir(a0) * ((rIn + big) / 2f)).ToIntVec3();
                 if (kind == 2) { Put(p, orrery, mid.x, mid.z); Most(p, desk, mid.x + 3, mid.z, 0.6f); }
+                // (round 108) the chart rooms' chart table, toward the hall from the desks; the orrery rooms' chairs round the
+                // orrery, for the lectures
+                if (kind == 1) PutBig(p, F("StarChartTable"), (p.MidV + Dir(a0) * ((rIn + big) / 2f - 5f)).ToIntVec3());
+                if (kind == 2) for (int sc = 0; sc < 6; sc++) { IntVec3 ch = (p.V(mid) + Dir(a0 + 30f + sc * 60f) * 4f).ToIntVec3(); Most(p, F("BentwoodChair"), ch.x, ch.z, 0.8f); }
                 else
                 {
                     for (int dx = -4; dx <= 4; dx += 4) Most(p, desk, mid.x + dx, mid.z, 0.8f);

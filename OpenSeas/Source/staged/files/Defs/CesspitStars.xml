@@ -49,4 +49,28 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 108 of the perfect cesspit: the observatory's chart rooms. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarChartDrawers</defName>
+    <label>star-chart drawers</label>
+    <description>A plan chest of shallow drawers full of star charts, each sky inked on blue paper with the stars pricked through, night after night of them. None of the skies is the one overhead. The newest is dated tomorrow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChartChest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarChartTable</defName>
+    <label>chart table</label>
+    <description>A long table with a star chart unrolled across it, held flat by a book at one end and an inkwell at the other, a pair of brass dividers standing open on it between two stars. Somebody was measuring how far apart they are. The dividers have moved since.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StarChartTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(3,2)</size>
+  </ThingDef>
 </Defs>
