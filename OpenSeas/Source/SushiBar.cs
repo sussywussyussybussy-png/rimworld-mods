@@ -294,6 +294,10 @@
 // is used and paid for there and then at the bar's usual drink price (twice its market value), on top of
 // the snack. A note over the diner says what it came to. It has nothing to do with the drink poured with
 // their plate later, which they may have as well. The bar counts the drinks sold this way and the silver.
+// DRY SNACKS ONLY (round 1528; snacksDry, on the menu under "Drinks and sides"; in BarSnack). A tick on the menu
+// keeps the drinks for the plate: bar snacks then go out alone, for a bar short of sake. And the drink with the
+// snack now asks who is drinking, as the plate's pour does (BarDrinks.WillDrink): a child, a teetotaller or one
+// whose creed forbids it is not handed sake with their crackers, but tea if there is a pot, or nothing.
 //
 // A WORD AT THE DOOR (wordFaction, wordFrom, wordDue, wordsKept; set in Finished at SEEING THEM OUT, WordAtDoor
 // in BarTick). A regular who has been seen to the door speaks of the bar where they go next. One time in six
@@ -3541,6 +3545,7 @@ namespace OpenSeas
         // TASTING PLATE: two different sides, one of each used; false if the bar cannot make one up.
         public const string SnackName = "OS_BarSnacks";
         public int snackDrinks, snackDrinkSilver;       // SNACK AND A DRINK
+        public bool snacksDry;                          // DRY SNACKS ONLY (round 1528): no drink with the snack
         public const int SnackPrice = 4;
 
         // BAR SNACKS: a waiting diner helps themselves. False if there are none in reach.
@@ -3556,10 +3561,13 @@ namespace OpenSeas
             int drinkPaid = 0; string drinkWord = null;
             try
             {
-                // SNACK AND A DRINK
-                Thing drink = Sake();
+                // SNACK AND A DRINK (DRY SNACKS ONLY, round 1528: not when the drinks are kept for the plate, and only
+                // what the diner will drink)
+                Thing drink = snacksDry ? null : Sake();
                 drinkWord = "sake";
-                if (drink == null) { drink = Tea(); drinkWord = "tea"; }
+                if (drink != null && diner != null && !BarDrinks.WillDrink(diner, drink.def)) drink = null;
+                if (drink == null && !snacksDry) { drink = Tea(); drinkWord = "tea"; }
+                if (drink != null && diner != null && !BarDrinks.WillDrink(diner, drink.def)) drink = null;
                 if (drink != null)
                 {
                     drinkPaid = Mathf.Max(1, Mathf.RoundToInt(drink.MarketValue * 2f));
@@ -5417,6 +5425,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref bowlOffers, "bowlOffers");
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
+            Scribe_Values.Look(ref snacksDry, "snacksDry");     // DRY SNACKS ONLY (round 1528)
             Scribe_References.Look(ref wordFaction, "wordFaction");
             Scribe_Values.Look(ref wordFrom, "wordFrom");
             Scribe_Values.Look(ref wordDue, "wordDue", -1);
@@ -14427,7 +14436,8 @@ if (BarProgress.FishOfDay != null)
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
-            if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver).");
+            if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver)." + (snacksDry ? " None now: the snacks go out dry." : ""));
+            else if (snacksDry && (BarProgress.SnackBowlNear(this) || InReach(SnackName) != null)) sb.AppendLine("Bar snacks go out dry: the drinks are kept for the plate.");      // DRY SNACKS ONLY (round 1528)
             if (wordFaction != null && wordDue >= 0) sb.AppendLine((wordFrom.NullOrEmpty() ? "A regular" : wordFrom) + " spoke of the bar at home: a party of " + wordFaction.Name + " may come tomorrow.");
             if (cornerTag != null) sb.AppendLine("The corner has a brass tag: " + cornerTag.LabelShort + " (" + tagVisits + (tagVisits == 1 ? " visit" : " visits") + " drawn by it).");
             if (BarProgress.CushionNear(this)) sb.AppendLine(CornerOn ? "The corner has its cushion (" + cushionSeconds + (cushionSeconds == 1 ? " second plate" : " second plates") + " so far)." : "A cushion is kept for the regulars' corner, but the corner is not being kept (see the menu).");
@@ -15904,6 +15914,7 @@ if (BarProgress.FishOfDay != null)
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drinks list: " + e, 81223804); }
             l.CheckboxLabeled("Pour tea for diners without sake (one pot a diner, from the stock ring)", ref bar.pourTea, "Charged at twice its worth; a diner with tea tips a little more, and nobody makes a scene. Paupers always take tea; the rest take it when there is no sake, or half the time.");
+            l.CheckboxLabeled("Keep the drinks for the plate (bar snacks go out dry)", ref bar.snacksDry, "A diner who helps themselves to bar snacks while they wait is not sold a cup of sake or a pot of tea with them. The snacks sell alone, at the same small charge, and every bottle in the ring waits for the plates." + (bar.snackDrinks > 0 ? "\n\nDrinks sold with the snacks so far: " + bar.snackDrinks + " (" + bar.snackDrinkSilver + " silver)." : ""));      // DRY SNACKS ONLY (round 1528)
             l.CheckboxLabeled("Serve a soup course (one pot of fish stock a diner, from the stock ring)", ref bar.soupCourse, "The host sets a cup of clear stock before each seated diner. Nothing is charged for it. The review is half a star better, and the diner's wait is counted from the cup, not from sitting down. None at a banquet or a wedding.");
             l.CheckboxLabeled("Set out sides (one a plate, from the stock ring)", ref bar.setCondiments, "Wasabi and soy with raw dishes, grated radish with fried, a cut citron with grilled, scallion with stew. A dish served with its side gains half a star and is charged for it at twice its worth. Grand dishes take none.");
             l.CheckboxLabeled("Make tea for great guests", ref bar.teaCeremony, "A host with Social 10 and Artistic 6 makes tea for a magnate or the critic before the plate, from a pot in the stock ring: the service takes four times as long, the review is a star better, and one such guest in three stays for a second dish." + (bar.CeremonyHost ? "" : "\n\nThe present host has not the skills for it."));
