@@ -493,6 +493,39 @@ namespace OpenSeas
             if (engine != null)
                 foreach (IntVec3 c in new[] { new IntVec3((int)car.x - 26, 0, (int)car.z), new IntVec3(wheel.x + 30, 0, wheel.z + 4), new IntVec3(track.minX + 8, 0, track.maxZ + 8) })
                     if (inside(c, engine.size)) PutBig(p, engine, c);
+            // (round 162) the open ground between the rides and the midways: a row of shooting galleries south of the west
+            // midway, over the dodgems, and the candy-floss stalls north of it under the carousel, a bench by each; on
+            // the east, more galleries and floss stalls between the midway and the big wheel's queue
+            ThingDef gallery = F("ShootingGallery"), floss = F("CandyFlossStall");
+            if (gallery != null && floss != null)
+            {
+                for (int x = cx - 72; x <= cx - 18; x += 9)
+                {
+                    IntVec3 g1 = new IntVec3(x, 0, cz - 16);
+                    if (inside(g1, gallery.size) && Chance(0.8f)) PutBig(p, gallery, g1);
+                }
+                for (int x = cx - 80; x <= cx - 16; x += 8)
+                {
+                    IntVec3 f1 = new IntVec3(x, 0, cz + 14);
+                    if (inside(f1, floss.size) && Chance(0.7f)) { Put(p, floss, f1.x, f1.z); Most(p, bench, f1.x + 2, f1.z, 0.6f); }
+                }
+                for (int x = cx + 18; x <= cx + 40; x += 9)
+                {
+                    IntVec3 g2 = new IntVec3(x, 0, cz + 17);
+                    if (inside(g2, gallery.size) && Chance(0.8f)) PutBig(p, gallery, g2);
+                }
+                for (int x = cx + 14; x <= cx + 90; x += 9)                            // and south of the east midway, clear of the slide's mat
+                {
+                    if (Mathf.Abs(x - (cx + 40)) < 8) continue;
+                    IntVec3 g3 = new IntVec3(x, 0, cz - 15);
+                    if (inside(g3, gallery.size) && Chance(0.7f)) PutBig(p, gallery, g3);
+                }
+                for (int x = cx + 60; x <= cx + 88; x += 7)
+                {
+                    IntVec3 f2 = new IntVec3(x, 0, cz + 15);
+                    if (inside(f2, floss.size) && Chance(0.7f)) { Put(p, floss, f2.x, f2.z); Most(p, bench, f2.x + 2, f2.z, 0.6f); }
+                }
+            }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

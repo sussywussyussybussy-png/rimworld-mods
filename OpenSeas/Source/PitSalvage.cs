@@ -297,6 +297,8 @@ namespace OpenSeas
             { "InnSign",        new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },              // round 160: the inn
             { "InnSignLit",     new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },              // round 161: its night twin
             { "TapCasks",       new[] { Y("WoodLog", 2, 4), Y("@alcohol", 1, 3) } },
+            { "ShootingGallery", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 3) } },             // round 162: the fair
+            { "CandyFlossStall", new[] { Y("WoodLog", 1, 3), Y("@snack", 2, 5) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

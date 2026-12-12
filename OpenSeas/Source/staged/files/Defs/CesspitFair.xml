@@ -43,4 +43,27 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShootingGallery</defName>
+    <label>shooting gallery</label>
+    <description>A fairground shooting gallery under a green and yellow awning: a rail of tin ducks at the back, one of them knocked down, a row of bullseye cards and a string of clay pipes under it, two air rifles chained to the counter and the tin of pellets beside them. Five shots a penny. Taken apart: the booth, the rifles' steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShootingGallery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(3,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandyFlossStall</defName>
+    <label>candy-floss stall</label>
+    <description>A little fairground stall under a pink and white awning: the copper pan of the floss machine on the counter with a wisp still turning in it, the floss on its sticks in a rack, a tray of toffee apples and a jar of humbugs. It smells of hot sugar, down here. Taken apart: the stall, and the sweets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandyFlossStall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
 </Defs>
