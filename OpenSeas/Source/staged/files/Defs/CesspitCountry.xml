@@ -186,4 +186,28 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InnSign</defName>
+    <label>inn sign</label>
+    <description>A country inn's sign on its post by the lane, the board hung from an iron bracket on two chains: a plough and a sheaf painted on it, the name over them in letters gone too pale to read. It creaks, though there is no wind. Taken apart: the post, the board, the ironwork.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InnSign</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TapCasks</defName>
+    <label>tap casks</label>
+    <description>Two casks of ale lying on their stillage in the tap room of a country inn, a brass tap in each head and what is in them chalked above it, a jug left under one tap and a pewter tankard on the end of the stillage. One of them is still half full. Taken apart: the oak, and what is left in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TapCasks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

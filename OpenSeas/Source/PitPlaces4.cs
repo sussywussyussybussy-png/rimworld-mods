@@ -92,6 +92,53 @@ namespace OpenSeas
                 if (inner.Width < 4 || inner.Height < 4) continue;
                 int kind = Rand.Range(0, 7);
                 if (kind == 0 && Chance(0.3f)) kind = 7;                                // (round 153) the churchyard, now and then
+                if (kind == 3 && Chance(0.3f)) kind = 8;                                // (round 160) the country inn, now and then
+                if (kind == 8)                                                           // (round 160) the inn in its yard
+                {
+                    CellRect inn = new CellRect(inner.CenterCell.x - 7, inner.CenterCell.z - 4, 15, 9);
+                    CellRect roomI = inner.ContractedBy(1);
+                    bool fitsI = inn.minX >= roomI.minX && inn.maxX <= roomI.maxX && inn.minZ >= roomI.minZ && inn.maxZ <= roomI.maxZ;
+                    if (fitsI) foreach (IntVec3 c in inn.ExpandedBy(3)) if (!R3_Ok(p, m, c)) { fitsI = false; break; }
+                    if (fitsI)
+                    {
+                        foreach (IntVec3 c in inn.ExpandedBy(3)) p.Floor(c, p.hi);                  // the trodden yard
+                        Walls(p, inn, p.main);
+                        int part = inn.minX + 9, cz = inn.CenterCell.z;
+                        for (int z = inn.minZ + 1; z < inn.maxZ; z++) p.Wall(new IntVec3(part, 0, z));
+                        IntVec3 through = new IntVec3(part, 0, cz);
+                        Building tw = through.GetEdifice(p.map); if (tw != null) tw.Destroy(DestroyMode.Vanish);
+                        p.doors.Add(through);
+                        // the front door, on the side toward the field's gate: into the tap room, or on the east into the kitchen
+                        IntVec3 fd = side == 0 ? new IntVec3(inn.minX + 5, 0, inn.minZ) : side == 1 ? new IntVec3(inn.minX + 5, 0, inn.maxZ)
+                                   : side == 2 ? new IntVec3(inn.minX, 0, cz) : new IntVec3(inn.maxX, 0, cz);
+                        Building fw = fd.GetEdifice(p.map); if (fw != null) fw.Destroy(DestroyMode.Vanish);
+                        p.doors.Add(fd);
+                        // the tap room (west): the casks on their stillage along the back, settles down the walls, the
+                        // dartboard by the partition; the kitchen (east): the range, the table, a chair, the armchair by the fire
+                        int backZ = side == 0 ? inn.maxZ - 1 : inn.minZ + 1;
+                        for (int x = inn.minX + 2; x <= part - 2; x += 2) Most(p, F("TapCasks"), x, backZ, 0.9f);
+                        int frontZ = side == 0 ? inn.minZ + 1 : inn.maxZ - 1;
+                        if (side >= 2) frontZ = inn.maxZ - 1;
+                        foreach (int z in new[] { cz - 1, cz + 1 }) for (int x = inn.minX + 3; x <= part - 3; x += 3) if (z != backZ) Most(p, F("Bench"), x, z, 0.8f);
+                        if (side != 2) for (int z = inn.minZ + 2; z <= inn.maxZ - 2; z += 2) Most(p, F("Bench"), inn.minX + 1, z, 0.7f);
+                        Put(p, F("Dartboard"), part - 1, frontZ);
+                        Put(p, F("KitchenRange"), part + 2, inn.maxZ - 1);
+                        Put(p, F("KitchenTable"), part + 3, cz - 1);
+                        Put(p, F("BentwoodChair"), part + 4, cz - 1);
+                        Put(p, F("Armchair"), part + 4, inn.maxZ - 1);
+                        // outside: a bench either side of the door, the trough out in the yard, the sign at the lane gate
+                        IntVec3 outD = side == 0 ? IntVec3.South : side == 1 ? IntVec3.North : side == 2 ? IntVec3.West : IntVec3.East;
+                        IntVec3 along = side < 2 ? IntVec3.East : IntVec3.North;
+                        Put(p, F("Bench"), (fd + outD + along * 2).x, (fd + outD + along * 2).z);
+                        Put(p, F("Bench"), (fd + outD - along * 2).x, (fd + outD - along * 2).z);
+                        IntVec3 tr = fd + outD * 3 + along * 4;
+                        if (R3_Ok(p, m, tr)) Put(p, trough, tr.x, tr.z);
+                        IntVec3 sg = g - outD * 2 + along * 2;
+                        if (R3_Ok(p, m, sg) && Free(p, sg)) Put(p, F("InnSign"), sg.x, sg.z);
+                        continue;
+                    }
+                    kind = 3;
+                }
                 if (kind == 4 && Chance(0.35f))                                          // (round 116) the farmhouse, its yard round it
                 {
                     CellRect house = new CellRect(inner.CenterCell.x - 6, inner.CenterCell.z - 4, 13, 9);
