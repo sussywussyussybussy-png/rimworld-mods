@@ -294,6 +294,7 @@ namespace OpenSeas
             { "Scarecrow",     new[] { Y("WoodLog", 1, 3), Y("Cloth", 2, 4) } },
             { "ScarecrowLantern", new[] { Y("WoodLog", 1, 3), Y("Cloth", 2, 4) } },           // round 152: its night twin
             { "Headstone",      new[] { Y("BlocksSlate", 2, 5) } },                            // round 153: the slate
+            { "HeadstoneCandle", new[] { Y("BlocksSlate", 2, 5) } },                       // round 154: its night twin
             // the fire station
             { "AirHose",       new[] { Y("Steel", 1, 2), Y("Leather_Plain", 0, 1) } },
             { "HoseRack",      new[] { Y("Cloth", 2, 4), Y("Steel", 1, 2) } },

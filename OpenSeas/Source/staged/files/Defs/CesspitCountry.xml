@@ -168,4 +168,22 @@
     <fillPercent>0.35</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HeadstoneCandle</defName>
+    <label>headstone, a light at its foot</label>
+    <description>A slate headstone at night, the flowers taken out of the jam jar at its foot and a night-light burning in it instead, its glow up the worn face of the stone. Somebody came at dusk. Taken apart: the slate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HeadstoneCandle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.8</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
