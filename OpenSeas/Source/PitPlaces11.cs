@@ -86,12 +86,17 @@ namespace OpenSeas
             {
                 if (((xs - mx) % 10 + 10) % 10 != 2) continue;
                 if (xs + 8 >= mx - 31 && xs <= mx + 31) continue;
-                if (!Rand.Chance(0.35f)) continue;
+                // (round 203) and as often again it is another shop open early: the baker's, the ironmonger's, the grocer's
+                float roll = Rand.Value;
+                if (roll >= 0.7f) continue;
+                bool news = roll < 0.35f;
+                string stock = news ? "PantryShelf" : new[] { "BreadShelf", "IronStock", "PantryShelf" }[Rand.Range(0, 3)];
                 for (int x = xs; x <= xs + 8; x++) for (int z = front + 1; z <= front + 10; z++) { IntVec3 q = new IntVec3(x, 0, z); p.Clear(q); p.Floor(q, lino); }
                 foreach (int x in new[] { xs + 3, xs + 4 }) { IntVec3 q = new IntVec3(x, 0, front); p.Clear(q); p.Floor(q, p.hi); }
                 for (int x = xs; x <= xs + 8; x++) if (x != xs + 7) Put(p, F("ShopCounter"), x, front + 6);
-                for (int x = xs + 1; x <= xs + 7; x++) Most(p, F("PantryShelf"), x, front + 10, 0.85f);
-                Put(p, F("NewsStand"), xs + 7, front + 2);
+                for (int x = xs + 1; x <= xs + 7; x++) Most(p, F(stock), x, front + 10, 0.85f);
+                if (news) Put(p, F("NewsStand"), xs + 7, front + 2);
+                else { Most(p, F(stock), xs, front + 2, 0.6f); Most(p, F(stock), xs + 8, front + 2, 0.6f); }      // a stand of it either side of the door
             }
             // the launderette
             CellRect L = Span(mx - 31, front, mx + 31, back);
@@ -123,6 +128,7 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            Unshut(p);                                                    // (round 203) whatever the rim shut off, joined again
         }
     }
 }
