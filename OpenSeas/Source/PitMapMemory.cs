@@ -139,6 +139,7 @@ namespace OpenSeas
         public Dictionary<int, int> porterNear = new Dictionary<int, int>(); // round 721: diver -> looks beside a porter jawfish
         public List<int> ticketGiven = new List<int>();                      // divers handed a ticket this dive
         public List<int> punched = new List<int>();
+        public List<int> fareSpotted = new List<int>();                      // round 1570: fare dodgers the guard swordfish knew again, this dive
         public bool teaUp;
         public Dictionary<int, int> signalNear = new Dictionary<int, int>(); // round 726: diver -> looks beside a signal gurnard
         public bool signalGreen;
@@ -1790,6 +1791,8 @@ namespace OpenSeas
             if (lured == null) lured = new List<int>();
             Scribe_Collections.Look(ref punched, "osPunched", LookMode.Value);
             if (punched == null) punched = new List<int>();
+            Scribe_Collections.Look(ref fareSpotted, "osFareSpotted", LookMode.Value);
+            if (fareSpotted == null) fareSpotted = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

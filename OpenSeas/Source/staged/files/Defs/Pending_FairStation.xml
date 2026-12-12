@@ -63,4 +63,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE FARE DODGER (round 1570, PitStation.Dodger): past the guard swordfish on a fair ticket, once in a diver's life -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FareDodger</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dodged the fare</label>
+        <description>I had no ticket for the drowned line, so I held up a red one from the fair, ADMIT ONE, with my thumb over the word FAIR, and the guard swordfish punched it and let me by. I don't think it can read. I don't think I'd try it twice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
