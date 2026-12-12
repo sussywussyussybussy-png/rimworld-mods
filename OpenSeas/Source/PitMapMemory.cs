@@ -522,6 +522,9 @@ namespace OpenSeas
         public Dictionary<int, int> clawNear = new Dictionary<int, int>();    // diver -> looks at it
         public Dictionary<int, int> clawGoes = new Dictionary<int, int>();    // diver -> goes they have had on it, this dive
         public List<int> clawWon = new List<int>();                             // divers it has given a prize, this dive
+        public Dictionary<int, int> puppetOn = new Dictionary<int, int>();    // round 1492: diver -> the puppet chameleon copying them a step behind
+        public Dictionary<int, int> puppetSince = new Dictionary<int, int>(); // diver -> tick it began
+        public List<int> puppeted = new List<int>();                            // divers a puppet chameleon has followed, this dive
         public Dictionary<int, int> escorted = new Dictionary<int, int>();    // round 826: diver -> escorted by tin soldiers until (tick)
         public List<int> escortGiven = new List<int>();                         // divers saluted, this dive
         public Dictionary<int, int> nutcracking = new Dictionary<int, int>(); // round 825: nutcracker hyena -> cracking a nut until (tick)
@@ -973,6 +976,12 @@ namespace OpenSeas
             if (clawGoes == null) clawGoes = new Dictionary<int, int>();
             Scribe_Collections.Look(ref clawWon, "osClawWon", LookMode.Value);
             if (clawWon == null) clawWon = new List<int>();
+            Scribe_Collections.Look(ref puppetOn, "osPuppetOn", LookMode.Value, LookMode.Value);
+            if (puppetOn == null) puppetOn = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref puppetSince, "osPuppetSince", LookMode.Value, LookMode.Value);
+            if (puppetSince == null) puppetSince = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref puppeted, "osPuppeted", LookMode.Value);
+            if (puppeted == null) puppeted = new List<int>();
             Scribe_Collections.Look(ref marbled, "osMarbled", LookMode.Value);
             Scribe_Collections.Look(ref ovenNear, "osOvenNear", LookMode.Value, LookMode.Value);
             if (ovenNear == null) ovenNear = new Dictionary<int, int>();

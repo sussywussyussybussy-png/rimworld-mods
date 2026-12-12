@@ -28,4 +28,22 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1492: a puppet chameleon copying a diver a step behind, until they turn round (PitToyshop.Puppet) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Puppet</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>caught the puppet</label>
+        <description>I turned round in the drowned toyshop and there was a chameleon right behind me with one foot up, doing exactly what I was doing. It pretended to be a toy. I pretended to believe it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>something a step behind</label>
+        <description>Something walked a step behind me through the drowned toyshop for an hour. I could hear it, in little jerks. I didn't turn round. I don't know why I didn't.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
