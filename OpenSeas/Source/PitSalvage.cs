@@ -253,6 +253,7 @@ namespace OpenSeas
             { "LostKite",      new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },
             { "LostKiteLantern", new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },          // round 95: its night twin
             { "Lash",          new[] { Y("Cloth", 2, 4) } },
+            { "LashWet",       new[] { Y("Cloth", 2, 4) } },                                   // round 93: its night twin
             { "Scarecrow",     new[] { Y("WoodLog", 1, 3), Y("Cloth", 2, 4) } },
             // the fire station
             { "AirHose",       new[] { Y("Steel", 1, 2), Y("Leather_Plain", 0, 1) } },
