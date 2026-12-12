@@ -65,6 +65,19 @@
 //    in its room straightens up in front of it and their worst-worn garment is mended a little (DressMend of its hit
 //    points), and OS_PitThought_Dressed (+2). From then on nothing hunts in the shop (PitTailor.Closed, in PitHunt).
 //    PitLog.tailorClosed. ErrorOnce 81224208.
+//  - Also (round 1504): The Last Suit can no longer come off the rail at an ordinary fitting, or be hung up by the bolt
+//    merino, before the end. Fittings and the merino pick only from the ordinary suits (Pick, Fittable), of which there
+//    are sixteen again, as the letter always said (a cricket blazer was added before the christening gown); the finale
+//    comes when those sixteen are measured (Known), and The Last Suit goes into PitLog.suitsMeasured at the finale.
+//    Saved lists keep the suits by name, so an old save that already had The Last Suit from a fitting simply needs the
+//    ordinary ones it is missing.
+//  - A THIMBLE TO KEEP (round 1505). The thimble chinchilla's thimble (round 907) is a real thing now, OS_PitShopThimble
+//    (new art), and comes up with the diver: it goes straight on to their finger (worn on the hands, belt layer, kept
+//    on: forced, so the outfit does not take it off), or into their pack if something is in the way. At home it is
+//    only a thimble, and a little help with any work done with the hands (GeneralLaborSpeed, in the def). Back in the
+//    shop, a needle still cannot get through it: on any later dive the needle hornet will not start after a diver who
+//    wears or carries one (HasThimble, in Thimbled), chinchilla or no chinchilla. A diver who has one already is not
+//    given another; the chinchilla only looks at it and is satisfied. ErrorOnce 81237300.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -97,6 +110,7 @@ namespace OpenSeas
         public const float ShearsReach = 2.5f, SeamQuality = 0.7f;
         public const string SnailDef = "Fish_Pit_ThimbleSnail", SharkDef = "Fish_Pit_NeedleShark";
         public const float ThimbleReach = 1.5f;
+        public const string ThimbleDef = "OS_PitShopThimble";
         public const float WhaleReach = 6f;
         public const string HomeDummyDef = "OS_PitHomeDummy";
 
@@ -120,11 +134,22 @@ namespace OpenSeas
             "a riding habit in fawn|for a Miss Carrow, who rode every morning, until she didn't",
             "a midnight-blue dinner jacket|for a dance at the end of the pier",
             "a reefer jacket in pilot cloth|for the harbour pilot, measured twice because he could not stand still",
+            "a cricket blazer striped like a deckchair|for the second eleven's new wicketkeeper, picked at last",
             "a christening gown, very small|the only thing the shop ever made for nothing",
             "The Last Suit|cut to a pattern in the book with no name against it",
         };
         public static string Suit(int i) { string s = Suits[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string For(int i) { string s = Suits[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        // The Last Suit (the last of Suits) only comes off the rail at the end; fittings give the other sixteen (round 1504).
+        public static int Fittable { get { return Suits.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Fittable; i++) if (log.suitsMeasured.Contains(Suit(i))) n++;
+            return n;
+        }
 
         public static void Tick(Map map)
         {
@@ -133,7 +158,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.tailorClosed && fin.suitsMeasured.Count >= Suits.Length) { LastSuit(map, fin); return; }
+            if (fin != null && !fin.tailorClosed && Known(fin) >= Fittable) { LastSuit(map, fin); return; }
             ChalkLine(map, mem);
             Pin(map, mem);
             Measure(map, mem);
@@ -168,6 +193,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.tailorClosed = true;
+            if (!log.suitsMeasured.Contains(Suit(Suits.Length - 1))) log.suitsMeasured.Add(Suit(Suits.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -213,8 +239,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Suits.Length; i++) if (log == null || !log.suitsMeasured.Contains(Suit(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Suits.Length);
+            for (int i = 0; i < Fittable; i++) if (log == null || !log.suitsMeasured.Contains(Suit(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Fittable);
         }
 
         // The worst-worn thing a pawn has on (lowest share of its hit points), or null.
@@ -261,7 +287,7 @@ namespace OpenSeas
             string fit = !toMeasure ? "" : " The suit had been cut to their measurements, the ones in chalk on the floor, and it fitted like nothing has ever fitted them.";
             PitThoughts.Give(p, "OS_PitThought_Fitted");
             MoteMaker.ThrowText(table.DrawPos, map, "*" + Suit(i) + "*", 4f);
-            Messages.Message(p.LabelShort + " stood at the cutting table in the drowned tailor's shop, and the tape measure on it uncurled by itself and went round them, chest and waist and inside leg, and the chalk wrote it down, and from the rail at the back came " + Suit(i) + ", made to measure " + For(i) + ", who never came back to collect it. It was let out and taken in, there and then, until it fitted " + p.LabelShort + " exactly; they could not carry it up, so it went back on the rail" + (mended.Length > 0 ? ";" + mended : ".") + fit + (isNew ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood at the cutting table in the drowned tailor's shop, and the tape measure on it uncurled by itself and went round them, chest and waist and inside leg, and the chalk wrote it down, and from the rail at the back came " + Suit(i) + ", made to measure " + For(i) + ", who never came back to collect it. It was let out and taken in, there and then, until it fitted " + p.LabelShort + " exactly; they could not carry it up, so it went back on the rail" + (mended.Length > 0 ? ";" + mended : ".") + fit + (isNew ? " (" + Known(log) + " of " + Fittable + " suits.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             if (mm != null) ThreeWayMirror(p, map, mm);
         }
 
@@ -495,8 +521,48 @@ namespace OpenSeas
                 mem.thimbled.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_Thimble");
                 MoteMaker.ThrowText(s.DrawPos, map, "*ting*", 3f);
-                Messages.Message("A thimble chinchilla hopped up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble out of its fur, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it. The needle hornet knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (HasThimble(p))
+                {
+                    Messages.Message("A thimble chinchilla hopped up " + p.LabelShort + "'s arm in the drowned tailor's shop with a thimble out of its fur, and found the one they had already, from another dive, and looked at it for a long moment, and tapped it once with a claw, ting, and went away satisfied. The needle hornet will not come after them; it never does, now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    continue;
+                }
+                string where = GiveThimble(p, map);
+                Messages.Message("A thimble chinchilla hopped up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble out of its fur, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it" + where + ". The needle hornet knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive, or on any dive after, while they keep it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // Whether a pawn wears or carries one of the shop's thimbles (round 1505).
+        public static bool HasThimble(Pawn p)
+        {
+            if (p == null) return false;
+            if (p.apparel != null)
+                foreach (Apparel a in p.apparel.WornApparel) if (a != null && a.def.defName == ThimbleDef) return true;
+            if (p.inventory != null)
+                foreach (Thing t in p.inventory.innerContainer) if (t != null && t.def.defName == ThimbleDef) return true;
+            return false;
+        }
+
+        // Puts a thimble on the diver's finger, or in their pack, or on the floor by them. Says where, or "".
+        static string GiveThimble(Pawn p, Map map)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(ThimbleDef);
+            if (td == null) return "";
+            try
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                Apparel ap = t as Apparel;
+                if (ap != null && p.apparel != null && ApparelUtility.HasPartsToWear(p, td) && p.apparel.CanWearWithoutDroppingAnything(td))
+                {
+                    p.apparel.Wear(ap, false, false);
+                    if (p.outfits != null && p.outfits.forcedHandler != null) p.outfits.forcedHandler.SetForced(ap, true);
+                    return ", and it went straight on, and stayed on";
+                }
+                if (p.inventory != null && p.inventory.innerContainer.TryAdd(t)) return ", and it went into their pack to take home";
+                GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+                return ", and dropped it by their feet";
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.GiveThimble: " + e, 81237300); } catch { } }
+            return "";
         }
 
         // ---------------------------------------------------------------- the bolt merino unrolling (round 908)
@@ -536,7 +602,7 @@ namespace OpenSeas
                     left.Add((t != null ? t.stackCount + " " + t.def.label + " by " : "nothing by ") + p.LabelShort + " and " + Suit(i) + " hung up for them");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*yard after yard*", 6f);
-                Messages.Message("The bolt merino came slowly between the shelves of the drowned tailor's shop and past " + (near.Count == 1 ? near[0].LabelShort : "them all") + ", and its fleece unrolled as it went, yard after yard of it, the way a bolt of cloth goes across a cutting table, and where it had been there was cloth on the floor: " + string.Join("; ", left.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.suitsMeasured.Count + " of " + Suits.Length + " suits.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The bolt merino came slowly between the shelves of the drowned tailor's shop and past " + (near.Count == 1 ? near[0].LabelShort : "them all") + ", and its fleece unrolled as it went, yard after yard of it, the way a bolt of cloth goes across a cutting table, and where it had been there was cloth on the floor: " + string.Join("; ", left.ToArray()) + "." + (fresh > 0 && log != null ? " (" + Known(log) + " of " + Fittable + " suits.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -546,6 +612,7 @@ namespace OpenSeas
             if (d == null || f == null || map == null || PitHunt.FishName(f) != SharkDef) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            if (HasThimble(d)) return true;      // one kept from an earlier dive (round 1505)
             PitMapMemory mem = PitMapMemory.Of(map);
             return mem != null && mem.thimbled.Contains(d.thingIDNumber);
         }
@@ -622,7 +689,7 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             PitLog log = PitLog.Get;
-            string mine = "Suits from the drowned tailor's shop: " + (log != null ? log.suitsMeasured.Count : 0) + " of " + PitTailor.Suits.Length + "\nMornings it has dressed the room: " + mornings;
+            string mine = "Suits from the drowned tailor's shop: " + PitTailor.Known(log) + " of " + PitTailor.Fittable + "\nMornings it has dressed the room: " + mornings;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
