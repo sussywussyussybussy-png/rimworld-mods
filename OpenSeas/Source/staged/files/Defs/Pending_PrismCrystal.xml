@@ -20,4 +20,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- the sea sparkles at home (round 1612, PitSparkle.cs): live firefly squid, glimmer mayflies or earthshine in a tank at night -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TankSparkle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the tank sparkle</label>
+        <description>The lamps were out and the tank was full of little blue lights, coming and going, as if a small piece of the sea had been folded up and brought home. I sat with it until it felt late.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
