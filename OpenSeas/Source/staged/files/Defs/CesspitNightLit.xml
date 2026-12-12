@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 34 of the perfect cesspit: night versions of a piece in each of seven layers that had nothing change at
+     night (PitNightShift swaps them at dusk and back at dawn). Each is its day piece's def with another texture and a
+     light. Art: tools/cesspit-art/art_nightlit.py, drawn over each day piece's own art. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NurseryFireLit</defName>
+    <label>nursery fire, banked up for the night</label>
+    <description>The nursery fire banked up for the night behind its guard, glowing, the way it was kept in all night so the babies would be warm. Nobody banked it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NurseryFireLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HangingMirrorballLit</defName>
+    <label>mirrorball, turning</label>
+    <description>The rink's mirrorball at night, turning, though nothing turns it, and throwing spots of coloured light round and round the boards for a skate nobody is skating.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HangingMirrorballLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(200,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ReadingDeskLit</defName>
+    <label>reading desk, lamp lit</label>
+    <description>A reading desk at night, its green lamp lit over a book open at a page nobody has turned.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ReadingDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,236,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ExhibitLampLit</defName>
+    <label>standard lamp, lit</label>
+    <description>A standard lamp at the drowned aquarium at night, lit, shining down into the dry tanks for visitors after hours.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ExhibitLampLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,230,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SodaFountainLit</defName>
+    <label>soda fountain, lit</label>
+    <description>The soda fountain at night, the bottles over it lit from behind, every colour, for the late crowd.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SodaFountainLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(200,240,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarPotLit</defName>
+    <label>tar pot, fired</label>
+    <description>The boatyard tar pot at night with a fire lit under it again, the tar going soft and the smell of it all through the yard, for a hull nobody is caulking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarPotLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,140,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlashStandLit</defName>
+    <label>flash stand, firing</label>
+    <description>The photographer's flash at night, going off, again and again, white, for a sitting nobody booked: and in each flash, for an instant, there is somebody in the velvet chair.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlashStandLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,255,240,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

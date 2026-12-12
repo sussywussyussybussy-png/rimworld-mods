@@ -105,6 +105,7 @@ namespace OpenSeas
             // the ice-cream parlour, the waxworks
             { "IceTubs",        new[] { Y("@snack", 1, 3) } },
             { "SodaFountain",   new[] { Y("Steel", 4, 8), Y("Silver", 0, 5) } },
+            { "SodaFountainLit", new[] { Y("Steel", 4, 8), Y("Silver", 0, 5) } },
             { "WaxFigure",      new[] { Y("Cloth", 1, 3) } },
             // the menagerie
             { "FeedBarrow",     new[] { Y("Hay", 10, 25), Y("WoodLog", 2, 4) } },
