@@ -123,6 +123,7 @@ namespace OpenSeas
         public int trainHour = -1;                                           // the hour the train comes in, this dive
         public bool trainCame;
         public bool trainHeld, heldGone;
+        public bool catWaited;                                               // the station cat has waited by the front door at home this dive
         public List<int> trainSeen = new List<int>();
         public Dictionary<int, int> porterNear = new Dictionary<int, int>(); // round 721: diver -> looks beside a porter jawfish
         public List<int> ticketGiven = new List<int>();                      // divers handed a ticket this dive
@@ -821,6 +822,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref trainCame, "osTrainCame", false);
             Scribe_Values.Look(ref trainHeld, "osTrainHeld", false);
             Scribe_Values.Look(ref heldGone, "osHeldGone", false);
+            Scribe_Values.Look(ref catWaited, "osCatWaited", false);
             Scribe_Collections.Look(ref trainSeen, "osTrainSeen", LookMode.Value);
             if (trainSeen == null) trainSeen = new List<int>();
             Scribe_Collections.Look(ref porterNear, "osPorterNear", LookMode.Value, LookMode.Value);

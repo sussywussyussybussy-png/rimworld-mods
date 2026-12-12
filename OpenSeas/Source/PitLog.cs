@@ -202,6 +202,7 @@ namespace OpenSeas
         public List<int> trimIds = new List<int>(), trimDives = new List<int>(); public int assistantKeeper = -1;   // round 1440: dives each diver trimmed the lighthouse wick; the assistant keeper
         public bool lureTold;                                                       // round 1442: the false light has drawn an animal in at home (a message, once)
         public int stationCatId; public bool catRatTold;                           // round 1435: which pawn the station cat is; it has been seen to catch a rat
+        public bool catBoard;                                                       // the station cat's name has come up on a departures board (PLATFORM 9)
         public bool globesSet;                                                      // round 1434: all eight snow globes in one room; the ninth (the colony's own) came
         public string foreWeather; public int foreMap = -1;                         // round 1431: tomorrow's weather, seen through the keeper's telescope with the astronomer's eye, and for which map
         public int ticketsCashed; public bool topShelf;                             // round 1430: fair tickets cashed in, ever; the top-shelf prize (a carousel horse) has been won
@@ -338,6 +339,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref globesSet, "osPitLogGlobesSet", false);
             Scribe_Values.Look(ref stationCatId, "osPitLogStationCatId", 0);
             Scribe_Values.Look(ref catRatTold, "osPitLogCatRatTold", false);
+            Scribe_Values.Look(ref catBoard, "osPitLogCatBoard", false);
             Scribe_Values.Look(ref lureTold, "osPitLogLureTold", false);
             Scribe_Collections.Look(ref trimIds, "osPitLogTrimIds", LookMode.Value);
             Scribe_Collections.Look(ref trimDives, "osPitLogTrimDives", LookMode.Value);
