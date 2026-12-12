@@ -572,6 +572,15 @@
 // a note over them and a message, once for each time the stock runs dry. Until more sake is brought within
 // reach, the bar's pane says the late shift is out of sake.
 //
+// THE OWL'S CORNER (round 1619; OwlCorner in BestFor, OwlBeside, OwlSharesBottle, OwlPouredFor; owlCorners,
+// owlShares, owlSharedIds, saved; the ledger; OS_Bar_OwlsSharedABottle). On the late shift a night owl sat down at
+// the bar takes the open seat furthest from the door of the bar's room (from the host's post when the bar stands
+// outdoors), with a "Takes the far end" note; the kept seats (corner, held, house, whale stool) stay kept. When a
+// night owl opens their bottle and another night owl is eating in the seat right beside them, they pour for them:
+// the neighbour asks for no bottle of their own, pays the plain price of a bottle for their half, and still has
+// the half star. Both take OS_Bar_OwlsSharedABottle (+3, half a day). The list is cleared when the late shift ends.
+// ErrorOnce 81237870 (the seat), 81237871 (the bottle).
+//
 // ASKED FOR BY NAME (exportHouse; houseSent; ExportFits, ExportHouseNote; where Exports makes an order; in
 // ExportReady, PackCrate, ShipExportNow, CrateBack). When an export order goes out with bottles that carry a
 // house's label (HouseLabel.cs), the buyer's faction remembers the house. Their next order, if it is for
@@ -2156,6 +2165,11 @@
 // before it will take a pot, and tea whisked from it is worth half a star more than tea poured ("whisked matcha").
 // And a dusting of it goes out with a raw dish as a garnish, after aged soy and before plain wasabi and soy:
 // worth three quarters of a star where the plain set is worth half.
+// THE LAST OF THE MATCHA (round 1620; LastMatcha after each measure used: the ceremony, the dusting, the tea
+// pairing; matchaLasts, saved; the ledger; OS_Bar_LastOfTheMatcha). The guest who has the very last matcha in the
+// bar's reach is told so by the host, when the host is about: a note over the host, a small good memory for the
+// guest (+2, a day), and the dusting and the pairing say so in the review. A message tells the colony there is
+// none left in reach, whether or not anybody was told. ErrorOnce 81237872.
 //
 // THE TEA SET (OS_TeaSet; TeaSetName, in Finished with the ceremony). A set of jade cups and a pot, carved at a
 // crafting spot. It is not used up. With one lying within the bar's ring, the tea ceremony is worth a star and a
@@ -2577,6 +2591,7 @@ namespace OpenSeas
         public bool holdFestival = true;
         public bool teaCeremony = true;
         public bool keepMatcha;                     // MATCHA FOR THE CEREMONY ONLY: do not dust raw dishes with it
+        public int matchaLasts;                     // THE LAST OF THE MATCHA (round 1620): times the last measure in reach went out
         public bool loyaltyCard = true;
         public int standing;                            // standing orders: keep this many of each dish that sold (0: off)
         public int standingDay = -1, lastDay = -1;      // the day they were last placed; the day lastDefs is the list of
@@ -3582,6 +3597,8 @@ namespace OpenSeas
         public int tastingGiven;
         public int owlBottles, owlAfterMidnight, owlTeas;       // SAKE FIRST
         public bool owlDry;                         // LAST BOTTLE: a night owl took the last sake in reach (round 1558)
+        public int owlCorners, owlShares;           // THE OWL'S CORNER (round 1619): owls sat at the far end; bottles shared by two
+        public List<int> owlSharedIds = new List<int>();        // THE OWL'S CORNER: seated owls already poured for from a neighbour's bottle
         public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
         public int pauperPickles;                   // PICKLES ON THE SIDE: dishes of pickles given to a thin purse as the whole garnish
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
@@ -5512,6 +5529,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref owlAfterMidnight, "owlAfterMidnight");
             Scribe_Values.Look(ref owlTeas, "owlTeas");
             Scribe_Values.Look(ref owlDry, "owlDry");
+            Scribe_Values.Look(ref owlCorners, "owlCorners");           // THE OWL'S CORNER (round 1619)
+            Scribe_Values.Look(ref owlShares, "owlShares");
+            Scribe_Collections.Look(ref owlSharedIds, "owlSharedIds", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && owlSharedIds == null) owlSharedIds = new List<int>();
             Scribe_Values.Look(ref tastingFree, "tastingFree");
             Scribe_Values.Look(ref tastingGiven, "tastingGiven");
             Scribe_Values.Look(ref tastingStayed, "tastingStayed");
@@ -5794,6 +5815,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref holdFestival, "holdFestival", true);
             Scribe_Values.Look(ref teaCeremony, "teaCeremony", true);
             Scribe_Values.Look(ref keepMatcha, "keepMatcha");
+            Scribe_Values.Look(ref matchaLasts, "matchaLasts");         // THE LAST OF THE MATCHA (round 1620)
             Scribe_Values.Look(ref loyaltyCard, "loyaltyCard", true);
             Scribe_Values.Look(ref standing, "standing");
             Scribe_Values.Look(ref standingDay, "standingDay", -1);
@@ -9119,6 +9141,39 @@ namespace OpenSeas
             MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "...dreams of the deep", new Color(0.6f, 1f, 0.9f), 4f);
         }
 
+        // THE OWL'S CORNER (round 1619): the owl who has just opened a bottle pours for the night owl seated beside
+        // them, who will want no bottle of their own: one bottle, both pleased.
+        void OwlSharesBottle(Pawn diner, ref string why)
+        {
+            Pawn other = OwlBeside(diner);
+            if (other == null) return;
+            owlSharedIds.Add(other.thingIDNumber);
+            owlShares++;
+            why += ", and poured half of it for " + other.LabelShort + " beside them";
+            OwlsPleased(diner);
+            OwlsPleased(other);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "Pours for " + other.LabelShort, new Color(0.75f, 0.8f, 1f), 3.5f);
+            Messages.Message(diner.LabelShort + " and " + other.LabelShort + ", two night owls side by side at the far end of " + Label + ", are sharing one bottle of sake between them.", new LookTargets(diner), MessageTypeDefOf.SilentInput, false);
+        }
+
+        // THE OWL'S CORNER: true if this night owl has already been poured for from the bottle beside them. They pay
+        // for their half at the plain price and the half star is theirs as if the bottle were their own.
+        bool OwlPouredFor(Pawn diner, ref float price, ref float stars, ref string why)
+        {
+            if (diner == null || !owlSharedIds.Remove(diner.thingIDNumber)) return false;
+            ThingDef sake = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
+            if (sake != null) price += sake.BaseMarketValue;
+            stars += 0.5f; why += ", who shared the bottle the night owl beside them had opened";
+            return true;
+        }
+
+        static void OwlsPleased(Pawn p)
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_OwlsSharedABottle");
+            if (th == null || p == null || p.Dead || p.needs == null || p.needs.mood == null) return;
+            p.needs.mood.thoughts.memories.TryGainMemory(th);
+        }
+
         // LAST BOTTLE (round 1558): the owl's bottle was the last sake in reach; the host is told, once.
         void OwlLastBottle(Pawn diner)
         {
@@ -9191,6 +9246,7 @@ namespace OpenSeas
             else if (!late && lateOn && !AnySeated)
             {
                 lateOn = false;
+                if (owlSharedIds != null) owlSharedIds.Clear();        // THE OWL'S CORNER (round 1619)
                 if (apprentice != null && !covering) { Pawn was = host; host = apprentice; apprentice = was; }
             }
         }
@@ -9702,11 +9758,64 @@ namespace OpenSeas
         // the seat they were given (seat; -1 for none, as for the critic, who then finds their own).
         int BestFor(Pawn p, int seat, int now)
         {
-            if (BanquetOn || !WantsBestSeat(p)) return seat;
+            if (BanquetOn) return seat;
+            try
+            {
+                int far = OwlCorner(p, seat, now);      // THE OWL'S CORNER (round 1619): a night owl would rather the far end
+                if (far >= 0) return far;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the owl's corner: " + e, 81237870); }
+            if (!WantsBestSeat(p)) return seat;
             int b = BestSeat();
             if (b < 0 || b == seat || !SeatOpen(b, now) || !p.CanReach(SeatCell(b), PathEndMode.OnCell, Danger.Some)) return seat;
             if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "Takes the best seat", new Color(1f, 0.9f, 0.65f), 3.5f);
             return b;
+        }
+
+        // THE OWL'S CORNER (round 1619): on the late shift a night owl takes the open seat furthest from the door
+        // of the bar's room (from the host's post when the bar stands outdoors); -1 for anybody else, or none.
+        int OwlCorner(Pawn p, int seat, int now)
+        {
+            if (!lateOn || !LateShiftNow || !Diners.NightOwl(p) || !Spawned) return -1;
+            Room room = InteractionCell.GetRoom(Map);
+            IntVec3 from = room != null && !room.PsychologicallyOutdoors ? DoorCell() : IntVec3.Invalid;
+            if (!from.IsValid) from = InteractionCell;
+            int far = -1; float farD = -1f;
+            for (int i = 0; i < SeatCount; i++)
+            {
+                if (i != seat && !SeatOpen(i, now)) continue;
+                IntVec3 c = SeatCell(i);
+                if (!c.IsValid) continue;
+                float d = c.DistanceToSquared(from);
+                if (d <= farD) continue;
+                if (!p.CanReach(c, PathEndMode.OnCell, Danger.Some)) continue;
+                far = i; farD = d;
+            }
+            if (far < 0) return -1;
+            owlCorners++;
+            if (far != seat && p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "Takes the far end", new Color(0.75f, 0.8f, 1f), 3.5f);
+            return far;
+        }
+
+        // THE OWL'S CORNER: a night owl seated side by side with this one, not yet poured for, or null.
+        Pawn OwlBeside(Pawn diner)
+        {
+            if (seats == null || diner == null) return null;
+            int at = seats.IndexOf(diner);
+            if (at < 0) return null;
+            IntVec3 mine = SeatCell(at);
+            if (!mine.IsValid) return null;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn o = seats[i];
+                if (i == at || o == null || o.Dead || !o.Spawned || o.Map != Map || !Diners.NightOwl(o) || NoDrinker(o)) continue;
+                if (owlSharedIds.Contains(o.thingIDNumber)) continue;
+                IntVec3 c = SeatCell(i);
+                if (!c.IsValid || (c - mine).LengthHorizontalSquared != 1) continue;
+                if (!(o.jobs != null && o.jobs.curDriver is JobDriver_DineAtBar)) continue;
+                return o;
+            }
+            return null;
         }
 
         // The gold card. Where in the queue a gold-card regular is waiting (the first of them), or -1.
@@ -11371,6 +11480,25 @@ namespace OpenSeas
         // ---- the tea ceremony
         public const string TeaSetName = "OS_TeaSet";
         public const string MatchaName = "OS_Matcha";
+
+        // THE LAST OF THE MATCHA (round 1620): a measure of matcha has just gone to this diner. If it was the last in
+        // the bar's reach the host tells them so (a small good memory, if the host is about to say it) and the colony
+        // hears there is none left. True if the diner was told. Once each time the stock runs out: with none in
+        // reach there is nothing more to use until some is brought.
+        bool LastMatcha(Pawn diner)
+        {
+            if (!Spawned || diner == null || InReach(MatchaName) != null) return false;
+            matchaLasts++;
+            bool told = host != null && host.Spawned && host.Map == Map && !host.Dead && !host.Downed && host != diner;
+            if (told)
+            {
+                MoteMaker.ThrowText(host.DrawPos, Map, "The last of the matcha", new Color(0.7f, 0.95f, 0.6f), 4f);
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_LastOfTheMatcha");
+                if (th != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(th);
+            }
+            Messages.Message((told ? host.LabelShort + " has told " + diner.LabelShort + " that theirs was the last of the matcha at " : diner.LabelShort + " has had the last of the matcha at ") + Label + ". There is none left in reach until more is ground.", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+            return told;
+        }
         public const string SweetName = "OS_MatchaSweet";
         public const string IceName = "OS_ShavedIce";
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
@@ -11403,6 +11531,11 @@ namespace OpenSeas
             Thing cup = pot.stackCount > 1 ? pot.SplitOff(1) : pot;
             if (!cup.Destroyed) cup.Destroy(DestroyMode.Vanish);
             MoteMaker.ThrowText(guest.DrawPos, Map, host.LabelShort + (lastMatcha ? " whisks matcha" : " makes tea"), new Color(0.8f, 1f, 0.8f), 5f);
+            if (lastMatcha)
+            {
+                try { LastMatcha(guest); }          // THE LAST OF THE MATCHA (round 1620)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the matcha: " + e, 81237872); }
+            }
             Sound(lastMatcha ? "OS_Bar_Whisk" : "OS_Bar_Kettle");      // KETTLE ON
             if (forRegular)
             {
@@ -13155,6 +13288,11 @@ namespace OpenSeas
                     if (!used.Destroyed) used.Destroy(DestroyMode.Vanish);
                     stars += twoYearSet ? 1.5f : used.def.defName == Building_SoyCask.AgedSetName ? 1f : used.def.defName == MatchaName ? 0.75f : pickedToday ? 1f : limp ? 0.25f : 0.5f;
                     why += ", " + sideWords + (pickedToday ? ", picked this morning" : limp ? ", gone limp" : "");
+                    if (used.def.defName == MatchaName)
+                    {
+                        try { if (LastMatcha(diner)) why += ", the last of the matcha, as the host told them"; }      // THE LAST OF THE MATCHA (round 1620)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the matcha: " + e, 81237872); }
+                    }
                 }
                 else if (setCondiments)
                 {
@@ -13342,6 +13480,8 @@ namespace OpenSeas
                             if (!bowl.Destroyed) bowl.Destroy(DestroyMode.Vanish);
                             teaPaired = true; teaPairings++;
                             why += ", each plate with its own small cup of tea: matcha, green, and iced";
+                            try { if (LastMatcha(diner)) why += " (the matcha the last there was, as the host told them)"; }      // THE LAST OF THE MATCHA (round 1620)
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the matcha: " + e, 81237872); }
                             if (Critic.Is(diner)) { stars += 0.25f; why += " (the critic notes the care of it)"; }
                         }
                     }
@@ -14089,7 +14229,11 @@ namespace OpenSeas
                 {
                     // SAKE FIRST
                     Thing owlSake = InReach("OS_Sake");
-                    if (owlSake != null)
+                    bool poured = false;
+                    try { poured = OwlPouredFor(diner, ref price, ref stars, ref why); }      // THE OWL'S CORNER (round 1619)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the owls' shared bottle: " + e, 81237871); }
+                    if (poured) { }     // poured from the bottle beside them: nothing more to open
+                    else if (owlSake != null)
                     {
                         price += owlSake.MarketValue * 2f;
                         UseNote(owlSake);
@@ -14100,6 +14244,8 @@ namespace OpenSeas
                         if (GenLocalDate.HourOfDay(Map) < 6) owlAfterMidnight++;
                         try { OwlLastBottle(diner); }       // LAST BOTTLE
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the night owl's last bottle: " + e, 81237560); }
+                        try { OwlSharesBottle(diner, ref why); }       // THE OWL'S CORNER (round 1619)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the owls' shared bottle: " + e, 81237871); }
                     }
                     else if (InReach("OS_TeaPot") != null) { why += ", who asked for a bottle, found none and took tea"; owlTeas++; }
                 }
@@ -16858,6 +17004,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.rushTotal > 0) houseLines.Add("Orders the host left the bar to rush: " + (bar.rushDay == GenDate.DaysPassed ? bar.rushCount : 0) + " today, " + bar.rushTotal + " in all (more than " + Building_SushiBar.RushMost + " in a day wears the host out for the next morning).");
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
             if (bar.owlBottles + bar.owlTeas > 0) houseLines.Add("Bottles opened for night owls: " + bar.owlBottles + " (" + bar.owlAfterMidnight + " after midnight)" + (bar.owlTeas > 0 ? "; " + bar.owlTeas + " asked and had to take tea." : "."));
+            if (bar.matchaLasts > 0) houseLines.Add("Times the last of the matcha went out, and the guest was told: " + bar.matchaLasts + ".");      // THE LAST OF THE MATCHA (round 1620)
+            if (bar.owlCorners > 0) houseLines.Add("Night owls who took the far end of the bar: " + bar.owlCorners + (bar.owlShares > 0 ? "; " + bar.owlShares + (bar.owlShares == 1 ? " bottle" : " bottles") + " shared between two of them." : "."));       // THE OWL'S CORNER (round 1619)
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));

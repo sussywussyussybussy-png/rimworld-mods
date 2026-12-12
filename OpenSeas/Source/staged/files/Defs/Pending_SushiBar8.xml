@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE OWL'S CORNER (round 1619; SushiBar.cs, OwlSharesBottle): two night owls side by side at the far end of
+       the bar, one bottle between them. -->
+  <ThoughtDef>
+    <defName>OS_Bar_OwlsSharedABottle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared a bottle at the far end</label>
+        <description>Somebody else who could not sleep sat down beside me at the far end of the bar. We split a bottle and hardly said a word, and that was the right number of words.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE LAST OF THE MATCHA (round 1620; SushiBar.cs, LastMatcha): the guest who had the last measure in reach,
+       told so by the host. -->
+  <ThoughtDef>
+    <defName>OS_Bar_LastOfTheMatcha</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last of the matcha</label>
+        <description>The host leaned over and said it quietly: that was the last of the matcha, and it had gone to me. I cannot say why that should please me so much, but it did.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
