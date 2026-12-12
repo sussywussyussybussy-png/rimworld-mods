@@ -156,7 +156,25 @@ namespace OpenSeas
                             IntVec3 c = new IntVec3(x, 0, z + side);
                             if (!c.InBounds(p.map) || c.z >= back || c.z <= top) continue;
                             p.Clear(c);
-                            GenSpawn.Spawn(++n % 7 == 0 ? dnd : door, c, p.map);
+                            n++;
+                            if (n % 7 == 3)
+                            {
+                                // (round 157) a room left open: three wide, five deep behind its doorway, the bed along one
+                                // wall, the wardrobe at the far end; only if the whole room lies inside the block of rooms
+                                int dz = side < 0 ? -1 : 1;
+                                bool fits = true;
+                                for (int k = 1; k <= 5 && fits; k++) { int rz = z + side + dz * k; if (rz >= back - 1 || rz <= top + 1) fits = false; }
+                                if (fits)
+                                {
+                                    p.Floor(c, carpet);
+                                    for (int k = 1; k <= 5; k++) for (int o = -1; o <= 1; o++) { IntVec3 q = new IntVec3(x + o, 0, z + side + dz * k); p.Clear(q); p.Floor(q, carpet); }
+                                    int far = z + side + dz * 5, near = z + side + dz * 4;
+                                    PutBig(p, F("IronBedstead"), new IntVec3(x - 1, 0, Mathf.Min(far, near)));
+                                    Put(p, F("Wardrobe"), x + 1, far);
+                                    continue;
+                                }
+                            }
+                            GenSpawn.Spawn(n % 7 == 0 ? dnd : door, c, p.map);
                             if (n % 9 == 4) Put(p, tray, x, z + (side < 0 ? -1 : 1));
                         }
                     }
