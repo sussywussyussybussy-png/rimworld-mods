@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 179 of the perfect cesspit: the sulphur miners' pipes and baskets at the sulphur springs (PitPlacesG.cs, SulphurLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CondensingPipes</defName>
+    <label>condensing pipes</label>
+    <description>A fumarole capped with a dome of stones, and a run of fired clay pipes leading off it downhill on stone props. The sour gas cools in the pipes and the sulphur in it runs out of the open end blood-red and molten, drips onto the crust, and sets into bright yellow cakes. The miners who built it come back now and then to break the cakes off. Taken apart: the stones of the cap and the props, and the sulphur, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CondensingPipes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurBaskets</defName>
+    <label>sulphur baskets</label>
+    <description>Two wicker baskets heaped with slabs of yellow sulphur, and the carrying pole that goes across a miner's shoulder to take them both up out of the springs at once. They have been set down and not picked up again. They weigh more than they look. Taken apart: the wicker, the pole, and the sulphur, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurBaskets</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.35</fillPercent>
+  </ThingDef>
+</Defs>

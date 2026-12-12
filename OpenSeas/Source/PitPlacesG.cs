@@ -1247,11 +1247,27 @@ namespace OpenSeas
                 p.Disc(src, 1.5f, delegate(IntVec3 c) { p.Floor(c, throat); });
                 Strip(p, at, at + d * Rand.Range(10f, 18f), 1.5f, basin);
             }
-            for (int k = 0; k < 12; k++)          // fumaroles
+            // fumaroles; (round 179) the miners have capped a few with clay pipes to run the sulphur off, and left their
+            // baskets by them
+            ThingDef pipes = F("CondensingPipes"), baskets = F("SulphurBaskets");
+            int capped = Rand.RangeInclusive(3, 4);
+            for (int k = 0; k < 12; k++)
             {
                 Vector3 at = PlaceSpot(p, 10, 16f);
                 Pad(p, at, Rand.Range(2.2f, 3.2f), crust);
-                p.Ring(at, 1.2f, 1, 1.4f, delegate(IntVec3 c) { p.Rock(c); });
+                IntVec3 c = at.ToIntVec3();
+                if (capped > 0 && G_Room(p, pipes, c, 1))
+                {
+                    PutBig(p, pipes, c);
+                    capped--;
+                    for (int t = 0; t < 10; t++)
+                    {
+                        IntVec3 b2 = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(3f, 4.5f)).ToIntVec3();
+                        if (G_Room(p, baskets, b2, 1)) { Put(p, baskets, b2.x, b2.z); break; }
+                    }
+                    continue;
+                }
+                p.Ring(at, 1.2f, 1, 1.4f, delegate(IntVec3 q) { p.Rock(q); });
             }
             G_End(p, 4f);
         }
