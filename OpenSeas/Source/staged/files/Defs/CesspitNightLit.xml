@@ -453,4 +453,24 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 78: the drowned clockworks at night (art_gearnight.py): the great wheels' jewels glowing -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GearWheelJewelled</defName>
+    <label>gear wheel, jewels glowing</label>
+    <description>A brass gear wheel as broad as a barn at night, and in the dark its jewels show: a ruby as big as a fist at the arbor and rubies set round the rim, glowing like coals. By night it turns the other way, a tooth an hour, and everything else turns back with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GearWheelJewelled</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.6,5.6)</drawSize>
+    </graphicData>
+    <size>(5,5)</size>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,70,80,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

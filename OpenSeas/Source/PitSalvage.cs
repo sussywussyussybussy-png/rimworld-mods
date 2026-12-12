@@ -100,6 +100,8 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 78: the clockworks' great wheel with its jewels glowing: the gold of their settings comes away with it
+            { "GearWheelJewelled", new[] { Y("Steel", 10, 20), Y("Gold", 1, 2) } },
             // round 77: the orchard's grading table, candling at night
             { "GradingTableLit", new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 2, 4) } },
             // round 76: everything else the places are furnished with, so that nothing in a layer is only scenery (the
