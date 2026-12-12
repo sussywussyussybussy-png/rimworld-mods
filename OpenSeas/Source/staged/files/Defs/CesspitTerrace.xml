@@ -55,4 +55,27 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 109 of the perfect cesspit: the shops on the corners of the town's terraces. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShopCounter</defName>
+    <label>shop counter</label>
+    <description>A length of the counter of a little shop at the end of a terrace, sweet jars in a row on it, the brass scales with a paper twist on the pan, a piece of cheese under a glass dome. The bell over the door still rings when the water moves it, and nobody comes through from the back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShopCounter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PubBar</defName>
+    <label>pub bar</label>
+    <description>A length of the bar of a back-street pub, mahogany worn pale where the elbows went, three beer engines with their enamel badges and a pint pulled and left standing, the head still on it. Time was called a long while ago. Nobody has gone home.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PubBar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
 </Defs>

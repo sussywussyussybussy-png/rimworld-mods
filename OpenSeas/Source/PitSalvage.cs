@@ -100,6 +100,9 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 109: the terraces' corner shops and pubs
+            { "ShopCounter",    new[] { Y("WoodLog", 3, 6), Y("@snack", 0, 2) } },
+            { "PubBar",         new[] { Y("WoodLog", 3, 6), Y("@alcohol", 0, 2) } },
             // round 108: the observatory's chart rooms
             { "StarChartDrawers", new[] { Y("WoodLog", 4, 8) } },
             { "StarChartTable",   new[] { Y("WoodLog", 6, 10), Y("Cloth", 0, 2) } },

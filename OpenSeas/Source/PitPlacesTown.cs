@@ -67,10 +67,21 @@ namespace OpenSeas
                 // the doors: the front door, through to the kitchen, out to the yard, the yard gate
                 foreach (IntVec3 c in new[] { new IntVec3(X(2), 0, Z(0)), new IntVec3(X(5), 0, Z(6)), new IntVec3(X(5), 0, Z(10)), new IntVec3(X(2), 0, Z(d1)) })
                 { p.Clear(c); p.Floor(c, p.hi); p.doors.Add(c); }
-                // the parlour, the kitchen, the yard
-                Put(p, F("ParlourGrate"), X(1), Z(3));
-                Most(p, F("Aspidistra"), X(4), Z(1), 0.8f);
-                Most(p, F("BentwoodChair"), X(3), Z(4), 0.5f);
+                // the parlour, the kitchen, the yard; (round 109) now and then the front room is the corner shop or the pub,
+                // its counter across the room with a way past it to the back
+                int trade = n % 17 == 11 && Rand.Chance(0.7f) ? 2 : n % 9 == 8 && Rand.Chance(0.6f) ? 1 : 0;
+                if (trade == 0)
+                {
+                    Put(p, F("ParlourGrate"), X(1), Z(3));
+                    Most(p, F("Aspidistra"), X(4), Z(1), 0.8f);
+                    Most(p, F("BentwoodChair"), X(3), Z(4), 0.5f);
+                }
+                else
+                {
+                    for (int o = 1; o <= 3; o++) Put(p, F(trade == 1 ? "ShopCounter" : "PubBar"), X(o), Z(4));
+                    if (trade == 2) { Most(p, F("BentwoodChair"), X(4), Z(2), 0.8f); Most(p, F("BentwoodChair"), X(6), Z(3), 0.8f); }
+                    else Most(p, F("Aspidistra"), X(6), Z(1), 0.6f);
+                }
                 Put(p, F("KitchenRange"), X(1), Z(8));
                 Put(p, F("KitchenTable"), X(3), Z(8));
                 Most(p, F("Mangle"), X(1), Z(12), 0.45f);
