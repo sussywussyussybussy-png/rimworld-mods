@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE LAMPREY'S RING (PitScars.LampreyRing, Hediff_PitLampreyRing, round 1665): a pitch lamprey that comes off a
+       diver leaves a ring of tooth marks for good, and at home it goes cold in the rain -->
+  <HediffDef>
+    <defName>OS_PitLampreyRing</defName>
+    <label>lamprey's ring</label>
+    <description>A ring of small pale tooth marks, about the size of a mouth, where a pitch lamprey fastened on and drank, down in the cesspit. It healed clean. It never quite warmed up again.</description>
+    <hediffClass>OpenSeas.Hediff_PitLampreyRing</hediffClass>
+    <defaultLabelColor>(0.7, 0.68, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LampreyRing</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the lamprey's ring in the rain</label>
+        <description>Out in the rain, the ring of little tooth marks on my side goes cold, all of it at once, as if something were fastened there again. It is only the rain. I know it is only the rain.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
