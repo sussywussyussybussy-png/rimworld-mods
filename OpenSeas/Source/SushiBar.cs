@@ -854,6 +854,15 @@
 // lean ones), and the count starts again, so fish put in later get their own week. A day missed starts the
 // count again. The bar's text shows the count.
 //
+// THIN FISH (round 1661; starveRun, thinned, thinCheckDay; ThinFish in BarTick beside FeedTanks). The other way
+// about. Once a day the bar looks back at yesterday: if its tank was by it and went unfed, a day is added to the
+// starving count, and a fed day (or no tank) sets it back to nothing. On the seventh day running the fish in the
+// tanks by it have gone thin: every stack there above an ordinary specimen and short of legendary comes out one
+// grade poorer, its look kept if the lower grade can have it and plain otherwise, and a fattened fish loses the
+// fat (so a week of feeding can put it back). A message names how many. It happens once to a starving: the tank
+// must be fed again before it can happen another time. The bar's text warns of it while the tank is listless.
+// ErrorOnce 81238080.
+//
 // FEEDING AS A SHOW (feedHour, showSaw; in FeedTanks, Finished, a button on the bar; OS_WatchedFeeding,
 // OS_ThrewTheFood). A button on a bar with a tank sets the feeding hour (or none, which is how it was: the tank
 // is fed as soon as the bar is open). With an hour set the host waits for it, so the tank is fed with diners
@@ -1128,6 +1137,15 @@
 // to have been the inspector. Served four stars or better they write a line on the certificate (its inspect
 // text counts them) and put the next inspection back five days. Served worse they pay and go, and nothing else
 // comes of it. A failed inspection, or the next one coming round, ends the wait.
+//
+// THE SPOTLESS YEAR (round 1662; cleanTicks, spotless, spotlessYears, spotlessWaits; in Inspection, Finished at the
+// wait, BarMap.DrawCertificates and the certificate's text; CertificateRibbon.png). The bar keeps the time of each
+// clean bill since its last fine, forgetting those more than a year (sixty days) old. At the fourth inside one
+// year a letter says the house has had a spotless year, and from then until the next fine its diners are a
+// little less put out by a long wait: a quarter of a star less is taken for it (not at a banquet, and not when the
+// host is rattled), and the review says so. A blue ribbon is drawn across the corner of the certificate by it for
+// as long as it lasts. A fine ends it, and the count starts again. The ledger counts the spotless years and the
+// waits forgiven for them. ErrorOnce 81238081 (the inspection), 81238082 (the review).
 //
 // ROUND IN RETURN (ReturnRound, in Finished before the tip). A diner who was poured a cup in a regular's round
 // and then gives five stars buys that regular's next bottle, one time in three, if the bar has sake in its
@@ -3742,6 +3760,9 @@ namespace OpenSeas
         public int feedRush = -1;                           // THE TANK AT FEEDING TIME: the tick the rush ends (not saved)
         public const int RushTicks = 300;
         public int fedRun;                                  // FAT FISH: days running the tank has been fed
+        public int starveRun, thinCheckDay = -1;            // THIN FISH (round 1661): days running the tank went unfed, and the day last looked at
+        public bool thinned;                                // and the fish have thinned this starving already
+        public const int ThinDays = 7;
         public int feedHour = -1;                           // FEEDING AS A SHOW: the hour the tank is fed at (-1: as soon as open)
         List<int> showSaw = new List<int>();                // the diners who watched today's feeding (not saved)
         public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
@@ -4157,6 +4178,7 @@ namespace OpenSeas
             feedRush = Find.TickManager.TicksGame + RushTicks;
             fedRun = tankFedDay == today - 1 ? fedRun + 1 : 1;
             tankFedDay = today;
+            thinned = false;                                // THIN FISH: fed again, so a later starving counts afresh
             if (fedRun >= 7)
             {
                 fedRun = 0;
@@ -4198,6 +4220,56 @@ namespace OpenSeas
                 }
             }
             if (n > 0) Messages.Message("A week of feeding has fattened the fish in the tank by " + Label + ": " + n + " of them are a grade finer for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THIN FISH (round 1661): a week of the tank going unfed takes a grade off every fish in the tanks by the bar.
+        void ThinFish()
+        {
+            if (!Spawned) return;
+            int today = GenDate.DaysPassed;
+            if (thinCheckDay == today) return;
+            thinCheckDay = today;
+            if (!BarProgress.TankNear(this) || tankFedDay < 0 || tankFedDay >= today - 1) { starveRun = 0; return; }
+            if (!open) return;                                    // a bar shut by the player pauses the count: nobody is there to forget the tank
+            starveRun++;
+            if (starveRun < ThinDays || thinned) return;
+            thinned = true;
+            int n = 0;
+            Thing first = null;
+            List<ThingDef> tds = BarProgress.TankDefs();
+            for (int d = 0; d < tds.Count; d++)
+            {
+                List<Thing> tanks = Map.listerThings.ThingsOfDef(tds[d]);
+                for (int i = 0; i < tanks.Count; i++)
+                {
+                    Thing tank = tanks[i];
+                    if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(Position, BarProgress.DecorRadius)) continue;
+                    bool any = false;
+                    foreach (IntVec3 c in tank.OccupiedRect())
+                    {
+                        List<Thing> here = c.GetThingList(Map);
+                        for (int k = 0; k < here.Count; k++)
+                        {
+                            Thing t = here[k];
+                            CompFishGrade g = t == null ? null : t.TryGetComp<CompFishGrade>();
+                            if (g == null) continue;
+                            int was = FishGrade.Clamp(g.grade);
+                            if (was <= FishGrade.Ordinary || was >= FishGrade.Legendary) continue;
+                            g.grade = was - 1;
+                            g.look = FishGrade.FitLook(g.grade, g.look);
+                            g.fattened = false;
+                            n += t.stackCount;
+                            any = true;
+                        }
+                    }
+                    if (any)
+                    {
+                        if (first == null) first = tank;
+                        MoteMaker.ThrowText(tank.DrawPos, Map, "Thin fish", new Color(0.8f, 0.85f, 0.9f), 3.5f);
+                    }
+                }
+            }
+            if (n > 0) Messages.Message("A week without feeding has thinned the fish in the tank by " + Label + ": " + n + (n == 1 ? " of them is" : " of them are") + " a grade poorer for it. Fish trimmings in the stock ring and a host would have kept them.", new LookTargets(first != null ? first : (Thing)this), MessageTypeDefOf.NegativeEvent, false);
         }
 
         // FEEDING AS A SHOW: those seated watch, and a visiting child throws the food in.
@@ -4376,6 +4448,10 @@ namespace OpenSeas
         public int inspectorPlates;                 // lines the inspector has written on the certificate
         public bool inspectionWarned, cleanNow;
         public int cleanRun;                        // clean bills in a row (the certificate on the wall)
+        public List<int> cleanTicks = new List<int>();      // THE SPOTLESS YEAR (round 1662): when each clean bill since the last fine came
+        public bool spotless;                               // four of them inside a year: the house is patient-with until a fine
+        public int spotlessYears, spotlessWaits;            // spotless years had, and long waits forgiven for one
+        public const int SpotlessBills = 4;
         public bool certGiven;                      // the inspector has left the framed certificate
         float nextMurmur, nextShamisen;         // real time, not saved
         public int lastOrdersDay = -1;
@@ -5865,6 +5941,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
             Scribe_Values.Look(ref feedHour, "feedHour", -1);
             Scribe_Values.Look(ref fedRun, "fedRun");
+            Scribe_Values.Look(ref starveRun, "starveRun");          // THIN FISH (round 1661)
+            Scribe_Values.Look(ref thinCheckDay, "thinCheckDay", -1);
+            Scribe_Values.Look(ref thinned, "thinned");
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref cakeSlices, "cakeSlices");
             Scribe_Values.Look(ref slicesKept, "slicesKept");      // CAKE FOR THE DISHWASHER
@@ -5991,6 +6070,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref nextInspection, "nextInspection");
             Scribe_Values.Look(ref cleanBills, "cleanBills");
             Scribe_Values.Look(ref cleanRun, "cleanRun");
+            Scribe_Collections.Look(ref cleanTicks, "cleanTicks", LookMode.Value);       // THE SPOTLESS YEAR (round 1662)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && cleanTicks == null) cleanTicks = new List<int>();
+            Scribe_Values.Look(ref spotless, "spotless");
+            Scribe_Values.Look(ref spotlessYears, "spotlessYears");
+            Scribe_Values.Look(ref spotlessWaits, "spotlessWaits");
             Scribe_Values.Look(ref certGiven, "certGiven");
             Scribe_Values.Look(ref inspectionWarned, "inspectionWarned");
             Scribe_Values.Look(ref cleanNow, "cleanNow");
@@ -9606,6 +9690,8 @@ namespace OpenSeas
             else if (doorNotes > 0 && missDay != GenLocalDate.DayOfYear(Map)) { doorNotes = 0; noteHopes.Clear(); noteHours.Clear(); noteBy.Clear(); notesRead = false; }
             try { FeedTanks(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
+            try { ThinFish(); }         // THIN FISH (round 1661)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tank's fish going thin: " + e, 81238080); }
             try { WaterHerbs(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
             try { InvalidBowl(); }      // INVALID'S BOWL
@@ -11900,6 +11986,8 @@ namespace OpenSeas
                     Find.LetterStack.ReceiveLetter("Ten clean bills", "That is the tenth clean bill of health at " + Label + ". The inspector has had the certificate's frame gilded, and from now on sends word of a visit a week ahead in place of a day: a house like this one is not there to be caught out.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 inspectorDue = true;
                 cleanRun++;
+                try { SpotlessYear(now); }          // THE SPOTLESS YEAR (round 1662)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the spotless year: " + e, 81238081); }
                 try
                 {
                     ThingDef certDef = certGiven ? null : DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName);
@@ -11925,6 +12013,9 @@ namespace OpenSeas
             inspectorDue = false;
             bool halved = cleanRun >= Building_BarCertificate.RunForHalf;
             cleanRun = 0;
+            bool wasSpotless = spotless;            // THE SPOTLESS YEAR: a fine ends it, and the count starts again
+            spotless = false;
+            if (cleanTicks != null) cleanTicks.Clear();
             int fine = Math.Min(400, over * 40 + spoiling * 60 + sick);
             if (halved) fine = Math.Max(1, fine / 2);
             int owed = fine;
@@ -11940,7 +12031,22 @@ namespace OpenSeas
             float lost = 3f + owed / 40f;
             reputation = Mathf.Max(0f, reputation - lost);
             if (halved) Messages.Message("Three clean bills in a row counted for something: the inspector halved the fine at " + Label + ".", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            if (wasSpotless) Messages.Message("The spotless year at " + Label + " is over: the ribbon comes off the certificate, and the diners will be as impatient as anywhere else.", new LookTargets(this), MessageTypeDefOf.NegativeEvent, false);
             Find.LetterStack.ReceiveLetter("The inspector's findings", "The health inspector has been over " + Label + " and was not pleased: " + InspectFindings(filth, spoiling) + ".\n\nThe fine is " + fine + " silver" + (owed > 0 ? ", of which " + owed + " could not be found and is taken out of the bar's good name instead" : ", taken from the colony's silver") + ". The bar's reputation falls by " + lost.ToString("0.#") + ".", LetterDefOf.NegativeEvent, new LookTargets(this));
+        }
+
+        // THE SPOTLESS YEAR (round 1662): a clean bill has just been given; four inside a year with no fine between
+        // make a spotless year.
+        void SpotlessYear(int now)
+        {
+            if (cleanTicks == null) cleanTicks = new List<int>();
+            cleanTicks.Add(now);
+            cleanTicks.RemoveAll(t => t < now - GenDate.TicksPerYear);
+            if (spotless || cleanTicks.Count < SpotlessBills) return;
+            spotless = true;
+            spotlessYears++;
+            cleanTicks.Clear();
+            Find.LetterStack.ReceiveLetter("A spotless year", "That is " + SpotlessBills + " clean bills of health for " + Label + " inside one year, and not a fine between them. The inspector has tied a blue ribbon across the corner of the certificate. Word of a house like that gets about: until the next fine, the diners are a little more patient with it when the plates are slow.", LetterDefOf.PositiveEvent, new LookTargets(this));
         }
 
         // ---- the cat at the back door
@@ -13331,8 +13437,23 @@ namespace OpenSeas
                 stars -= (seated ? 0.5f : 1f) + 0.5f;
                 why += ", after a long wait made worse by " + (host != null ? host.LabelShort : "the host") + ", who " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and was not themselves";
             }
-            else if (waited > 1200) { stars -= seated ? 0.5f : 1f; why += ", after a long wait"; }
-            else if (waited > 600 && !seated) { stars -= 0.5f; why += ", after a wait"; }
+            else if (waited > 1200 || (waited > 600 && !seated))
+            {
+                float lose = waited > 1200 ? (seated ? 0.5f : 1f) : 0.5f;
+                string wait = waited > 1200 ? ", after a long wait" : ", after a wait";
+                try
+                {
+                    // THE SPOTLESS YEAR (round 1662): a house with a spotless year behind it is given some patience
+                    if (spotless && !BanquetOn)
+                    {
+                        lose -= 0.25f;
+                        spotlessWaits++;
+                        wait += ", though a house with a spotless year behind it is given some patience";
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the spotless year in a review: " + e, 81238082); }
+                stars -= lose; why += wait;
+            }
             if (BarProgress.LanternNear(this)) { stars += 0.5f; if (FestivalNow) { stars += 0.5f; why += ", under the festival lanterns"; } }
             int social = host != null && host.skills != null ? host.skills.GetSkill(SkillDefOf.Social).Level : 0;
             if (social >= 14) stars += 1f; else if (social >= 8) stars += 0.5f;
@@ -15325,7 +15446,7 @@ if (BarProgress.FishOfDay != null)
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice" + (Eldest != null ? " (" + Eldest.LabelShort + " the longest)" : ""));
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
-                sb.AppendLine(TankFed ? "The tank has been fed today (" + fedRun + " of 7 days running towards fat fish)." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
+                sb.AppendLine(TankFed ? "The tank has been fed today (" + fedRun + " of 7 days running towards fat fish)." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless" + (thinned ? " and have gone thin" : ", and a week of it will thin them a grade") + ". It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, " + (feedHour >= 0 ? "at " + feedHour + "h, as a show for those seated)." : "when the bar is open)."));
             if (Sister != null) sb.AppendLine("Sister bar: " + Sister.Label + " (a full queue is sent over; followers are left be).");
             for (int i = 0; i < spoken.Count && i < spokenBy.Count; i++)
@@ -17286,6 +17407,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             { string garnishLine = bar.GarnishLine(); if (garnishLine != null) houseLines.Add(garnishLine); }
             if (bar.owlBottles + bar.owlTeas > 0) houseLines.Add("Bottles opened for night owls: " + bar.owlBottles + " (" + bar.owlAfterMidnight + " after midnight)" + (bar.owlTeas > 0 ? "; " + bar.owlTeas + " asked and had to take tea." : "."));
             if (bar.matchaLasts > 0) houseLines.Add("Times the last of the matcha went out, and the guest was told: " + bar.matchaLasts + ".");      // THE LAST OF THE MATCHA (round 1620)
+            if (bar.spotlessYears > 0) houseLines.Add("Spotless years (four clean bills inside a year, no fine between): " + bar.spotlessYears + (bar.spotless ? ", the ribbon still on the certificate" : "") + "; long waits forgiven the house for it: " + bar.spotlessWaits + ".");       // THE SPOTLESS YEAR (round 1662)
             if (bar.owlCorners > 0) houseLines.Add("Night owls who took the far end of the bar: " + bar.owlCorners + (bar.owlShares > 0 ? "; " + bar.owlShares + (bar.owlShares == 1 ? " bottle" : " bottles") + " shared between two of them." : "."));       // THE OWL'S CORNER (round 1619)
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
@@ -17972,7 +18094,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             }
         }
 
-        static Material giltMat;
+        static Material giltMat, ribbonMat;
         void DrawCertificates()
         {
             if (!certLooked) { certLooked = true; certDef = DefDatabase<ThingDef>.GetNamedSilentFail(Building_BarCertificate.DefName); }
@@ -17993,6 +18115,12 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     // TEN CLEAN BILLS: the gilt frame, under the seal
                     if (giltMat == null) giltMat = MaterialPool.MatFrom("OpenSeas/Cooking/CertificateGilt", ShaderDatabase.Transparent);
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y - 0.005f, at.z), Quaternion.identity, Vector3.one), giltMat, 0);
+                }
+                if (certBar != null && certBar.spotless)
+                {
+                    // THE SPOTLESS YEAR (round 1662): the blue ribbon across the corner, over the frame
+                    if (ribbonMat == null) ribbonMat = MaterialPool.MatFrom("OpenSeas/Cooking/CertificateRibbon", ShaderDatabase.Transparent);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y + 0.002f, at.z), Quaternion.identity, Vector3.one), ribbonMat, 0);
                 }
                 if (certBar == null || !certBar.cleanNow) continue;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z), Quaternion.identity, Vector3.one), sealMat, 0);
