@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 183 of the perfect cesspit: the divers who treat the sponge cathedral as a church (PitPlacesF.cs, SpongesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VotiveOffering</defName>
+    <label>votive offering</label>
+    <description>A little heap of things left on a flat stone in one of the cathedral's chapels, in front of the sponge that stands there: silver coins, a gold ring, a fish carved out of wood, a shell, and a stick stuck upright with ribbons tied to it. Divers who come in here take off their hats, if they have any on. Nobody knows who the things are left for. Taken apart: the coins and the ring.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VotiveOffering</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>15</pathCost>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PilgrimCairn</defName>
+    <label>pilgrims' cairn</label>
+    <description>A cairn of stacked stones outside the cathedral's west door, a stone for every diver who came in that way, the newest at the top, small and white. It has grown taller than a man. Taken apart: the stones, which are good for building.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PilgrimCairn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+</Defs>

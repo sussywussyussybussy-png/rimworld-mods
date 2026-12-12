@@ -3,7 +3,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_FallenSponge</defName>
     <label>toppled glass sponge</label>
-    <description>A glass sponge that has come down, lying on its side in the silt like a lantern dropped in the street. Its lattice has cracked along one flank and the silica threads spill out of it, finer than hair. Water still goes through it, and it still hums, a little flatter than the others.</description>
+    <description>A glass sponge that has come down, lying on its side in the silt like a lantern dropped in the street. Its lattice has cracked along one flank and the silica threads spill out of it, finer than hair. Water still goes through it, and it still hums, a little flatter than the others. Taken apart: its glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/FallenSponge</texPath>
       <graphicClass>Graphic_Single</graphicClass>

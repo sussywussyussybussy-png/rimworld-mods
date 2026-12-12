@@ -131,6 +131,23 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 183) the divers who treat it as a church: an offering in front of the sponge in each chapel, and their
+            // cairns either side of the way in at the west door
+            ThingDef votive = F("VotiveOffering"), cairn = F("PilgrimCairn");
+            foreach (int ch in chapels)
+                foreach (int s in new[] { -1, 1 })
+                {
+                    IntVec3 c = new IntVec3(mx + ch, 0, mz + s * 19);
+                    if (Chance(0.75f) && Free(p, c) && G_Joined(p, c, 60)) Put(p, votive, c.x, c.z);
+                }
+            foreach (int s in new[] { -1, 1 })
+            {
+                foreach (int back in new[] { 9, 6, 3 })
+                {
+                    IntVec3 c = new IntVec3(mx - west - back, 0, mz + s * 7);
+                    if (c.InBounds(p.map) && G_Room(p, cairn, c, 1) && G_Joined(p, c, 60)) { Put(p, cairn, c.x, c.z); break; }
+                }
+            }
         }
         static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
         {
