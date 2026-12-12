@@ -110,6 +110,7 @@ namespace OpenSeas
         public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla penguin
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
         public List<int> strongman = new List<int>();                       // round 1507: divers who have had a go at the strongman's bell this dive
+        public List<int> shied = new List<int>();                           // round 1569: divers who have had a go at the coconut shy this dive
         public Dictionary<int, int> unlocking = new Dictionary<int, int>(); // the drowned menagerie (round 710): diver -> looks at a cage's lock
         public List<int> opened = new List<int>();                          // cages opened this dive
         public bool toldMenagerie, toldJumbo;
@@ -138,6 +139,7 @@ namespace OpenSeas
         public Dictionary<int, int> porterNear = new Dictionary<int, int>(); // round 721: diver -> looks beside a porter jawfish
         public List<int> ticketGiven = new List<int>();                      // divers handed a ticket this dive
         public List<int> punched = new List<int>();
+        public List<int> fareSpotted = new List<int>();                      // round 1570: fare dodgers the guard swordfish knew again, this dive
         public bool teaUp;
         public Dictionary<int, int> signalNear = new Dictionary<int, int>(); // round 726: diver -> looks beside a signal gurnard
         public bool signalGreen;
@@ -876,6 +878,8 @@ namespace OpenSeas
             if (hooplaWon == null) hooplaWon = new List<int>();
             Scribe_Collections.Look(ref strongman, "osStrongman", LookMode.Value);
             if (strongman == null) strongman = new List<int>();
+            Scribe_Collections.Look(ref shied, "osCoconutShy", LookMode.Value);
+            if (shied == null) shied = new List<int>();
             Scribe_Collections.Look(ref unlocking, "osUnlocking", LookMode.Value, LookMode.Value);
             if (unlocking == null) unlocking = new Dictionary<int, int>();
             Scribe_Collections.Look(ref opened, "osOpened", LookMode.Value);
@@ -1805,6 +1809,8 @@ namespace OpenSeas
             if (lured == null) lured = new List<int>();
             Scribe_Collections.Look(ref punched, "osPunched", LookMode.Value);
             if (punched == null) punched = new List<int>();
+            Scribe_Collections.Look(ref fareSpotted, "osFareSpotted", LookMode.Value);
+            if (fareSpotted == null) fareSpotted = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);

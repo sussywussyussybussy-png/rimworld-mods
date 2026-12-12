@@ -17,6 +17,10 @@
 //  - THE TEA ROOM (round 722). At TeaHour (four o'clock), once a dive (teaUp), the shutters of the tea room go up: a
 //    message, and every diver on a platform (within Platform of a board) gets "tea at the drowned station" (+3). At
 //    home, a whistle razorfish in stock by the sushi bar (Kettle, a sushi bar review hook) whistles like a kettle: KettleStars.
+//  - THE FARE DODGER (round 1570, Dodger, from Ticketed). A diver with no ticket for the line but a red fair ticket from
+//    the drowned fairground holds that up to the guard swordfish instead; it is punched (used up), the guard leaves them
+//    be for the dive, and they have "dodged the fare" (+3). Once in a diver's life (PitLog.fareDodgers): after that the
+//    guard knows the face and hunts them as anyone (a message once a dive, mem.fareSpotted).
 //  - THE NIGHT MAIL (round 723). Butchered, the night mail gives a sack of drowned post (the post office's mailbag,
 //    OS_PitMailbag) and a season ticket (OS_PitSeasonTicket, PitKeepsakes): carried down, the guard swordfish lets its
 //    holder by every dive, and never punches it.
@@ -290,7 +294,39 @@ namespace OpenSeas
                 Messages.Message("The guard swordfish has come gliding along the platform at " + d.LabelShort + ", stopped, and looked at them, and " + d.LabelShort + " held up a platform ticket. It punched it, click, with the tip of its sword, and went on by. It will leave them be for the rest of this dive.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
                 return true;
             }
+            try { return Dodger(d, f, map, mem, held); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fare dodger: " + e, 81237622); }
             return false;
+        }
+
+        // THE FARE DODGER (round 1570). A diver with no ticket for the drowned line but a red fair ticket from the drowned
+        // fairground (PitFair.TicketDef) in their pack holds that up instead, and the guard swordfish, which has never been
+        // to the fair, punches it and lets them by for the dive, the same as a platform ticket: the fair ticket is used up,
+        // and they have "dodged the fare" (+3). It works once in a diver's life (PitLog.fareDodgers). The next time the
+        // guard looks at the ticket and then at them, remembers the face, and hunts them as it would anyone; a message
+        // says so once a dive (mem.fareSpotted), and the fair ticket stays in the pack.
+        static bool Dodger(Pawn d, FishPawn f, Map map, PitMapMemory mem, ThingOwner held)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return false;
+            Thing fair = null;
+            for (int i = 0; i < held.Count; i++) if (held[i].def.defName == PitFair.TicketDef) { fair = held[i]; break; }
+            if (fair == null) return false;
+            if (log.fareDodgers.Contains(d.thingIDNumber))
+            {
+                if (mem.fareSpotted.Contains(d.thingIDNumber)) return false;
+                mem.fareSpotted.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(f.DrawPos, map, "*not again*", 4f);
+                Messages.Message("The guard swordfish has come gliding along the platform at " + d.LabelShort + ", and " + d.LabelShort + " held up a red fair ticket from the drowned fairground again, ADMIT ONE, and the guard looked at it, and then at " + d.LabelShort + ", for a long moment. It knows that face. It is not having it twice.", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                return false;
+            }
+            fair.SplitOff(1).Destroy(DestroyMode.Vanish);
+            log.fareDodgers.Add(d.thingIDNumber);
+            mem.punched.Add(d.thingIDNumber);
+            PitThoughts.Give(d, "OS_PitThought_FareDodger");
+            MoteMaker.ThrowText(f.DrawPos, map, "*...very good*", 4f);
+            Messages.Message("The guard swordfish has come gliding along the platform at " + d.LabelShort + ", stopped, and looked at them, and " + d.LabelShort + ", who has no ticket for the drowned line, held up a red one from the drowned fairground instead, ADMIT ONE, with a thumb over the word FAIR. The guard looked at it a long time. Then it punched it, click, and went on by. It will leave them be for the rest of this dive. It will remember them, though.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         // ---------------------------------------------------------------- the line is clear (round 726)

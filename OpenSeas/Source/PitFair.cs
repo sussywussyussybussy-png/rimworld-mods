@@ -51,6 +51,12 @@
 //    carousel horse each dive. By day a diver within Reach has one go a dive: Melee times Manipulation plus luck; enough
 //    rings the bell ("rang the strongman's bell", +4, joy, three tickets); the lowest, WEAKLING, gives "only got to
 //    WEAKLING" (-1). Its ticket is not one of the big wheel's five goes (Ticket ignores goes outside Goes).
+//  - THE COCONUT SHY (round 1569, ShyUp, Shy). A coconut shy (OS_PitFeature_CoconutShy) is put up on the boardwalk each
+//    dive, like the strongman's bell. By day a diver within Reach has one go a dive (shied): Balls balls, each hitting on
+//    Aim (Shooting and sight). Every coconut knocked off its cup is theirs, a barnacle coconut (OS_PitBarnacleCoconut, a
+//    sweet food with a little joy at home), with a ticket (not one of the big wheel's five) and "knocked a coconut off"
+//    (+3), or "three coconuts, three balls" (+5). A ball that misses while a barker cormorant is within ShyBarker of the
+//    stall may go on and hit it instead, and it hangs there stunned (ShyStun ticks), once a go.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -76,6 +82,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the view from the big wheel: " + e, 81237077); }
             try { StrikerUp(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] putting up the strongman's bell: " + e, 81237311); }
+            try { ShyUp(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] putting up the coconut shy: " + e, 81237620); }
             // CLOSED FOR WINTER (round 1342): in the cesspit's winter, unless the calliope iguana is there to play, the
             // fairground is shut: no carousel, no hoopla, no dodgems, no hall of mirrors; the horses stand still and
             // the stalls have their shutters down. Only the ghost train runs, at night. A message once a dive.
@@ -99,6 +107,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] hoopla at the drowned fairground: " + e, 81224090); }
                 try { Strongman(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the strongman's bell: " + e, 81237312); }
+                try { Shy(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the coconut shy: " + e, 81237621); }
             }
             if (PitBiomes.NightNow())
             {
@@ -583,7 +593,14 @@ namespace OpenSeas
 
         static void StrikerUp(Map map)
         {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StrikerDef);
+            PutUp(map, StrikerDef);
+        }
+
+        // one of a stall (the strongman's bell, the coconut shy) put up on open boardwalk near a carousel horse, if this
+        // layer has none yet
+        static void PutUp(Map map, string defName)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
             ThingDef horse = DefDatabase<ThingDef>.GetNamedSilentFail(HorseDef);
             if (def == null || horse == null || map.listerThings.ThingsOfDef(def).Count > 0) return;
             List<Thing> horses = map.listerThings.ThingsOfDef(horse);
@@ -655,6 +672,86 @@ namespace OpenSeas
                     if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + MissJoy);
                     Messages.Message(p.LabelShort + " has had a go at the drowned fairground's strongman's bell, and the puck went up the post as far as " + StrikerLevels[level] + ", and hung there, and came down again. The bell is still waiting for somebody stronger.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
+            }
+        }
+
+        // THE COCONUT SHY (round 1569). One coconut shy stands on the boardwalk each dive (OS_PitFeature_CoconutShy, put up
+        // like the strongman's bell). By day a diver who comes within Reach of it has one go a dive (shied): Balls wooden
+        // balls, each hitting with Aim (HitBase and HitPerLevel a level of Shooting, times sight, at most HitMost). Every
+        // hit knocks a barnacle coconut off its cup, and it is theirs (OS_PitBarnacleCoconut); any hit is a ticket (not
+        // one of the big wheel's five) and ShyJoy, and "knocked a coconut off" (+3), or for all three "three coconuts,
+        // three balls" (+5). And the stall is a fair way to keep a barker cormorant off: if one is within ShyBarker of the
+        // shy when a ball misses, that ball may go on (Aim again) and hit the bird instead, stunned ShyStun ticks, once a go.
+        // Closed in winter, with the rest of the fair.
+        public const string ShyDef = "OS_PitFeature_CoconutShy", CoconutDef = "OS_PitBarnacleCoconut", ShyGo = "coconut shy";
+        public const int Balls = 3, ShyStun = 600;
+        public const float HitBase = 0.12f, HitPerLevel = 0.035f, HitMost = 0.75f, ShyJoy = 0.1f, ShyBarker = 7f;
+
+        static void ShyUp(Map map)
+        {
+            PutUp(map, ShyDef);
+        }
+
+        static float Aim(Pawn p)
+        {
+            float aim = HitBase;
+            if (p.skills != null)
+            {
+                SkillRecord shoot = p.skills.GetSkill(SkillDefOf.Shooting);
+                if (shoot != null && !shoot.TotallyDisabled) aim += shoot.Level * HitPerLevel;
+            }
+            float sight = p.health != null && p.health.capacities != null ? p.health.capacities.GetLevel(PawnCapacityDefOf.Sight) : 1f;
+            return Math.Min(HitMost, aim * Math.Min(1f, sight));
+        }
+
+        static void Shy(Map map, PitMapMemory mem)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ShyDef);
+            if (def == null) return;
+            List<Thing> shies = map.listerThings.ThingsOfDef(def);
+            if (shies.Count == 0) return;
+            Thing shy = shies[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.shied.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(shy.Position, Reach)) continue;
+                mem.shied.Add(p.thingIDNumber);
+                float aim = Aim(p);
+                int hits = 0;
+                for (int i = 0; i < Balls; i++) if (Rand.Chance(aim)) hits++;
+                // a ball gone wide, with a barker cormorant hanging about the stall, may find it instead
+                FishPawn bird = null;
+                if (hits < Balls)
+                {
+                    FishPawn b = Within(All(map, BarkerDef), shy.Position, ShyBarker);
+                    if (b != null && b.stances != null && b.stances.stunner != null && !b.stances.stunner.Stunned && Rand.Chance(aim))
+                    {
+                        b.stances.stunner.StunFor(ShyStun, null, false, false, false);
+                        MoteMaker.ThrowText(b.DrawPos, map, "*THOCK*", 3.5f);
+                        bird = b;
+                    }
+                }
+                string birdNote = bird != null ? " One of the balls that missed went on over the back of the stall and hit a barker cormorant square on the head, THOCK, and it is hanging there in the water now, quite still, with its eyes crossed." : "";
+                if (hits == 0)
+                {
+                    MoteMaker.ThrowText(shy.DrawPos, map, "*whiff, whiff, whiff*", 3f);
+                    Messages.Message(p.LabelShort + " has had three balls at the drowned fairground's coconut shy, and all three went wide or thumped into the sacking at the back, and the barnacle coconuts sat on in their cups as if nothing had happened." + birdNote, new LookTargets(p), bird != null ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                ThingDef nut = DefDatabase<ThingDef>.GetNamedSilentFail(CoconutDef);
+                if (nut != null)
+                {
+                    Thing won = ThingMaker.MakeThing(nut);
+                    won.stackCount = hits;
+                    GenPlace.TryPlaceThing(won, p.Position, map, ThingPlaceMode.Near);
+                }
+                MoteMaker.ThrowText(shy.DrawPos, map, hits == Balls ? "*clonk, clonk, clonk!*" : "*clonk!*", 3.5f);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + ShyJoy);
+                PitThoughts.Give(p, "OS_PitThought_CoconutShy", hits == Balls ? 1 : 0);
+                Ticket(p, ShyGo);
+                Messages.Message(hits == Balls
+                    ? p.LabelShort + " has had three balls at the drowned fairground's coconut shy, and knocked a coconut off its cup with every one, clonk, clonk, clonk, one after another, the way nobody ever does. All three are theirs: barnacle coconuts, hairy and crusted over with little white shells." + birdNote
+                    : p.LabelShort + " has had three balls at the drowned fairground's coconut shy, and " + (hits == 1 ? "one of them" : "two of them") + " knocked a coconut clean off its cup, clonk, and it rolled to their feet. " + (hits == 1 ? "It is theirs: a barnacle coconut" : "They are theirs: barnacle coconuts") + ", hairy and crusted over with little white shells." + birdNote,
+                    new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
