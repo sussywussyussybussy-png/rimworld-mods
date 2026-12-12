@@ -530,4 +530,24 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 88: the reef at night (art_coralnight.py): the polyps open and feeding, fluorescing -->
+  <ThingDef ParentName="OS_PitBigPlantBase">
+    <defName>OS_PitFeature_CoralHeadOpen</defName>
+    <label>coral head, feeding</label>
+    <description>A head of living coral at night, when coral feeds: every knob that was shut by day is open, a polyp holding out its little crown of tentacles into the current to catch what drifts by, and the whole head glows faintly in a colour that is not its own. Touch it and the nearest polyps snatch themselves shut.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoralHeadOpen</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <plant>
+      <visualSizeRange>1.35~1.6</visualSizeRange>
+    </plant>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(120,230,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

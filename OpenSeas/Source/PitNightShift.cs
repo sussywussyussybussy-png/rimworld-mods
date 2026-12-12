@@ -99,6 +99,11 @@ namespace OpenSeas
             new Shift("ParaffinHeater", "ParaffinHeaterLit", 1f, false, "Night in the drowned greenhouse, and somebody has lit the paraffin heaters down the aisles to keep the frost off, though there is no frost down here and never was. The vines are leaning toward them.", "Morning in the drowned greenhouse, and the paraffin heaters are out, their wicks trimmed. The tomatoes have ripened in the night. They are warm to the touch."),     // round 79
             new Shift("GardenUrn", "GardenUrnBloom", 1f, false, "Night in the drowned garden, and the light from far above has gone out. The weed in the urns has stopped leaning and opened pale flowers, glowing faintly, all down the walks. It smells, for a moment, like a summer evening.", "Morning in the drowned garden, and the light comes back from far above. The flowers in the urns close and are only weed again, leaning all one way, towards the light."),     // round 80
             new Shift("UprightBell", "UprightBellLit", 0.3f, false, "Night in the field of bells, and here and there among them a lamp has been lit inside a bell, yellow behind its portholes. There are faces at the glass. None of them came up again.", "Morning in the field of bells, and the lamps inside them are out, the portholes dark again. Knock on any of them and the knock comes back from inside, as it always did."),     // round 81
+            // (round 88) the reef feeds at night: the coral's polyps open, every knob a crown of tentacles held out into the
+            // current, and they fluoresce (art_coralnight.py). Some heads stay shut.
+            new Shift("CoralHead", "CoralHeadOpen", 0.7f, false,
+                "Night on the blazing reef, and the coral is feeding: every polyp open, a little crown of tentacles held out into the current, and the reef glowing in specks of green and blue and gold.",
+                "Morning on the reef: the polyps have drawn in, and the coral is only coral again."),
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
@@ -187,6 +192,8 @@ namespace OpenSeas
             t.Destroy(DestroyMode.Vanish);
             Thing n = ThingMaker.MakeThing(to);
             if (n.def.useHitPoints) n.HitPoints = Mathf.Max(1, Mathf.RoundToInt(n.MaxHitPoints * hp));
+            Plant was = t as Plant, now = n as Plant;
+            if (was != null && now != null) now.Growth = was.Growth;          // (round 88) a plant twin keeps its size
             GenSpawn.Spawn(n, c, map, rot, WipeMode.VanishOrMoveAside);
             return true;
         }
