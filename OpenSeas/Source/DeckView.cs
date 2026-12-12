@@ -118,7 +118,7 @@ namespace OpenSeas
                     owners[m.uniqueID] = m;
                     if (!Decks.IsDeck(m)) return false;
                     bool stacked = Bands.IsBanded(m);
-                    r = stacked ? Bands.SeaRect(m) : CellRect.WholeMap(m);
+                    r = stacked ? Bands.SeaRect(m) : Used(m);
                     floor = stacked ? Math.Max(0, Bands.Surface(m)) : 0;
                     rects[m.uniqueID] = r; floors[m.uniqueID] = floor;
                     return true;
@@ -126,6 +126,34 @@ namespace OpenSeas
                 catch { return false; }
                 finally { inside = false; }
             }
+        }
+
+        // An unstacked deck made since DeckLevels is still made tall (a raft's 27 x 27 deck came out 27 x 128) with the ship
+        // in the bottom of it and the rest empty: the part in use is where the ship is - every cell whose ground is not the
+        // empty ground the rest of the map is laid with, or that has anything on it.
+        static readonly HashSet<int> toldUsed = new HashSet<int>();
+        public static CellRect UsedRect(Map m) { lock (rects) { return Used(m); } }
+        static CellRect Used(Map m)
+        {
+            CellRect whole = CellRect.WholeMap(m);
+            if (m.Size.z <= m.Size.x * 3 / 2 && m.Size.x <= m.Size.z * 3 / 2) return whole;       // not stretched
+            TerrainDef empty = m.terrainGrid.TerrainAt(new IntVec3(m.Size.x - 1, 0, m.Size.z - 1));
+            int x0 = int.MaxValue, z0 = int.MaxValue, x1 = -1, z1 = -1;
+            foreach (IntVec3 c in whole)
+            {
+                if (m.terrainGrid.TerrainAt(c) == empty && m.thingGrid.ThingsListAtFast(c).Count == 0) continue;
+                if (c.x < x0) x0 = c.x; if (c.z < z0) z0 = c.z; if (c.x > x1) x1 = c.x; if (c.z > z1) z1 = c.z;
+            }
+            if (x1 < 0) return whole;
+            // the margin the framework leaves round a ship, kept the same on every side
+            int mx = Math.Min(x0, m.Size.x - 1 - x1);
+            CellRect r = CellRect.FromLimits(Math.Max(0, x0 - mx), Math.Max(0, z0 - mx), Math.Min(m.Size.x - 1, x1 + mx), Math.Min(m.Size.z - 1, z1 + mx));
+            if (!toldUsed.Contains(m.uniqueID))
+            {
+                toldUsed.Add(m.uniqueID);
+                Log.Message("[Open Seas] deck map " + m.uniqueID + " is " + m.Size.x + "x" + m.Size.z + " with its ship in " + r.minX + "," + r.minZ + " to " + r.maxX + "," + r.maxZ + "; it is placed over its ship about the middle of that.");
+            }
+            return r;
         }
 
         static CellRect Rect(Map m, int band)

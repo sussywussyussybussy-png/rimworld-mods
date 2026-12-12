@@ -72,7 +72,7 @@ namespace OpenSeas
                 // shifted back along its hull, half of it missing (the user, 12 Dec). About the middle of the whole deck,
                 // as the framework puts it without As Above, So Below.
                 bool stacked = Bands.IsBanded(deck);
-                CellRect floor = stacked ? Bands.SeaRect(deck) : CellRect.WholeMap(deck);
+                CellRect floor = stacked ? Bands.SeaRect(deck) : DeckView.UsedRect(deck);
                 if (floor.Width <= 0 || floor.Height <= 0) return;
                 Vector3 want = floor.CenterVector3;
                 if (!told.Contains(-deck.uniqueID - 1000))

@@ -39,7 +39,24 @@ namespace OpenSeas
         static bool IsDeckMap(Map map) { return map != null && map.info != null && IsDeckParent(map.Parent); }
 
         // (each returns false to pass over As Above, So Below's step for a deck)
-        static bool Before_Pre(MapParent parent) { return !IsDeckParent(parent); }
+        // (by type, not by name: bound by name it never matched, and a second raft's deck came out stretched 27 x 128, unstacked,
+        // its raft drawn far off - the user, 12 Dec: "all issues only begin when two rafts are built")
+        static bool Before_Pre(object[] __args)
+        {
+            if (__args == null) return true;
+            for (int i = 0; i < __args.Length; i++)
+            {
+                MapParent mp = __args[i] as MapParent;
+                if (mp != null)
+                {
+                    if (!IsDeckParent(mp)) return true;
+                    if (!toldBefore) { toldBefore = true; Log.Message("[Open Seas] a ship's deck is being made: As Above, So Below's level stacking is passed over for it (" + mp.GetType().Name + ")."); }
+                    return false;
+                }
+            }
+            return true;
+        }
+        static bool toldBefore;
         static bool After_Pre(Map __0) { return !IsDeckMap(__0); }          // (its first argument, named __result there: a void method has no result to bind)
         static bool Carve_Pre(Map map) { return !IsDeckMap(map); }
     }
