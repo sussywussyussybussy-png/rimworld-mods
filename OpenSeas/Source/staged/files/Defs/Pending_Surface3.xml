@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE FISH RISE TO THE RAIN (round 1659, PitRainRise.cs): soft rain on the cesspit's own sea by day -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FishRoseToRain</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the fish rose to the rain</label>
+        <description>It rained on the crystal water and the little fish came up to meet it, rings opening everywhere, more rings than raindrops. I stood there getting wet and did not much mind.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a fish rising to the rain, a bright glassy plink (ShallowPlink1-2, Source/AudioGen/cloud/PitShallowsAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_RainRise</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowPlink1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ShallowPlink2</clipPath></li>
+        </grains>
+        <volumeRange><min>12</min><max>18</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.15</max></pitchRange>
+        <distRange><min>10</min><max>45</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- A RAINBOW INTO THE CESSPIT (round 1660, PitRainbow.cs): after the rain, one foot on the beach, one down the whirlpool -->
+  <ThoughtDef>
+    <defName>OS_PitThought_RainbowIntoPit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a rainbow into the cesspit</label>
+        <description>After the rain there was a rainbow over the crystal water, and the far end of it went straight down the whirlpool. I suppose that is where they all go.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RainbowsEnd</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found the end of the rainbow</label>
+        <description>I walked to where the rainbow came down on the sand, the way nobody does after they are about six, and there was something there. I am not going to make anything of it. I am keeping it, though.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
