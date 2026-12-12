@@ -906,6 +906,24 @@ namespace OpenSeas
                 p.Ring(p.MidV, r, 0, 0f, delegate(IntVec3 c) { if (Chance(0.55f) && !p.Solid(c)) H_Floor(p, c, p.hi); });
             Unshut(p);
             p.Rim(4f);
+            // what it has had: the front half of a skiff bitten off clean, lying out between the rows where it was let go;
+            // and the tackle someone rigged over one of the great teeth to pull it for its ivory, the fang still on the chain
+            ThingDef skiff = F("SwallowedSkiff"), tackle = F("ToothTackle");
+            int skiffs = Rand.RangeInclusive(1, 2), tackles = Rand.RangeInclusive(1, 2);
+            for (int t = 0; t < 60 && (skiffs > 0 || tackles > 0); t++)
+            {
+                bool isSkiff = skiffs > 0 && (tackles == 0 || t % 2 == 0);
+                float r = isSkiff ? Rand.Range(28f, 70f) : Rand.Range(36f, 90f);
+                float a0 = spin + Rand.RangeInclusive(0, arms - 1) * 360f / arms, a = a0 + twist * (float)Math.Log(r / 15f);
+                // a skiff halfway between two rows, a tackle just beside one
+                float off = isSkiff ? 180f / arms : (Rand.Bool ? 1f : -1f) * 2.6f / r * Mathf.Rad2Deg;
+                Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(a + off) * r;
+                IntVec3 c = at.ToIntVec3();
+                ThingDef d = isSkiff ? skiff : tackle;
+                if (c.InHorDistOf(p.mid, 20f) || !G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, d, c.x, c.z);
+                if (isSkiff) skiffs--; else tackles--;
+            }
         }
 
         // ---------------------------------------------------------------- the drowned sky
