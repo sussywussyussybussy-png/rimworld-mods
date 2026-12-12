@@ -65,6 +65,7 @@ namespace OpenSeas
         public string foreseenKey; public int foreseenDepth = -1;                   // round 1388: the layer below, seen down a telescope
         public int cometDay = -1;                                                   // round 1387: the night the great star chart says a comet crosses
         public List<int> cometThanks = new List<int>();                             // round 1385: colonists whose comet wish came true, owing the wishing floor a coin
+        public List<PitWishEntry> wishBook = new List<PitWishEntry>(); public bool wishBookSent;   // round 1631: every wish made below, written down (PitWishes.Write); the wish book has come down a bucket
         public List<int> chartStudied = new List<int>();                            // round 1384: colonists who have studied a star chart
         public List<string> charted = new List<string>();                         // constellations charted in the drowned observatory (round 670)
         public bool nurseryAsleep;                                                 // every cradle rocked in one dive (PitNursery, round 689)
@@ -316,6 +317,10 @@ namespace OpenSeas
             if (chartStudied == null) chartStudied = new List<int>();
             Scribe_Collections.Look(ref cometThanks, "osPitLogCometThanks", LookMode.Value);
             if (cometThanks == null) cometThanks = new List<int>();
+            Scribe_Collections.Look(ref wishBook, "osPitLogWishBook", LookMode.Deep);
+            if (wishBook == null) wishBook = new List<PitWishEntry>();
+            wishBook.RemoveAll(x => x == null);
+            Scribe_Values.Look(ref wishBookSent, "osPitLogWishBookSent", false);
             Scribe_Values.Look(ref cometDay, "osPitLogCometDay", -1);
             Scribe_Values.Look(ref foreseenKey, "osPitLogForeseenKey", null);
             Scribe_Values.Look(ref foreseenDepth, "osPitLogForeseenDepth", -1);

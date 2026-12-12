@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE WISH BOOK (round 1631, PitWishes.Write, BookDown, BookTick; CompPitWishBook) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitWishBook</defName>
+    <label>wish book</label>
+    <description>A book bound in black oilcloth and tied with string, WISHES painted on the cover, let down a well on a rope. Every wish made in the dark below is in it, in a patient hand nobody can place, with the day it was made.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWishBook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>4</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitWishBook" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WishBookTrue</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a wish in the book came true</label>
+        <description>I had given up on it. It was in the book all the while, in somebody else's handwriting, waiting its turn.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
