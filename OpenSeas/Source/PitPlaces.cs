@@ -359,7 +359,8 @@ namespace OpenSeas
                 if (Chance(0.1f)) continue;
                 Put(p, F("CafeTable"), x, z); Most(p, chair, x - 1, z, 0.85f); Most(p, chair, x + 1, z, 0.85f);
             }
-            for (int x = terrace.minX + 2; x <= terrace.maxX - 2; x += 12) Post(p, new IntVec3(x, 0, terrace.minZ + 1));     // lamp posts on the kerb
+            for (int x = terrace.minX + 2; x <= terrace.maxX - 2; x += 12) Put(p, F("IronLamppost"), x, terrace.minZ + 1);   // lamp posts on the kerb, lit at dusk (round 52)
+            Put(p, F("IceCreamKiosk"), terrace.maxX - 3, terrace.minZ + 9);                                                   // the kiosk for the beach trade
             // the back room and the servery
             int back = b.maxZ - 9, ctrZ = back - 4;
             HWall(p, b.minX, b.maxX, back);
