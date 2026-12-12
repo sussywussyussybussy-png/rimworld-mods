@@ -488,6 +488,16 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " found a name in the race book on its nail in the drowned pigeon loft, sent off and never clocked in: " + Whose(i) + ", " + ForWhat(i) + ". And there on the landing board, as if it had only just dropped out of the sky, was the bird, come home at last. " + p.LabelShort + " took the rubber ring off its leg and put it in the racing clock and turned the key, and the clock struck the time, late as it was, and the bird went in through the trap to its own nest box. Home at last." + (first ? " And as the first bird came home, every bird in the loft cooed at once, soft and low, as if the whole loft had come home together." : "") + (isNew ? " (" + log.birdsHome.Count + " of " + Birds.Length + " birds.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // Every bird home (round 1544): after the last bird the peregrine marten stops hunting, like every other finished stratum.
+        public static bool Closed(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitLog log = PitLog.Get;
+            return log != null && log.loftDone;
+        }
+
         // ---------------------------------------------------------------- the last bird (round 1119)
         public const string ClockDef = "OS_PitRacingClock";
 
@@ -501,7 +511,7 @@ namespace OpenSeas
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(ClockDef);
             if (def != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), at, map, ThingPlaceMode.Near);
             Find.LetterStack.ReceiveLetter("Every bird home",
-                "The last bird in the race book is home. Sixteen of them, sent off to a race from somewhere far away and never clocked in, and the clock kept waiting, all these years, with the trap open and the light left on; and now every one of them is in its nest box, and the drowned pigeon loft is quiet, the soft settling quiet of a loft at night when all the birds are in.\n\n" + p.LabelShort + " clocked the last one in. When they turned the key, the racing clock struck, and kept on striking, and then stopped, as if it had nothing more to wait for; and it was sitting on the landing board, not on its shelf, where somebody would see it." + (def != null ? " It could go home." : ""),
+                "The last bird in the race book is home. Sixteen of them, sent off to a race from somewhere far away and never clocked in, and the clock kept waiting, all these years, with the trap open and the light left on; and now every one of them is in its nest box, and the drowned pigeon loft is quiet, the soft settling quiet of a loft at night when all the birds are in.\n\n" + p.LabelShort + " clocked the last one in. When they turned the key, the racing clock struck, and kept on striking, and then stopped, as if it had nothing more to wait for; and it was sitting on the landing board, not on its shelf, where somebody would see it. And up on the felt roof the peregrine marten, with nothing left out after dark to stoop on, folded itself small and has stopped hunting." + (def != null ? " It could go home." : ""),
                 LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 

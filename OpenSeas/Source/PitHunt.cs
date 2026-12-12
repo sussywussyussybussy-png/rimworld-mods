@@ -388,6 +388,7 @@ namespace OpenSeas
             if (PitDairy.Closed(map)) return;        // the drowned dairy after the last cheese (round 1079)
             if (PitRopewalk.Closed(map)) return;     // the drowned ropewalk after the last coil (round 1089)
             if (PitApiary.Closed(map)) return;       // the drowned apiary after the last jar (round 1099)
+            if (PitLoft.Closed(map)) return;         // the drowned pigeon loft after every bird is home (round 1544)
             if (PitCanal.Closed(map)) return;        // the drowned canal lock after the last boat (round 1109)
             if (PitHospital.Closed(map)) return;     // the drowned cottage hospital after the last patient (round 989)
             if (PitLanes.Closed(map)) return;        // the drowned bowling alley after the last game (round 979)
