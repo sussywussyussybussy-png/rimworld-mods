@@ -64,4 +64,44 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- TEST YOUR STRENGTH (round 1507, PitFair.StrikerUp, Strongman): the drowned fairground's strongman's bell, put up near
+       a carousel horse each dive; one go a diver a dive, by day -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HighStriker</defName>
+    <label>strongman's bell</label>
+    <description>A test-your-strength post, red with a white track up the front, painted off in levels from WEAKLING at the bottom to the brass bell at the top. The mallet leans against it where the last strong man left it. The iron puck is stuck halfway, and has been for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HighStriker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,2.4)</drawSize>
+      <drawOffset>(0,0,0.6)</drawOffset>
+    </graphicData>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StrikerBell</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the strongman's bell</label>
+        <description>I swung the mallet at the drowned fair and the puck went all the way up and rang the bell, and the sound went out over the whole sunken fairground. I've still got it in my arms.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StrikerWeakling</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>only got to WEAKLING</label>
+        <description>I had a go at the strongman's bell at the drowned fair and the puck barely got off the ground. WEAKLING, it said, in green. A cormorant laughed at me. A cormorant.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

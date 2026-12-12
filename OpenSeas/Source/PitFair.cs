@@ -47,6 +47,10 @@
 //  - THE BIG WHEEL (round 709), the finale. Once ever, when the colony has had a go at all five things (PitLog.fairGone),
 //    the big wheel stops for the last diver: "we did the whole fair" (+5) for everyone, a letter, and a carousel horse
 //    to take home (OS_PitCarouselHorse), which turns beside a playing steam organ and doubles its listeners' joy.
+//  - TEST YOUR STRENGTH (round 1507, StrikerUp, Strongman). A strongman's bell (OS_PitFeature_HighStriker) is put up near a
+//    carousel horse each dive. By day a diver within Reach has one go a dive: Melee times Manipulation plus luck; enough
+//    rings the bell ("rang the strongman's bell", +4, joy, three tickets); the lowest, WEAKLING, gives "only got to
+//    WEAKLING" (-1). Its ticket is not one of the big wheel's five goes (Ticket ignores goes outside Goes).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -70,6 +74,8 @@ namespace OpenSeas
             if (mem == null) return;
             try { WheelView(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the view from the big wheel: " + e, 81237077); }
+            try { StrikerUp(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] putting up the strongman's bell: " + e, 81237311); }
             // CLOSED FOR WINTER (round 1342): in the cesspit's winter, unless the calliope iguana is there to play, the
             // fairground is shut: no carousel, no hoopla, no dodgems, no hall of mirrors; the horses stand still and
             // the stalls have their shutters down. Only the ghost train runs, at night. A message once a dive.
@@ -91,6 +97,8 @@ namespace OpenSeas
             {
                 try { Hoopla(map, mem); Dodgems(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] hoopla at the drowned fairground: " + e, 81224090); }
+                try { Strongman(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the strongman's bell: " + e, 81237312); }
             }
             if (PitBiomes.NightNow())
             {
@@ -421,6 +429,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, p.MapHeld, "*a ticket*", 2f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a fair ticket: " + e, 81224096); }
+            if (Array.IndexOf(Goes, go) < 0) return;      // a go that isn't one of the big wheel's five (the strongman's bell, round 1507) counts for nothing there
             try
             {
                 PitLog log = PitLog.Get;
@@ -559,6 +568,94 @@ namespace OpenSeas
                 why += ", and a goldfish in a bag on the counter, going round and round, to watch while they waited";
             }
             return stars;
+        }
+
+        // TEST YOUR STRENGTH (round 1507). One strongman's bell stands on the drowned fairground's boardwalk each dive
+        // (OS_PitFeature_HighStriker, put up near a carousel horse on the first look). By day a diver who comes within Reach
+        // of it has one go a dive (strongman): Melee level times Manipulation (at most StrongHands) plus up to StrikeLuck of
+        // luck. BellAt or more rings the bell: "rang the strongman's bell" (+4), BellJoy, a ticket (not one of the big
+        // wheel's five goes) and BellTickets more besides, the prize. Short of it the puck stops at a painted level, and the
+        // lowest, WEAKLING, gives "only got to WEAKLING" (-1). Closed in winter, with the rest of the fair.
+        public const string StrikerDef = "OS_PitFeature_HighStriker", StrikerGo = "strongman's bell";
+        public const float StrongHands = 1.2f, StrikeLuck = 8f, BellAt = 16f, BellJoy = 0.2f, MissJoy = 0.05f;
+        public const int BellTickets = 2;
+        static readonly string[] StrikerLevels = { "WEAKLING", "NOT BAD", "STRONG ARM", "MIGHTY" };
+
+        static void StrikerUp(Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StrikerDef);
+            ThingDef horse = DefDatabase<ThingDef>.GetNamedSilentFail(HorseDef);
+            if (def == null || horse == null || map.listerThings.ThingsOfDef(def).Count > 0) return;
+            List<Thing> horses = map.listerThings.ThingsOfDef(horse);
+            IntVec3 near = horses.Count > 0 ? horses[Rand.Range(0, horses.Count)].Position : map.Center;
+            IntVec3 at;
+            if (!CellFinder.TryFindRandomCellNear(near, map, 10, delegate(IntVec3 c) { return Clear(c, map) && !c.InHorDistOf(near, 2.5f); }, out at)
+                && !CellFinder.TryFindRandomCellNear(map.Center, map, 30, delegate(IntVec3 c) { return Clear(c, map); }, out at)) return;
+            GenSpawn.Spawn(ThingMaker.MakeThing(def), at, map);
+        }
+
+        // a cell the post can stand in without blocking anyone's way: it and everything round it open boardwalk
+        static bool Clear(IntVec3 c, Map map)
+        {
+            if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstPawn(map) != null) return false;
+            for (int i = 0; i < 8; i++)
+            {
+                IntVec3 n = c + GenAdj.AdjacentCells[i];
+                if (!n.InBounds(map) || !n.Standable(map)) return false;
+            }
+            return true;
+        }
+
+        static float Strength(Pawn p)
+        {
+            if (p.skills == null) return 0f;
+            SkillRecord melee = p.skills.GetSkill(SkillDefOf.Melee);
+            if (melee == null || melee.TotallyDisabled) return 0f;
+            float hands = p.health != null && p.health.capacities != null ? p.health.capacities.GetLevel(PawnCapacityDefOf.Manipulation) : 1f;
+            return melee.Level * Math.Min(hands, StrongHands);
+        }
+
+        static void Strongman(Map map, PitMapMemory mem)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StrikerDef);
+            if (def == null) return;
+            List<Thing> posts = map.listerThings.ThingsOfDef(def);
+            if (posts.Count == 0) return;
+            Thing post = posts[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.strongman.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(post.Position, Reach)) continue;
+                mem.strongman.Add(p.thingIDNumber);
+                float s = Strength(p) + Rand.Range(0f, StrikeLuck);
+                if (s >= BellAt)
+                {
+                    MoteMaker.ThrowText(post.DrawPos + new UnityEngine.Vector3(0f, 0f, 1f), map, "*DING!*", 4f);
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + BellJoy);
+                    PitThoughts.Give(p, "OS_PitThought_StrikerBell");
+                    Ticket(p, StrikerGo);
+                    ThingDef ticket = DefDatabase<ThingDef>.GetNamedSilentFail(TicketDef);
+                    if (ticket != null)
+                    {
+                        Thing prize = ThingMaker.MakeThing(ticket);
+                        prize.stackCount = BellTickets;
+                        GenPlace.TryPlaceThing(prize, p.Position, map, ThingPlaceMode.Near);
+                    }
+                    Messages.Message(p.LabelShort + " has picked up the big wooden mallet at the drowned fairground's strongman's bell, swung it right over, and brought it down on the pad, and the iron puck went up the post past WEAKLING and NOT BAD and STRONG ARM and MIGHTY, and hit the bell, and the bell rang out over the whole sunken fair, the way it must have on a summer night. Out of a slot in the post came the prize: tickets.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    continue;
+                }
+                int level = Math.Max(0, Math.Min(StrikerLevels.Length - 1, (int)(s / BellAt * StrikerLevels.Length)));
+                MoteMaker.ThrowText(post.DrawPos, map, "*clunk* " + StrikerLevels[level], 3f);
+                if (level == 0)
+                {
+                    PitThoughts.Give(p, "OS_PitThought_StrikerWeakling");
+                    Messages.Message(p.LabelShort + " has had a go at the drowned fairground's strongman's bell, and the puck went up the post about a hand's width, to WEAKLING, painted in green, and slid back down. Somewhere a barker cormorant made a noise very like a laugh.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+                else
+                {
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel = Math.Min(1f, p.needs.joy.CurLevel + MissJoy);
+                    Messages.Message(p.LabelShort + " has had a go at the drowned fairground's strongman's bell, and the puck went up the post as far as " + StrikerLevels[level] + ", and hung there, and came down again. The bell is still waiting for somebody stronger.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
         }
 
         public const string CrabDef = "Fish_Pit_HooplaCrab", GoldfishDef = "OS_PitGoldfish";
