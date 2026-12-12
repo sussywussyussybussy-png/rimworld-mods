@@ -70,7 +70,7 @@ namespace OpenSeas
     public static class PitBath
     {
         public const string Key = "Bath", Pool = "OS_PitFeature_HotPool";
-        public const float Heal = 0.12f, Reach = 1.9f;
+        public const float Heal = 0.12f, Reach = 2.4f;     // the pools are basins three cells across (11 Dec)
 
         public const string MatronDef = "Fish_Pit_BathMatron";     // a hippopotamus since redesign 5 (a seal before)
 

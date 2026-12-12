@@ -17984,10 +17984,14 @@
     <label>bathhouse pool</label>
     <description>A round, deep pool in the drowned bathhouse, tiled green and white, with brass rails and a plughole. By day the water in it is hot and steams, even down here; at night it goes cold.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/HotPool</texPath>
+      <texPath>OpenSeas/Cesspit/Features/HotPoolBasin</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(1.8,1.8)</drawSize>
+      <drawSize>(3.3,3.3)</drawSize>
     </graphicData>
+    <size>(3,3)</size>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
     <comps>
       <li Class="CompProperties_Glower">
         <glowRadius>2.5</glowRadius>
@@ -18051,6 +18055,9 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitTelescope" />
+    </comps>
   </ThingDef>
 
   <!-- round 680: the drowned nursery's cradles (PitNursery) -->
@@ -18338,7 +18345,7 @@
       <ruins>8</ruins>
       <ruinFloor>OS_PitRuinTile</ruinFloor>
       <feature>OS_PitFeature_Statue</feature>
-      <features>45</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_MirrorPearlweed</plant>
       <plantPatches>5</plantPatches>
@@ -18733,7 +18740,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_HotPool</feature>
-      <features>22</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18837,7 +18844,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Telescope</feature>
-      <features>14</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18899,7 +18906,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Pigeonholes</feature>
-      <features>16</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
     </genStep>
   </GenStepDef>
@@ -20095,7 +20102,7 @@
       <rock>Limestone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_BakersOven</feature>
-      <features>8</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -20634,7 +20641,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_FrontDesk</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22677,7 +22684,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Anvil</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -23380,7 +23387,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Noticeboard</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -26044,7 +26051,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Switchboard</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -35971,5 +35978,285 @@
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <!-- the town hall, the post office and the grand hotel furnished (the user, 11 Dec; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CouncilBench</defName>
+    <label>council bench</label>
+    <description>One of the oak benches in the horseshoe round the council chamber, green leather on the seat worn through to the horsehair where the same councillors sat for the same arguments, meeting after meeting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CouncilBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MayorChair</defName>
+    <label>mayor's chair</label>
+    <description>The mayor's chair at the head of the council chamber, high-backed and carved, red velvet gone dark, the town's crest in gilt at the top. Nobody has dared sit in it since.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MayorChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Counter</defName>
+    <label>counter</label>
+    <description>A mahogany counter with a brass grille along it and a little window to speak through, a pad of forms on the ledge and a pen on a chain. Nobody is behind it to serve.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Counter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TownClock</defName>
+    <label>town clock</label>
+    <description>The town clock's works, in a tall oak case up in the tower room, stopped at the minute the water came in. Somebody wound it the day before.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TownClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParcelScales</defName>
+    <label>parcel scales</label>
+    <description>Brass parcel scales with the weights in a row beside them, a parcel still on the plate waiting to be weighed and stamped and sent.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParcelScales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SortingTable</defName>
+    <label>sorting table</label>
+    <description>A long table in the sorting office, heaped with letters half sorted into the frame of little slots along its back. They were going somewhere.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SortingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MailSacks</defName>
+    <label>mail sacks</label>
+    <description>Canvas mail sacks, tied and labelled for the morning's train, one split and spilling letters across the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MailSacks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HotelBed</defName>
+    <label>hotel bed</label>
+    <description>A grand hotel's double bed, turned down for the night, with a chocolate still on the pillow. Nobody came up to sleep in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HotelBed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wardrobe</defName>
+    <label>wardrobe</label>
+    <description>A mahogany wardrobe in a hotel room, its doors not quite shut, somebody's evening clothes still hanging inside for a dinner they never went down to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wardrobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Nightstand</defName>
+    <label>nightstand</label>
+    <description>A bedside table with a lamp on it and a brass room key lying where it was dropped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Nightstand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PottedPalm</defName>
+    <label>potted palm</label>
+    <description>A potted palm in a brass pot, the kind that stood in every corner of every grand hotel. It is still green, somehow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PottedPalm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Armchair</defName>
+    <label>armchair</label>
+    <description>A red velvet wing chair in the hotel, the seat sunk in the shape of whoever sat in it last.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Armchair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <!-- the telephone exchange furnished (the user, 11 Dec: "still no telephones on the wall"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WallPhone</defName>
+    <label>wall telephone</label>
+    <description>A wooden wall telephone in the drowned exchange, two brass bells on top, the earpiece hanging on its hook and the crank at the side. Now and then one of them gives a single ring, and stops.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WallPhone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HighStool</defName>
+    <label>operator's stool</label>
+    <description>A high wooden stool in front of the switchboards, a headset hanging off its back where its operator put it down for a moment.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HighStool</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SupervisorDesk</defName>
+    <label>supervisor's desk</label>
+    <description>The supervisor's desk on its dais, where she could see the whole room of boards: the ledger of calls open on it, a green lamp and a brass bell to call an operator over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SupervisorDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DirectoryShelf</defName>
+    <label>directories</label>
+    <description>A wall of telephone directories swollen to twice their size, every number in every town the exchange ever connected, every one of them still listed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DirectoryShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <JobDef>
+    <defName>OS_PitGaze</defName>
+    <driverClass>OpenSeas.JobDriver_PitGaze</driverClass>
+    <reportString>looking through the drowned telescope.</reportString>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+  <!-- the smithy furnished (the user, 11 Dec: smithery furniture inside the structures; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Forge</defName>
+    <label>forge</label>
+    <description>The drowned smithy's forge, a brick hearth under an iron hood, the fire banked for the night and somehow still glowing at the heart, under all this water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Forge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bellows</defName>
+    <label>bellows</label>
+    <description>The forge's great leather bellows on their frame, the lever left up at the top of a stroke, the leather cracked and the nozzle still pointing into the fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bellows</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_QuenchTrough</defName>
+    <label>quenching trough</label>
+    <description>A stone trough of black water by the anvil for quenching hot iron, a pair of tongs still standing in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/QuenchTrough</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ToolRack</defName>
+    <label>tool rack</label>
+    <description>Tongs and hammers hung on their pegs along the wall, each in its place, and over them a horseshoe nailed up for luck, ends up so the luck does not run out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ToolRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <!-- the bakery furnished (the user, 11 Dec: "two bread ovens thrown randomly"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BreadShelf</defName>
+    <label>bread shelves</label>
+    <description>Shelves of loaves and bread tins behind the bakery counter, the loaves still warm somehow, crusts split along the top the way they split coming out of the oven.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BreadShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KneadingTrough</defName>
+    <label>kneading trough</label>
+    <description>A wooden kneading trough on legs, a mound of dough in it that rises under the water and is knocked back by nobody, a rolling pin beside it, all dusted white with flour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KneadingTrough</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlourSacks</defName>
+    <label>flour sacks</label>
+    <description>Sacks of flour stacked against the bakehouse wall, one of them open and spilling a slow white cloud into the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlourSacks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BakeryScales</defName>
+    <label>bakery scales</label>
+    <description>Brass scales on the counter for weighing the dough, the weights stood in a row beside them, a lump of dough still in the pan.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BakeryScales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
   </ThingDef>
 </Defs>

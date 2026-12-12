@@ -198,7 +198,7 @@ namespace OpenSeas
             Clone("Gravel", "OS_PitApiaryPaths", "apiary paths", "Old red brick paths laid in a herringbone between the beds of a walled garden, sunk and mossy, with thyme and lavender grown up between the bricks, and a scatter of dead bees, a dropped hive tool, and a straw from a skep.", new Color(0.50f, 0.32f, 0.24f));     // round 1090
             Clone("Gravel", "OS_PitLostFloor", "office floor", "Brown linoleum, worn into paths between the shelves, with numbers painted on it in places for aisles nobody can find any more.", new Color(0.56f, 0.44f, 0.32f));     // round 630
             Clone("Gravel", "OS_PitAquariumTile", "aquarium tiles", "Pale green tiles laid in long aisles between the tanks, swept clean, with a brass rail along the glass to stop anybody pressing too close.", new Color(0.62f, 0.78f, 0.72f));     // round 623
-            Clone("Gravel", "OS_PitCoinFloor", "coins", "Coins, copper and silver and brass, green and black and bright, ankle-deep and going on into the dark: every coin ever thrown down a well.", new Color(0.72f, 0.58f, 0.32f));     // round 618
+            Clone("Gravel", "OS_PitCoinFloor", "coins", "Coins, copper and silver and brass, green and black and bright, ankle-deep and going on into the dark: every coin ever thrown down a well.", new Color(0.92f, 0.9f, 0.86f), "OpenSeas/Cesspit/Terrain/Coins");     // its own coins (the user, 11 Dec: "it doesnt look it")     // round 618
             Clone("Gravel", "OS_PitSaltFloor", "salt floor", "Rock salt, white and pink, worn smooth as glass by a long time of nothing walking on it, with the light coming up through it.", new Color(0.96f, 0.86f, 0.86f));     // round 610
             Clone("Gravel", "OS_PitKitchenTile", "kitchen tiles", "Cream tiles, cracked and greasy, from a kitchen bigger than a town.", new Color(0.86f, 0.82f, 0.72f));     // round 606
             Clone("Sand", "OS_PitEyeFloor", "the eye", "A floor that is wet and faintly warm, ringed in brown and gold, and that looks back.", new Color(0.56f, 0.4f, 0.22f));     // round 601
@@ -207,7 +207,11 @@ namespace OpenSeas
 
         static readonly MethodInfo cloner = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
 
-        static void Clone(string from, string name, string label, string desc, Color color)
+        static void Clone(string from, string name, string label, string desc, Color color) { Clone(from, name, label, desc, color, null); }
+
+        // tex: a texture of its own (Textures/<tex>.png), in place of the cloned floor's. TerrainDef.PostLoad makes the graphic
+        // only when it is the BadGraphic, so the clone's copied graphic is put back to that first.
+        static void Clone(string from, string name, string label, string desc, Color color, string tex)
         {
             try
             {
@@ -218,6 +222,7 @@ namespace OpenSeas
                 t.label = label;
                 t.description = desc;
                 t.color = color;
+                if (tex != null) { t.texturePath = tex; t.graphic = BaseContent.BadGraphic; }
                 t.generated = true;
                 t.shortHash = 0;
                 t.modContentPack = null;

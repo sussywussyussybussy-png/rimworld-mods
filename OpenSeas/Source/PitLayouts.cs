@@ -239,15 +239,7 @@ namespace OpenSeas
                         }
                     break;
                 case "City":
-                case "TownHall":
-                    // round 97: lamp posts along the streets, on a regular spacing, never on a house
-                    for (int lz = 8; lz < p.H - 8; lz += 9)
-                        for (int lx = 8; lx < p.W - 8; lx += 9)
-                        {
-                            IntVec3 c = new IntVec3(lx, 0, lz);
-                            if (c.GetTerrain(p.map) == p.hi && !p.Solid(c) && Chance(0.6f)) Post(p, c);
-                        }
-                    break;
+                // (TownHall: its own layout places the real things now)
                 case "Lava":
                     // round 98: columns of black basalt stand along the lava rivers
                     foreach (IntVec3 c in p.map.AllCells)
@@ -410,16 +402,7 @@ namespace OpenSeas
                         p.Slot(at.ToIntVec3());
                     }
                     break;
-                case "Bakery":
-                    // bread ovens: little domes of wall, open on one side, ash inside
-                    for (int k = 0; k < 4; k++)
-                    {
-                        Vector3 at = new Vector3(Rand.Range(14f, p.W - 14f), 0f, Rand.Range(14f, p.H - 14f));
-                        if (p.Middle(at.ToIntVec3()) || p.Solid(at.ToIntVec3())) continue;
-                        p.Disc(at, 1.6f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.lo); });
-                        p.Ring(at, 2.4f, 1, 2f, delegate(IntVec3 c) { p.Wall(c); });
-                    }
-                    break;
+                // (Bakery: its own layout places the real ovens now)
                 case "Ballroom":
                     // the dance floor: a chequer of the high and the main floor under the middle of the hall
                     p.Disc(p.MidV, 22f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, ((c.x / 2) + (c.z / 2)) % 2 == 0 ? p.hi : p.main); });
@@ -430,10 +413,7 @@ namespace OpenSeas
                     for (int k = 0; k < 3; k++) { Vector3 at = PlaceSpot(p, 14, 10f); Chequer(p, at, 4.5f); Post(p, (at + new Vector3(4f, 0f, 0f)).ToIntVec3()); }
                     BarberRooms(p);
                     break;
-                case "Bath":
-                    // the plunge pool: a round pool, a ring of columns round it
-                    { Vector3 at = PlaceSpot(p, 16, 12f); if (p.pool != null) Pad(p, at, 3.5f, p.pool); Pad(p, at, 0f, p.hi); Posts(p, at, 5.5f, 8, 0f); }
-                    break;
+                // (Bath: its own layout places the real things now)
                 case "BellField":
                     // bell frames: two posts with the bell's hollow between
                     for (int k = 0; k < 6; k++)
@@ -512,10 +492,7 @@ namespace OpenSeas
                         for (int q = 0; q < 4; q++) Pad(p, at + new Vector3(Rand.Range(-4f, 4f), 0f, Rand.Range(-2f, 2f)), Rand.Range(2f, 3.2f), p.hi);
                     }
                     break;
-                case "Exchange":
-                    // the trading pit: rings stepping down to a dark floor, columns round it
-                    { Vector3 at = PlaceSpot(p, 20, 16f); Pad(p, at, 8f, p.hi); Pad(p, at, 5f, p.main); Pad(p, at, 2.5f, p.lo); Posts(p, at, 9f, 8, 0f); }
-                    break;
+                // (Exchange: its own layout places the real things now)
                 case "Fair":
                     // the helter-skelter: a little tower, its slide winding round it
                     {
@@ -558,13 +535,7 @@ namespace OpenSeas
                         Posts(p, at, 2.6f, 4, 45f);
                     }
                     break;
-                case "Hall":
-                    // the long carpet up to the hole
-                    {
-                        Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(0, 4) * 90f);
-                        Strip(p, p.MidV + dir * (p.Reach * 0.9f), p.MidV + dir * (p.keep + 1f), 3f, p.hi);
-                    }
-                    break;
+                // (Hall: its own layout places the real things now)
                 case "Heart":
                     // arteries running out from the heart
                     for (int k = 0; k < 4; k++)
@@ -577,14 +548,7 @@ namespace OpenSeas
                     // echo stones, each in a ring of the high floor
                     for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 2f, p.hi); p.Rock(at.ToIntVec3()); }
                     break;
-                case "Hotel":
-                    // the lobby: a wide floor, columns down it
-                    {
-                        Vector3 at = PlaceSpot(p, 20, 16f);
-                        PadRect(p, RectAt(at, 14, 10), p.hi);
-                        for (int s = -1; s <= 1; s += 2) for (int q = -1; q <= 1; q++) Post(p, (at + new Vector3(q * 4f, 0f, s * 3f)).ToIntVec3());
-                    }
-                    break;
+                // (Hotel: its own layout places the real things now)
                 case "Kitchen":
                     // tiled floors, chequered
                     for (int k = 0; k < 2; k++) Chequer(p, PlaceSpot(p, 16, 12f), 7f);
@@ -678,10 +642,7 @@ namespace OpenSeas
                         if (c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi);
                     }
                     break;
-                case "Post":
-                    // pillar boxes about the sorting floor
-                    for (int k = 0; k < 10; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 1f, p.hi); Post(p, at.ToIntVec3()); }
-                    break;
+                // (Post: its own layout places the real things now)
                 case "Pottery":
                     // kilns: big domes of wall, two mouths, ash inside
                     for (int k = 0; k < 3; k++)
@@ -736,15 +697,7 @@ namespace OpenSeas
                         for (int s = 0; s < 8; s++) if (s % 3 != 2) p.Floor((at + new Vector3(-5f + s, 0f, 0f)).ToIntVec3(), p.lo);
                     }
                     break;
-                case "Smithy":
-                    // quenching troughs
-                    for (int k = 0; k < 4; k++)
-                    {
-                        Vector3 at = PlaceSpot(p, 12, 8f);
-                        PadRect(p, RectAt(at, 6, 3), p.hi);
-                        if (p.pool != null) PadRect(p, RectAt(at, 4, 1), p.pool);
-                    }
-                    break;
+                // (Smithy: its own layout places the real things now)
                 case "Sponges":
                     // sponge stalks in dark hollows
                     for (int k = 0; k < 12; k++) { Vector3 at = PlaceSpot(p, 10, 8f); Pad(p, at, 1.8f, p.lo); p.Rock(at.ToIntVec3()); }
@@ -902,7 +855,7 @@ namespace OpenSeas
                 // below the unbottom: the drowned places
                 case "DrownedSky": Archipelago(p, 0.02f, 0.2f, false, 0.25f); return true;
                 case "Heart": Organic(p, true); return true;
-                case "Hall": Nave(p, true, 8, 6); return true;
+                case "Hall": HallLayout(p); return true;
                 case "Library": Maze(p, 7, true, 0.12f); return true;
                 case "GlassGarden": Garden(p, true, 2); return true;
                 case "BellField": Lattice(p, 13, 4, false, false); return true;
@@ -911,15 +864,15 @@ namespace OpenSeas
                 case "Eye": Wheel(p, 24, 5, false); return true;
                 case "Kitchen": Rows(p, 7, true, true, false, true); return true;
                 case "Salt": Nave(p, false, 11, 9); return true;
-                case "Wishes": Terraces(p, 5, 6, true); return true;
+                case "Wishes": WishingFloor(p); return true;
                 case "Aquarium": Tanks(p, 9, 6, 5, false); return true;
                 case "Lost": Maze(p, 5, true, 0.06f); return true;
-                case "Bath": Tanks(p, 12, 9, 6, true); return true;
+                case "Bath": Bathhouse(p); return true;
                 case "Stage": Theatre(p); return true;
                 case "Clock": Wheel(p, 12, 7, true); return true;
-                case "Stars": Domes(p, 7, 7f, 13f); return true;
+                case "Stars": Observatory(p); return true;
                 case "Nursery": Complex(p, 11, 10, 4); return true;
-                case "Post": Rows(p, 5, true, true, true, true); return true;
+                case "Post": PostOffice(p); return true;
                 case "Fair": Wheel(p, 8, 3, true); return true;
                 case "Menagerie": Lattice(p, 10, 6, true, false); return true;
                 case "Station": Rows(p, 11, false, true, true, true); return true;
@@ -933,16 +886,16 @@ namespace OpenSeas
                 case "Greenhouse": Rows(p, 6, true, false, true, false); return true;
                 case "Cinema": Auditoria(p); return true;
                 case "Toyshop": Courtyards(p, 4, 9); return true;
-                case "Bakery": Courtyards(p, 3, 7); return true;
+                case "Bakery": BakeryLayout(p); return true;
                 case "Studio": Complex(p, 18, 14, 6); return true;
-                case "Hotel": Complex(p, 8, 9, 4); return true;
+                case "Hotel": HotelLayout(p); return true;
                 case "Rink": Oval(p); return true;
                 case "Parlour": Lattice(p, 7, 2, true, true); return true;
                 case "Barber": Complex(p, 9, 8, 5); return true;
                 case "Chemist": Maze(p, 9, true, 0.2f); return true;
                 case "Tailor": Courtyards(p, 5, 8); return true;
                 case "Bandstand": Garden(p, false, 3); return true;
-                case "Exchange": Rows(p, 5, true, true, false, true); return true;
+                case "Exchange": ExchangeLayout(p); return true;
                 case "Printworks": Rows(p, 8, true, true, true, true); return true;
                 case "Waxworks": Maze(p, 11, true, 0.18f); return true;
                 case "FireStation": Complex(p, 16, 18, 7); Furnish(p, key); return true;
@@ -950,12 +903,12 @@ namespace OpenSeas
                 case "Lanes": Alley(p); return true;
                 case "Hospital": Complex(p, 15, 9, 5); return true;
                 case "Weather": Shelf(p, 5, true); return true;
-                case "TownHall": Streets(p, 24, 7, 0.4f); return true;
+                case "TownHall": TownHallLayout(p); return true;
                 case "Garage": Lattice(p, 14, 8, true, false); return true;
                 case "Boatyard": Hulls(p, 9, false); return true;
                 case "Mill": Canal(p, 9, 4); return true;
                 case "Pottery": Domes(p, 9, 5f, 8f); return true;
-                case "Smithy": Courtyards(p, 2, 12); return true;
+                case "Smithy": SmithyLayout(p); return true;
                 case "Brewery": BreweryLayout(p); return true;
                 case "Dairy": Complex(p, 13, 11, 5); Furnish(p, key); return true;
                 case "Ropewalk": Rows(p, 13, true, true, true, false); return true;
@@ -2036,6 +1989,346 @@ namespace OpenSeas
             }
             for (int x = b.minX + 6; x < b.maxX - 6; x += 7) { if (Mathf.Abs(x - p.mid.x) > 10) { Put(p, balls, x, p.mid.z + 4); Put(p, balls, x, p.mid.z - 4); } }
             for (int x = b.minX + 2; x < b.minX + 9; x++) Put(p, shoes, x, p.mid.z);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the second round of places (the user, 11 Dec)
+        static void Walls(PitPlan p, CellRect r, TerrainDef floor) { p.Box(r, true, floor, 0, 0f); }
+        // an opening w wide in the wall at c, along x (a north or south wall) or along z (an east or west wall)
+        static void Gap(PitPlan p, IntVec3 c, bool alongX, int w)
+        {
+            for (int k = -(w / 2); k <= w / 2; k++) p.Clear(alongX ? new IntVec3(c.x + k, 0, c.z) : new IntVec3(c.x, 0, c.z + k));
+        }
+        // a 3x3 (or bigger) thing at c, only where all its cells are free
+        static void PutBig(PitPlan p, ThingDef d, IntVec3 c)
+        {
+            if (d == null) return;
+            foreach (IntVec3 q in GenAdj.OccupiedRect(c, Rot4.North, d.size)) if (!Free(p, q)) return;
+            GenSpawn.Spawn(d, c, p.map);
+        }
+        static void Along(PitPlan p, ThingDef d, CellRect r, int step, float chance)
+        {
+            // against the inside of the four walls of r, every step cells
+            for (int x = r.minX + 1; x <= r.maxX - 1; x += step) { if (Chance(chance)) Put(p, d, x, r.maxZ - 1); if (Chance(chance)) Put(p, d, x, r.minZ + 1); }
+            for (int z = r.minZ + 2; z <= r.maxZ - 2; z += step) { if (Chance(chance)) Put(p, d, r.minX + 1, z); if (Chance(chance)) Put(p, d, r.maxX - 1, z); }
+        }
+
+        // THE WISHING FLOOR ("the floor is labeled as coins but it doesnt look it. same looping circle structure"). A plain
+        // of coins going on into the dark (the coin floor has its own texture now, CesspitDive), drifts of silt here and
+        // there; and the bottoms of wells: a ring of fallen well-stone, and in it the place a bucket hangs down on its rope
+        // out of nowhere (PitWishes' buckets go in these slots first).
+        static void WishingFloor(PitPlan p)
+        {
+            foreach (IntVec3 c in p.map.AllCells) p.Floor(c, p.main);
+            Perlin n = new Perlin(0.04, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in p.map.AllCells) if (n.GetValue(c.x, 0, c.z) < -0.55) p.Floor(c, p.lo);
+            for (int k = 0; k < 40; k++)
+            {
+                Vector3 at = PlaceSpot(p, 14, 9f);
+                p.Ring(at, 3.2f, 0, 0f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                p.Ring(at, 2.6f, 0, 0f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                p.Slot(at.ToIntVec3());
+            }
+            p.Rim(4f);
+        }
+
+        // THE TOWN HALL ("at least looks different but it is empty and has nothing"). One building round the hole: the
+        // entrance hall in the middle; in front, the porch with the noticeboards on its wall (PitTownHall's); behind, the
+        // council chamber, a horseshoe of benches facing the mayor's chair; to the west the mayor's parlour and the
+        // register office with its counter and ledgers; to the east the clock tower's room and the balcony.
+        static void TownHallLayout(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = Centred(p, Mathf.Min(p.W - 24, 120), Mathf.Min(p.H - 24, 96));
+            Walls(p, b, p.main);
+            int cx = b.CenterCell.x, third = b.Width / 3, x1 = b.minX + third, x2 = b.maxX - third;
+            int porchTop = b.minZ + 9, chamberBot = b.CenterCell.z + 10, midZ = b.CenterCell.z;
+            // the porch across the front: three ways in, the noticeboards on its back wall
+            for (int x = b.minX; x <= b.maxX; x++) p.Wall(new IntVec3(x, 0, porchTop));
+            for (int z = b.minZ + 1; z < porchTop; z++) for (int x = b.minX + 1; x < b.maxX; x++) p.Floor(new IntVec3(x, 0, z), p.hi);
+            Gap(p, new IntVec3(cx, 0, b.minZ), true, 5); Gap(p, new IntVec3(b.minX + 12, 0, b.minZ), true, 3); Gap(p, new IntVec3(b.maxX - 12, 0, b.minZ), true, 3);
+            Gap(p, new IntVec3(cx, 0, porchTop), true, 5);
+            ThingDef board = F(PitTownHall.BoardDef);
+            for (int x = b.minX + 6; x < b.maxX - 5; x += 14) if (Mathf.Abs(x - cx) > 4) Put(p, board, x, porchTop - 1);
+            // the wings: west and east of the entrance hall, front and back
+            for (int z = porchTop + 1; z < b.maxZ; z++) { p.Wall(new IntVec3(x1, 0, z)); p.Wall(new IntVec3(x2, 0, z)); }
+            for (int x = b.minX; x <= x1; x++) p.Wall(new IntVec3(x, 0, midZ));
+            for (int x = x2; x <= b.maxX; x++) p.Wall(new IntVec3(x, 0, midZ));
+            for (int x = x1; x <= x2; x++) p.Wall(new IntVec3(x, 0, chamberBot));
+            Gap(p, new IntVec3(x1, 0, (porchTop + midZ) / 2), false, 3); Gap(p, new IntVec3(x2, 0, (porchTop + midZ) / 2), false, 3);
+            Gap(p, new IntVec3(x1, 0, (midZ + b.maxZ) / 2), false, 3); Gap(p, new IntVec3(x2, 0, (midZ + b.maxZ) / 2), false, 3);
+            Gap(p, new IntVec3(cx, 0, chamberBot), true, 5);
+            // the council chamber: the mayor's chair at the back, the benches in a horseshoe opening towards it
+            ThingDef bench = F("CouncilBench"), mayor = F("MayorChair");
+            int top = b.maxZ - 3;
+            Put(p, mayor, cx, top);
+            for (int ring = 0; ring < 3; ring++)
+            {
+                int hw = 6 + ring * 3, bot = top - 10 - ring * 3;
+                for (int z = top - 3; z >= bot; z--) { Put(p, bench, cx - hw, z); Put(p, bench, cx + hw, z); }
+                for (int x = cx - hw + 1; x <= cx + hw - 1; x++) if (Mathf.Abs(x - cx) > 1) Put(p, bench, x, bot);
+            }
+            // the mayor's parlour (west, back): armchairs, palms, his clock
+            CellRect parlour = new CellRect(b.minX, midZ, x1 - b.minX + 1, b.maxZ - midZ + 1);
+            Put(p, F("Armchair"), parlour.CenterCell.x - 2, parlour.maxZ - 3); Put(p, F("Armchair"), parlour.CenterCell.x + 2, parlour.maxZ - 3);
+            Put(p, F("Nightstand"), parlour.CenterCell.x, parlour.maxZ - 3);
+            Put(p, F("PottedPalm"), parlour.minX + 1, parlour.maxZ - 1); Put(p, F("PottedPalm"), parlour.maxX - 1, parlour.maxZ - 1);
+            Put(p, F("DirectoryShelf"), parlour.minX + 1, parlour.CenterCell.z);
+            // the register office (west, front): the counter across it, ledgers on the back wall
+            CellRect reg = new CellRect(b.minX, porchTop, x1 - b.minX + 1, midZ - porchTop + 1);
+            for (int x = reg.minX + 1; x <= reg.maxX - 4; x++) Put(p, F("Counter"), x, reg.CenterCell.z);
+            for (int x = reg.minX + 1; x <= reg.maxX - 1; x += 2) Put(p, F("DirectoryShelf"), x, reg.maxZ - 1);
+            // the clock tower's room (east, back): the town clock, stopped; the balcony (east, front) open on the dark
+            CellRect tower = new CellRect(x2, midZ, b.maxX - x2 + 1, b.maxZ - midZ + 1);
+            Put(p, F("TownClock"), tower.CenterCell.x, tower.maxZ - 2);
+            for (int z = tower.minZ + 2; z < tower.maxZ - 3; z += 2) Post(p, new IntVec3(tower.maxX - 2, 0, z));       // the stairs up, newel posts
+            CellRect balc = new CellRect(x2, porchTop, b.maxX - x2 + 1, midZ - porchTop + 1);
+            foreach (IntVec3 c in balc) if (!p.Solid(c)) p.Floor(c, p.hi);
+            for (int z = balc.minZ + 2; z < balc.maxZ - 1; z += 3) p.Clear(new IntVec3(b.maxX, 0, z));                  // the balustrade, open
+            p.Rim(4f);
+        }
+
+        // THE POST OFFICE ("endless corridors"). One long dim hall: the public side at the front, three doors and the
+        // parcel scales; the counter right across with its brass grille; behind it the sorting floor, racks of
+        // pigeonholes in long rows to the ceiling (PitPost's) with the sorting tables between and the mail sacks.
+        static void PostOffice(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = Centred(p, Mathf.Min(p.W - 24, 140), Mathf.Min(p.H - 24, 110));
+            Walls(p, b, p.main);
+            int cx = b.CenterCell.x;
+            Gap(p, new IntVec3(cx, 0, b.minZ), true, 5); Gap(p, new IntVec3(b.minX + 20, 0, b.minZ), true, 3); Gap(p, new IntVec3(b.maxX - 20, 0, b.minZ), true, 3);
+            int counter = b.minZ + 12;
+            for (int z = b.minZ + 1; z < counter; z++) for (int x = b.minX + 1; x < b.maxX; x++) p.Floor(new IntVec3(x, 0, z), p.hi);
+            ThingDef ctr = F("Counter"), scales = F("ParcelScales"), holes = F("OS_PitFeature_Pigeonholes"), table = F("SortingTable"), sacks = F("MailSacks");
+            for (int x = b.minX + 4; x <= b.maxX - 4; x++) if (Mathf.Abs(x - (b.minX + 10)) > 1) Put(p, ctr, x, counter);
+            for (int x = b.minX + 8; x < b.maxX - 6; x += 18) Put(p, scales, x, counter - 2);
+            for (int x = b.minX + 3; x < b.maxX - 2; x += 4) if (Chance(0.5f)) Put(p, F("LaunderetteBench"), x, b.minZ + 2);
+            for (int z = counter + 4, row = 0; z < b.maxZ - 2; z += 5, row++)
+            {
+                for (int x = b.minX + 3; x <= b.maxX - 3; x++)
+                {
+                    if ((x - b.minX) % 20 < 2) continue;                       // the gangways across
+                    Put(p, holes, x, z);
+                    if (row % 2 == 0 && (x - b.minX) % 6 == 3) Put(p, table, x, z + 2);
+                }
+                if (Chance(0.7f)) Put(p, sacks, Rand.Range(b.minX + 3, b.maxX - 3), z + 2);
+            }
+            for (int z = counter + 2; z < b.maxZ - 1; z += 3) { Put(p, holes, b.minX + 1, z); Put(p, holes, b.maxX - 1, z); }
+            p.Rim(4f);
+        }
+
+        // THE GRAND HOTEL ("has no reception and the rooms are all empty"). Corridors of guest rooms (Complex), and round the
+        // hole the lobby: carpet, pillars, palms, armchairs, the reception desk along its back with the keys behind it
+        // (PitHotel's front desks); every room a bed turned down, a nightstand, a wardrobe and a chair.
+        static void HotelLayout(PitPlan p)
+        {
+            Complex(p, 10, 10, 4);
+            CellRect lobby = Centred(p, 44, 30);
+            foreach (IntVec3 c in lobby) { p.Clear(c); p.Floor(c, p.hi); }
+            Walls(p, lobby, null);
+            int cx = lobby.CenterCell.x, cz = lobby.CenterCell.z;
+            Gap(p, new IntVec3(cx, 0, lobby.minZ), true, 5); Gap(p, new IntVec3(cx, 0, lobby.maxZ), true, 3);
+            Gap(p, new IntVec3(lobby.minX, 0, cz), false, 3); Gap(p, new IntVec3(lobby.maxX, 0, cz), false, 3);
+            ThingDef desk = F(PitHotel.DeskDef), palm = F("PottedPalm"), arm = F("Armchair");
+            for (int x = cx - 6; x <= cx + 6; x++) if (Mathf.Abs(x - cx) != 7) Put(p, desk, x, lobby.maxZ - 3);
+            for (int x = cx - 5; x <= cx + 5; x += 2) Put(p, F("DirectoryShelf"), x, lobby.maxZ - 1);
+            for (int x = lobby.minX + 6; x < lobby.maxX - 4; x += 8) { Post(p, new IntVec3(x, 0, lobby.minZ + 6)); Post(p, new IntVec3(x, 0, lobby.maxZ - 7)); }
+            Put(p, palm, lobby.minX + 1, lobby.minZ + 1); Put(p, palm, lobby.maxX - 1, lobby.minZ + 1); Put(p, palm, lobby.minX + 1, lobby.maxZ - 1); Put(p, palm, lobby.maxX - 1, lobby.maxZ - 1);
+            for (int k = 0; k < 4; k++) { Put(p, arm, lobby.minX + 3 + k * 2, lobby.minZ + 3); Put(p, arm, lobby.maxX - 3 - k * 2, lobby.minZ + 3); }
+            for (int i = p.rooms.Count - 1; i >= 0; i--) if (p.rooms[i].Overlaps(lobby.ExpandedBy(1))) { p.rooms.RemoveAt(i); p.roomDoorNorth.RemoveAt(i); }
+            for (int i = 0; i < p.rooms.Count; i++)
+            {
+                CellRect r = p.rooms[i];
+                bool doorNorth = p.roomDoorNorth[i];
+                int back = doorNorth ? r.minZ + 1 : r.maxZ - 1, dz = doorNorth ? 1 : -1, rx = r.CenterCell.x;
+                if (Chance(0.06f)) continue;                                   // a room stripped bare by the water
+                Put(p, F("HotelBed"), rx, back);
+                Put(p, F("Nightstand"), rx + 1, back); Put(p, F("Nightstand"), rx - 1, back);
+                Put(p, F("Wardrobe"), r.minX + 1, back + dz * 3);
+                Put(p, F("Armchair"), r.maxX - 1, back + dz * 4);
+                if (Chance(0.3f)) Put(p, palm, r.maxX - 1, back);
+            }
+            p.Rim(4f);
+        }
+
+        // THE BATHHOUSE ("the pools are 1x1 structures and the bathhouse doesnt have a bathhouse structure"). One great
+        // building: the changing rooms along the front, cubicles with a bench and lockers; the great hall behind, its
+        // pools (PitBath's, basins three cells across now) in rows going off into the dark, each in a ring of tile, pillars
+        // between; a steam room in each back corner.
+        static void Bathhouse(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = Centred(p, Mathf.Min(p.W - 20, 160), Mathf.Min(p.H - 20, 130));
+            Walls(p, b, p.main);
+            int cx = b.CenterCell.x;
+            Gap(p, new IntVec3(cx, 0, b.minZ), true, 5);
+            int front = b.minZ + 8;
+            for (int x = b.minX; x <= b.maxX; x++) p.Wall(new IntVec3(x, 0, front));
+            for (int g = b.minX + 10; g < b.maxX - 6; g += 22) Gap(p, new IntVec3(g, 0, front), true, 3);
+            Gap(p, new IntVec3(cx, 0, front), true, 5);
+            ThingDef locker = F("Locker"), bench = F("CouncilBench");
+            for (int x0 = b.minX + 1; x0 + 5 < b.maxX; x0 += 6)
+            {
+                if (Mathf.Abs(x0 + 2 - cx) < 6) continue;
+                for (int z = b.minZ + 1; z < front - 2; z++) p.Wall(new IntVec3(x0 + 5, 0, z));
+                Put(p, bench, x0 + 2, b.minZ + 2); Put(p, locker, x0 + 1, b.minZ + 1); Put(p, locker, x0 + 3, b.minZ + 1);
+            }
+            ThingDef pool = F(PitBath.Pool);
+            for (int z = front + 7; z < b.maxZ - 6; z += 10)
+                for (int x = b.minX + 8; x < b.maxX - 6; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x, 0, z);
+                    if (c.InHorDistOf(p.mid, 12f)) continue;
+                    p.Ring(p.V(c), 2.6f, 0, 0f, delegate(IntVec3 q) { if (!p.Solid(q)) p.Floor(q, p.hi); });
+                    PutBig(p, pool, c);
+                    Post(p, new IntVec3(x + 5, 0, z + 5));
+                }
+            for (int s = 0; s < 2; s++)
+            {
+                CellRect steam = s == 0 ? new CellRect(b.minX, b.maxZ - 12, 18, 13) : new CellRect(b.maxX - 17, b.maxZ - 12, 18, 13);
+                foreach (IntVec3 c in steam) if (!p.Solid(c)) p.Floor(c, p.lo);
+                for (int x = steam.minX; x <= steam.maxX; x++) p.Wall(new IntVec3(x, 0, steam.minZ));
+                int wx = s == 0 ? steam.maxX : steam.minX;
+                for (int z = steam.minZ; z <= steam.maxZ; z++) p.Wall(new IntVec3(wx, 0, z));
+                Gap(p, new IntVec3(steam.CenterCell.x, 0, steam.minZ), true, 3);
+                for (int x = steam.minX + 2; x < steam.maxX - 1; x += 2) Put(p, bench, x, steam.maxZ - 1);
+            }
+            p.Rim(4f);
+        }
+
+        // THE OBSERVATORY ("some telescopes are outside the observatory structures"). The great round hall under the dome,
+        // walled, four ways in; inside, galleries of telescopes in rings, each on a little platform, all looking down at
+        // the lights in the slate floor (PitStars; each telescope has an order now, PitTelescope). None outside.
+        static void Observatory(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            float big = p.Reach - 2f;
+            p.Disc(p.MidV, big, delegate(IntVec3 c) { p.Floor(c, p.main); });
+            p.Ring(p.MidV, big, 4, 3f, delegate(IntVec3 c) { p.Wall(c); });
+            p.Ring(p.MidV, big - 1.5f, 0, 0f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.hi); });
+            ThingDef scope = F(PitStars.ScopeDef);
+            int placed = 0;
+            for (float r = 12f; r < big - 5f; r += 9f)
+            {
+                int n = Mathf.Max(4, Mathf.RoundToInt(2f * Mathf.PI * r / 14f));
+                float turn = Rand.Range(0f, 360f);
+                for (int k = 0; k < n; k++)
+                {
+                    IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(turn + k * 360f / n) * r).ToIntVec3();
+                    if (!Free(p, c)) continue;
+                    Pad(p, p.V(c), 1.2f, p.hi);
+                    GenSpawn.Spawn(scope, c, p.map); placed++;
+                }
+            }
+            p.Rim(3f);
+        }
+
+        // THE TELEPHONE EXCHANGE ("still no telephones on the wall"). The long room of switchboards: rows of boards with a
+        // high stool before each, wall telephones all round the walls, a wall of directories at the west end, and the
+        // supervisor's desk on its dais at the east end, where she could see every board.
+        static void ExchangeLayout(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            CellRect b = Centred(p, Mathf.Min(p.W - 20, 150), Mathf.Min(p.H - 20, 100));
+            Walls(p, b, p.main);
+            Gap(p, new IntVec3(b.CenterCell.x, 0, b.minZ), true, 3); Gap(p, new IntVec3(b.CenterCell.x, 0, b.maxZ), true, 3);
+            ThingDef board = F(PitExchange.BoardDef), stool = F("HighStool"), phone = F("WallPhone"), dirs = F("DirectoryShelf");
+            for (int z = b.minZ + 1; z < b.maxZ; z++) Put(p, dirs, b.minX + 1, z);
+            CellRect dais = new CellRect(b.maxX - 10, b.CenterCell.z - 5, 9, 11);
+            foreach (IntVec3 c in dais) p.Floor(c, p.hi);
+            Put(p, F("SupervisorDesk"), dais.CenterCell.x, dais.CenterCell.z);
+            Put(p, stool, dais.CenterCell.x + 1, dais.CenterCell.z);
+            for (int z = b.minZ + 5; z < b.maxZ - 3; z += 6)
+                for (int x = b.minX + 5; x < dais.minX - 2; x++)
+                {
+                    if ((x - b.minX) % 16 < 2) continue;                       // the aisles
+                    Put(p, board, x, z);
+                    Put(p, stool, x, z - 1);
+                }
+            Along(p, phone, b, 3, 0.85f);
+            p.Rim(4f);
+        }
+
+        // THE SMITHY ("anvils fallen all around, it should have smithery furniture inside the bounds of the structures").
+        // Forges round a cobbled yard, each a walled shop open to the yard: the forge with its bellows on the back wall,
+        // the anvil before the fire (PitSmithy's), the quenching trough by it, tongs and hammers on the side walls.
+        static void SmithyLayout(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            ThingDef anvil = F(PitSmithy.AnvilDef), forge = F("Forge"), bellows = F("Bellows"), trough = F("QuenchTrough"), rack = F("ToolRack");
+            CellRect yard = Centred(p, Mathf.Min(p.W - 30, 120), Mathf.Min(p.H - 30, 100));
+            foreach (IntVec3 c in yard) p.Floor(c, p.hi);
+            const int SW = 15, SD = 12;
+            for (int side = 0; side < 2; side++)
+                for (int x0 = yard.minX + 2; x0 + SW < yard.maxX - 1; x0 += SW + 3)
+                {
+                    bool north = side == 1;
+                    CellRect shop = north ? new CellRect(x0, yard.maxZ - SD - 1, SW, SD) : new CellRect(x0, yard.minZ + 2, SW, SD);
+                    if (shop.ExpandedBy(3).Contains(p.mid)) continue;
+                    Walls(p, shop, p.main);
+                    int cxs = shop.CenterCell.x, back = north ? shop.maxZ - 1 : shop.minZ + 1, dz = north ? -1 : 1;
+                    Gap(p, new IntVec3(cxs, 0, north ? shop.minZ : shop.maxZ), true, 5);
+                    Put(p, forge, cxs, back); Put(p, bellows, cxs + 2, back); Put(p, rack, cxs - 3, back);
+                    Put(p, anvil, cxs, back + dz * 3);
+                    Put(p, trough, cxs + 3, back + dz * 4);
+                    for (int k = 2; k < SD - 3; k += 3) { Put(p, rack, shop.minX + 1, back + dz * k); Put(p, rack, shop.maxX - 1, back + dz * k); }
+                }
+            p.Rim(4f);
+        }
+
+        // THE BAKERY ("two bread ovens thrown randomly. It lacks life or anything at all"). Bakeries along a floury lane
+        // round the hole, each a shop at the front (the counter, the scales on it, shelves of loaves and tins behind) and
+        // the bakehouse at the back through a door: the ovens along the back wall, fires still burning (PitBakery's),
+        // kneading troughs before them, flour sacks against the walls.
+        static void BakeryLayout(PitPlan p)
+        {
+            p.NoiseFloor(0.05f);
+            ThingDef oven = F(PitBakery.OvenDef), ctr = F("Counter"), scales = F("BakeryScales"), shelf = F("BreadShelf"), trough = F("KneadingTrough"), sacks = F("FlourSacks");
+            CellRect area = Centred(p, Mathf.Min(p.W - 30, 130), Mathf.Min(p.H - 30, 110));
+            const int BW = 22, BD = 24;
+            for (int side = 0; side < 2; side++)
+                for (int x0 = area.minX; x0 + BW <= area.maxX; x0 += BW + 4)
+                {
+                    bool north = side == 1;                                     // the shops face the lane across the middle
+                    CellRect r = north ? new CellRect(x0, area.maxZ - BD + 1, BW, BD) : new CellRect(x0, area.minZ, BW, BD);
+                    if (r.ExpandedBy(2).Contains(p.mid)) continue;
+                    Walls(p, r, p.main);
+                    int cx = r.CenterCell.x, dz = north ? -1 : 1;
+                    int front = north ? r.minZ : r.maxZ, back = north ? r.maxZ - 1 : r.minZ + 1;
+                    Gap(p, new IntVec3(cx, 0, front), true, 3);
+                    int split = front - dz * 9;                                 // the shop / the bakehouse
+                    for (int x = r.minX; x <= r.maxX; x++) p.Wall(new IntVec3(x, 0, split));
+                    Gap(p, new IntVec3(r.maxX - 3, 0, split), true, 1);
+                    for (int x = r.minX + 1; x < r.maxX; x++) for (int z = Mathf.Min(front, split) + 1; z < Mathf.Max(front, split); z++) p.Floor(new IntVec3(x, 0, z), p.hi);
+                    int counterZ = front - dz * 5;
+                    for (int x = r.minX + 2; x <= r.maxX - 5; x++) Put(p, ctr, x, counterZ);
+                    Put(p, scales, r.minX + 4, counterZ - dz);
+                    for (int x = r.minX + 1; x <= r.maxX - 5; x++) Put(p, shelf, x, split + dz);
+                    for (int x = r.minX + 2; x <= r.maxX - 2; x += 3) Put(p, oven, x, back);
+                    for (int x = r.minX + 4; x <= r.maxX - 4; x += 5) Put(p, trough, x, back + dz * 5);
+                    for (int k = 3; k < 12; k += 3) { Put(p, sacks, r.minX + 1, back + dz * k); if (Chance(0.5f)) Put(p, sacks, r.maxX - 1, back + dz * k); }
+                }
+            p.Rim(4f);
+        }
+
+        // THE DROWNED HALL ("also a copy of the cathedral"). "A hall of cut stone with no roof and no end, and statues
+        // standing in it in rows": no walls round it, a floor of great cut flags, long colonnades running off into the
+        // dark on every side, and between each pair of colonnades an avenue of statues in rows, all facing down.
+        static void HallLayout(PitPlan p)
+        {
+            foreach (IntVec3 c in p.map.AllCells)
+                p.Floor(c, ((c.x / 5) + (c.z / 5)) % 2 == 0 ? p.main : (p.hi ?? p.main));
+            ThingDef statue = F("Statue");
+            const int Bay = 14;
+            int ox = p.mid.x % Bay, oz = p.mid.z % Bay;
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                if (c.InHorDistOf(p.mid, 10f)) continue;
+                int lx = ((c.x - ox) % Bay + Bay) % Bay, lz = ((c.z - oz) % Bay + Bay) % Bay;
+                if ((lx == 0 || lx == Bay / 2) && lz % 4 == 0) { if (!Chance(0.06f)) Post(p, c); continue; }   // the colonnades, a few fallen
+                if ((lx == 3 || lx == Bay - 3 || lx == Bay / 2 + 3 || lx == Bay / 2 - 3) && lz % 3 == 1 && Chance(0.9f)) Put(p, statue, c.x, c.z);
+            }
             p.Rim(4f);
         }
 
