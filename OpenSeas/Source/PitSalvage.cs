@@ -100,6 +100,11 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the smithy
+            { "IronStock",      new[] { Y("Steel", 6, 12) } },
+            { "CartWheels",     new[] { Y("WoodLog", 6, 12), Y("Steel", 3, 6) } },
+            { "ToolRack",       new[] { Y("Steel", 2, 5) } },
+            { "Bellows",        new[] { Y("Leather_Plain", 4, 8), Y("WoodLog", 2, 4) } },
             // the telephone exchange
             { "RelayRack",      new[] { Y("Steel", 5, 10), Y("ComponentIndustrial", 0, 2) } },
             { "RelayRackLive",  new[] { Y("Steel", 5, 10), Y("ComponentIndustrial", 0, 2) } },

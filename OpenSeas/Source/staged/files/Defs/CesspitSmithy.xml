@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 23 of the perfect cesspit: the drowned smithy's lit forge, the wheelwright's wheels, the ironmonger's bar iron and the
+     slates of jobs, laid by SmithyLayout (PitPlaces24.cs). Art: tools/cesspit-art/art_smithy.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ForgeLit</defName>
+    <label>forge, lit</label>
+    <description>A forge in the drowned smithy at night, the coals white at the heart though there is nothing to burn and no air to blow, the bellows breathing on their own, and somewhere close, very faintly, a hammer on an anvil. By morning the fire is out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ForgeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(255,140,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CartWheels</defName>
+    <label>cart wheels</label>
+    <description>Cart wheels leaning against the wall of the drowned wheelwright's, elm hubs, ash spokes, oak felloes, their iron tyres shrunk on and gone red. Waiting for carts that never came back for them. Taken apart: wood and iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CartWheels</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronStock</defName>
+    <label>rack of bar iron</label>
+    <description>A rack of bar iron at the drowned ironmonger's, flat and round and square, some of it gone to rust, most of it sound under the scale. Good iron, if you carry it up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronStock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JobSlates</defName>
+    <label>slates of jobs</label>
+    <description>A bunch of slates on a nail by a forge in the drowned smithy, each with a job chalked on it and a name: a gate to mend, a hoe to set, a ring to make smaller. Never done.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JobSlates</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

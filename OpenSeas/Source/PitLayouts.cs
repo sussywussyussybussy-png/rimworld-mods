@@ -2332,7 +2332,7 @@ namespace OpenSeas
         // THE SMITHY ("anvils fallen all around, it should have smithery furniture inside the bounds of the structures").
         // Forges round a cobbled yard, each a walled shop open to the yard: the forge with its bellows on the back wall,
         // the anvil before the fire (PitSmithy's), the quenching trough by it, tongs and hammers on the side walls.
-        static void SmithyLayout(PitPlan p)
+        static void SmithyShops(PitPlan p)          // the old one; SmithyLayout is in PitPlaces24.cs
         {
             p.NoiseFloor(0.05f);
             ThingDef anvil = F(PitSmithy.AnvilDef), forge = F("Forge"), bellows = F("Bellows"), trough = F("QuenchTrough"), rack = F("ToolRack");
