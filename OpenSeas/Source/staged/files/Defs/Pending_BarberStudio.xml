@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The drowned barber's shop: a second chair for the regulars (round 1532). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_BarberRegular</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one of the regulars</label>
+        <description>The drowned barber's shop keeps a chair for me now, the second one along, with my name on a brass plate on the back. I don't know who engraved it. It's nice to be expected somewhere.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
