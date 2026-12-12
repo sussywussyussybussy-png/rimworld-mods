@@ -289,6 +289,11 @@
 // of soup made with aged miso is a star and a half where young miso is a star ("after a bowl of aged miso
 // soup"). The cold-weather tip is the same for both. Young miso is made as it always was.
 //
+// THE GLAZE ASKED FOR (round 1609; lastGlazed, JobDriver_DineAtBar.glazed, saved; in Finished, after INK). A
+// diner whose own taste is grilled fish and who is served a miso-glazed plate (CompDish.glazed, Cooking.cs)
+// says so in the review: a quarter star more and a line about the glaze, on top of "just what they wanted".
+// Not at a banquet, where the courses are the party's and not the diner's.
+//
 // SNACK BOWL ON THE COUNTER (OS_SnackBowl; BarProgress.SnackBowlNear, queueSnack, bowlOffers; in QueueTidy and
 // the inspect string). A bowl kept within the bar's six cells. Without it only the seated help themselves to
 // bar snacks. With it the host, when free, offers the bowl down the queue: each time the queue is looked
@@ -453,6 +458,12 @@
 // plates of a course's style than the party is owed (a course of "anything" counts every plate), or none of
 // the fish the magnate asked for. A regular's birthday booked at this bar: no pressed cake in reach. The
 // list is empty when nothing is booked or nothing is short.
+//
+// ALERT THE DAY BEFORE (round 1610; bookingEarly, not saved; Alert_Booking.urgent and Priority). From noon the day
+// before a wedding the same two lines are given for it ("The wedding tomorrow at ..."), so the cook has a night
+// to answer them, or to turn the wedding down while it still can be (TURN A BOOKING DOWN). bookingEarly counts
+// those lines; while they are all the alert has to say it shows at the lowest priority (Medium, no bell), and
+// it goes up to High as it always was once the day comes or anything else is short.
 //
 // THE FIRST CHILD (BarWorld.coupleChildMet; ChildYears, childBill; in Finished). Two years (120 days) after
 // their wedding the bar's couple have a child, and bring it. The child is not a pawn: it is told of on the
@@ -4915,12 +4926,16 @@ namespace OpenSeas
             Messages.Message(Label + " has written to the " + who + " party that it cannot have them this time. They will not ask again.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
         // BOOKING ALERT
+        public int bookingEarly;            // ALERT THE DAY BEFORE (round 1610): how many of the last BookingShort's lines were for tomorrow
         public List<string> BookingShort()
         {
             List<string> miss = new List<string>();
+            bookingEarly = 0;
             if (!Spawned) return miss;
             int day = GenLocalDate.DayOfYear(Map), now = Find.TickManager.TicksGame;
             bool wed = weddingStage == 1 && weddingDay == day;
+            bool wedTomorrow = weddingStage == 1 && weddingDay == (day + 1) % 60 && GenLocalDate.HourOfDay(Map) >= 12;      // ALERT THE DAY BEFORE
+            if (wedTomorrow) wed = true;
             bool feastSoon = banquetStage == 2 && banquetAt - now < Day;
             BarWorld w = BarWorld.Get;
             bool birth = w != null && w.birthday != null && w.birthdayBar == this;
@@ -4945,8 +4960,11 @@ namespace OpenSeas
             }
             if (wed)
             {
-                if (plates < weddingGuests) miss.Add("The wedding tonight at " + Label + ": " + plates + " plates in stock for " + weddingGuests + " guests");
-                if (legendary == 0) miss.Add("The wedding tonight at " + Label + ": no legendary dish for the centrepiece");
+                string when = wedTomorrow ? "The wedding tomorrow at " : "The wedding tonight at ";
+                int before = miss.Count;
+                if (plates < weddingGuests) miss.Add(when + Label + ": " + plates + " plates in stock for " + weddingGuests + " guests");
+                if (legendary == 0) miss.Add(when + Label + ": no legendary dish for the centrepiece");
+                if (wedTomorrow) bookingEarly = miss.Count - before;
             }
             if (feastSoon)
             {
@@ -5227,6 +5245,7 @@ namespace OpenSeas
         public bool lastEnvyMissed;         // RING ON THE TICKET: the envied dish was looked for and none was left
         public bool lastInked;              // INK (Ink.cs): and whether it was black with squid ink
         public bool lastBreathed;           // THE SLICK IN THE SOUP (Leviathan.cs): and whether its stock was breathed on by ambergris
+        public bool lastGlazed;             // THE GLAZE ASKED FOR (round 1609): and whether it was miso-glazed
         public int lastGrade = 2;           // and what grade of specimen it was cut from (FishGrade.Ordinary unless it is worth telling)
         public List<int> banquetStyles = new List<int>(), banquetDone = new List<int>();
         // the ledger
@@ -12772,6 +12791,7 @@ namespace OpenSeas
             lastLive = cd != null && cd.live;
             lastInked = cd != null && cd.inked;         // INK
             lastBreathed = cd != null && cd.breathed;   // THE SLICK IN THE SOUP
+            lastGlazed = cd != null && cd.glazed;       // THE GLAZE ASKED FOR (round 1609)
             if (diner != null && HotDay && !BanquetOn && HotPlate(def)) { if (hotFor.Count > 40) hotFor.RemoveRange(0, 20); hotFor.Add(diner.thingIDNumber); }
             if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
             value = pick.MarketValue;
@@ -13585,6 +13605,20 @@ namespace OpenSeas
                 }
                 else { stars += 0.25f; why += ", the plate black with squid ink"; }
             }
+            try       // THE GLAZE ASKED FOR (round 1609): a grilled-fish diner given a miso-glazed plate says so
+            {
+                if (setDriver != null && setDriver.glazed && !feast && Diners.Taste(diner) == Diners.Grilled)
+                {
+                    stars += 0.25f;
+                    string[] glazeWords = {
+                        ", and the miso glaze was what made it, they said, dark at the edges and sweet",
+                        ", and they asked what the glaze was and were told it was miso, and nodded",
+                        ", the glaze caught just at the edges, which is how they like a grilled fish",
+                        ", and they ran a finger round the plate for the last of the glaze when they thought no one was looking" };
+                    why += glazeWords[Rand.Range(0, glazeWords.Length)];
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the glaze asked for: " + e, 81237820); }
             try { if (regular && !feast && BarProgress.Frames(this) >= 3) { stars += 0.5f; why += ", under the bar's history on the wall"; } }      // WALL OF FIRSTS
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wall of firsts, the review: " + e, 81223829); }
             if (snapDay == GenDate.DaysPassed && !feast && Rand.Chance(1f / 3f)) why += snapStopped ? ", laughing about the shamisen string that snapped and ended the music" : ", laughing about the snapped string and the musician who restrung it with a rag";      // A STRING BREAKS
@@ -18174,6 +18208,7 @@ if (!DrawStars(bar, screen))
         public bool liveCut;                // their plate was cut from live fish
         public bool inked;                  // INK: their plate was black with squid ink
         public bool breathed;               // THE SLICK IN THE SOUP: their stew's stock was breathed on by ambergris
+        public bool glazed;                 // THE GLAZE ASKED FOR (round 1609): their plate was miso-glazed
         public int specimen = FishGrade.Ordinary;   // what grade of fish their plate was cut from, when it is worth telling
         public string fanOf;                // they asked for anything by this cook, and got it
         public string roundFrom;            // a regular poured them a cup from a kept bottle: whose
@@ -18229,6 +18264,7 @@ if (!DrawStars(bar, screen))
             Scribe_Values.Look(ref liveCut, "liveCut");
             Scribe_Values.Look(ref inked, "inked");
             Scribe_Values.Look(ref breathed, "breathed");
+            Scribe_Values.Look(ref glazed, "glazed");      // THE GLAZE ASKED FOR (round 1609)
             Scribe_Values.Look(ref tasted, "tasted");
             Scribe_Values.Look(ref readScroll, "readScroll");
             Scribe_Values.Look(ref snacked, "snacked");
@@ -18356,7 +18392,7 @@ if (!DrawStars(bar, screen))
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the soup course: " + e, 81223447); }
                 }
                 if (++serving < bar.ServeTicksNow * (ceremony ? 4 : 1)) return;
-                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; envyMissed = bar.lastEnvyMissed; if (envyMet || envyMissed) envy = null; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; inked = bar.lastInked; breathed = bar.lastBreathed; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
+                if (bar.Serve(pawn, out dish, out quality, out value, out request, out fish)) { courseAt.Add(Find.TickManager.TicksGame); envyMet = envy != null && dish == envy; envyMissed = bar.lastEnvyMissed; if (envyMet || envyMissed) envy = null; if (quality >= (int)QualityCategory.Masterwork) { try { bar.Envy(pawn, dish); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the ring on the ticket: " + e, 81223558); } } dishName = bar.lastName; cookName = bar.lastCook; specimen = bar.lastGrade; liveCut = bar.lastLive; inked = bar.lastInked; breathed = bar.lastBreathed; glazed = bar.lastGlazed; fanOf = bar.lastFan; tookSet = bar.lastSet; breakfast = bar.lastBreakfast; flight = bar.lastFlight; flightFish = flight ? bar.lastFlightFish : null; ReadyForNextToil(); }
                 else if (!DietHold(bar))        // DIET RULES (BarMenu.cs): waiting for something they can eat
                 {
                     bar.Walkout(pawn, true);
