@@ -493,6 +493,7 @@ namespace OpenSeas
                     if (PitPawnshop.AfterHours(f, map)) continue;           // the broker skua waits at the counter after the night bell (round 1538)
                     if (PitHospital.LooksIn(d, map)) continue;              // a patient in a bed, and the night sister about (round 982)
                     if (PitHospital.OffDuty(f, map)) continue;              // the night sister is off duty, and the divers know the hour (round 984)
+                    if (PitWeather.RainedOff(f, map)) continue;             // lost the scent in a cloud alpaca's shower (round 1539)
                     if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor mandrill respects the town's own stamp (round 1002)
                     if (PitBoatyard.SealedBehind(d, f, map)) continue;      // caulking termites have caulked the way behind them, against hunters further off (round 1027)
                     if (PitMill.InTheChaff(f, map)) continue;               // a chaff quelea flock went up round it and it lost them (round 1031)

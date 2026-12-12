@@ -307,6 +307,8 @@ namespace OpenSeas
         public bool rainbowSeen;                                                // round 996: the rainbow megatherium has reared over the weather station, this dive
         public List<int> shippingHeard = new List<int>();                       // round 995: shipping forecasts heard on the drowned wireless, this dive (day * 100 + hour)
         public List<int> mistedBy = new List<int>();                            // round 994: divers a cloud alpaca has wrapped in its mist, this dive
+        public bool cloudShowered;                                              // round 1539: a cloud alpaca has rained on the weather station, this dive
+        public Dictionary<int, int> rainedOffUntil = new Dictionary<int, int>();// round 1539: hunter -> tick it has lost the scent in a cloud alpaca's shower until
         public List<int> pointedBy = new List<int>();                           // round 993: divers a windsock betta has pointed the way out, this dive
         public bool barometerFell;                                              // round 992: the barometers have fallen before the squall harpy eagle, this dive
         public int fallUntil;                                                   // round 992: the tick until which the squall is still out at sea
@@ -1399,6 +1401,9 @@ namespace OpenSeas
             if (shippingHeard == null) shippingHeard = new List<int>();
             Scribe_Collections.Look(ref mistedBy, "osMistedBy", LookMode.Value);
             if (mistedBy == null) mistedBy = new List<int>();
+            Scribe_Values.Look(ref cloudShowered, "osCloudShowered", false);
+            Scribe_Collections.Look(ref rainedOffUntil, "osRainedOffUntil", LookMode.Value, LookMode.Value);
+            if (rainedOffUntil == null) rainedOffUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref pointedBy, "osPointedBy", LookMode.Value);
             if (pointedBy == null) pointedBy = new List<int>();
             Scribe_Values.Look(ref fallUntil, "osFallUntil", 0);
