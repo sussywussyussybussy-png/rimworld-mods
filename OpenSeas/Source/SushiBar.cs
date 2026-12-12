@@ -459,6 +459,12 @@
 // the fish the magnate asked for. A regular's birthday booked at this bar: no pressed cake in reach. The
 // list is empty when nothing is booked or nothing is short.
 //
+// ALERT THE DAY BEFORE (round 1610; bookingEarly, not saved; Alert_Booking.urgent and Priority). From noon the day
+// before a wedding the same two lines are given for it ("The wedding tomorrow at ..."), so the cook has a night
+// to answer them, or to turn the wedding down while it still can be (TURN A BOOKING DOWN). bookingEarly counts
+// those lines; while they are all the alert has to say it shows at the lowest priority (Medium, no bell), and
+// it goes up to High as it always was once the day comes or anything else is short.
+//
 // THE FIRST CHILD (BarWorld.coupleChildMet; ChildYears, childBill; in Finished). Two years (120 days) after
 // their wedding the bar's couple have a child, and bring it. The child is not a pawn: it is told of on the
 // plate of the first of the pair (BarWorld.coupleA) whenever both halves are on the map. It eats a half
@@ -4920,12 +4926,16 @@ namespace OpenSeas
             Messages.Message(Label + " has written to the " + who + " party that it cannot have them this time. They will not ask again.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
         // BOOKING ALERT
+        public int bookingEarly;            // ALERT THE DAY BEFORE (round 1610): how many of the last BookingShort's lines were for tomorrow
         public List<string> BookingShort()
         {
             List<string> miss = new List<string>();
+            bookingEarly = 0;
             if (!Spawned) return miss;
             int day = GenLocalDate.DayOfYear(Map), now = Find.TickManager.TicksGame;
             bool wed = weddingStage == 1 && weddingDay == day;
+            bool wedTomorrow = weddingStage == 1 && weddingDay == (day + 1) % 60 && GenLocalDate.HourOfDay(Map) >= 12;      // ALERT THE DAY BEFORE
+            if (wedTomorrow) wed = true;
             bool feastSoon = banquetStage == 2 && banquetAt - now < Day;
             BarWorld w = BarWorld.Get;
             bool birth = w != null && w.birthday != null && w.birthdayBar == this;
@@ -4950,8 +4960,11 @@ namespace OpenSeas
             }
             if (wed)
             {
-                if (plates < weddingGuests) miss.Add("The wedding tonight at " + Label + ": " + plates + " plates in stock for " + weddingGuests + " guests");
-                if (legendary == 0) miss.Add("The wedding tonight at " + Label + ": no legendary dish for the centrepiece");
+                string when = wedTomorrow ? "The wedding tomorrow at " : "The wedding tonight at ";
+                int before = miss.Count;
+                if (plates < weddingGuests) miss.Add(when + Label + ": " + plates + " plates in stock for " + weddingGuests + " guests");
+                if (legendary == 0) miss.Add(when + Label + ": no legendary dish for the centrepiece");
+                if (wedTomorrow) bookingEarly = miss.Count - before;
             }
             if (feastSoon)
             {
