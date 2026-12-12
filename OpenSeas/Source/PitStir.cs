@@ -124,6 +124,10 @@ namespace OpenSeas
         static Stir Kind(string defName)
         {
             string n = defName;
+            // (cesspit round 189) the dead chimneys of the brine vents are cold, and brine crystals are only salt: bubbles;
+            // the pot boiling on a lava crack and the sulphur miners' capped fumarole do steam
+            if (n.Contains("ColdChimney") || n.Contains("FallenChimney") || n.Contains("BrineCrystals")) return Stir.Bubbles;
+            if (n.Contains("CrackPot") || n.Contains("CondensingPipes")) return Stir.Steam;
             if (n.Contains("Vent") || n.Contains("Chimney") || n.Contains("HotPool") || n.Contains("Kiln") || n.Contains("Oven") || n.Contains("Stove")
                 || n.Contains("Engine") || n.Contains("Washing") || n.Contains("Cask") || n.Contains("Press")) return Stir.Steam;
             if (n.Contains("Anvil") || n.Contains("Switchboard") || n.Contains("Mainspring") || n.Contains("Escalator") || n.Contains("Pump")) return Stir.Sparks;
