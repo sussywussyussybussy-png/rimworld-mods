@@ -33,4 +33,28 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE TRILOBITES MOULT (round 1670, PitFossils.cs; art: Source/AudioGen/cloud/PitArt_Creatures2.py) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitTrilobiteMoult</defName>
+    <label>trilobite moult</label>
+    <description>The shell a trilobite crept out of when it grew: whole down to the crescent eyes, split along the brow where it left, and empty as a glove. Most of the trilobites in the world's stone are these. This one has not had time to become stone yet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTrilobiteMoult</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.05</Mass>
+      <Beauty>4</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>
