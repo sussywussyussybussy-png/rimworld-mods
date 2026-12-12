@@ -31662,4 +31662,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- THE ESCAPOLOGIST'S INK (round 1460, PitMenagerie.cs Carry_Pre; from an escapologist octopus, PitKeepsakes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitEscapeInk</defName>
+    <label>escapologist's ink</label>
+    <description>A little inkwell of dark glass, stoppered, full of the purple-black ink of the escapologist octopus from the drowned menagerie, which got out of every lock, box, net and sack it was ever put in. The ink is slippery past all reason. On the label someone drew a tiny octopus holding an open padlock.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitEscapeInk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>80</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

@@ -455,8 +455,48 @@ namespace OpenSeas
         public const int BarsInCell = 4;
         public const float BarsFactor = 3f;
 
+        // ---------------------------------------------------------------- the escapologist's ink (round 1460)
+        // An escapologist octopus butchered gives its ink (OS_PitEscapeInk, PitKeepsakes). A colonist with a bottle in
+        // their pack who is picked up by an enemy (kidnapped, or carried off) spills it: they come out of the enemy's
+        // hands like an octopus out of a locked box, the enemy is left holding nothing and stands stunned a moment, and
+        // the bottle is used up.
+        public const string InkDef = "OS_PitEscapeInk";
+        public const int InkStun = 180;
+
+        static ThingDef inkDef;
+        static bool Carry_Pre(Pawn_CarryTracker __instance, Thing item, ref bool __result)
+        {
+            try
+            {
+                Pawn victim = item as Pawn;
+                Pawn taker = __instance == null ? null : __instance.pawn;
+                if (victim == null || taker == null || !victim.IsColonist || victim.inventory == null || !taker.HostileTo(victim)) return true;
+                if (inkDef == null) inkDef = DefDatabase<ThingDef>.GetNamedSilentFail(InkDef);
+                if (inkDef == null) return true;
+                ThingOwner<Thing> inv = victim.inventory.innerContainer;
+                Thing ink = null;
+                for (int i = 0; i < inv.Count; i++) if (inv[i].def == inkDef) { ink = inv[i]; break; }
+                if (ink == null) return true;
+                if (ink.stackCount > 1) ink.SplitOff(1).Destroy(DestroyMode.Vanish); else ink.Destroy(DestroyMode.Vanish);
+                if (taker.stances != null && taker.stances.stunner != null) taker.stances.stunner.StunFor(InkStun, null, false, false, false);
+                if (victim.Spawned)
+                    MoteMaker.ThrowText(victim.DrawPos, victim.Map, "*splosh*", 3.5f);
+                Messages.Message(taker.LabelShort + " went to carry " + victim.LabelShort + " off, and a bottle in " + victim.LabelShort + "'s pack broke: the escapologist's ink, purple-black, everywhere, and " + victim.LabelShort + " came out of their hands like an octopus out of a locked box. " + taker.LabelShort + " is left holding nothing.", new LookTargets(victim), MessageTypeDefOf.PositiveEvent, false);
+                __result = false;
+                return false;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the escapologist's ink: " + e, 81237140); return true; }
+        }
+
         public static void PatchBars(Harmony h, List<string> notes)
         {
+            foreach (MethodInfo c in typeof(Pawn_CarryTracker).GetMethods(BindingFlags.Instance | BindingFlags.Public))
+            {
+                if (c.Name != "TryStartCarry") continue;
+                ParameterInfo[] ps = c.GetParameters();
+                if (ps.Length == 0 || ps[0].Name != "item" || c.ReturnType != typeof(bool)) continue;
+                h.Patch(c, new HarmonyMethod(typeof(PitMenagerie), "Carry_Pre"));
+            }
             MethodInfo m = AccessTools.Method(typeof(PrisonBreakUtility), "InitiatePrisonBreakMtbDays");
             if (m != null) h.Patch(m, null, new HarmonyMethod(typeof(PitMenagerie), "Bars_Post"));
             else notes.Add("eel bars: the prison-break timing was not found, so eel bars do nothing");

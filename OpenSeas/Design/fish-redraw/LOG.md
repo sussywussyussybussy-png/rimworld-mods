@@ -1553,3 +1553,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 346: eel bars (phase 2)
 - Bars eels butcher into eel bars; 4+ in a prisoner's room at home make prison breaks 3x slower to start (Harmony postfix). New art PitEelBar. Design round 1459.
 - Files: Source/PitMenagerie.cs, Source/PitKeepsakes.cs, Source/Main.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitEelBar.png, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 347: the escapologist's ink (phase 2)
+- Escapologist octopus butchers into escapologist's ink; a colonist carrying it slips free once when an enemy tries to carry them off (Harmony prefix on TryStartCarry). New art PitEscapeInk. Design round 1460.
+- Files: Source/PitMenagerie.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitEscapeInk.png, Design/Cesspit.md. Compiled clean.

@@ -103,6 +103,7 @@ namespace OpenSeas
                 case "Fish_Pit_LensJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LensDef), 1); break;
                 case "Fish_Pit_CoalEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.CoalDef), 1); break;
                 case "Fish_Pit_TailLampSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.TailLampDef), 1); break;     // round 1433
+                case "Fish_Pit_Escapologist": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.InkDef), 1); break;       // round 1460
                 case "Fish_Pit_BarsEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.EelBarDef), 1); break;          // round 1459
                 case "Fish_Pit_NightMail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.BagDef), 1); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.SeasonDef), 1); break;
                 case "Fish_Pit_SeaElephant": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.BroomDef), 1); break;

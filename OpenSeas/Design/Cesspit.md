@@ -699,7 +699,7 @@ What it means for the build:
 - ~~A colonist who uses the broom every day for a week takes to talking to it, and calls it Jumbo.~~ Done in round 1373.
 - ~~The escapologist shuts a diver in a cage for a joke: they have to work the lock from inside, which takes twice as long.~~ Done in round 1394.
 - ~~Bars eels laid along a cage at home make it look barred: a prisoner's cell with eel bars nobody can saw.~~ Done in round 1459.
-- An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.
+- ~~An escapologist's ink, which when spilled lets a colonist slip out of a restraint once.~~ Done in round 1460.
 - ~~The key tagged THE MAN-EATER: using it on the man-eater's own cage while the tiger shark is out shuts it back in.~~ Done in round 1404.
 - The keeper's keys at home open any locked door at once in an emergency (a lockpick for prison breaks, or to rescue someone).
 - ~~A keeper's ledger in the keys' cage: what was in each cage, which tells the colony which boards were lies.~~ Done in round 1409.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1460 (12 Dec), the escapologist's ink
+An escapologist octopus butchered now gives its ink (OS_PitEscapeInk, new art: a dark round inkwell with a tiny octopus holding an open padlock on the label). A colonist with a bottle in their pack who is picked up by an enemy (kidnapped, carried off) spills it and slips out of their hands: the carry fails, the enemy is stunned three seconds, a message, and the bottle is used up. A Harmony prefix on Pawn_CarryTracker.TryStartCarry.
+Files: Source/PitMenagerie.cs (Carry_Pre, PatchBars), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitEscapeInk), Source/AudioGen/cloud/CesspitArt.py (escapeink), Textures/OpenSeas/Cesspit/PitEscapeInk.png.
 
 ### Round 1459 (12 Dec), eel bars
 A bars eel butchered now dries stiff as iron into an eel bar (OS_PitEelBar, stacks to ten, new art: a long dark ringed bar with one pale eye at the top). Four or more of them set down in a prisoner's room at home bar it the way the menagerie's cages were barred: a prisoner there is three times slower to start a prison break (a Harmony postfix on the break's mean time; the breakdown line reads "Eel bars: x3").
