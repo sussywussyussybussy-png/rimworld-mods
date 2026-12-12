@@ -323,6 +323,33 @@ namespace OpenSeas
                 Put(p, F("LedgerDesk"), office.CenterCell.x, office.maxZ - 2); Put(p, F("Gasolier"), office.CenterCell.x, office.CenterCell.z);
                 for (int x = office.minX + 2; x <= office.maxX - 2; x++) Most(p, names, x, office.minZ + 1, 0.8f);
             }
+            // (round 102) the harbour the yard stands at the top of: a stone quay along the yard's open south side, posts for
+            // bollards along it, and below it the harbour going down into the dark, the slips running on into it and the
+            // yard's boats moored off the quay; round the other three sides the harbour town
+            int qz = yard.minZ - 1;
+            if (qz - 1 >= 12)
+            {
+                TerrainDef deep = G_T("OS_PitAbyss", p.lo);
+                Func<int, bool> onSlip = delegate(int x) { foreach (int s in slipX) if (s + 4 < yard.maxX && Mathf.Abs(x - s) <= 4) return true; return false; };
+                for (int x = 1; x < p.W - 1; x++)
+                {
+                    if (onSlip(x)) continue;
+                    for (int z = 1; z <= qz; z++)
+                    {
+                        IntVec3 c = new IntVec3(x, 0, z);
+                        if (!c.InBounds(p.map) || p.Middle(c)) continue;
+                        if (z >= qz - 2) { if (Free(p, c)) p.Floor(c, p.hi); }                      // the quay's stones
+                        else if (Free(p, c)) p.Floor(c, deep);                                     // the harbour
+                    }
+                    if (x % 9 == 4 && Free(p, new IntVec3(x, 0, qz - 1))) Post(p, new IntVec3(x, 0, qz - 1));   // a bollard
+                }
+                for (int x = yard.minX + 6; x + 2 < yard.maxX - 4; x += 7)
+                {
+                    if (onSlip(x) || onSlip(x + 1) || onSlip(x + 2)) continue;
+                    if (Chance(0.6f)) PutBig(p, F("SunkDinghy"), new IntVec3(x, 0, qz - 7));        // moored off the quay
+                }
+            }
+            T_Around(p, new List<CellRect> { yard, Span(1, 1, p.W - 2, Mathf.Max(1, yard.minZ - 1)) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
