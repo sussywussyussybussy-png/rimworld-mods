@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 // LIFE IN THE LAYERS, round 2: the places stir. Every 30 ticks, on the cesspit's layers, for what is on screen only:
 //
@@ -36,6 +37,8 @@ using Verse;
 //    camera flashes in the studio, and a lit train running across the station.
 //  - Rounds 88-90: the town hall's bell rings the hour, lit windows by night in the city, a chandelier in the hall, a
 //    ripple of light across the curtains.
+//  - Round 1655: when the clockwork snail stops (PitTricks), every diving bell on the field rings at once: a ring of
+//    light from each, a few heard knocking (Peal).
 //
 // What a thing does is read from its name (Kind). Purely to look at: nothing is changed. Not tested in the game. C# 5.
 
@@ -101,6 +104,21 @@ namespace OpenSeas
         int listedAt = -99999;
 
         public PitStir(Map map) : base(map) { }
+
+        // round 1655: every bell on the field rings at once, a moment apart, when the clockwork snail stops
+        public const string Bell = "OS_PitFeature_DivingBell";
+        public void Peal()
+        {
+            int now = Find.TickManager.TicksGame;
+            var bells = new List<Thing>();
+            List<Thing> all = map.listerThings.AllThings;
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].def.defName == Bell) bells.Add(all[i]);
+            for (int i = 0; i < bells.Count && i < 40; i++) rings.Add(new KeyValuePair<Vector3, int>(bells[i].DrawPos, now + Rand.Range(0, 4) * 30));
+            if (Find.CurrentMap != map || bells.Count == 0) return;
+            SoundDef clap = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_BellClap");
+            if (clap == null) return;
+            for (int k = 0; k < 3; k++) clap.PlayOneShot(new TargetInfo(bells.RandomElement().Position, map));
+        }
 
         static Stir Kind(string defName)
         {
@@ -256,6 +274,7 @@ namespace OpenSeas
             }
             for (int r = rings.Count - 1; r >= 0; r--)
             {
+                if (now < rings[r].Value) continue;          // round 1655: a bell of the peal that has not rung yet
                 float rad = (now - rings[r].Value) / 30f * 1.4f + 0.8f;
                 if (rad > 9f) { rings.RemoveAt(r); continue; }
                 int dots = Mathf.Clamp((int)(rad * 3f), 6, 24);
