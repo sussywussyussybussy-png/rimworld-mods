@@ -2237,3 +2237,91 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 517: read sooner (phase 2, parallel batch 8)
 - Design round 1640. A host at their post reads a late booked party's held seat the sooner the more socially able they are: at once for the very best, a quarter of the hour in for the good, half the hour in as before for the rest..
 - Files: Source/SushiBar.cs (PartyRead, ReadAfter, ReadParty) Compiled clean.
+
+## 2026-12-12, round 518: a pie fit for a king (phase 2, parallel batch 9)
+- Design round 1629. A pitch lamprey now drops dead at the diver's feet when it lets go out of the water, as it already did when cut off.
+- Files: Source/PitLamprey.cs, Defs (Pending_BiteFish), Source/AudioGen/cloud/PitArt_BiteFish.py, Textures/OpenSeas/Cesspit/PitLampreyPie.png Compiled clean.
+
+## 2026-12-12, round 519: the scar and the story (phase 2, parallel batch 9)
+- Design round 1630. A colonist with a cookiecutter scar now and then shows it off in conversation off the cesspit's layers (OS_PitCookieScarStory, InteractionWorker_PitCookieScar, a rare interaction with three log lines and a random manner, "with the shark a little bigger than last time").
+- Files: Source/PitCookiecutter.cs, Defs (Pending_BiteFish), Source/AudioGen/cloud/PitArt_BiteFish.py, Textures/OpenSeas/Cesspit/PitCookieScarStory.png Compiled clean.
+
+## 2026-12-12, round 520: the wish book (phase 2, parallel batch 9)
+- Design round 1631. Every wish made below is now written down as it is made (comet flying fish, meteor arrow worm and shower, the colony's blank coin, a stranger's coin thrown back).
+- Files: Source/PitWishes.cs, Source/PitLog.cs, Source/PitStars.cs, Source/PitPlanetarium.cs, Defs (Pending_FeastWonder), Source/AudioGen/cloud/PitArt_FeastWonder.py, Textures/OpenSeas/Cesspit/PitWishBook.png Compiled clean.
+
+## 2026-12-12, round 521: rare dishes named, and the tanuki's wish (phase 2, parallel batch 9)
+- Design round 1632. Fix: eating a dish of the wishing tanuki went through the butchering code and said the eater had "cut up the wishing tanuki"; now it is a wish between mouthfuls, an inspiration if one is free, written in the wish book so it may come true later.
+- Files: Source/PitFeast.cs, Source/PitLog.cs, Defs (Cesspit.xml OS_PitFeast_Rare) Compiled clean.
+
+## 2026-12-12, round 522: the deep's sounds mean something (phase 2, parallel batch 9)
+- Design round 1633. While the colony has divers on a layer, about one look in twelve picks one of four deep sounds beside a random diver, never the same kind twice running, each now its own SoundDef (OS_Pit_DeepCreak, DeepGroan, DeepDrift, DeepCrackle).
+- Files: Source/PitDeepSounds.cs, Defs (Pending_MusicSounds) Compiled clean.
+
+## 2026-12-12, round 523: the music hears the hunt (phase 2, parallel batch 9)
+- Design round 1634. While any wild creature on the layer in view is hunting, the soundtrack turns to a hunting version of the current piece (phrygian, faster, a low two-thump heartbeat, a trembling pad and a hard low bell figure), rendered ahead so it is ready, staying 20 seconds after the last hunter is dead, down or calm, and fading in quickly.
+- Files: Source/PitMusic.cs, Source/PitWhaleSong.cs Compiled clean.
+
+## 2026-12-12, round 524: something on the bait line (phase 2, parallel batch 9)
+- Design round 1635. A thrown bait line that has lain half an hour with nothing hunting near, while its thrower is still on the layer and on their feet, draws small wild non-hunting creatures to the meat.
+- Files: Source/PitBait.cs, Defs (Pending_BaitLure, Cesspit.xml OS_PitBaitLine description) Compiled clean.
+
+## 2026-12-12, round 525: flares keep the hunters out (phase 2, parallel batch 9)
+- Design round 1636. While a flare burns, a small hunter that comes into its light already hunting breaks off, startled, and runs from it.
+- Files: Source/PitFlares.cs, Source/PitLure.cs, Source/PitDiverLamp.cs Compiled clean.
+
+## 2026-12-12, round 526: lightning in the shallows (phase 2, parallel batch 9)
+- Design round 1637. In a thunderstorm on the cesspit's own sea, now and then (at most once in 1500 ticks) the game's own lightning strikes open crystal water near the fish, never within 5 cells of anyone, and the shallows round it light up green from underneath.
+- Files: Source/PitShallowsStorm.cs, Source/PitHunt.cs, Defs (Pending_Shallows2) Compiled clean.
+
+## 2026-12-12, round 527: fish thrown up on the sand, and put back (phase 2, parallel batch 9)
+- Design round 1638. On a windy day on the cesspit's own sea (more often in a thunderstorm) a wave now and then throws one of the five shallows fish onto the dry sand, flapping, with a message; at most two at once, and after a while it dies and can be butchered.
+- Files: Source/PitStranded.cs, Source/PitHunt.cs, Source/Main.cs, Defs (Pending_Shallows2), Source/AudioGen/cloud/PitArt_Shallows2.py, Textures/OpenSeas/Cesspit/PitPutBack.png Compiled clean.
+
+## 2026-12-12, round 528: the megalodon's tooth by the butcher's block (phase 2, parallel batch 9)
+- Design round 1641. A megalodon tooth set down in the same indoor room as a butcher's table or spot, or within four cells of one, is picked up for the joints: whoever butchers at that bench works a fifth quicker (StatPart_PitMegalodonTooth on butchery speed, named in the stat's explanation).
+- Files: Source/PitMegalodonTooth.cs, Source/Cooking.cs, Source/PitKeepsakes.cs, Defs (Cesspit.xml OS_PitMegalodonTooth) Compiled clean.
+
+## 2026-12-12, round 529: the fish in the glass finishes its turn (phase 2, parallel batch 9)
+- Design round 1642. A fish in glass kept indoors, with a colonist awake in its room, may now and then be seen to finish its turn by the colonist nearest it: they get OS_PitThought_GlassFishTurned (+4, 2 days), and a message says nobody else saw it move.
+- Files: Source/PitGlassFishTurn.cs, Defs (Cesspit.xml OS_PitGlassFish, Pending_HomeKeepsakes2), Source/AudioGen/cloud/PitArt_HomeKeepsakes2.py, Textures/OpenSeas/Cesspit/PitGlassFishTurned.png Compiled clean.
+
+## 2026-12-12, round 530: cake for the dishwasher (phase 2, parallel batch 9)
+- Design round 1643. When the night's closing up is still to come, leftover cake slices are kept on the counter ("Cake kept by for whoever closes up").
+- Files: Source/SushiBar.cs, Defs (Pending_SushiBar11) Compiled clean.
+
+## 2026-12-12, round 531: the old plate goes cheap (phase 2, parallel batch 9)
+- Design round 1644. An old plate held back from the critic or a magnate is now marked down ("Marked down").
+- Files: Source/SushiBar.cs Compiled clean.
+
+## 2026-12-12, round 532: what the kraken's arms leave (phase 2, parallel batch 9)
+- Design round 1647. A diver a great tentacle grabs and lets go keeps "held by the garden" (OS_PitThought_TentacleHeld, -2, 1 day).
+- Files: Source/PitKrakenArms.cs, Defs (Pending_KrakenTun), Source/AudioGen/cloud/PitArt_KrakenTun.py, Textures/OpenSeas/Cesspit/PitSuckerRing.png Compiled clean.
+
+## 2026-12-12, round 533: the dust bear's husk (phase 2, parallel batch 9)
+- Design round 1648. A dried-up dust bear now gives warning a quarter of an hour before it wakes: a puff of dust, "a leg twitches", and a message once per bear, so there is still time to butcher it.
+- Files: Source/PitTun.cs, Defs (Pending_KrakenTun), Source/AudioGen/cloud/PitArt_KrakenTun.py, Textures/OpenSeas/Cesspit/PitDustBearHusk.png Compiled clean.
+
+## 2026-12-12, round 534: sulphur crystals from the chimneys (phase 2, parallel batch 9)
+- Design round 1649. Each sulphur chimney now has a "Break off the crystals" button until someone has tried it.
+- Files: Source/PitSulphur.cs, Defs (Cesspit.xml OS_PitFeature_SulphurChimney, Pending_BrineSulphur), Source/AudioGen/cloud/PitArt_BrineSulphur.py, Textures/OpenSeas/Cesspit/PitSulphurCrystals.png Compiled clean.
+
+## 2026-12-12, round 535: the brinicle's finger (phase 2, parallel batch 9)
+- Design round 1650. On the brinicle field, about twice a day a brinicle near a diver reaches the floor: a message, and a finger of ice creeps out from its foot in one of eight directions, a cell at a time for five to eight cells, stopping at rock, with frost puffing up ("crackle").
+- Files: Source/PitBrinicle.cs, Source/PitBrine.cs Compiled clean.
+
+## 2026-12-12, round 536: the beat carries the water pennies and the doves (phase 2, parallel batch 9)
+- Design round 1651. On the beating heart, on the same beat the pulse fleas leap, every water penny now tumbles two or three cells on round the middle of the layer, all clockwise at a jog, so by day the floor runs with red rivers; pennies fleeing, frenzied or clamped flat after a hit stay put.
+- Files: Source/PitPulse.cs, Defs (Pending_CrownBends) Compiled clean.
+
+## 2026-12-12, round 537: a mouthful of the hole's bubbles (phase 2, parallel batch 9)
+- Design round 1652. When the hole breathes out, each colonist it catches within six cells who does not breathe water gets a little air back (PitBreath.AirBack), with one message naming them all and "a mouthful of air" over the first.
+- Files: Source/PitBreath.cs Compiled clean.
+
+## 2026-12-12, round 538: cold day, hot plates (phase 2, parallel batch 9)
+- Design round 1653. On a freezing day a diner who wants raw fish is given a stew, hotpot or grilled plate if the bar has one, and a diner who eats anything takes a hot plate while one lasts.
+- Files: Source/SushiBar.cs Compiled clean.
+
+## 2026-12-12, round 539: a longer bench, a longer queue (phase 2, parallel batch 9)
+- Design round 1654. With two waiting benches within six cells of a bar, its queue holds six instead of four: the first three wait at the nearer bench and the rest at the other, with bench tea poured wherever each waits (with numbered tickets on, only the first two sit, as before).
+- Files: Source/SushiBar.cs, Source/BarProgress.cs, Source/BarTables.cs Compiled clean.

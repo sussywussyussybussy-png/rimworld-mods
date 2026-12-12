@@ -796,7 +796,7 @@ What it means for the build:
 - ~~Wishing on a meteor eel as it shoots across: a diver who sees one makes a wish (a small random good thing at home)~~ Done in round 761.
 - A star chart of the sky that never was, drawn at home from the constellations seen, a wall hanging that grows more beautiful with each one
 - ~~The crater whale alive: while it hangs under the dome, the layer is lit as if by a full moon, and the blackout shark will not come~~ Done in round 764.
-- A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true
+- ~~A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true~~ Done in round 1631.
 - ~~A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish~~ Done in round 1477.
 - The projector octopus inking a new constellation on the dome if a diver stands with it long enough, named after that diver
 - ~~A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen~~ Done in round 1471.
@@ -4550,6 +4550,94 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1654 (12 Dec), a longer bench, a longer queue
+With two waiting benches within six cells of a bar, its queue holds six instead of four: the first three wait at the nearer bench and the rest at the other, with bench tea poured wherever each waits (with numbered tickets on, only the first two sit, as before). The wait the host tells someone joining the line now matches the bar's info line, which reads "Queue: N of M waiting for a seat, on two benches".
+Files: Source/SushiBar.cs, Source/BarProgress.cs, Source/BarTables.cs
+
+### Round 1653 (12 Dec), cold day, hot plates
+On a freezing day a diner who wants raw fish is given a stew, hotpot or grilled plate if the bar has one, and a diner who eats anything takes a hot plate while one lasts. A raw plate that still goes out costs a quarter star unless something warm went with it (the soup course, hot tea, the tea ceremony or warmed sake), and the review says "a cold plate on a freezing day with nothing warm to go with it". Banquets, asked-for dishes, sets and flights are left out. Once each open day "A day for the hotpot" shows over the bar, and the info line counts the plates marked down. ErrorOnce 81238040.
+Files: Source/SushiBar.cs
+
+### Round 1652 (12 Dec), a mouthful of the hole's bubbles
+When the hole breathes out, each colonist it catches within six cells who does not breathe water gets a little air back (PitBreath.AirBack), with one message naming them all and "a mouthful of air" over the first. Fixes: the push no longer moves anyone through a wall (the landing cell must be in sight of where they stood) or out of a bed, and the per-map timer list is now cleared before the next breath time is set, not after, so breaths are no longer delayed. ErrorOnce 81238032.
+Files: Source/PitBreath.cs
+
+### Round 1651 (12 Dec), the beat carries the water pennies and the doves
+On the beating heart, on the same beat the pulse fleas leap, every water penny now tumbles two or three cells on round the middle of the layer, all clockwise at a jog, so by day the floor runs with red rivers; pennies fleeing, frenzied or clamped flat after a hit stay put. At night each bleeding-heart dove coos on a quarter of the beats, and an awake colonist within six cells who sees it gets "doves cooing on the beat" (OS_PitThought_HeartDoves, +2, a quarter day), a softer note against "the floor beats". Fix: DepthOf was called before the null check on the map. ErrorOnce 81238030-81238031.
+Files: Source/PitPulse.cs, Defs (Pending_CrownBends)
+
+### Round 1650 (12 Dec), the brinicle's finger
+On the brinicle field, about twice a day a brinicle near a diver reaches the floor: a message, and a finger of ice creeps out from its foot in one of eight directions, a cell at a time for five to eight cells, stopping at rock, with frost puffing up ("crackle"). Whatever stands on or beside the cell it reaches is frozen where it stands: a diver briefly, with a touch of cold ("frozen!"), a small creature for longer ("frozen in"), anything bigger, hunters included, for a moment. Fix: a thing carried out of the brine and brought back was un-rotted to its first rot; now it is held at the rot it has when it comes back. ErrorOnce 81238021.
+Files: Source/PitBrinicle.cs, Source/PitBrine.cs
+
+### Round 1649 (12 Dec), sulphur crystals from the chimneys
+Each sulphur chimney now has a "Break off the crystals" button until someone has tried it. The nearest colonist who can reach it works at its crust with a knife (OS_PitBreakSulphur, CompPitSulphurChimney). One time in five the chimney belches in their face, a sour cloud and a little toxic buildup, and the crystals go to dust; otherwise one time in two they get a fist of needle crystals to bring home (OS_PitSulphurCrystals); the rest of the time the crust only crumbles. Each chimney is tried once. Art: PitSulphurCrystals.png. ErrorOnce 81238020.
+Files: Source/PitSulphur.cs, Defs (Cesspit.xml OS_PitFeature_SulphurChimney, Pending_BrineSulphur), Source/AudioGen/cloud/PitArt_BrineSulphur.py, Textures/OpenSeas/Cesspit/PitSulphurCrystals.png
+
+### Round 1648 (12 Dec), the dust bear's husk
+A dried-up dust bear now gives warning a quarter of an hour before it wakes: a puff of dust, "a leg twitches", and a message once per bear, so there is still time to butcher it. Left to wake, it climbs out of its dried skin and leaves it where it lay (OS_PitDustBearHusk, a light sellable curio), and colonists within 12 cells who see it get "saw the dust bear get up" (OS_PitThought_DustBearUp, +3, 1 day). Fix: the tun's memory resets with the game, so a new bear sharing an old id dries again. Art: PitDustBearHusk.png. ErrorOnce 81238011-81238012.
+Files: Source/PitTun.cs, Defs (Pending_KrakenTun), Source/AudioGen/cloud/PitArt_KrakenTun.py, Textures/OpenSeas/Cesspit/PitDustBearHusk.png
+
+### Round 1647 (12 Dec), what the kraken's arms leave
+A diver a great tentacle grabs and lets go keeps "held by the garden" (OS_PitThought_TentacleHeld, -2, 1 day). One grab in three, a horn ring from a sucker comes away on their sleeve into their pack (OS_PitSuckerRing, a sellable curio). Fixes: the "garden has begun to move" message now comes each time the kraken arrives, not once per layer map; the arms' memory resets with the game, so a tentacle no longer stays still for good after a load. Art: PitSuckerRing.png. ErrorOnce 81238010.
+Files: Source/PitKrakenArms.cs, Defs (Pending_KrakenTun), Source/AudioGen/cloud/PitArt_KrakenTun.py, Textures/OpenSeas/Cesspit/PitSuckerRing.png
+
+### Round 1644 (12 Dec), the old plate goes cheap
+An old plate held back from the critic or a magnate is now marked down ("Marked down"). The next pauper whose taste it suits always takes it, an ordinary diner one time in two, after any plate already chosen for them; they pay a third less and the review says "an older plate at a third off, and none the worse for it". The bar's inspect text and the ledger count the plates sold this way. ErrorOnce 81237991-81237993.
+Files: Source/SushiBar.cs
+
+### Round 1643 (12 Dec), cake for the dishwasher
+When the night's closing up is still to come, leftover cake slices are kept on the counter ("Cake kept by for whoever closes up"). Whoever does the wiping down eats first and gets "the washing-up slice" (OS_DishwasherSlice, +4, 1 day); the host and then the apprentice get any left, and the message names who closed up. If nobody closes up within ten hours, or the bar opens again first, the slices go out the old way. ErrorOnce 81237990.
+Files: Source/SushiBar.cs, Defs (Pending_SushiBar11)
+
+### Round 1642 (12 Dec), the fish in the glass finishes its turn
+A fish in glass kept indoors, with a colonist awake in its room, may now and then be seen to finish its turn by the colonist nearest it: they get OS_PitThought_GlassFishTurned (+4, 2 days), and a message says nobody else saw it move. Once per fish; afterwards it is drawn facing the other way, its label reads "(turned)" and its inspect line names who saw it. Only one fish of a stack turns, and turned and unturned fish do not stack. Art: PitGlassFishTurned.png. ErrorOnce 81237982.
+Files: Source/PitGlassFishTurn.cs, Defs (Cesspit.xml OS_PitGlassFish, Pending_HomeKeepsakes2), Source/AudioGen/cloud/PitArt_HomeKeepsakes2.py, Textures/OpenSeas/Cesspit/PitGlassFishTurned.png
+
+### Round 1641 (12 Dec), the megalodon's tooth by the butcher's block
+A megalodon tooth set down in the same indoor room as a butcher's table or spot, or within four cells of one, is picked up for the joints: whoever butchers at that bench works a fifth quicker (StatPart_PitMegalodonTooth on butchery speed, named in the stat's explanation). One tooth or ten gives the same. The tooth's inspect line says whether it is by a block. ErrorOnce 81237980-81237981.
+Files: Source/PitMegalodonTooth.cs, Source/Cooking.cs, Source/PitKeepsakes.cs, Defs (Cesspit.xml OS_PitMegalodonTooth)
+
+### Round 1638 (12 Dec), fish thrown up on the sand, and put back
+On a windy day on the cesspit's own sea (more often in a thunderstorm) a wave now and then throws one of the five shallows fish onto the dry sand, flapping, with a message; at most two at once, and after a while it dies and can be butchered. A stranded fish has a "Put it back" button: a colonist scoops it up and puts it in the nearest wadeable crystal water (OS_PitPutBack) and gets "put a fish back" (OS_PitThought_PutFishBack, +3), with a line for each fish (the bubble carp blows a bubble at them: "That is gratitude, from a carp"). Art: PitPutBack.png. ErrorOnce 81237961-81237963.
+Files: Source/PitStranded.cs, Source/PitHunt.cs, Source/Main.cs, Defs (Pending_Shallows2), Source/AudioGen/cloud/PitArt_Shallows2.py, Textures/OpenSeas/Cesspit/PitPutBack.png
+
+### Round 1637 (12 Dec), lightning in the shallows
+In a thunderstorm on the cesspit's own sea, now and then (at most once in 1500 ticks) the game's own lightning strikes open crystal water near the fish, never within 5 cells of anyone, and the shallows round it light up green from underneath. Wild fish close by are mostly killed and float belly up for someone to wade out and fetch; those further off are stunned. Anyone standing in the crystal water in range is stunned briefly, and a colonist gets "lightning struck the water I was in" (OS_PitThought_LightningInTheWater, -4); awake colonists who see it get "lightning in the shallows" (OS_PitThought_LightningShallows, +3, once a day). A message counts the dead and stunned fish. ErrorOnce 81237960.
+Files: Source/PitShallowsStorm.cs, Source/PitHunt.cs, Defs (Pending_Shallows2)
+
+### Round 1636 (12 Dec), flares keep the hunters out
+While a flare burns, a small hunter that comes into its light already hunting breaks off, startled, and runs from it. In a flare's red light a lure is only a little lamp (PitFlares.InLight): the deep angler cannot draw a diver standing in it, and a diver who comes up to a lamp-jaw or deep angler in the light sees "*teeth*" and is not bitten; the first time on a layer a message says so. Downed divers are no longer lured or struck. Fix: flares, lures and diver lamps forget their per-map lists when another game is loaded (no phantom flares, no leftover lamp glow, no lamp-jaws counted as already struck). ErrorOnce 81237951.
+Files: Source/PitFlares.cs, Source/PitLure.cs, Source/PitDiverLamp.cs
+
+### Round 1635 (12 Dec), something on the bait line
+A thrown bait line that has lain half an hour with nothing hunting near, while its thrower is still on the layer and on their feet, draws small wild non-hunting creatures to the meat. One that nibbles a while with no hunter about takes the hook and is hauled into the thrower's pack alive, with a message and "landed one on a bait line" (OS_PitThought_BaitLineCatch, +3, 1 day). A hunter that turns up still takes the bait first. Fix: the bait lists now belong to one game, so a reload no longer keeps the old game's bait. ErrorOnce 81237950.
+Files: Source/PitBait.cs, Defs (Pending_BaitLure, Cesspit.xml OS_PitBaitLine description)
+
+### Round 1634 (12 Dec), the music hears the hunt
+While any wild creature on the layer in view is hunting, the soundtrack turns to a hunting version of the current piece (phrygian, faster, a low two-thump heartbeat, a trembling pad and a hard low bell figure), rendered ahead so it is ready, staying 20 seconds after the last hunter is dead, down or calm, and fading in quickly. When the mourning whale sings on the layer in view, the music sinks to a fifth for the song (PitMusic.Duck) and comes back after. The header comment about surface music is corrected.
+Files: Source/PitMusic.cs, Source/PitWhaleSong.cs
+
+### Round 1633 (12 Dec), the deep's sounds mean something
+While the colony has divers on a layer, about one look in twelve picks one of four deep sounds beside a random diver, never the same kind twice running, each now its own SoundDef (OS_Pit_DeepCreak, DeepGroan, DeepDrift, DeepCrackle). The rock settles: rubble and dust come down nearby, and one time in four a stone hits the diver. Something calls far down: every diver gets a thought, "only a whale, a long way off" if the Pit Log has the mourning whale (OS_PitThought_DeepCallWhale, +1) or "something called, far down" (OS_PitThought_DeepCall, -2). Bubbles go past: divers within 3 cells get a little breath back. The snapping shrimp crackle: small wild creatures within 8 cells are stunned briefly. The sound is heard only on screen; the effect happens either way. ErrorOnce 81237940.
+Files: Source/PitDeepSounds.cs, Defs (Pending_MusicSounds)
+
+### Round 1632 (12 Dec), rare dishes named, and the tanuki's wish
+Fix: eating a dish of the wishing tanuki went through the butchering code and said the eater had "cut up the wishing tanuki"; now it is a wish between mouthfuls, an inspiration if one is free, written in the wish book so it may come true later. The rare dish thought (OS_PitFeast_Rare) now names the creature ("Ate the honeymoon whale", Thought_PitRareDish), a new one replacing the last. The first colonist ever to eat each rare is recorded (PitLog.rareEaten) with a message; guests at the bar do not count. ErrorOnce 81237932.
+Files: Source/PitFeast.cs, Source/PitLog.cs, Defs (Cesspit.xml OS_PitFeast_Rare)
+
+### Round 1631 (12 Dec), the wish book
+Every wish made below is now written down as it is made (comet flying fish, meteor arrow worm and shower, the colony's blank coin, a stranger's coin thrown back). The first well bucket a diver waits by on the wishing floor lets down the wish book itself (OS_PitWishBook, oilcloth tied with string), already written up to the day in a hand nobody in the colony has; if it is destroyed the well may send another. While the book is at home, each wish that did not come true gets one more chance 20 to 40 days later and comes true then one time in two: comet and coin wishes do what they asked, an unspoken wish gives an inspiration or what the colony needs most, with a letter "A wish in the book" and OS_PitThought_WishBookTrue (+5, 3 days). A "Read the wish book" button lists every wish with date, place and outcome. Art: PitWishBook.png. ErrorOnce 81237930-81237931.
+Files: Source/PitWishes.cs, Source/PitLog.cs, Source/PitStars.cs, Source/PitPlanetarium.cs, Defs (Pending_FeastWonder), Source/AudioGen/cloud/PitArt_FeastWonder.py, Textures/OpenSeas/Cesspit/PitWishBook.png
+
+### Round 1630 (12 Dec), the scar and the story
+A colonist with a cookiecutter scar now and then shows it off in conversation off the cesspit's layers (OS_PitCookieScarStory, InteractionWorker_PitCookieScar, a rare interaction with three log lines and a random manner, "with the shark a little bigger than last time"). The listener likes the teller a little more (OS_PitThought_CookieScarHeard, +5 opinion, 10 days, once per teller); the teller enjoys it (OS_PitThought_CookieScarTold, +2, 1 day, a little Social). A listener with a scar of their own compares, and both get the mood thought. Art: PitCookieScarStory.png. ErrorOnce 81237922.
+Files: Source/PitCookiecutter.cs, Defs (Pending_BiteFish), Source/AudioGen/cloud/PitArt_BiteFish.py, Textures/OpenSeas/Cesspit/PitCookieScarStory.png
+
+### Round 1629 (12 Dec), a pie fit for a king
+A pitch lamprey now drops dead at the diver's feet when it lets go out of the water, as it already did when cut off. At a fueled or electric stove it bakes with ten vegetables into a lamprey pie (OS_PitCook_LampreyPie, OS_PitLampreyPie), a fine meal that rots after four days. Eating one gives "a pie fit for a king" (OS_PitThought_LampreyPie, +4, 3 days); eating a second while that thought lasts is a surfeit of lampreys (IngestionOutcomeDoer_PitLampreyPie): food poisoning, and "A king died of exactly this once." Art: PitLampreyPie.png. ErrorOnce 81237920-81237921.
+Files: Source/PitLamprey.cs, Defs (Pending_BiteFish), Source/AudioGen/cloud/PitArt_BiteFish.py, Textures/OpenSeas/Cesspit/PitLampreyPie.png
 
 ### Round 1640 (12 Dec), read sooner
 A host at their post reads a late booked party's held seat the sooner the more socially able they are: at once for the very best, a quarter of the hour in for the good, half the hour in as before for the rest.

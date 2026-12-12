@@ -5958,7 +5958,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 114. **An empty tank says so.** A tank by a bar with no fish in it for a day gets a line in the bar's text and takes nothing from prices, but a diner who looks at it gives no half star for the tank either.
 115. **A splash for the food.** At the moment the tank is fed a small splash and a soft plop are heard at the tank, and the trimmings are seen for a second on the water before the fish take them.
 116. **Shy of the glass.** When a colonist or diner stands right against a tank, the fish drawn in it keep to the far side until they have gone.
-117. **The old plate goes cheap.** A dish held back from the critic or a magnate is marked down: the next pauper or ordinary diner to take it pays a third less and does not mind its age.
+117. ~~**The old plate goes cheap.**~~ Done in round 1644. A dish held back from the critic or a magnate is marked down: the next pauper or ordinary diner to take it pays a third less and does not mind its age.
 118. ~~**Oldest first for the house.**~~ Done in round 1560. The staff meal and the host's plate before service take the oldest dish in the ring first, so the fresh ones are left for the diners.
 119. **Off the boat on the slate.** While a dish straight off the boat stands in the stock, the slate says "landed this hour" under the specimen of the day, and one more walk-in comes for it.
 120. **The fisher is thanked.** When a plate straight off the boat earns five stars, the review names the colonist who landed the fish as well as the cook, and the fisher is pleased for a day.
@@ -5972,7 +5972,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 128. **Ice on the slate.** On a hot day with ice at the bar the slate says "sake over ice today", and one walk-in in five who would have passed comes in for it.
 129. **What the sides cost.** The ledger's house section adds up what the extras handed out this season were worth at market price, beside what they earned in tips.
 130. **Sides for the right purse.** Each extra on the switchboard can be set to "everyone", "wealthy and up" or "off", so paupers are not given the ambergris nor magnates left without the shaved ice.
-131. **Cold day, hot plates.** Under freezing the other way round: diners ask for stew, hotpot and anything off the grill, and a raw plate with nothing warm to go with it loses a quarter star.
+131. ~~**Cold day, hot plates.**~~ Done in round 1653. Under freezing the other way round: diners ask for stew, hotpot and anything off the grill, and a raw plate with nothing warm to go with it loses a quarter star.
 132. **The heat on standing orders.** On a day over 30C the morning's standing orders leave out stews and grilled dishes and order that many more raw plates instead.
 133. **Alive, please.** A tick beside "Send for what is short": the marked fish are only scooped alive, never shot, so they go to the tank and not the larder.
 134. **The shoal called in.** When the board's alert is on and a shoal of a fish on the "to dive for" list comes up, the letter says so and offers the mark in one click.
@@ -5995,7 +5995,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 151. **Chalk your own.** A button on the menu stand to chalk a special by hand: any dish on the menu, for the day, in place of the house dish; it sells as the special does and the count is kept.
 152. **Rubbed out.** When the last plate of a chalked special is sold, the host rubs it off the stand: a note over the stand, and no diner is led to ask for what is gone.
 153. **Come back at eight.** One who is told the wait and goes is given a time: they are first in the queue if they come again that evening after the hour named, and the bar keeps the promise or loses a point.
-154. **A longer bench, a longer queue.** With two benches by the bar the queue may be six long instead of four, and the wait told at the door is the true one for the fifth and sixth.
+154. ~~**A longer bench, a longer queue.**~~ Done in round 1654. With two benches by the bar the queue may be six long instead of four, and the wait told at the door is the true one for the fifth and sixth.
 155. ~~**Signs the book while waiting.**~~ Done in round 1568. A ticket holder who goes to look at the guest book leaves a line in it about the wait, kind or not by how long it has been.
 156. **Points from the queue.** A ticket holder looking at the tank picks their fish there and then: when they sit, it is already pointed at and, if the bar cooks to order, already ordered.
 157. **Something from the old place.** When the house moves, one thing is carried over by hand at the reopening: the host hangs the old noren or sets the old bell on the new bar, with a note, and the regulars' line is about that.
@@ -6115,7 +6115,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 217. **Cake on the stand, drawn.** While a pressed cake is shown, the stand draws it under the dome (a second texture), and an empty dome otherwise.
 218. **Stand for the birthday.** With the stand near, a regular's birthday cake is shown the day before: the regular comes for certain on the day, where otherwise they come by chance.
 219. **A slice kept back.** A toggle on the bar: keep the last slice of any cake for the house, so the staff always get one even on a busy night (three slices go out instead of four).
-220. **Cake for the dishwasher.** Whoever did the closing scrub that night gets a leftover slice ahead of the apprentice.
+220. ~~**Cake for the dishwasher.**~~ Done in round 1643. Whoever did the closing scrub that night gets a leftover slice ahead of the apprentice.
 221. **One plate between two.** The couple seated side by side may order a platter between them: one platter from the stock feeds both, each reviews it, and it is paid for once at half as much again.
 222. **Couples of the colony.** Two colonists who are lovers or married and both eat at the bar on the same evening are seated side by side when two neighbouring seats are free, and each gets a small mood lift for it.
 223. **The child grows.** Each year after the first visit the child's portion grows: a half, then three quarters, then a full plate with a review of its own at five years, signed "the couple's eldest".
