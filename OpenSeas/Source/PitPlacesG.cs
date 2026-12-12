@@ -251,6 +251,32 @@ namespace OpenSeas
                 Put(p, trunk, c.x, c.z);
             }
             p.Disc(apse, 5f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+            // (round 166) heaps of wrack the current has piled against the outer arcades, in the side aisles
+            ThingDef wrack = F("WrackHeap");
+            for (int s = -1; s <= 1; s += 2)
+                for (int z = 7; z < (int)apse.z - 5; z++)
+                {
+                    if (Mathf.Abs(z - tz) <= 11 || !Chance(0.07f)) continue;
+                    int run = Rand.RangeInclusive(2, 4);
+                    for (int k = 0; k < run; k++) Put(p, wrack, cx + s * (outer - 1), z + k);
+                    if (Chance(0.4f)) Put(p, wrack, cx + s * (outer - 2), z + run / 2);
+                    z += run + 3;
+                }
+            // (round 166) anchors dragged down into the wild kelp and fouled in it, each in a little clearing of torn bed
+            // (laid before the wild kelp grows round them)
+            ThingDef anchor = F("SnaggedAnchor");
+            List<IntVec3> anchors = new List<IntVec3>();
+            for (int t = 0; t < 120 && anchors.Count < 7 && anchor != null; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 24f).ToIntVec3();
+                if (inside(c) || !G_Room(p, anchor, c, 1)) continue;
+                bool near = false;
+                foreach (IntVec3 o in anchors) if (o.InHorDistOf(c, 25f)) near = true;
+                if (near) continue;
+                p.Disc(p.V(c), 2.2f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q) && Chance(0.7f)) p.Floor(q, p.lo); });
+                Put(p, anchor, c.x, c.z);
+                anchors.Add(c);
+            }
             // the wild kelp outside
             Perlin wild = new Perlin(0.06, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
             for (int z = 5; z < p.H - 5; z += 3)

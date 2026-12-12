@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 166 of the perfect cesspit: the kelp cathedral's own things besides its trunks (PitPlacesG.cs, KelpLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnaggedAnchor</defName>
+    <label>snagged anchor</label>
+    <description>A ship's anchor that dragged down into the kelp one night and fouled there for good: old black iron with a wooden stock across it, one fluke caught fast under the knotted roots of a holdfast, a blade of kelp wound round the stock. Its chain goes up out of sight. Somebody up there cut it loose and sailed on. Taken apart: its iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnaggedAnchor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WrackHeap</defName>
+    <label>heap of wrack</label>
+    <description>A heap of kelp that the storms tore loose up above and the current brought down and piled against the trunks: blades gold and brown in a tangle, the golden floats still sound among them, a crab or two picking it over. It is soft underfoot and smells of iodine. Taken apart: the floats, good to eat, and the rest good fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WrackHeap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
+</Defs>
