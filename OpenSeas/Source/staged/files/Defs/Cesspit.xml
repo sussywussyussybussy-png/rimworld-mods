@@ -5274,12 +5274,14 @@
     </thingCategories>
   </ThingDef>
 
-  <!-- round 739: the drowned lighthouse keeper's telescope (PitLighthouse); not built, only given -->
+  <!-- round 739: the drowned lighthouse keeper's telescope (PitLighthouse); not built, only given. Round 1577: looked
+       through at home at night it shows what is coming (Building_PitKeeperTelescope, OS_LookThroughKeeperTelescope) -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitKeeperTelescope</defName>
     <label>keeper's telescope</label>
     <description>An old brass telescope on a wooden tripod, the eyepiece worn smooth by one eye over a very long time. It was left by the lamp at the bottom of the drowned lighthouse with a card: FOR THE NEW KEEPERS.</description>
-    <thingClass>Building</thingClass>
+    <thingClass>OpenSeas.Building_PitKeeperTelescope</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitKeeperTelescope</texPath>
       <graphicClass>Graphic_Single</graphicClass>
