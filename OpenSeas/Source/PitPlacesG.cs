@@ -222,7 +222,14 @@ namespace OpenSeas
             for (int k = 0; k < 14; k++)
             {
                 Vector3 at = PlaceSpot(p, 10, 20f);
-                if (!inside(at.ToIntVec3())) G_Blob(p, at, Rand.Range(1.4f, 2.6f), 0.3f, delegate(IntVec3 c) { p.Rock(c); });
+                if (!inside(at.ToIntVec3())) G_Blob(p, at, Rand.Range(1.4f, 2.6f), 0.3f, delegate(IntVec3 c)
+                {
+                    // (round 136) the boulder takes the trunk it lands on: a trunk left inside the rock was a pocket the
+                    // joining-up had to cut its way to
+                    Building e = c.GetEdifice(p.map);
+                    if (e != null && e.def == trunk) e.Destroy(DestroyMode.Vanish);
+                    p.Rock(c);
+                });
             }
             G_End(p, 3f);
         }
