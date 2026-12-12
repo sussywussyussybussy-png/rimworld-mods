@@ -124,6 +124,7 @@ namespace OpenSeas
                 Put(p, along % 14 == 7 ? F("CounterBell") : F("Counter"), x, counter);
             }
             for (int x = b.minX + 8; x <= b.maxX - 8; x += 12) Most(p, F("LedgerDesk"), x, counter + 3, 0.85f);
+            for (int x = b.minX + 10; x <= b.maxX - 10; x += 20) Most(p, F("Gasolier"), x, b.minZ + 8, 0.9f);   // over the public side (round 40, lit at night)
             // the stores: a wall behind the clerks with doors through, then three long halls walled apart, their shelves
             // running back from the counter in bays (not across, like a library's), a gangway down the middle of each
             int back = counter + 6, s1 = b.minX + b.Width / 3, s2 = b.maxX - b.Width / 3;
@@ -141,7 +142,7 @@ namespace OpenSeas
                 if (aisle || Mathf.Abs(x - s1) < 2 || Mathf.Abs(x - s2) < 2 || (x - b.minX) % 3 != 0) continue;
                 for (int z = back + 3; z < b.maxZ - 1; z++)
                 {
-                    if ((z - back) % 24 < 3) { if ((z - back) % 24 == 1 && Chance(0.04f)) Put(p, Chance(0.5f) ? stand : heap, x, z); continue; }     // the gangways across
+                    if ((z - back) % 24 < 3) { if ((z - back) % 24 == 1 && Chance(0.1f)) Put(p, Chance(0.3f) ? stand : heap, x, z); continue; }     // the gangways across
                     if (sorting.ExpandedBy(3).Contains(new IntVec3(x, 0, z))) continue;
                     if (Chance(0.97f)) Put(p, shelf, x, z);
                 }
