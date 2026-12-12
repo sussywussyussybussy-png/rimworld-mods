@@ -983,11 +983,11 @@ What it means for the build:
 - - A new stratum at 840.
 - - A new stratum at 840: the drowned photographer's studio. A portrait camera under a black cloth photographs a diver with someone who is not there. A darkroom under a red lamp by night.
 - - Creatures: tripod crab, flashbulb jelly, sepia snail by day; negative squid, darkroom cuttle, shutter shark (hunter) by night; the sepia whale, rare.
-- - The darkroom under the red lamp by night: darkroom cuttles bring up pictures; a photograph left in a tray shows what is happening at home.
+- ~~- The darkroom under the red lamp by night: darkroom cuttles bring up pictures; a photograph left in a tray shows what is happening at home.~~ Done in round 1533.
 - - Flashbulb jellies go off by day: a diver is dazzled, but so is any hunter looking at them.
 - - The negative squid shows a diver as their opposite; the sepia whale makes everything around it old.
 - - A finale at 849: all sixteen portraits, the photographer comes out from under the cloth.
-- - The darkroom by night: a darkroom cuttle over a tray brings up a picture of what is happening at home right now.
+- ~~- The darkroom by night: a darkroom cuttle over a tray brings up a picture of what is happening at home right now.~~ Done in round 1533.
 - - The negative squid shows a diver their opposite; the shutter shark strikes in the flash.
 - - The sepia whale makes everything around it old: a diver near it comes away remembering something.
 - - The negative squid shows a diver their opposite (traits swapped for an hour in a message; a mood).
@@ -1055,7 +1055,7 @@ What it means for the build:
 - A hot towel from the hot-towel whale that ends a hunt. The barber's chair that turns a diver round to face the other way. A shave so close nothing can catch hold. The quiff cuttle teaching a diver to admire themselves. The lather crab. A finale at 889 when every style has been cut, with the striped pole for home.
 - A hot towel from the hot-towel whale that ends a hunt. The barber's chair that turns a diver round to face the other way. The quiff cuttle teaching a diver to admire themselves. The pole jelly. A finale at 889 when every style has been cut, with the striped pole for home.
 - The barber's chair that turns a diver round to face the other way. The quiff cuttle teaching a diver to admire themselves. The pole jelly, which goes up for ever and never gets anywhere. The moustache-wax snail. A finale at 889 when every style has been cut, with the striped pole for home.
-- The barber's chair that turns a diver round to face the other way. The pole jelly, which goes up for ever and never gets anywhere. The moustache-wax snail, which waxes a moustache into points. A second chair for the regulars. A finale at 889 when every style has been cut, with the striped pole for home.
+- The barber's chair that turns a diver round to face the other way. The pole jelly, which goes up for ever and never gets anywhere. The moustache-wax snail, which waxes a moustache into points. A second chair for the regulars. A finale at 889 when every style has been cut, with the striped pole for home. (Round 1532: a second chair for the regulars is built.)
 - The barber's chair that turns a diver round to face the other way. The pole jelly, which goes up for ever and never gets anywhere and takes a hunter with it. A finale at 889 when every style has been cut, with the striped pole for home.
 - The barber's chair that turns a diver round to face the other way, at 888. A finale at 889 when every style has been cut: the last customer's haircut finished at last, and the striped pole for home.
 - The finale at 889, when all 16 styles have been cut: the last customer's haircut finished at last, every hunt over, and the striped pole for home, which turns every morning and smartens up whoever is in the room. Then a new stratum at 890.
@@ -1168,7 +1168,7 @@ What it means for the build:
 - The weather forecast on the proof: tells the colony what weather is coming at home tomorrow, and it is right.
 - The guillotine's blade: a guillotine shark that misses its charge buries its snout in a bale of paper and is stuck there for a while.
 - Cutting room: paper offcuts drifting where the shark has been, which a diver can bring home as notepaper (a small art-skill item).
-- Hold the front page: if a diver is downed on the layer, the presses hold until they are back on their feet, and nothing hunts near them meanwhile.
+- ~~Hold the front page: if a diver is downed on the layer, the presses hold until they are back on their feet, and nothing hunts near them meanwhile.~~ Done in round 1541.
 - Extra! Extra!: a newsboy's ghost runs through the works after the stop press, shouting the headline, and every diver who hears it gets a small mood lift.
 - The crossword: the broadsheet whale's back page is a crossword, and a diver with high Intellectual who solves it gets an inspiration.
 - The racing results: a diver who reads them off the whale and bets on the next colony horse race (or any animal race) wins.
@@ -1231,7 +1231,7 @@ What it means for the build:
 - Redeemed for home: whatever the last pledge was, a thing that belonged to somebody and is going home at last.
 - The unredeemed: a diver who redeems a pledge sometimes hears, very faintly, the shop bell over the door, as if someone has come back for it.
 - The broker's scales: weighing a diver's catch on the counter scales gives its true worth, and the broker shark leaves anyone who knows it.
-- The night bell: a bell-pull by the side door for after-hours pledges; a diver who pulls it at night calls the broker shark away from whoever it is hunting.
+- ~~The night bell: a bell-pull by the side door for after-hours pledges; a diver who pulls it at night calls the broker shark away from whoever it is hunting.~~ Done in round 1538.
 - The pledge book: a page torn from the ledger, carried home, that lists what the colony itself might one day pawn.
 - Pawning: a diver can pawn something at the counter for a handful of drowned coins, and the ticket, redeemed at the next dive, gets it back with a little more.
 - The broker's loupe: a ledger snail's eye that lets a diver see the true price of every creature on the layer.
@@ -1252,7 +1252,7 @@ What it means for the build:
 - Hired shoes: a diver who puts on a pair from the pigeonholes moves quietly on the lanes, and the strike shark cannot hear them coming.
 - Bumpers: the children's lane with its bumpers up; a diver on it cannot be knocked off their feet by anything.
 - The ball rack: a rack of balls a diver can roll down a lane at a hunter, one a dive, for a strike that knocks it flat.
-- The seven-ten split: two tenpin crabs left standing far apart; a diver who walks between them without touching either makes the impossible spare, and is lucky all dive.
+- ~~The seven-ten split: two tenpin crabs left standing far apart; a diver who walks between them without touching either makes the impossible spare, and is lucky all dive.~~ Done in round 1536.
 - Setting up the pins: a diver who stands the crabs back up in a triangle gets them to stay, and they knock down the next hunter that comes.
 - Lost balls: a diver who follows the ball return under the floor finds every ball that ever went missing, and one of them is engraved with a colonist's name.
 - The snack bar: a counter with pickled eggs in a jar that never go off; a diver can take one a dive.
@@ -1277,7 +1277,7 @@ What it means for the build:
 - The night sister's lamp: she carries a light, and a diver who follows her down the ward at a distance is not seen by anything else hunting.
 - Lights out: at a fixed hour of the night every lamp on the hospital layer goes out at once, and for a while everything, hunters and divers alike, sees half as far.
 - A bandaged diver who comes home could show the ribbons to the colony's doctor, and their next tend at home is a little better (a tend-quality bonus for one tend).
-- The hospital's lost-and-found: a box behind the matron's desk of things patients left behind; a diver can return one to a bed and get a thank-you note.
+- ~~The hospital's lost-and-found: a box behind the matron's desk of things patients left behind; a diver can return one to a bed and get a thank-you note.~~ Done in round 1531.
 - The day sister: when the night sister goes off duty something else comes on, a gentler shark or a jelly, which helps hurt divers find a bed.
 - The thermometer snail could read a diver's own temperature at home: a mood thought that they are fit and well if they have no sickness.
 - A visitor could sometimes bring something else instead of fruit: a jigsaw (a recreation item at home), a scarf (apparel), a bunch of daffodils (a vase that brightens a room).
@@ -1300,7 +1300,7 @@ What it means for the build:
 - A barometer crab brought home could fall before a raid: once in a while, a few hours' warning that something is coming.
 - A windsock flown at home: a jelly kept in a tank at home shows the wind, and on a windy day the colonists' moods lift (a fresh-air thought outdoors).
 - The anemometer: when its cups spin fast the current is strong, and divers move faster with it and slower against it for a while.
-- A cloud cuttle could rain: once a dive a small shower falls from it, and divers under it are refreshed (rest) and hunters under it lose the scent.
+- ~~A cloud cuttle could rain: once a dive a small shower falls from it, and divers under it are refreshed (rest) and hunters under it lose the scent.~~ Done in round 1539.
 - The fog horn: at the station's own fog signal, every hunter on the layer turns toward it for a moment, away from the divers.
 - A wireless at home: a drowned wireless brought up could play the shipping forecast at home twice a day, a small mood boost for everyone in its room.
 - Sea areas named after the strata the colony has finished: the forecast could read "Pawnshop, Bowling Green, Ward Nine" once those are closed.
@@ -1348,7 +1348,7 @@ What it means for the build:
 - - The inspection pit: a hunter that skids near the pit falls into it and is stuck there until morning.
 - - Over-tightened: a diver with low Construction lets the crab do too much and is stiff for a while (a little slower) as well as armoured.
 - - The spanner crab's set of spanners, for home: a toolkit that makes repairs at the workbench a little quicker.
-- - A loose wheel: the spanner crab also loosens a nut on the tow-truck shark, which then drags on one side and turns slowly.
+- ~~- A loose wheel: the spanner crab also loosens a nut on the tow-truck shark, which then drags on one side and turns slowly.~~ Done in round 1537.
 - - A spare inner tube for home: a pool float that makes swimming or bathing more fun.
 - - Two inner-tube jellies at once could carry a downed diver between them all the way to the rope.
 - - A puncture: a hunter that bites an inner-tube jelly pops it with a bang loud enough to stun everything nearby.
@@ -1378,7 +1378,7 @@ What it means for the build:
 - - A scrap of the sail jelly's canvas for home: a little sail on the wall that makes a room feel breezy, a small beauty and comfort boost.
 - - A tar pot for home: a diver can tar the colony's boat or a wooden wall so it lasts longer.
 - - Feathered: a hunter stuck in pitch that then swims through a sail jelly comes out covered in canvas threads and cannot see for a moment.
-- - The steam box: a diver who stands in its steam has a stiff joint eased, a little pain relief for a while.
+- ~~- The steam box: a diver who stands in its steam has a stiff joint eased, a little pain relief for a while.~~ Done in round 1534.
 - - Shavings for home: a bag of the adze shark's curls makes good kindling, so a fire lit with it starts at once.
 - - A diver tightened up by a spanner crab or caulked by the caulking crab could turn the adze shark's edge, so it takes nothing.
 - - The adze shark's own adze, at the finale: a tool that makes woodwork at home a little quicker.
@@ -1391,10 +1391,10 @@ What it means for the build:
 - - A carved figurehead for home, as a rarer gift than the finale's: a painted face over the door that makes the colony's visitors feel welcome.
 - - The figurehead whale's wake: for a while after it passes, every boat launched counts twice.
 - - A ship in a bottle: the half-built boat in the shed, at the finale, shrunk into a bottle for a shelf at home.
-- - The steam box: a diver standing in its steam has a stiff joint eased, bent as easily as a plank for a frame.
+- ~~- The steam box: a diver standing in its steam has a stiff joint eased, bent as easily as a plank for a frame.~~ Done in round 1534.
 - - The caulking mallet as a tool for home: a diver who has been caulked behind once repairs doors and walls a little faster.
 - - A leaky hull: a boat launched without the caulking crab's work goes into the log as "sank at the slip", and still counts, with a sadder line.
-- - The steam box: a diver standing in its steam has a stiff joint eased, bent as easily as a plank for a frame.
+- ~~- The steam box: a diver standing in its steam has a stiff joint eased, bent as easily as a plank for a frame.~~ Done in round 1534.
 - - A keel laid at home: a long oak bench, the first thing built in a new room, that makes a room's first night less strange.
 - - The keel eel's straight line as a guide: a diver who follows one walks out of the dark of the boatyard by the shortest way.
 - - The drowned watermill (1030): a sack of grain from the wall, its farmer's name on the tag, ground at last at the millstones.
@@ -1629,7 +1629,7 @@ What it means for the build:
 - - The painted water can: a feature-side find of roses-and-castles ware, one per dive, for the colony's shelves
 - - The tiller cuttle steering the paddle shark away: a diver near one at night is harder for the shark to reach
 - - The lock-keeper's hour could wind the paddles shut, so the paddle shark has no rush to drag anyone into until the next night
-- - A diver dragged under three times in a dive could be washed up at the lock gates, which counts as standing there for a boat
+- ~~- A diver dragged under three times in a dive could be washed up at the lock gates, which counts as standing there for a boat~~ Done in round 1535.
 - - Lock-keepers' lifebuoys on the chamber wall: a second, rarer feature a diver can throw to a dragged colonist to clear the hediff
 - - The finale's gift for home: the lock-keeper's horn, which sounds at nine each morning to start the working day
 - - Each boat let through could leave a small toll coin in the ledger box, a little silver for the colony at the finale
@@ -1642,7 +1642,7 @@ What it means for the build:
 - - The loft's finale gift: a pigeon basket or a racing clock for home, that ticks once a day for whoever is waiting for someone
 - - The peregrine shark stoops from above: a diver standing under a roof or by the loft could be safe from it, the first danger that cares about cover
 - - The cooing eel calls a lost thing home: one item the colony has lost or left behind on an earlier dive turns up at the loft
-- - The basket cuttle could carry a message up to the surface: a letter to home that gives everyone at the colony a small lift
+- ~~- The basket cuttle could carry a message up to the surface: a letter to home that gives everyone at the colony a small lift~~ Done in round 1540.
 - - Pigeon grit for home: a little sack of loft grit that, added to a meal, keeps it from giving anyone food poisoning (check the chemist first)
 - - The grit crab's sorted pile could hold one lost ring from an old race, a small find for the colony's shelf
 - - The squeakers: young birds in the nest boxes that a diver can feed by hand, a small comfort at the loft
@@ -4550,6 +4550,66 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1544 (12 Dec), the loft closes
+The drowned pigeon loft was the one finished stratum whose hunter kept on after its finale. Now, once every bird in the race book is home (PitLog.loftDone), PitLoft.Closed stops the peregrine marten hunting there, like every other finished layer, and the finale letter says so.
+Files: Source/PitLoft.cs, Source/PitHunt.cs
+
+### Round 1543 (12 Dec), tidy the pointed fish
+When a diner who pointed at a fish in the tank leaves unserved (patience ran out, nothing they could eat, or the bar closed), the order put on the counter for them is taken off again with a quiet message, and the fish stays in the tank. An order a cook is already at is left alone, and a diner served something else leaves theirs in place. The bar remembers these orders only until the game is reloaded.
+Files: Source/SushiBar.cs (TidyPointBill, BillInHand, PointOrders, Walkout)
+
+### Round 1542 (12 Dec), slow food
+When a diner's courses come too close together, not everyone now loses the same half star. A regular, or a diner whose nerves are steady (steadfast, iron-willed), loses nothing, and the review says they did not mind; a nervous or volatile diner minds it twice as much, a whole star off. Everyone else loses the half star as before; banquets and the bar clock are unchanged.
+Files: Source/SushiBar.cs (COURSE PACING in Finished)
+
+### Round 1541 (12 Dec), hold the front page
+While a diver is down on the printing works layer, somebody calls HOLD THE FRONT PAGE and every press holds with its bar half pulled until they are up. Nothing near them hunts them or whoever comes to carry them, and nothing near starts a hunt (PitPrinter.FrontPage). When they are up the presses start again and they have OS_PitThought_FrontPageHeld (+3). Off after the last edition. ErrorOnce 81237481.
+Files: Source/PitPrinter.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_LoftPrinter.xml
+
+### Round 1540 (12 Dec), word home
+The first time in a dive that a basket pika packs a diver's pack, it also takes a page torn from the race book with a short note in the diver's hand, and the note turns up folded on a windowsill at the colony: every colonist at home has OS_PitThought_WordFromTheLoft (+3), and the diver "sent word home" (+2). It waits for a later pika if no one is at home to read it. ErrorOnce 81237480.
+Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Defs Pending_LoftPrinter.xml
+
+### Round 1539 (12 Dec), a shower from a cloud alpaca
+Once a dive, a cloud alpaca with a diver in its mist and something hunting close by rains: every diver near it is a little rested and has OS_PitThought_CloudShower (+2), and every hunter near it loses the scent and will not start a hunt for a while (PitWeather.RainedOff). ErrorOnce 81237471.
+Files: Source/PitWeather.cs, Source/PitMapMemory.cs, Source/PitHunt.cs, Defs Pending_PawnshopWeather.xml
+
+### Round 1538 (12 Dec), the night bell
+At night, once a dive, when the broker skua is hunting a diver out on the boards while another diver stands at a pawn counter, the one at the counter pulls the bell-pull for after-hours pledges. The skua leaves off and comes to the counter, and will not hunt anyone for a while (PitPawnshop.AfterHours); when it does, the one who rang is behind the grille. OS_PitThought_PawnshopNightBell (+3) for the ringer. ErrorOnce 81237470.
+Files: Source/PitPawnshop.cs, Source/PitMapMemory.cs, Source/PitHunt.cs, Defs Pending_PawnshopWeather.xml
+
+### Round 1537 (12 Dec), a loose wheel
+A spanner kea close by a hunting tow-truck leopard in the drowned motor garage loosens its wheel, once a dive each kea: OS_PitLooseWheel for a while, so it drags on one side and turns slowly, and while the wheel is loose it cannot tow a downed diver; it takes hold, goes round in a slow circle and lets go. ErrorOnce 81237461.
+Files: Source/PitGarage.cs, Source/PitMapMemory.cs, Defs Pending_GarageLanes.xml
+
+### Round 1536 (12 Dec), the seven-ten split
+Two tenpin cranes left standing four to nine cells apart in the drowned bowling alley are a seven-ten split, and a diver who stands in the gap between them makes the impossible spare, once a dive each: a little recreation, OS_PitThought_SevenTen (+3), and luck for the rest of the dive, the strike Cape buffalo going past them even when they stand still. Also the score numbats' ColonyScore, not updated since round 974, now counts every stratum built since, and its good and great marks went up to match. ErrorOnce 81237460.
+Files: Source/PitLanes.cs, Source/PitMapMemory.cs, Defs Pending_GarageLanes.xml
+
+### Round 1535 (12 Dec), washed up at the lock gates
+The canal counts how often the paddle shoebill drags each diver under in a dive, and the third time the rush of the sluice tears them out of its bill and washes them up by the nearest lock gate, once a dive each. If they are on their feet and have not let a boat through yet this dive, they work one through then and there; otherwise they sit by the gates getting their breath back, out of the shoebill's reach. ErrorOnce 81237451.
+Files: Source/PitCanal.cs, Source/PitMapMemory.cs
+
+### Round 1534 (12 Dec), the steam box
+In the drowned boatyard shed the steam box (OS_PitFeature_SteamBox) stands near a slipway, still steaming though the fire under its boiler went out the night the water came. A diver who comes close, once a dive each, stands in the steam the way planks were bent for a frame: OS_PitSteamEased, pain eased for a while; and one with a bad back, arthritis or frailty comes out bent as easily as a plank for a frame, a little quicker on their feet and in the hands as well. ErrorOnce 81237450.
+Files: Source/PitBoatyard.cs, Source/PitMapMemory.cs, Defs Pending_BoatyardCanal.xml, PitArt_BoatyardCanal.py, Textures/OpenSeas/Cesspit/Features/SteamBox/
+
+### Round 1533 (12 Dec), home in the tray
+At night, a darkroom mole near a diver with no photograph for it to fix goes along a developing tray, and the picture that comes up is home, right now, once a dive each: the time of day and the weather, and one colonist doing whatever they are doing, or the empty colony waiting (OS_PitThought_HomeInTheTray, +2). If something is wrong at home the print shows that instead, raiders at the edge of it, smoke over the roofs, someone lying where they fell, or someone not themselves, and the thought is a worried one (-3). ErrorOnce 81237441.
+Files: Source/PitStudio.cs, Source/PitMapMemory.cs, Defs Pending_BarberStudio.xml
+
+### Round 1532 (12 Dec), a second chair for the regulars
+The drowned barber's shop remembers who comes back: the third dive a colonist has a haircut there, a brass plate with their name turns up on the back of the second chair along, and OS_PitThought_BarberRegular (+2). After that their chair is ready at once, and after each cut there is a hot towel and a little rest. The striped pole at home lists the regulars. ErrorOnce 81237440.
+Files: Source/PitBarber.cs, Source/PitLog.cs, Defs Pending_BarberStudio.xml
+
+### Round 1531 (12 Dec), lost property
+By day, a diver near a bedpan spoonbill, once a dive each, watches it sweep its enamel bill under a ward bed and bring out something a patient left behind, one of fifteen (PitHospital.LeftBehind), with a label for a bed across the ward. When the diver takes it to that bed and puts it back on the locker, there is a thank-you note under the water jug, signed, DISCHARGED, WELL: the patient counts as discharged, a little recreation, and OS_PitThought_ThankYouNote (+3). The spoonbill had been the one hospital creature with nothing to do. ErrorOnce 81237431.
+Files: Source/PitHospital.cs, Source/PitMapMemory.cs, Defs Pending_ChemistHospital.xml
+
+### Round 1530 (12 Dec), the remedy, as required
+The little blue bottles from the drowned chemist's shop (OS_PitRemedy) were a food only the starving would eat. Now a colonist can take one at home, as required (CompUseEffect_PitRemedy). If they have a hangover or food poisoning, it turns out to be for exactly that whatever the label says, and it goes: OS_PitThought_TookRemedy (+4). Otherwise it is for something they have never had, and they still have not had it, so it must be working (+2). ErrorOnce 81237430.
+Files: Source/PitChemist.cs, Defs Cesspit.xml (OS_PitRemedy), Pending_ChemistHospital.xml
 
 ### Round 1529 (12 Dec), a second round
 A seated diner who had a drink with their snack, and is still waiting long after, orders one more of the same, pays there and then, and is a little merrier for it (a quarter star); if it has run out they go without. The bar counts its second rounds.

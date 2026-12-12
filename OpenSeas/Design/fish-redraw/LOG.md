@@ -1833,3 +1833,63 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 416: a second round (phase 2, parallel batch 4)
 - Design round 1529. A seated diner who had a drink with their snack, and is still waiting long after, orders one more of the same, pays there and then, and is a little merrier for it (a quarter star); if it has run out they go without.
 - Files: Source/SushiBar.cs (SecondRound, JobDriver_DineAtBar). Compiled clean.
+
+## 2026-12-12, round 417: the remedy, as required (phase 2, parallel batch 5)
+- Design round 1530. The little blue bottles from the drowned chemist's shop (OS_PitRemedy) were a food only the starving would eat.
+- Files: Source/PitChemist.cs, Defs Cesspit.xml (OS_PitRemedy), Pending_ChemistHospital.xml Compiled clean.
+
+## 2026-12-12, round 418: lost property (phase 2, parallel batch 5)
+- Design round 1531. By day, a diver near a bedpan spoonbill, once a dive each, watches it sweep its enamel bill under a ward bed and bring out something a patient left behind, one of fifteen (PitHospital.LeftBehind), with a label for a bed across the ward.
+- Files: Source/PitHospital.cs, Source/PitMapMemory.cs, Defs Pending_ChemistHospital.xml Compiled clean.
+
+## 2026-12-12, round 419: a second chair for the regulars (phase 2, parallel batch 5)
+- Design round 1532. The drowned barber's shop remembers who comes back: the third dive a colonist has a haircut there, a brass plate with their name turns up on the back of the second chair along, and OS_PitThought_BarberRegular (+2).
+- Files: Source/PitBarber.cs, Source/PitLog.cs, Defs Pending_BarberStudio.xml Compiled clean.
+
+## 2026-12-12, round 420: home in the tray (phase 2, parallel batch 5)
+- Design round 1533. At night, a darkroom mole near a diver with no photograph for it to fix goes along a developing tray, and the picture that comes up is home, right now, once a dive each: the time of day and the weather, and one colonist doing whatever they are doing, or the empty colony waiting (OS_PitThought_HomeInTheTray, +2).
+- Files: Source/PitStudio.cs, Source/PitMapMemory.cs, Defs Pending_BarberStudio.xml Compiled clean.
+
+## 2026-12-12, round 421: the steam box (phase 2, parallel batch 5)
+- Design round 1534. In the drowned boatyard shed the steam box (OS_PitFeature_SteamBox) stands near a slipway, still steaming though the fire under its boiler went out the night the water came.
+- Files: Source/PitBoatyard.cs, Source/PitMapMemory.cs, Defs Pending_BoatyardCanal.xml, PitArt_BoatyardCanal.py, Textures/OpenSeas/Cesspit/Features/SteamBox/ Compiled clean.
+
+## 2026-12-12, round 422: washed up at the lock gates (phase 2, parallel batch 5)
+- Design round 1535. The canal counts how often the paddle shoebill drags each diver under in a dive, and the third time the rush of the sluice tears them out of its bill and washes them up by the nearest lock gate, once a dive each.
+- Files: Source/PitCanal.cs, Source/PitMapMemory.cs Compiled clean.
+
+## 2026-12-12, round 423: the seven-ten split (phase 2, parallel batch 5)
+- Design round 1536. Two tenpin cranes left standing four to nine cells apart in the drowned bowling alley are a seven-ten split, and a diver who stands in the gap between them makes the impossible spare, once a dive each: a little recreation, OS_PitThought_SevenTen (+3), and luck for the rest of the dive, the strike Cape buffalo going past them even when they stand still.
+- Files: Source/PitLanes.cs, Source/PitMapMemory.cs, Defs Pending_GarageLanes.xml Compiled clean.
+
+## 2026-12-12, round 424: a loose wheel (phase 2, parallel batch 5)
+- Design round 1537. A spanner kea close by a hunting tow-truck leopard in the drowned motor garage loosens its wheel, once a dive each kea: OS_PitLooseWheel for a while, so it drags on one side and turns slowly, and while the wheel is loose it cannot tow a downed diver; it takes hold, goes round in a slow circle and lets go.
+- Files: Source/PitGarage.cs, Source/PitMapMemory.cs, Defs Pending_GarageLanes.xml Compiled clean.
+
+## 2026-12-12, round 425: the night bell (phase 2, parallel batch 5)
+- Design round 1538. At night, once a dive, when the broker skua is hunting a diver out on the boards while another diver stands at a pawn counter, the one at the counter pulls the bell-pull for after-hours pledges.
+- Files: Source/PitPawnshop.cs, Source/PitMapMemory.cs, Source/PitHunt.cs, Defs Pending_PawnshopWeather.xml Compiled clean.
+
+## 2026-12-12, round 426: a shower from a cloud alpaca (phase 2, parallel batch 5)
+- Design round 1539. Once a dive, a cloud alpaca with a diver in its mist and something hunting close by rains: every diver near it is a little rested and has OS_PitThought_CloudShower (+2), and every hunter near it loses the scent and will not start a hunt for a while (PitWeather.RainedOff).
+- Files: Source/PitWeather.cs, Source/PitMapMemory.cs, Source/PitHunt.cs, Defs Pending_PawnshopWeather.xml Compiled clean.
+
+## 2026-12-12, round 427: word home (phase 2, parallel batch 5)
+- Design round 1540. The first time in a dive that a basket pika packs a diver's pack, it also takes a page torn from the race book with a short note in the diver's hand, and the note turns up folded on a windowsill at the colony: every colonist at home has OS_PitThought_WordFromTheLoft (+3), and the diver "sent word home" (+2).
+- Files: Source/PitLoft.cs, Source/PitMapMemory.cs, Defs Pending_LoftPrinter.xml Compiled clean.
+
+## 2026-12-12, round 428: hold the front page (phase 2, parallel batch 5)
+- Design round 1541. While a diver is down on the printing works layer, somebody calls HOLD THE FRONT PAGE and every press holds with its bar half pulled until they are up.
+- Files: Source/PitPrinter.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_LoftPrinter.xml Compiled clean.
+
+## 2026-12-12, round 429: slow food (phase 2, parallel batch 5)
+- Design round 1542. When a diner's courses come too close together, not everyone now loses the same half star.
+- Files: Source/SushiBar.cs (COURSE PACING in Finished) Compiled clean.
+
+## 2026-12-12, round 430: tidy the pointed fish (phase 2, parallel batch 5)
+- Design round 1543. When a diner who pointed at a fish in the tank leaves unserved (patience ran out, nothing they could eat, or the bar closed), the order put on the counter for them is taken off again with a quiet message, and the fish stays in the tank.
+- Files: Source/SushiBar.cs (TidyPointBill, BillInHand, PointOrders, Walkout) Compiled clean.
+
+## 2026-12-12, round 431: the loft closes (phase 2, parallel batch 5)
+- Design round 1544. The drowned pigeon loft was the one finished stratum whose hunter kept on after its finale.
+- Files: Source/PitLoft.cs, Source/PitHunt.cs Compiled clean.

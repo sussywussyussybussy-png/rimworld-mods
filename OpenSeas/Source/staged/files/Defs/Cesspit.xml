@@ -33186,4 +33186,228 @@
     </stages>
   </ThoughtDef>
 
+  <!-- from batch 5: BarberStudio -->
+
+  <!-- The drowned barber's shop: a second chair for the regulars (round 1532). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_BarberRegular</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one of the regulars</label>
+        <description>The drowned barber's shop keeps a chair for me now, the second one along, with my name on a brass plate on the back. I don't know who engraved it. It's nice to be expected somewhere.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- The drowned photographer's studio: home in the tray (round 1533). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HomeInTheTray</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>home in the tray</label>
+        <description>A mole in the drowned studio brought up a picture in a developing tray, and it was home, just now, everything going on as usual without me. I didn't know I missed it that much.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>trouble in the tray</label>
+        <description>A mole in the drowned studio brought up a picture of home in a developing tray, just now, and something was wrong there. Then it went dark. I am a very long way down.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 5: BoatyardCanal -->
+  <!-- round 1534: the steam box in the drowned boatyard's shed (PitBoatyard.SteamBox) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SteamBox</defName>
+    <label>steam box</label>
+    <description>A long box of planks on trestles in the shed of the drowned boatyard, with a copper boiler under one end, where oak was steamed soft to be bent for a boat's frames. The fire went out long ago. It is still steaming.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SteamBox</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSteamEased</defName>
+    <label>eased in the steam</label>
+    <description>This one stood in the steam of the old steam box in the drowned boatyard, the way the planks were stood in it to be bent for a frame, and every stiff joint in them gave. Knocks hurt less for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.82, 0.84, 0.86)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>9000~9000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.6</painFactor>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>bent like a plank</label>
+        <painFactor>0.6</painFactor>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.08</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- from batch 5: ChemistHospital -->
+
+  <!-- AS REQUIRED (round 1530, CompUseEffect_PitRemedy in PitChemist.cs): a drowned remedy taken at home -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TookRemedy</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a remedy, as required</label>
+        <description>I took one of the drowned chemist's remedies, for something I have never had. I still have not had it, so it must be working.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the right remedy after all</label>
+        <description>I took one of the drowned chemist's remedies and it was for exactly what I had, whatever the label said. Somebody down there knew.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- LOST PROPERTY (round 1531, PitHospital.Sweep and ReturnProperty): a patient's things put back on the locker -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ThankYouNote</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a thank-you note</label>
+        <description>I took something a patient had left behind back to their bed in the drowned hospital, and there was a note under the water jug thanking me. They had looked everywhere, it said. They went home well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 5: GarageLanes -->
+  <!-- The drowned bowling alley: the seven-ten split (round 1536). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SevenTen</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>made the seven-ten split</label>
+        <description>Two tenpin cranes stood at the far corners of the lane like the seven and the ten, and I went between them and touched neither, and the scoreboard chalked a spare. Nobody makes that one. I did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- The drowned motor garage: a loose wheel (round 1537). -->
+  <HediffDef>
+    <defName>OS_PitLooseWheel</defName>
+    <label>a wheel loose</label>
+    <description>A spanner kea in the drowned motor garage got in under this one and gave something a few turns the wrong way. It drags on one side now and turns slowly, like a tow truck with a wheel loose, until the nut works tight again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.75, 0.8)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- from batch 5: LoftPrinter -->
+
+  <!-- the drowned pigeon loft: word home (round 1540; PitLoft.WordHome). Stage 0 for those at home, 1 for the diver. -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WordFromTheLoft</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>word from the loft</label>
+        <description>A note turned up on the windowsill, folded small, on a page torn from an old race book, in the hand of somebody who is down in the cesspit. Nobody saw what brought it. It said they were all right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>sent word home</label>
+        <description>A basket pika in the drowned pigeon loft took a note up for me, the way the birds took word home. They will know I am all right.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the drowned printing works: hold the front page (round 1541; PitPrinter.Hold) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FrontPageHeld</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held the front page for me</label>
+        <description>I went down in the drowned printing works, and every press in the long room held, bar half pulled, until I was up again. Nothing came near. I have never been news before.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 5: PawnshopWeather -->
+  <!-- round 1538: the night bell at the end of the drowned pawnshop's counter (PitPawnshop.NightBell) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PawnshopNightBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the night bell</label>
+        <description>I pulled the bell at the end of the counter in the drowned pawnshop, the one for after hours, and the thing that was after my friend came grumbling to see who it was. I have never been so glad to keep somebody waiting.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 1539: a shower from a cloud alpaca in the drowned weather station (PitWeather.Shower) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CloudShower</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a shower under the sea</label>
+        <description>A cloud alpaca rained on me in the drowned weather station, a little soft shower out of its own breath, under the sea. I stood in it with my face up like a child. I had forgotten how much I missed rain.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
