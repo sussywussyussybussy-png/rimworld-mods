@@ -39,4 +39,19 @@
     </stages>
   </ThoughtDef>
 
+  <!-- HOLDING A POSE (round 1562, PitWaxworks.Posed): an artist holding a pose among the wax figures fools the curtain
+       Tasmanian devil, once a dive -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HeldAPose</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held a pose for the devil</label>
+        <description>I held a pose among the wax figures in the drowned waxworks, chin up, not breathing, and the thing from behind the curtain stopped right in front of me and looked, and went by. I have never been so good at anything in my life.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

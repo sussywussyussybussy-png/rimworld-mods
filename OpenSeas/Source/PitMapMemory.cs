@@ -292,6 +292,8 @@ namespace OpenSeas
         public List<int> likenessUsed = new List<int>();                        // round 942: likeness shield bugs that have taken a diver's face, this dive
         public Dictionary<int, int> stillSince = new Dictionary<int, int>();    // round 941: diver -> standing still among the wax figures since (tick)
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
+        public List<int> poseHeld = new List<int>();                            // round 1562: divers holding a pose the curtain devil has been fooled by
+        public List<int> poseSpent = new List<int>();                           // divers whose pose has been broken, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
         public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin cranes back up, this dive
         public List<int> splitBy = new List<int>();                             // round 1536: divers who have made the seven-ten split between two tenpin cranes, this dive
@@ -1521,6 +1523,10 @@ namespace OpenSeas
             if (stillSince == null) stillSince = new Dictionary<int, int>();
             Scribe_Collections.Look(ref stillTold, "osStillTold", LookMode.Value);
             if (stillTold == null) stillTold = new List<int>();
+            Scribe_Collections.Look(ref poseHeld, "osPoseHeld", LookMode.Value);
+            if (poseHeld == null) poseHeld = new List<int>();
+            Scribe_Collections.Look(ref poseSpent, "osPoseSpent", LookMode.Value);
+            if (poseSpent == null) poseSpent = new List<int>();
             Scribe_Collections.Look(ref likenessUsed, "osLikenessUsed", LookMode.Value);
             if (likenessUsed == null) likenessUsed = new List<int>();
             Scribe_Values.Look(ref curtainWarned, "osCurtainWarned", false);
