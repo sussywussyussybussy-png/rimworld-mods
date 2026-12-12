@@ -317,6 +317,8 @@ namespace OpenSeas
             { "BrineCrystals",  new[] { Y("OS_SeaSalt", 8, 16) } },
             { "GhostNet",       new[] { Y("Cloth", 3, 6) } },                                   // round 172: the twilight shelf
             { "TrawlDoor",      new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 6) } },
+            { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
+            { "GlassFloatsLit", new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // and its night twin
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

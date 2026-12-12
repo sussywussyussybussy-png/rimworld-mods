@@ -769,6 +769,20 @@ namespace OpenSeas
                 p.Disc(at, Rand.Range(3.5f, 5f), delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
                 G_Blob(p, at, Rand.Range(1.3f, 2.5f), 0.3f, delegate(IntVec3 c) { p.Rock(c); });
             }
+            // (round 173) old glass fishing floats come to rest in the arms where the bloom is thickest, a few together
+            ThingDef floats = F("GlassFloats");
+            int drifts = 0;
+            for (int t = 0; t < 400 && drifts < 14 && floats != null; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                if (c.GetTerrain(p.map) != cloud || !Free(p, c)) continue;
+                for (int i = Rand.RangeInclusive(2, 4); i > 0; i--)
+                {
+                    IntVec3 q = c + new IntVec3(Rand.Range(-2, 3), 0, Rand.Range(-2, 3));
+                    Put(p, floats, q.x, q.z);
+                }
+                drifts++;
+            }
             G_End(p, 3f);
         }
 

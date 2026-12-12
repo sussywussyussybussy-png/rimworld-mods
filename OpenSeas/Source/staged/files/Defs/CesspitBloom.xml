@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 173 of the perfect cesspit: glass fishing floats settled among the jellyfish bloom (PitPlacesG.cs, BloomLayout), and their night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassFloats</defName>
+    <label>glass floats</label>
+    <description>Old glass fishing floats come to rest on the pink silt among the jellies, three together, each in its jacket of knotted net: green, aqua and amber glass with bubbles in it, round and clear and catching the light, so like the jellies drifting over them that the jellies come down to look. Taken apart: the glass, and the netting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassFloats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassFloatsLit</defName>
+    <label>glass floats, a jelly in one</label>
+    <description>Old glass fishing floats on the pink silt at night, and a little jelly has drifted in through the net of the biggest and lies against the glass, lighting it from inside, green, the light running into the other two. Taken apart: the glass, and the netting; the jelly goes back up into the bloom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassFloatsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(150,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
