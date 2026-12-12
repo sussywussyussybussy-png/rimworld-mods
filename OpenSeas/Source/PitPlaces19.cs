@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+// THE PLACES, round 18 of the perfect cesspit: the drowned cinema. The great hall and its corridors out to the screening
+// rooms at the edges are the user's own design (11 Dec) and stay as Auditoria lays them; this adds what the description
+// names and it lacked, and opens what it shut in. Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public static partial class PitLayouts
+    {
+        // THE DROWNED CINEMA. "A picture house of deep red carpet and rows and rows of tip-up velvet seats ... a balcony,
+        // gilt plasterwork round a proscenium, and at the far end the screen, still lit ... The projector in the little
+        // room at the back is still running." Round Auditoria's great hall:
+        //  - the foyer, round the hole outside the hall's doors: red carpet, the paybox at the street doors (the float),
+        //    the sweet kiosks (sweets and popcorn), settees, and the film posters in their lightboxes round the walls, dark
+        //    by day and lit for the evening's showing (PitNightShift);
+        //  - in the hall, the balcony: its gilt front across the back rows, the floor behind it darker;
+        //  - the gilt proscenium: pillars either side of the great screen.
+        static void CinemaLayout(PitPlan p)
+        {
+            Auditoria(p);
+            int cx = p.mid.x, mz = p.mid.z;
+            float ks = Mathf.Clamp((Mathf.Min(p.W, p.H) / 2f - 12f) / 100f, 0.6f, 1.15f);
+            Func<int, int> G = delegate(int v) { return Mathf.RoundToInt(v * ks); };
+            // the great hall, as Auditoria works it out
+            CellRect b = p.Inset(10);
+            int hallW = Mathf.Clamp(p.W - 2 * (10 + 17 + 8), 31, 61) | 1;
+            int hallMinZ = Mathf.Min(mz + Mathf.CeilToInt(p.keep) + 5, b.maxZ - 22);
+            int hallH = Mathf.Clamp(b.maxZ - 1 - hallMinZ, 21, 44);
+            CellRect hall = new CellRect(cx - hallW / 2, hallMinZ, hallW, hallH);
+            ThingDef seats = DefDatabase<ThingDef>.GetNamedSilentFail(PitCinema.SeatsDef);
+            ThingDef poster = F("FilmPoster"), front = F("BalconyFront"), paybox = F("CinemaPaybox"), kiosk = F("CinemaKiosk"),
+                settee = F("Settee"), rope = F("RopePost");
+
+            // ---- the foyer round the hole
+            int fw = Mathf.Min(G(24), hall.Width / 2 + 6);
+            CellRect foyer = Span(cx - fw, mz - Mathf.CeilToInt(p.keep) - G(12), cx + fw, hall.minZ);
+            foreach (IntVec3 c in foyer)
+            {
+                if (!p.In(c) || p.Middle(c) || hall.Contains(c)) continue;
+                bool edge = c.x == foyer.minX || c.x == foyer.maxX || c.z == foyer.minZ;
+                if (edge) { p.Wall(c); continue; }
+                p.Clear(c);
+                p.Floor(c, p.main);
+            }
+            Gap(p, new IntVec3(cx, 0, foyer.minZ), true, 5);
+            Gap(p, new IntVec3(foyer.minX, 0, foyer.CenterCell.z), false, 3);
+            Gap(p, new IntVec3(foyer.maxX, 0, foyer.CenterCell.z), false, 3);
+            p.Ring(p.MidV, p.keep + 1.5f, 0, 0f, delegate(IntVec3 q) { if (!p.Solid(q)) p.Floor(q, p.lo); });
+            Put(p, paybox, cx - 5, foyer.minZ + 2); Put(p, paybox, cx + 5, foyer.minZ + 2);
+            for (int z = foyer.minZ + 4; z <= foyer.minZ + 7; z++) { Put(p, rope, cx - 3, z); Put(p, rope, cx + 3, z); }   // the queue
+            Put(p, kiosk, cx - 9, hall.minZ - 3); Put(p, kiosk, cx - 8, hall.minZ - 3);
+            Put(p, kiosk, cx + 8, hall.minZ - 3); Put(p, kiosk, cx + 9, hall.minZ - 3);
+            for (int z = foyer.minZ + 2; z < hall.minZ - 1; z += 4) { Put(p, poster, foyer.minX + 1, z); Put(p, poster, foyer.maxX - 1, z); }
+            for (int x = foyer.minX + 4; x < foyer.maxX - 3; x += 6) { if (Mathf.Abs(x - cx) > 6) Most(p, poster, x, foyer.minZ + 1, 0.7f); }
+            for (int z = foyer.minZ + 4; z < hall.minZ - 3; z += 5) { Most(p, settee, foyer.minX + 3, z, 0.6f); Most(p, settee, foyer.maxX - 3, z, 0.6f); }
+
+            // ---- the balcony: its gilt front across the hall, over the back rows
+            int zb = hall.minZ + 9;
+            for (int x = hall.minX + 1; x <= hall.maxX - 1; x++)
+            {
+                IntVec3 c = new IntVec3(x, 0, zb);
+                Building e = c.GetEdifice(p.map);
+                if (e != null && seats != null && e.def == seats) e.Destroy(DestroyMode.Vanish);
+                if (Mathf.Abs(x - cx) <= 1 || x == hall.minX + 1 || x == hall.maxX - 1) continue;    // the aisles go under it
+                Put(p, front, x, zb);
+            }
+            for (int z = hall.minZ + 1; z < zb; z++)
+                for (int x = hall.minX + 1; x <= hall.maxX - 1; x++) p.Floor(new IntVec3(x, 0, z), p.lo);
+
+            // ---- the gilt proscenium: pillars either side of the great screen
+            for (int s = -1; s <= 1; s += 2)
+                for (int dz = 1; dz <= 2; dz++)
+                {
+                    IntVec3 c = new IntVec3(cx + s * 12, 0, hall.maxZ - dz);
+                    if (hall.Contains(c) && c.x > hall.minX && c.x < hall.maxX)
+                    {
+                        Building e = c.GetEdifice(p.map);
+                        if (e != null && seats != null && e.def == seats) e.Destroy(DestroyMode.Vanish);
+                        Post(p, c);
+                    }
+                }
+
+            ClearDoors(p);
+            Unshut(p);
+        }
+    }
+}

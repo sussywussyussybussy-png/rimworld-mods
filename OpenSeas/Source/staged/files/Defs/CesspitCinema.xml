@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 18 of the perfect cesspit: the drowned cinema's foyer and balcony, laid by CinemaLayout (PitPlaces19.cs) round
+     Auditoria. Art: tools/cesspit-art/art_cinema.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FilmPoster</defName>
+    <label>film poster</label>
+    <description>A poster for a film in a chrome lightbox in the drowned cinema's foyer: two figures under a great moon, and a title in letters nobody can quite read. Nobody has ever heard of the film. It is showing tonight. By day the lightbox is dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FilmPoster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FilmPosterLit</defName>
+    <label>film poster, lit</label>
+    <description>The film poster's lightbox, lit for the evening's showing: two figures under a great moon, the colours as bright as the day it was put up. Now showing. Nobody has ever seen it, except, perhaps, down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FilmPosterLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(220,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BalconyFront</defName>
+    <label>balcony front</label>
+    <description>The front of the drowned cinema's balcony, gilt plasterwork, garlands and cartouches, with a ledge of red velvet along the top worn bare where people leaned their arms to watch. The seats behind it are the best in the house.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BalconyFront</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CinemaPaybox</defName>
+    <label>paybox</label>
+    <description>The drowned cinema's paybox in the foyer, a chrome booth with a ring of bulbs round its sign and a glass window with a speaking hole, tickets laid out on the ledge for the next showing. The float is still in the till.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CinemaPaybox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CinemaKiosk</defName>
+    <label>sweet kiosk</label>
+    <description>The sweet kiosk in the drowned cinema's foyer: a glass case of sweets and chocolate bars in their wrappers, and boxes of popcorn on top, striped red and white. Some of it is still fresh. Something keeps it stocked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CinemaKiosk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>
