@@ -135,4 +135,21 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KitchenRangeLit</defName>
+    <label>kitchen range, drawn up</label>
+    <description>The black-leaded kitchen range at night with its fire drawn up for supper, the firebox open on the flames, the hotplates red at their rims and the firelight across the rag rug. The kettle is on. Nobody comes to lift it off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KitchenRangeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,160,80,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

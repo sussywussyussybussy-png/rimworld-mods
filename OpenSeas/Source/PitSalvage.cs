@@ -580,6 +580,7 @@ namespace OpenSeas
             { "ToyChest",        new[] { Y("WoodLog", 2, 3) } },
             // round 36: the terraces (fire station, launderette, loft)
             { "KitchenRange",    new[] { Y("Steel", 2, 4) } },
+            { "KitchenRangeLit", new[] { Y("Steel", 2, 4) } },                                  // round 118: its night twin
             { "WashingLine",     new[] { Y("Cloth", 1, 2) } },
             // round 36: the ballroom, the bandstand, the barber's
             { "EveningCloaks",   new[] { Y("Cloth", 2, 5) } },
