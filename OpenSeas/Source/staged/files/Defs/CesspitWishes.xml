@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WellStones</defName>
+    <label>well-stones</label>
+    <description>Dressed stones from the coping of a well, curved to fit a ring, moss still on their tops. The well they came from is up there somewhere, in somebody's yard, a stone short.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WellStones</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoinHeap</defName>
+    <label>heap of coins</label>
+    <description>The coins heaped up knee-deep under a well, where they land: green copper, black silver, brass that was thrown this week. A child's wish is lighter than a grown man's, they say, and lands on top.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoinHeap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenWellRoof</defName>
+    <label>fallen well roof</label>
+    <description>The little pitched roof off a wishing well, shingles and all, lying on the coins with the windlass still on it and the handle sticking out. It came down whole, as if somebody up there had wished too hard.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenWellRoof</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WellDoll</defName>
+    <label>doll</label>
+    <description>A china doll lying face up on the coins in a dress gone grey, with one shoe. Dropped down a well a long time ago, and somebody cried about it, and somebody said she would be all right down there.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WellDoll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EmptyRope</defName>
+    <label>rope</label>
+    <description>A rope hanging down out of the dark over the coins, frayed at the end, with nothing on it. Every so often it twitches, as if somebody up there has picked it up and then put it down again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EmptyRope</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RopeLantern</defName>
+    <label>lantern on a rope</label>
+    <description>A lantern let down on a rope out of the dark, at night, turning slowly over the coins: somebody up there looking for something they dropped down their well. It goes up again before morning, and whatever it was, it is still here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RopeLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

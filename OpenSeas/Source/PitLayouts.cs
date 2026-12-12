@@ -863,7 +863,7 @@ namespace OpenSeas
                 case "Eye": Wheel(p, 24, 5, false); return true;
                 case "Kitchen": KitchenLayout(p); return true;
                 case "Salt": Nave(p, false, 11, 9); return true;
-                case "Wishes": WishingFloor(p); return true;
+                case "Wishes": WishingFloor(p); return true;   // the old one; WishesLayout (PitPlaces14.cs) is found first
                 case "Aquarium": Tanks(p, 9, 6, 5, false); return true;
                 case "Lost": Maze(p, 5, true, 0.06f); return true;
                 case "Bath": Bathhouse(p); return true;

@@ -18644,7 +18644,7 @@
       <rock>Granite</rock>
       <boulders>2</boulders>
       <feature>OS_PitFeature_WellBucket</feature>
-      <features>22</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>

@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+// THE PLACES, round 13 of the perfect cesspit: the wishing floor, which was a plain of coins with forty identical rings.
+// Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public static partial class PitLayouts
+    {
+        // THE WISHING FLOOR. "Every coin anybody ever threw down a well": so it lies under every well there is, and the
+        // wells are where the towns above are. The plain of coins (OS_PitCoinFloor, which PitWishes needs underfoot), and
+        // in it the bottoms of the wells in the shapes of the places above them:
+        //  - the hole is the deepest well of all, its fallen coping round it, the coins heaped to its lip;
+        //  - a town's street of pumps, a line of wells along a street that is not there;
+        //  - a market square, wells round a square, the market cross's well in the middle;
+        //  - a village green, one wishing well with its roof come down beside it, and a doll;
+        //  - lonely farm wells out in the dark;
+        // under each well its bucket on its rope (PitWishes' buckets: a diver who waits by one finds something let down
+        // in it), the coins heaped round, its well-stones tumbled, and the coins rippled in rings round it the way water
+        // rings round a coin thrown in. Empty ropes hang here and there, and at night lanterns come down on them
+        // (PitNightShift). Where the coins thin out, dark silt.
+        static void WishesLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            CellRect site = p.Inset(8);
+            TerrainDef coins = p.main, silt = p.lo, stone = p.hi;
+            foreach (IntVec3 c in p.map.AllCells) p.Floor(c, coins);
+            int seed = Rand.Int & 1023;
+            foreach (IntVec3 c in p.map.AllCells)
+                if (VNoise((c.x + seed) * 0.035f, (c.z - seed) * 0.035f) < 0.16f) p.Floor(c, silt);
+            List<Vector3> wells = new List<Vector3>();
+            Func<Vector3, float, bool> Room = delegate(Vector3 v, float r)
+            {
+                if (!site.Contains(v.ToIntVec3()) || (v - p.MidV).magnitude < p.keep + 16f + r) return false;
+                for (int i = 0; i < wells.Count; i++) if ((wells[i] - v).magnitude < r) return false;
+                return true;
+            };
+
+            // the deepest well: its coping fallen round the hole, the coins heaped to its lip
+            float R0 = p.keep + 2.5f;
+            p.Ring(p.MidV, R0, 0, 0f, delegate(IntVec3 c) { p.Floor(c, stone); });
+            for (int k = 0; k < 18; k++)
+            {
+                IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(k * 20f + Rand.Range(-4f, 4f)) * (R0 + 1.5f)).ToIntVec3();
+                if (Chance(0.75f)) Put(p, F("WellStones"), c.x, c.z);
+                IntVec3 h = (p.MidV + Vector3Utility.FromAngleFlat(k * 20f + 10f) * (R0 + Rand.Range(3.5f, 6f))).ToIntVec3();
+                if (Chance(0.6f)) Put(p, F("CoinHeap"), h.x, h.z);
+            }
+            for (int k = 0; k < 4; k++)
+            {
+                IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(45f + k * 90f) * (R0 + 8f)).ToIntVec3();
+                Put(p, F("EmptyRope"), c.x, c.z);
+            }
+
+            // a town's street of pumps
+            int streets = Mathf.Max(1, site.Width * site.Height / 22000);
+            for (int s = 0; s < streets; s++)
+                for (int t = 0; t < 30; t++)
+                {
+                    Vector3 a = PlaceSpot(p, 20, 30f);
+                    float ang = Rand.Range(0, 4) * 45f + Rand.Range(-8f, 8f);
+                    Vector3 d = Vector3Utility.FromAngleFlat(ang);
+                    int n = Rand.RangeInclusive(4, 7); bool ok = true;
+                    for (int i = 0; i < n && ok; i++) ok = Room(a + d * (i * 11f), 9f);
+                    if (!ok) continue;
+                    for (int i = 0; i < n; i++) { Vector3 v = a + d * (i * 11f); wells.Add(v); WishWell(p, v, 0.8f); }
+                    break;
+                }
+            // a market square: eight wells round it, the cross's well in the middle
+            int squares = Mathf.Max(1, site.Width * site.Height / 30000);
+            for (int s = 0; s < squares; s++)
+                for (int t = 0; t < 30; t++)
+                {
+                    Vector3 a = PlaceSpot(p, 30, 40f);
+                    if (!Room(a, 26f)) continue;
+                    wells.Add(a); WishWell(p, a, 1.3f);
+                    p.Ring(a, 6.5f, 0, 0f, delegate(IntVec3 c) { if (Chance(0.6f)) p.Floor(c, stone); });
+                    for (int k = 0; k < 8; k++)
+                    {
+                        Vector3 v = a + Vector3Utility.FromAngleFlat(k * 45f) * (k % 2 == 0 ? 16f : 19f);
+                        wells.Add(v); WishWell(p, v, 0.7f);
+                    }
+                    break;
+                }
+            // village greens: one wishing well, its little roof down beside it, and sometimes a doll
+            int greens = Mathf.Max(2, site.Width * site.Height / 12000);
+            for (int s = 0; s < greens; s++)
+                for (int t = 0; t < 30; t++)
+                {
+                    Vector3 a = PlaceSpot(p, 16, 24f);
+                    if (!Room(a, 15f)) continue;
+                    wells.Add(a); WishWell(p, a, 1f);
+                    IntVec3 r = (a + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 5.5f).ToIntVec3();
+                    PutBig(p, F("FallenWellRoof"), r);
+                    if (Chance(0.5f)) { IntVec3 d = (a + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 4f).ToIntVec3(); Put(p, F("WellDoll"), d.x, d.z); }
+                    break;
+                }
+            // lonely farm wells out in the dark
+            int farms = Mathf.Max(4, site.Width * site.Height / 3500);
+            for (int s = 0; s < farms; s++)
+                for (int t = 0; t < 20; t++)
+                {
+                    Vector3 a = PlaceSpot(p, 12, 20f);
+                    if (!Room(a, 14f)) continue;
+                    wells.Add(a); WishWell(p, a, 0.6f);
+                    break;
+                }
+            // empty ropes hanging between, lanterns at night
+            for (int k = 0; k < farms; k++)
+            {
+                Vector3 a = PlaceSpot(p, 10, 14f);
+                if (Room(a, 5f)) Put(p, F("EmptyRope"), (int)a.x, (int)a.z);
+            }
+            p.Rim(4f);
+        }
+
+        // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,
+        // well-stones tumbled at the rim, and the coins rippled in broken rings round it. size scales the whole.
+        static void WishWell(PitPlan p, Vector3 at, float size)
+        {
+            IntVec3 c0 = at.ToIntVec3();
+            for (int k = 0; k < 2; k++)
+            {
+                float r = (5.5f + k * 3.5f) * (0.7f + 0.3f * size);
+                int phase = Rand.Range(0, 3);
+                p.Ring(at, r, 0, 0f, delegate(IntVec3 c) { if (((c.x + c.z + phase) / 3) % 2 == 0 && !p.Middle(c)) p.Floor(c, p.lo); });
+            }
+            p.Disc(at, 3.2f * Mathf.Max(0.8f, size), delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.main); });
+            Put(p, F(PitWishes.Bucket), c0.x, c0.z);
+            int heaps = Mathf.RoundToInt(3 + 3 * size);
+            for (int k = 0; k < heaps; k++)
+            {
+                IntVec3 c = (at + Vector3Utility.FromAngleFlat(k * 360f / heaps + Rand.Range(-15f, 15f)) * Rand.Range(1.6f, 2.6f) * Mathf.Max(0.8f, size)).ToIntVec3();
+                if (Chance(0.8f)) Put(p, F("CoinHeap"), c.x, c.z);
+            }
+            int stones = Mathf.RoundToInt(2 + 3 * size);
+            for (int k = 0; k < stones; k++)
+            {
+                IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(3.4f, 4.6f) * Mathf.Max(0.8f, size)).ToIntVec3();
+                Put(p, F("WellStones"), c.x, c.z);
+            }
+        }
+    }
+}
