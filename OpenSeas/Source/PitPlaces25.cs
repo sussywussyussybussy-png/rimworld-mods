@@ -95,6 +95,7 @@ namespace OpenSeas
 
             // ---- the street (round 71): the bakery stands in its town, the high street past the shop door, the terraces
             // round about, the back lane past the yard
+            tHighStreet = true;                                                                    // (round 147) the bakery stands on a high street
             T_Around(p, new List<CellRect> { b });
 
             ClearDoors(p);

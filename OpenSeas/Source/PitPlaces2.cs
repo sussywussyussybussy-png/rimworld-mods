@@ -383,6 +383,7 @@ namespace OpenSeas
             Put(p, F("UmbrellaStand"), cx + 3, south.minZ + 2); Put(p, F("PottedPalm"), cx - 4, south.minZ + 2); Put(p, F("PottedPalm"), cx + 5, south.minZ + 2);
             Put(p, F("Gasolier"), cx, south.CenterCell.z);
             // (round 83) the nursery stands in its town: the street past its door, the terraces round about, every house with its own cradle
+            tVillas = true;                                                                        // (round 147) the nursery stands among villas
             T_Around(p, new List<CellRect> { Span(night.minX, south.minZ, night.maxX, north.maxZ) });
             ClearDoors(p);
             Unshut(p);
