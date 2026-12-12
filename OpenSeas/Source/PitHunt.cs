@@ -280,6 +280,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned cinema: " + e, 81224170); }
             try { PitToyshop.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned toyshop: " + e, 81224173); }
+            PitNightShift.Tick(map);         // the places at night (PitNightShift.cs; catches its own)
             try { PitBakery.Tick(map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned bakery: " + e, 81224176); }
             try { PitStudio.Tick(map); }

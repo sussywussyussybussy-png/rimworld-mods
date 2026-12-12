@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+// NIGHT AND DAY (round 2 of the perfect cesspit; the user, 11 Dec: "make some layers outright transform when it's night
+// vs day"). At dusk the places change, and at dawn they change back:
+//  - the drowned fairground lights up: the big wheel's bulbs, the prize stalls' strings of lights, lamplight in the
+//    showmen's wagons. Not in the cesspit's winter, when the fair is shut (PitFair);
+//  - the lighthouse lantern is lit; the station tea room rolls up its shutter for the last train;
+//  - the bandstand's music stands get their little lamps; the iron lampposts of the park and the drowned streets come
+//    on one after another; some of the cars never collected put their headlamps on (always the same ones);
+//  - lamplight in the narrowboats on the canal; fires in the hearths of the drowned town; the great egg glows and the
+//    shape in it shows; a lantern stands in a dinghy in the ship graveyard;
+//  - the curtain over the chamber of horrors is drawn back; the coats vanish from the school's pegs (the children
+//    have them: PitSchoolSouls) and are back in the morning.
+// A thing is swapped for its night version (CesspitNight.xml: the same size and passability, another texture, a light)
+// where it stands, a share of them every 250 ticks so the lights come on one after another. Nothing is saved: the
+// things on the map are the state. A message at the first dusk of a dive. Ticked from PitHunt. C# 5.
+
+namespace OpenSeas
+{
+    public static class PitNightShift
+    {
+        public const float Step = 0.35f;            // of the things still to change, the share that changes every 250 ticks
+
+        class Shift
+        {
+            public readonly string day, night, dusk, dawn;
+            public readonly float share;             // of the day things, the share that change (always the same ones)
+            public readonly bool winterOff;
+            public Shift(string day, string night, float share, bool winterOff, string dusk, string dawn)
+            { this.day = "OS_PitFeature_" + day; this.night = "OS_PitFeature_" + night; this.share = share; this.winterOff = winterOff; this.dusk = dusk; this.dawn = dawn; }
+        }
+
+        static readonly Shift[] Shifts =
+        {
+            new Shift("BigWheel", "BigWheelLit", 1f, true, "Dusk at the drowned fairground, and the lights are coming on: the bulbs round the big wheel, the strings along the stalls, the lamps in the showmen's wagons. The wheel has begun to turn. There is nobody to work it.", null),
+            new Shift("PrizeStall", "PrizeStallLit", 1f, true, null, null),
+            new Shift("ShowmansWagon", "ShowmansWagonLit", 1f, true, null, null),
+            new Shift("LanternPane", "LanternPaneLit", 1f, false, "Dusk, and the drowned lighthouse has lit its lamp. The tanks are dry and the keeper is long gone. The beam goes round over the water anyway.", null),
+            new Shift("TeaShutter", "TeaShutterOpen", 1f, false, "Dusk at the drowned station: the tea room's shutter has gone up with a rattle, the urn is on, the cups are set out on their saucers. Open for the last train.", null),
+            new Shift("MusicStand", "MusicStandLit", 1f, false, "Dusk in the drowned park: the little lamps have come on over the music stands on the bandstand, and the lampposts along the avenues, one after another. The music is open at a waltz.", null),
+            new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
+            new Shift("MotorCar", "MotorCarLit", 0.25f, false, "Dusk at the drowned garage, and some of the cars that were never collected have put their headlamps on. Engines cold. The same ones as last night.", null),
+            new Shift("Narrowboat", "NarrowboatLit", 1f, false, "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null),
+            new Shift("HouseHearth", "HouseHearthLit", 0.6f, false, "Dusk in the drowned town, and there are fires in the hearths of the empty houses. Good fires, banked up. The chairs are pulled up close to them.", null),
+            new Shift("GreatEgg", "GreatEggGlow", 1f, false, "Dusk in the drowned orchard, and the great eggs have begun to glow from inside. You can see the shapes in them now. One of them moved.", null),
+            new Shift("SunkDinghy", "SunkDinghyLantern", 0.4f, false, "Dusk in the ship graveyard: lanterns have been lit in some of the sunk dinghies. Nobody is rowing them.", "Morning in the ship graveyard. The lanterns have gone out of the dinghies, and there are wet footprints in the silt that go nowhere."),
+            new Shift("HorrorsCurtain", "HorrorsCurtainOpen", 1f, false, "Dusk in the drowned waxworks, and somebody has drawn back the black curtain over the chamber of horrors and tied it with its gold cords, as if for a private view.", null),
+            new Shift("CoatPegs", "CoatPegsEmpty", 1f, false, "Dusk in the drowned school, and the coats have gone from the pegs: every coat, every satchel, every cap, as if it were home time.", "Morning in the drowned school, and the coats are back on their pegs, every one, a little damp."),
+        };
+
+        static readonly Dictionary<int, int> toldDusk = new Dictionary<int, int>(), toldDawn = new Dictionary<int, int>();   // map -> day told
+
+        public static void Tick(Map map)
+        {
+            try
+            {
+                CesspitDive cd = CesspitDive.Get;
+                if (map == null || cd == null || cd.layer != map) return;
+                bool night = PitBiomes.NightNow(), winter = PitBiomes.SeasonNow() == 3;
+                string say = null;
+                for (int i = 0; i < Shifts.Length; i++)
+                {
+                    Shift s = Shifts[i];
+                    ThingDef dd = DefDatabase<ThingDef>.GetNamedSilentFail(s.day), nd = DefDatabase<ThingDef>.GetNamedSilentFail(s.night);
+                    if (dd == null || nd == null) continue;
+                    bool lit = night && !(s.winterOff && winter);
+                    List<Thing> from = map.listerThings.ThingsOfDef(lit ? dd : nd);
+                    if (from.Count == 0) continue;
+                    int changed = 0;
+                    foreach (Thing t in new List<Thing>(from))
+                    {
+                        if (t.Destroyed || !t.Spawned) continue;
+                        if (lit && s.share < 1f && Share(t.Position) >= s.share) continue;
+                        if (!Rand.Chance(Step)) continue;
+                        if (Swap(t, lit ? nd : dd, map)) changed++;
+                    }
+                    if (changed > 0 && say == null) say = lit ? s.dusk : s.dawn;
+                }
+                if (say == null) return;
+                int day = GenDate.DaysPassed;
+                Dictionary<int, int> told = night ? toldDusk : toldDawn;
+                int was;
+                if (told.TryGetValue(map.uniqueID, out was) && was == day) return;
+                told[map.uniqueID] = day;
+                Messages.Message(say, MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] night and day in the cesspit: " + e, 81240011); }
+        }
+
+        // the same things every night: a share by where the thing stands, not by its id (which changes with every swap)
+        static float Share(IntVec3 c)
+        {
+            int h = Gen.HashCombineInt(c.x * 7349, c.z * 1931 + 17);
+            return (float)((h & 0x7fffffff) % 1000) / 1000f;
+        }
+
+        static bool Swap(Thing t, ThingDef to, Map map)
+        {
+            IntVec3 c = t.Position;
+            Rot4 rot = t.Rotation;
+            float hp = t.def.useHitPoints && t.MaxHitPoints > 0 ? (float)t.HitPoints / t.MaxHitPoints : 1f;
+            t.Destroy(DestroyMode.Vanish);
+            Thing n = ThingMaker.MakeThing(to);
+            if (n.def.useHitPoints) n.HitPoints = Mathf.Max(1, Mathf.RoundToInt(n.MaxHitPoints * hp));
+            GenSpawn.Spawn(n, c, map, rot, WipeMode.VanishOrMoveAside);
+            return true;
+        }
+    }
+}

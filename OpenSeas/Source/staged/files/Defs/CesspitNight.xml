@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 2 of the perfect cesspit: the night versions (PitNightShift.cs); made by tools/cesspit-art/defs_night.py -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BigWheelLit</defName>
+    <label>big wheel, lit</label>
+    <description>The big wheel of the drowned fairground at night, every bulb along its rim and its spokes lit. It turns, very slowly, with nobody in the cars. There is nothing down here to make the light, and nothing to turn it, and it goes round all the same until the morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BigWheelLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(7,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PrizeStallLit</defName>
+    <label>prize stall, lit</label>
+    <description>A prize stall of the drowned fairground with its string of bulbs lit along the awning, the china dogs and the goldfish bowls shining on the shelves. Roll up, the empty stall says, in the dark. Everybody wins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PrizeStallLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(3,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShowmansWagonLit</defName>
+    <label>showman's wagon, lit</label>
+    <description>A showman's wagon of the drowned fairground with lamplight in its windows at night, as if somebody were home and getting ready for the evening. Nobody answers a knock. Through the glass the kettle is on the stove.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShowmansWagonLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,3.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LanternPaneLit</defName>
+    <label>lantern, lit</label>
+    <description>The lantern room of the drowned lighthouse at night, the great lamp lit behind the brass lattice. There is no oil left in the tanks and nobody to trim the wick. It lights at dusk regardless, and the beam goes out over the water nobody sails.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LanternPaneLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>12</glowRadius>
+        <glowColor>(255,246,214,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TeaShutterOpen</defName>
+    <label>tea room, open</label>
+    <description>The station tea room at night, its shutter rolled up and the counter lamplit: cups set out upside down on their saucers, the urn on, the buns under glass. Open for the last train. It is the only time it opens.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TeaShutterOpen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MusicStandLit</defName>
+    <label>music stand, lamp lit</label>
+    <description>A music stand on the drowned bandstand at night, a little brass lamp clipped to the top and lit over the music, which is open at a waltz. The pages turn by themselves at the end of every line.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MusicStandLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronLamppostLit</defName>
+    <label>lamppost, lit</label>
+    <description>An iron lamppost at night, its gas mantle lit and hissing softly. Nobody came round with the pole to light it. They come on along the drowned streets at dusk, one after another, and go out one after another at dawn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronLamppostLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MotorCarLit</defName>
+    <label>motor car, headlamps on</label>
+    <description>A motor car never collected from the drowned garage, its headlamps on at night and its engine quite cold. Some of them do this. The same ones, every night, as if they were waiting to be driven home.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MotorCarLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,5)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,236,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NarrowboatLit</defName>
+    <label>narrowboat, lamps lit</label>
+    <description>A narrowboat moored on the drowned canal with lamplight in every porthole at night and a lamp lit on the stern. Through the glass, the cabin is laid for supper for two, and the brass is polished.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NarrowboatLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,10.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(2,9)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HouseHearthLit</defName>
+    <label>hearth, fire lit</label>
+    <description>A hearth in a house of the drowned town with a fire in it at night, a good one, banked up, the pot on its hook beginning to steam. No one has been in. The chair in front of it is still pulled up close.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HouseHearthLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GreatEggGlow</defName>
+    <label>great egg, glowing</label>
+    <description>The great egg at night, lit from inside with a pale green light, so that the shape curled inside the shell can be seen plainly. It is bigger than it was. Now and then it moves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GreatEggGlow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(2,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(220,240,180,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkDinghyLantern</defName>
+    <label>sunk dinghy, lantern lit</label>
+    <description>A dinghy sunk in the ship graveyard with a storm lantern standing in it at night, lit. Nobody rows it. In the morning the lantern is gone and there are wet footprints in the silt going nowhere.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkDinghyLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,4.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(2,4)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,210,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HorrorsCurtainOpen</defName>
+    <label>curtain, drawn back</label>
+    <description>The black curtain over the chamber of horrors in the drowned waxworks, drawn back at night and tied with its gold cords, as if for a private view. Beyond it it is dark. Two eyes in the dark do not blink.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HorrorsCurtainOpen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoatPegsEmpty</defName>
+    <label>coat pegs, empty</label>
+    <description>The coat pegs of the drowned school at night, every peg empty: the coats, the satchels, the caps all gone, as if the children had come for them at home time. A scarf has been dropped on the floor. In the morning they are all back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoatPegsEmpty</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+</Defs>
