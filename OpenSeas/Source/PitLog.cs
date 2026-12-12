@@ -238,6 +238,7 @@ namespace OpenSeas
         public List<int> lostOwn = new List<int>();                                // divers who have found their own lost thing (PitLost, round 630)
         public int tanks;                                                          // dry tanks opened with the turnkey's key (PitAquarium, round 627)
         public int history;                                                        // pieces of the cesspit's history learned (PitHistory, round 600)
+        public List<string> historyBy = new List<string>();                        // round 1657: how, by whom and when each piece was learned ("" before then)
         public const float Range = 10f;
         public const float EyeRange = 10f;       // near the drifting eye, a diver sees the whole layer (round 581)
         static readonly int[] Marks = { 10, 25, 50, 75, 100 };
@@ -264,6 +265,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref chapters, "osPitLogChapters", LookMode.Value);
             if (chapters == null) chapters = new List<string>();
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
+            Scribe_Collections.Look(ref historyBy, "osPitLogHistoryBy", LookMode.Value);
+            if (historyBy == null) historyBy = new List<string>();
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
             Scribe_Values.Look(ref draye, "osPitLogDraye", 0);
             Scribe_Collections.Look(ref anemoneStings, "osPitLogAnemoneStings", LookMode.Value);
@@ -811,6 +814,8 @@ namespace OpenSeas
         List<PitBiome> places;
         Vector2 listScroll, placeScroll;
         float placeHeight;
+        Vector2 historyScroll;          // round 1657: the "Remembered" tab (PitHistory.Page)
+        float historyHeight;
 
         public Window_PitLog()
         {
@@ -928,9 +933,11 @@ namespace OpenSeas
             var tabs = new List<TabRecord>();
             tabs.Add(new TabRecord("Everything", delegate { tab = 0; }, tab == 0));
             tabs.Add(new TabRecord("By place", delegate { tab = 1; }, tab == 1));
+            tabs.Add(new TabRecord("Remembered", delegate { tab = 2; }, tab == 2));      // what the cesspit remembers, its own page (round 1657)
             TabDrawer.DrawTabs(outRect, tabs);
             outRect = outRect.ContractedBy(6f);
             if (tab == 1) { Places(outRect); return; }
+            if (tab == 2) { PitHistory.Page(outRect, ref historyScroll, ref historyHeight); return; }
             if (text == null)
             {
                 text = Build();
