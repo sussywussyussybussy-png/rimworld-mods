@@ -140,6 +140,9 @@ namespace OpenSeas
             for (int x = shedX0 + 2; x <= g.maxX - 4; x += 2) Most(p, bench, x, cz + 20, 0.9f);
             for (int z = cz - 30; z <= cz - 18; z++) Most(p, bench, g.maxX - 1, z, 0.85f);
             Put(p, F("Wheelbarrow"), shedX0 + 4, cz - 26);
+            // (round 106) the greenhouse stood in bare silt: now it stands in its market garden, hedged fields to the north and
+            // south of the glass and either end where there is room
+            V_Around(p, new List<CellRect> { g }, new List<CellRect>());
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
