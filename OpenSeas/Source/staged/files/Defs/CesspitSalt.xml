@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 199 of the perfect cesspit: the miners of the salt cathedral's old workings (PitPlacesF.cs, SaltLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltCart</defName>
+    <label>salt cart</label>
+    <description>A low miners' cart on four solid wheels, standing in one of the old galleries still loaded with squared blocks of rock salt, white and rose, and a shovel stuck in the top of the load. It was filled and never pushed out. Nothing has rotted here, not even the wood of it. Taken apart: the salt, and the cart.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltCart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltLamp</defName>
+    <label>salt lamp</label>
+    <description>A lump of rose salt hollowed out into a lamp and set on a little plinth of white, a candle stub burning inside it so the whole lump glows pink from within. The miners left these along their galleries to see by. This one is still alight; nobody knows who lights it. Taken apart: the salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,170,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

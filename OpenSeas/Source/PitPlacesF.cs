@@ -273,6 +273,26 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(3f);
+            // the miners who cut it: in the chambers of the old workings a cart still loaded with squared blocks of white and
+            // rose salt, and lamps hollowed out of the salt itself, a candle in each lighting it rose from within
+            ThingDef cart = F("SaltCart"), lamp = F("SaltLamp");
+            List<Vector3> rooms = new List<Vector3>();
+            for (int i = 20; i < path.Count; i += 25) rooms.Add(path[i]);
+            rooms.Shuffle();
+            int carts = Rand.RangeInclusive(1, 2), lamps = Rand.RangeInclusive(2, 3);
+            foreach (Vector3 r in rooms)
+            {
+                ThingDef d = carts > 0 ? cart : lamps > 0 ? lamp : null;
+                if (d == null) break;
+                for (int t = 0; t < 14; t++)
+                {
+                    IntVec3 c = (r + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1.5f, 3.5f)).ToIntVec3();
+                    if (!G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, d, c.x, c.z);
+                    if (d == cart) carts--; else lamps--;
+                    break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- THE BONE CHOIR
