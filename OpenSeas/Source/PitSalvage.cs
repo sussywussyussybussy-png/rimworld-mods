@@ -100,6 +100,8 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 73: the kitchen's stockpot at a boil
+            { "StockPotBoiling", new[] { Y("Steel", 6, 12), Y("@snack", 1, 3) } },
             // round 70: the planet walk's sun lit for the night
             { "PlanetSunLit", new[] { Y("BlocksMarble", 8, 14), Y("Gold", 1, 4), Y("ComponentIndustrial", 0, 1) } },
             // round 68: the chemist's retort bench, boiling at night

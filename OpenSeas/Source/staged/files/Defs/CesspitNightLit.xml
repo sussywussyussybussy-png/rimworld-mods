@@ -375,4 +375,24 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 73: the drowned kitchen at night (art_stockpotnight.py): the stockpot at a rolling boil -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StockPotBoiling</defName>
+    <label>stockpot, boiling</label>
+    <description>A copper stockpot as big as a cottage at night, the fire under it stoked up by nobody until the fire bricks glow, and whatever is in it come to a rolling boil, heaving and breaking, the steam standing up off it thick enough to lean on. It smells nearly done.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StockPotBoiling</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <fillPercent>0.8</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,140,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
