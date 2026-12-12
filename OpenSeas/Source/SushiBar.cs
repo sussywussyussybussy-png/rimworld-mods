@@ -826,8 +826,12 @@
 // StarGold.png, StarHalf.png; OS_Bar_StarChime). The stars under a named bar's name are small gold pictures now,
 // not asterisks, and they count in halves: a star for every twenty points of reputation, a half for every ten,
 // never fewer than one. A closed bar's stars are greyed. When a bar gains a whole star it has not held since
-// it was last counted, a chime sounds and a message says so; losing one is silent. If the pictures are missing
-// the old asterisks are drawn.
+// it was last counted, a chime sounds and a message says so. If the pictures are missing the old asterisks are drawn.
+// A STAR LOST (round 1499; starLostFrom, starLostTick in StarCheck). Losing a whole star is marked too: a quiet
+// message, and the staff (WageStaff) take OS_Bar_StarLost (-3, a day); a second loss inside StarLostQuiet is silent.
+// Winning it back within a season (StarLostSeason) chimes as a new star does, with its own message, and the staff
+// remember it gladly (OS_Bar_StarWonBack, +4, five days). After a season the lost star is simply lost and forgotten.
+// The inspect pane says how long is left to win it back.
 //
 // A PAGE TORN OUT (GuestBook.cs: Scrawl, called from Walkout; TearOut costs this bar a point of reputation).
 //
@@ -2506,6 +2510,8 @@ namespace OpenSeas
         // A PAINTED STAR: the bar's stars counted in halves (2 to 10); tonight's word alone; and the chime.
         public int HalfStars { get { return Mathf.Clamp(Mathf.RoundToInt(reputation / 10f), 2, 10); } }
         int starsShown = -1;                    // whole stars at the last count (-1: not yet counted)
+        public int starLostFrom = -1, starLostTick = -1;    // A STAR LOST (round 1499): the stars held before, and when
+        public const int StarLostSeason = 15 * 60000, StarLostQuiet = 3 * 60000;
 
         public string UnderWord()
         {
@@ -3013,12 +3019,45 @@ namespace OpenSeas
         {
             int whole = HalfStars / 2;
             if (starsShown < 0) { starsShown = whole; return; }
+            int now = Find.TickManager.TicksGame;
+            if (starLostFrom > 0 && (now - starLostTick > StarLostSeason || now < starLostTick)) starLostFrom = -1;     // a season gone: simply lost
             if (whole > starsShown && !barName.NullOrEmpty())
             {
                 Sound("OS_Bar_StarChime");
-                Messages.Message(barName + " has a new star: " + whole + (whole == 1 ? " star" : " stars") + " under its name now.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                if (starLostFrom > 0 && whole >= starLostFrom)        // A STAR LOST: won back within the season
+                {
+                    starLostFrom = -1;
+                    Messages.Message(barName + " has won back the star it lost: " + whole + (whole == 1 ? " star" : " stars") + " under its name again, inside the season. The staff will not forget it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    StaffMemory("OS_Bar_StarWonBack");
+                }
+                else Messages.Message(barName + " has a new star: " + whole + (whole == 1 ? " star" : " stars") + " under its name now.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else if (whole < starsShown && !barName.NullOrEmpty())       // A STAR LOST (round 1499)
+            {
+                bool quiet = starLostTick >= 0 && now >= starLostTick && now - starLostTick < StarLostQuiet;
+                starLostFrom = Mathf.Max(starLostFrom, starsShown);
+                if (!quiet)
+                {
+                    starLostTick = now;
+                    Messages.Message(barName + " has lost a star: " + whole + (whole == 1 ? " star" : " stars") + " under its name now. Nobody at the counter says much about it.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    StaffMemory("OS_Bar_StarLost");
+                }
             }
             starsShown = whole;
+        }
+
+        // A STAR LOST: a memory for everyone who works the bar.
+        void StaffMemory(string defName)
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(defName);
+            if (th == null) return;
+            List<Pawn> staff = WageStaff();
+            for (int i = 0; i < staff.Count; i++)
+            {
+                Pawn p = staff[i];
+                if (p == null || p.Dead || p.Faction != Faction.OfPlayer || p.needs == null || p.needs.mood == null) continue;
+                p.needs.mood.thoughts.memories.TryGainMemory(th);
+            }
         }
 
         // The small line under the bar's name: its stars, and tonight's occasion in a word.
@@ -5249,6 +5288,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_Values.Look(ref starsShown, "starsShown", -1);
+            Scribe_Values.Look(ref starLostFrom, "starLostFrom", -1);       // A STAR LOST (round 1499)
+            Scribe_Values.Look(ref starLostTick, "starLostTick", -1);
             Scribe_Values.Look(ref markupWas, "markupWas", -1f);
             Scribe_References.Look(ref sister, "sister");
             Scribe_Values.Look(ref toastDay, "toastDay", -1);
@@ -14244,6 +14285,11 @@ namespace OpenSeas
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
+            if (starLostFrom > 0 && !barName.NullOrEmpty())         // A STAR LOST (round 1499)
+            {
+                int left = StarLostSeason - (Find.TickManager.TicksGame - starLostTick);
+                if (left > 0) sb.AppendLine("A star lost: back to " + starLostFrom + (starLostFrom == 1 ? " star" : " stars") + " within " + (left / 60000f).ToString("0.#") + " days and the staff will be glad of it.");
+            }
             sb.AppendLine("Served: " + served + ", walked out: " + walkouts + ", taken: " + earned + " silver");
 if (BarProgress.FishOfDay != null)
             {

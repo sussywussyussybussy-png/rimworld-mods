@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A STAR LOST (round 1499; SushiBar.cs, StarCheck, StaffMemory): a named bar has lost a whole star -->
+  <ThoughtDef>
+    <defName>OS_Bar_StarLost</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bar lost a star</label>
+        <description>One of the stars went from under our name today. Nobody said anything about it. I wiped the counter twice.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A STAR LOST (round 1499): and won back within the season -->
+  <ThoughtDef>
+    <defName>OS_Bar_StarWonBack</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won the star back</label>
+        <description>We lost a star and got it back before the season was out. I keep looking up at the sign as I go past, to make sure it is still there.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
