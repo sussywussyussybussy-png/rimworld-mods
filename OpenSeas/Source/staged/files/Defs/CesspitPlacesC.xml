@@ -487,4 +487,21 @@
     </graphicData>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindowDisplayLit</defName>
+    <label>window display, lit</label>
+    <description>The shop window at night with a lamp lit behind the glass: wedding rings and pocket watches on purple velvet, every one forfeit, a glint on each. It is lit as if for a late customer coming to redeem something. Nobody comes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindowDisplayLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,225,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

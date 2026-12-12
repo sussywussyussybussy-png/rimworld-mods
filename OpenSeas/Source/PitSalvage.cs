@@ -180,6 +180,7 @@ namespace OpenSeas
             { "BrokersShelf",  new[] { Y("Silver", 2, 8), Y("Gold", 0, 1), Y("WoodLog", 1, 3) } },
             { "PledgeShelf",   new[] { Y("Silver", 2, 6), Y("Steel", 1, 3) } },
             { "WindowDisplay",  new[] { Y("Cloth", 2, 5), Y("WoodLog", 1, 3), Y("Silver", 0, 2) } },
+            { "WindowDisplayLit", new[] { Y("Cloth", 2, 5), Y("WoodLog", 1, 3), Y("Silver", 0, 2) } },   // round 122: its night twin
             { "PhotoFrames",   new[] { Y("WoodLog", 1, 2), Y("Silver", 0, 1) } },
             // lamps and lights
             { "IronLamppost",  new[] { Y("Steel", 4, 8), Y("Chemfuel", 0, 1) } },
