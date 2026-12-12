@@ -66,6 +66,7 @@ namespace OpenSeas
         public int cometDay = -1;                                                   // round 1387: the night the great star chart says a comet crosses
         public List<int> cometThanks = new List<int>();                             // round 1385: colonists whose comet wish came true, owing the wishing floor a coin
         public List<PitWishEntry> wishBook = new List<PitWishEntry>(); public bool wishBookSent;   // round 1631: every wish made below, written down (PitWishes.Write); the wish book has come down a bucket
+        public Dictionary<string, string> rareEaten = new Dictionary<string, string>();   // round 1632: rare visitor -> the first colonist to eat a dish of it (PitFeast.First)
         public List<int> chartStudied = new List<int>();                            // round 1384: colonists who have studied a star chart
         public List<string> charted = new List<string>();                         // constellations charted in the drowned observatory (round 670)
         public bool nurseryAsleep;                                                 // every cradle rocked in one dive (PitNursery, round 689)
@@ -321,6 +322,8 @@ namespace OpenSeas
             if (wishBook == null) wishBook = new List<PitWishEntry>();
             wishBook.RemoveAll(x => x == null);
             Scribe_Values.Look(ref wishBookSent, "osPitLogWishBookSent", false);
+            Scribe_Collections.Look(ref rareEaten, "osPitLogRareEaten", LookMode.Value, LookMode.Value);
+            if (rareEaten == null) rareEaten = new Dictionary<string, string>();
             Scribe_Values.Look(ref cometDay, "osPitLogCometDay", -1);
             Scribe_Values.Look(ref foreseenKey, "osPitLogForeseenKey", null);
             Scribe_Values.Look(ref foreseenDepth, "osPitLogForeseenDepth", -1);

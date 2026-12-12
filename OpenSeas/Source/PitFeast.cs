@@ -1,6 +1,6 @@
 // EATING THE PIT'S RARE ONES (round 591). A dish made from one of the cesspit's rare visitors (its sea specialty,
 // Specialties.cs, or one of Bank's imagined dishes, PitImagine) does to whoever eats it what its tasting note says:
-//   the immortal jelly: felt young again (+10)           the wishing tanuki: a wish (an inspiration, PitKeepsakes.Wish)
+//   the immortal jelly: felt young again (+10)           the wishing tanuki: a wish (an inspiration, Wish)
 //   the aurora siren: humming all day (+4)               the drifting eye: it looked back from the plate (-5)
 //   the phoenix fish: fire in the belly (+4)             the pacemaker jelly: a steady heart (+4)
 //   the ghost whale: a cold meal (-2)                    the leviathan calf: ate the calf (-4, the guilt of it)
@@ -18,7 +18,13 @@
 //
 // A REVIEWER ASKS FOR A RARE ONE (round 596): see RareAsk.
 //
-// CAVIAR ON THE SIDE (round 603): see Caviar. Not tested in the game. C# 5.
+// CAVIAR ON THE SIDE (round 603): see Caviar.
+//
+// NAMED, AND THE FIRST (round 1632): any other rare visitor's dish names it in the thought ("ate the honeymoon whale",
+// a Thought_PitRareDish on OS_PitFeast_Rare, +5); the first colonist ever to eat each rare one is kept
+// (PitLog.rareEaten) and a message says so. A dish of the wishing tanuki is a wish made between mouthfuls (Wish): it
+// no longer says the eater "cut up" the tanuki, and it is written in the wish book (PitWishes.Write), so if nothing
+// comes of it then it may later. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -174,10 +180,69 @@ namespace OpenSeas
             }
             if (p.needs == null || p.needs.mood == null) return;
             if (c == null || !PitBiomes.IsRare(c.defName)) return;
-            if (c.defName == "Fish_Pit_WishingStar") { PitKeepsakes.Wish(p); return; }
+            try { First(p, c); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the first to eat a rare one: " + e, 81237932); }
+            if (c.defName == "Fish_Pit_WishingStar") { Wish(p); return; }
             string t;
-            PitThoughts.Give(p, Thoughts.TryGetValue(c.defName, out t) ? t : "OS_PitFeast_Rare");
+            if (Thoughts.TryGetValue(c.defName, out t)) PitThoughts.Give(p, t);
+            else Named(p, c);
             if (c.defName == "Fish_Pit_Bookworm") PitHistory.Learn(p, "tasted, in the bookworm,");      // the story on its skin (round 600)
+        }
+
+        // ------------------------------------------------------------------ named, and the first (round 1632)
+        public const string RareThought = "OS_PitFeast_Rare";
+
+        static void Named(Pawn p, ThingDef c)
+        {
+            ThoughtDef def = DefDatabase<ThoughtDef>.GetNamedSilentFail(RareThought);
+            if (def == null) return;
+            Thought_PitRareDish th = ThoughtMaker.MakeThought(def) as Thought_PitRareDish;
+            if (th == null) { PitThoughts.Give(p, RareThought); return; }
+            th.creature = c.label;
+            p.needs.mood.thoughts.memories.RemoveMemoriesOfDef(def);      // a new one replaces the last, name and all
+            p.needs.mood.thoughts.memories.TryGainMemory(th);
+        }
+
+        static void First(Pawn p, ThingDef c)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !p.IsColonist || log.rareEaten.ContainsKey(c.defName)) return;      // the bar's diners do not count
+            log.rareEaten[c.defName] = p.LabelShort;
+            Messages.Message(p.LabelShort + " is the first in the colony ever to have eaten the " + c.label + ". There cannot be many people alive who can say as much, and " + p.LabelShort + " will be saying it for a while.",
+                p, MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // a dish of the wishing tanuki: a wish between mouthfuls (until round 1632 it said the eater had cut it up)
+        static void Wish(Pawn p)
+        {
+            bool came = false;
+            if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
+            {
+                InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+                came = d != null && p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " ate a dish of the wishing tanuki, and made a wish between mouthfuls without meaning to.");
+            }
+            PitWishes.Write(p, null, "between mouthfuls of a dish of the wishing tanuki, without meaning to", -1, came);
+            if (came) return;
+            PitLog log = PitLog.Get;
+            Messages.Message(p.LabelShort + " ate a dish of the wishing tanuki and made a wish between mouthfuls, without meaning to. Nothing has come of it yet."
+                + (log != null && log.wishBookSent ? " It will be in the wish book, with the rest." : ""), p, MessageTypeDefOf.NeutralEvent, false);
+        }
+    }
+
+    // "ate the honeymoon whale": the rare one's name on OS_PitFeast_Rare (round 1632)
+    public class Thought_PitRareDish : Thought_Memory
+    {
+        public string creature;
+
+        public override string LabelCap
+        {
+            get { return creature.NullOrEmpty() ? base.LabelCap : ("ate the " + creature).CapitalizeFirst(); }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref creature, "osRareCreature");
         }
     }
 }
