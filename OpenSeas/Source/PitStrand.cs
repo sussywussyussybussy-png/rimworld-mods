@@ -7,6 +7,11 @@
 // A message names the find and the place below it came from. From PitBottles' hourly tick, at six in the morning.
 // THE FALLEN (round 1117). A colonist who dies on a layer and is left there when the layer goes is not lost with it: the
 // body is kept (PitBottles.fallen) and floats up to the cesspit's beach three to eight hours later, so it can be buried.
+// LAID TO REST AT HOME (round 1602). Each one given back is remembered (PitBottles.givenBack, twenty at most) until they
+// lie in a grave or sarcophagus on a home map. Then, the first hour they do, a message, and every colonist on that map
+// who did not think ill of them is glad of it (OS_PitThought_LaidToRestAtHome, +5 for ten days, up to three), and their
+// grief for that colonist ("my friend died" and the like) wears off half again as fast (PitLost.Soften, as for a lost
+// thing on a grave). From GiveBack, hourly. ErrorOnce 81237781.
 // ErrorOnce 81224378 to 81224380. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
@@ -67,7 +72,10 @@ namespace OpenSeas
         public static void GiveBack()
         {
             PitBottles b = PitBottles.Get;
-            if (b == null || b.fallen.Count == 0) return;
+            if (b == null) return;
+            try { Buried(b); }
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the fallen laid to rest at home: " + e, 81237781); }
+            if (b.fallen.Count == 0) return;
             Map m = CesspitDiving.Surface();
             if (m == null) return;
             int now = Find.TickManager.TicksGame;
@@ -80,10 +88,52 @@ namespace OpenSeas
                 b.fallen.RemoveAt(i);
                 b.fallenAt.RemoveAt(i);
                 if (c == null || c.Destroyed || !GenPlace.TryPlaceThing(c, at, m, ThingPlaceMode.Near)) continue;
+                if (c.InnerPawn != null && !b.givenBack.Contains(c.InnerPawn.thingIDNumber))
+                {
+                    b.givenBack.Add(c.InnerPawn.thingIDNumber);
+                    while (b.givenBack.Count > GivenBackMax) b.givenBack.RemoveAt(0);
+                }
                 string name = c.InnerPawn == null ? "one of the colony's dead" : c.InnerPawn.LabelShort;
                 Find.LetterStack.ReceiveLetter("The cesspit gives back " + name,
                     "The crystal water has brought " + name + " up from below and laid them on the cesspit's beach, at the edge of the water, as gently as the tide could manage. They can be carried home and buried.",
                     LetterDefOf.NeutralEvent, new LookTargets(c));
+            }
+        }
+
+        // ---------------------------------------------------------------- laid to rest at home (round 1602)
+        public const int GivenBackMax = 20;
+        public const string RestThought = "OS_PitThought_LaidToRestAtHome";
+
+        // one the cesspit gave back now lies in a grave at home: those who were fond of them are glad of it
+        static void Buried(PitBottles b)
+        {
+            if (b.givenBack.Count == 0) return;
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                Map map = maps[m];
+                if (!map.IsPlayerHome) continue;
+                List<Building> all = map.listerBuildings.allBuildingsColonist;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Building_Grave g = all[i] as Building_Grave;
+                    if (g == null || !g.Spawned || !g.HasCorpse || g.Corpse.InnerPawn == null) continue;
+                    Pawn dead = g.Corpse.InnerPawn;
+                    if (!b.givenBack.Remove(dead.thingIDNumber)) continue;
+                    int glad = 0;
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    {
+                        int op = 0;
+                        try { if (p.relations != null) op = p.relations.OpinionOf(dead); } catch { }
+                        if (op < 0) continue;
+                        PitThoughts.Give(p, RestThought);
+                        PitLost.Soften(p, dead);
+                        glad++;
+                    }
+                    Messages.Message(dead.LabelShort + " is laid to rest at home. The cesspit gave them back, and they lie under the sky now, not down there in the dark."
+                        + (glad > 0 ? " Those who were fond of them are glad of that." : ""), new LookTargets(g), MessageTypeDefOf.PositiveEvent, false);
+                    if (b.givenBack.Count == 0) return;
+                }
             }
         }
 
