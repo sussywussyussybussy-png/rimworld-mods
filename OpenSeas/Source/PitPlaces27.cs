@@ -122,6 +122,7 @@ namespace OpenSeas
             for (int z = sq.minZ + 4; z <= sq.maxZ - 4; z += 8) { Put(p, urn, sq.minX + 1, z); Put(p, urn, sq.maxX - 1, z); Put(p, seat, sq.minX + 3, z + 2); Put(p, seat, sq.maxX - 3, z + 2); }
 
             // (round 71) the town round about: the high street past the square, the terraces, the back lanes
+            tOffices = true;                                                                       // (round 140) the town hall stands among offices
             T_Around(p, new List<CellRect> { Span(b.minX, b.minZ, b.maxX + 4, b.maxZ), sq });
             ClearDoors(p);
             p.Rim(4f);

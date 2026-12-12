@@ -126,6 +126,7 @@ namespace OpenSeas
 
             // ---- the street (round 71): the exchange stands in its town, the high street past its doors, the terraces round
             // about whose telephones it put through
+            tOffices = true;                                                                       // (round 140) the exchange stands among offices
             T_Around(p, new List<CellRect> { b });
             Put(p, box, ccx - 8, b.minZ - 3); Put(p, box, ccx + 8, b.minZ - 3);
 

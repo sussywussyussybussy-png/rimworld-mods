@@ -225,4 +225,16 @@
     <size>(2,1)</size>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GiltWindow</defName>
+    <label>office window</label>
+    <description>An office's front window, its lower half frosted, a half curtain on a brass rail, and across the clear glass above it the firm's name in gilt letters in an arch. The gilt has outlasted the firm, and the name can no longer be read. Taken apart: the frame, a scraping of gold leaf, the curtain.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GiltWindow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
