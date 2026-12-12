@@ -350,6 +350,9 @@ namespace OpenSeas
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
             { "SulphurBasketsLit", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },     // round 207: its night twin
+            { "BathingSteps",   new[] { Y("WoodLog", 3, 6), Y("Cloth", 1, 2) } },                // round 222: bathing in the springs
+            { "RobeBench",      new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222
+            { "RobeBenchLit",   new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain

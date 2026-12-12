@@ -46,4 +46,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 222: bathing in the springs (PitPlacesG.cs, SulphurLayout; PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BathingSteps</defName>
+    <label>bathing steps</label>
+    <description>Three plank steps let down over the rim of a spring pool, the last one under the hot water, with a rope rail on posts either side to hold on by. The wood has gone grey-yellow with the crust and smells of eggs, and the steam comes up round it. Somebody thinks the sour water does them good. Taken apart: the planks, the posts, and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BathingSteps</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RobeBench</defName>
+    <label>bathers' bench</label>
+    <description>A thick plank bench up on the crust above a spring pool, with two white robes folded on it, a striped towel thrown over the end, a pair of wooden clogs underneath and a bucket of the spring water with a dipper in it for pouring over the head. The bathers are never seen; only the robes, folded a little differently each time. Taken apart: the bench, the robes and towel, and the bucket.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RobeBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RobeBenchLit</defName>
+    <label>bathers' bench, a lantern on it</label>
+    <description>The bathers' bench at night, with a lantern stood on the end of it above the towel, and the steam coming off the pool gold where the light goes through it. One of the robes is gone. Taken apart: the bench, the robes and towel, and the bucket.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RobeBenchLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

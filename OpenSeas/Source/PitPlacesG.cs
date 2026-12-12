@@ -1368,6 +1368,7 @@ namespace OpenSeas
             G_Quiet(p, 0.05f, 0.72f, -0.7f);
             TerrainDef crust = p.hi, basin = p.lo, throat = G_T("OS_PitAbyss", p.lo);
             int springs = 0;
+            List<Vector3> bathAt = new List<Vector3>(); List<float> bathR = new List<float>();
             for (int t = 0; t < 60 && springs < 7; t++)
             {
                 Vector3 src = PlaceSpot(p, 22, 24f);
@@ -1394,6 +1395,7 @@ namespace OpenSeas
                 }
                 p.Disc(src, 1.5f, delegate(IntVec3 c) { p.Floor(c, throat); });
                 Strip(p, at, at + d * Rand.Range(10f, 18f), 1.5f, basin);
+                if (pools.Count > 1) { bathAt.Add(pools[1]); bathR.Add(rs[1]); }
             }
             // fumaroles; (round 179) the miners have capped a few with clay pipes to run the sulphur off, and left their
             // baskets by them
@@ -1416,6 +1418,24 @@ namespace OpenSeas
                     continue;
                 }
                 p.Ring(at, 1.2f, 1, 1.4f, delegate(IntVec3 q) { p.Rock(q); });
+            }
+            // (round 222) in the first terrace pool below two or three of the springs, somebody bathes: steps let down over
+            // the north rim into the water, and a bench for the robes up on the crust behind them
+            ThingDef stepsDef = F("BathingSteps"), bench = F("RobeBench");
+            List<int> baths = new List<int>();
+            for (int i = 0; i < bathAt.Count; i++) baths.Add(i);
+            baths.Shuffle();
+            int bathers = Rand.RangeInclusive(2, 3);
+            foreach (int i in baths)
+            {
+                if (stepsDef == null || bench == null || bathers <= 0) break;
+                IntVec3 sc = (bathAt[i] + new Vector3(Rand.Range(-1f, 1f), 0f, bathR[i] - 0.6f)).ToIntVec3();
+                IntVec3 bc = sc + new IntVec3(Rand.RangeInclusive(-1, 1), 0, 3);
+                if (!sc.InBounds(p.map) || !bc.InBounds(p.map) || bc.GetTerrain(p.map) == basin || bc.GetTerrain(p.map) == throat) continue;
+                if (!G_Room(p, stepsDef, sc, 1) || !G_Room(p, bench, bc, 1) || !G_Joined(p, bc, 60)) continue;
+                Put(p, stepsDef, sc.x, sc.z);
+                Put(p, bench, bc.x, bc.z);
+                bathers--;
             }
             G_End(p, 4f);
         }
