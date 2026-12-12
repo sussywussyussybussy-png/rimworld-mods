@@ -17917,6 +17917,7 @@
         <glowRadius>3</glowRadius>
         <glowColor>(255,220,150,0)</glowColor>
       </li>
+      <li Class="OpenSeas.CompProperties_PitStageHouse" />      <!-- round 1498: the house, in the inspect line -->
     </comps>
   </ThingDef>
 
@@ -19305,6 +19306,9 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitCinemaScreen" />      <!-- round 1497: what is on, and choosing the next reel -->
+    </comps>
   </ThingDef>
   <!-- round 816: popcorn from beside the seats in the drowned cinema (PitCinema) -->
   <ThingDef ParentName="OS_PitFishBase">
