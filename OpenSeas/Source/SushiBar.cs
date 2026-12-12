@@ -797,6 +797,15 @@
 // ordered. The first time each day that an open bar finds it that hot, a message and a note over the bar
 // say that it is a day for sashimi and chirashi, and the bar's own text says so while it lasts.
 //
+// COLD DAY, HOT PLATES (round 1653; ColdDay, coldTold, coldFor, coldBare; in Serve where a diner chooses for
+// themselves, in Finished, ColdNotice in BarTick). The other way round: under freezing outdoors a diner whose
+// taste is for raw fish asks for a stew, a hotpot or something off the grill instead, and one who will eat
+// anything takes a hot plate while there is one in the stock ring. A raw plate that goes out all the same is
+// minded (a quarter star off, said in the review) unless something warm went with it: the soup course, a pot
+// of tea (not over ice), the tea ceremony, or sake warmed at the fire. Asked-for dishes, sets and flights are
+// served as ordered and not minded. The first time each open day that it is freezing, a message and a note
+// over the bar say so; the bar's own text says so while it lasts, with how many plates were minded, all told.
+//
 // SIDES SWITCHBOARD (sidesOff, sideUsed, sideSeason; Side, SideUse, SideNames; on the menu under "Cook a
 // pointed-at fish to order"). Six things the bar hands out without being asked each use something up: shaved
 // ice with berries, a shaving of ambergris, the drink poured for a fish they did not get, tea over ice, the
@@ -3545,6 +3554,19 @@ namespace OpenSeas
             Messages.Message("It is over 30C at " + Label + ": the diners will not want stew or anything off the grill today. They will ask for sashimi, chirashi and other cold plates, and mind a hot one unless the bar's room is kept cool.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // COLD DAY, HOT PLATES (round 1653)
+        public bool ColdDay { get { return Spawned && Map.mapTemperature.OutdoorTemp < 0f; } }
+        int coldTold = -1;                                  // the day the frost was last announced (not saved)
+        List<int> coldFor = new List<int>();                // diners handed a raw plate on a freezing day (not saved)
+        public int coldBare;                                // raw plates that went out with nothing warm beside them, all told
+        void ColdNotice()
+        {
+            if (!ColdDay || !open || !Hours || coldTold == GenDate.DaysPassed) return;
+            coldTold = GenDate.DaysPassed;
+            MoteMaker.ThrowText(DrawPos, Map, "A day for the hotpot", new Color(0.75f, 0.88f, 1f), 4f);
+            Messages.Message("It is freezing at " + Label + ": the diners will want stew, hotpot and anything off the grill today, and a raw plate goes down badly unless there is soup, tea or warmed sake with it.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
         // SIDES SWITCHBOARD: which extras are held back (a bit each), how often each went out this season, and the season counted
         public int sidesOff, sideSeason = -1;
         public List<int> sideUsed = new List<int>();
@@ -5657,6 +5679,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref markedDown, "markedDown", LookMode.Value);      // THE OLD PLATE GOES CHEAP
             if (Scribe.mode == LoadSaveMode.PostLoadInit && markedDown == null) markedDown = new List<int>();
             Scribe_Values.Look(ref cheapSold, "cheapSold");
+            Scribe_Values.Look(ref coldBare, "coldBare");      // COLD DAY, HOT PLATES (round 1653)
             Scribe_Collections.Look(ref praiseNames, "praiseNames", LookMode.Value);
             Scribe_Collections.Look(ref praiseFives, "praiseFives", LookMode.Value);
             Scribe_Collections.Look(ref monthNames, "monthNames", LookMode.Value);
@@ -9516,6 +9539,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] settling the tally: " + e, 81223679); }
             try { HotNotice(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] hot day, cold plates: " + e, 81223661); }
+            try { ColdNotice(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cold day, hot plates: " + e, 81238040); }
             try { Reserve(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reserving a pointed-at fish: " + e, 81223651); }
             try { PriceWar(); }
@@ -13009,10 +13034,23 @@ namespace OpenSeas
                 int taste = Diners.Taste(diner), purse = Diners.Purse(diner);
                 bool hot = HotDay && !BanquetOn;            // HOT DAY, COLD PLATES
                 if (hot && (taste == Diners.Stew || taste == Diners.Grilled)) taste = Diners.Raw;
+                bool freezing = ColdDay && !BanquetOn;          // COLD DAY, HOT PLATES (round 1653)
                 var liked = new List<Thing>();
-                if (taste != Diners.Any)
+                if (freezing && taste == Diners.Raw)
+                {
+                    // a taste for raw fish turns to the hotpot: a stew or a grilled plate, whichever there is
+                    for (int i = 0; i < stock.Count; i++) if (HotPlate(stock[i].def)) liked.Add(stock[i]);
+                }
+                else if (taste != Diners.Any)
                     for (int i = 0; i < stock.Count; i++) if (Diners.StyleOf(stock[i].def) == taste) liked.Add(stock[i]);
                 List<Thing> from = liked.Count > 0 ? liked : stock;
+                if (freezing && taste == Diners.Any)
+                {
+                    // whoever will eat anything takes a hot plate while there is one
+                    var warm = new List<Thing>();
+                    for (int i = 0; i < from.Count; i++) if (HotPlate(from[i].def)) warm.Add(from[i]);
+                    if (warm.Count > 0) from = warm;
+                }
                 if (hot)
                 {
                     var cold = new List<Thing>();
@@ -13123,6 +13161,7 @@ namespace OpenSeas
             lastBreathed = cd != null && cd.breathed;   // THE SLICK IN THE SOUP
             lastGlazed = cd != null && cd.glazed;       // THE GLAZE ASKED FOR (round 1609)
             if (diner != null && HotDay && !BanquetOn && HotPlate(def)) { if (hotFor.Count > 40) hotFor.RemoveRange(0, 20); hotFor.Add(diner.thingIDNumber); }
+            if (diner != null && ColdDay && !BanquetOn && Diners.StyleOf(def) == Diners.Raw) { if (coldFor.Count > 40) coldFor.RemoveRange(0, 20); coldFor.Add(diner.thingIDNumber); }      // COLD DAY, HOT PLATES
             if (cd != null && cd.boat && diner != null) { if (boatFor.Count > 40) boatFor.RemoveRange(0, 20); boatFor.Add(diner.thingIDNumber); }
             try       // THE OLD PLATE GOES CHEAP: a marked plate taken by a pauper or an ordinary diner
             {
@@ -13527,6 +13566,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kept bottle: " + e, 81223412); }
             bool hadCeremony = setDriver != null && setDriver.ceremony;
             bool misoWarm = false;
+            bool warmWith = (setDriver != null && setDriver.soup) || hadCeremony;      // COLD DAY, HOT PLATES (round 1653): soup, tea or warmed sake beside the plate
             if (setDriver != null && setDriver.soup && setDriver.miso)
             {
                 stars += setDriver.misoAged ? 1.5f : 1f;       // MISO CROCK
@@ -13694,6 +13734,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea pairing: " + e, 81223866); }
                 why += iced ? ", with tea poured over ice" : ", with a pot of tea";
+                if (!iced) warmWith = true;
             }
             else if (purse != Diners.Pauper || Rand.Chance(0.4f))
             {
@@ -13760,7 +13801,7 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the sommelier: " + e, 81223867); }
                         if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
                     }
-                    else if (hotSake) why += ", with sake warmed at the fire";
+                    else if (hotSake) { why += ", with sake warmed at the fire"; warmWith = true; }
                     else
                     {
                         bool overIce = false;
@@ -14083,6 +14124,10 @@ namespace OpenSeas
             {
                 if (HotAtCounter(diner)) { stars -= 0.5f; why += ", a hot plate on a day too hot for one"; }
                 else why += ", a hot plate on a hot day, but the room was cool";
+            }
+            if (diner != null && coldFor.Remove(diner.thingIDNumber) && !feast && !request)      // COLD DAY, HOT PLATES (round 1653)
+            {
+                if (!warmWith) { stars -= 0.25f; coldBare++; why += ", a cold plate on a freezing day with nothing warm to go with it"; }
             }
             if (regular && !feast && ReopenNow) { stars += 0.25f; why += ", come to see the new room, " + oldPlaceLines[Mathf.Abs(diner.thingIDNumber) % oldPlaceLines.Length]; }
             if (diner != null && ticketLooked.Remove(diner.thingIDNumber) && !feast) { stars += 0.25f; why += ", having looked round the place with a number in hand"; }
@@ -15347,6 +15392,7 @@ if (BarProgress.FishOfDay != null)
             if (SignOfDay) sb.AppendLine("Signboard: shows the fish of the day, " + BarProgress.FishOfDay.label + ", while a dish of it is in stock.");
             if (house != null && BarProgress.SignNear(this)) sb.AppendLine("Signboard: shows the " + house.label + " (seats fill " + Mathf.RoundToInt((SignDraw - 1f) * 100f) + "% faster)");
             if (HotDay) sb.AppendLine("Over 30C today: diners want cold plates, and mind a stew or anything grilled unless the room is cool.");
+            else if (ColdDay) sb.AppendLine("Freezing today: diners want stew, hotpot or a grilled plate, and mind a raw one with no soup, tea or warmed sake beside it" + (coldBare > 0 ? " (" + coldBare + " minded so far)." : "."));      // COLD DAY, HOT PLATES
             if (heldBack > 0) sb.AppendLine("Old plates held back from the critic and magnates: " + heldBack + (cheapSold > 0 ? ", " + cheapSold + " sold on at a third off" : "") + ".");
             if (flight || flightsSold > 0) sb.AppendLine("Tasting flights sold: " + flightsSold + (flight ? "" : " (not offered now)") + (pairings > 0 ? ", " + pairings + " of them paired with sake" : "") + (teaPairings > 0 ? ", " + teaPairings + " with three teas" : ""));
             if (priceWarDay >= GenDate.DaysPassed - 1 && priceWarDays > 0) sb.AppendLine("Price war: the house dish chalked below its worth " + priceWarDays + (priceWarDays == 1 ? " day" : " days") + " running; the rival loses a point of standing for each.");      // PRICE WAR ON THE RIVAL
