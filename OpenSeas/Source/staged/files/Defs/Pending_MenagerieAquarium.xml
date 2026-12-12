@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1583: the keeper's keys rattled at home in a prison break (PitMenagerie.Rattle) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeysRattled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rattled the keeper's keys</label>
+        <description>I shook the menagerie keeper's keys and they all stopped and stood still, waiting to be put back. I did not know I could do that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
