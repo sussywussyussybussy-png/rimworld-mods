@@ -1,5 +1,5 @@
 # Art for the sushi bar's own rounds in the cesspit loop (area SushiBar). Run from OpenSeas/:
-#   python3 Source/AudioGen/cloud/PitArt_SushiBar.py mopbucketwet
+#   python3 Source/AudioGen/cloud/PitArt_SushiBar.py mopbucketwet snackbowlempty
 import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from CesspitArt import *
 
 COOKING = 'Textures/OpenSeas/Cooking/'
@@ -42,6 +42,33 @@ def mopbucketwet():
     for (x, y) in ((44, 420), (82, 426), (120, 420)):                              # drops
         d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=fig)
     im.resize((128, 128), Image.LANCZOS).save(COOKING + 'MopBucket_Wet.png')
+
+
+def snackbowlempty():
+    # round 1515, THE BOWL SAYS HOW FULL: the snack bowl as it is (SnackBowl.png), with the snacks gone: the red
+    # lacquer inside shows, darker on the back wall, paler on the bottom, a shine at the upper left, a few crumbs
+    S = 512
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    box = [66, 158, 446, 308]                                                      # the opening, inside the rim
+    d.ellipse(box, fill=(70, 20, 20, 255))                                         # the back wall, in shadow
+    d.ellipse([84, 180, 428, 308], fill=(104, 32, 28, 255))                        # the wall coming down
+    d.ellipse([132, 220, 380, 304], fill=(150, 50, 42, 255))                       # the bottom of the bowl
+    d.ellipse([170, 236, 330, 290], fill=(172, 66, 52, 255))                       # catching the light
+    d.arc([92, 170, 300, 300], 196, 250, fill=(214, 116, 100, 255), width=10)      # a shine on the wall, upper left
+    d.ellipse(box, outline=OUTLINE, width=9)                                       # the rim's inner edge
+    rnd = random.Random(1515)
+    # what is left: one pale cracker, one green pea, a crumb or two, and dust
+    for (x, y, r, c) in ((296, 262, 17, (236, 226, 200)), (218, 278, 13, (226, 190, 120)), (338, 282, 10, (130, 158, 88)),
+                         (250, 252, 7, (214, 176, 112))):
+        d.ellipse([x - r, y - r * 0.72, x + r, y + r * 0.72], fill=c + (255,), outline=OUTLINE, width=5)
+        d.ellipse([x - r * 0.55, y - r * 0.5, x - r * 0.05, y - r * 0.15], fill=(255, 250, 235, 200))
+    for k in range(12):
+        x = rnd.uniform(170, 360); y = rnd.uniform(246, 296)
+        d.ellipse([x - 3, y - 2.5, x + 3, y + 2.5], fill=(214, 176, 112, 255))
+    im = Image.open(COOKING + 'SnackBowl.png').convert('RGBA')
+    im.alpha_composite(lay.resize((128, 128), Image.LANCZOS))
+    im.save(COOKING + 'SnackBowl_Empty.png')
 
 
 if __name__ == '__main__':

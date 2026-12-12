@@ -282,6 +282,11 @@
 // as the seated do (and take a drink with it, SNACK AND A DRINK), and their wait in the queue starts again
 // from nothing. One portion a queuer. The bar's text says how many portions are left in reach whenever a
 // bowl is about, and counts the portions handed down the queue.
+// THE BOWL SAYS HOW FULL (round 1515; Building_SnackBowl, SnacksInReach; SnackBowl_Empty.png). The bowl knows its
+// bar (the nearest within six cells). Selected, it says how many portions of bar snacks are in that bar's reach
+// ("running low" at five or fewer) and how often it has gone down the queue. With none in reach, or no bar near,
+// it is drawn empty: red lacquer, a cracker and a few crumbs. The bar's own line now counts every stack in its
+// ring, where before it named only the first stack it found. ErrorOnce 81237351.
 //
 // SNACK AND A DRINK (snackDrinks, snackDrinkSilver; in BarSnack; the inspect string). Salt sells the bottle.
 // A waiting diner who helps themselves to bar snacks takes a drink with them at once if the bar is pouring
@@ -5971,6 +5976,22 @@ namespace OpenSeas
             }
             host = back;
             Messages.Message(back.LabelShort + " is back behind the counter at " + Label + ", the apology made.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE BOWL SAYS HOW FULL (round 1515): every portion of bar snacks in the ring, not only the first stack found.
+        public int SnacksInReach()
+        {
+            if (!Spawned) return 0;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SnackName);
+            if (def == null) return 0;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            int n = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t != null && t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(Position, StockRadius)) n += t.stackCount;
+            }
+            return n;
         }
 
         Thing InReach(string defName)
@@ -14392,8 +14413,8 @@ if (BarProgress.FishOfDay != null)
             if (verdictDish != null && verdictDay == GenDate.DaysPassed && !verdictUsed && host != null) sb.AppendLine(host.LabelShort + " ate the " + verdictDish.label + " before service and can speak for it: half a star for the first diner given one.");
             if (BarProgress.SnackBowlNear(this))
             {
-                Thing bowlStock = InReach(SnackName);
-                sb.AppendLine("Snack bowl: " + (bowlStock == null ? "empty" : bowlStock.stackCount + (bowlStock.stackCount == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
+                int bowlStock = SnacksInReach();       // THE BOWL SAYS HOW FULL (round 1515): all the stacks, not the first
+                sb.AppendLine("Snack bowl: " + (bowlStock <= 0 ? "empty" : bowlStock + (bowlStock == 1 ? " portion" : " portions") + " in reach") + ". Offered down the queue " + bowlOffers + (bowlOffers == 1 ? " time." : " times."));
             }
             if (Spawned && BarProgress.SeasonIndex(Map) == 3) sb.AppendLine(BrazierWarm ? "The brazier is burning: diners seated out of doors do not mind the cold." : "The brazier is cold (a log of wood a day from the ring, by the host).");
             if (ChimeOn) sb.AppendLine("The wind chime is ringing: diners waiting are a fifth more patient this hour.");
@@ -18447,6 +18468,60 @@ if (!DrawStars(bar, screen))
 
     // WET FLOOR (round 1500): the mop and bucket stands with a yellow wet-floor sign beside it while a bar in reach has
     // its floor wet from the mop.
+    // THE BOWL SAYS HOW FULL (round 1515): the snack bowl knows its bar. Selected, it says how many portions of bar
+    // snacks are in that bar's reach; with none (or no bar near) it is drawn empty, a few crumbs in the lacquer.
+    public class Building_SnackBowl : Building
+    {
+        static Graphic emptyGraphic;
+        int checkedAt = -99999, portions;
+        Building_SushiBar bar;
+
+        void Look()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - checkedAt <= 250 && now >= checkedAt) return;
+            checkedAt = now;
+            bar = null;
+            portions = 0;
+            try
+            {
+                float best = 999f;
+                foreach (Building_SushiBar b in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    float d = b.Position.DistanceTo(Position);
+                    if (d <= BarProgress.DecorRadius && d < best) { best = d; bar = b; }
+                }
+                if (bar != null) portions = bar.SnacksInReach();
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl's count: " + e, 81237351); }
+        }
+
+        public override Graphic Graphic
+        {
+            get
+            {
+                if (!Spawned || def.graphicData == null) return base.Graphic;
+                Look();
+                if (portions > 0) return base.Graphic;
+                if (emptyGraphic == null) emptyGraphic = GraphicDatabase.Get<Graphic_Single>("OpenSeas/Cooking/SnackBowl_Empty", ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
+                return emptyGraphic;
+            }
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            if (!Spawned) return s;
+            Look();
+            string line;
+            if (bar == null) line = "No sushi bar within six cells. The bowl is empty, and nobody to fill it.";
+            else if (portions <= 0) line = "Empty. There are no bar snacks in reach of " + bar.Label + ", only crumbs.";
+            else line = portions + (portions == 1 ? " portion" : " portions") + " of bar snacks in reach of " + bar.Label + "." + (portions <= 5 ? " Running low." : "")
+                + (bar.bowlOffers > 0 ? " Offered down the queue " + bar.bowlOffers + (bar.bowlOffers == 1 ? " time." : " times.") : "");
+            return (s.NullOrEmpty() ? "" : s + "\n") + line;
+        }
+    }
+
     public class Building_MopBucket : Building
     {
         static Graphic wetGraphic;
