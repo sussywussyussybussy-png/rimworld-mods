@@ -433,6 +433,8 @@
 // hour has gone: a message says which it is, and from then the "Give the held seat away" order and the
 // inspect string say it too ("they are only late" or "they are not coming"). The read is always right. A
 // lesser host, or one away from the post, learns nothing until the hour is up, as before.
+// READ SOONER (round 1640; ReadAfter). A better host reads it sooner: Social 15 once a quarter of the hour has
+// gone, Social 18 as soon as the seat is held (the message says it was read at once). Still only at the post.
 //
 // WORD FROM THE HOUSEHOLD (sentBy, sentName, sentCount; in Bookings, Finished and the booking book's lines). A
 // bar with a regular household is recommended by it. When a day's booking is a new name (not a party coming
@@ -4958,17 +4960,28 @@ namespace OpenSeas
             get
             {
                 int now = Find.TickManager.TicksGame;
-                if (heldUntil <= now || heldUntil - now > 1250) return false;
-                if (host == null || host.skills == null || !HostAtPost) return readTold == heldUntil;
-                return readTold == heldUntil || host.skills.GetSkill(SkillDefOf.Social).Level >= 10;
+                if (heldUntil <= now) return false;
+                if (readTold == heldUntil) return true;
+                if (host == null || host.skills == null || !HostAtPost) return false;
+                return heldUntil - now <= ReadAfter(host.skills.GetSkill(SkillDefOf.Social).Level);
             }
+        }
+        // READ SOONER (round 1640): how long before the hold runs out a host of this Social can read the party; the
+        // hold is an hour (2500 ticks). Social 18: at once. Social 15: after a quarter of the hour. Social 10: half.
+        public static int ReadAfter(int social)
+        {
+            if (social >= 18) return 2500;
+            if (social >= 15) return 1875;
+            if (social >= 10) return 1250;
+            return -1;
         }
         public string ReadWord { get { return heldLate ? "they are only late, and will come" : "they are not coming"; } }
         void ReadParty()
         {
             if (heldUntil <= 0 || readTold == heldUntil || !PartyRead) return;
             readTold = heldUntil;
-            Messages.Message(host.LabelShort + " has read the " + (bookName.NullOrEmpty() ? "booked" : bookName) + " party's lateness at " + Label + ": " + ReadWord + "." + (heldLate ? " Keep the seat." : " The seat can be given away."), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            string soon = heldUntil - Find.TickManager.TicksGame > 1875 ? "has read at once, as the seat was held, the " : "has read the ";      // READ SOONER (round 1640)
+            Messages.Message(host.LabelShort + " " + soon + (bookName.NullOrEmpty() ? "booked" : bookName) + " party's lateness at " + Label + ": " + ReadWord + "." + (heldLate ? " Keep the seat." : " The seat can be given away."), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
         // WORD FROM THE HOUSEHOLD
         public string sentBy, sentName;
