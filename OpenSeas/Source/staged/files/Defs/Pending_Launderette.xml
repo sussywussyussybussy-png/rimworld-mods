@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================ tumbled by a tumble sea snake (PitLaunderette.cs, round 1487) -->
+  <HediffDef>
+    <defName>OS_PitTumbled</defName>
+    <label>tumbled</label>
+    <description>Rolled over and over across the drowned launderette's floor in the coils of a tumble sea snake, like a load in a dryer. The room will not stop going round, and the stomach has views of its own. It settles in an hour or so.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.85, 0.9)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <vomitMtbDays>0.04</vomitMtbDays>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.1</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Tumbled</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tumbled</label>
+        <description>A sea snake as white as a sheet got its coils round me in the drowned launderette and rolled me over and over across the floor like a shirt in a dryer, and then just let go. I still don't know which way is up. I don't think I'll ever do a hot wash again.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

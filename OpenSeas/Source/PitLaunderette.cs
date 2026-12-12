@@ -45,11 +45,17 @@
 //  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
 //    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
 //    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
+//  - TUMBLED (round 1487). A hunting tumble sea snake that gets within TumbleReach of a standing diver does not bite:
+//    it throws its coils round them and tumbles over and over with them across the floor, like a load in a dryer, and
+//    lets go TumbleFrom to TumbleTo cells away, somewhere they can still walk back from (Landing). They are stunned
+//    TumbleStun ticks, "tumbled" (-3), and dizzy and sick for an hour or so (OS_PitTumbled: slower, a little dazed,
+//    and liable to be sick); a dizzy diver is not tumbled again until it wears off. The snake stays where it was.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -71,6 +77,9 @@ namespace OpenSeas
         public const int SpinEvery = 3, SpinStun = 180;
         public const float SpinReach = 2.5f;
         public const string DrawerDef = "OS_PitSockDrawer";
+        public const string TumbleDef = "Fish_Pit_TumbleShark", TumbledDef = "OS_PitTumbled";
+        public const float TumbleReach = 1.5f;
+        public const int TumbleFrom = 5, TumbleTo = 9, TumbleStun = 120;
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -101,6 +110,7 @@ namespace OpenSeas
             if (mem == null) return;
             Seal(map, mem);
             Press(map, mem);
+            Tumble(map);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MachineDef);
             if (def == null) return;
             List<Thing> machines = map.listerThings.ThingsOfDef(def);
@@ -352,6 +362,52 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, burnt ? "*tssss* ow" : "*tssss*", 3f);
                 Messages.Message("An ironing lobster has walked over " + p.LabelShort + " in the drowned launderette, warm as a hot iron, and pressed them flat, and everything they have on is crisp and neat" + (mended > 0 ? " and mended where it was worn" : "") + (burnt ? ". It was a little too hot." : "."), new LookTargets(p), burnt ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- tumbled (round 1487)
+        static void Tumble(Map map)
+        {
+            List<Pawn> snakes = PitLido.Alive(map, TumbleDef);
+            if (snakes.Count == 0) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TumbledDef);
+            if (hd == null) return;
+            foreach (Pawn snake in snakes)
+            {
+                if (!snake.InMentalState || snake.Faction == Faction.OfPlayer) continue;
+                Pawn p = null;
+                foreach (Pawn c in map.mapPawns.FreeColonistsSpawned)
+                    if (!c.Dead && !c.Downed && c.health != null && !c.health.hediffSet.HasHediff(hd) && c.Position.InHorDistOf(snake.Position, TumbleReach)) { p = c; break; }
+                if (p == null) continue;
+                IntVec3 to;
+                if (!Landing(p, map, out to)) continue;
+                try { p.Position = to; p.Notify_Teleported(true, true); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitLaunderette.Tumble: " + e, 81237220); continue; }
+                p.health.AddHediff(hd);
+                if (p.stances != null) p.stances.stunner.StunFor(TumbleStun, snake, false, false);
+                PitThoughts.Give(p, "OS_PitThought_Tumbled");
+                MoteMaker.ThrowText(snake.DrawPos, map, "*whump whump whump*", 3f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*urgh*", 3f);
+                Messages.Message("A tumble sea snake has thrown its coils round " + p.LabelShort + " in the drowned launderette and rolled over and over with them across the lino, the way a load goes round in a dryer, and let go of them " + (int)Math.Round(p.Position.DistanceTo(snake.Position)) + " cells away. They are dizzy and sick, and the room will not stop going round. It is still hunting.", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // where a tumbled diver comes to a stop: a standing cell TumbleFrom to TumbleTo cells off, empty, that they can
+        // walk back from
+        static bool Landing(Pawn p, Map map, out IntVec3 to)
+        {
+            IntVec3 from = p.Position;
+            for (int i = 0; i < 12; i++)
+            {
+                float a = Rand.Range(0f, 360f) * (float)Math.PI / 180f, d = Rand.Range((float)TumbleFrom, (float)TumbleTo);
+                IntVec3 aim = new IntVec3(from.x + (int)Math.Round(Math.Cos(a) * d), 0, from.z + (int)Math.Round(Math.Sin(a) * d)).ClampInsideMap(map);
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(aim, map, 1, x => x != from && x.Standable(map) && !x.Fogged(map) && x.GetFirstPawn(map) == null && map.reachability.CanReach(from, x, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors)), out c)) continue;
+                if (c.InHorDistOf(from, TumbleFrom - 1)) continue;
+                to = c;
+                return true;
+            }
+            to = IntVec3.Invalid;
+            return false;
         }
 
         // ---------------------------------------------------------------- the dryer bear (round 781; a seal until redesign 1)

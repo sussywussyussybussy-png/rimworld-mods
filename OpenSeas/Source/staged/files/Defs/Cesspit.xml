@@ -10671,7 +10671,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TumbleShark</defName>
     <label>tumble sea snake</label>
-    <description>A sea snake white as a sheet in the wash, banded faintly grey, that hunts the drowned launderette at night by throwing its coils round what it catches and tumbling over and over with it, the way washing tumbles in a dryer.</description>
+    <description>A sea snake white as a sheet in the wash, banded faintly grey, that hunts the drowned launderette at night by throwing its coils round what it catches and tumbling over and over with it across the floor, the way washing tumbles in a dryer, until it lets go somewhere else entirely.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TumbleShark</texPath>
     </graphicData>
