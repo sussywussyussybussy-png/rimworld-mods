@@ -653,6 +653,7 @@ namespace OpenSeas
         public Dictionary<int, int> stepOn = new Dictionary<int, int>();        // diver -> looks stood at an escalator
         public Dictionary<int, int> rode = new Dictionary<int, int>();          // diver -> tick they last rode one    // round 747: the wave machine has run this dive    // round 746: divers a turnstile caecilian has dealt with                                                    // round 744: the lido café has opened this dive                                              // round 743: the closing bell has rung this dive                         // round 741: divers who have blown the lifeguard's whistle this dive                            // divers who have dived this dive                                                  // 0 not yet, 1 in, 2 lifted                            // round 733: divers warned of the wrecker's false light this dive                                               // the keeper's log has this dive's entry (round 731)                                              // the lamp's beam has gone round this dive                                              // the lost luggage found this dive                                              // the line is clear this dive                                                    // round 722: the station tea room opened this dive                          // divers whose ticket the guard shark punched this dive
         public List<int> drained = new List<int>();                        // pools drained by pulling the plug sea squirt (round 644)
+        public List<int> loofahed = new List<int>();                       // round 1585: divers a loofah star has scrubbed, this dive
         public int favourUntil;                                                        // round 1360: the matron's favour, bought with a token
         public bool basketLooked;                                                      // round 1359: the boiler room's lost-and-found basket, this dive
         public bool privateOpen, toldPrivate;                                          // round 1358: the bathhouse's private pool, paid for in tokens
@@ -1822,6 +1823,8 @@ namespace OpenSeas
             if (fareSpotted == null) fareSpotted = new List<int>();
             Scribe_Collections.Look(ref drained, "osDrained", LookMode.Value);
             if (drained == null) drained = new List<int>();
+            Scribe_Collections.Look(ref loofahed, "osLoofahed", LookMode.Value);
+            if (loofahed == null) loofahed = new List<int>();
             Scribe_Collections.Look(ref buckets, "osBuckets", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

@@ -55,6 +55,9 @@
 //    spring, the old way of paying: the pipes knock their thanks, the spring runs hot for a day (PitLog.springHotUntil,
 //    as if the furnace below had been stoked), and its next burp is generous (springTipped: more coins, a token back
 //    for certain, salts for certain, and a much better chance of a ring).
+//  - THE LOOFAH STAR'S SCRUB (round 1585, Loofahs). By day a loofah star comes over to a diver who keeps still and,
+//    after a few looks, scrubs them all over, once a dive each: +3, it counts as a bath, and it scrubs off a verruca
+//    from the drowned lido's tiles, which no doctor can touch.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -139,6 +142,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the token pedlar: " + e, 81237064); }
             try { Furnace(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse furnace: " + e, 81224038); }
+            try { Loofahs(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the loofah stars: " + e, 81237700); }
             ThingDef poolDef = DefDatabase<ThingDef>.GetNamedSilentFail(Pool);
             if (poolDef == null) return;
             List<Thing> pools = map.listerThings.ThingsOfDef(poolDef);
@@ -588,6 +593,71 @@ namespace OpenSeas
             FleckMaker.WaterSplash(pool.DrawPos, map, 2.5f, 4f);
             MoteMaker.ThrowText(pool.DrawPos, map, "glug", 3f);
             Messages.Message(p.LabelShort + " has pulled a plug sea squirt out of a cold pool's plughole, and the pool has drained, gurgling, into somewhere far below. On the tiles at the bottom: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE LOOFAH STAR'S SCRUB (round 1585, Loofahs). By day a loofah star (Fish_Pit_LoofahCrab) comes over to a diver
+        // who has stood still in one place a look (within LoofahCall) and settles at their feet, and once they have kept
+        // still StillLooks looks with one within LoofahReach, it scrubs them all over, once a dive each (mem.loofahed):
+        // "scrubbed by a loofah star" (OS_PitThought_LoofahScrubbed, +3), and it counts as a bath for the matron's count.
+        // It has no patience with a verruca: one picked up off the drowned lido's tiles (OS_PitVerruca, which no doctor
+        // can touch) is scrubbed clean away, the second cure after the chlorine goby's.
+        public const string LoofahDef = "Fish_Pit_LoofahCrab", VerrucaDef = "OS_PitVerruca";
+        public const float LoofahCall = 10f, LoofahReach = 1.9f;
+        public const int StillLooks = 3;
+        static readonly Dictionary<int, IntVec3> stillAt = new Dictionary<int, IntVec3>();     // diver -> where they stood last look (not saved)
+        static readonly Dictionary<int, int> stillFor = new Dictionary<int, int>();            // diver -> looks stood there
+
+        static void Loofahs(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> stars = PitLido.Alive(map, LoofahDef);
+            if (stars.Count == 0) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                int id = p.thingIDNumber;
+                if (p.Downed || mem.loofahed.Contains(id)) continue;
+                IntVec3 was;
+                int looks = stillAt.TryGetValue(id, out was) && was == p.Position && stillFor.ContainsKey(id) ? stillFor[id] + 1 : 0;
+                stillAt[id] = p.Position;
+                stillFor[id] = looks;
+                if (looks == 0) continue;
+                Pawn star = null, near = null;
+                float bd = LoofahCall * LoofahCall;
+                for (int i = 0; i < stars.Count; i++)
+                {
+                    Pawn f = stars[i];
+                    if (f.InMentalState) continue;
+                    float dd = (f.Position - p.Position).LengthHorizontalSquared;
+                    if (dd <= LoofahReach * LoofahReach) { star = f; break; }
+                    if (dd <= bd) { bd = dd; near = f; }
+                }
+                if (star == null)
+                {
+                    // it comes gliding over to settle at their feet
+                    if (near == null || (near.CurJob != null && near.CurJob.def == JobDefOf.Goto)) continue;
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 1.5f, TraverseParms.For(near), c => c.Standable(map) && c != p.Position, null, out to)) continue;
+                    Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    job.locomotionUrgency = LocomotionUrgency.Walk;
+                    near.jobs.StartJob(job, JobCondition.InterruptForced);
+                    continue;
+                }
+                if (looks < StillLooks) { MoteMaker.ThrowText(star.DrawPos, map, "*scrub*", 2.5f); continue; }
+                mem.loofahed.Add(id);
+                bool verruca = false;
+                HediffDef vd = DefDatabase<HediffDef>.GetNamedSilentFail(VerrucaDef);
+                if (vd != null && p.health != null)
+                {
+                    Hediff h;
+                    while ((h = p.health.hediffSet.GetFirstHediffOfDef(vd)) != null) { p.health.RemoveHediff(h); verruca = true; }
+                }
+                Bathed(p);
+                PitThoughts.Give(p, "OS_PitThought_LoofahScrubbed");
+                MoteMaker.ThrowText(p.DrawPos, map, "*scrub, scrub, scrub*", 3.5f);
+                Messages.Message(p.LabelShort + " has stood still long enough on the drowned bathhouse's tiles for a loofah star to glide over and start on them: behind the ears, the backs of the knees, between the toes, slowly and very thoroughly, the way somebody's grandmother used to." + (verruca ? " It found the verruca from the lido's tiles, and stayed on it, and went at it, and when it had finished the verruca was gone." : " They come up pink and new."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // anything hunting gives it up while she is here
