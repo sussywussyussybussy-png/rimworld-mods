@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedScale</defName>
+    <label>shed scale</label>
+    <description>A scale as broad as a door, shed on the road by whatever passes along it, horn-dark and ringed like a tree, with a sheen on it like oil on water. It is still warm on the side that lay against it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedScale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Vertebra</defName>
+    <label>great vertebra</label>
+    <description>One bone of a backbone, a wheel of bone a diver could stand inside, with its wings and its spine still on it. The rest of the animal is further along the road, in pieces, and so is the next one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Vertebra</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PickledSeal</defName>
+    <label>pickled seal</label>
+    <description>A seal that strayed into the brine and lay down at its edge, and has lain there since, glossy and whole, its whiskers crusted with salt, its eyes shut. It does not smell of anything. It will not, ever.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PickledSeal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostKite</defName>
+    <label>kite</label>
+    <description>A paper kite, red and yellow, come down on the cloud-floor with its string still trailing up into the pale blue and its tail of paper bows lying in a curl. Somebody above was flying it, once, on a windy day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostKite</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DippedOar</defName>
+    <label>oar</label>
+    <description>An oar dipping down through the bright floor from a boat on the other side of it, its blade wet and dripping upwards, the ripples going out round it in rings. Now and then it moves, as if somebody up there were still rowing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DippedOar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

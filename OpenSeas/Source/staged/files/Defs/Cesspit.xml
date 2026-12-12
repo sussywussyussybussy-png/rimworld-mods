@@ -16985,7 +16985,7 @@
       <boulders>2</boulders>
       <ruins>10</ruins>
       <feature>OS_PitFeature_Column</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_BellKelp</plant>
       <plantPatches>6</plantPatches>
@@ -17412,7 +17412,7 @@
       <wall>6</wall>
       <boulders>5</boulders>
       <feature>OS_PitFeature_Siphon</feature>
-      <features>45</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_DeepLantern</plant>
       <plantPatches>6</plantPatches>
@@ -17513,7 +17513,7 @@
       <boulders>3</boulders>
       <ruins>4</ruins>
       <feature>OS_PitFeature_Wreck</feature>
-      <features>70</features>
+      <features>0</features>
       <featureCluster>5</featureCluster>
       <plant>OS_PitPlant_BellKelp</plant>
       <plantPatches>6</plantPatches>
@@ -17546,7 +17546,7 @@
       <rock>Slate</rock>
       <boulders>4</boulders>
       <feature>OS_PitFeature_Tentacle</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>6</plantPatches>
@@ -17579,7 +17579,7 @@
       <rock>Marble</rock>
       <boulders>3</boulders>
       <feature>OS_PitFeature_Clam</feature>
-      <features>40</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_MirrorPearlweed</plant>
       <plantPatches>6</plantPatches>
@@ -17613,7 +17613,7 @@
       <wall>7</wall>
       <boulders>4</boulders>
       <feature>OS_PitFeature_Prism</feature>
-      <features>60</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
       <plant>OS_PitPlant_GlassKelp</plant>
       <plantPatches>5</plantPatches>
@@ -17647,7 +17647,7 @@
       <boulders>4</boulders>
       <trench>OS_PitDarkSilt</trench>
       <feature>OS_PitFeature_Fossil</feature>
-      <features>40</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>6</plantPatches>
@@ -17680,7 +17680,7 @@
       <rock>Slate</rock>
       <boulders>4</boulders>
       <feature>OS_PitFeature_Starstone</feature>
-      <features>25</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_DeepLantern</plant>
       <plantPatches>5</plantPatches>
@@ -17712,7 +17712,6 @@
       <driftLow>OS_PitAbyss</driftLow>
       <rock>Slate</rock>
       <boulders>4</boulders>
-      <trench>OS_PitBoneSand</trench>
       <ribcage>true</ribcage>
       <feature>OS_PitFeature_Rib</feature>
       <features>20</features>
@@ -17786,7 +17785,7 @@
       <pools>6</pools>
       <poolFloor>OS_PitTar</poolFloor>
       <feature>OS_PitFeature_Tooth</feature>
-      <features>35</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_SmokeFern</plant>
       <plantPatches>5</plantPatches>
@@ -18446,7 +18445,7 @@
       <rock>Slate</rock>
       <boulders>3</boulders>
       <feature>OS_PitFeature_DivingBell</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_DeepLantern</plant>
       <plantPatches>5</plantPatches>
@@ -18479,7 +18478,7 @@
       <rock>Marble</rock>
       <boulders>2</boulders>
       <feature>OS_PitFeature_EggTree</feature>
-      <features>40</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>4</plantPatches>
@@ -18512,7 +18511,7 @@
       <rock>Limestone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Keel</feature>
-      <features>14</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
       <plant>OS_PitPlant_BellKelp</plant>
       <plantPatches>4</plantPatches>
@@ -18546,7 +18545,7 @@
       <rock>Slate</rock>
       <boulders>0</boulders>
       <feature>OS_PitFeature_Lash</feature>
-      <features>36</features>
+      <features>0</features>
       <featureCluster>6</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>2</plantPatches>
@@ -18677,7 +18676,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_DryTank</feature>
-      <features>24</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
     </genStep>
   </GenStepDef>

@@ -1,0 +1,852 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.Noise;
+
+// THE NATURAL PLACES, round H: each of sixteen strange places below the shelf has a shape of its own and the set pieces
+// its description promises, so that a diver who has read it knows the place at a glance:
+//   Curtain     the glowing curtain: open black water hung with long swaying curtains of living chains
+//   BrineLake   the brine lake: a lake on the floor with its own shore, salt crust and shingle, a jetty, the pickled
+//   Kraken      the kraken's garden: tentacles thick as trees curling up out of dark holes in the floor
+//   Pearl       the pearl beds: open giant clams in rows in beds on pale sand, lanes between
+//   Mirror      the mirror floor: one great still mirror, everything on it exactly mirrored, ripples round the hole
+//   Prism       the prism caves: faceted crystal chambers and straight tunnels in solid stone, striped like a rainbow
+//   Fossil      the fossil bed: strata in bands, scarps with fossil slabs in their faces, a great skeleton in the stone
+//   Starfall    the fallen stars: a few great impacts with silver rays, grazing gouges, a strewn field
+//   Unbottom    the unbottom: black stone plates split by cracks of dark water, false holes going down
+//   Leviathan   the leviathan's road: a worn trench across the whole layer, banks of stone, carcasses either side
+//   Hollow      the hollow moon: craters of every size, dark seas, shadows all on one side
+//   Maw         the black maw: rows of great teeth in rings round the throat, gums between
+//   DrownedSky  the drowned sky: cloud banks with their shadows, rain falling from them, a rainbow, kites come down
+//   Heart       the beating heart: four chambers with their valves round the hole, vessels branching out to the edges
+//   Eye         the open eye: the almond of the eye, its iris and pupil round the hole, lids and fans of lashes
+//   Underside   the upside-down sea: the bright rippling surface seen from below, boats' bottoms floating on it
+// Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public static partial class PitLayouts
+    {
+        // ---------------------------------------------------------------- small helpers (round H)
+        static float H_Dot(Vector3 a, Vector3 b) { return a.x * b.x + a.z * b.z; }
+        static void H_Floor(PitPlan p, IntVec3 c, TerrainDef t) { if (c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, t); }
+        static void H_Put(PitPlan p, ThingDef d, Vector3 v) { IntVec3 c = v.ToIntVec3(); Put(p, d, c.x, c.z); }
+        static void H_AllFloor(PitPlan p, TerrainDef t) { foreach (IntVec3 c in p.map.AllCells) p.Floor(c, t); }
+        static Vector3 H_Spot(PitPlan p, float fromMid, float margin, List<Vector3> apart, float gap)
+        {
+            for (int t = 0; t < 60; t++)
+            {
+                Vector3 v = new Vector3(Rand.Range(margin, p.W - margin), 0f, Rand.Range(margin, p.H - margin));
+                if ((v - p.MidV).magnitude < fromMid) continue;
+                bool near = false;
+                if (apart != null) for (int i = 0; i < apart.Count; i++) if ((apart[i] - v).magnitude < gap) { near = true; break; }
+                if (near) continue;
+                return v;
+            }
+            return new Vector3(-1f, 0f, -1f);
+        }
+        static bool H_Ok(PitPlan p, Vector3 v) { return v.x >= 0f; }
+
+        // ---------------------------------------------------------------- the glowing curtain
+        static void CurtainLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            H_AllFloor(p, p.main);
+            ThingDef chain = F("Siphon");
+            int lines = 8;
+            for (int i = 0; i < lines; i++)
+            {
+                float z0 = 18f + i * (p.H - 36f) / (lines - 1) + Rand.Range(-5f, 5f);
+                float amp = Rand.Range(5f, 13f), wave = Rand.Range(45f, 95f), ph = Rand.Range(0f, 6.3f);
+                float nextGap = Rand.Range(8f, 30f);
+                for (int x = 5; x < p.W - 5; x++)
+                {
+                    float z = z0 + amp * Mathf.Sin(x / wave * 6.283f + ph);
+                    IntVec3 c = new IntVec3(x, 0, Mathf.FloorToInt(z));
+                    // the light that falls from it: a soft band of the paler silt under each curtain
+                    for (int k = 1; k <= 4; k++) if (Chance(0.75f - k * 0.15f)) H_Floor(p, c + new IntVec3(0, 0, -k), p.hi);
+                    if (x > nextGap) { if (x > nextGap + Rand.Range(4, 7)) nextGap = x + Rand.Range(18f, 40f); continue; }      // a parting
+                    if (c.InHorDistOf(p.mid, p.keep + 5f)) continue;
+                    if (x % 2 == 0 && Chance(0.88f)) Put(p, chain, c.x, c.z);
+                    // a fainter fold behind it
+                    IntVec3 b = new IntVec3(x, 0, Mathf.FloorToInt(z + 3f + amp * 0.2f * Mathf.Sin(x / wave * 12.566f)));
+                    if (x % 3 == 0 && Chance(0.3f) && !b.InHorDistOf(p.mid, p.keep + 5f)) Put(p, chain, b.x, b.z);
+                }
+            }
+            // where a chain has come down: coiled on the floor in a heap, its light going out
+            for (int k = 0; k < 3; k++)
+            {
+                Vector3 at = PlaceSpot(p, 20, 20f);
+                Pad(p, at, 4f, p.lo);
+                for (float a = 0f; a < 900f; a += 40f) H_Put(p, chain, at + Vector3Utility.FromAngleFlat(a) * (0.6f + a / 300f));
+            }
+            for (int k = 0; k < 10; k++) { Vector3 at = PlaceSpot(p, 14, 12f); p.Disc(at, Rand.Range(0.8f, 2f), delegate(IntVec3 c) { p.Rock(c); }); }
+            Unshut(p);
+            p.Rim(3f);
+        }
+
+        // ---------------------------------------------------------------- the brine lake
+        static void BrineLakeLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            p.NoiseFloor(0.05f);
+            TerrainDef brine = p.pool ?? p.lo;
+            Perlin n = new Perlin(0.035, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            float ang = Rand.Range(0f, 360f), R = p.Reach * 0.62f;
+            Vector3 lake = p.MidV + Vector3Utility.FromAngleFlat(ang) * (R + 30f);
+            List<Vector3> isles = new List<Vector3>();
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 d = p.V(c) - lake;
+                float r = d.magnitude / (R * (1f + 0.22f * (float)n.GetValue(c.x, 0, c.z)));
+                if (c.InHorDistOf(p.mid, p.keep + 14f)) r = Mathf.Max(r, 1f + 10f / R);          // the hole stays on dry land
+                if (r < 1f) { p.Floor(c, brine); if (r < 0.75f && Chance(0.0005f)) isles.Add(p.V(c)); }
+                else if (r < 1f + 2.5f / R) p.Floor(c, p.hi);                                   // the salt crust at its edge
+                else if (r < 1f + 9f / R) p.Floor(c, Chance(0.9f) ? p.lo : p.hi);               // the shingle beach
+                else if (Mathf.Abs(r - (1f + 15f / R)) < 0.8f / R || Mathf.Abs(r - (1f + 24f / R)) < 0.7f / R) { if (Chance(0.7f)) p.Floor(c, p.hi); }   // old tide-lines of salt
+            }
+            ThingDef seal = F("PickledSeal"), pillar = F("SaltPillar"), wreck = F("Wreck"), rib = F("Rib");
+            foreach (Vector3 v in isles)
+            {
+                float ir = Rand.Range(2f, 4f);
+                p.Disc(v, ir, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                p.Disc(v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * ir, ir * 0.7f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                if (Chance(0.6f)) H_Put(p, pillar, v);
+            }
+            // the jetty, from the near shore out over the brine, posts down both sides
+            Vector3 dir = (lake - p.MidV).normalized, side = new Vector3(dir.z, 0f, -dir.x);
+            Vector3 j0 = p.MidV + dir * (p.keep + 6f), j1 = lake - dir * (R * 0.45f);
+            p.Line(j0, j1, 3f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+            for (float u = 18f; u < (j1 - j0).magnitude; u += 4f) { Post(p, (j0 + dir * u + side * 2.4f).ToIntVec3()); Post(p, (j0 + dir * u - side * 2.4f).ToIntVec3()); }
+            // along the edge: the pickled, lying where they lay down; wreck timbers; a whale's ribs half in the brine
+            bool ribs = false;
+            for (int k = 0; k < 200; k++)
+            {
+                float a = Rand.Range(0f, 360f);
+                Vector3 at = lake + Vector3Utility.FromAngleFlat(a) * R;
+                for (int s = 0; s < 30; s++)
+                {
+                    IntVec3 c = at.ToIntVec3();
+                    if (!c.InBounds(p.map)) break;
+                    if (c.GetTerrain(p.map) != brine) break;
+                    at += Vector3Utility.FromAngleFlat(a) * 1f;
+                }
+                if (!p.In(at.ToIntVec3())) continue;
+                if (k < 16) H_Put(p, seal, at); else if (k < 21) H_Put(p, wreck, at + Vector3Utility.FromAngleFlat(a) * 2f); else if (k < 28) H_Put(p, pillar, at + Vector3Utility.FromAngleFlat(a) * Rand.Range(4f, 9f));
+                else if (!ribs)
+                {
+                    // a whale that came to the edge to die, its ribcage standing half in the brine
+                    Vector3 sd = Vector3Utility.FromAngleFlat(a + 90f), fw = Vector3Utility.FromAngleFlat(a);
+                    for (int r = -4; r <= 4; r++) for (int s = -1; s <= 1; s += 2) H_Put(p, rib, at + sd * (r * 2f) + fw * (s * 3f - 3f));
+                    ribs = true;
+                }
+            }
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the kraken's garden
+        static void KrakenLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            p.NoiseFloor(0.025f);
+            ThingDef tent = F("Tentacle");
+            List<Vector3> holes = new List<Vector3>();
+            for (int i = 0; i < 16; i++)
+            {
+                Vector3 h = H_Spot(p, p.keep + 18f, 18f, holes, 38f);
+                if (!H_Ok(p, h)) continue;
+                holes.Add(h);
+                float rh = Rand.Range(2.2f, 4.2f);
+                p.Ring(h, rh + 1.6f, 0, 0f, delegate(IntVec3 c) { if (Chance(0.75f)) H_Floor(p, c, p.hi); });       // the silt churned up round it
+                p.Disc(h, rh, delegate(IntVec3 c) { H_Floor(p, c, p.lo); });                                          // the dark it comes up out of
+                int arms = Rand.RangeInclusive(2, 4);
+                float a0 = Rand.Range(0f, 360f);
+                for (int a = 0; a < arms; a++)
+                {
+                    float heading = a0 + a * 360f / arms + Rand.Range(-25f, 25f), curl = Rand.Bool ? 1f : -1f;
+                    float len = Rand.Range(16f, 28f), w0 = Rand.Range(4.5f, 6.5f);
+                    Vector3 at = h + Vector3Utility.FromAngleFlat(heading) * rh;
+                    for (int s = 0; s < len; s++)
+                    {
+                        float t = s / len;
+                        heading += curl * t * t * t * 34f;
+                        at += Vector3Utility.FromAngleFlat(heading);
+                        float w = Mathf.Lerp(w0, 1f, t);
+                        if ((at - p.MidV).magnitude < p.keep + 4f) break;
+                        if (t < 0.88f && (at - h).magnitude > rh + w / 2f + 1.5f) p.Disc(at, w / 2f, delegate(IntVec3 c) { if ((p.V(c) - h).magnitude > rh + 1.5f) p.Rock(c); });      // the hole itself stays open between them
+                        if (s % 4 == 2) Pad(p, at + Vector3Utility.FromAngleFlat(heading + 90f * curl) * (w / 2f + 1.2f), 0.8f, p.lo);   // a sucker's print
+                    }
+                    H_Put(p, tent, at);                                                                  // the tip, curled up off the floor
+                }
+                for (int k = 0; k < 3; k++) H_Put(p, tent, h + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (rh + Rand.Range(1.5f, 3f)));
+            }
+            // a few young ones on their own, just come up
+            for (int k = 0; k < 24; k++) { Vector3 at = PlaceSpot(p, 10, 12f); Pad(p, at, 1.2f, p.lo); H_Put(p, tent, at); }
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the pearl beds
+        static void PearlLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            // pale sand, rippled by the current in long low lines
+            float rip = Rand.Range(0f, 180f);
+            Vector3 rd = Vector3Utility.FromAngleFlat(rip);
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                float u = H_Dot(p.V(c), rd);
+                p.Floor(c, Mathf.Sin(u * 0.55f + Mathf.Sin(H_Dot(p.V(c), new Vector3(rd.z, 0f, -rd.x)) * 0.06f) * 2f) > 0.82f ? p.hi : p.main);
+            }
+            ThingDef clam = F("Clam"), heap = F("ShellHeap");
+            p.Disc(p.MidV, 14f, delegate(IntVec3 c) { p.Floor(c, p.main); });
+            List<CellRect> beds = new List<CellRect>();
+            for (int t = 0; t < 300 && beds.Count < 10; t++)
+            {
+                bool along = Rand.Bool;
+                int bw = along ? Rand.Range(30, 44) : Rand.Range(14, 20), bh = along ? Rand.Range(14, 20) : Rand.Range(30, 44);
+                CellRect r = new CellRect(Rand.Range(10, p.W - 10 - bw), Rand.Range(10, p.H - 10 - bh), bw, bh);
+                if (new IntVec3(Mathf.Clamp(p.mid.x, r.minX, r.maxX), 0, Mathf.Clamp(p.mid.z, r.minZ, r.maxZ)).InHorDistOf(p.mid, 18f)) continue;
+                bool clash = false;
+                foreach (CellRect o in beds) if (o.ExpandedBy(7).Overlaps(r)) clash = true;
+                if (clash) continue;
+                beds.Add(r);
+                foreach (IntVec3 c in r.ExpandedBy(2)) if (p.In(c)) p.Floor(c, p.lo);         // the lane round it, of glassy sand
+                foreach (IntVec3 c in r) p.Floor(c, p.main);                                     // the bed, raked pale
+                bool worked = beds.Count % 4 == 0;                                               // one bed in four opened already
+                if (along)
+                    for (int z = r.minZ + 2; z <= r.maxZ - 2; z += 4)
+                    {
+                        for (int x = r.minX + 2; x <= r.maxX - 2; x += 3) { if (worked) { if (Chance(0.25f)) Put(p, heap, x, z); } else Most(p, clam, x, z, 0.33f); }
+                        if (!worked) for (int x = r.minX + 2; x <= r.maxX - 2; x++) if (Chance(0.5f)) p.Floor(new IntVec3(x, 0, z - 1), p.hi);
+                    }
+                else
+                    for (int x = r.minX + 2; x <= r.maxX - 2; x += 4)
+                    {
+                        for (int z = r.minZ + 2; z <= r.maxZ - 2; z += 3) { if (worked) { if (Chance(0.25f)) Put(p, heap, x, z); } else Most(p, clam, x, z, 0.33f); }
+                        if (!worked) for (int z = r.minZ + 2; z <= r.maxZ - 2; z++) if (Chance(0.5f)) p.Floor(new IntVec3(x - 1, 0, z), p.hi);
+                    }
+                Put(p, heap, r.minX - 1, r.minZ - 1); Put(p, heap, r.maxX + 1, r.maxZ + 1);
+            }
+            // a few wild clams out on the open sand, and boulders
+            for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 16f); H_Put(p, clam, at); }      // (thinned at merge: about as many clams, so pearls, as the old scatter)
+            for (int k = 0; k < 6; k++) { Vector3 at = PlaceSpot(p, 14, 20f); p.Disc(at, Rand.Range(1f, 2.2f), delegate(IntVec3 c) { p.Rock(c); }); }
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the mirror floor
+        static void MirrorLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            Perlin n = new Perlin(0.05, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            float rx = p.Reach * 0.92f, rz = p.Reach * 0.78f;
+            int cx = p.mid.x;
+            // one great still oval of mirror, glass sand round it; everything on the west half is the same on the east
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                int mx = c.x <= cx ? c.x : 2 * cx - c.x;
+                float dx = (c.x - p.MidV.x + 0.5f) / rx, dz = (c.z - p.MidV.z + 0.5f) / rz;
+                float e = Mathf.Sqrt(dx * dx + dz * dz) + (float)n.GetValue(mx, 0, c.z) * 0.06f;
+                p.Floor(c, e < 1f ? p.main : p.lo);
+            }
+            p.Line(new Vector3(cx + 0.5f, 0f, p.MidV.z - rz), new Vector3(cx + 0.5f, 0f, p.MidV.z + rz), 1f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.lo); });   // the seam where the two halves meet
+            // still ripples round the hole, as if something had just gone in
+            foreach (float r in new[] { 13f, 19f, 27f, 37f }) p.Ring(p.MidV, r, 0, 0f, delegate(IntVec3 c) { if (Chance(0.85f)) p.Floor(c, p.lo); });
+            // mirrored things: outcrops round the oval, pairs of stones, an avenue of columns down the seam
+            for (int k = 0; k < 10; k++)
+            {
+                float a = Rand.Range(185f, 355f);
+                Vector3 at = p.MidV + new Vector3(Mathf.Sin(a * Mathf.Deg2Rad) * rx, 0f, Mathf.Cos(a * Mathf.Deg2Rad) * rz) * Rand.Range(1.02f, 1.2f);
+                float rr = Rand.Range(1.5f, 4f);
+                p.Disc(at, rr, delegate(IntVec3 c) { p.Rock(c); p.Rock(new IntVec3(2 * cx - c.x, 0, c.z)); });
+            }
+            for (int k = 0; k < 9; k++)
+            {
+                Vector3 at = new Vector3(cx - Rand.Range(16f, rx * 0.85f), 0f, p.MidV.z + Rand.Range(-rz * 0.75f, rz * 0.75f));
+                if ((at - p.MidV).magnitude < 20f) continue;
+                IntVec3 c = at.ToIntVec3();
+                p.Rock(c); p.Rock(new IntVec3(2 * cx - c.x, 0, c.z));
+            }
+            for (int z = p.mid.z + 22; z < p.MidV.z + rz - 6f; z += 10) { Post(p, new IntVec3(cx - 4, 0, z)); Post(p, new IntVec3(cx + 4, 0, z)); }
+            for (int z = p.mid.z - 22; z > p.MidV.z - rz + 6f; z -= 10) { Post(p, new IntVec3(cx - 4, 0, z)); Post(p, new IntVec3(cx + 4, 0, z)); }
+            Unshut(p);
+            p.Rim(3f);
+        }
+
+        // ---------------------------------------------------------------- the prism caves
+        static void H_Facet(PitPlan p, Vector3 c, float r, Action<IntVec3> act)
+        {
+            int sides = Rand.RangeInclusive(5, 8);
+            float[] rad = new float[sides]; float turn = Rand.Range(0f, 360f);
+            for (int i = 0; i < sides; i++) rad[i] = r * Rand.Range(0.75f, 1.15f);
+            p.Disc(c, r * 1.2f, delegate(IntVec3 cell)
+            {
+                Vector3 d = p.V(cell) - c;
+                float a = Mathf.Repeat(d.AngleFlat() - turn, 360f) / 360f * sides;
+                int i0 = Mathf.FloorToInt(a) % sides, i1 = (i0 + 1) % sides;
+                float f = a - Mathf.Floor(a);
+                // the straight edge between two corners: a chord, not an arc, so the room is cut like a crystal
+                float half = Mathf.PI / sides;
+                float edge = Mathf.Lerp(rad[i0], rad[i1], f) * Mathf.Cos(half) / Mathf.Cos((f - 0.5f) * 2f * half);
+                if (d.magnitude <= edge + 0.3f) act(cell);
+            });
+        }
+        static void PrismLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            foreach (IntVec3 c in p.map.AllCells) { p.Floor(c, p.main); p.Rock(c); }
+            List<Vector3> rooms = new List<Vector3>(); List<float> sizes = new List<float>();
+            rooms.Add(p.MidV); sizes.Add(21f);
+            for (int t = 0; t < 600 && rooms.Count < 30; t++)
+            {
+                float r = Rand.Range(11f, 25f);
+                Vector3 v = H_Spot(p, 30f, r * 0.7f + 5f, rooms, r + 16f);
+                if (!H_Ok(p, v)) continue;
+                rooms.Add(v); sizes.Add(r);
+            }
+            // the light split into its colours: bands across every chamber, all lying the same way
+            TerrainDef[] bands = { p.hi, p.main, p.lo, p.main };
+            Vector3 beam = Vector3Utility.FromAngleFlat(Rand.Range(0f, 180f));
+            for (int i = 0; i < rooms.Count; i++)
+            {
+                Vector3 c0 = rooms[i];
+                H_Facet(p, c0, sizes[i], delegate(IntVec3 c) { p.Clear(c); p.Floor(c, bands[((Mathf.FloorToInt(H_Dot(p.V(c), beam) / 3f) % bands.Length) + bands.Length) % bands.Length]); });
+                if (i == 0) continue;
+                // a straight passage to the nearest chamber already joined up, and now and then a second one
+                int best = 0; float bd = 1e9f;
+                for (int j = 0; j < i; j++) { float d = (rooms[j] - c0).magnitude; if (d < bd) { bd = d; best = j; } }
+                p.Line(c0, rooms[best], 4.2f, delegate(IntVec3 c) { if (p.In(c)) { p.Clear(c); p.Floor(c, p.lo); } });
+                if (Chance(0.15f)) { int j = Rand.Range(0, i); p.Line(c0, rooms[j], 2.6f, delegate(IntVec3 c) { if (p.In(c)) { p.Clear(c); p.Floor(c, p.lo); } }); }
+            }
+            ThingDef prism = F("Prism");
+            // crystals grow from the walls of every chamber, and stand in clusters in the middle of the big ones
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                if (!p.In(c) || p.Solid(c) || p.Middle(c) || !Chance(0.1f)) continue;
+                bool wall = false;
+                for (int i = 0; i < 4; i++) { IntVec3 o = c + GenAdj.CardinalDirections[i]; if (o.InBounds(p.map) && p.Solid(o)) wall = true; }
+                if (wall && (p.V(c) - p.MidV).magnitude > p.keep + 3f) Put(p, prism, c.x, c.z);
+            }
+            for (int i = 1; i < rooms.Count; i++)
+                if (sizes[i] > 10f) for (int k = 0; k < 5; k++) H_Put(p, prism, rooms[i] + Vector3Utility.FromAngleFlat(k * 72f + Rand.Range(-20f, 20f)) * Rand.Range(0.5f, 2.2f));
+            Unshut(p);
+            p.Rim(3f);
+        }
+
+        // ---------------------------------------------------------------- the fossil bed
+        static void FossilLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            Perlin n = new Perlin(0.04, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            float ang = Rand.Range(0f, 180f);
+            Vector3 dir = Vector3Utility.FromAngleFlat(ang), side = Vector3Utility.FromAngleFlat(ang + 90f);
+            ThingDef slab = F("Fossil");
+            int[] gapAt = new int[64];
+            for (int i = 0; i < gapAt.Length; i++) gapAt[i] = Rand.Range(0, 34);
+            // the strata: bands of stone the width of a cart track, one after another across the layer; every third band
+            // stands up as a scarp, broken through here and there, the slabs weathering out of its face
+            List<IntVec3> faces = new List<IntVec3>();
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 v = p.V(c) - p.MidV;
+                float along = H_Dot(v, dir), s = H_Dot(v, side) + Mathf.Sin(along * 0.025f) * 9f + (float)n.GetValue(c.x, 0, c.z) * 3f;
+                int band = Mathf.FloorToInt(s / 7f);
+                int m3 = ((band % 3) + 3) % 3;
+                p.Floor(c, m3 == 0 ? p.hi : m3 == 1 ? p.main : p.lo);
+                float inBand = s - band * 7f;
+                if (m3 == 0 && inBand < 1.8f)
+                {
+                    int ridge = ((band / 3) % 64 + 64) % 64;
+                    if (Mathf.Repeat(along + gapAt[ridge], 34f) < 5f) continue;                 // a way through
+                    if (!p.Middle(c) && !c.InHorDistOf(p.mid, p.keep + 4f)) p.Rock(c);
+                }
+                else if (m3 == 0 && inBand < 2.8f && Chance(0.05f)) faces.Add(c);
+            }
+            foreach (IntVec3 c in faces) Put(p, slab, c.x, c.z);
+            // a great skeleton lying in one bedding plane, picked out in the paler stone: skull, backbone, ribs, paddles
+            Vector3 at = p.MidV + side * Rand.Range(30f, 50f) * (Rand.Bool ? 1f : -1f) + dir * Rand.Range(-20f, 20f);
+            Vector3 head = at + dir * 30f, tail = at - dir * 36f;
+            p.Line(tail, head, 1.6f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+            for (float u = -18f; u <= 14f; u += 3f)
+            {
+                float len = Mathf.Lerp(4f, 11f, 1f - Mathf.Abs(u + 2f) / 18f);
+                for (int sg = -1; sg <= 1; sg += 2)
+                    p.Line(at + dir * u, at + dir * (u - 2.5f) + side * (sg * len), 1f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+            }
+            p.Ring(head + dir * 4f, 4.5f, 0, 0f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+            p.Disc(head + dir * 5f + side * 1.6f, 1.1f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.lo); });
+            p.Line(head + dir * 8f, head + dir * 15f, 2f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });   // the long jaw
+            for (int sg = -1; sg <= 1; sg += 2)
+                foreach (float u in new[] { 10f, -14f })
+                    for (int k = 0; k < 3; k++)
+                        p.Line(at + dir * u + side * (sg * 6f), at + dir * (u - 5f - k * 1.5f) + side * (sg * (10f + k)), 1f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+            // and two great coiled shells
+            for (int k = 0; k < 2; k++)
+            {
+                Vector3 sc = PlaceSpot(p, 24, 30f);
+                for (float a = 0f; a < 1080f; a += 4f)
+                {
+                    float r = 1.2f * Mathf.Pow(1.00215f, a);
+                    p.Disc(sc + Vector3Utility.FromAngleFlat(a) * r, 0.7f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
+                    if (a % 40f < 4f) p.Line(sc + Vector3Utility.FromAngleFlat(a) * r, sc + Vector3Utility.FromAngleFlat(a) * r * 0.72f, 1f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
+                }
+            }
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the fallen stars
+        static void H_Rays(PitPlan p, Vector3 c, float r, int count, float reach)
+        {
+            for (int k = 0; k < count; k++)
+            {
+                float a = Rand.Range(0f, 360f), len = r * Rand.Range(reach * 0.5f, reach);
+                Vector3 d = Vector3Utility.FromAngleFlat(a);
+                for (float u = r + 1.5f; u < r + len; u += 0.8f)
+                    if (Chance(1f - (u - r) / len * 0.7f)) Pad(p, c + d * u + Vector3Utility.FromAngleFlat(a + 90f) * Rand.Range(-1f, 1f), Mathf.Lerp(1.4f, 0.5f, (u - r) / len), p.hi);
+            }
+        }
+        static void StarfallLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            H_AllFloor(p, p.main);
+            ThingDef star = F("Starstone");
+            List<Vector3> hits = new List<Vector3>();
+            for (int i = 0; i < 6; i++)
+            {
+                float r = i == 0 ? 14f : Rand.Range(6f, 11f);
+                Vector3 c = H_Spot(p, r + 26f, r + 14f, hits, r + 34f);
+                if (!H_Ok(p, c)) continue;
+                hits.Add(c);
+                H_Rays(p, c, r, Rand.Range(8, 14), 4.5f);
+                p.Disc(c, r + 3f, delegate(IntVec3 cell) { if (Chance(0.8f)) H_Floor(p, cell, p.hi); });                 // the blanket of thrown dust
+                p.Disc(c, r, delegate(IntVec3 cell) { H_Floor(p, cell, p.main); });
+                p.Ring(c, r + 0.6f, 2, 3f, delegate(IntVec3 cell) { if (Chance(0.85f)) p.Rock(cell); });
+                H_Put(p, star, c);
+                for (int k = 0; k < 3; k++) H_Put(p, star, c + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2f, r * 0.6f));
+                if (i == 0)
+                {
+                    // its strewn field: a long ellipse of small stones thrown on beyond it, each in its own splash
+                    Vector3 d = Vector3Utility.FromAngleFlat((p.MidV - c).AngleFlat() + (Rand.Bool ? 55f : -55f));
+                    for (int k = 0; k < 22; k++)
+                    {
+                        Vector3 s = c + d * Rand.Range(r + 10f, r + 50f) + new Vector3(d.z, 0f, -d.x) * Rand.Range(-10f, 10f);
+                        if (!p.In(s.ToIntVec3())) continue;
+                        Pad(p, s, 1.6f, p.hi); H_Put(p, star, s);
+                    }
+                }
+            }
+            // stones that came in low: a long gouge torn across the floor, its lips of silver dust, the star at the end of it
+            for (int i = 0; i < 3; i++)
+            {
+                Vector3 end = H_Spot(p, 30f, 20f, hits, 26f);
+                if (!H_Ok(p, end)) continue;
+                hits.Add(end);
+                Vector3 d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), sd = new Vector3(d.z, 0f, -d.x);
+                float len = Rand.Range(30f, 55f);
+                for (float u = 0f; u < len; u += 0.7f)
+                {
+                    float w = Mathf.Lerp(4.2f, 1.2f, u / len);
+                    Vector3 at = end - d * u;
+                    p.Disc(at, w / 2f, delegate(IntVec3 c) { H_Floor(p, c, p.main); p.Clear(c); });
+                    for (int sg = -1; sg <= 1; sg += 2) { Pad(p, at + sd * (sg * (w / 2f + 1f)), 0.9f, p.hi); if (Chance(0.12f)) p.Rock((at + sd * (sg * (w / 2f + 2.2f))).ToIntVec3()); }
+                }
+                p.Disc(end + d * 2f, 3.5f, delegate(IntVec3 c) { if (Chance(0.7f)) H_Floor(p, c, p.hi); });
+                H_Put(p, star, end);
+            }
+            // fine silver dust drifted thin over the black
+            Perlin n = new Perlin(0.06, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in p.map.AllCells) if (n.GetValue(c.x, 0, c.z) > 0.55f && Chance(0.5f)) H_Floor(p, c, p.hi);
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the unbottom
+        static void UnbottomLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            int count = 70;
+            Vector3[] seeds = new Vector3[count]; int[] kind = new int[count];
+            for (int i = 0; i < count; i++)
+            {
+                seeds[i] = new Vector3(Rand.Range(0f, p.W), 0f, Rand.Range(0f, p.H));
+                float roll = Rand.Value;
+                kind[i] = (seeds[i] - p.MidV).magnitude < p.keep + 22f ? 1 : roll < 0.12f ? 0 : roll < 0.9f ? 1 : 2;     // 0 raised stone, 1 slab, 2 sunk under dark water
+            }
+            // the floor is broken into great slabs of black stone, cracks of dark water between, some slabs standing up
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 v = p.V(c);
+                float d1 = 1e9f, d2 = 1e9f; int i1 = 0, i2 = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    float d = (seeds[i] - v).sqrMagnitude;
+                    if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = i; } else if (d < d2) { d2 = d; i2 = i; }
+                }
+                float edge = Mathf.Sqrt(d2) - Mathf.Sqrt(d1);
+                bool wide = (i1 + i2) % 7 == 0;
+                if (edge < (wide ? 3.2f : 1.3f)) { p.Floor(c, p.lo); continue; }
+                p.Floor(c, kind[i1] == 2 ? p.lo : p.hi);
+                if (kind[i1] == 0 && edge > 2.4f) p.Rock(c);
+            }
+            // holes that are not the hole: each opening on more of the same, further down
+            for (int k = 0; k < 7; k++)
+            {
+                Vector3 at = PlaceSpot(p, 20, 26f);
+                float r = Rand.Range(2.8f, 4.5f);
+                p.Disc(at, r + 4f, delegate(IntVec3 c) { p.Clear(c); });
+                p.Ring(at, r + 3f, 0, 0f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
+                p.Ring(at, r + 1.5f, 0, 0f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.lo); });
+                p.Disc(at, r, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.lo); });
+                p.Ring(at, r + 0.7f, 3, 2.5f, delegate(IntVec3 c) { p.Rock(c); });
+            }
+            // the floor steps down towards the real one
+            foreach (float r in new[] { 10.5f, 14f, 18f }) p.Ring(p.MidV, r, 0, 0f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the leviathan's road
+        static void LeviathanLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            p.NoiseFloor(0.05f);
+            Perlin n = new Perlin(0.06, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            float ang = Rand.Range(0f, 180f), ph = Rand.Range(0f, 6.3f);
+            Vector3 dir = Vector3Utility.FromAngleFlat(ang), side = Vector3Utility.FromAngleFlat(ang + 90f);
+            float[] breaks = new float[24];
+            for (int i = 0; i < breaks.Length; i++) breaks[i] = -200f + i * 18f + Rand.Range(0f, 10f);
+            // the road: a trench worn the width of a street through the stone and the whole length of the layer, its
+            // floor scored lengthwise by whatever drags along it, walls of stone either side, side gullies down into it
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 v = p.V(c) - p.MidV;
+                float t = H_Dot(v, dir), off = H_Dot(v, side) - Mathf.Sin(t * 0.018f + ph) * 16f + Mathf.Sin(ph) * 16f;
+                float a = Mathf.Abs(off);
+                if (a < 11f)
+                {
+                    float groove = Mathf.Repeat(off + 100f, 4f);
+                    p.Floor(c, groove < 0.9f ? p.lo : p.hi);
+                }
+                else if (a < 17f + (float)n.GetValue(c.x, 0, c.z) * 4f)
+                {
+                    bool gully = false;
+                    for (int i = 0; i < breaks.Length; i++) if (Mathf.Abs(t - breaks[i]) < 3f && ((i % 2 == 0) == (off > 0f))) gully = true;
+                    if (gully) p.Floor(c, p.lo); else if (!c.InHorDistOf(p.mid, p.keep + 3f)) p.Rock(c);
+                }
+            }
+            ThingDef vert = F("Vertebra"), rib = F("Rib"), scale = F("ShedScale");
+            // the bones of what it has eaten, either side of the road: backbones, ribs, skulls
+            for (int k = 0; k < 10; k++)
+            {
+                float t = -100f + k * 21f + Rand.Range(-6f, 6f), sg = k % 2 == 0 ? 1f : -1f;
+                float off = Mathf.Sin(t * 0.018f + ph) * 16f - Mathf.Sin(ph) * 16f;
+                Vector3 c0 = p.MidV + dir * t + side * (off + sg * Rand.Range(24f, 40f));
+                if (!p.In(c0.ToIntVec3()) || (c0 - p.MidV).magnitude < 20f) continue;
+                Vector3 bd = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), bs = new Vector3(bd.z, 0f, -bd.x);
+                int len = Rand.Range(5, 9);
+                Pad(p, c0, len * 1.5f, p.hi);
+                for (int s = 0; s < len; s++)
+                {
+                    Vector3 at = c0 + bd * (s * 2.2f - len);
+                    H_Put(p, vert, at);
+                    if (s > 0 && s < len - 1 && s % 2 == 1)
+                        for (int q = -1; q <= 1; q += 2) H_Put(p, rib, at + bs * (q * Rand.Range(3f, 5f)) - bd * 1f);
+                }
+                Vector3 skull = c0 + bd * (len + 3f);
+                p.Ring(skull, 2.6f, 1, 2f, delegate(IntVec3 c) { p.Rock(c); });
+            }
+            for (int k = 0; k < 16; k++)
+            {
+                float t = Rand.Range(-110f, 110f);
+                Vector3 at = p.MidV + dir * t + side * (Mathf.Sin(t * 0.018f + ph) * 16f - Mathf.Sin(ph) * 16f + Rand.Range(-8f, 8f));
+                if (p.In(at.ToIntVec3())) H_Put(p, scale, at);
+            }
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the hollow moon
+        static void HollowLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            Perlin n = new Perlin(0.012, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in p.map.AllCells) p.Floor(c, n.GetValue(c.x, 0, c.z) > 0.3f ? p.lo : p.main);      // the dark seas
+            Vector3 light = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));          // the one direction all the shadows lie
+            int[] counts = { 4, 14, 70 };
+            float[] rmin = { 13f, 5.5f, 1.4f }, rmax = { 20f, 11f, 3.6f };
+            for (int s = 0; s < 3; s++)
+                for (int k = 0; k < counts[s]; k++)
+                {
+                    float r = Rand.Range(rmin[s], rmax[s]);
+                    Vector3 c = new Vector3(Rand.Range(6f, p.W - 6f), 0f, Rand.Range(6f, p.H - 6f));
+                    if ((c - p.MidV).magnitude < r + 12f) continue;
+                    p.Disc(c, r + 1.6f, delegate(IntVec3 cell) { if (!p.Middle(cell)) p.Floor(cell, p.hi); });          // the bright rim
+                    p.Disc(c, r, delegate(IntVec3 cell)
+                    {
+                        if (p.Middle(cell)) return;
+                        Vector3 d = p.V(cell) - c;
+                        p.Floor(cell, H_Dot(d, light) > r * 0.25f && d.magnitude > r * 0.45f ? p.lo : p.main);          // its shadowed side
+                    });
+                    if (s < 2) p.Ring(c, r + 1f, 3, 3f, delegate(IntVec3 cell) { if (Chance(s == 0 ? 0.3f : 0.15f)) p.Rock(cell); });
+                    if (s == 0) p.Disc(c, 1.6f, delegate(IntVec3 cell) { p.Rock(cell); });                                 // its central peak
+                    if (s == 0 && k == 0) H_Rays(p, c, r, 12, 5f);                                                          // one young crater, rayed
+                }
+            // echo stones, each in a ring of the bright dust
+            for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 2f, p.hi); p.Rock(at.ToIntVec3()); }
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the black maw
+        static void MawLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            H_AllFloor(p, p.main);
+            ThingDef tooth = F("Tooth");
+            // the lip of the throat
+            p.Ring(p.MidV, 12.5f, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.3f, delegate(IntVec3 d) { if (!p.Middle(d)) p.Floor(d, p.hi); }); });
+            // the teeth stand in rows that sweep in from the dark and curve round into the throat, like the mouth of a
+            // lamprey the size of the layer: each row on its own ridge of gum, open floor between the rows leading in
+            int arms = 11;
+            float spin = Rand.Range(0f, 360f), twist = Rand.Bool ? 62f : -62f;
+            for (int i = 0; i < arms; i++)
+            {
+                float a0 = spin + i * 360f / arms;
+                Vector3 last = new Vector3(-99f, 0f, -99f);
+                for (float r = 15f; r < p.Reach * 1.45f; r += 0.35f)
+                {
+                    float a = a0 + twist * (float)Math.Log(r / 15f);
+                    Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(a) * r;
+                    if (!p.In(at.ToIntVec3())) continue;
+                    p.Disc(at, Mathf.Lerp(1.2f, 2.6f, r / p.Reach), delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
+                    if ((at - last).magnitude >= Mathf.Lerp(2.4f, 3.4f, r / p.Reach)) { IntVec3 c = at.ToIntVec3(); if (Chance(0.94f)) Put(p, tooth, c.x, c.z); last = at; }
+                }
+                // a short row of milk teeth between each pair of great rows, near the throat
+                float am = a0 + 180f / arms;
+                for (float r = 18f; r < 40f; r += 3f) { Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(am + twist * (float)Math.Log(r / 15f)) * r; IntVec3 c = at.ToIntVec3(); Put(p, tooth, c.x, c.z); }
+            }
+            // the ridged roof of the mouth: low ridges across the floor between the rows, in rings
+            for (float r = 26f; r < p.Reach * 1.4f; r += 13f)
+                p.Ring(p.MidV, r, 0, 0f, delegate(IntVec3 c) { if (Chance(0.55f) && !p.Solid(c)) H_Floor(p, c, p.hi); });
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the drowned sky
+        static void DrownedSkyLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            H_AllFloor(p, p.main);
+            Vector3 rainDir = Vector3Utility.FromAngleFlat(180f + Rand.Range(-30f, 30f));
+            List<Vector3> clouds = new List<Vector3>();
+            // banks of cloud heaped up, each with its grey shadow under it on the south side, and rain falling from some
+            for (int i = 0; i < 22; i++)
+            {
+                Vector3 c = H_Spot(p, p.keep + 14f, 10f, clouds, 26f);
+                if (!H_Ok(p, c)) continue;
+                clouds.Add(c);
+                float w = Rand.Range(7f, 15f);
+                List<Vector3> puffs = new List<Vector3>();
+                for (int k = 0; k < 7; k++) puffs.Add(c + new Vector3(Rand.Range(-w, w), 0f, Rand.Range(-w * 0.35f, w * 0.45f)));
+                foreach (Vector3 pf in puffs) p.Disc(pf + new Vector3(0.8f, 0f, -2.2f), Rand.Range(2.5f, 4.5f), delegate(IntVec3 cell) { H_Floor(p, cell, p.lo); });
+                foreach (Vector3 pf in puffs) p.Disc(pf, Rand.Range(2.8f, 4.8f), delegate(IntVec3 cell) { H_Floor(p, cell, p.hi); });
+                if (Chance(0.4f))
+                    for (float x = -w * 0.7f; x < w * 0.7f; x += 2.2f)
+                    {
+                        Vector3 s = c + new Vector3(x, 0f, -5f);
+                        p.Line(s, s + rainDir * Rand.Range(8f, 16f), 1f, delegate(IntVec3 cell) { if (Chance(0.75f)) H_Floor(p, cell, p.lo); });
+                    }
+            }
+            // a rainbow, laid on the floor in three bands
+            Vector3 bow = PlaceSpot(p, 50, 40f);
+            float bowTurn = Rand.Range(0f, 360f);
+            for (float a = -80f; a <= 80f; a += 0.6f)
+            {
+                TerrainDef[] bands = { p.hi, p.main, p.lo };
+                for (int b = 0; b < 3; b++) Pad(p, bow + Vector3Utility.FromAngleFlat(bowTurn + a) * (30f + b * 2.2f), 1.2f, bands[b]);
+            }
+            // kites come down out of the pale blue, their strings still going up
+            ThingDef kite = F("LostKite");
+            for (int k = 0; k < 7; k++) H_Put(p, kite, PlaceSpot(p, 14, 14f));
+            Unshut(p);
+            p.Rim(3f);
+        }
+
+        // ---------------------------------------------------------------- the beating heart
+        static void H_Vessel(PitPlan p, Vector3 at, float heading, float width, int depth, TerrainDef t)
+        {
+            float len = Rand.Range(20f, 40f) * (1f + depth * 0.2f);
+            for (float u = 0f; u < len; u += 1f)
+            {
+                heading += Rand.Range(-8f, 8f);
+                at += Vector3Utility.FromAngleFlat(heading);
+                if (!p.In(at.ToIntVec3())) return;
+                Pad(p, at, width / 2f, t);
+            }
+            if (depth <= 0 || width < 1.3f) return;
+            H_Vessel(p, at, heading - Rand.Range(20f, 40f), width * 0.72f, depth - 1, t);
+            H_Vessel(p, at, heading + Rand.Range(20f, 40f), width * 0.72f, depth - 1, t);
+        }
+        static void HeartLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            H_AllFloor(p, p.main);
+            TerrainDef blood = p.pool ?? p.hi;
+            float turn = Rand.Range(-25f, 25f);
+            // the four chambers round the hole: two smaller ones above, two great ones below, thick walls of muscle round
+            // them and between them, a valve through from each into the middle and from each upper one into the one
+            // below, and a great vessel out of each to the rest of the layer
+            Vector3[] cs = new Vector3[4]; float[] rs = { 22f, 22f, 29f, 29f };
+            float[] angs = { -40f, 40f, -140f, 140f };
+            for (int i = 0; i < 4; i++) cs[i] = p.MidV + Vector3Utility.FromAngleFlat(angs[i] + turn) * (rs[i] + 2f);
+            p.Disc(p.MidV, 70f, delegate(IntVec3 c)
+            {
+                Vector3 v = p.V(c);
+                float s1 = 9f, s2 = 9f; int i1 = -1;
+                for (int i = 0; i < 4; i++)
+                {
+                    float s = (v - cs[i]).magnitude / rs[i];
+                    if (s < s1) { s2 = s1; s1 = s; i1 = i; } else if (s < s2) s2 = s;
+                }
+                if (s1 > 1f + 3.4f / rs[i1]) return;
+                if (p.Middle(c)) return;
+                if (s1 > 1f || (s2 - s1) * rs[i1] < 2.6f) p.Rock(c);                            // the walls, and the walls between
+            });
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 toMid = (p.MidV - cs[i]).normalized, sd = new Vector3(toMid.z, 0f, -toMid.x);
+                p.Line(cs[i], p.MidV, 5f, delegate(IntVec3 c) { p.Clear(c); });                                       // the valve into the middle
+                for (int sg = -1; sg <= 1; sg += 2) Post(p, (cs[i] + toMid * (rs[i] * 0.55f) + sd * (sg * 3.8f)).ToIntVec3());   // its leaflets
+                Vector3 outDir = (cs[i] - p.MidV).normalized;
+                p.Line(cs[i] + outDir * (rs[i] - 4f), cs[i] + outDir * (rs[i] + 6f), 6f, delegate(IntVec3 c) { p.Clear(c); p.Floor(c, blood); });
+                H_Vessel(p, cs[i] + outDir * (rs[i] + 5f), outDir.AngleFlat() + Rand.Range(-20f, 20f), 5.5f, 4, blood);
+                for (int k = 0; k < 4; k++) H_Put(p, F("Tentacle"), cs[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(rs[i] * 0.45f, rs[i] * 0.8f));   // the cords
+            }
+            for (int s = 0; s < 2; s++)                                                                                // the valves from above to below
+            {
+                Vector3 m = (cs[s] + cs[s + 2]) * 0.5f, d = (cs[s + 2] - cs[s]).normalized;
+                p.Line(m - d * 4f, m + d * 4f, 4.5f, delegate(IntVec3 c) { p.Clear(c); });
+            }
+            p.Disc(p.MidV, p.keep + 2.5f, delegate(IntVec3 c) { p.Clear(c); });
+            for (int k = 0; k < 18; k++) { Vector3 at = PlaceSpot(p, 10, 60f); H_Vessel(p, at, Rand.Range(0f, 360f), 1.6f, 2, blood); }   // fine veins all over the rest
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the open eye
+        static void EyeLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            float turn = Rand.Range(-12f, 12f) * Mathf.Deg2Rad, cs = Mathf.Cos(turn), sn = Mathf.Sin(turn);
+            float hw = p.Reach * 0.98f, hh = p.Reach * 0.6f, iris = hh * 0.88f;
+            TerrainDef lid = p.hi;
+            Func<Vector3, Vector3> local = delegate(Vector3 v) { Vector3 d = v - p.MidV; return new Vector3(d.x * cs + d.z * sn, 0f, -d.x * sn + d.z * cs); };
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                Vector3 l = local(p.V(c));
+                float u = l.x / hw, edge = hh * (1f - u * u);
+                float r = l.magnitude;
+                if (Mathf.Abs(u) >= 1f || Mathf.Abs(l.z) > edge)
+                {
+                    // the lids: skin, creased along the line of the eye
+                    float out_ = Mathf.Abs(l.z) - Mathf.Max(0f, edge);
+                    p.Floor(c, Mathf.Repeat(out_, 9f) < 1.2f && out_ > 4f ? p.lo : lid);
+                    continue;
+                }
+                if (r < 12f) { p.Floor(c, p.lo); continue; }                                                // the pupil
+                if (r < iris)
+                {
+                    float a = l.AngleFlat();
+                    bool fibre = Mathf.Repeat(a + Mathf.Sin(r * 0.25f) * 4f, 7f) < 1.1f;                    // the iris's spokes
+                    bool ring = Mathf.Abs(r - iris * 0.45f) < 1f || Mathf.Abs(r - iris * 0.7f) < 0.8f;
+                    p.Floor(c, ring ? lid : fibre ? lid : p.main);
+                    if (Mathf.Abs(r - iris) < 1.8f) p.Floor(c, p.lo);                                       // its dark edge
+                    continue;
+                }
+                p.Floor(c, p.main);                                                                         // the white of it
+            }
+            // a few red veins in the white, reaching in from the corners
+            for (int k = 0; k < 10; k++)
+            {
+                float sg = k % 2 == 0 ? 1f : -1f;
+                Vector3 at = p.MidV + new Vector3((hw - 4f) * sg * cs, 0f, (hw - 4f) * sg * sn) + new Vector3(0f, 0f, Rand.Range(-6f, 6f));
+                float h = sg > 0 ? 270f : 90f;
+                for (int s = 0; s < 40; s++)
+                {
+                    h += Rand.Range(-25f, 25f); at += Vector3Utility.FromAngleFlat(h);
+                    if (local(at).magnitude < iris + 2f) break;
+                    H_Floor(p, at.ToIntVec3(), lid);
+                }
+            }
+            // the lashes: fans of them along both lids, longest in the middle of the upper lid
+            ThingDef lash = F("Lash");
+            for (float u = -0.9f; u <= 0.9f; u += 0.055f)
+                for (int sg = -1; sg <= 1; sg += 2)
+                {
+                    float x = u * hw, e = hh * (1f - u * u);
+                    Vector3 nrm = new Vector3(2f * hh * u / hw * -sg, 0f, sg).normalized;     // out of the lid
+                    Vector3 root = new Vector3(x, 0f, sg * e);
+                    int n = sg > 0 ? 4 : 2;
+                    for (int k = 0; k < n; k++)
+                    {
+                        Vector3 l = root + nrm * (1.5f + k * 1.6f) + new Vector3(u * k * 1.2f * 2f, 0f, 0f);
+                        Vector3 v = p.MidV + new Vector3(l.x * cs - l.z * sn, 0f, l.x * sn + l.z * cs);
+                        if (Chance(0.85f)) H_Put(p, lash, v);
+                    }
+                }
+            // the pink corner, and a tear standing in it
+            Vector3 corner = p.MidV + new Vector3(-(hw - 6f) * cs, 0f, -(hw - 6f) * sn);
+            Pad(p, corner, 4f, lid); Pad(p, corner + new Vector3(4f * cs, 0f, 4f * sn), 2f, p.lo);
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- the upside-down sea
+        static void UndersideLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            float a = Rand.Range(0.3f, 0.38f), b = Rand.Range(0.09f, 0.13f);
+            // the underside of the surface: bright, the light running over it in a net of rippling lines
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                float v = Mathf.Sin(c.x * a + Mathf.Sin(c.z * b) * 2.4f) + Mathf.Sin(c.z * a * 0.9f + Mathf.Sin(c.x * b * 1.1f) * 2.2f);
+                p.Floor(c, Mathf.Abs(v) < 0.2f ? p.lo : v > 1.6f ? p.hi : p.main);
+            }
+            ThingDef keel = F("Keel"), oar = F("DippedOar");
+            List<Vector3> boats = new List<Vector3>();
+            // the bottoms of boats floating on it, seen from beneath: each hull's planking, its keel, oars dipping through
+            // beside the rowing boats, a ring of ripples round each; and the long shadow-hull of two ships
+            for (int i = 0; i < 26; i++)
+            {
+                bool ship = i < 2;
+                float len = ship ? Rand.Range(40f, 52f) : Rand.Range(7f, 11f), beam = ship ? len * 0.24f : len * Rand.Range(0.42f, 0.5f);
+                Vector3 c = H_Spot(p, p.keep + len * 0.5f + 8f, len * 0.6f + 4f, boats, ship ? len : len + 14f);
+                if (!H_Ok(p, c)) continue;
+                boats.Add(c);
+                Vector3 d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 180f)), s = new Vector3(d.z, 0f, -d.x);
+                p.Disc(c, len * 0.5f + 5f, delegate(IntVec3 cell) { H_Floor(p, cell, p.main); });                       // the calm round it
+                p.Ring(c, len * 0.5f + 2.5f, 0, 0f, delegate(IntVec3 cell) { if (Chance(0.8f)) H_Floor(p, cell, p.lo); });
+                p.Ring(c, len * 0.5f + 5f, 0, 0f, delegate(IntVec3 cell) { if (Chance(0.5f)) H_Floor(p, cell, p.lo); });
+                p.Disc(c, len * 0.55f, delegate(IntVec3 cell)
+                {
+                    Vector3 v = p.V(cell) - c;
+                    float u = H_Dot(v, d) / (len * 0.5f), w = H_Dot(v, s);
+                    if (Mathf.Abs(u) >= 1f) return;
+                    float half = beam * 0.5f * Mathf.Sqrt(1f - u * u) * (u > 0f ? 1f - u * 0.3f : 1f);
+                    if (Mathf.Abs(w) > half) return;
+                    H_Floor(p, cell, Mathf.Abs(w) > half - 1f || Mathf.Abs(w) < 0.6f ? p.lo : p.hi);
+                });
+                if (ship) continue;
+                H_Put(p, keel, c);
+                if (Chance(0.6f)) for (int sg = -1; sg <= 1; sg += 2) H_Put(p, oar, c + s * (sg * (beam * 0.5f + 2.5f)));
+            }
+            Unshut(p);
+            p.Rim(3f);
+        }
+    }
+}
