@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BathLockers</defName>
+    <label>bath lockers</label>
+    <description>A rank of wooden lockers in a bathhouse changing room, brass numbers on the doors, and in one of them a key on a red rubber wristband, waiting for whoever has the number. Nobody has come back for their clothes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BathLockers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SlipperBath</defName>
+    <label>slipper bath</label>
+    <description>A deep enamel bath in a cubicle of its own, high at one end like a slipper, the taps on the wall outside where the attendant turned them. You paid for hot, and said "more hot in number six" through the door, and he did it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SlipperBath</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MassageSlab</defName>
+    <label>massage slab</label>
+    <description>A marble slab on a plinth in the hot room, warm to the touch even now, with a wooden headrest worn smooth. A bucket and a brush stand by it. Somebody here was very good with the brush.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MassageSlab</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TowelStack</defName>
+    <label>towel shelves</label>
+    <description>Slatted shelves of folded towels, white with a green stripe, the bathhouse's own, stacked by somebody careful. They are wet through, of course, and still folded.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TowelStack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RestCouch</defName>
+    <label>rest couch</label>
+    <description>A cane couch in the cooling room with a folded sheet on it, for lying down after the hot room and thinking about nothing. It still has the shape of the last person who did.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RestCouch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SteamVent</defName>
+    <label>steam vent</label>
+    <description>A brass grating in the bathhouse floor with steam coming up through it from the pipes below, in white threads that go up and up and do not stop, even down here. The tiles round it are warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SteamVent</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ColdVent</defName>
+    <label>cold vent</label>
+    <description>A brass grating in the bathhouse floor, cold at night, with rime round its bars. Down under it the pipes are knocking, slowly, in a pattern, as if somebody down there were trying to say something.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ColdVent</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+</Defs>
