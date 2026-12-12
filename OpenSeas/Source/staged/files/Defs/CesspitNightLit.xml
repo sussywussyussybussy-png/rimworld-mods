@@ -216,4 +216,41 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 48: the ropewalk's tar copper fired, and the weather station's night storm signal (art_nightlit2.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarCopperLit</defName>
+    <label>tar copper, fired</label>
+    <description>The tar copper at night, a fire lit in the brick under it and the tar gone soft and shining again, ready for the yarns. The smell of it goes all down the walk. Nobody lit the fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarCopperLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,150,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StormConeLit</defName>
+    <label>storm signal, lit</label>
+    <description>The storm signal at night: the cone taken down, and three red lanterns hoisted up the mast in its place, hung in the same shape, point down. Gale expected from the south. It has been expected for a very long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StormConeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,90,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

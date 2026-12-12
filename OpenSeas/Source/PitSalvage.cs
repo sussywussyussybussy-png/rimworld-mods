@@ -100,6 +100,11 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 48: the ropewalk's tar copper, the weather station's storm signal
+            { "TarCopper",      new[] { Y("Steel", 6, 12), Y("Chemfuel", 0, 3) } },
+            { "TarCopperLit",   new[] { Y("Steel", 6, 12), Y("Chemfuel", 1, 4) } },
+            { "StormCone",      new[] { Y("Cloth", 1, 3), Y("WoodLog", 2, 4) } },
+            { "StormConeLit",   new[] { Y("WoodLog", 2, 4), Y("Chemfuel", 1, 2) } },
             // round 47: the hospital's ward tables
             { "WardTable",      new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 0, 1) } },
             { "WardTableNight", new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 0, 1) } },
