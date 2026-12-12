@@ -44,6 +44,11 @@
 // plate of it served adds to a streak, and each step of the streak lifts that dish's price by 2%, up to half as much
 // again at 25. The first time each day the bar opens without one in its stock, the streak is halved; naming another
 // dish starts it from nothing.
+// A PEARL IN THE SOUP (pearlsFound; PearlInSoup, from Finished beside the streak). Now and then a diner served the dish
+// of the house (not at a banquet, not a rival) finds a sea pearl (OS_SeaPearl) in it: one plate in PearlChance, one in
+// PearlChanceShell when the fish or pit creature it was made from is one that keeps pearls (a name with Pearl, Oyster,
+// Clam or Mussel in it). A cry over their head, they keep it (it goes in their pack), their review is a full star better
+// and their bill is not touched. The bar counts the pearls found (saved; on the inspect pane by the house dish).
 //
 // THE APPRENTICE (apprentice, covering; StandIn in BarTick). A bar may have a second colonist. Whenever the host
 // cannot serve (asleep, drafted, downed, away) and the apprentice can, the two change places and the apprentice is
@@ -3155,6 +3160,7 @@ namespace OpenSeas
         public float happyMarkup = 0.8f;
         public ThingDef house;
         public int houseStreak, houseDay = -1;
+        public int pearlsFound;                 // A PEARL IN THE SOUP: pearls diners have found in the house dish here
         public int seasonStyle = -1;        // the style last seen to be in season, for the message when it changes
         public const int HouseMost = 25;
         public List<ThingDef> offMenu = new List<ThingDef>();
@@ -5101,6 +5107,7 @@ namespace OpenSeas
             Scribe_Defs.Look(ref house, "house");
             Scribe_Values.Look(ref houseStreak, "houseStreak");
             Scribe_Values.Look(ref houseDay, "houseDay", -1);
+            Scribe_Values.Look(ref pearlsFound, "pearlsFound");
             Scribe_Values.Look(ref seasonStyle, "seasonStyle", -1);
             Scribe_Collections.Look(ref offMenu, "offMenu", LookMode.Def);
             ExposeMenu();       // THE FULL MENU (BarMenu.cs)
@@ -5933,6 +5940,28 @@ namespace OpenSeas
             house = d;
             houseStreak = 0;
             houseDay = Spawned ? GenLocalDate.DayOfYear(Map) : -1;
+        }
+
+        // A PEARL IN THE SOUP: the stars after it; the pearl goes in the diner's pack.
+        public const float PearlChance = 0.04f, PearlChanceShell = 0.16f;
+        static readonly string[] pearlKeepers = { "Pearl", "Oyster", "Clam", "Mussel" };
+        float PearlInSoup(Pawn diner, ThingDef def, ThingDef fish, float stars, ref string why)
+        {
+            if (diner == null || !diner.Spawned || diner.inventory == null || !diner.RaceProps.Humanlike) return stars;
+            ThingDef pearlDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_SeaPearl");
+            if (pearlDef == null) return stars;
+            ThingDef from = fish;
+            if (from == null) { try { from = PitFeast.CreatureOf(def); } catch (Exception) { } }
+            bool shell = false;
+            if (from != null) for (int i = 0; i < pearlKeepers.Length && !shell; i++) shell = from.defName.Contains(pearlKeepers[i]);
+            if (!Rand.Chance(shell ? PearlChanceShell : PearlChance)) return stars;
+            Thing pearl = ThingMaker.MakeThing(pearlDef);
+            if (!diner.inventory.innerContainer.TryAdd(pearl)) { pearl.Destroy(); return stars; }
+            pearlsFound++;
+            why += ", and found a sea pearl in it, which they kept";
+            MoteMaker.ThrowText(diner.DrawPos, Map, "A pearl!", new Color(0.95f, 0.93f, 0.88f), 5f);
+            Messages.Message(diner.LabelShort + " found a sea pearl in the " + def.label + " at " + Label + ", held it up to the light for the whole counter to see, and put it in their pocket.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return Mathf.Min(5f, stars + 1f);
         }
 
         // Once a day, the first time the bar is open and tended: a house dish that is not there costs half its streak.
@@ -13340,6 +13369,8 @@ namespace OpenSeas
             {
                 price *= HouseFactor;
                 if (houseStreak < HouseMost) houseStreak++;
+                try { if (!feast && !rival) stars = PearlInSoup(diner, def, fish, stars, ref why); }       // A PEARL IN THE SOUP
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a pearl in the soup: " + e, 81237153); }
             }
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
@@ -14228,7 +14259,7 @@ if (BarProgress.FishOfDay != null)
             }
             string seasonLine = Spawned ? BarProgress.SeasonLine(Map) : null;
             if (seasonLine != null) sb.AppendLine(seasonLine);
-            if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)");
+            if (house != null) sb.AppendLine("Dish of the house: " + house.label + ", streak " + houseStreak + " (+" + Mathf.RoundToInt((HouseFactor - 1f) * 100f) + "% on its price)" + (pearlsFound > 0 ? "; " + pearlsFound + (pearlsFound == 1 ? " pearl" : " pearls") + " found by diners in the dish of the house" : ""));
             if (happyLength > 0) sb.AppendLine((HappyNow ? "HAPPY HOUR now: " : "Happy hour: ") + happyStart + "h to " + Mathf.Min(closeHour, happyStart + happyLength) + "h, prices at " + Mathf.RoundToInt(happyMarkup * 100f) + "%");
             if (markup != 1f || offMenu.Count > 0) sb.AppendLine("Menu: prices at " + Mathf.RoundToInt(markup * 100f) + "%" + (offMenu.Count > 0 ? ", " + offMenu.Count + " dishes off it" : ""));
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice" + (Eldest != null ? " (" + Eldest.LabelShort + " the longest)" : ""));
