@@ -103,6 +103,7 @@ namespace OpenSeas
             // round 109: the terraces' corner shops and pubs
             { "ShopCounter",    new[] { Y("WoodLog", 3, 6), Y("@snack", 0, 2) } },
             { "PubBar",         new[] { Y("WoodLog", 3, 6), Y("@alcohol", 0, 2) } },
+            { "PubBarLit",      new[] { Y("WoodLog", 3, 6), Y("@alcohol", 0, 2) } },       // round 110: its night twin
             // round 108: the observatory's chart rooms
             { "StarChartDrawers", new[] { Y("WoodLog", 4, 8) } },
             { "StarChartTable",   new[] { Y("WoodLog", 6, 10), Y("Cloth", 0, 2) } },

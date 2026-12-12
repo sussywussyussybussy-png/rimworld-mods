@@ -78,4 +78,21 @@
     </graphicData>
     <fillPercent>0.6</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PubBarLit</defName>
+    <label>pub bar, lamp lit</label>
+    <description>The back-street pub's bar at night, a brass oil lamp lit on it and the light warm on the mahogany and in the pint nobody drank. Somewhere in the room somebody laughs, and a glass is set down, and there is nobody in the room.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PubBarLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

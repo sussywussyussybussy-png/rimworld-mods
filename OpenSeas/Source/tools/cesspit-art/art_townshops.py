@@ -52,3 +52,20 @@ d.line((92, 40, 94, 58), fill=(214, 140, 60, 255), width=2)
 d.ellipse((112, 52, 124, 62), fill=(180, 180, 176, 255), outline=OUT)       # a beer mat, an ashtray
 im.save(os.path.join(D, 'PubBar.png'))
 print('ok')
+
+# Round 110: PubBarLit.png, the bar at night: a brass oil lamp lit on it, the glow on the mahogany and in the pint.
+from PIL import ImageFilter
+day = Image.open(os.path.join(D, 'PubBar.png')).convert('RGBA')
+glow = Image.new('RGBA', day.size, (0, 0, 0, 0))
+g = ImageDraw.Draw(glow)
+g.ellipse((60, 6, 128, 74), fill=(255, 200, 120, 120))
+glow = glow.filter(ImageFilter.GaussianBlur(6))
+out = Image.alpha_composite(day, glow)
+o = ImageDraw.Draw(out)
+o.rectangle((76, 54, 88, 62), fill=(214, 170, 72, 255), outline=OUT)          # the lamp's brass foot
+o.polygon([(76, 54), (88, 54), (86, 46), (78, 46)], fill=(214, 170, 72, 255), outline=OUT)
+o.ellipse((74, 22, 90, 46), fill=(255, 236, 180, 200), outline=OUT)            # its glass chimney, lit
+o.ellipse((79, 30, 85, 40), fill=(255, 250, 220, 255))
+o.rectangle((89, 31, 107, 37), fill=(255, 244, 214, 255))                      # the light on the pint's head
+out.save(os.path.join(D, 'PubBarLit.png'))
+print('lit ok')
