@@ -1777,3 +1777,59 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 402: the bowl says how full (phase 2, parallel batch 3)
 - Design round 1515. The snack bowl knows its bar: selected, it says how many portions of bar snacks are in reach and when they run low, and with none it is drawn empty (SnackBowl_Empty).
 - Files: Source/SushiBar.cs (SnacksInReach, Building_SnackBowl), Source/staged/files/Defs/Cooking.xml, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/SnackBowl_Empty.png. Compiled clean.
+
+## 2026-12-12, round 403: the Last Prescription and the Last Customer only at the end (phase 2, parallel batch 4)
+- Design round 1516. At the drowned chemist's and barber's the finale's own entry could come up early, at the bell or the apothecary anteater, at a chair or at Next!, and count toward the finale.
+- Files: Source/PitChemist.cs, Source/PitBarber.cs. Compiled clean.
+
+## 2026-12-12, round 404: the finale's own entry only at the end, eighteen more layers (phase 2, parallel batch 4)
+- Design round 1517. The same bug in eighteen more layers (apiary, boatyard, brewery, canal, dairy, exchange, fire station, garage, hospital, lanes, mill, pawnshop, pottery, ropewalk, smithy, town hall, waxworks, weather station): each list's last entry belongs to the finale, and now only the ordinary ones are picked, the finale fires when those are all done and then adds its own.
+- Files: Source/PitApiary.cs, PitBoatyard.cs, PitBrewery.cs, PitCanal.cs, PitDairy.cs, PitExchange.cs, PitFireStation.cs, PitGarage.cs, PitHospital.cs, PitLanes.cs, PitMill.cs, PitPawnshop.cs, PitPottery.cs, PitRopewalk.cs, PitSmithy.cs, PitTownHall.cs, PitWaxworks.cs, PitWeather.cs. Compiled clean.
+
+## 2026-12-12, round 405: pull the nails (phase 2, parallel batch 4)
+- Design round 1518. By night a diver clanking about in a farrier rattlesnake's hot shoe who comes by a tongs dobsonfly in the drowned smithy has the shoe drawn off, nail by nail, and walks quietly again (OS_PitThought_NailsPulled, +2).
+- Files: Source/PitSmithy.cs, Source/PitMapMemory.cs (nailsShown), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 406: cut loose (phase 2, parallel batch 4)
+- Design round 1519. A diver wound up in the ropemaker python's yarn in the drowned ropewalk can be cut loose by a friend standing by, once the yarn has held a little while; the freed diver thinks the better of them for it (OS_PitThought_CutMeLoose, opinion +8)..
+- Files: Source/PitRopewalk.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 407: call waiting (phase 2, parallel batch 4)
+- Design round 1520. A diver whose line at the drowned telephone exchange is still engaged after putting a call through, who stays at the switchboard a while, hears the pips of a second call waiting and puts that one through too, once a dive each, a call the colony has not put through yet (OS_PitThought_CallWaiting, +2)..
+- Files: Source/PitExchange.cs (CallWaiting), Source/PitMapMemory.cs (waitNear, waited), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 408: points of order (phase 2, parallel batch 4)
+- Design round 1521. After a motion in the drowned town hall to adjourn the hunt has fallen, a minute secretary bird may raise a point of order, once a dive: members not present in the chamber may not vote, so the vote is taken again with only the hunters near; if the ayes have it every hunter on the layer is adjourned (OS_PitThought_PointOfOrder, +2), and the minutes read it back.
+- Files: Source/PitTownHall.cs (PointOfOrder), Source/PitMapMemory.cs (pointOfOrder), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 409: the wrecks' tenants (phase 2, parallel batch 4)
+- Design round 1522. On the ship graveyard what a diver salvages now depends on who lives in the wreck: a wreck conger near the timber takes their arm and holds them, and they find nothing (OS_PitThought_HandInTheHold, -3); a goliath grouper close by booms, and the salvage is doubled.
+- Files: Source/PitGraveyard.cs, Source/PitMapMemory.cs (graveSearched, graveFound), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 410: the station stove and the last tea of the watch (phase 2, parallel batch 4)
+- Design round 1523. A cold iron stove (OS_PitFeature_StationStove) stands in the drowned fire station's watch room.
+- Files: Source/PitFireStation.cs, Source/PitMapMemory.cs (stovePlaced, stoveLitUntil, stoveTea), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_GraveyardFireStation.py, Textures/OpenSeas/Cesspit/Features/StationStove/. Compiled clean.
+
+## 2026-12-12, round 411: A pot of their own (phase 2, parallel batch 4)
+- Design round 1524. A diver who has fired a pot this dive, is still centred from a throwing genet (OS_PitCentred) and is still at the bottle kiln sits down at the little kick wheel and throws a pot of their own, once ever per colonist (PitLog.potsThrown).
+- Files: Source/PitPottery.cs, Source/PitLog.cs, Defs Pending_PotteryMill.xml, Cesspit.xml, PitArt_PotteryMill.py, Textures/OpenSeas/Cesspit/PitThumbPot.png Compiled clean.
+
+## 2026-12-12, round 412: Sweepings (phase 2, parallel batch 4)
+- Design round 1525. Every time a diver grinds a sack at the millstones (the one at the stones, and the second the harvest mouse turns), they sweep what is left in the trough into a twist of brown paper and take it home: OS_PitMillSweepings.
+- Files: Source/PitMill.cs, Defs Pending_PotteryMill.xml, Cesspit.xml, PitArt_PotteryMill.py, Textures/OpenSeas/Cesspit/PitMillSweepings.png, PitMillLoaf.png Compiled clean.
+
+## 2026-12-12, round 413: honey at the bar (phase 2, parallel batch 4)
+- Design round 1526. A diver who opens a jar at the drowned apiary's skeps now brings up what was left in it, lime honey (OS_PitLimeHoney).
+- Files: Source/PitApiary.cs (BringHoney, Drizzle), Source/SushiBar.cs (one hook), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_BreweryDairyApiary.py, Textures/OpenSeas/Cesspit/PitLimeHoney.png. Compiled clean.
+
+## 2026-12-12, round 414: the drowned best (phase 2, parallel batch 4)
+- Design round 1527. The firkin a cask bowerbird rolls up to a diver in the drowned brewery is now the brewery's own best bitter, three excellent bottles of the drowned best (OS_PitDrownedBest).
+- Files: Source/PitBrewery.cs (Roll), Source/Integration.cs (BarDrinks), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_BreweryDairyApiary.py, Textures/OpenSeas/Cesspit/PitDrownedBest.png. Compiled clean.
+
+## 2026-12-12, round 415: dry snacks only (phase 2, parallel batch 4)
+- Design round 1528. The menu's drinks and sides have a new tick to keep the drinks for the plate, so bar snacks go out dry.
+- Files: Source/SushiBar.cs (snacksDry, BarSnack). Compiled clean.
+
+## 2026-12-12, round 416: a second round (phase 2, parallel batch 4)
+- Design round 1529. A seated diner who had a drink with their snack, and is still waiting long after, orders one more of the same, pays there and then, and is a little merrier for it (a quarter star); if it has run out they go without.
+- Files: Source/SushiBar.cs (SecondRound, JobDriver_DineAtBar). Compiled clean.

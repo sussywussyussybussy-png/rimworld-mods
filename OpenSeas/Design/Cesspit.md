@@ -1138,7 +1138,7 @@ What it means for the build:
 - The exchange's speaking clock: a diver who listens to it at night learns exactly when dawn is, and the hunters' night feels shorter (a mood buff).
 - Reversed charges: a diver who calls home on the bakelite snail with a debt on the colony books gets told off.
 - The night operator: a ghostly voice on a headset that, once a dive, tells a lost diver which way the stairs are.
-- Call waiting: a diver on the line hears a second call come in and can put it through too, counting towards the 16, if they stay put.
+- ~~Call waiting: a diver on the line hears a second call come in and can put it through too, counting towards the 16, if they stay put.~~ Done in round 1520.
 - A cut wire: a hunter that bites through a cord drops every engaged line on the layer at once.
 - The whale's call is collect: if the colony has silver, a little goes missing afterwards, the charges reversed.
 - A crackle on the line: a diver who heard the trunk call can sometimes hear it again at home, faintly, in the radio static (a comms console thought).
@@ -1217,8 +1217,8 @@ What it means for the build:
 - The fire bucket chain: three divers standing in a line near the buckets pass one along, and each feels part of something.
 - The hydrant: a hydrant crab that a diver opens floods the floor around it for a while, and hunters slow in the water.
 - The ladder rescue: a downed diver near an engine is carried up the ladder out of reach by the ghost of the watch until they get up.
-- The station stove: a cold iron stove in the watch room that an ember cuttle will crawl into and light, and then every diver in the room is warm.
-- The kettle: on the stove, a kettle a diver can fill and make tea with, the last tea of the watch.
+- ~~The station stove: a cold iron stove in the watch room that an ember cuttle will crawl into and light, and then every diver in the room is warm.~~ Done in round 1523.
+- ~~The kettle: on the stove, a kettle a diver can fill and make tea with, the last tea of the watch.~~ Done in round 1523.
 - The turntable ladder: an engine whose ladder swings round, so a diver up it can be set down on the far side of a wall.
 - The night watch board: chalked with who is on tonight; a diver who writes their own name on it is counted as one of the watch without thanking a rescue.
 - Puddle reflections: in the flooded floor a diver sees the station as it was, lit and full, for a moment.
@@ -1315,7 +1315,7 @@ What it means for the build:
 - The minute cuttle reads back the minutes of the dive: a summary of what the divers did on the layer, read out in a clerk's voice.
 - The register office: a diver who signs the register has their name kept, and a later dive finds it written in the oldest book there.
 - A casting vote: on a tie, the chain-of-office whale, if it is on the layer, casts the deciding vote for the ayes.
-- Points of order: a minute cuttle near a vote that is lost can raise a point of order, and the vote is taken again at once.
+- ~~Points of order: a minute cuttle near a vote that is lost can raise a point of order, and the vote is taken again at once.~~ Done in round 1521.
 - - A REJECTED stamp from the same crab on a diver who already has APPROVED: the stamps cancel out and the crab looks embarrassed.
 - - A rubber-stamp ink pad that a diver can carry home: a home item that stamps the colony's bills of sale.
 - - The planning office: a diver who stands at the noticeboard long enough gets planning permission to move one feature.
@@ -1401,7 +1401,7 @@ What it means for the build:
 - - The chaff jelly: it comes apart like chaff on the wind, and a hunter loses a diver's scent in it.
 - - The waterwheel whale: a vast whale whose turning sets the dry wheel going by itself, and every sack on the floor is ground at once.
 - - The miller's dinner hour: at one o'clock the stones stop, and every diver at them sits down to bread and cheese on a sack.
-- - Sweepings: a diver who grinds a sack takes home a twist of paper with a little of the meal in it, which bakes into one loaf at home.
+- - ~~Sweepings: a diver who grinds a sack takes home a twist of paper with a little of the meal in it, which bakes into one loaf at home.~~ Done in round 1525.
 - - The sack hoist: a diver who stands under it is lifted up through the trap doors, out of reach of anything hunting on the floor, for a moment.
 - - Winnowing: a diver who stands where a chaff jelly burst comes away lighter, as if the husk had been blown off them, a little faster for a while.
 - - The chaff jelly drifting into the millstones: a sack ground with chaff in it makes coarse meal, still counted, with a grumble on the tag.
@@ -1432,7 +1432,7 @@ What it means for the build:
 - - The bottle-kiln whale: a vast round whale that glows from inside like a kiln at full fire, at whose passing every pot on the shelves is fired at once.
 - - The spy-hole: a diver who looks through the kiln's spy-hole at night sees a firing going on inside that is not there, and the colours tell the hour.
 - - Wasters: a pot that cracks in the firing goes on the waster heap, and a diver who digs in the heap finds a shard with a name on it from another stratum.
-- - A thumb pot for home: a little pot a diver makes on the small wheel themselves, which they are very proud of, however lopsided.
+- - ~~A thumb pot for home: a little pot a diver makes on the small wheel themselves, which they are very proud of, however lopsided.~~ Done in round 1524.
 - - Crazing: when the glaze wears off it crazes all over in fine cracks first, and a diver who looks at themselves in it finds a pattern like a map of somewhere they have not been yet.
 - - Glazed twice: a diver who goes through two glaze snails' trails in one dive comes out celadon green, and the kiln shark will not bite something so hard.
 - - A glazed tile for home: a blue-green tile that, set into a floor, keeps that one room a few degrees nearer comfortable.
@@ -1443,7 +1443,7 @@ What it means for the build:
 - - Washing it off: a caked kiln shark that comes near the slip tank washes the slip off its eyes and comes out of it angrier, and faster for a while.
 - - A slip-trailed dish for home: a dish decorated with trailed lines of slip, which makes whatever meal is served on it a little finer.
 - - Off centre: a diver who is centred and then pulled about by something (a sluice, a tow, a sail) wobbles off true, and loses it.
-- - Throwing a pot: a centred diver who stands at a kick wheel throws a pot of their own, and it goes on the shelf with the sixteen, a seventeenth that is theirs.
+- - ~~Throwing a pot: a centred diver who stands at a kick wheel throws a pot of their own, and it goes on the shelf with the sixteen, a seventeenth that is theirs.~~ Done in round 1524.
 - - A kick wheel for home: a potter's wheel a colonist can work at, which centres them a little every time they use it.
 - - Sagger stacks: the saggers stacked in the kiln, ceiling-high, are a place to hide; a diver who climbs into the stack is out of every hunter's sight until they climb out.
 - - A sagger and a glaze together: a diver both glazed and in a sagger comes out of it fired, and the glaze lasts a whole day longer.
@@ -1478,7 +1478,7 @@ What it means for the build:
 - - Too cold: a diver quenched twice in a dive goes brittle, like iron quenched too hard, and takes more from the next blow.
 - - The trough at home: a quenching trough that cools a colonist who has been working the forge, so smiths do not tire in the heat.
 - - Steam: a quench cuttle that passes a bellows jelly makes a cloud of steam that hides everyone inside it for a moment.
-- - Pull the nails: a tongs eel that takes hold of a shod diver's foot pulls the shoe off, and the clanking stops.
+- ~~- Pull the nails: a tongs eel that takes hold of a shod diver's foot pulls the shoe off, and the clanking stops.~~ Done in round 1518.
 - - A horseshoe for every diver: a diver shod and then lucky from a horseshoe snail in the same dive turns the shoe upside up, and the luck lasts a second time.
 - - The farrier's apron at home: a leather apron that keeps the wearer from getting burned at the stove or the forge.
 - - Gone fishing: on the half-day, the smith's rod leans by the door, and a diver who takes it catches one fish from the quench trough.
@@ -1494,7 +1494,7 @@ What it means for the build:
 - - The cellarman's chalk: a diver who taps a cask can chalk a name of their own on a fresh one, and the next diver down taps it for them.
 - - Spent grain: the mash tun's grain, still sweet, which, carried home, fattens animals faster for a season.
 - - The crab's own cask: a cask crab that has rolled a firkin to every diver in a dive curls up and is a cask itself for a moment, and the hunters pass it by.
-- - A beer for the bar: beer brought up from the drowned brewery can be served at the sushi bar as "the drowned best", and diners pay more for the story.
+- ~~- A beer for the bar: beer brought up from the drowned brewery can be served at the sushi bar as "the drowned best", and diners pay more for the story.~~ Done in round 1527.
 - - Racked and fined: a firkin left a few days in a cool room at home clears, and the beer in it becomes better than any the colony brews.
 - - A flat pint: a froth jelly that a hunter has touched goes flat and grey, and a diver near it is a little low until they find a fresh one.
 - - Head and heart: a diver in good cheer who taps a cask at the cellar shares it, and everyone within a few cells is cheered too.
@@ -1568,7 +1568,7 @@ What it means for the build:
 - - The colony could collect the knots it has been shown, eight in all, with a small reward when every knot is known
 - - A diver who already has the knot could teach it to another at home, passing the hediff on once
 - - The ropemaker shark's danger could be escaped by a diver who knows a slip knot
-- - A diver wound up next to a friend could be cut loose by them at once, for a small opinion boost
+- ~~- A diver wound up next to a friend could be cut loose by them at once, for a small opinion boost~~ Done in round 1519.
 - - The yarn the shark pays out could be gathered afterwards, a hank to take home
 - - The ropewalk's hour could be the dinner bell at noon, when the spinners all stopped and the shark stops with them
 - - The gate bell could be heard on every layer above, telling divers elsewhere in the cesspit what time it is
@@ -1578,11 +1578,11 @@ What it means for the build:
 - - The finale gift: a coil of the colony's own rope, which once a season can haul a downed colonist home from a caravan
 - - A later stratum: the drowned church tower the bell rope was made for, its bells still hanging
 - - The drowned apiary: telling the bees, the old custom of telling the hives the news, as its hour
-- - A jar of the apiary's honey could sweeten a meal at the sushi bar, as the cathedral salt does
+- ~~- A jar of the apiary's honey could sweeten a meal at the sushi bar, as the cathedral salt does~~ Done in round 1526.
 - - The queen shark could be followed by a swarm that scatters when smoked by the smoke jelly
 - - Telling the bees: at the apiary's hour, a diver tells the skeps the colony's news (a recent death, birth or wedding) and the hives answer
 - - A diver who opens the bees' own jar could put it back for the hungry gap, and be thanked by the whole garden
-- - Honey from the apiary at the sushi bar, a drizzle that turns any plate sweet
+- ~~- Honey from the apiary at the sushi bar, a drizzle that turns any plate sweet~~ Done in round 1526.
 - - A bit of drowned comb brought home could be set into a wall, making that room a little more beautiful
 - - Several divers watching the same comb crab could build a whole hexagon together, a group thought
 - - The hive whale could leave a great slab of comb on the paths, food for the whole dive
@@ -4550,6 +4550,62 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1529 (12 Dec), a second round
+A seated diner who had a drink with their snack, and is still waiting long after, orders one more of the same, pays there and then, and is a little merrier for it (a quarter star); if it has run out they go without. The bar counts its second rounds.
+Files: Source/SushiBar.cs (SecondRound, JobDriver_DineAtBar).
+
+### Round 1528 (12 Dec), dry snacks only
+The menu's drinks and sides have a new tick to keep the drinks for the plate, so bar snacks go out dry. Also fixed: the snack's drink poured sake for anyone, children and teetotallers too; it now asks the same as the plate's pour and falls back to tea, or nothing.
+Files: Source/SushiBar.cs (snacksDry, BarSnack).
+
+### Round 1527 (12 Dec), the drowned best
+The firkin a cask bowerbird rolls up to a diver in the drowned brewery is now the brewery's own best bitter, three excellent bottles of the drowned best (OS_PitDrownedBest). The sushi bar pours it as beer with fried, grilled and stew plates, dearer than ordinary beer, and the review tells how it came up.
+Files: Source/PitBrewery.cs (Roll), Source/Integration.cs (BarDrinks), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_BreweryDairyApiary.py, Textures/OpenSeas/Cesspit/PitDrownedBest.png.
+
+### Round 1526 (12 Dec), honey at the bar
+A diver who opens a jar at the drowned apiary's skeps now brings up what was left in it, lime honey (OS_PitLimeHoney). Kept in a sushi bar's stock it goes over the plates a drizzle at a time, a little sweeter in the review, out of the jar put by for whoever's it was; never at a banquet.
+Files: Source/PitApiary.cs (BringHoney, Drizzle), Source/SushiBar.cs (one hook), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_BreweryDairyApiary.py, Textures/OpenSeas/Cesspit/PitLimeHoney.png.
+
+### Round 1525 (12 Dec), Sweepings
+Every time a diver grinds a sack at the millstones (the one at the stones, and the second the harvest mouse turns), they sweep what is left in the trough into a twist of brown paper and take it home: OS_PitMillSweepings. At home a cook bakes a twist into a loaf at a stove or campfire (OS_PitBake_MillLoaf), OS_PitMillLoaf, a simple meal with a little recreation, and whoever eats it has OS_PitThought_MillLoaf (+3). The watermill gave nothing to take home before its finale. Also fixed OS_PitThought_Collected's description, which still said the sack was a snail; it is an aardvark with the tag in its bristles.
+Files: Source/PitMill.cs, Defs Pending_PotteryMill.xml, Cesspit.xml, PitArt_PotteryMill.py, Textures/OpenSeas/Cesspit/PitMillSweepings.png, PitMillLoaf.png
+
+### Round 1524 (12 Dec), A pot of their own
+A diver who has fired a pot this dive, is still centred from a throwing genet (OS_PitCentred) and is still at the bottle kiln sits down at the little kick wheel and throws a pot of their own, once ever per colonist (PitLog.potsThrown). It comes out lopsided, the cold kiln fires it while they watch, and they have OS_PitThought_ThrewPot (+3). They bring it home minified as OS_PitThumbPot (Building_PitThumbPot, Beauty 3), which keeps its maker's name; once a day, when its maker is awake in the same room, OS_PitThought_MyThumbPot (+2). Being centred had only been a work speed; this is what it is for down there. Also fixed the handprint jug's description, which still spoke of a crab's claw print; it is a potter wasp's tiny clay pot.
+Files: Source/PitPottery.cs, Source/PitLog.cs, Defs Pending_PotteryMill.xml, Cesspit.xml, PitArt_PotteryMill.py, Textures/OpenSeas/Cesspit/PitThumbPot.png
+
+### Round 1523 (12 Dec), the station stove and the last tea of the watch
+A cold iron stove (OS_PitFeature_StationStove) stands in the drowned fire station's watch room. While a diver stands by it, an ember binturong comes and crawls into the firebox, and the stove burns: divers near it warm through, and once a dive each makes the last tea of the watch from the kettle (OS_PitThought_WatchTea, +3).
+Files: Source/PitFireStation.cs, Source/PitMapMemory.cs (stovePlaced, stoveLitUntil, stoveTea), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_GraveyardFireStation.py, Textures/OpenSeas/Cesspit/Features/StationStove/.
+
+### Round 1522 (12 Dec), the wrecks' tenants
+On the ship graveyard what a diver salvages now depends on who lives in the wreck: a wreck conger near the timber takes their arm and holds them, and they find nothing (OS_PitThought_HandInTheHold, -3); a goliath grouper close by booms, and the salvage is doubled. Also fixed: the timbers already searched and the finds-a-visit cap were never cleared between games; they now live with the layer and are saved.
+Files: Source/PitGraveyard.cs, Source/PitMapMemory.cs (graveSearched, graveFound), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1521 (12 Dec), points of order
+After a motion in the drowned town hall to adjourn the hunt has fallen, a minute secretary bird may raise a point of order, once a dive: members not present in the chamber may not vote, so the vote is taken again with only the hunters near; if the ayes have it every hunter on the layer is adjourned (OS_PitThought_PointOfOrder, +2), and the minutes read it back. Two thoughts that still named the old creatures and a letter that mentioned a jumble sale no notice ever was were put right.
+Files: Source/PitTownHall.cs (PointOfOrder), Source/PitMapMemory.cs (pointOfOrder), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1520 (12 Dec), call waiting
+A diver whose line at the drowned telephone exchange is still engaged after putting a call through, who stays at the switchboard a while, hears the pips of a second call waiting and puts that one through too, once a dive each, a call the colony has not put through yet (OS_PitThought_CallWaiting, +2).
+Files: Source/PitExchange.cs (CallWaiting), Source/PitMapMemory.cs (waitNear, waited), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1519 (12 Dec), cut loose
+A diver wound up in the ropemaker python's yarn in the drowned ropewalk can be cut loose by a friend standing by, once the yarn has held a little while; the freed diver thinks the better of them for it (OS_PitThought_CutMeLoose, opinion +8).
+Files: Source/PitRopewalk.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1518 (12 Dec), pull the nails
+By night a diver clanking about in a farrier rattlesnake's hot shoe who comes by a tongs dobsonfly in the drowned smithy has the shoe drawn off, nail by nail, and walks quietly again (OS_PitThought_NailsPulled, +2). The shoeing message now hints at it.
+Files: Source/PitSmithy.cs, Source/PitMapMemory.cs (nailsShown), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1517 (12 Dec), the finale's own entry only at the end, eighteen more layers
+The same bug in eighteen more layers (apiary, boatyard, brewery, canal, dairy, exchange, fire station, garage, hospital, lanes, mill, pawnshop, pottery, ropewalk, smithy, town hall, waxworks, weather station): each list's last entry belongs to the finale, and now only the ordinary ones are picked, the finale fires when those are all done and then adds its own. Counts read n of fifteen; the exchange's letter and home telephone, and the smithy's letter, were put right with them. Old saves load.
+Files: Source/PitApiary.cs, PitBoatyard.cs, PitBrewery.cs, PitCanal.cs, PitDairy.cs, PitExchange.cs, PitFireStation.cs, PitGarage.cs, PitHospital.cs, PitLanes.cs, PitMill.cs, PitPawnshop.cs, PitPottery.cs, PitRopewalk.cs, PitSmithy.cs, PitTownHall.cs, PitWaxworks.cs, PitWeather.cs.
+
+### Round 1516 (12 Dec), the Last Prescription and the Last Customer only at the end
+At the drowned chemist's and barber's the finale's own entry could come up early, at the bell or the apothecary anteater, at a chair or at Next!, and count toward the finale. Every pick now draws only from the ordinary entries, the finale comes when those are all done and adds its own, and one ordinary entry was added to each list (Syrup of Squills and Sea Air; The Parting of the Waves) so the letters' all sixteen stay true.
+Files: Source/PitChemist.cs, Source/PitBarber.cs.
 
 ### Round 1515 (12 Dec), the bowl says how full
 The snack bowl knows its bar: selected, it says how many portions of bar snacks are in reach and when they run low, and with none it is drawn empty (SnackBowl_Empty). Also fixed: the bar's own inspect line counted only the first stack of snacks it found.

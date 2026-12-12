@@ -6152,8 +6152,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 254. **The apprentice holds the bar.** While the host walks a regular out, an apprentice in the room steps to the post unasked and serves until the host is back.
 255. **Who sent you.** A diner of a party that came on a regular's word says so in their review, and if they leave four stars or better the regular who spoke for the bar is told, and comes back a day sooner.
 256. **The door bell.** A small bell on the door (a buildable): the host seeing a regular out rings it, and everyone seated thinks a little better of a house that sees its guests off.
-257. **A second round.** A diner who had a drink with their snack and then waits half their patience again orders another, at the same price, and is a little merrier when the plate comes (a quarter star).
-258. **Dry snacks only.** A tick on the menu to keep drinks for the plate: snacks then sell alone, for a bar short of sake.
+257. ~~**A second round.**~~ Done in round 1529. A diner who had a drink with their snack and then waits half their patience again orders another, at the same price, and is a little merrier when the plate comes (a quarter star).
+258. ~~**Dry snacks only.**~~ Done in round 1528. A tick on the menu to keep drinks for the plate: snacks then sell alone, for a bar short of sake.
 259. ~~**The bowl says how full.**~~ Done in round 1515. The snack bowl has its own text when selected (portions in reach of its bar) and is drawn empty when there are none.
 260. **Refill order.** When the bowl is down to five portions a counted bill for bar snacks is topped up at the nearest counter, as the staff meal is on standing order.
 261. **Broth as doctoring work.** The carrying becomes a proper WorkGiver on the Doctor work type, so it obeys priorities and can be forced by right-click on the patient.
