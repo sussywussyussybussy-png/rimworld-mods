@@ -349,6 +349,7 @@ namespace OpenSeas
                     if (Chance(0.6f)) PutBig(p, F("SunkDinghy"), new IntVec3(x, 0, qz - 7));        // moored off the quay
                 }
             }
+            tWarehouses = true;                                                                    // (round 139) the boatyard: the dock warehouses
             T_Around(p, new List<CellRect> { yard, Span(1, 1, p.W - 2, Mathf.Max(1, yard.minZ - 1)) });
             ClearDoors(p);
             Unshut(p);

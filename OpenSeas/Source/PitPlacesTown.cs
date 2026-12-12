@@ -109,7 +109,8 @@ namespace OpenSeas
             }
         }
 
-        // (round 134) set by a place in the works quarter (the printworks, the brewery) just before its T_Around: its
+        // (round 134) set by a place in the works quarter (the printworks, the brewery; round 139 the boatyard's docks and
+        // the station's goods side) just before its T_Around: its
         // streets are warehouses, not terraces. T_Around clears it again.
         static bool tWarehouses;
 

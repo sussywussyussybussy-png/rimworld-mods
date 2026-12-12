@@ -224,6 +224,7 @@ namespace OpenSeas
             // roundhouse kept; the approach road runs on south through the streets of terraces to the edge
             List<CellRect> stKeep = new List<CellRect> { Span(1, plats[0] - 1, p.W - 2, p.H - 2), con, Span(cx - 30, con.minZ - 24, cx + 30, con.minZ - 1) };
             if (tt.x > 46f && tt.z > 46f) stKeep.Add(Span(Mathf.RoundToInt(tt.x) - 40, Mathf.RoundToInt(tt.z) - 38, Mathf.RoundToInt(tt.x) + 10, Mathf.RoundToInt(tt.z) + 32));
+            tWarehouses = true;                                                                    // (round 139) the station: the goods warehouses
             T_Around(p, stKeep, new List<CellRect> { Span(cx - 6, 3, cx + 6, con.minZ - 25) });
             ClearDoors(p);
             Unshut(p);
