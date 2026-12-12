@@ -143,7 +143,11 @@ namespace OpenSeas
                 else
                 {
                     for (int o = 1; o <= 3; o++) Put(p, F(trade == 1 ? "ShopCounter" : "PubBar"), X(o), Z(4));
-                    if (trade == 2) { Most(p, F("BentwoodChair"), X(4), Z(2), 0.8f); Most(p, F("BentwoodChair"), X(6), Z(3), 0.8f); }
+                    if (trade == 2)
+                    {
+                        Most(p, F("BentwoodChair"), X(4), Z(2), 0.8f); Most(p, F("BentwoodChair"), X(6), Z(3), 0.8f);
+                        Most(p, F("Dartboard"), X(6), Z(1), 0.8f);                                            // (round 131) the darts
+                    }
                     else
                     {
                         Most(p, F("Aspidistra"), X(6), Z(1), 0.6f);

@@ -164,4 +164,16 @@
     <fillPercent>0.5</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dartboard</defName>
+    <label>dartboard</label>
+    <description>The pub's dartboard in its little cabinet on the wall, the doors open on the chalked scores of a game of three-oh-one, three darts in the board and one of them in the treble twenty. The game is not finished. Whoever was to throw next has not come back from the bar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dartboard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

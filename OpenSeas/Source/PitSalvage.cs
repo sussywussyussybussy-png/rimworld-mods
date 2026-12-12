@@ -103,6 +103,7 @@ namespace OpenSeas
             // round 112: the terraces' back yards
             { "AshBin",         new[] { Y("Steel", 2, 4) } },
             { "RagCart",        new[] { Y("Cloth", 4, 10), Y("WoodLog", 2, 4) } },          // round 124: the rag-and-bone man's cart
+            { "Dartboard",      new[] { Y("WoodLog", 1, 3) } },                              // round 131: the pub's darts cabinet
             // round 125: pieces that gave nothing though there is something in them
             { "Reeds",          new[] { Y("Hay", 2, 5) } },                                  // dry reeds and bulrushes
             { "BarberTill",     new[] { Y("Silver", 1, 6), Y("Steel", 1, 2) } },             // the change in the drawer
