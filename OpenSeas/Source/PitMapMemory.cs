@@ -610,6 +610,8 @@ namespace OpenSeas
         public List<int> cards = new List<int>();                           // dressers whose recipe card has been found (round 607)
         public int cookWatcher = -1, cookWatched;                          // round 1420: who is watching the pale cook from a distance, and for how many looks
         public bool cookFollowed;                                           // ... and the larder door has opened, this dive
+        public List<int> ladleTasted = new List<int>();                     // round 1496: divers a ladle shoveler gave a taste, this dive
+        public bool potPutRight;                                            // ... and a good cook has told it what the pot wanted
         public int plateNight = -1;                                         // the drowned kitchen's night shift (round 606)
         public List<int> lookedInto = new List<int>();                      // divers the open eye has looked into (round 602)
         public int grown;                                                   // how many of them have grown up this dive
@@ -649,6 +651,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookWatcher, "osCookWatcher", -1);
             Scribe_Values.Look(ref cookWatched, "osCookWatched", 0);
             Scribe_Values.Look(ref cookFollowed, "osCookFollowed", false);
+            Scribe_Collections.Look(ref ladleTasted, "osLadleTasted", LookMode.Value);
+            if (ladleTasted == null) ladleTasted = new List<int>();
+            Scribe_Values.Look(ref potPutRight, "osPotPutRight", false);
             Scribe_Values.Look(ref shelved, "osShelved", false);
             Scribe_Collections.Look(ref cards, "osCards", LookMode.Value);
             Scribe_Collections.Look(ref jars, "osJars", LookMode.Value);

@@ -20,6 +20,13 @@
 //    put down its spoon and walk away, and they go after it: it goes through a door in the kitchen wall that was not
 //    there, and is gone, and the door stands open on the cook's own larder: a lavish plate, a sealed jar and a recipe
 //    card (as the dressers give). "followed the pale cook" (+4). A letter.
+//  - A TASTE FROM THE LADLE (round 1496, Shovelers). By day a ladle shoveler (Fish_Pit_LadleEel), which swims round the
+//    great pots stirring them, that comes within ShovelerReach of a diver, once a dive each (ladleTasted), holds up its
+//    bill full and dripping for them to taste, the way a cook holds out a spoon: one of Tastes. They are a little less
+//    hungry (TasteFood of a full stomach), learn something of how it should taste (TasteLesson cooking experience), and
+//    have OS_PitThought_TasteFromTheLadle (+3). A diver with Cooking TasterSkill or more knows what the pot wants and
+//    says so; the shoveler stirs it in, and once a dive (potPutRight) the smell over the whole kitchen comes right:
+//    every other colonist on the layer has OS_PitThought_PotPutRight (+2). ErrorOnce 81237261.
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -36,6 +43,21 @@ namespace OpenSeas
         public const string Jar = "OS_PitPickleJar";
         public const float SearchChance = 0.25f;
         public const float Lesson = 30f, Smell = 8f, LavishChance = 0.2f;
+        public const string Shoveler = "Fish_Pit_LadleEel";
+        public const float ShovelerReach = 2f, TasteFood = 0.3f, TasteLesson = 600f;
+        public const int TasterSkill = 8;
+        // What a ladle shoveler holds up to be tasted (round 1496).
+        public static readonly string[] Tastes =
+        {
+            "a brown stock that has been going since before the water came, and is nowhere near done",
+            "a soup of a kind nobody has made for a hundred years, thick and peppery, and it wanted more pepper",
+            "custard, sweet and much too hot, the way custard always is",
+            "gravy, and underneath the gravy, very faintly, the sea",
+            "a broth so clear they could see the bottom of the ladle through it, and it tasted of everything",
+            "jam on the boil, which burned the tongue, and was worth it",
+            "porridge with the salt in and not the sugar, the old way",
+            "something green, with herbs in it from a garden that is under the water now",
+        };
 
         public static void Tick(Map map)
         {
@@ -58,11 +80,51 @@ namespace OpenSeas
             NightShift(map, stoves, ours, mem);
             try { RecipeShelves(map, stoves, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned kitchen's recipe shelves: " + e, 81224001); }
+            try { Shovelers(map, ours, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned kitchen's ladle shovelers: " + e, 81237261); }
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
                 if (f != null && !f.Dead && f.Spawned && f.Fish != null && f.Fish.defName == Turtle) PitThoughts.Near(map, f.Position, Smell, "OS_PitThought_Stockpot");
+            }
+        }
+
+        // ---------------------------------------------------------------- a taste from the ladle (round 1496)
+        static void Shovelers(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> ducks = PitLido.Alive(map, Shoveler);
+            if (ducks.Count == 0) return;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Downed || mem.ladleTasted.Contains(p.thingIDNumber)) continue;
+                Pawn duck = null;
+                for (int i = 0; i < ducks.Count; i++) if (ducks[i].Position.InHorDistOf(p.Position, ShovelerReach)) { duck = ducks[i]; break; }
+                if (duck == null) continue;
+                mem.ladleTasted.Add(p.thingIDNumber);
+                string taste = Tastes.RandomElement();
+                if (p.needs != null && p.needs.food != null) p.needs.food.CurLevelPercentage = Math.Min(1f, p.needs.food.CurLevelPercentage + TasteFood);
+                SkillRecord cook = p.skills == null ? null : p.skills.GetSkill(SkillDefOf.Cooking);
+                bool knows = false;
+                if (cook != null && !cook.TotallyDisabled)
+                {
+                    knows = cook.Level >= TasterSkill;
+                    cook.Learn(TasteLesson, false);
+                }
+                PitThoughts.Give(p, "OS_PitThought_TasteFromTheLadle");
+                MoteMaker.ThrowText(duck.DrawPos, map, "*taste this*", 3f);
+                string msg = "A ladle shoveler paddled over to " + p.LabelShort + " out of one of the great copper pots of the drowned kitchen, with its bill full and dripping, and held it up to them the way a cook holds out a spoon: taste this. It was " + taste + ".";
+                if (knows && !mem.potPutRight)
+                {
+                    mem.potPutRight = true;
+                    for (int k = 0; k < ours.Count; k++) if (ours[k] != p) PitThoughts.Give(ours[k], "OS_PitThought_PotPutRight");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*a pinch of salt*", 4f);
+                    msg += " " + p.LabelShort + " knew at once what it wanted, and said so, and the shoveler went back to its pot and stirred it in, round and round, and the smell over the whole kitchen changed, and was right.";
+                }
+                else if (knows) msg += " " + p.LabelShort + " told it what it wanted, and it went back to stir it in.";
+                Messages.Message(msg, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -13,4 +13,29 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The drowned kitchen: a taste from the ladle (round 1496, PitKitchen.Shovelers) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TasteFromTheLadle</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a taste from the ladle</label>
+        <description>A duck with a bill like a ladle came paddling out of a pot in the drowned kitchen and held it up for me to taste, the way my mother used to. I don't know who it was cooking for. It was good.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PotPutRight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the pot was put right</label>
+        <description>Somebody told a ladle shoveler what its pot wanted, and the smell over the whole drowned kitchen changed. Nobody is cooking down there, and it is right now. That ought to be stranger than it is.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
