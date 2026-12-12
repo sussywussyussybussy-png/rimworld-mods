@@ -15,4 +15,19 @@
     </stages>
   </ThoughtDef>
 
+  <!-- the drowned ropewalk: cut loose (round 1519) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CutMeLoose</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>cut me loose</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
