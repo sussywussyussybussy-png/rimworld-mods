@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1505: the thimble chinchilla's thimble, kept (PitTailor.Thimble, GiveThimble, HasThimble). Given, not made.
+       Worn on the hands on the belt layer, with nothing drawn on the pawn. A diver who wears or carries one is never
+       hunted by the needle hornet in the drowned tailor's shop. -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitShopThimble</defName>
+    <label>tailor's thimble</label>
+    <description>A hard silver-grey thimble, dimpled all over, given out of a thimble chinchilla's fur in the drowned tailor's shop. It fits one finger exactly, and nobody else's, and when it is tapped on a table it rings like a very small bell.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShopThimble</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>45</MarketValue>
+      <Mass>0.02</Mass>
+      <Beauty>1</Beauty>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <GeneralLaborSpeed>0.05</GeneralLaborSpeed>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Hands</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+</Defs>
