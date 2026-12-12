@@ -370,7 +370,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BentwoodChair</defName>
     <label>bentwood chair</label>
-    <description>A customer's chair of steamed beech, its cane seat sagging in the middle, set where people waited to be seen to. It has been waiting so long itself that it creaks when nobody sits down.</description>
+    <description>A bentwood chair of steamed beech, its cane seat sagging in the middle where everybody sat. It has been waiting so long for somebody to sit in it again that it creaks when nobody sits down.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/BentwoodChair</texPath>
       <graphicClass>Graphic_Single</graphicClass>
