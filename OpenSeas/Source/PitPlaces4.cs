@@ -91,6 +91,7 @@ namespace OpenSeas
                 CellRect inner = f.ContractedBy(3);
                 if (inner.Width < 4 || inner.Height < 4) continue;
                 int kind = Rand.Range(0, 7);
+                if (kind == 0 && Chance(0.3f)) kind = 7;                                // (round 153) the churchyard, now and then
                 if (kind == 4 && Chance(0.35f))                                          // (round 116) the farmhouse, its yard round it
                 {
                     CellRect house = new CellRect(inner.CenterCell.x - 6, inner.CenterCell.z - 4, 13, 9);
@@ -144,6 +145,52 @@ namespace OpenSeas
                         continue;
                     }
                     kind = 3;
+                }
+                if (kind == 7)                                                           // (round 153) the churchyard and its chapel
+                {
+                    CellRect ch = new CellRect(inner.CenterCell.x - 5, inner.CenterCell.z - 3, 11, 7);
+                    CellRect roomC = inner.ContractedBy(1);
+                    bool fitsC = ch.minX >= roomC.minX && ch.maxX <= roomC.maxX && ch.minZ >= roomC.minZ && ch.maxZ <= roomC.maxZ;
+                    if (fitsC) foreach (IntVec3 c in ch.ExpandedBy(2)) if (!R3_Ok(p, m, c)) { fitsC = false; break; }
+                    if (fitsC)
+                    {
+                        foreach (IntVec3 c in ch.ExpandedBy(1)) p.Floor(c, p.hi);                   // the path round it
+                        Walls(p, ch, p.main);
+                        int cx = ch.CenterCell.x, cz = ch.CenterCell.z;
+                        IntVec3 dr = side == 0 ? new IntVec3(cx, 0, ch.minZ) : side == 1 ? new IntVec3(cx, 0, ch.maxZ)
+                                   : side == 2 ? new IntVec3(ch.minX, 0, cz) : new IntVec3(ch.maxX, 0, cz);
+                        IntVec3 al = side == 0 ? new IntVec3(cx, 0, ch.maxZ - 1) : side == 1 ? new IntVec3(cx, 0, ch.minZ + 1)
+                                   : side == 2 ? new IntVec3(ch.maxX - 1, 0, cz) : new IntVec3(ch.minX + 1, 0, cz);
+                        Building dw = dr.GetEdifice(p.map); if (dw != null) dw.Destroy(DestroyMode.Vanish);
+                        p.doors.Add(dr);
+                        Put(p, F("ChapelAltar"), al.x, al.z);
+                        // the pews either side of the aisle, between the door and the altar
+                        if (side < 2)
+                        {
+                            int z0c = side == 0 ? ch.minZ + 2 : ch.maxZ - 2, step = side == 0 ? 1 : -1;
+                            for (int r = 0; r < 3; r++)
+                                for (int o = 2; o <= 4; o++) { Most(p, F("ChapelPew"), cx - o, z0c + r * step, 0.9f); Most(p, F("ChapelPew"), cx + o, z0c + r * step, 0.9f); }
+                        }
+                        else
+                        {
+                            int x0c = side == 2 ? ch.minX + 2 : ch.maxX - 2, step = side == 2 ? 1 : -1;
+                            for (int r = 0; r < 6; r++)
+                                for (int o = 1; o <= 2; o++) { Most(p, F("ChapelPew"), x0c + r * step, cz - o, 0.9f); Most(p, F("ChapelPew"), x0c + r * step, cz + o, 0.9f); }
+                        }
+                        // the headstones in rows round it, all facing the same way; a lime in a corner
+                        CellRect around = ch.ExpandedBy(2);
+                        for (int x = inner.minX + 1; x <= inner.maxX - 1; x += 3)
+                            for (int z = inner.minZ + 1; z <= inner.maxZ - 1; z += 2)
+                            {
+                                IntVec3 c = new IntVec3(x, 0, z);
+                                if (around.Contains(c) || !R3_Ok(p, m, c)) continue;
+                                Most(p, F("Headstone"), x, z, 0.7f);
+                            }
+                        IntVec3 lt = new IntVec3(inner.maxX, 0, inner.maxZ);
+                        if (R3_Ok(p, m, lt) && Free(p, lt)) Put(p, tree, lt.x, lt.z);
+                        continue;
+                    }
+                    kind = 0;
                 }
                 bool across = Rand.Bool;
                 if (kind == 5)                                                           // (round 142) the orchard: apple trees in rows
