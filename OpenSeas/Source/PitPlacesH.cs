@@ -811,12 +811,15 @@ namespace OpenSeas
             Vector3 light = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));          // the one direction all the shadows lie
             int[] counts = { 4, 14, 70 };
             float[] rmin = { 13f, 5.5f, 1.4f }, rmax = { 20f, 11f, 3.6f };
+            List<Vector3> great = new List<Vector3>(), mid = new List<Vector3>();
+            List<float> greatR = new List<float>(), midR = new List<float>();
             for (int s = 0; s < 3; s++)
                 for (int k = 0; k < counts[s]; k++)
                 {
                     float r = Rand.Range(rmin[s], rmax[s]);
                     Vector3 c = new Vector3(Rand.Range(6f, p.W - 6f), 0f, Rand.Range(6f, p.H - 6f));
                     if ((c - p.MidV).magnitude < r + 12f) continue;
+                    if (s == 0) { great.Add(c); greatR.Add(r); } else if (s == 1) { mid.Add(c); midR.Add(r); }
                     p.Disc(c, r + 1.6f, delegate(IntVec3 cell) { if (!p.Middle(cell)) p.Floor(cell, p.hi); });          // the bright rim
                     p.Disc(c, r, delegate(IntVec3 cell)
                     {
@@ -832,6 +835,42 @@ namespace OpenSeas
             for (int k = 0; k < 8; k++) { Vector3 at = PlaceSpot(p, 12, 8f); Pad(p, at, 2f, p.hi); p.Rock(at.ToIntVec3()); }
             Unshut(p);
             p.Rim(4f);
+            // the walkers who came to sample its dust: a pennant planted on the lip of a great crater, cases of corked
+            // jars set down by the lesser ones, and between them the line of their prints, which nothing here fills in
+            ThingDef pennant = F("PlantedPennant"), samples = F("SampleCase");
+            List<IntVec3> flags = new List<IntVec3>(), cases = new List<IntVec3>();
+            for (int i = 0; i < great.Count && flags.Count < 2; i++)
+                for (int t = 0; t < 16; t++)
+                {
+                    IntVec3 c = (great[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (greatR[i] + Rand.Range(2.5f, 4f))).ToIntVec3();
+                    if (!G_Room(p, pennant, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pennant, c.x, c.z); flags.Add(c); break;
+                }
+            List<int> order = new List<int>();
+            for (int i = 0; i < mid.Count; i++) order.Add(i);
+            order.Shuffle();
+            foreach (int i in order)
+            {
+                if (cases.Count >= 3) break;
+                for (int t = 0; t < 12; t++)
+                {
+                    IntVec3 c = (mid[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (midR[i] + Rand.Range(2.5f, 3.5f))).ToIntVec3();
+                    if (!G_Room(p, samples, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, samples, c.x, c.z); cases.Add(c); break;
+                }
+            }
+            if (flags.Count > 0)
+                foreach (IntVec3 c in cases)
+                {
+                    Vector3 fv = p.V(flags[0]), cv = p.V(c);
+                    float len = (cv - fv).magnitude;
+                    Vector3 d = (cv - fv) / Mathf.Max(1f, len), sd = new Vector3(d.z, 0f, -d.x);
+                    for (float u = 2f; u < len - 2f; u += 1.6f)
+                    {
+                        IntVec3 q = (fv + d * u + sd * (Mathf.Repeat(u, 3.2f) < 1.6f ? 0.5f : -0.5f) + sd * Mathf.Sin(u * 0.08f) * 3f).ToIntVec3();
+                        if (p.In(q) && !p.Middle(q) && !p.Solid(q)) p.Floor(q, p.lo);
+                    }
+                }
         }
 
         // ---------------------------------------------------------------- the black maw
