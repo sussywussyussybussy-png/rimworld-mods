@@ -31687,4 +31687,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </thingCategories>
   </ThingDef>
 
+
+  <!-- A SIT BY THE GALA CUP (round 1461, PitLido.cs Building_PitDeckchair.CupBy) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DeckchairCup</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sit by the gala cup</label>
+        <description>I sat in a deckchair with the gala cup from the drowned lido right there on the shelf, dented and shining. Champions. We were champions of something at the bottom of the sea.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

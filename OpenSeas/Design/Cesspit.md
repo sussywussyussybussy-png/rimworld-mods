@@ -756,7 +756,7 @@ What it means for the build:
 - A lost-property clerk crab that swaps any keepsake handed in for a different one from the lost-property list
 - Odd socks as a joke item, always one, never a pair, that can be stitched together at a tailoring bench into a pair
 - The diving gala: a diver who dives off every board in one dive is scored by mullets holding up cards, and the colony gets a gala cup
-- The gala cup on display at home makes deckchairs in the same room give a better mood
+- ~~The gala cup on display at home makes deckchairs in the same room give a better mood~~ Done in round 1461.
 - A second gala at sixteen dives with a gold cup and a rival team of seals
 - For the department store: a lift operator anglerfish who calls out each floor, and floors that are not the floors it says
 - For the department store: a bargain basement below the bargain basement, and one below that, each cheaper and stranger
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1461 (12 Dec), a sit by the gala cup
+With the diving gala's silver cup on show in the same indoor room, a colonist sitting in a deckchair gets "a sit by the gala cup" (+6) instead of the plain or seafront sit, with a *champions* mote now and then.
+Files: Source/PitLido.cs (Building_PitDeckchair.CupBy), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_DeckchairCup).
 
 ### Round 1460 (12 Dec), the escapologist's ink
 An escapologist octopus butchered now gives its ink (OS_PitEscapeInk, new art: a dark round inkwell with a tiny octopus holding an open padlock on the label). A colonist with a bottle in their pack who is picked up by an enemy (kidnapped, carried off) spills it and slips out of their hands: the carry fails, the enemy is stunned three seconds, a message, and the bottle is used up. A Harmony prefix on Pawn_CarryTracker.TryStartCarry.

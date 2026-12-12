@@ -21,7 +21,7 @@
 //    Round 1444: SeafrontCount or more deckchairs within SeafrontReach of each other are a seafront, and sitting in one
 //    of them is "a sit on the seafront" (+5) instead. And one time in FoldOdds a look a deckchair folds up on whoever
 //    sits in it (*CLACK*): "the deckchair folded up on me" (-1), they stagger up laughing (a little joy), the chair
-//    is fine.
+//    is fine. Round 1461: with the gala cup on show in the same room, the sit is "a sit by the gala cup" (+6) instead.
 //  - OUT BEFORE CLOSING (round 1452). The party that goes up out of the lido while it is still open (CesspitDive calls
 //    OutBefore as the layer is left) is "out before closing" (+1): towels round the shoulders, wet hair, the walk home.
 //  - THE CAFE FREEZER (round 1451). Once ever (PitLog.freezerGot), when the café opens on a dive after the colony's
@@ -679,6 +679,16 @@ namespace OpenSeas
         public const int SeafrontCount = 4;
         public const float SeafrontReach = 3.5f, FoldOdds = 0.01f;
 
+        // the gala cup on show in the same room (round 1461)
+        bool CupBy()
+        {
+            ThingDef cup = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CupDef);
+            Room room = this.GetRoom();
+            if (cup == null || room == null || room.PsychologicallyOutdoors) return false;
+            foreach (Thing t in room.ContainedThings(cup)) return true;
+            return false;
+        }
+
         // four or more deckchairs together make a seafront (round 1444)
         bool Seafront()
         {
@@ -702,6 +712,12 @@ namespace OpenSeas
                     if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.05f, JoyKindDefOf.Social);
                     if (p.jobs != null) p.jobs.StopAll();
                     MoteMaker.ThrowText(DrawPos, Map, "*CLACK*", 3.5f);
+                    return;
+                }
+                if (CupBy())
+                {
+                    PitThoughts.Give(p, "OS_PitThought_DeckchairCup");
+                    if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, "*champions*", 2f);
                     return;
                 }
                 bool front = Seafront();

@@ -1557,3 +1557,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 347: the escapologist's ink (phase 2)
 - Escapologist octopus butchers into escapologist's ink; a colonist carrying it slips free once when an enemy tries to carry them off (Harmony prefix on TryStartCarry). New art PitEscapeInk. Design round 1460.
 - Files: Source/PitMenagerie.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitEscapeInk.png, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 348: a sit by the gala cup (phase 2)
+- Deckchairs in a room with the gala cup give "a sit by the gala cup" (+6). Design round 1461.
+- Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
