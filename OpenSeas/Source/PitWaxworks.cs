@@ -64,6 +64,13 @@
 //    warm wax over them, slowly, until both hands are gloved in it: OS_PitThought_WarmWaxHands (+2, half a day), and
 //    the cold eased (Hypothermia less by Thaw). The drops that missed have set on the carpet into a little wax flower,
 //    which the diver picks (OS_PitWaxFlower, new art; a curio that never wilts). ErrorOnce 81237320.
+//  - A CANDLE TO CARRY (round 1547). The wick candlefish are day life, and slip away at dusk, just as the curtain
+//    Tasmanian devil comes out: "keep near the wick candlefish" was no help after dark. Now by day a diver who comes
+//    within WickReach of one, once a dive each diver (wickBy), cups their hands and it lets itself be lifted, and keeps
+//    by their shoulder for the rest of the dive (wickWith, diver -> candlefish): whenever it is more than WickKeep
+//    behind it swims back to them, by day and by night, and since nothing slips away with a diver near, it stays after
+//    dusk; Candlelit then keeps the curtain devil off that diver all night. It is lost if they get WickLost away from
+//    it, or it dies. OS_PitThought_CandleCarried (+2). ErrorOnce 81237510.
 //  - Also (round 1517): The Last Figure, the last of the list, is the finale's own and can no longer come up
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.figuresNamed at the finale. Saved lists keep them by
@@ -152,6 +159,8 @@ namespace OpenSeas
                 try { Drip(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Drip: " + e, 81237320); }
             }
+            try { Carry(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Carry: " + e, 81237510); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
@@ -411,6 +420,69 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- a candle to carry (round 1547)
+        public const float WickReach = 1.5f, WickKeep = 2.5f, WickLost = 20f;
+
+        static void Carry(Map map, PitMapMemory mem)
+        {
+            List<Pawn> fish = PitLido.Alive(map, CrabDef);
+            if (mem.wickWith.Count > 0)
+            {
+                var done = new List<int>();
+                foreach (KeyValuePair<int, int> kv in mem.wickWith)
+                {
+                    Pawn p = null, c = null;
+                    foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) if (d.thingIDNumber == kv.Key) { p = d; break; }
+                    foreach (Pawn f in fish) if (f.thingIDNumber == kv.Value) { c = f; break; }
+                    if (p == null || c == null) { done.Add(kv.Key); continue; }
+                    if (!c.Position.InHorDistOf(p.Position, WickLost))
+                    {
+                        done.Add(kv.Key);
+                        MoteMaker.ThrowText(c.DrawPos, map, "*a little light, going*", 3f);
+                        Messages.Message(p.LabelShort + " went on too far and too fast through the drowned waxworks for the wick candlefish that was keeping by them, and it has lost them, and its little flame has gone off on its own among the figures.", new LookTargets(c), MessageTypeDefOf.NeutralEvent, false);
+                        continue;
+                    }
+                    Keep(p, c, map);
+                }
+                foreach (int k in done) mem.wickWith.Remove(k);
+            }
+            if (PitBiomes.NightNow() || fish.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.wickBy.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                foreach (Pawn f in fish)
+                {
+                    if (mem.wickWith.ContainsValue(f.thingIDNumber) || !f.Position.InHorDistOf(p.Position, WickReach)) continue;
+                    c = f; break;
+                }
+                if (c == null) continue;
+                mem.wickBy.Add(p.thingIDNumber);
+                mem.wickWith[p.thingIDNumber] = c.thingIDNumber;
+                PitThoughts.Give(p, "OS_PitThought_CandleCarried");
+                MoteMaker.ThrowText(c.DrawPos, map, "*a little light*", 4f);
+                Messages.Message(p.LabelShort + " cupped their hands in the drowned waxworks, and a wick candlefish swam into them and let itself be lifted, its little flame no bigger than a fingernail, and did not swim off again when they opened them. It keeps by " + p.LabelShort + "'s shoulder now, and will for the rest of the dive, after dark as well; and the curtain Tasmanian devil, which cannot abide a light, will not start after anyone it keeps by.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Keep(p, c, map);
+            }
+        }
+
+        // The candlefish swims back to its diver's shoulder whenever it falls more than WickKeep behind.
+        static void Keep(Pawn p, Pawn c, Map map)
+        {
+            if (c.jobs == null || c.Position.InHorDistOf(p.Position, WickKeep))
+            {
+                if (Rand.Chance(0.04f)) MoteMaker.ThrowText(c.DrawPos, map, "*flicker*", 2f);
+                return;
+            }
+            IntVec3 to = CellFinder.RandomClosewalkCellNear(p.Position, map, 1);
+            if (!to.IsValid || to == c.Position) return;
+            if (c.CurJob != null && c.CurJob.def == JobDefOf.Goto && c.CurJob.targetA.Cell.InHorDistOf(p.Position, WickKeep)) return;
+            if (!c.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Jog;
+            c.jobs.StartJob(job, JobCondition.InterruptForced);
+        }
+
         // ---------------------------------------------------------------- soft wax (round 944)
         static void SoftWax(Map map, PitMapMemory mem)
         {
@@ -439,7 +511,7 @@ namespace OpenSeas
             {
                 if (!Hunting(s)) continue;
                 mem.curtainWarned = true;
-                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain Tasmanian devil has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick candlefish, whose little flames glow warm, like candles just lit. Keep near the wick candlefish.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain Tasmanian devil has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick candlefish, whose little flames glow warm, like candles just lit. Keep near the wick candlefish, or have one by you: one lifted by day keeps by its diver after dark.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
         }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A CANDLE TO CARRY (round 1547, PitWaxworks.Carry): a wick candlefish lets a diver lift it, and keeps by them all dive -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CandleCarried</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a candle that came along</label>
+        <description>A wick candlefish in the drowned waxworks swam into my hands and let me lift it, and then would not leave. All dive its little flame kept by my shoulder, like someone holding a candle for me on the stairs.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

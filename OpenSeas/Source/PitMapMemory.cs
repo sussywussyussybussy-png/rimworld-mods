@@ -283,6 +283,8 @@ namespace OpenSeas
         public bool effigySeen;                                                 // round 948: the effigy moa has gone by, this dive
         public List<int> sealUsed = new List<int>();                            // round 947: seal hyraxes pressed to a figure's card, this dive
         public List<int> dripBy = new List<int>();                              // round 1508: divers the drip mealybugs have warmed with wax, this dive
+        public List<int> wickBy = new List<int>();                              // round 1547: divers who have lifted a wick candlefish, this dive
+        public Dictionary<int, int> wickWith = new Dictionary<int, int>();      // round 1547: diver -> the wick candlefish keeping by them
         public List<int> mouldUsed = new List<int>();                           // round 945: mould house martins that have set a hunter in plaster, this dive
         public bool softDone;                                                   // round 944: the waxworks has gone soft, this dive
         public int softUntil;                                                   // round 944: the figures are slumped until (tick)
@@ -1523,6 +1525,10 @@ namespace OpenSeas
             if (sealUsed == null) sealUsed = new List<int>();
             Scribe_Collections.Look(ref dripBy, "osDripBy", LookMode.Value);
             if (dripBy == null) dripBy = new List<int>();
+            Scribe_Collections.Look(ref wickBy, "osWickBy", LookMode.Value);
+            if (wickBy == null) wickBy = new List<int>();
+            Scribe_Collections.Look(ref wickWith, "osWickWith", LookMode.Value, LookMode.Value);
+            if (wickWith == null) wickWith = new Dictionary<int, int>();
             Scribe_Values.Look(ref effigySeen, "osEffigySeen", false);
             Scribe_Collections.Look(ref pressedBy, "osPressedBy", LookMode.Value);
             if (pressedBy == null) pressedBy = new List<int>();

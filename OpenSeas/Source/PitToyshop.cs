@@ -49,6 +49,10 @@
 //    claw drops it. ClawChance of the time it holds, and down the chute comes something that was not in the case, a toy
 //    from a stratum above, one of ClawPrizes (clawWon; no more goes after a prize): OS_PitThought_ClawMachine stage 0
 //    (+3). Three goes and nothing, stage 1 (-1).
+//  - ADMIT ONE (round 1548). A diver with no silver can pay at the penny arcade with a ticket instead (Spend, Tickets):
+//    a fair ticket from the drowned fairground (ADMIT ONE), a lost property office's ticket stub, or a platform ticket
+//    from the drowned station, one at a time, silver first. The machines take it like a penny. And a ticket admits one:
+//    the brass octopus never deals an ominous fortune for a ticket. Fair tickets won from the claw can pay for a fortune.
 //  - THE PUPPET'S STRINGS (round 1492). At night a puppet chameleon that comes within PuppetReach of a diver from
 //    behind (not where they are facing), once a dive each (puppeted), begins to copy them a step behind, its strings
 //    going up into the dark (puppetOn, puppetSince): every tick it goes to the cell just behind them. If the diver
@@ -377,14 +381,16 @@ namespace OpenSeas
                 mem.fortuneNear[p.thingIDNumber] = ++n;
                 if (n < FortuneLooks) continue;
                 mem.fortuneNear.Remove(p.thingIDNumber);
-                if (!Spend(p)) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny, please*", 3f); continue; }
+                string paid = Spend(p);
+                if (paid == null) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny, please*", 3f); continue; }
                 mem.fortuneTold.Add(p.thingIDNumber);
-                Tell(p, m, map);
+                Tell(p, m, map, paid);
             }
         }
 
-        static void Tell(Pawn p, Thing machine, Map map)
+        static void Tell(Pawn p, Thing machine, Map map, string paid)
         {
+            bool ticket = paid != Coin;
             var home = new List<Pawn>();
             foreach (Map m in Find.Maps)
             {
@@ -392,23 +398,41 @@ namespace OpenSeas
                 foreach (Pawn c in m.mapPawns.FreeColonistsSpawned) home.Add(c);
             }
             Pawn who = home.Count > 0 && Rand.Chance(0.7f) ? home.RandomElement() : p;
-            int f = Rand.Range(0, Fortunes.Length);
+            int f = Rand.Range(0, ticket ? OminousFrom : Fortunes.Length);      // a ticket admits one: never an ominous card (round 1548)
             bool ominous = f >= OminousFrom;
             string card = string.Format(Fortunes[f], who.LabelShort.ToUpper());
             PitThoughts.Give(p, "OS_PitThought_ArcadeFortune", ominous ? 1 : 0);
             MoteMaker.ThrowText(machine.DrawPos, map, "*whirr, click*", 4f);
-            Messages.Message(p.LabelShort + " put a coin in the fortune machine at the back of the drowned toyshop, and the lights round the sign came on, and the brass octopus in the glass case woke, and turned its head to look at them, and shuffled its cards with all its arms, and dealt one into the chute. It said: " + card + ".", new LookTargets(p), ominous ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " put " + paid + " in the fortune machine at the back of the drowned toyshop, and the lights round the sign came on, and the brass octopus in the glass case woke, and turned its head to look at them, and shuffled its cards with all its arms, and dealt one into the chute" + (ticket ? ", choosing it carefully, as if a ticket deserved better than a penny" : "") + ". It said: " + card + ".", new LookTargets(p), ominous ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // A coin from a diver's pocket into a machine: false if they have no silver.
-        static bool Spend(Pawn p)
+        // A coin from a diver's pocket into a machine, or failing that a ticket, which admits one (round 1548): what went
+        // in the slot (Coin, or one of Tickets' phrases), or null if they have neither.
+        public const string Coin = "a coin";
+        static readonly string[] Tickets =
         {
+            "OS_PitFairTicket|a little red fair ticket, ADMIT ONE,",
+            "OS_PitTicketStub|a lost property ticket stub, its number still stamped on it,",
+            "OS_PitPlatformTicket|a platform ticket from the drowned station, buff with a green stripe,",
+        };
+
+        static string Spend(Pawn p)
+        {
+            if (p.inventory == null) return null;
             Thing coin = null;
-            if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (t.def == ThingDefOf.Silver) { coin = t; break; }
-            if (coin == null) return false;
-            Thing one = coin.SplitOff(1);
+            string what = null;
+            foreach (Thing t in p.inventory.innerContainer) if (t.def == ThingDefOf.Silver) { coin = t; what = Coin; break; }
+            for (int i = 0; i < Tickets.Length && coin == null; i++)
+            {
+                int k = Tickets[i].IndexOf('|');
+                string def = Tickets[i].Substring(0, k);
+                foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == def) { coin = t; what = Tickets[i].Substring(k + 1); break; }
+            }
+            if (coin == null) return null;
+            Thing one = coin.stackCount > 1 ? coin.SplitOff(1) : coin;
             if (one != null && !one.Destroyed) one.Destroy();
-            return true;
+            if (what != Coin) MoteMaker.ThrowText(p.DrawPos, p.Map, "*admit one*", 3f);
+            return what;
         }
 
         // ---------------------------------------------------------------- the puppet's strings (round 1492)
@@ -564,15 +588,16 @@ namespace OpenSeas
                 mem.clawNear[id] = ++n;
                 if (n < ClawLooks) continue;
                 mem.clawNear.Remove(id);
-                if (!Spend(p)) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny a go*", 3f); continue; }
+                string paid = Spend(p);
+                if (paid == null) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny a go*", 3f); continue; }
                 mem.clawGoes[id] = ++goes;
-                Grab(p, m, map, mem, goes);
+                Grab(p, m, map, mem, goes, paid);
             }
         }
 
-        static void Grab(Pawn p, Thing machine, Map map, PitMapMemory mem, int go)
+        static void Grab(Pawn p, Thing machine, Map map, PitMapMemory mem, int go, string paid)
         {
-            string start = p.LabelShort + " put a coin in the claw machine beside the fortune machine in the drowned toyshop, and the little lights went round, and they took hold of the brass handle, and ";
+            string start = p.LabelShort + " put " + paid + " in the claw machine beside the fortune machine in the drowned toyshop, and the little lights went round, and they took hold of the brass handle, and ";
             Thing prize = null;
             string what = null;
             if (Rand.Chance(ClawChance))
