@@ -172,6 +172,9 @@ namespace OpenSeas
                     }
                 }
             }
+            // (round 98) the hotel stands in its town: down the alleys either side, the backs of the houses of the next
+            // streets; the street, the square and the hotel itself kept
+            T_Around(p, new List<CellRect> { hotel, Span(site.minX, site.minZ, site.maxX, front - 1) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
