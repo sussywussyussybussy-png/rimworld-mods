@@ -36,6 +36,41 @@ def drunkflowers():
         _drunkflower(random.Random(sum(map(ord, kind)) * 7 + v * 131)).resize((128, 128), Image.LANCZOS).save(folder + 'GlassFlowerDark' + chr(ord('A') + v) + '.png')
 
 
+def mawmilktooth():
+    # round 1646: a milk tooth of the black maw, lying on its side from lower left to upper right: a broad curved ivory
+    # crown tapering to a point, and at its foot two short blunt roots, rosy-brown where it sat in the floor (it is
+    # still warm); light from the upper left along the crown's back, its belly shaded, a worn chip at the tip
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    ivory, shade, lit = (234, 222, 192, 255), (194, 176, 140, 255), (252, 247, 230, 255)
+    root, rootdark = (198, 140, 118, 255), (150, 96, 80, 255)
+    # the crown's centre line: a curve from the root end (lower left) to the tip (upper right), bowed up and left
+    def at(t):
+        x = 34 + (114 - 34) * t
+        y = 92 + (12 - 92) * t - 22 * math.sin(math.pi * t)
+        return x, y
+    def side(t, sgn):
+        x, y = at(t); x2, y2 = at(min(1.0, t + 0.01)); x1, y1 = at(max(0.0, t - 0.01))
+        dx, dy = x2 - x1, y2 - y1; n = math.hypot(dx, dy) or 1
+        w = 21 * (1 - t) ** 0.8 + 1
+        return x - dy / n * w * sgn, y + dx / n * w * sgn
+    ts = [k / 24.0 for k in range(25)]
+    top = [side(t, 1) for t in ts]; bot = [side(t, -1) for t in ts]
+    # the roots, two blunt lobes below the crown's foot
+    bx, by = at(0)
+    d.polygon([(bx - 8, by - 12), (bx - 26, by + 2), (bx - 18, by + 12), (bx + 4, by - 2)], fill=root, outline=OUTLINE, width=3)
+    d.polygon([(bx + 2, by - 2), (bx - 6, by + 20), (bx + 6, by + 24), (bx + 16, by + 2)], fill=rootdark, outline=OUTLINE, width=3)
+    d.line([(bx - 22, by + 2), (bx - 10, by - 8)], fill=(222, 170, 150, 255), width=2)
+    d.polygon(top + bot[::-1], fill=ivory, outline=OUTLINE, width=4)
+    belly = [side(t, -0.95) for t in ts] + [side(t, -0.2) for t in ts[::-1]]
+    d.polygon(belly, fill=shade)                                                                         # the shaded belly
+    d.line([side(t, 0.55) for t in ts[2:20]], fill=lit, width=4)                                        # light along the back
+    d.line([side(0.04, 1.05), side(0.04, -1.05)], fill=(184, 128, 106, 255), width=4)                  # the gum line at the foot
+    tx, ty = at(1.0)
+    d.polygon([(tx, ty), (tx - 7, ty + 3), (tx - 3, ty + 7)], fill=shade, outline=OUTLINE)            # a worn chip at the tip
+    d.polygon(top + bot[::-1], outline=OUTLINE)
+    im.save(OUT + 'PitMawMilkTooth.png')
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or ['drunkflowers']
+    names = sys.argv[1:] or ['drunkflowers', 'mawmilktooth']
     for n in names: globals()[n]()
