@@ -29,4 +29,32 @@
     </stages>
   </ThoughtDef>
 
+  <!-- WET FLOOR (round 1500; SushiBar.cs, WetFloor): a diner who slipped on the mopped floor coming in to sit down -->
+  <ThoughtDef>
+    <defName>OS_Bar_SlippedOnTheWet</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slipped on the wet floor</label>
+        <description>I went across their floor like a skater and caught the counter just in time. Everyone looked. There was a yellow sign by the bucket. I did see it. I simply did not believe it.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- WET FLOOR (round 1500): seated at the bar, or working it, when somebody came in skating -->
+  <ThoughtDef>
+    <defName>OS_Bar_SawASlip</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw someone slip at the bar</label>
+        <description>Somebody came in over the wet floor with their arms going round like a windmill, and sat down as if nothing had happened. It was the best thing all evening.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -979,6 +979,12 @@
 // job) takes half as long, and while the bar is open somebody runs the mop round between plates: every two
 // hours one piece of filth in the ring is gone. That stands in for "filth builds half as fast", since the dirt
 // itself is the game's and not the bar's to slow.
+// WET FLOOR (round 1500; wetUntil, Wet, WetFloor from Seat; Building_MopBucket). For an hour (WetFor) after the mop
+// has cleared something from the ring, the floor is wet, and the bucket stands with a yellow wet-floor sign beside it
+// (MopBucket_Wet). A diner walking in to sit down may slip on it (WetSlipChance; not at a banquet, never the patron):
+// a stagger, a cry over their head, a laugh from the bar and a message, and no harm done. The one who slipped takes
+// OS_Bar_SlippedOnTheWet (-2, a few hours); everyone already seated and the staff in the ring take OS_Bar_SawASlip
+// (+2, a few hours). ErrorOnce 81237280 (the slip), 81237281 (the bucket's look).
 //
 // CLEAR THE RING (ClearRing; a second button beside Scrub down while the inspector is expected). The scrub clears
 // filth, but food going off in the ring is the other thing the inspector counts. This order takes every stack
@@ -3994,6 +4000,10 @@ namespace OpenSeas
         public int catDay = -1, nextCat;
         public int nextInspection, cleanBills;
         public int mopAt;                           // MOP AND BUCKET: the tick of the next pass with the mop
+        public int wetUntil;                        // WET FLOOR (round 1500): the floor is wet until this tick (not saved)
+        public const int WetFor = 2500;
+        public const float WetSlipChance = 0.25f;
+        public bool Wet { get { return Spawned && wetUntil > Find.TickManager.TicksGame; } }
         public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
         public int inspectorPlates;                 // lines the inspector has written on the certificate
         public bool inspectionWarned, cleanNow;
@@ -9493,6 +9503,11 @@ namespace OpenSeas
             seats[i] = guest;
             if (asPatron) { patronPawn = guest; MoteMaker.ThrowText(guest.DrawPos, Map, "The patron takes their seat", new Color(1f, 0.82f, 0.35f), 5f); }
             Sound(Critic.Is(guest) ? "OS_Bar_Gong" : "OS_Bar_Bell");
+            if (!asPatron)
+            {
+                try { WetFloor(guest); }        // WET FLOOR (round 1500)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a slip on the wet floor: " + e, 81237280); }
+            }
             Rival.Seated(this, guest, Find.TickManager.TicksGame);
             if (BookedNow)
             {
@@ -10085,9 +10100,40 @@ namespace OpenSeas
                     Thing t = here[i];
                     if (t == null || t.def.category != ThingCategory.Filth) continue;
                     t.Destroy(DestroyMode.Vanish);
+                    wetUntil = now + WetFor;            // WET FLOOR (round 1500)
                     return;
                 }
             }
+        }
+
+        // ---- wet floor
+        // WET FLOOR (round 1500): a diner sitting down while the floor is still wet from the mop may go skating.
+        static readonly string[] slipCries = { "Whoa!", "Who mopped this?", "Steady!", "Oop!" };
+        void WetFloor(Pawn guest)
+        {
+            if (!Wet || BanquetOn || guest == null || !guest.Spawned || guest.Map != Map || !guest.RaceProps.Humanlike) return;
+            if (!Rand.Chance(WetSlipChance)) return;
+            if (guest.stances != null) guest.stances.StaggerFor(150);
+            MoteMaker.ThrowText(guest.DrawPos, Map, slipCries.RandomElement(), new Color(0.75f, 0.9f, 1f), 3.5f);
+            ThoughtDef slipped = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_SlippedOnTheWet");
+            if (slipped != null && guest.needs != null && guest.needs.mood != null) guest.needs.mood.thoughts.memories.TryGainMemory(slipped);
+            ThoughtDef saw = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_SawASlip");
+            var seen = new List<Pawn>();
+            for (int i = 0; i < seats.Count; i++) if (seats[i] != null && seats[i] != guest && !seen.Contains(seats[i])) seen.Add(seats[i]);
+            List<Pawn> staff = WageStaff();
+            for (int i = 0; i < staff.Count; i++)
+                if (staff[i] != null && staff[i] != guest && staff[i].Spawned && staff[i].Map == Map && staff[i].Position.InHorDistOf(Position, StockRadius) && !seen.Contains(staff[i])) seen.Add(staff[i]);
+            Pawn laugher = null;
+            for (int i = 0; i < seen.Count; i++)
+            {
+                Pawn p = seen[i];
+                if (p.Dead || !p.Spawned || p.Map != Map || !p.Awake()) continue;
+                if (laugher == null) laugher = p;
+                if (saw != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(saw);
+            }
+            if (laugher != null) MoteMaker.ThrowText(laugher.DrawPos, Map, "Ha!", new Color(1f, 0.95f, 0.75f), 3f);
+            Messages.Message(guest.LabelShort + " came in to " + Label + " over the wet floor, went skating, caught hold of the counter and sat down very carefully."
+                + (laugher != null ? " The bar laughed, and in the end so did " + guest.LabelShort + "." : " Nobody saw, which was something."), new LookTargets(guest), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---- clear the ring
@@ -18331,6 +18377,44 @@ if (!DrawStars(bar, screen))
                 if (shutGraphic == null) shutGraphic = GraphicDatabase.Get<Graphic_Single>("OpenSeas/Cooking/Broom_Shut", ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
                 return shutGraphic;
             }
+        }
+    }
+
+    // WET FLOOR (round 1500): the mop and bucket stands with a yellow wet-floor sign beside it while a bar in reach has
+    // its floor wet from the mop.
+    public class Building_MopBucket : Building
+    {
+        static Graphic wetGraphic;
+        int checkedAt = -99999;
+        bool wet;
+        public override Graphic Graphic
+        {
+            get
+            {
+                if (!Spawned || def.graphicData == null) return base.Graphic;
+                int now = Find.TickManager.TicksGame;
+                if (now - checkedAt > 250 || now < checkedAt)
+                {
+                    checkedAt = now;
+                    wet = false;
+                    try
+                    {
+                        foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                            if (bar.Wet && bar.Position.InHorDistOf(Position, BarProgress.DecorRadius)) { wet = true; break; }
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the wet-floor sign: " + e, 81237281); }
+                }
+                if (!wet) return base.Graphic;
+                if (wetGraphic == null) wetGraphic = GraphicDatabase.Get<Graphic_Single>("OpenSeas/Cooking/MopBucket_Wet", ShaderDatabase.Cutout, def.graphicData.drawSize, Color.white);
+                return wetGraphic;
+            }
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            if (!Spawned || !wet) return s;
+            return (s.NullOrEmpty() ? "" : s + "\n") + "The floor is wet: mind how you go.";
         }
     }
 
