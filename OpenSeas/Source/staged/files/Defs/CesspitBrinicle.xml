@@ -25,4 +25,37 @@
     <fillPercent>0.2</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 210: the ice fisher's hole at a brine pool's rim, and its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceFishingHole</defName>
+    <label>ice fishing hole</label>
+    <description>A round hole chopped through the ice at the rim of a brine pool, where the pool runs on underneath, with the chips still lying round it. A short rod is laid across the hole with its line down in the dark and a red float sitting on the water, a three-legged stool is set beside it, and there is a bucket. The bucket has ice in it and nothing else. Taken apart: the stool, the rod, and the ice in the bucket.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceFishingHole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceFishingHoleLit</defName>
+    <label>ice fishing hole, a lantern by it</label>
+    <description>The fisher's hole at night, a lantern stood on the ice beside the stool. Things that live under the brine come up to a light, and whoever sits here knows it: the float has gone under once already. The ice creaks all round in the dark. Taken apart: the stool, the rod, and the ice in the bucket.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceFishingHoleLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,196,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

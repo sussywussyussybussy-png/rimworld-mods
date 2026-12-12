@@ -675,7 +675,7 @@ namespace OpenSeas
             }
             // where brinicles touched down: stars of ice
             // (round 171) and at the middle of each star, what the ice found as it spread, frozen in a round of it
-            ThingDef caught = F("FrozenCatch"), crystals = F("BrineCrystals");
+            ThingDef caught = F("FrozenCatch"), crystals = F("BrineCrystals"), hole = F("IceFishingHole");
             for (int k = 0; k < 14; k++)
             {
                 Vector3 at = PlaceSpot(p, 8, 14f);
@@ -698,6 +698,15 @@ namespace OpenSeas
                     if (c.GetTerrain(p.map) == brine || !Free(p, c)) continue;
                     Put(p, crystals, c.x, c.z);
                     grown--;
+                }
+                // (round 210) at most pools, someone's ice fishing hole chopped in the rim, lantern-lit at night
+                bool fished = hole != null && Chance(0.7f);
+                for (int i = 0; i < 30 && fished; i++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (r + Rand.Range(0.8f, 1.6f))).ToIntVec3();
+                    if (c.GetTerrain(p.map) == brine || !G_Room(p, hole, c, 1)) continue;
+                    Put(p, hole, c.x, c.z);
+                    fished = false;
                 }
             }
             G_End(p, 4f);
