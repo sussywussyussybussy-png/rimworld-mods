@@ -60,6 +60,10 @@
 //    room holding on to the furniture. SkateJoy recreation and OS_PitThought_SkatedAtHome (+2, a day), or stage 1 (+4)
 //    if the rink's little mirrorball (OS_PitMirrorball) is in the same room. Once a day each (while the thought lasts).
 //    The skates are not used up. ErrorOnce 81237250.
+//  - PINNED ON (round 1549). The speed-skating badge (OS_PitSpeedBadge) can be pinned on at home, "Pin on the
+//    speed-skating badge" (CompUseEffect_PitSpeedBadge; the badge is used up): the colonist wears it from then on,
+//    OS_PitSpeedBadgePinned (a hediff, MoveSpeed +0.05), and OS_PitThought_SpeedBadgePinned (+1, ThoughtWorker_Hediff,
+//    for as long as they wear it). One badge each. ErrorOnce 81237520.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -601,6 +605,41 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " laced up a pair of skates from the drowned roller rink, somebody else's, with the name still inked inside the tongue, and went " + where + (ball != null ? "; and the little mirrorball from the rink turned over them once, by itself, though it was not evening, and the walls filled with moving spots of light." : ", humming the organ's tune under their breath.") + " They had forgotten they could do that.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the rink skates at home: " + e, 81237250); } catch { } }
+        }
+    }
+
+    // The speed-skating badge, at home (round 1549): pinned on, and worn from then on, a winged wheel at the collar.
+    public class CompUseEffect_PitSpeedBadge : CompUseEffect
+    {
+        public const string HediffName = "OS_PitSpeedBadgePinned";
+
+        static bool Wearing(Pawn p)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(HediffName);
+            return hd != null && p != null && p.health != null && p.health.hediffSet != null && p.health.hediffSet.HasHediff(hd);
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (p == null || p.RaceProps == null || !p.RaceProps.Humanlike) return false;
+            if (Wearing(p)) return "Already wears a speed-skating badge; one is enough, and two would look like boasting.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(HediffName);
+                if (hd == null || usedBy.health == null || Wearing(usedBy)) return;
+                usedBy.health.AddHediff(hd);
+                if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "*pinned on*", 4f);
+                PitLog log = PitLog.Get;
+                int won = log != null ? log.racesWon : 0;
+                Messages.Message(usedBy.LabelShort + " pinned the little enamel badge from the drowned roller rink to their collar, the winged wheel, red and white, and stood a moment in front of the nearest reflective surface. They have been leaning into the corners ever since." + (won > 0 ? " (Races won against stoats: " + won + ".)" : ""), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] pinning on the speed-skating badge: " + e, 81237520); } catch { } }
         }
     }
 }

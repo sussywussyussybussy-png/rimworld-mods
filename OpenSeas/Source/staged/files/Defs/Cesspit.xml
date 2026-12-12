@@ -20884,6 +20884,18 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <!-- round 1549: pinned on at home (PitRink, CompUseEffect_PitSpeedBadge) -->
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Pin on the speed-skating badge</useLabel>
+        <useDuration>300</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitSpeedBadge</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
   </ThingDef>
   <ThoughtDef>
     <defName>OS_PitThought_RollerRace</defName>
