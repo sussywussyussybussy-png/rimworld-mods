@@ -94,7 +94,7 @@ namespace OpenSeas
         public static void Light(ThingDef dish, ThingDef fish)
         {
             if (dish != null && fish != null && fish.defName == LightEater)
-                dish.description = (dish.description ?? "") + "\n\nIt drinks the light around it, the way the slug did: a plate of it in the bar's reach puts out a supper lit by glowing dishes. Whoever eats it sees in the dark for a day.";
+                dish.description = (dish.description ?? "") + "\n\nIt drinks the light around it, the way the aye-aye does: a plate of it in the bar's reach puts out a supper lit by glowing dishes. Whoever eats it sees in the dark for a day.";
             ColorInt c;
             if (dish == null || fish == null || !Lights.TryGetValue(fish.defName, out c)) return;
             if (dish.comps == null) dish.comps = new List<CompProperties>();
