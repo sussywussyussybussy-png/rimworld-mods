@@ -1038,6 +1038,21 @@
 // was not themselves. One wait a night. A cup of tea before opening puts it right: a host who is collected is
 // not rattled, whatever the day held. The bar's pane says when the host is rattled and why.
 //
+// A WORD FROM A REGULAR (round 1671; steadiedDay, steadiedBy, saved; kindWordIds, not saved; KindWord in BarTick
+// beside Rattle, Rattled, in Finished by the greeting at the door). A regular seated at the bar while the host is
+// rattled and at their post notices, and says something kind ("Rough day? You're doing fine"). The host is
+// steadied for the rest of the night: the rattled half star is not charged, and the bar's pane says who did it.
+// The host is "steadied by a regular" (OS_Bar_SteadiedByRegular, +3, a day), the two of them think the better of
+// each other (OS_Bar_KindWordAtBar, a social memory both ways, +6 opinion for ten days), and the regular, glad to
+// have helped, reviews their plate a quarter star better. Once a night, and never the rival's paid diner.
+//
+// THE APPRENTICE STEPS IN (round 1672; rattledId, saved; StepsIn, in Finished at the rattled wait). When the host is
+// rattled and the bar has an apprentice who is fit and within a dozen cells of it (or already behind it, standing
+// in), the apprentice takes the first long wait of the night themselves: it costs only what a long wait always
+// costs, not the extra half star, and the review says who took it over. The apprentice learns a little Social for
+// it (250), a note over them says so, and so does a message. The rattled one is the one who was behind the bar when
+// the bar saw it, so a host standing in for a rattled apprentice steps in just the same. Once a night.
+//
 // TEA FOR THE COOK (dayCooks, dayCookN, dayCooksOf, topCook; cookTeaDay, cookTeaPending, steadyCook, steadyDay,
 // steadyUsed; DayCook in Finished, CookTea in BarTick, SteadyDish from Cooking.cs where a dish is judged). The
 // bar counts whose plates its diners ate each day. In the hour before opening, the cook who made most of
@@ -3729,6 +3744,10 @@ namespace OpenSeas
         public int rattledDay = -1;                 // RATTLED: the day (of the year) the host was shaken
         public bool rattledUsed;                    // and the one long wait has been charged for it
         public string rattledWhy;                   // what did it
+        public int rattledId;                       // THE APPRENTICE STEPS IN (round 1672): who it was (their id; 0 for the host, on old saves)
+        public int steadiedDay = -1;                // A WORD FROM A REGULAR (round 1671): the day a regular's kind word steadied the host
+        public string steadiedBy;                   // and whose word it was
+        List<int> kindWordIds = new List<int>();    // regulars who said it, until their plate (not saved)
         public bool collectedUsed;                  // and the one long wait has been forgiven
         public bool soupCourse;                     // a cup of clear stock before the plate
         public bool runTabs;
@@ -5878,6 +5897,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref rattledDay, "rattledDay", -1);
             Scribe_Values.Look(ref rattledUsed, "rattledUsed");
             Scribe_Values.Look(ref rattledWhy, "rattledWhy");
+            Scribe_Values.Look(ref rattledId, "rattledId");      // THE APPRENTICE STEPS IN (round 1672)
+            Scribe_Values.Look(ref steadiedDay, "steadiedDay", -1);      // A WORD FROM A REGULAR (round 1671)
+            Scribe_Values.Look(ref steadiedBy, "steadiedBy");
             Scribe_Values.Look(ref runTabs, "runTabs");
             Scribe_Values.Look(ref carryTabs, "carryTabs");
             Scribe_Values.Look(ref starsShown, "starsShown", -1);
@@ -8968,7 +8990,8 @@ namespace OpenSeas
         }
 
         // RATTLED: shaken today, not yet charged for, and no tea to put it right.
-        public bool Rattled { get { return Spawned && rattledDay == GenLocalDate.DayOfYear(Map) && !rattledUsed && collectedDay != rattledDay; } }
+        public bool Rattled { get { return Spawned && rattledDay == GenLocalDate.DayOfYear(Map) && !rattledUsed && collectedDay != rattledDay && steadiedDay != rattledDay; } }
+        public bool Steadied { get { return Spawned && rattledDay == GenLocalDate.DayOfYear(Map) && steadiedDay == rattledDay && collectedDay != rattledDay; } }
 
         void Rattle()
         {
@@ -8980,7 +9003,61 @@ namespace OpenSeas
             else if (host.InMentalState && host.MentalStateDef == MentalStateDefOf.SocialFighting) what = "got into a fight";
             else if (host.health != null && host.health.hediffSet != null && host.health.hediffSet.BleedRateTotal > 0.01f) what = "was hurt";
             if (what == null) return;
-            rattledDay = day; rattledUsed = false; rattledWhy = what;
+            rattledDay = day; rattledUsed = false; rattledWhy = what; rattledId = host.thingIDNumber;
+        }
+
+        // THE APPRENTICE STEPS IN (round 1672): the other one of the two, if they are fit and near, takes the rattled
+        // long wait off the shaken one. Says what to add to the review, and spends the night's one rattled wait.
+        bool StepsIn(out string said)
+        {
+            said = null;
+            try
+            {
+                if (apprentice == null || host == null || !Spawned) return false;
+                int shaken = rattledId != 0 ? rattledId : (covering ? apprentice.thingIDNumber : host.thingIDNumber);
+                Pawn who = null, rattled = null;
+                if (host.thingIDNumber != shaken) who = host; else rattled = host;
+                if (apprentice.thingIDNumber != shaken) { if (who == null) who = apprentice; } else rattled = apprentice;
+                if (who == null || !Fit(who, Map)) return false;
+                if (who != host && !who.Position.InHorDistOf(Position, 12f)) return false;
+                rattledUsed = true;
+                if (who.skills != null) who.skills.Learn(SkillDefOf.Social, 250f, false, false);
+                MoteMaker.ThrowText(who.DrawPos, Map, "I'll see to this one", new Color(0.8f, 0.9f, 1f), 3.5f);
+                string shakenName = rattled != null ? rattled.LabelShort : "the host";
+                said = ", which " + who.LabelShort + " took over from " + shakenName + ", who was not themselves today";
+                Messages.Message(shakenName + " is rattled tonight, so " + who.LabelShort + " stepped in at " + Label + " and took the first long wait themselves. It cost no more than a long wait costs, and " + who.LabelShort + " learnt something from it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return true;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice steps in: " + e, 81238131); return false; }
+        }
+
+        // A WORD FROM A REGULAR (round 1671): a regular at the bar sees the host is not themselves, and says so kindly.
+        void KindWord()
+        {
+            if (!open || !Rattled || !HostAtPost || BanquetOn) return;
+            Pawn kind = null;
+            for (int i = 0; i < seats.Count; i++)
+            {
+                Pawn p = seats[i];
+                if (p == null || !p.Spawned || p.Map != Map || p.Dead || p.Downed || p.InMentalState) continue;
+                if (!Regulars.Is(p) || Rival.Is(p)) continue;
+                kind = p; break;
+            }
+            if (kind == null) return;
+            steadiedDay = rattledDay; steadiedBy = kind.LabelShort;
+            if (!kindWordIds.Contains(kind.thingIDNumber)) kindWordIds.Add(kind.thingIDNumber);
+            while (kindWordIds.Count > 20) kindWordIds.RemoveAt(0);
+            MoteMaker.ThrowText(kind.DrawPos, Map, "Rough day? You're doing fine", new Color(1f, 0.92f, 0.7f), 4f);
+            MoteMaker.ThrowText(host.DrawPos, Map, "Steadied", new Color(0.8f, 0.95f, 0.8f), 3.5f);
+            ThoughtDef mood = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_SteadiedByRegular");
+            ThoughtDef bond = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_KindWordAtBar");
+            if (host.needs != null && host.needs.mood != null)
+            {
+                if (mood != null) host.needs.mood.thoughts.memories.TryGainMemory(mood, kind);
+                if (bond != null) host.needs.mood.thoughts.memories.TryGainMemory(bond, kind);
+            }
+            if (bond != null && kind.needs != null && kind.needs.mood != null) kind.needs.mood.thoughts.memories.TryGainMemory(bond, host);
+            Messages.Message(kind.LabelShort + ", a regular at " + Label + ", could see " + host.LabelShort + " was not themselves today, and said something kind across the counter. " + host.LabelShort + " is steadied for the rest of the night.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public bool Collected { get { return Spawned && collectedDay == GenLocalDate.DayOfYear(Map) && !collectedUsed; } }
@@ -9736,6 +9813,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] tea for the cook: " + e, 81223620); }
             try { Rattle(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattled host: " + e, 81223621); }
+            try { KindWord(); }      // A WORD FROM A REGULAR (round 1671)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a word from a regular: " + e, 81238130); }
             try { RefreshDayInStock(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sign of the day: " + e, 81223457); }
             Requests(now);
@@ -13428,9 +13507,10 @@ namespace OpenSeas
             if (hotSake) waited = waited * 3 / 4;        // the wait is shorter with something to listen to
             if (ticketShopped.Remove(diner.thingIDNumber) && !BanquetOn) { waited /= 2; why += ", having had a look at what was for sale while they waited"; }      // TICKET IN THE POCKET
             ThingDef theirFish = BanquetOn ? null : PointedAt(diner);
+            string stepped = null;          // THE APPRENTICE STEPS IN (round 1672)
             if (theirFish != null && fish == theirFish) { if (waited > 600) why += ", worth the wait"; }
             else if (waited > 1200 && Collected) { collectedUsed = true; why += ", after a long wait that " + (host != null ? host.LabelShort : "the host") + ", collected, carried off without a ripple"; }
-            else if (waited > 1200 && Rattled)
+            else if (waited > 1200 && Rattled && !StepsIn(out stepped))
             {
                 // RATTLED
                 rattledUsed = true;
@@ -13441,6 +13521,7 @@ namespace OpenSeas
             {
                 float lose = waited > 1200 ? (seated ? 0.5f : 1f) : 0.5f;
                 string wait = waited > 1200 ? ", after a long wait" : ", after a wait";
+                if (stepped != null) wait += stepped;      // THE APPRENTICE STEPS IN (round 1672)
                 try
                 {
                     // THE SPOTLESS YEAR (round 1662): a house with a spotless year behind it is given some patience
@@ -13460,6 +13541,7 @@ namespace OpenSeas
             if (TraitDegree(host, "Kind") != 0 && Rand.Chance(0.5f)) { stars += 0.5f; why += ", with a kind word from the host"; }
             if (TraitDegree(host, "Abrasive") != 0 && Rand.Chance(0.5f)) { stars -= 0.5f; why += ", though the host was sharp with them"; }
             if (diner != null && greeted.Remove(diner.thingIDNumber)) { stars += 0.5f; why += ", met at the door by the host"; }
+            if (diner != null && kindWordIds.Remove(diner.thingIDNumber)) { stars += 0.25f; why += ", glad to have steadied the host with a kind word"; }      // A WORD FROM A REGULAR (round 1671)
             try
             {
                 if (Worked(host) > SmileDays) { stars -= 0.5f; why += ", from a host tired of smiling"; }
@@ -15512,6 +15594,8 @@ if (BarProgress.FishOfDay != null)
             if (trophy != null) sb.AppendLine("On the trophy board: " + trophy.What + ". Good plates lift the bar's name a little more.");
             if (goldSeatNames != null && goldSeatNames.Count > 0) sb.AppendLine("Seats with a brass plate: " + string.Join(", ", goldSeatNames.ToArray()));
             if (Rattled) sb.AppendLine("The host " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today and is rattled: the first long wait tonight costs half a star more. A cup of tea before opening would settle them.");
+            if (Rattled && apprentice != null) sb.AppendLine("With an apprentice at the bar, whichever of the two is not rattled will take that long wait themselves if they are fit and near, and it will cost no more than any long wait.");      // THE APPRENTICE STEPS IN (round 1672)
+            if (Steadied && !rattledUsed) sb.AppendLine("The host " + (rattledWhy.NullOrEmpty() ? "had a bad day" : rattledWhy) + " today, but a kind word from " + (steadiedBy.NullOrEmpty() ? "a regular" : steadiedBy) + " has steadied them for the night.");      // A WORD FROM A REGULAR (round 1671)
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
