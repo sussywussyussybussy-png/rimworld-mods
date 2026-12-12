@@ -100,6 +100,8 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 65: the umbrella stand with its umbrellas out for the night
+            { "UmbrellaStandEmpty", new[] { Y("Steel", 2, 4), Y("WoodLog", 0, 1) } },
             // round 64: the barber's pole, by day and by night
             { "BarberPole",    new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } },
             { "BarberPoleLit", new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } },

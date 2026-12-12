@@ -291,4 +291,17 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 65: the umbrella stands at night (art_umbrellanight.py): the umbrellas gone out, a walking stick left -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_UmbrellaStandEmpty</defName>
+    <label>umbrella stand, empty</label>
+    <description>An iron umbrella stand at night, empty but for one walking stick with its tag. The umbrellas have gone out, every one: it must be raining somewhere up there. They will be back by morning, wet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/UmbrellaStandEmpty</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+
 </Defs>
