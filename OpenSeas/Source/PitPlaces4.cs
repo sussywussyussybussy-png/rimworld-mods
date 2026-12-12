@@ -90,7 +90,28 @@ namespace OpenSeas
                 }
                 CellRect inner = f.ContractedBy(3);
                 if (inner.Width < 4 || inner.Height < 4) continue;
-                int kind = Rand.Range(0, 4);
+                int kind = Rand.Range(0, 5);
+                if (kind == 4)                                                           // (round 113) a field barn, the hay in it, the wain at its door
+                {
+                    CellRect barn = new CellRect(inner.CenterCell.x - 4, inner.CenterCell.z - 3, 9, 7);
+                    CellRect room = inner.ContractedBy(1);
+                    bool fits = barn.minX >= room.minX && barn.maxX <= room.maxX && barn.minZ >= room.minZ && barn.maxZ <= room.maxZ;
+                    if (fits) foreach (IntVec3 c in barn.ExpandedBy(1)) if (!R3_Ok(p, m, c)) { fits = false; break; }
+                    if (fits)
+                    {
+                        Walls(p, barn, p.hi);
+                        // its doors face the gate's side of the field
+                        IntVec3 door = side == 0 ? new IntVec3(barn.CenterCell.x, 0, barn.minZ) : side == 1 ? new IntVec3(barn.CenterCell.x, 0, barn.maxZ)
+                                     : side == 2 ? new IntVec3(barn.minX, 0, barn.CenterCell.z) : new IntVec3(barn.maxX, 0, barn.CenterCell.z);
+                        Gap(p, door, side < 2, 3);
+                        PutBig(p, rick, new IntVec3(barn.minX + 2, 0, barn.maxZ - 2));
+                        PutBig(p, rick, new IntVec3(barn.maxX - 2, 0, barn.maxZ - 2));
+                        IntVec3 outside = door + (side == 0 ? IntVec3.South : side == 1 ? IntVec3.North : side == 2 ? IntVec3.West : IntVec3.East) * 3 + (side < 2 ? IntVec3.East * 3 : IntVec3.North * 3);
+                        if (R3_Ok(p, m, outside)) PutBig(p, F("HayCart"), outside);
+                        continue;
+                    }
+                    kind = 3;
+                }
                 bool across = Rand.Bool;
                 if (kind == 0)                                                           // a hay meadow, the ricks standing in it
                 {
