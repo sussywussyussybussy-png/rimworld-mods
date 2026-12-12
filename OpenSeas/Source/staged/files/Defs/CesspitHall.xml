@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EmptyPlinth</defName>
+    <label>empty plinth</label>
+    <description>A stone plinth in the drowned hall with nobody on it, the shape of two boots worn into the top of it as if somebody had stood there a very long time and then stepped down. It is the right height for you.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EmptyPlinth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NameTablet</defName>
+    <label>tablet of names</label>
+    <description>A tall stone tablet cut with names in close columns, hundreds of them, very small, the names of divers. The newest ones at the bottom are sharp-edged and fresh, and there is room left under them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NameTablet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Brazier</defName>
+    <label>brazier</label>
+    <description>A bronze brazier on three legs between the colonnades, cold, its coals gone grey. Somebody keeps it laid.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Brazier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrazierLit</defName>
+    <label>brazier, lit</label>
+    <description>A bronze brazier burning in the drowned hall at night, a real fire under all that water, throwing the shadows of the stone divers long across the flags, all of them pointing down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrazierLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,170,80,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenColumn</defName>
+    <label>fallen column</label>
+    <description>The drums of a fluted column lying in a line where it fell, and its capital beside them. Nothing pushed it. It fell, the way things fall here, slowly, over a hundred years.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenColumn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StatueHead</defName>
+    <label>stone helmet</label>
+    <description>The fallen head of one of the stone divers, a helmet of stone lying on its side with the face-glass cut into it, and whichever way you turn it, it is looking down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StatueHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+</Defs>

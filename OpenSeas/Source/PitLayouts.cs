@@ -854,7 +854,7 @@ namespace OpenSeas
                 // below the unbottom: the drowned places
                 case "DrownedSky": Archipelago(p, 0.02f, 0.2f, false, 0.25f); return true;
                 case "Heart": Organic(p, true); return true;
-                case "Hall": HallLayout(p); return true;
+                case "Hall": HallGrid(p); return true;
                 case "Library": Maze(p, 7, true, 0.12f); return true;
                 case "GlassGarden": Garden(p, true, 2); return true;
                 case "BellField": Lattice(p, 13, 4, false, false); return true;
@@ -2386,7 +2386,7 @@ namespace OpenSeas
         // THE DROWNED HALL ("also a copy of the cathedral"). "A hall of cut stone with no roof and no end, and statues
         // standing in it in rows": no walls round it, a floor of great cut flags, long colonnades running off into the
         // dark on every side, and between each pair of colonnades an avenue of statues in rows, all facing down.
-        static void HallLayout(PitPlan p)
+        static void HallGrid(PitPlan p)          // the old one; HallLayout is in PitPlaces13.cs
         {
             foreach (IntVec3 c in p.map.AllCells)
                 p.Floor(c, ((c.x / 5) + (c.z / 5)) % 2 == 0 ? p.main : (p.hi ?? p.main));

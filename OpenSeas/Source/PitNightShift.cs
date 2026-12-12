@@ -52,6 +52,7 @@ namespace OpenSeas
             new Shift("TumbleDryer", "TumbleDryerOn", 0.8f, false, "Night at the drowned launderette, and the dryers have started by themselves, the whole row of them lit and going round, somebody's washing tumbling in the warm.", null),
             new Shift("PhoneBox", "PhoneBoxLit", 1f, false, null, null),
             new Shift("AllotmentShed", "AllotmentShedLit", 0.35f, false, "Dusk on the drowned allotments, and here and there a lantern has been lit in a shed window: the fanciers are sitting up for the birds.", null),
+            new Shift("Brazier", "BrazierLit", 1f, false, "Night in the drowned hall, and the braziers between the colonnades are alight, all of them, all at once, and every stone diver's shadow points down the hall towards the hole.", "Morning in the drowned hall, and the braziers are cold again, and laid."),
             new Shift("Narrowboat", "NarrowboatLit", 1f, false, "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null),
             new Shift("HouseHearth", "HouseHearthLit", 0.6f, false, "Dusk in the drowned town, and there are fires in the hearths of the empty houses. Good fires, banked up. The chairs are pulled up close to them.", null),
             new Shift("GreatEgg", "GreatEggGlow", 1f, false, "Dusk in the drowned orchard, and the great eggs have begun to glow from inside. You can see the shapes in them now. One of them moved.", null),
