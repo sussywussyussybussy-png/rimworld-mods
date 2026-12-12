@@ -1893,3 +1893,107 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 431: the loft closes (phase 2, parallel batch 5)
 - Design round 1544. The drowned pigeon loft was the one finished stratum whose hunter kept on after its finale.
 - Files: Source/PitLoft.cs, Source/PitHunt.cs Compiled clean.
+
+## 2026-12-12, round 432: the needle hornet pushed home (phase 2, parallel batch 6)
+- Design round 1545. When a hunting needle hornet comes close to a diver it already will not go for because of a thimble, the diver puts the thimble to it and pushes it into the floorboards up to its eye: its hunt ends and it is stunned a while, once a dive each hornet, so a diver with a thimble can now look after one without.
+- Files: Source/PitTailor.cs, Source/PitMapMemory.cs, Defs Pending_TailorBandstand.xml Compiled clean.
+
+## 2026-12-12, round 433: sheet music hummed at home (phase 2, parallel batch 6)
+- Design round 1546. A page of drowned sheet music set down at home is read now and then: a colonist awake beside it hums one of the tunes the colony has heard off the page, once a day each, a little recreation and OS_PitThought_HummedTune (+1), and if the little bandstand from the park's finale is in the same room it plays along (+2).
+- Files: Source/PitBandstand.cs, Defs Cesspit.xml (OS_PitSheetMusic), Pending_TailorBandstand.xml Compiled clean.
+
+## 2026-12-12, round 434: a candle to carry (phase 2, parallel batch 6)
+- Design round 1547. The wick candlefish are day life and slip away at dusk, just when the curtain Tasmanian devil comes out, so keeping near one did nothing after dark.
+- Files: Source/PitWaxworks.cs, Source/PitMapMemory.cs, Defs Pending_WaxworksToyshop.xml Compiled clean.
+
+## 2026-12-12, round 435: admit one (phase 2, parallel batch 6)
+- Design round 1548. A diver with no silver can pay at the drowned toyshop's penny arcade with a ticket, one at a time, silver always first: a fair ticket from the drowned fairground, a lost property ticket stub or a platform ticket from the drowned station, at the fortune machine or the claw machine.
+- Files: Source/PitToyshop.cs Compiled clean.
+
+## 2026-12-12, round 436: the speed-skating badge pinned on (phase 2, parallel batch 6)
+- Design round 1549. The enamel badge won off a roller stoat can be pinned on at home (CompUseEffect_PitSpeedBadge), and the colonist wears it for good, a touch quicker on their feet (OS_PitSpeedBadgePinned), with OS_PitThought_SpeedBadgePinned (+1) while they do.
+- Files: Source/PitRink.cs, Defs Cesspit.xml (OS_PitSpeedBadge), Pending_RinkParlour.xml Compiled clean.
+
+## 2026-12-12, round 437: a drowned ice cream at home (phase 2, parallel batch 6)
+- Design round 1550. A drowned ice cream from the parlour, eaten anywhere but the pit, has not melted in all the time since: OS_PitThought_ConeAtHome (+2, or +4 on a hot day), and the first one names a flavour the colony has tasted and what it tastes of.
+- Files: Source/PitParlour.cs, Defs Cesspit.xml (OS_PitIceCream), Pending_RinkParlour.xml Compiled clean.
+
+## 2026-12-12, round 438: paddling in the crystal shallows (phase 2, parallel batch 6)
+- Design round 1551. The shallows had plenty to watch from the sand and no reason to go in.
+- Files: Source/PitPaddle.cs (new), Source/PitWays.cs, Defs Pending_ShallowsGarden.xml Compiled clean.
+
+## 2026-12-12, round 439: the velvet rays lie under the silt (phase 2, parallel batch 6)
+- Design round 1552. On the drowned garden by day the velvet rays settle under a skin of silt, and lift off like a blanket when anyone steps on one by accident.
+- Files: Source/PitVelvetRay.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Defs Pending_ShallowsGarden.xml, PitArt_ShallowsGarden.py, Textures/OpenSeas/Cesspit/PitVelvetRayPurse.png Compiled clean.
+
+## 2026-12-12, round 440: caught in the glass (phase 2, parallel batch 6)
+- Design round 1553. The glass forest's spires had been marble since the layouts came in: its pillars were built from the wall rock, so the glass spires of round 1171 never grew and pit glass could not be mined at all.
+- Files: Source/PitCaughtGlass.cs (new), Source/PitLayouts.cs, Source/CesspitDive.cs, Source/PitHunt.cs, Defs Cesspit.xml (layer 2 genstep), Pending_ForestShelf.xml, PitArt_ForestShelf.py, Textures/OpenSeas/Cesspit/PitGlassFish.png Compiled clean.
+
+## 2026-12-12, round 441: lights out for the sixgill (phase 2, parallel batch 6)
+- Design round 1554. At night on the twilight shelf, a lumenfish near a wild sixgill shark flashes once and puts its lights out until an hour after the shark has gone; while dark it gives no light and cannot be taken, and a sixgill already after one loses it and is left hungry where it is, near the divers.
+- Files: Source/PitLightsOut.cs (new), Source/PitHunt.cs, Source/PitLiveLight.cs, Defs Pending_ForestShelf.xml Compiled clean.
+
+## 2026-12-12, round 442: the chorister that has lost its note (phase 2, parallel batch 6)
+- Design round 1555. On most dives to the bone choir, the chorister furthest from the rest drifts off and stands silent: it has lost the note, and does not hum or come to the concerts.
+- Files: Source/PitChoir.cs, Source/PitChorus.cs, Source/PitMapMemory.cs, Defs Pending_ChoirMirror.xml Compiled clean.
+
+## 2026-12-12, round 443: looking oneself in the eye (phase 2, parallel batch 6)
+- Design round 1556. A diver standing on the mirror floor has a button to look down into it (PitMirrorGaze).
+- Files: Source/PitMirror.cs, Source/CesspitDive.cs, Source/PitMapMemory.cs, Defs Pending_ChoirMirror.xml, PitArt_ChoirMirror.py, Textures/OpenSeas/Cesspit/PitMirrorGaze.png Compiled clean.
+
+## 2026-12-12, round 444: minding the guest book (phase 2, parallel batch 6)
+- Design round 1557. A diner walking out who would have scrawled in the guest book thinks better of it if a host is at their post near the book, and the host learns a little about people from the look.
+- Files: Source/GuestBook.cs Compiled clean.
+
+## 2026-12-12, round 445: the night owls' last bottle (phase 2, parallel batch 6)
+- Design round 1558. When a night owl takes the last bottle of sake in the bar's reach, the host is told at once, out of sake for the late shift until more is brought, once each time it runs dry, and the bar says so while the late shift is on.
+- Files: Source/SushiBar.cs Compiled clean.
+
+## 2026-12-12, round 446: a drink while they wait (phase 2, parallel batch 6)
+- Design round 1559. A late party put on the standby stool gets one drink each on the house while they wait, a bottle of sake or a cup of tea (tea for the teetotal), if the bar has some in reach, and they mind the stool only half as much.
+- Files: Source/SushiBar.cs (StoolDrink) Compiled clean.
+
+## 2026-12-12, round 447: oldest first for the house (phase 2, parallel batch 6)
+- Design round 1560. The house eats its oldest food and leaves the fresh plates for the diners: the host's plate before service is still the plainest, but the one soonest to spoil among those, and at the family meal the staff go to the staff meals soonest to spoil first.
+- Files: Source/SushiBar.cs (SpoilsIn, OldestFirst, HostPlate, FamilyMeal) Compiled clean.
+
+## 2026-12-12, round 448: a spin of the top (phase 2, parallel batch 6)
+- Design round 1561. The spinning top phalaropes are shy and spin off from anyone who comes near, but a diver who stands still a little way off and watches one, once a dive each, is not run from: it spins out across the boards and round their feet three times, and its little whirlpool lifts something out of the cracks, a winding key (OS_PitWindingKey) or a penny for the arcade.
+- Files: Source/PitToyshop.cs, Source/PitMapMemory.cs, Defs Pending_WaxworksToyshop2.xml, PitArt_WaxworksToyshop2.py, Textures/OpenSeas/Cesspit/PitWindingKey.png Compiled clean.
+
+## 2026-12-12, round 449: holding a pose (phase 2, parallel batch 6)
+- Design round 1562. An artistic diver who has stood stock still among the figures long enough to pass for one is holding a pose: the first time the curtain Tasmanian devil sees them like that in a dive, it stops, looks, sniffs at the card and goes by, and will not start after them while they keep still.
+- Files: Source/PitWaxworks.cs, Source/PitMapMemory.cs, Defs Pending_WaxworksToyshop2.xml Compiled clean.
+
+## 2026-12-12, round 450: the Pompeii worms know first (phase 2, parallel batch 6)
+- Design round 1563. The vents' breath used to come with no warning.
+- Files: Source/PitVents.cs Compiled clean.
+
+## 2026-12-12, round 451: the blind maw feels for a diver (phase 2, parallel batch 6)
+- Design round 1564. The blind maw no longer hunts on sight: it turns only on a diver who is stirring the water, walking or fighting, and a lamp means nothing to it.
+- Files: Source/PitBlindMaw.cs (new), Source/PitHunt.cs, Source/PitDarkCompany.cs, Defs Pending_VentsDark.xml Compiled clean.
+
+## 2026-12-12, round 452: the cinema ticket stub (phase 2, parallel batch 6)
+- Design round 1565. When the usherette lanternfly shows a diver to a seat she tears their ticket and gives them back the stub, OS_PitCinemaTicket, ADMIT ONE.
+- Files: Source/PitCinema.cs, Source/PitToyshop.cs, Defs Pending_CinemaHotel.xml, PitArt_CinemaHotel.py, Textures/OpenSeas/Cesspit/PitCinemaTicket.png Compiled clean.
+
+## 2026-12-12, round 453: a good night's sleep in the hotel (phase 2, parallel batch 6)
+- Design round 1566. A diver the chambermaid magpie has turned down who then sleeps on the hotel layer sleeps as if in a made bed: more rest than on the floor, and the do-not-disturb sign stays up as long as they sleep, so the cassowary leaves them be.
+- Files: Source/PitHotel.cs, Source/PitMapMemory.cs, Defs Pending_CinemaHotel.xml Compiled clean.
+
+## 2026-12-12, round 454: the shutters (phase 2, parallel batch 6)
+- Design round 1567. A bar that is switched off, or on its day off, is drawn with wooden shutters across its counter, battens, a hasp and padlock and a paper slip pinned on, instead of only the little closed board; the long bar has its own wider pair, and the pit's bar has bleached driftwood ones.
+- Files: Source/SushiBar.cs (DrawClosed, ShutterMat), PitArt_SushiBar.py, Textures/OpenSeas/Cooking/Shutters.png, ShuttersLong.png, ShuttersPit.png Compiled clean.
+
+## 2026-12-12, round 455: signs the book while waiting (phase 2, parallel batch 6)
+- Design round 1568. A diner holding a numbered ticket who wanders over to the guest book while they wait writes a line in it, kind if the wait has been short, wry if longer, sour if they have been waiting a long while ("If you are reading this, I am still in the queue.").
+- Files: Source/SushiBar.cs (SignWhileWaiting), Source/GuestBook.cs (WaitLine) Compiled clean.
+
+## 2026-12-12, round 456: the coconut shy (phase 2, parallel batch 6)
+- Design round 1569. A coconut shy goes up on the drowned fairground's boardwalk each dive, near a carousel horse, beside the strongman's bell.
+- Files: Source/PitFair.cs, Source/PitMapMemory.cs, Defs Pending_FairStation.xml, PitArt_FairStation.py, Textures/OpenSeas/Cesspit/Features/CoconutShy.png, PitBarnacleCoconut.png Compiled clean.
+
+## 2026-12-12, round 457: the fare dodger (phase 2, parallel batch 6)
+- Design round 1570. A diver with no ticket for the drowned line but a red fair ticket from the drowned fairground in their pack holds that up to the guard swordfish instead.
+- Files: Source/PitStation.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Defs Pending_FairStation.xml Compiled clean.

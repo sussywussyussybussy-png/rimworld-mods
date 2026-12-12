@@ -657,7 +657,7 @@ What it means for the build:
 - ~~The hall of mirrors: mirror carp at night show a diver a stranger instead of themselves.~~ Done in round 705.
 - ~~The goldfish grows: after thirty days in a room it has outgrown its bag, and a colonist builds it a bowl (a building) that gives a room a small lift.~~ Done in round 706.
 - ~~A goldfish left in a bag in the cold or heat dies, and someone is sad about it ("the fairground goldfish died").~~ Done in round 1338.
-- Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize. (Round 1507: the test-your-strength bell is built; the coconut shy is still open.)
+- ~~Other stalls: a coconut shy with barnacle coconuts, a test-your-strength bell rung by a strong diver for a prize. (Round 1507: the test-your-strength bell is built; the coconut shy is still open.)~~ Done in round 1569.
 - ~~The barker shark comes for a diver who has won something, as if they owed it.~~ Done in round 1343.
 - ~~A candyfloss machine at home: a building that spins candyfloss jelly into a sweet meal colonists love, a joy food.~~ Done in round 1405.
 - ~~Toffee apples: hoopla crab claws dipped in something from the drowned kitchen.~~ Done in round 1406 (the hoopla crab is a penguin now, so berries instead of claws).
@@ -716,7 +716,7 @@ What it means for the build:
 - ~~A parade at home: the drum and the steam organ and the carousel horse together make a parade day, a colony party.~~ Done in round 1427.
 - ~~The menagerie comes back after a year with new boards and new things in the cages.~~ Done in round 1428.
 - Round 720 ideas for the drowned railway station (721-729): a ticket office where a diver buys a ticket with silver, which keeps the guard shark off them, and the ticket comes home as a keepsake; the porter crab carries a diver's dropped thing to the lost luggage office; the tea room's shutters go up for a cup of drowned tea (a sushi bar hook, the station buffet's stale bun); the stopped clock can be wound to a quarter past, and then the train is early; a diver who steps on to the train when the doors open goes for a ride and comes back three hours later with something from a place nobody has heard of; the signal ray turned to green makes the train stop longer; the night mail, killed, gives a mailbag of drowned post that ties back to the post office; the guard shark's whistle, a keepsake that a colonist blows to call everyone to dinner; trainspotting, a notebook filling with engine numbers, and the last number finishes the stratum.
-- Round 721 ideas: a season ticket, a gold-edged card that the guard shark never punches, won from the night mail; the porter crab will carry a diver's heaviest catch to the edge of the layer for a tip; a fare dodger, a diver who runs at the guard shark with an old fair ticket instead, which works once and earns a thought; a lost-luggage office where things the colony lost on earlier dives turn up in a trunk; the station cat, a drowned tabby that rides the train.
+- Round 721 ideas: a season ticket, a gold-edged card that the guard shark never punches, won from the night mail; the porter crab will carry a diver's heaviest catch to the edge of the layer for a tip; a fare dodger, a diver who runs at the guard shark with an old fair ticket instead, which works once and earns a thought; a lost-luggage office where things the colony lost on earlier dives turn up in a trunk; the station cat, a drowned tabby that rides the train. (Round 1570: the fare dodger is built.)
 - Round 722 ideas: the station buffet's stale bun as a real food that never goes off, because it already has; the tea urn's leaves read by a diver for a fortune, tying back to the post office's inkwells; the stopped clock over the platforms, wound by a diver to a quarter past, after which the train comes an hour early and the tea room opens late; a coal eel that, fed to the bar's stove, keeps it lit all night.
 - Round 723 ideas: the season ticket also lets its holder on to the train when its doors open (a ride, three hours gone, and back with something from a place nobody has heard of); a guard shark that has been shown the season ticket three dives running follows its holder about like an escort; the night mail alive, met on the platform at night, opens a hatch and a letter slides out for the diver, addressed to them.
 - Round 724 ideas: a shelf of snow globes from every place on the list (eight) at home as a collection, with something for the full set; a rider who falls asleep on the train misses their stop and comes back a day later, rested, with two globes; the sleeping man with his hat over his face in the corner of the carriage, met again on a later ride, who wakes once and says something; a diver who rides with a pet carried in their arms. (Round 1434: the shelf of eight globes is built, with a ninth for the full set.)
@@ -918,13 +918,13 @@ What it means for the build:
 - The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
 - A film reel to take home from the projection room, for a projector at home in the finale.
 - The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema.
-- A cinema ticket stub that admits one, for the drowned toyshop's penny arcade next.
+- ~~A cinema ticket stub that admits one, for the drowned toyshop's penny arcade next.~~ Done in round 1565.
 - The finale at 819: every film seen, and the seventeenth film, the one about the colony, plays to an empty cinema; a projector for home that plays the reels in the evening, more joy for more reels.
 - The drowned toyshop at 820: shelves of tin toys wound up forever, a rocking horse that rocks by itself, a dolls' house with lights on inside.
-- A cinema ticket stub that admits one, for the toyshop's penny arcade.
+- ~~A cinema ticket stub that admits one, for the toyshop's penny arcade.~~ Done in round 1565.
 - The drowned toyshop at 820: shelves of tin toys wound up forever (a diver winds one and it walks off with something), a rocking horse that rocks by itself, a dolls' house with lights on inside and someone small at the window.
 - Toyshop creatures: a clockwork crab, a marble jelly, a spinning-top snail by day; a jack-in-the-box squid, a puppet cuttle, a nutcracker shark (hunter) by night; the teddy whale, rare.
-- A cinema ticket stub that admits one, for the toyshop's penny arcade.
+- ~~A cinema ticket stub that admits one, for the toyshop's penny arcade.~~ Done in round 1565.
 - The rocking horse in the window rocks by itself; a diver who gets on rides it somewhere, for an hour, and comes back older or younger by a day.
 - The dolls' house with its lights on: someone small at the window; a diver who looks in sees the colony's own rooms in miniature, and something moved in one of them.
 - The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
@@ -933,14 +933,14 @@ What it means for the build:
 - Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
 - The teddy seal on the bottom shelf, waiting to be picked: a diver who picks it is given a teddy to take home, which keeps one colonist from nightmares.
 - Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
-- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- ~~The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).~~ Done in round 1548.
 - Jack-in-the-box squid: a diver who walks over a crack at night has one spring out at them, a fright, and every hunter nearby looks round.
-- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- ~~The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).~~ Done in round 1548.
 - The nutcracker shark: give it a nut (a pecan or any raw nut) and it cracks it, and is busy, and does not hunt for an hour.
-- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- ~~The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).~~ Done in round 1548.
 - The nutcracker shark: give it a nut (any raw nut or pecan) and it cracks it, and is busy, and does not hunt for an hour.
 - Tin soldier crabs: by day they drill in lines; a diver who stands at the end of one gets a salute, and the crabs march behind them for a while, and hunters keep away from a diver with an escort.
-- The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).
+- ~~The penny arcade at the back: a cinema ticket stub or a coin from a clockwork mouse buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case).~~ Done in round 1548.
 - Tin soldier crabs: by day they drill in lines; a diver who stands at the end of one gets a salute, and hunters keep away from a diver with an escort.
 - The finale at 829: every toy wound, and the toyshop's owner, an old clockmaker of a creature, comes down the stairs at closing time.
 - The penny arcade at the back: a coin buys a go on a machine (a claw that picks a toy, a fortune teller in a glass case who tells a colonist's fortune).
@@ -1018,7 +1018,7 @@ What it means for the build:
 - - Room service: a room-service jelly lifts its dome and there is a meal under it.
 - - The do-not-disturb shark goes for anyone who rings the bell twice.
 - - The honeymoon whale: a couple on the layer together.
-- - The chambermaid cuttle turns down a bed at night: a shell on the pillow, and a diver who rests on the layer sleeps well.
+- ~~- The chambermaid cuttle turns down a bed at night: a shell on the pillow, and a diver who rests on the layer sleeps well.~~ Done in round 1566.
 - - Sleepwalker squid lead a diver somewhere else on the layer, or to the stairs.
 - - The do-not-disturb shark goes for anyone who rings a bell twice.
 - - The honeymoon whale: a couple on the layer together.
@@ -1182,12 +1182,12 @@ What it means for the build:
 - The visitors' book: a diver who signs it is remembered by the waxworks, and on their next dive a figure has their name on its card.
 - The guide's voice: a recorded voice that talks a diver round the gallery, figure by figure, and the hunters follow the voice instead.
 - A wax hand: a hand that broke off a figure, brought home as a curio that points at the nearest danger.
-- Holding a pose: a diver with high Artistic skill poses so well that even the curtain shark is fooled, once.
+- ~~Holding a pose: a diver with high Artistic skill poses so well that even the curtain shark is fooled, once.~~ Done in round 1562.
 - A sneeze: a diver standing still has a small chance each hour of sneezing and giving themselves away.
 - Rearranged: the mould squid moves the figures about at night, so the gallery is never quite the same twice.
 - The likeness lingers: a likeness cuttle caught afterwards still has the diver's face, and the colony can keep it in an aquarium, unsettlingly.
 - Two of you: if the diver meets the cuttle wearing their face later in the dive, they both stop and stare, and nothing hunting can tell which is which.
-- A wick crab carried: a diver who picks up a wick crab (it lets them) carries its glow about with them for the rest of the dive.
+- ~~A wick crab carried: a diver who picks up a wick crab (it lets them) carries its glow about with them for the rest of the dive.~~ Done in round 1547.
 - The chamber of horrors: a room behind the curtain with the worst figures in it; a diver brave enough to walk through gets a big mood boost afterwards, or a fright.
 - Snuffed out: a drip jelly that drifts over a wick crab puts its glow out for an hour.
 - Remoulded: after the wax sets, the figures come back slightly different, and a diver may recognise a colonist's face among them.
@@ -4550,6 +4550,110 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1570 (12 Dec), the fare dodger
+A diver with no ticket for the drowned line but a red fair ticket from the drowned fairground in their pack holds that up to the guard swordfish instead. It punches it and leaves them be for the rest of the dive, and they have OS_PitThought_FareDodger (+3). Once in a diver's life: after that the guard knows the face and is not having it twice. ErrorOnce 81237622.
+Files: Source/PitStation.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Defs Pending_FairStation.xml
+
+### Round 1569 (12 Dec), the coconut shy
+A coconut shy goes up on the drowned fairground's boardwalk each dive, near a carousel horse, beside the strongman's bell. By day a diver who comes to it has one go a dive, three balls, the better a shot the likelier to hit: every hit knocks off a barnacle coconut to take home (OS_PitBarnacleCoconut), and any hit wins a fair ticket and OS_PitThought_CoconutShy (+3, or +5 for three coconuts with three balls). A miss may go on and hit a barker cormorant instead, which stops its barking for a bit. Closed in winter with the rest of the fair. ErrorOnce 81237620-81237621.
+Files: Source/PitFair.cs, Source/PitMapMemory.cs, Defs Pending_FairStation.xml, PitArt_FairStation.py, Textures/OpenSeas/Cesspit/Features/CoconutShy.png, PitBarnacleCoconut.png
+
+### Round 1568 (12 Dec), signs the book while waiting
+A diner holding a numbered ticket who wanders over to the guest book while they wait writes a line in it, kind if the wait has been short, wry if longer, sour if they have been waiting a long while ("If you are reading this, I am still in the queue."). Once a sitting each, two such lines a day at most. ErrorOnce 81237610.
+Files: Source/SushiBar.cs (SignWhileWaiting), Source/GuestBook.cs (WaitLine)
+
+### Round 1567 (12 Dec), the shutters
+A bar that is switched off, or on its day off, is drawn with wooden shutters across its counter, battens, a hasp and padlock and a paper slip pinned on, instead of only the little closed board; the long bar has its own wider pair, and the pit's bar has bleached driftwood ones. Outside opening hours on an ordinary day the bar still shows only the closed board.
+Files: Source/SushiBar.cs (DrawClosed, ShutterMat), PitArt_SushiBar.py, Textures/OpenSeas/Cooking/Shutters.png, ShuttersLong.png, ShuttersPit.png
+
+### Round 1566 (12 Dec), a good night's sleep in the hotel
+A diver the chambermaid magpie has turned down who then sleeps on the hotel layer sleeps as if in a made bed: more rest than on the floor, and the do-not-disturb sign stays up as long as they sleep, so the cassowary leaves them be. When they wake, once a dive each, OS_PitThought_SleptLikeAGuest (+3). ErrorOnce 81237601.
+Files: Source/PitHotel.cs, Source/PitMapMemory.cs, Defs Pending_CinemaHotel.xml
+
+### Round 1565 (12 Dec), the cinema ticket stub
+When the usherette lanternfly shows a diver to a seat she tears their ticket and gives them back the stub, OS_PitCinemaTicket, ADMIT ONE. It pays for a go at the drowned toyshop's penny arcade, and at home a colonist can remember the pictures with it: a film's title pencilled on the back, and the plot comes back to them, a little recreation and OS_PitThought_CinemaTicket (+1), once a day, and the stub is kept. Also fixed: after THE END the late show no longer warns that the tarpon takes anyone out of their seat. ErrorOnce 81237600.
+Files: Source/PitCinema.cs, Source/PitToyshop.cs, Defs Pending_CinemaHotel.xml, PitArt_CinemaHotel.py, Textures/OpenSeas/Cesspit/PitCinemaTicket.png
+
+### Round 1564 (12 Dec), the blind maw feels for a diver
+The blind maw no longer hunts on sight: it turns only on a diver who is stirring the water, walking or fighting, and a lamp means nothing to it. A diver who holds still near a hunting maw that has not been hurt lately can make it lose them, and it drifts off; everyone who held still has OS_PitThought_StillForBlindMaw (+3). The first time on a layer it hunts, and the first time it loses someone, a message says how it hunts. ErrorOnce 81237591.
+Files: Source/PitBlindMaw.cs (new), Source/PitHunt.cs, Source/PitDarkCompany.cs, Defs Pending_VentsDark.xml
+
+### Round 1563 (12 Dec), the Pompeii worms know first
+The vents' breath used to come with no warning. Now, a little before it comes, every Pompeii worm on the brine vents pulls into its tube by day, and by night every ember goby on the crust slips off it, and a diver standing on the crust is warned in time to step off. If the worms and gobies are dead or gone, the breath comes with no warning, which is a reason to leave them be. ErrorOnce 81237590.
+Files: Source/PitVents.cs
+
+### Round 1562 (12 Dec), holding a pose
+An artistic diver who has stood stock still among the figures long enough to pass for one is holding a pose: the first time the curtain Tasmanian devil sees them like that in a dive, it stops, looks, sniffs at the card and goes by, and will not start after them while they keep still. Once they move the pose is broken and it will not be fooled by them again that dive. OS_PitThought_HeldAPose (+3) and a little artistic practice. ErrorOnce 81237581.
+Files: Source/PitWaxworks.cs, Source/PitMapMemory.cs, Defs Pending_WaxworksToyshop2.xml
+
+### Round 1561 (12 Dec), a spin of the top
+The spinning top phalaropes are shy and spin off from anyone who comes near, but a diver who stands still a little way off and watches one, once a dive each, is not run from: it spins out across the boards and round their feet three times, and its little whirlpool lifts something out of the cracks, a winding key (OS_PitWindingKey) or a penny for the arcade. A diver with a winding key who has already wound their toy this dive can wind one more at a shelf, so keys bring closing time nearer. OS_PitThought_SpinningTop (+2). ErrorOnce 81237580.
+Files: Source/PitToyshop.cs, Source/PitMapMemory.cs, Defs Pending_WaxworksToyshop2.xml, PitArt_WaxworksToyshop2.py, Textures/OpenSeas/Cesspit/PitWindingKey.png
+
+### Round 1560 (12 Dec), oldest first for the house
+The house eats its oldest food and leaves the fresh plates for the diners: the host's plate before service is still the plainest, but the one soonest to spoil among those, and at the family meal the staff go to the staff meals soonest to spoil first. ErrorOnce 81237571.
+Files: Source/SushiBar.cs (SpoilsIn, OldestFirst, HostPlate, FamilyMeal)
+
+### Round 1559 (12 Dec), a drink while they wait
+A late party put on the standby stool gets one drink each on the house while they wait, a bottle of sake or a cup of tea (tea for the teetotal), if the bar has some in reach, and they mind the stool only half as much. The bar counts the cups poured on the house. ErrorOnce 81237570.
+Files: Source/SushiBar.cs (StoolDrink)
+
+### Round 1558 (12 Dec), the night owls' last bottle
+When a night owl takes the last bottle of sake in the bar's reach, the host is told at once, out of sake for the late shift until more is brought, once each time it runs dry, and the bar says so while the late shift is on. It folds in the bar's own LAST POUR, so it is not told twice. ErrorOnce 81237560.
+Files: Source/SushiBar.cs
+
+### Round 1557 (12 Dec), minding the guest book
+A diner walking out who would have scrawled in the guest book thinks better of it if a host is at their post near the book, and the host learns a little about people from the look. While someone is minding it, the book says so.
+Files: Source/GuestBook.cs
+
+### Round 1556 (12 Dec), looking oneself in the eye
+A diver standing on the mirror floor has a button to look down into it (PitMirrorGaze). If they stand still on it for an hour they come to be looking themselves in the eye, and their worst memory goes: OS_PitThought_LookedInTheEye (+4), or "nothing in my own face" (+2) if there was none. Once a dive each; moving or being downed breaks the gaze, and standing still that long on the mirror floor at night is a risk of its own. ErrorOnce 81237551-81237553.
+Files: Source/PitMirror.cs, Source/CesspitDive.cs, Source/PitMapMemory.cs, Defs Pending_ChoirMirror.xml, PitArt_ChoirMirror.py, Textures/OpenSeas/Cesspit/PitMirrorGaze.png
+
+### Round 1555 (12 Dec), the chorister that has lost its note
+On most dives to the bone choir, the chorister furthest from the rest drifts off and stands silent: it has lost the note, and does not hum or come to the concerts. A diver who stays beside it humming for an hour gives it the note back: it swims home to the others, OS_PitThought_GaveNote (+6) for those beside it, two singing bones shaken loose at their feet, and for the rest of the dive the choir's hum is soothing to every diver who hears it. ErrorOnce 81237550.
+Files: Source/PitChoir.cs, Source/PitChorus.cs, Source/PitMapMemory.cs, Defs Pending_ChoirMirror.xml
+
+### Round 1554 (12 Dec), lights out for the sixgill
+At night on the twilight shelf, a lumenfish near a wild sixgill shark flashes once and puts its lights out until an hour after the shark has gone; while dark it gives no light and cannot be taken, and a sixgill already after one loses it and is left hungry where it is, near the divers. Colonists who see it know what it means: a warning, and OS_PitThought_LightsOut (-2). ErrorOnce 81237543.
+Files: Source/PitLightsOut.cs (new), Source/PitHunt.cs, Source/PitLiveLight.cs, Defs Pending_ForestShelf.xml
+
+### Round 1553 (12 Dec), caught in the glass
+The glass forest's spires had been marble since the layouts came in: its pillars were built from the wall rock, so the glass spires of round 1171 never grew and pit glass could not be mined at all. Now the pillars, standing or fallen, are glass again (PitPlan.spire), and the outer rim stays marble. And each visit three spires well apart have something caught in the glass, darker, glinting when anyone is near: mined, one gives a fish in glass (OS_PitGlassFish), a fossil, a bubble of old air to breathe, or a handful of old coins. ErrorOnce 81237540-81237542.
+Files: Source/PitCaughtGlass.cs (new), Source/PitLayouts.cs, Source/CesspitDive.cs, Source/PitHunt.cs, Defs Cesspit.xml (layer 2 genstep), Pending_ForestShelf.xml, PitArt_ForestShelf.py, Textures/OpenSeas/Cesspit/PitGlassFish.png
+
+### Round 1552 (12 Dec), the velvet rays lie under the silt
+On the drowned garden by day the velvet rays settle under a skin of silt, and lift off like a blanket when anyone steps on one by accident. A colonist can go and stroke one (a button): with the nap it settles deeper (OS_PitThought_VelvetRayStroked, +4), against it, it lifts off (+1). Where a settled ray lay there is sometimes something left, a velvet ray's purse (OS_PitVelvetRayPurse), sea glass, a tide shell or a sea pearl. ErrorOnce 81237532-81237533.
+Files: Source/PitVelvetRay.cs (new), Source/PitHunt.cs, Source/CesspitDive.cs, Defs Pending_ShallowsGarden.xml, PitArt_ShallowsGarden.py, Textures/OpenSeas/Cesspit/PitVelvetRayPurse.png
+
+### Round 1551 (12 Dec), paddling in the crystal shallows
+The shallows had plenty to watch from the sand and no reason to go in. Now, on a warm dry day, colonists may go paddling for recreation, wading out a little way and standing there looking about (OS_PitPaddleJoy). The glass minnows stop being shy of a paddler who keeps still and come to nibble their toes (OS_PitThought_MinnowNibble, +3); now and then they tread on a basking sunsucker, which lifts off in a cloud of sand (+2); and sometimes their toes find something, sea glass, a tide shell or, rarely, a sea pearl. ErrorOnce 81237530.
+Files: Source/PitPaddle.cs (new), Source/PitWays.cs, Defs Pending_ShallowsGarden.xml
+
+### Round 1550 (12 Dec), a drowned ice cream at home
+A drowned ice cream from the parlour, eaten anywhere but the pit, has not melted in all the time since: OS_PitThought_ConeAtHome (+2, or +4 on a hot day), and the first one names a flavour the colony has tasted and what it tastes of. ErrorOnce 81237521.
+Files: Source/PitParlour.cs, Defs Cesspit.xml (OS_PitIceCream), Pending_RinkParlour.xml
+
+### Round 1549 (12 Dec), the speed-skating badge pinned on
+The enamel badge won off a roller stoat can be pinned on at home (CompUseEffect_PitSpeedBadge), and the colonist wears it for good, a touch quicker on their feet (OS_PitSpeedBadgePinned), with OS_PitThought_SpeedBadgePinned (+1) while they do. One each: two would look like boasting. ErrorOnce 81237520.
+Files: Source/PitRink.cs, Defs Cesspit.xml (OS_PitSpeedBadge), Pending_RinkParlour.xml
+
+### Round 1548 (12 Dec), admit one
+A diver with no silver can pay at the drowned toyshop's penny arcade with a ticket, one at a time, silver always first: a fair ticket from the drowned fairground, a lost property ticket stub or a platform ticket from the drowned station, at the fortune machine or the claw machine. A ticket admits one, so the brass octopus never deals an ominous fortune for one.
+Files: Source/PitToyshop.cs
+
+### Round 1547 (12 Dec), a candle to carry
+The wick candlefish are day life and slip away at dusk, just when the curtain Tasmanian devil comes out, so keeping near one did nothing after dark. Now, by day, a diver who comes close to a wick candlefish, once a dive each, cups their hands and it lets itself be lifted, and it keeps by their shoulder for the rest of the dive, day and night, so the curtain devil will not start on them all night. OS_PitThought_CandleCarried (+2); the curtain devil's warning says so. ErrorOnce 81237510.
+Files: Source/PitWaxworks.cs, Source/PitMapMemory.cs, Defs Pending_WaxworksToyshop.xml
+
+### Round 1546 (12 Dec), sheet music hummed at home
+A page of drowned sheet music set down at home is read now and then: a colonist awake beside it hums one of the tunes the colony has heard off the page, once a day each, a little recreation and OS_PitThought_HummedTune (+1), and if the little bandstand from the park's finale is in the same room it plays along (+2). ErrorOnce 81237501.
+Files: Source/PitBandstand.cs, Defs Cesspit.xml (OS_PitSheetMusic), Pending_TailorBandstand.xml
+
+### Round 1545 (12 Dec), the needle hornet pushed home
+When a hunting needle hornet comes close to a diver it already will not go for because of a thimble, the diver puts the thimble to it and pushes it into the floorboards up to its eye: its hunt ends and it is stunned a while, once a dive each hornet, so a diver with a thimble can now look after one without. OS_PitThought_PushedNeedle (+3). Also fixed: a diver measured by a tape-measure bird after their fitting was told the fitting would be made to measure; now the chalk is only for the record. ErrorOnce 81237500.
+Files: Source/PitTailor.cs, Source/PitMapMemory.cs, Defs Pending_TailorBandstand.xml
 
 ### Round 1544 (12 Dec), the loft closes
 The drowned pigeon loft was the one finished stratum whose hunter kept on after its finale. Now, once every bird in the race book is home (PitLog.loftDone), PitLoft.Closed stops the peregrine marten hunting there, like every other finished layer, and the finale letter says so.
