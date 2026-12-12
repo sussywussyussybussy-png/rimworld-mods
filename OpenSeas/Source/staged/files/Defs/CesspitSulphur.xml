@@ -26,4 +26,24 @@
     <pathCost>25</pathCost>
     <fillPercent>0.35</fillPercent>
   </ThingDef>
+  <!-- Round 207: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurBasketsLit</defName>
+    <label>sulphur baskets, a lamp on the pole</label>
+    <description>The miners' baskets at night, a lamp hung from the middle of the carrying pole between them so that whoever comes for them can see the slabs. Up the slope the springs burn blue where the gas has caught, but that is no use for seeing by. Taken apart: the wicker, the pole, and the sulphur, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurBasketsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

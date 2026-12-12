@@ -320,6 +320,7 @@ namespace OpenSeas
             { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
             { "GlassFloatsLit", new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // and its night twin
             { "AmberBasket",    new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 174: the amber trench
+            { "AmberBasketLit", new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 207: its night twin
             { "SieveCradle",    new[] { Y("WoodLog", 4, 7), Y("Steel", 1, 2), Y("Jade", 1, 3) } },
             { "TallyStone",     new[] { Y("BlocksSlate", 10, 18) } },                       // round 175: the aurora shelf
             { "LightJars",      new[] { Y("OS_PitGlass", 2, 4) } },
@@ -328,9 +329,11 @@ namespace OpenSeas
             { "VolcanicBomb",   new[] { Y("BlocksSlate", 6, 10), Y("OS_PitGlass", 1, 3) } },    // round 177: the lava gardens
             { "CrackPot",       new[] { Y("Steel", 3, 5), Y("EggChickenUnfertilized", 4, 8) } },
             { "PitchBarrels",   new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 178: the tar pits
+            { "PitchBarrelsLit", new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 207: its night twin
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
+            { "SulphurBasketsLit", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },     // round 207: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain
@@ -348,6 +351,7 @@ namespace OpenSeas
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
+            { "InkPotsLit",     new[] { Y("OS_SquidInk", 3, 6) } },                             // round 207: its night twin
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },

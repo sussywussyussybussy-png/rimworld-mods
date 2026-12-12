@@ -24,4 +24,22 @@
     <fillPercent>0.4</fillPercent>
     <size>(2,1)</size>
   </ThingDef>
+  <!-- Round 207: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AmberBasketLit</defName>
+    <label>basket of raw amber, a lantern on the pick</label>
+    <description>The pickers' basket at night, with their lantern hung on the head of the pick. The light goes into the top of the heap and the amber gives it back warm, honey and cherry, and the gnat in the best piece throws a shadow the size of a moth on the cave wall. Taken apart: the amber, which works like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AmberBasketLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,180,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

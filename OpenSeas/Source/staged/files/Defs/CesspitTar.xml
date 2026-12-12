@@ -24,4 +24,22 @@
     <fillPercent>0.3</fillPercent>
     <size>(2,1)</size>
   </ThingDef>
+  <!-- Round 207: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchBarrelsLit</defName>
+    <label>pitch barrels, a lantern on the lid</label>
+    <description>The skimmers' barrels at night, with a lantern stood on the lid of the full one, a good arm's length from the open pitch. The black in the near barrel shines in it like a well. Taken apart: the staves, and the pitch, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchBarrelsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -27,4 +27,24 @@
     <pathCost>20</pathCost>
     <fillPercent>0.25</fillPercent>
   </ThingDef>
+  <!-- Round 207: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InkPotsLit</defName>
+    <label>ink pots, a candle on them</label>
+    <description>The ink-catcher's pots at night, a stub of candle stood on the lid of the last one, burnt low. The catcher works the holes after dark, when the arms come up further and startle easier. The ink in the ladle is wet again. Taken apart: the full pots.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InkPotsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
