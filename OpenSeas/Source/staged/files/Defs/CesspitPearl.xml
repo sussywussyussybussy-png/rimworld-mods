@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 187 of the perfect cesspit: the pearl farmers' gear at the pearl beds (PitPlacesH.cs, PearlLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShuckingBench</defName>
+    <label>shucking bench</label>
+    <description>A low plank bench beside a bed that has been worked, where the farmers sat to open what they brought up. An opening knife is stuck upright in the plank, the opened shells are heaped at one end, and at the other stands a wooden bowl of seed pearls, the little ones too small to bother selling one at a time. A rag lies where it was dropped. Taken apart: the planks, the knife, and what is in the bowl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShuckingBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeedTrays</defName>
+    <label>seed trays</label>
+    <description>A rack of three slatted wooden trays standing beside a bed, netting stretched over each, and on every tray a row of young clams no bigger than a thumbnail, growing on until they are big enough to be set out in the bed. The farmers who left them meant to be back before the clams outgrew the trays. Taken apart: the frame and the netting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeedTrays</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+</Defs>

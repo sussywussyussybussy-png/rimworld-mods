@@ -271,6 +271,7 @@ namespace OpenSeas
             ThingDef clam = F("Clam"), heap = F("ShellHeap");
             p.Disc(p.MidV, 14f, delegate(IntVec3 c) { p.Floor(c, p.main); });
             List<CellRect> beds = new List<CellRect>();
+            List<bool> workedBeds = new List<bool>();
             for (int t = 0; t < 300 && beds.Count < 10; t++)
             {
                 bool along = Rand.Bool;
@@ -284,6 +285,7 @@ namespace OpenSeas
                 foreach (IntVec3 c in r.ExpandedBy(2)) if (p.In(c)) p.Floor(c, p.lo);         // the lane round it, of glassy sand
                 foreach (IntVec3 c in r) p.Floor(c, p.main);                                     // the bed, raked pale
                 bool worked = beds.Count % 4 == 0;                                               // one bed in four opened already
+                workedBeds.Add(worked);
                 if (along)
                     for (int z = r.minZ + 2; z <= r.maxZ - 2; z += 4)
                     {
@@ -303,6 +305,28 @@ namespace OpenSeas
             for (int k = 0; k < 6; k++) { Vector3 at = PlaceSpot(p, 14, 20f); p.Disc(at, Rand.Range(1f, 2.2f), delegate(IntVec3 c) { p.Rock(c); }); }
             Unshut(p);
             p.Rim(4f);
+            // (round 187) the farmers' gear: a shucking bench beside each bed that has been worked, and racks of seed trays
+            // standing beside some of the others, just outside their lanes
+            ThingDef bench = F("ShuckingBench"), trays = F("SeedTrays");
+            for (int b = 0; b < beds.Count; b++)
+            {
+                CellRect r = beds[b];
+                if (workedBeds[b])
+                {
+                    IntVec3[] at = { new IntVec3(r.CenterCell.x, 0, r.minZ - 5), new IntVec3(r.CenterCell.x, 0, r.maxZ + 5), new IntVec3(r.minX - 5, 0, r.CenterCell.z), new IntVec3(r.maxX + 5, 0, r.CenterCell.z) };
+                    foreach (IntVec3 c in at) if (G_Room(p, bench, c, 1) && G_Joined(p, c, 60)) { PutBig(p, bench, c); break; }
+                }
+                else if (Chance(0.6f))
+                {
+                    int n = Rand.RangeInclusive(1, 2);
+                    for (int t = 0; t < 10 && n > 0; t++)
+                    {
+                        IntVec3 c = Chance(0.5f) ? new IntVec3(Rand.Range(r.minX, r.maxX + 1), 0, Chance(0.5f) ? r.minZ - 5 : r.maxZ + 5)
+                                                 : new IntVec3(Chance(0.5f) ? r.minX - 5 : r.maxX + 5, 0, Rand.Range(r.minZ, r.maxZ + 1));
+                        if (G_Room(p, trays, c, 1) && G_Joined(p, c, 60)) { Put(p, trays, c.x, c.z); n--; }
+                    }
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the mirror floor

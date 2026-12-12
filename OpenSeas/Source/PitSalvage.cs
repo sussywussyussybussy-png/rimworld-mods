@@ -346,6 +346,8 @@ namespace OpenSeas
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
+            { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
+            { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them
