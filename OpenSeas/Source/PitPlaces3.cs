@@ -64,7 +64,7 @@ namespace OpenSeas
             // the outside toilets: a row of cubicles, their doors to the yard
             CellRect loos = Span(site.maxX - 12, site.minZ + 6, site.maxX - 4, Mathf.Min(site.minZ + 36, z0 - 4));
             Walls(p, loos, p.main);
-            for (int z = loos.minZ + 4; z < loos.maxZ; z += 4) { HWall(p, loos.minX + 3, loos.maxX, z); Gap(p, new IntVec3(loos.minX + 3, 0, z - 2), false, 1); }
+            for (int z = loos.minZ + 4; z <= loos.maxZ - 4; z += 4) { HWall(p, loos.minX + 3, loos.maxX, z); Gap(p, new IntVec3(loos.minX + 3, 0, z - 2), false, 1); }   // (round 63) the top cubicle at least 3 deep, with its door
             VWall(p, loos.minX + 3, loos.minZ, loos.maxZ);
             for (int z = loos.minZ + 2; z < loos.maxZ; z += 4) { Gap(p, new IntVec3(loos.minX + 3, 0, z), false, 1); Put(p, F("Sink"), loos.maxX - 1, z); }
             Gap(p, new IntVec3(loos.minX, 0, loos.CenterCell.z), false, 3);
@@ -164,10 +164,10 @@ namespace OpenSeas
                 Gap(p, new IntVec3(cx, 0, sc), true, 5);
                 int room = 13;
                 bool first = true;
-                for (int rz = sc; rz + room <= z1; rz += room)
+                for (int rz = sc; z1 - rz >= 8; rz += room)
                 {
                     int top = Mathf.Min(rz + room, z1);
-                    if (top - rz < 8) break;
+                    if (z1 - top < 8) top = z1;                          // (round 63) the last room takes what is left, so none is shut
                     HWall(p, a, cx - 3, top); HWall(p, cx + 3, e, top);
                     CellRect west = Span(a, rz, cx - 3, top), east = Span(cx + 3, rz, e, top);
                     Gap(p, new IntVec3(cx - 3, 0, rz + 3), false, 1); Gap(p, new IntVec3(cx + 3, 0, rz + 3), false, 1);

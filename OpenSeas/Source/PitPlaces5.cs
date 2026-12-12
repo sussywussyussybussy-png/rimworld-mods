@@ -122,6 +122,7 @@ namespace OpenSeas
             {
                 CellRect sup = Span(S0, mz - 20, S1, mz + 20);
                 Walls(p, sup, parquet);
+                Gap(p, new IntVec3(B.maxX, 0, mz), false, 3);                     // (round 63) the double doors again: its walls shut them
                 ThingDef st = F("SupperTable");
                 for (int x = sup.minX + 5; x <= sup.maxX - 4; x += 7)
                     for (int z = sup.minZ + 4; z <= sup.maxZ - 4; z++)
