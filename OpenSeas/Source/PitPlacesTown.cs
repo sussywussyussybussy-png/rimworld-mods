@@ -33,12 +33,12 @@ namespace OpenSeas
                 if (!T_Kept(keep, new IntVec3(x, 0, zN))) Put(p, F("IronLamppost"), x, zN);
                 if (!T_Kept(keep, new IntVec3(x + 6, 0, zS))) Put(p, F("IronLamppost"), x + 6, zS);
             }
-            // (round 111) the street's furniture along the kerbs: a pillar box now and then, the hydrants, a bench to wait on,
+            // (round 111) the street's furniture along the kerbs: a pillar box now and then, a bus shelter, the hydrants, a bench,
             // each on the outer row of the pavement so the inner row stays clear to walk
             for (int x = x0 + 9; x <= x1 - 4; x += 12)
             {
                 int k = (x - x0) / 12;
-                string what = k % 5 == 1 ? "PillarBox" : k % 3 == 0 ? "Hydrant" : k % 4 == 2 ? "Bench" : null;
+                string what = k % 5 == 1 ? "PillarBox" : k % 7 == 5 ? "BusShelter" : k % 3 == 0 ? "Hydrant" : k % 4 == 2 ? "Bench" : null;   // (round 126) the bus stop
                 if (what == null) continue;
                 int z = k % 2 == 0 ? zN : zS;
                 if (!T_Kept(keep, new IntVec3(x, 0, z))) Most(p, F(what), x, z, 0.85f);
