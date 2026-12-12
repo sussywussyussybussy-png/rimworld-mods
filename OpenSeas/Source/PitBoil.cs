@@ -6,6 +6,7 @@
 // per map, not saved. ErrorOnce 81224408. Not tested in the game. C# 5.
 // round 1484: on the evening before a sea-fire night the dusk boil lasts two hours, on into the dark, and froths
 // blue light there instead of silver (PitSeaFire.Glow).
+// round 1608: by day the gulls come down on it, wheel over it and dive into it (PitGulls.cs).
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -27,6 +28,13 @@ namespace OpenSeas
         {
             int u;
             return map != null && until.TryGetValue(map.uniqueID, out u) && Find.TickManager.TicksGame < u;
+        }
+
+        // where the shoal is boiling now, or Invalid (round 1608: the gulls come to it, PitGulls.cs)
+        public static IntVec3 Where(Map map)
+        {
+            IntVec3 c;
+            return Boiling(map) && at.TryGetValue(map.uniqueID, out c) ? c : IntVec3.Invalid;
         }
 
         public static void Tick(Map map)
