@@ -291,6 +291,7 @@ namespace OpenSeas
         public List<int> stillTold = new List<int>();                           // divers told they pass for a figure, this dive
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
         public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin cranes back up, this dive
+        public List<int> splitBy = new List<int>();                             // round 1536: divers who have made the seven-ten split between two tenpin cranes, this dive
         public List<int> shownTheWay = new List<int>();                         // round 988: divers a starch mountain goat has shown back to a ward bed, this dive
         public bool linenSeen;                                                  // round 987: the linen chalicothere has made up every bed, this dive
         public List<int> dripUsed = new List<int>();                            // round 986: drip mosquitoes that have put a hunter under, this dive
@@ -420,6 +421,7 @@ namespace OpenSeas
         public Dictionary<int, int> towedAt = new Dictionary<int, int>();       // round 1014: tow-truck leopard -> the tick it last towed (or tried to tow) a diver
         public bool floatedUp;                                                  // round 1013: an inner-tube moose has floated a downed diver up, this dive
         public List<int> tightenedBy = new List<int>();                         // round 1012: divers a spanner kea has tightened up, this dive
+        public List<int> loosenedBy = new List<int>();                          // round 1537: spanner keas that have loosened a wheel on a tow-truck leopard, this dive
         public Dictionary<int, int> skidAt = new Dictionary<int, int>();        // round 1011: hunter -> the tick it last skidded on a sump oilbird's trail
         public bool oilSkid;                                                    // round 1011: a hunter has skidded on the oil this dive
         public Dictionary<int, int> pumpNear = new Dictionary<int, int>();      // round 1010: diver -> looks at a petrol pump
@@ -1368,6 +1370,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref floatedUp, "osFloatedUp", false);
             Scribe_Collections.Look(ref tightenedBy, "osTightenedBy", LookMode.Value);
             if (tightenedBy == null) tightenedBy = new List<int>();
+            Scribe_Collections.Look(ref loosenedBy, "osLoosenedBy", LookMode.Value);
+            if (loosenedBy == null) loosenedBy = new List<int>();
             Scribe_Collections.Look(ref skidAt, "osSkidAt", LookMode.Value, LookMode.Value);
             if (skidAt == null) skidAt = new Dictionary<int, int>();
             Scribe_Values.Look(ref oilSkid, "osOilSkid", false);
@@ -1416,6 +1420,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref offDutyDone, "osOffDutyDone", false);
             Scribe_Collections.Look(ref pinsSet, "osPinsSet", LookMode.Value);
             if (pinsSet == null) pinsSet = new List<int>();
+            Scribe_Collections.Look(ref splitBy, "osSplitBy", LookMode.Value);
+            if (splitBy == null) splitBy = new List<int>();
             Scribe_Collections.Look(ref pawnNear, "osPawnNear", LookMode.Value, LookMode.Value);
             if (pawnNear == null) pawnNear = new Dictionary<int, int>();
             Scribe_Values.Look(ref pawnBellRung, "osPawnBellRung", false);

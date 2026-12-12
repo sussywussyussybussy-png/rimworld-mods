@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The drowned bowling alley: the seven-ten split (round 1536). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SevenTen</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>made the seven-ten split</label>
+        <description>Two tenpin cranes stood at the far corners of the lane like the seven and the ten, and I went between them and touched neither, and the scoreboard chalked a spare. Nobody makes that one. I did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- The drowned motor garage: a loose wheel (round 1537). -->
+  <HediffDef>
+    <defName>OS_PitLooseWheel</defName>
+    <label>a wheel loose</label>
+    <description>A spanner kea in the drowned motor garage got in under this one and gave something a few turns the wrong way. It drags on one side now and turns slowly, like a tow truck with a wheel loose, until the nut works tight again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.75, 0.8)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>
