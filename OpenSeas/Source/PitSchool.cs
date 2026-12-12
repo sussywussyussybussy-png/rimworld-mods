@@ -54,6 +54,11 @@
 //    +3 elsewhere), the diver gets the leavers' book (OS_PitLeaversBook, Building_PitLeaversBook: every day at HomeTime,
 //    everyone in its room has "home time" +2 and HomeXp Intellectual; ErrorOnce 81224164), and from then on the school
 //    is on holiday: nothing hunts on its layer ever again (PitSchool.Holiday, a map-wide hush in PitHunt).
+//  - THE TRUANT (round 1489). When the register is called, one name is never answered: the truant clownfish's, marked
+//    absent (mem.truantAbsent). It only comes in at night. The first diver who comes within TruantReach of a truant
+//    clownfish later that dive has found it (mem.truantFound, once a dive): it is marked "present, late", the colony has
+//    a gold star for it (PitLog.goldStars, which can bring the school report home), and the finder has "found the
+//    truant" (OS_PitThought_FoundTheTruant, +3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -167,6 +172,7 @@ namespace OpenSeas
         public const float PlayXp = 400f;
         public const string TruantDef = "Fish_Pit_TruantSquid";
         public const string BookDef = "OS_PitLeaversBook";
+        public const float TruantReach = 2.5f;
 
         // The parts in the drowned school's play, "The Sea Comes In", handed out from a cardboard box.
         public static readonly string[] Parts =
@@ -214,6 +220,7 @@ namespace OpenSeas
             SportsDay(map, mem);
             SchoolPlay(map, mem);
             Register(map, mem);
+            Truant(map, mem);
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -283,7 +290,36 @@ namespace OpenSeas
             for (int i = 0; i < divers.Count; i++) names += (i == 0 ? "" : i == divers.Count - 1 ? " and " : ", ") + divers[i].LabelShort;
             string them = "";
             for (int i = 0; i < answered.Count; i++) them += (i == 0 ? "" : i == answered.Count - 1 ? " and " : ", ") + answered[i];
-            Messages.Message("Nine o'clock, and a voice through the drowned school is calling the register, name by name, and " + names + " answered \"present\"." + (answered.Count > 0 ? " Then it called " + them + ", who are dead; and each time, from somewhere in the school, a pencil fish answered \"present\" for them." : ""), new LookTargets(divers[0]), MessageTypeDefOf.NeutralEvent, false);
+            mem.truantAbsent = true;
+            Messages.Message("Nine o'clock, and a voice through the drowned school is calling the register, name by name, and " + names + " answered \"present\"." + (answered.Count > 0 ? " Then it called " + them + ", who are dead; and each time, from somewhere in the school, a pencil fish answered \"present\" for them." : "") + " One name nobody answered to, though it was called twice. The voice sighed, and a pen scratched: the truant clownfish, absent again.", new LookTargets(divers[0]), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the truant (round 1489)
+        static void Truant(Map map, PitMapMemory mem)
+        {
+            if (!mem.truantAbsent || mem.truantFound) return;
+            List<Pawn> clowns = PitLido.Alive(map, TruantDef);
+            if (clowns.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn c = null;
+                for (int i = 0; i < clowns.Count; i++) if (clowns[i].Position.InHorDistOf(p.Position, TruantReach)) { c = clowns[i]; break; }
+                if (c == null) continue;
+                mem.truantFound = true;
+                if (c.InMentalState && c.MentalState != null) c.MentalState.RecoverFromState();
+                PitLog log = PitLog.Get;
+                if (log != null)
+                {
+                    log.goldStars++;
+                    if (!log.schoolReport && log.goldStars >= ReportStars) GiveReport(p, map, log);
+                }
+                PitThoughts.Give(p, "OS_PitThought_FoundTheTruant");
+                MoteMaker.ThrowText(c.DrawPos, map, "*present, late*", 4f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*a gold star*", 3f);
+                Messages.Message(p.LabelShort + " has found the truant clownfish, at the back of an empty classroom with its chin on the windowsill, looking out at the dark water as if it were a playground. It came along quietly enough. Somewhere a pen scratched in the register: present, late. A gold star for " + p.LabelShort + ", for attendance. (" + (log != null ? log.goldStars : 0) + " gold stars for the colony.)", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // ---------------------------------------------------------------- detention (round 791)

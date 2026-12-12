@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1489: the truant clownfish found, after it missed the register (PitSchool.Truant) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FoundTheTruant</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found the truant</label>
+        <description>The clownfish that never comes to lessons was at the back of an empty classroom, looking out of the window, and I brought it in. Present, late. I was always the one who got found, when I was small.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
