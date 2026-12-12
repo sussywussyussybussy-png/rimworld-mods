@@ -854,6 +854,15 @@
 // lean ones), and the count starts again, so fish put in later get their own week. A day missed starts the
 // count again. The bar's text shows the count.
 //
+// THIN FISH (round 1661; starveRun, thinned, thinCheckDay; ThinFish in BarTick beside FeedTanks). The other way
+// about. Once a day the bar looks back at yesterday: if its tank was by it and went unfed, a day is added to the
+// starving count, and a fed day (or no tank) sets it back to nothing. On the seventh day running the fish in the
+// tanks by it have gone thin: every stack there above an ordinary specimen and short of legendary comes out one
+// grade poorer, its look kept if the lower grade can have it and plain otherwise, and a fattened fish loses the
+// fat (so a week of feeding can put it back). A message names how many. It happens once to a starving: the tank
+// must be fed again before it can happen another time. The bar's text warns of it while the tank is listless.
+// ErrorOnce 81238080.
+//
 // FEEDING AS A SHOW (feedHour, showSaw; in FeedTanks, Finished, a button on the bar; OS_WatchedFeeding,
 // OS_ThrewTheFood). A button on a bar with a tank sets the feeding hour (or none, which is how it was: the tank
 // is fed as soon as the bar is open). With an hour set the host waits for it, so the tank is fed with diners
@@ -3742,6 +3751,9 @@ namespace OpenSeas
         public int feedRush = -1;                           // THE TANK AT FEEDING TIME: the tick the rush ends (not saved)
         public const int RushTicks = 300;
         public int fedRun;                                  // FAT FISH: days running the tank has been fed
+        public int starveRun, thinCheckDay = -1;            // THIN FISH (round 1661): days running the tank went unfed, and the day last looked at
+        public bool thinned;                                // and the fish have thinned this starving already
+        public const int ThinDays = 7;
         public int feedHour = -1;                           // FEEDING AS A SHOW: the hour the tank is fed at (-1: as soon as open)
         List<int> showSaw = new List<int>();                // the diners who watched today's feeding (not saved)
         public bool TankFed { get { return tankFedDay >= 0 && tankFedDay == GenDate.DaysPassed; } }
@@ -4157,6 +4169,7 @@ namespace OpenSeas
             feedRush = Find.TickManager.TicksGame + RushTicks;
             fedRun = tankFedDay == today - 1 ? fedRun + 1 : 1;
             tankFedDay = today;
+            thinned = false;                                // THIN FISH: fed again, so a later starving counts afresh
             if (fedRun >= 7)
             {
                 fedRun = 0;
@@ -4198,6 +4211,55 @@ namespace OpenSeas
                 }
             }
             if (n > 0) Messages.Message("A week of feeding has fattened the fish in the tank by " + Label + ": " + n + " of them are a grade finer for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THIN FISH (round 1661): a week of the tank going unfed takes a grade off every fish in the tanks by the bar.
+        void ThinFish()
+        {
+            if (!Spawned) return;
+            int today = GenDate.DaysPassed;
+            if (thinCheckDay == today) return;
+            thinCheckDay = today;
+            if (!BarProgress.TankNear(this) || tankFedDay < 0 || tankFedDay >= today - 1) { starveRun = 0; return; }
+            starveRun++;
+            if (starveRun < ThinDays || thinned) return;
+            thinned = true;
+            int n = 0;
+            Thing first = null;
+            List<ThingDef> tds = BarProgress.TankDefs();
+            for (int d = 0; d < tds.Count; d++)
+            {
+                List<Thing> tanks = Map.listerThings.ThingsOfDef(tds[d]);
+                for (int i = 0; i < tanks.Count; i++)
+                {
+                    Thing tank = tanks[i];
+                    if (tank == null || !tank.Spawned || !tank.Position.InHorDistOf(Position, BarProgress.DecorRadius)) continue;
+                    bool any = false;
+                    foreach (IntVec3 c in tank.OccupiedRect())
+                    {
+                        List<Thing> here = c.GetThingList(Map);
+                        for (int k = 0; k < here.Count; k++)
+                        {
+                            Thing t = here[k];
+                            CompFishGrade g = t == null ? null : t.TryGetComp<CompFishGrade>();
+                            if (g == null) continue;
+                            int was = FishGrade.Clamp(g.grade);
+                            if (was <= FishGrade.Ordinary || was >= FishGrade.Legendary) continue;
+                            g.grade = was - 1;
+                            g.look = FishGrade.FitLook(g.grade, g.look);
+                            g.fattened = false;
+                            n += t.stackCount;
+                            any = true;
+                        }
+                    }
+                    if (any)
+                    {
+                        if (first == null) first = tank;
+                        MoteMaker.ThrowText(tank.DrawPos, Map, "Thin fish", new Color(0.8f, 0.85f, 0.9f), 3.5f);
+                    }
+                }
+            }
+            if (n > 0) Messages.Message("A week without feeding has thinned the fish in the tank by " + Label + ": " + n + (n == 1 ? " of them is" : " of them are") + " a grade poorer for it. Fish trimmings in the stock ring and a host would have kept them.", new LookTargets(first != null ? first : (Thing)this), MessageTypeDefOf.NegativeEvent, false);
         }
 
         // FEEDING AS A SHOW: those seated watch, and a visiting child throws the food in.
@@ -5865,6 +5927,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref tankFedDay, "tankFedDay", -1);
             Scribe_Values.Look(ref feedHour, "feedHour", -1);
             Scribe_Values.Look(ref fedRun, "fedRun");
+            Scribe_Values.Look(ref starveRun, "starveRun");          // THIN FISH (round 1661)
+            Scribe_Values.Look(ref thinCheckDay, "thinCheckDay", -1);
+            Scribe_Values.Look(ref thinned, "thinned");
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref cakeSlices, "cakeSlices");
             Scribe_Values.Look(ref slicesKept, "slicesKept");      // CAKE FOR THE DISHWASHER
@@ -9606,6 +9671,8 @@ namespace OpenSeas
             else if (doorNotes > 0 && missDay != GenLocalDate.DayOfYear(Map)) { doorNotes = 0; noteHopes.Clear(); noteHours.Clear(); noteBy.Clear(); notesRead = false; }
             try { FeedTanks(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] feeding the tank: " + e, 81223508); }
+            try { ThinFish(); }         // THIN FISH (round 1661)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the tank's fish going thin: " + e, 81238080); }
             try { WaterHerbs(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] watering the herbs: " + e, 81223520); }
             try { InvalidBowl(); }      // INVALID'S BOWL
@@ -15325,7 +15392,7 @@ if (BarProgress.FishOfDay != null)
             if (following != null && following.Count > 0) sb.AppendLine("Its own following: " + following.Count + (following.Count == 1 ? " diner" : " diners") + " who come here by choice" + (Eldest != null ? " (" + Eldest.LabelShort + " the longest)" : ""));
             if (TalkDish != null) sb.AppendLine("Talked about in town: the " + talkDef.label + ". Somebody will come for it.");
             if (tankFedDay >= 0 && Spawned && BarProgress.TankNear(this))
-                sb.AppendLine(TankFed ? "The tank has been fed today (" + fedRun + " of 7 days running towards fat fish)." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless. It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
+                sb.AppendLine(TankFed ? "The tank has been fed today (" + fedRun + " of 7 days running towards fat fish)." : TankStarved ? "The tank has not been fed for " + (GenDate.DaysPassed - tankFedDay) + " days: the fish are listless" + (thinned ? " and have gone thin" : ", and a week of it will thin them a grade") + ". It needs " + FeedScraps + " fish trimmings in the stock ring and a host."
                     : "The tank has not been fed today (" + FeedScraps + " fish trimmings from the stock ring, by the host, " + (feedHour >= 0 ? "at " + feedHour + "h, as a show for those seated)." : "when the bar is open)."));
             if (Sister != null) sb.AppendLine("Sister bar: " + Sister.Label + " (a full queue is sent over; followers are left be).");
             for (int i = 0; i < spoken.Count && i < spokenBy.Count; i++)
