@@ -195,6 +195,12 @@
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(170,240,170,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <!-- Round 50: the planet walk down the approach to the planetarium (art_planets.py) -->
   <ThingDef ParentName="OS_PitFeatureBase">

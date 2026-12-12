@@ -282,6 +282,12 @@
     </graphicData>
     <fillPercent>0.9</fillPercent>
     <size>(2,9)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(255,190,120,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_PaddleGear</defName>
