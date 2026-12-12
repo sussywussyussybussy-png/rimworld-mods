@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A PIE FIT FOR A KING (PitLamprey.cs, round 1629): a pitch lamprey baked into a lamprey pie -->
+  <ThingDef ParentName="MealBase">
+    <defName>OS_PitLampreyPie</defName>
+    <label>lamprey pie</label>
+    <description>A tall raised pie with a pitch lamprey coiled inside in its own dark gravy, the way they were once baked for kings. It is very rich. One king is said to have died of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLampreyPie</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>900</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="OpenSeas.IngestionOutcomeDoer_PitLampreyPie" />
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_PitCook_LampreyPie</defName>
+    <label>bake lamprey pie</label>
+    <description>Bake a pitch lamprey into a raised pie with vegetables, as for a king.</description>
+    <jobString>Baking lamprey pie.</jobString>
+    <workAmount>900</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <workSkill>Cooking</workSkill>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_PitchLamprey</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_PitchLamprey</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLampreyPie>1</OS_PitLampreyPie>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LampreyPie</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a pie fit for a king</label>
+        <description>I had lamprey pie, the dish they used to send to kings. It was dark and rich and for a while I felt like one.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
