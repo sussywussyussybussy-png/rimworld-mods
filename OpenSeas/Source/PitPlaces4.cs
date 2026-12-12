@@ -91,6 +91,39 @@ namespace OpenSeas
                 CellRect inner = f.ContractedBy(3);
                 if (inner.Width < 4 || inner.Height < 4) continue;
                 int kind = Rand.Range(0, 5);
+                if (kind == 4 && Chance(0.35f))                                          // (round 116) the farmhouse, its yard round it
+                {
+                    CellRect house = new CellRect(inner.CenterCell.x - 6, inner.CenterCell.z - 4, 13, 9);
+                    CellRect roomH = inner.ContractedBy(1);
+                    bool fitsH = house.minX >= roomH.minX && house.maxX <= roomH.maxX && house.minZ >= roomH.minZ && house.maxZ <= roomH.maxZ;
+                    if (fitsH) foreach (IntVec3 c in house.ExpandedBy(2)) if (!R3_Ok(p, m, c)) { fitsH = false; break; }
+                    if (fitsH)
+                    {
+                        foreach (IntVec3 c in house.ExpandedBy(2)) p.Floor(c, p.hi);                // the trodden yard
+                        Walls(p, house, p.main);
+                        int part = house.minX + 6;
+                        for (int z = house.minZ + 1; z < house.maxZ; z++) p.Wall(new IntVec3(part, 0, z));
+                        IntVec3 inner2 = new IntVec3(part, 0, house.CenterCell.z);
+                        Building pw = inner2.GetEdifice(p.map); if (pw != null) pw.Destroy(DestroyMode.Vanish);
+                        p.doors.Add(inner2);
+                        // the front door into the kitchen, on the side toward the field's gate
+                        IntVec3 fd = side == 0 ? new IntVec3(house.minX + 3, 0, house.minZ) : side == 1 ? new IntVec3(house.minX + 3, 0, house.maxZ)
+                                   : side == 2 ? new IntVec3(house.minX, 0, house.CenterCell.z) : new IntVec3(house.minX + 3, 0, house.minZ);
+                        Building fw = fd.GetEdifice(p.map); if (fw != null) fw.Destroy(DestroyMode.Vanish);
+                        p.doors.Add(fd);
+                        // the kitchen (west): the range against the wall, the table laid, a chair; the bedroom (east): two beds
+                        Put(p, F("KitchenRange"), house.minX + 1, house.maxZ - 1);
+                        Put(p, F("KitchenTable"), house.minX + 3, house.CenterCell.z + 1);
+                        Put(p, F("BentwoodChair"), house.minX + 4, house.CenterCell.z + 1);
+                        PutBig(p, F("IronBedstead"), new IntVec3(house.maxX - 1, 0, house.maxZ - 2));
+                        PutBig(p, F("IronBedstead"), new IntVec3(house.maxX - 3, 0, house.maxZ - 2));
+                        // the yard: the washing out, the water butt at the corner
+                        IntVec3 wl = new IntVec3(house.maxX + 2, 0, house.minZ + 2);
+                        for (int k = 0; k < 3; k++) Put(p, F("WashingLine"), wl.x, wl.z + k);
+                        Put(p, F("WaterButt"), house.minX - 1, house.maxZ + 1);
+                        continue;
+                    }
+                }
                 if (kind == 4)                                                           // (round 113) a field barn, the hay in it, the wain at its door
                 {
                     CellRect barn = new CellRect(inner.CenterCell.x - 4, inner.CenterCell.z - 3, 9, 7);
