@@ -376,6 +376,32 @@ namespace OpenSeas
                 if (!G_Open(p, c)) continue;
                 p.Disc(p.V(c), 4.5f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, Chance(0.3f) ? p.lo : p.hi); });
             }
+            // (round 167) the last camp of an expedition that wintered here, in one of the side grottoes: the tent on a
+            // patch of trodden snow, the sledge drawn up beside it, its traces towards the way out
+            ThingDef tent = F("FrozenTent"), sledge = F("ManhaulSledge");
+            List<Vector3> order = new List<Vector3>(rooms);
+            for (int i = order.Count - 1; i > 0; i--) { int j = Rand.Range(0, i + 1); Vector3 tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+            bool camped = false;
+            foreach (Vector3 room in order)
+            {
+                if (camped || tent == null) break;
+                for (int t = 0; t < 30 && !camped; t++)
+                {
+                    IntVec3 c = (room + new Vector3(Rand.Range(-4f, 4f), 0f, Rand.Range(-4f, 4f))).ToIntVec3();
+                    if (!G_Room(p, tent, c, 2)) continue;
+                    IntVec3 sc = IntVec3.Invalid;
+                    for (int k = 0; k < 8 && !sc.IsValid; k++)
+                    {
+                        IntVec3 o = new IntVec3(c.x + (k % 2 == 0 ? 4 : -4), 0, c.z + (k / 2) - 2);
+                        if (G_Room(p, sledge, o, 1)) sc = o;
+                    }
+                    if (!sc.IsValid) continue;
+                    p.Disc(p.V(c) + new Vector3(0.5f, 0f, 0.5f), 5f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, p.hi); });
+                    PutBig(p, tent, c);
+                    PutBig(p, sledge, sc);
+                    camped = true;
+                }
+            }
             G_End(p, 4f);
         }
 

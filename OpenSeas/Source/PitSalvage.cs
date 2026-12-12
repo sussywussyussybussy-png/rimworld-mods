@@ -306,6 +306,8 @@ namespace OpenSeas
             { "BrainCoralSpawning", new[] { Y("BlocksLimestone", 8, 16) } },                // round 165: its night twin
             { "SnaggedAnchor",  new[] { Y("Steel", 12, 25) } },                                // round 166: the kelp cathedral
             { "WrackHeap",      new[] { Y("OS_PitHarvest_BellKelp", 3, 8), Y("Hay", 6, 14) } },
+            { "FrozenTent",     new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 167: the ice grotto
+            { "ManhaulSledge",  new[] { Y("WoodLog", 5, 9), Y("Pemmican", 8, 16) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

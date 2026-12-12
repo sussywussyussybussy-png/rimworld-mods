@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 167 of the perfect cesspit: the last camp of an expedition that wintered in the ice grotto (PitPlacesG.cs, IceLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenTent</defName>
+    <label>frozen tent</label>
+    <description>A pyramid tent of green canvas pitched in a side grotto of the ice, its door sleeve tied shut from the inside, frost white along every seam, snow banked round its skirt and icicles hanging from where the poles cross. Somebody wintered here, a long way from where they meant to be. Nobody answers. Taken apart: its canvas, its poles, and the stores still inside it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenTent</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ManhaulSledge</defName>
+    <label>man-hauling sledge</label>
+    <description>A long sledge of ash wood, its runners curled up at the front, the kind that people pull themselves in harness when there are no dogs left: the load still lashed on it, canvas sacks, a tin box with a red label, a pair of skis, all of it frosted over, and the traces lying slack in front where whoever pulled it stepped out of them. Taken apart: its wood, and the food in the sacks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ManhaulSledge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <size>(2,1)</size>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
+</Defs>
