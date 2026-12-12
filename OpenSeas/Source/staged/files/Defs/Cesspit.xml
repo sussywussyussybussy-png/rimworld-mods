@@ -31808,4 +31808,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THE TILL'S LUCKY NUMBER (round 1467, PitStore.cs Building_PitTill.Lucky) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TillLucky</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the till rang up my age</label>
+        <description>The till from the drowned department store rang itself up and came to exactly my age. In the store that meant it was the customer's lucky day. Today is my lucky day.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

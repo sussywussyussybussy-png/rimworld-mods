@@ -54,6 +54,9 @@
 //    comes on at once, a letter, every colonist everywhere is "the closing-down sale" (+5), and the diver is given the
 //    store's till (OS_PitTill, minified, Building_PitTill): a brass cash register for home that, once a day, rings
 //    itself up, ka-ching, and its drawer has TillSilver silver in it that nobody put there.
+//  - THE LUCKY NUMBER (round 1467, Building_PitTill.Lucky). Once a season (a quarter of the days it rings, at most one
+//    a season), the till rings up a number that is exactly a colonist's age: it is their lucky day, "the till rang up
+//    my age" (+4).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -532,12 +535,29 @@ namespace OpenSeas
     // The drowned department store's till (round 759): once a day it rings itself up, and there is silver in it.
     public class Building_PitTill : Building
     {
-        int lastDay = -1;
+        int lastDay = -1, luckyQuadrum = -1;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastDay, "osTillDay", -1);
+            Scribe_Values.Look(ref luckyQuadrum, "osTillLucky", -1);
+        }
+
+        // once a season the till rings up a colonist's age, and it is their lucky day (round 1467)
+        void Lucky()
+        {
+            int q = GenDate.Year(Find.TickManager.TicksAbs, 0f) * 4 + (int)GenDate.Quadrum(Find.TickManager.TicksAbs, 0f);
+            if (q == luckyQuadrum || !Rand.Chance(0.25f)) return;
+            var ours = new List<Pawn>();
+            foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.ageTracker != null) ours.Add(c);
+            if (ours.Count == 0) return;
+            luckyQuadrum = q;
+            Pawn p = ours[Rand.Range(0, ours.Count)];
+            int age = p.ageTracker.AgeBiologicalYears;
+            PitThoughts.Give(p, "OS_PitThought_TillLucky");
+            MoteMaker.ThrowText(DrawPos, Map, age.ToString(), 4f);
+            Messages.Message("The till from the drowned department store rang itself up, ka-ching, and the little numbers that flip up in its window said " + age + ", which is exactly how old " + p.LabelShort + " is. In the store that meant the customer's lucky day. It's " + p.LabelShort + "'s lucky day.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public override void TickRare()
@@ -554,6 +574,8 @@ namespace OpenSeas
                 silver.stackCount = PitStore.TillSilver;
                 GenPlace.TryPlaceThing(silver, Position, Map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(DrawPos, Map, "*ka-ching*", 3f);
+                try { Lucky(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the till's lucky number: " + e, 81237145); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's till: " + e, 81224143); }
         }

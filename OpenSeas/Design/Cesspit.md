@@ -759,8 +759,8 @@ What it means for the build:
 - ~~The gala cup on display at home makes deckchairs in the same room give a better mood~~ Done in round 1461.
 - ~~A second gala at sixteen dives with a gold cup and a rival team of seals~~ Done in round 1466.
 - For the department store: a lift operator anglerfish who calls out each floor, and floors that are not the floors it says
-- For the department store: a bargain basement below the bargain basement, and one below that, each cheaper and stranger
-- The lift: a brass-gated lift that the lift-operator angler runs at night, which takes a diver UP a floor, the only way up in the store
+- ~~For the department store: a bargain basement below the bargain basement, and one below that, each cheaper and stranger~~ Done in round 757.
+- ~~The lift: a brass-gated lift that the lift-operator angler runs at night, which takes a diver UP a floor, the only way up in the store~~ Done in round 751.
 - The grotto seal alive: a diver who sits in its grotto is asked what they want and gets a present from the toy floor (a random item, wrapped)
 - Mannequin crabs that copy a diver's pose, and a diver who stands still beside one long enough is mistaken for a mannequin by hunters
 - The floorwalker shark's "can I help you?": it follows a diver without attacking unless they pick something up
@@ -774,8 +774,8 @@ What it means for the build:
 - A changing-room cubicle feature: a diver who goes in comes out in different clothes from the store's rails
 - The floorwalker shark following a diver who picks something up from a counter, and only that diver
 - A window-dresser octopus that rearranges whatever a diver leaves on the floor into a display, which then sells for more
-- The floors below the bargain basement having stranger bins each floor down: odd gloves, then lids without jars, then returns brought back by the sea
-- A closing-down sale on the last round of the store: everything on every floor free, for one dive
+- ~~The floors below the bargain basement having stranger bins each floor down: odd gloves, then lids without jars, then returns brought back by the sea~~ Done in round 757.
+- ~~A closing-down sale on the last round of the store: everything on every floor free, for one dive~~ Done in round 759.
 - A loyalty card stamped every ride, full at ten, swapped for a store gift at the top
 - A diver wearing the badge being asked for help by the price-tag squids and hatbox snails, and finding things for them (small finds)
 - After the grotto seal is killed, the grotto stays empty for a season and the presents stop
@@ -783,13 +783,13 @@ What it means for the build:
 - A milliner's octopus on the hat floor that trims a hat a diver is wearing, raising its quality one step
 - A hat stand at home that holds every cesspit hat the colony finds and is beautiful by how many
 - Hatbox snails stacking themselves into towers by day, and a diver who climbs one sees the whole store floor
-- The store's finale: a closing-down sale, the last dive where every floor's bin is full, and the store's great clock stops
+- ~~The store's finale: a closing-down sale, the last dive where every floor's bin is full, and the store's great clock stops~~ Done in round 759.
 - A customer-complaints desk on the deep floors where a diver can hand in a bad item for a random better one
 - Escalator eels that sometimes run a diver up instead of down, the only time it happens
 - A tannoy announcement at other hours calling a colonist's name to the customer service desk, where something waits for them
 - The lift music as a record at home, played on a gramophone, that calms animals in the room
-- Closing-down sale finale: the store's lights all come on at once, the last dive, everything free, and the grotto seal waves from the window
-- The till ringing up a specific number once a season that matches a colonist's age, and that colonist has a lucky day
+- ~~Closing-down sale finale: the store's lights all come on at once, the last dive, everything free, and the grotto seal waves from the window~~ Done in round 759.
+- ~~The till ringing up a specific number once a season that matches a colonist's age, and that colonist has a lucky day~~ Done in round 1467.
 - For the planetarium: a projector octopus whose ink paints constellations on the dome, and naming a constellation after a colonist
 - For the planetarium: tip-up seats that tip a diver back to look up, and they doze off and dream the sky
 - The usher crab showing a diver to a tip-up seat, where they tip back and doze and dream the sky, waking rested
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1467 (12 Dec), the till's lucky number
+The till from the drowned department store, which rings itself up once a day at home, now and then (a quarter of the days, at most once a season) rings up a number that is exactly one colonist's age: in the store that meant the customer's lucky day, and it is theirs, "the till rang up my age" (+4), with the number floating up and a message. Six store idea lines already built in rounds 751, 757 and 759 are struck.
+Files: Source/PitStore.cs (Building_PitTill.Lucky), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_TillLucky).
 
 ### Round 1466 (12 Dec), the gold cup
 After the diving gala is won, the colony's sixteenth dive off the lido's boards (ever) is the second gala: a visiting team of seals in old striped costumes from a drowned town down the coast dives against the colony, and loses. A letter, every colonist everywhere "champions of the coast" (+6, four days), and the diver is handed a gold cup with a little diver on its lid (OS_PitGalaGoldCup, minified, Beauty 45; new art). A deckchair sit in the same room as either cup counts as a sit by the gala cup.

@@ -1581,3 +1581,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 353: the gold cup (phase 2)
 - Second diving gala at 16 board dives against a team of seals: letter, +6 for every colonist, gold cup (new art PitGalaGoldCup). Design round 1466.
 - Files: Source/PitLido.cs, Source/PitLog.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitGalaGoldCup.png, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 354: the till's lucky number (phase 2)
+- The store's till at home now and then (once a season at most) rings up a colonist's age: "the till rang up my age" (+4). Struck six built store idea lines. Design round 1467.
+- Files: Source/PitStore.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
