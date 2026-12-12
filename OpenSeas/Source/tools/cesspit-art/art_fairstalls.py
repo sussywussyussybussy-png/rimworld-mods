@@ -4,6 +4,8 @@
 #                        string of clay pipes; the counter with two air rifles chained to it and a tin of pellets.
 #   CandyFlossStall.png  a little stall, pink and white awning; the copper pan of the floss machine on the counter,
 #                        the floss on its sticks in a rack, a tray of toffee apples, a jar of humbugs.
+# And (round 163) their night twins, ShootingGalleryLit.png and CandyFlossStallLit.png: dusked, a string of bulbs lit
+# under the awning's edge, the booth lit warm from inside.
 #   python art_fairstalls.py "<staged Textures>/OpenSeas/Cesspit/Features"
 import sys, os
 from PIL import Image, ImageDraw
@@ -20,6 +22,22 @@ def awning(d, x0, x1, y0, y1, c1, c2, n):
         col = c1 if i % 2 == 0 else c2
         d.rectangle((a, y0, b, y1), fill=col, outline=OUT)
         d.polygon([(a, y1), (b, y1), ((a + b) // 2, y1 + 6)], fill=col, outline=OUT)
+
+
+def night(im, x0, x1, y, inside):
+    lit = im.copy(); px = lit.load()
+    ix0, iy0, ix1, iy1 = inside
+    for yy in range(128):
+        for xx in range(128):
+            r, g, b, a = px[xx, yy]
+            if not a: continue
+            if ix0 <= xx <= ix1 and iy0 <= yy <= iy1: px[xx, yy] = (min(255, int(r * 0.8 + 50)), min(255, int(g * 0.8 + 36)), min(255, int(b * 0.7 + 8)), a)
+            else: px[xx, yy] = (int(r * 0.55), int(g * 0.55), int(b * 0.65), a)
+    d = ImageDraw.Draw(lit)
+    d.line((x0, y, x1, y), fill=(30, 26, 24, 255), width=1)
+    for xx in range(x0 + 3, x1 - 1, 8):
+        d.ellipse((xx - 2, y - 1, xx + 2, y + 3), fill=(255, 236, 160, 255), outline=(200, 140, 60, 255))
+    return lit
 
 
 # the shooting gallery
@@ -48,6 +66,7 @@ for x0 in (30, 70):                                                             
     d.line((x0 - 6, 94, x0 - 8, 104), fill=(150, 150, 156, 255), width=1)
 d.rectangle((100, 87, 108, 93), fill=(170, 170, 176, 255), outline=OUT)                # the tin of pellets
 im.save(os.path.join(D, 'ShootingGallery.png'))
+night(im, 10, 118, 38, (20, 40, 108, 96)).save(os.path.join(D, 'ShootingGalleryLit.png'))
 
 # the candy floss stall
 im = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
@@ -71,4 +90,5 @@ for i, x in enumerate(range(88, 106, 6)):                                       
 d.rectangle((40, 40, 50, 54), fill=(200, 226, 230, 180), outline=OUT)                  # the jar of humbugs
 for (x, y) in ((43, 46), (47, 49), (44, 51)): d.point((x, y), fill=(90, 50, 40, 255))
 im.save(os.path.join(D, 'CandyFlossStall.png'))
+night(im, 16, 112, 40, (28, 34, 108, 84)).save(os.path.join(D, 'CandyFlossStallLit.png'))
 print('ok')

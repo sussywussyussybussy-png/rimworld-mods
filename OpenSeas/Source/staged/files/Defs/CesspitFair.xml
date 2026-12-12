@@ -66,4 +66,39 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShootingGalleryLit</defName>
+    <label>shooting gallery, lit</label>
+    <description>A fairground shooting gallery at night, a string of bulbs lit under its green and yellow awning and the booth lit warm from inside: the tin ducks on their rail, the bullseye cards, the clay pipes, the two air rifles chained to the counter. Five shots a penny. Nobody is behind the counter. Taken apart: the booth, the rifles' steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShootingGalleryLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(3,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandyFlossStallLit</defName>
+    <label>candy-floss stall, lit</label>
+    <description>A little fairground stall at night, a string of bulbs lit under its pink and white awning: the copper pan with a wisp of floss still turning in it, the floss on its sticks, the toffee apples shining on their tray. It smells of hot sugar. Taken apart: the stall, and the sweets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandyFlossStallLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
