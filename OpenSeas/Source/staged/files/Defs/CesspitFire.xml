@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FirePole</defName>
+    <label>brass pole</label>
+    <description>A brass pole coming down through a round hole in the ceiling from the dormitory that is not there any more, polished bright by the hands and knees of a hundred turnouts, a rubber mat round its foot. It is warm to touch, as if somebody has just come down it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FirePole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AlarmBell</defName>
+    <label>alarm bell</label>
+    <description>The great alarm bell on its bracket on the engine house wall, brass gone green round the rim, the striker waiting. When it went, every man in the station was at his engine inside a minute. It has not gone for a long time, and the whole station is listening for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AlarmBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FireBuckets</defName>
+    <label>fire buckets</label>
+    <description>A row of red buckets on their hooks with FIRE painted on each, some full of sand and some of water, all of them exactly as full as they were. Nothing down here will ever need them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FireBuckets</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchDesk</defName>
+    <label>watch desk</label>
+    <description>The desk in the watch room where the duty man sat, the day book open at the last page, a candlestick telephone, the inkstand, and the brass push that rang the turnout bell. The pen is still wet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchDeskLit</defName>
+    <label>watch desk, lamp lit</label>
+    <description>The watch room desk at night with its green lamp lit over the day book, and a mug of tea on the blotter, still hot, as if the duty man had only stepped out to look at the street. Somebody is always on watch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CallBoard</defName>
+    <label>call board</label>
+    <description>The call board in the watch room: on the blackboard the names of the watch in chalk, who was on, who was riding which engine; beside it a map of the district with a red pin for every call. There are a great many pins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CallBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MessTable</defName>
+    <label>mess table</label>
+    <description>A scrubbed table in the station mess, enamel mugs at every place, a newspaper folded at the cricket, and a game of draughts left half played when the bell went. It is red's move.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MessTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DrillTower</defName>
+    <label>drill tower</label>
+    <description>The station's drill tower in the yard, square brick with window openings at every floor for ladder drill and a hose hung down the middle of it to dry. Somebody has chalked the times of the last drill on the bricks at the foot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DrillTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+    <size>(3,3)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HoseRack</defName>
+    <label>hose rack</label>
+    <description>Lengths of canvas hose hung over a rail in the yard to dry, their brass couplings dangling. They have been drying for a very long time, under all this water, and they are nearly dry.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HoseRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hydrant</defName>
+    <label>hydrant</label>
+    <description>A red pillar hydrant at the kerb with the key left on top of it. Somebody opened it the night the water came. It is still open. That is not why there is water everywhere. Probably.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hydrant</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EscapeLadder</defName>
+    <label>wheeled escape</label>
+    <description>The wheeled escape: a long wooden ladder on two great cartwheels, for running out to a house and pitching against an upstairs window. It is out in the road, pitched at nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EscapeLadder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CharredBeam</defName>
+    <label>charred beams</label>
+    <description>Roof timbers of the house across the road, burnt black and fallen in, embers still in the cracks. It was the last call-out, the night the water came. The water came, and they still had the fire to put out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CharredBeam</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CharredBeamGlow</defName>
+    <label>charred beams, smouldering</label>
+    <description>The burnt house across the road from the fire station at night, and the beams are glowing again, red in their cracks, the smell of smoke under the water. Every night it catches again. Every night they put it out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CharredBeamGlow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(230,110,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HoseRun</defName>
+    <label>hose</label>
+    <description>A canvas hose run out flat from the hydrant across the road and in at the door of the burnt house, a coupling half undone where they dropped it to come back. Step over it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HoseRun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.0</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

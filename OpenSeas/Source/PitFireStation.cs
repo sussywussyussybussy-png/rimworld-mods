@@ -502,6 +502,7 @@ namespace OpenSeas
             if (!mem.stovePlaced)
             {
                 mem.stovePlaced = true;
+                if (map.listerThings.ThingsOfDef(sd).Count > 0) return;      // the layout put it in the watch room already
                 Thing eng = engines.RandomElement();
                 IntVec3 c;
                 if (!CellFinder.TryFindRandomCellNear(eng.Position, map, 10, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null && !x.InHorDistOf(eng.Position, 3f), out c)

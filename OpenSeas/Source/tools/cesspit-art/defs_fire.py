@@ -1,0 +1,21 @@
+# The drowned fire station (round 8), into staged/files/Defs/CesspitFire.xml:   python defs_fire.py
+import runpy, sys, os
+H = os.path.dirname(os.path.abspath(__file__))
+ITEMS = [
+    ("FirePole", "brass pole", "A brass pole coming down through a round hole in the ceiling from the dormitory that is not there any more, polished bright by the hands and knees of a hundred turnouts, a rubber mat round its foot. It is warm to touch, as if somebody has just come down it.", 0.2, "PassThroughOnly", None),
+    ("AlarmBell", "alarm bell", "The great alarm bell on its bracket on the engine house wall, brass gone green round the rim, the striker waiting. When it went, every man in the station was at his engine inside a minute. It has not gone for a long time, and the whole station is listening for it.", 0.3, None, None),
+    ("FireBuckets", "fire buckets", "A row of red buckets on their hooks with FIRE painted on each, some full of sand and some of water, all of them exactly as full as they were. Nothing down here will ever need them.", 0.3, "PassThroughOnly", None),
+    ("WatchDesk", "watch desk", "The desk in the watch room where the duty man sat, the day book open at the last page, a candlestick telephone, the inkstand, and the brass push that rang the turnout bell. The pen is still wet.", 0.5, None, None),
+    ("WatchDeskLit", "watch desk, lamp lit", "The watch room desk at night with its green lamp lit over the day book, and a mug of tea on the blotter, still hot, as if the duty man had only stepped out to look at the street. Somebody is always on watch.", 0.5, None, "(255,220,140,0)"),
+    ("CallBoard", "call board", "The call board in the watch room: on the blackboard the names of the watch in chalk, who was on, who was riding which engine; beside it a map of the district with a red pin for every call. There are a great many pins.", 0.2, "PassThroughOnly", None),
+    ("MessTable", "mess table", "A scrubbed table in the station mess, enamel mugs at every place, a newspaper folded at the cricket, and a game of draughts left half played when the bell went. It is red's move.", 0.5, None, None, "(1.5,1.5)"),
+    ("DrillTower", "drill tower", "The station's drill tower in the yard, square brick with window openings at every floor for ladder drill and a hose hung down the middle of it to dry. Somebody has chalked the times of the last drill on the bricks at the foot.", 1.0, None, None, "(3.2,3.2)", "(3,3)"),
+    ("HoseRack", "hose rack", "Lengths of canvas hose hung over a rail in the yard to dry, their brass couplings dangling. They have been drying for a very long time, under all this water, and they are nearly dry.", 0.3, "PassThroughOnly", None),
+    ("Hydrant", "hydrant", "A red pillar hydrant at the kerb with the key left on top of it. Somebody opened it the night the water came. It is still open. That is not why there is water everywhere. Probably.", 0.4, None, None),
+    ("EscapeLadder", "wheeled escape", "The wheeled escape: a long wooden ladder on two great cartwheels, for running out to a house and pitching against an upstairs window. It is out in the road, pitched at nothing.", 0.5, None, None, "(1.6,1.6)"),
+    ("CharredBeam", "charred beams", "Roof timbers of the house across the road, burnt black and fallen in, embers still in the cracks. It was the last call-out, the night the water came. The water came, and they still had the fire to put out.", 0.3, "PassThroughOnly", None),
+    ("CharredBeamGlow", "charred beams, smouldering", "The burnt house across the road from the fire station at night, and the beams are glowing again, red in their cracks, the smell of smoke under the water. Every night it catches again. Every night they put it out.", 0.3, "PassThroughOnly", "(230,110,40,0)"),
+    ("HoseRun", "hose", "A canvas hose run out flat from the hydrant across the road and in at the door of the burnt house, a coupling half undone where they dropped it to come back. Step over it.", 0.0, "Standable", None),
+]
+sys.argv = ['make_feature_defs.py', os.path.join(H, '..', '..', 'staged', 'files', 'Defs', 'CesspitFire.xml')]
+runpy.run_path(os.path.join(H, 'make_feature_defs.py'), init_globals={'ITEMS': ITEMS, 'LAYERS_TO_ZERO': []})

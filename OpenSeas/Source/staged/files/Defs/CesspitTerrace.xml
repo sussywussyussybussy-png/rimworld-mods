@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParlourGrate</defName>
+    <label>parlour grate</label>
+    <description>The little cast-iron fireplace in the front parlour of a terraced house, green tiles either side, a clock and two china dogs on the mantelpiece. The fire is laid and not lit. The parlour was kept for best, and best never came.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParlourGrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Aspidistra</defName>
+    <label>aspidistra</label>
+    <description>An aspidistra in a brass pot on a bamboo table in the front window, as there was in every front window down the street. It has gone on growing in the dark, slowly, as aspidistras do, and it has never once been watered.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Aspidistra</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KitchenRange</defName>
+    <label>kitchen range</label>
+    <description>The black-leaded range in the back kitchen of a terraced house, the oven door, the kettle on the hob, the brass knobs polished every Friday, a rag rug in front of it. The oven is warm. Something is in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KitchenRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KitchenTable</defName>
+    <label>kitchen table</label>
+    <description>A kitchen table in red check oilcloth, a brown teapot in a knitted cosy, a loaf on its board and a jam jar of flowers from the yard. Somebody laid it for tea. Everybody in the street was having their tea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KitchenTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Mangle</defName>
+    <label>mangle</label>
+    <description>An iron mangle in a back yard with its great wheel and its wooden rollers, a sheet half through it, wrung out and still dripping. Every Monday, washday, down the whole street.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Mangle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+</Defs>
