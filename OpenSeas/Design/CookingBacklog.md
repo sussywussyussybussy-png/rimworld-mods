@@ -6177,7 +6177,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 279. **The toasted regular's seat.** A regular who has been toasted three times is offered the named seat (the house seat) when it is free, without the player choosing.
 280. **Toast returned.** A toasted regular now and then brings a bottle of sake from home on their next visit, left with the host for the closing drink.
 281. **The bow remembered.** A cook called to the counter five times is spoken of by name in the trader's tales: visiting traders ask after them, and a caravan may bring a gift of fine fish for them.
-282. **Shy cook.** A cook with a shy or reclusive trait called to the counter is mortified instead: a small bad memory, and the applause is the same.
+282. ~~**Shy cook.** A cook with a shy or reclusive trait called to the counter is mortified instead: a small bad memory, and the applause is the same.~~ Dropped: round 493 already keeps shy cooks in the kitchen.
 283. **The cook's day off.** On a day the followed cook is sick, away or resting, a few diners leave the queue on hearing it, and the board says so.
 284. **Followers by name.** The guest book lists, under a followed cook, the three diners who have complimented them most.
 285. **The ring's story.** A ring given back is engraved: the regular tells the bar who lost it and where, and the guest book keeps the tale; three rings given back and the bar is known as "the house that gives back the sea's things".
