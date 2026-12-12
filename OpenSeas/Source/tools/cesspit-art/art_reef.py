@@ -1,6 +1,7 @@
 # Round 164 of the perfect cesspit: the blazing reef gets things of its own besides the coral heads. 128x128 each.
 #   BrainCoral/BrainCoral{A,B,C}.png  a great round boulder of brain coral (2x2, drawn at 2.5), its face wound all over
 #                                     with grooves like a brain; ochre, lilac and lemon.
+#   BrainCoralSpawning/...         its night twin (round 165), below.
 #   ReefSchooner.png                  a two-masted schooner driven up onto the reef and lying there (6x3, drawn at 6.6:
 #                                     the hull fills the middle band of the square), seen from above: the deck planked,
 #                                     the foremast broken and lying over the side, a hole stove in her bilge with the
@@ -73,12 +74,45 @@ def brain(path, base, groove, light, seed):
     d.ellipse(sc([(30, 74), (38, 82)]), fill=(200, 60, 60, 255), outline=OL, width=S)
     d.ellipse(sc([(86, 36), (93, 43)]), fill=(240, 240, 232, 255), outline=OL, width=S)
     done(im, path)
+    return im
 
 
-bdir = os.path.join(D, 'BrainCoral')
-brain(os.path.join(bdir, 'BrainCoralA.png'), (196, 160, 84, 255), (120, 92, 44, 255), (232, 204, 130, 255), 1)
-brain(os.path.join(bdir, 'BrainCoralB.png'), (176, 132, 196, 255), (110, 74, 130, 255), (216, 184, 230, 255), 2)
-brain(os.path.join(bdir, 'BrainCoralC.png'), (222, 210, 96, 255), (150, 136, 40, 255), (246, 240, 160, 255), 3)
+bdir, ndir = os.path.join(D, 'BrainCoral'), os.path.join(D, 'BrainCoralSpawning')
+COLS = (('A', (196, 160, 84, 255), (120, 92, 44, 255), (232, 204, 130, 255)),
+        ('B', (176, 132, 196, 255), (110, 74, 130, 255), (216, 184, 230, 255)),
+        ('C', (222, 210, 96, 255), (150, 136, 40, 255), (246, 240, 160, 255)))
+
+
+# Round 165: the night twin, BrainCoralSpawning/BrainCoralSpawning{A,B,C}.png. On a few nights the brain coral spawns:
+# the same boulder dusked, and all over its ridges little round bundles of eggs, pink and orange, pushed out of the
+# polyps, some already lifting off it and rising in a loose cloud above, a faint glow round it.
+def spawning(big, path, seed):
+    rnd = random.Random(seed + 50)
+    im = big.copy(); px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a: px[x, y] = (int(r * 0.52), int(g * 0.5), int(b * 0.62), a)
+    glow = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse(sc([(4, 4), (122, 118)]), fill=(255, 150, 190, 70))
+    glow = glow.filter(ImageFilter.GaussianBlur(9 * S))
+    out = Image.alpha_composite(glow, im)
+    d = ImageDraw.Draw(out)
+    cols = ((255, 150, 180, 255), (255, 186, 120, 255), (255, 210, 220, 255))
+    for k in range(70):                                                                 # on the ridges
+        a = rnd.uniform(0, 2 * math.pi); rr = 44 * math.sqrt(rnd.random())
+        x, y = 62 + rr * math.cos(a), 62 + rr * math.sin(a) * 0.9
+        d.ellipse(sc([(x - 1.6, y - 1.6), (x + 1.6, y + 1.6)]), fill=rnd.choice(cols), outline=(120, 50, 70, 255), width=S // 2)
+    for k in range(26):                                                                 # lifting off, rising
+        x, y = rnd.uniform(8, 120), rnd.uniform(2, 60)
+        rad = rnd.uniform(1.4, 2.4)
+        d.ellipse(sc([(x - rad, y - rad), (x + rad, y + rad)]), fill=rnd.choice(cols)[:3] + (rnd.randint(170, 240),), outline=(120, 50, 70, 200), width=S // 2)
+    done(out, path)
+
+
+for i, (k, base, groove, light) in enumerate(COLS):
+    big = brain(os.path.join(bdir, 'BrainCoral' + k + '.png'), base, groove, light, i + 1)
+    spawning(big, os.path.join(ndir, 'BrainCoralSpawning' + k + '.png'), i + 1)
 
 # ---------------------------------------------------------------- the schooner on the reef
 im, d = canvas()

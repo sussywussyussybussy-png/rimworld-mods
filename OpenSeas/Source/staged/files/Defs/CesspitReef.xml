@@ -25,4 +25,23 @@
     <fillPercent>0.8</fillPercent>
     <size>(6,3)</size>
   </ThingDef>
+  <!-- Round 165: the brain coral's night twin (PitNightShift.cs): on a few nights it spawns -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrainCoralSpawning</defName>
+    <label>brain coral, spawning</label>
+    <description>A great round boulder of brain coral at night, spawning: all over its grooves the polyps have pushed out little round bundles of eggs, pink and orange, and they are lifting off it and rising in a slow cloud, glowing faintly, up into the dark water where nobody can see where they go. Taken apart: blocks of its pale stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrainCoralSpawning</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.75</fillPercent>
+    <size>(2,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,150,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
