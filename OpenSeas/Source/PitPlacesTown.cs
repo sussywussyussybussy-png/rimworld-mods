@@ -82,6 +82,36 @@ namespace OpenSeas
                         continue;
                     }
                 }
+                // (round 121) now and then four plots are a little railed green, from the street through to the back lane:
+                // lawn, a cross of gravel paths, the sundial where they meet, benches along them, urns at the corners, the
+                // drinking fountain and a lamp post by the gate
+                if ((n + z0 * 5) % 19 == 7 && x + 28 <= x1 && Rand.Chance(0.35f))
+                {
+                    CellRect gr = Span(x, z0, x + 28, z1);
+                    bool clear = true;
+                    foreach (IntVec3 c in gr) if (T_Kept(keep, c) || p.Middle(c)) { clear = false; break; }
+                    if (clear)
+                    {
+                        TerrainDef lawn = C_Terrain("OS_PitParkLawn", p.lo);
+                        int gx = x + 14, gz = (z0 + z1) / 2;
+                        foreach (IntVec3 c in gr) { p.Clear(c); p.Floor(c, lawn); }
+                        foreach (IntVec3 c in gr.EdgeCells)                                   // the railings front and back, a gate in each
+                        {
+                            if (c.x == gr.minX || c.x == gr.maxX) { p.Wall(c); continue; }     // the side walls are the next houses' own
+                            if (Mathf.Abs(c.x - gx) > 1 && ((c.x + c.z) & 1) == 0) Post(p, c);
+                        }
+                        for (int xx = gr.minX + 2; xx < gr.maxX - 1; xx++) for (int dz = -1; dz <= 1; dz++) p.Floor(new IntVec3(xx, 0, gz + dz), p.hi);
+                        for (int zz = gr.minZ; zz <= gr.maxZ; zz++) for (int dx = -1; dx <= 1; dx++) p.Floor(new IntVec3(gx + dx, 0, zz), p.hi);
+                        Put(p, F("Sundial"), gx, gz);
+                        foreach (int bx in new[] { gx - 9, gx - 5, gx + 5, gx + 9 }) { Most(p, F("Bench"), bx, gz + 2, 0.8f); Most(p, F("Bench"), bx, gz - 2, 0.8f); }
+                        foreach (int ux in new[] { gx - 3, gx + 3 }) foreach (int uz in new[] { gz - 3, gz + 3 }) Most(p, F("FlowerUrn"), ux, uz, 0.85f);
+                        int front = frontSouth ? z0 + 2 : z1 - 2;
+                        Put(p, F("DrinkingFountain"), gx + 3, front);
+                        Put(p, F("IronLamppost"), gx - 3, front);
+                        chapelLeft = 3;
+                        continue;
+                    }
+                }
                 int xa = x, za = z0, d1 = z1 - z0;
                 Func<int, int> Z = delegate(int d) { return frontSouth ? za + d : za + d1 - d; };
                 bool flip = (n & 1) == 1;
