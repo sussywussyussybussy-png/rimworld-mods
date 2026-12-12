@@ -94,6 +94,7 @@ namespace OpenSeas
         public List<string> casksTapped = new List<string>();                         // casks tapped at the drowned brewery, ever (round 1060)
         public List<string> slatesDone = new List<string>();                          // jobs done at the drowned smithy, ever (round 1050)
         public List<string> handprints = new List<string>();                          // colonists whose handprint a clay potter wasp took at the drowned pottery (round 1042)
+        public List<string> potsThrown = new List<string>();                          // colonists who threw a pot of their own at the drowned pottery's small wheel, ever (round 1524)
         public List<string> potsFired = new List<string>();                           // pots fired at the drowned pottery, ever (round 1040)
         public List<string> sacksGround = new List<string>();                         // sacks ground at the drowned watermill, ever (round 1030)
         public List<string> boatsLaunched = new List<string>();                       // boats launched at the drowned boatyard, ever (round 1020)
@@ -499,6 +500,8 @@ namespace OpenSeas
             if (slatesDone == null) slatesDone = new List<string>();
             Scribe_Collections.Look(ref handprints, "osPitLogHandprints", LookMode.Value);
             if (handprints == null) handprints = new List<string>();
+            Scribe_Collections.Look(ref potsThrown, "osPitLogPotsThrown", LookMode.Value);
+            if (potsThrown == null) potsThrown = new List<string>();
             Scribe_Collections.Look(ref potsFired, "osPitLogPotsFired", LookMode.Value);
             if (potsFired == null) potsFired = new List<string>();
             Scribe_Collections.Look(ref sacksGround, "osPitLogSacksGround", LookMode.Value);

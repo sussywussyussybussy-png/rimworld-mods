@@ -64,6 +64,11 @@
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.sacksGround at the finale. Saved lists keep them by
 //    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - Sweepings (round 1525, Sweep). Whenever a diver grinds a sack at the millstones (Grind: the sack at the stones, and
+//    the second the harvest mouse turns for them), they sweep what is left in the trough into a twist of brown paper and
+//    take it home: OS_PitMillSweepings. At home a cook bakes a twist into a loaf at a stove or campfire
+//    (OS_PitBake_MillLoaf), OS_PitMillLoaf, a simple meal with a little recreation, and whoever eats it has
+//    OS_PitThought_MillLoaf (+3). The watermill had nothing to bring home before the last sack. ErrorOnce 81237402.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -440,6 +445,22 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
+        // ---------------------------------------------------------------- sweepings (round 1525)
+        public const string SweepingsDef = "OS_PitMillSweepings";
+
+        static bool Sweep(Pawn p, Map map)
+        {
+            try
+            {
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(SweepingsDef);
+                if (td == null) return false;
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                return true;
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Sweep: " + e, 81237402); } catch { } return false; }
+        }
+
         static void Grind(Pawn p, Thing stones, Map map, string before)
         {
             int i = Pick();
@@ -449,8 +470,9 @@ namespace OpenSeas
             if (isNew) log.sacksGround.Add(Whose(i));
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += GrindJoy;
             PitThoughts.Give(p, "OS_PitThought_Ground");
+            bool swept = Sweep(p, map);
             MoteMaker.ThrowText(stones.DrawPos, map, "*the stones turn*", 5f);
-            Messages.Message((before ?? "") + p.LabelShort + " read the tag on a sack against the wall of the drowned watermill, brought in to be ground and never collected: " + Whose(i) + ", for " + ForWhat(i) + ". " + p.LabelShort + " tipped it into the hopper, and the stones turned for them, slow and heavy, and the meal came down warm into the trough below, ground at last." + (first ? " And outside, the dry wheel turned over once, all the way round, with a sound like water going over it." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " sacks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message((before ?? "") + p.LabelShort + " read the tag on a sack against the wall of the drowned watermill, brought in to be ground and never collected: " + Whose(i) + ", for " + ForWhat(i) + ". " + p.LabelShort + " tipped it into the hopper, and the stones turned for them, slow and heavy, and the meal came down warm into the trough below, ground at last." + (swept ? " There was a little left in the corner of the trough when the sack was bagged, so " + p.LabelShort + " swept it into a twist of brown paper, the way the miller's boy used to, to take home." : "") + (first ? " And outside, the dry wheel turned over once, all the way round, with a sound like water going over it." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " sacks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

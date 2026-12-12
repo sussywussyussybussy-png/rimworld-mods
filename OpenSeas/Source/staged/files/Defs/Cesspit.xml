@@ -22681,7 +22681,7 @@
     <stages>
       <li>
         <label>collected after all</label>
-        <description>I went to lift a sack in the drowned watermill and it was a snail, with an old tag stuck to its shell and COLLECTED written across it. Somebody did come for theirs, after all. Not everything down there was left.</description>
+        <description>I went to lift a sack in the drowned watermill and it was an aardvark, curled up asleep, with an old tag stuck in its bristles and COLLECTED written across it. Somebody did come for theirs, after all. Not everything down there was left.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -24631,7 +24631,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_PitHomeHandprintJug</defName>
     <label>handprint jug</label>
-    <description>A brown salt-glazed jug with handprints pressed all round its belly, and a little print like a crab's claw in among them: the last pot thrown in the drowned pottery, found fired on the kiln step the day the kiln went cold for good.</description>
+    <description>A brown salt-glazed jug with handprints pressed all round its belly, and a potter wasp's tiny clay pot set in among them: the last pot thrown in the drowned pottery, found fired on the kiln step the day the kiln went cold for good.</description>
     <thingClass>OpenSeas.Building_PitHomeHandprintJug</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitHomeHandprintJug</texPath>

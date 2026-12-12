@@ -62,6 +62,13 @@
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.potsFired at the finale. Saved lists keep them by
 //    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - A pot of their own (round 1524, Throw). A diver who has fired a pot this dive (firedBy), is still centred from a
+//    throwing genet (OS_PitCentred, round 1044) and is still at the kiln (within Reach), once ever each (by name,
+//    PitLog.potsThrown), sits down at the little kick wheel in the corner and throws a pot of their own, lopsided, and the
+//    cold kiln fires it while they watch. OS_PitThought_ThrewPot (+3), and they bring it home, minified, as
+//    OS_PitThumbPot (Building_PitThumbPot, which keeps its maker's name): once a day, when its maker is awake in the
+//    same room, OS_PitThought_MyThumbPot (+2). Centred had been only a work speed; this is what it is for down there.
+//    ErrorOnce 81237400 (the throw) and 81237401 (the pot at home).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -143,6 +150,8 @@ namespace OpenSeas
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
             if (kilns.Count == 0) return;
             if (!mem.nightFiring && GenLocalDate.HourOfDay(map) == FiringHour) NightFiring(map, mem, kilns);
+            try { Throw(map, mem, kilns); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Throw: " + e, 81237400); } catch { } }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.firedBy.Contains(p.thingIDNumber)) continue;
@@ -155,6 +164,34 @@ namespace OpenSeas
                 mem.kilnNear.Remove(p.thingIDNumber);
                 mem.firedBy.Add(p.thingIDNumber);
                 Fire(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- a pot of their own (round 1524)
+        public const string ThumbPotDef = "OS_PitThumbPot";
+
+        static void Throw(Map map, PitMapMemory mem, List<Thing> kilns)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CentredDef);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(ThumbPotDef);
+            if (hd == null || td == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || !mem.firedBy.Contains(p.thingIDNumber) || log.potsThrown.Contains(p.LabelShort)) continue;
+                if (!p.health.hediffSet.HasHediff(hd)) continue;
+                Thing k = Near(kilns, p.Position, Reach);
+                if (k == null) continue;
+                log.potsThrown.Add(p.LabelShort);
+                Thing t = ThingMaker.MakeThing(td);
+                Building_PitThumbPot pot = t as Building_PitThumbPot;
+                if (pot != null) pot.maker = p.LabelShort;
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+                PitThoughts.Give(p, "OS_PitThought_ThrewPot");
+                MoteMaker.ThrowText(k.DrawPos, map, "*a pot of their own*", 5f);
+                Messages.Message(p.LabelShort + " had set a pot in the bottle kiln of the drowned pottery and was still true and still from the throwing genet, and their hands wanted something to do, so they sat down at the little kick wheel in the corner, the one the potter's daughter learned on, and threw a pot of their own. It leans to one side and the rim is not quite round. The cold kiln fired it for them while they watched, and it rang when they tapped it, and they are taking it home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -456,6 +493,56 @@ namespace OpenSeas
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- a pot of their own, at home (round 1524)
+    public class Building_PitThumbPot : Building
+    {
+        public string maker;
+        int lastDay = -1, looked;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref maker, "osThumbPotMaker", null);
+            Scribe_Values.Look(ref lastDay, "osThumbPotDay", -1);
+            Scribe_Values.Look(ref looked, "osThumbPotLooked", 0);
+        }
+
+        public override string LabelNoCount
+        {
+            get { return string.IsNullOrEmpty(maker) ? base.LabelNoCount : maker + "'s " + base.LabelNoCount; }
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned || string.IsNullOrEmpty(maker)) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.LabelShort != maker || !p.Awake() || p.GetRoom() != room) continue;
+                    lastDay = day;
+                    looked++;
+                    PitThoughts.Give(p, "OS_PitThought_MyThumbPot");
+                    MoteMaker.ThrowText(DrawPos, Map, "*lopsided, and theirs*", 3f);
+                    return;
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's thumb pot: " + e, 81237401); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Thrown by " + (string.IsNullOrEmpty(maker) ? "somebody" : maker) + " on the little wheel in the drowned pottery." + (looked > 0 ? "\nDays they have stopped to look at it: " + looked : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 
