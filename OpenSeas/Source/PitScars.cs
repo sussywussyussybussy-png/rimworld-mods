@@ -5,6 +5,12 @@
 //
 // THE CLOWN TRIGGERFISH'S PATCH (round 593): by day a clown triggerfish guards its patch of the reef and bites a diver
 // who comes beside it (not a hunter: a nip, now and then, and a message the first time on a layer).
+//
+// THE LAMPREY'S RING (round 1665): a pitch lamprey that comes off a diver (cut off, tended off, or letting go in the
+// air; Hediff_PitLamprey.PostRemoved) leaves a ring of small pale tooth marks on them for good, the first time
+// (OS_PitLampreyRing, on the torso, harmless). At home, out in the rain (RainRate RingRain or more, not under a roof),
+// the ring goes cold, as if something were fastened there again (OS_PitThought_LampreyRing, -2, half a day; looked at
+// every RingEvery ticks by Hediff_PitLampreyRing). ErrorOnce 81238100.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,6 +27,10 @@ namespace OpenSeas
 
         public const string Trigger = "Fish_Pit_ClownTrigger";
         public const float NipChance = 0.2f, Nip = 3f;
+
+        public const string Ring = "OS_PitLampreyRing", RingThought = "OS_PitThought_LampreyRing";
+        public const int RingEvery = 2500;
+        public const float RingRain = 0.25f;
 
         public static void Tick(Map map)
         {
@@ -69,6 +79,22 @@ namespace OpenSeas
             }
         }
 
+        // the lamprey has come off: the first time, it leaves its ring (round 1665)
+        public static void LampreyRing(Pawn p)
+        {
+            try
+            {
+                if (p == null || p.Dead || p.health == null || p.RaceProps == null || !p.RaceProps.Humanlike) return;
+                HediffDef ring = DefDatabase<HediffDef>.GetNamedSilentFail(Ring);
+                if (ring == null || p.health.hediffSet.HasHediff(ring)) return;
+                p.health.AddHediff(ring, p.RaceProps.body.corePart);
+                if (p.Faction == Faction.OfPlayer)
+                    Messages.Message("The pitch lamprey has left a ring of small pale tooth marks on " + p.LabelShort + "'s side. It will not fade.",
+                        new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamprey's ring: " + e, 81238100); }
+        }
+
         static void Bite(FishPawn f, Pawn d)
         {
             d.TakeDamage(new DamageInfo(DamageDefOf.Bite, Plug, 0f, -1f, f));
@@ -88,6 +114,20 @@ namespace OpenSeas
                 IntVec3 c = f.Position + GenRadial.RadialPattern[Rand.Range(9, 37)];
                 if (CesspitFish.Swims(c, f.Map)) { f.Position = c; f.Notify_Teleported(true, true); break; }
             }
+        }
+    }
+
+    // THE LAMPREY'S RING (round 1665): it goes cold in the rain, at home
+    public class Hediff_PitLampreyRing : HediffWithComps
+    {
+        public override void PostTick()
+        {
+            base.PostTick();
+            if (pawn == null || !pawn.Spawned || pawn.Dead || !pawn.IsHashIntervalTick(PitScars.RingEvery)) return;
+            Map m = pawn.Map;
+            if (m == null || m.weatherManager == null || CesspitLayers.DepthOf(m) >= 1) return;
+            if (m.weatherManager.RainRate < PitScars.RingRain || pawn.Position.Roofed(m)) return;
+            PitThoughts.Give(pawn, PitScars.RingThought);
         }
     }
 }

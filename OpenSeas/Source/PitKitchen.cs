@@ -94,7 +94,7 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
-                if (f != null && !f.Dead && f.Spawned && f.Fish != null && f.Fish.defName == Turtle) PitThoughts.Near(map, f.Position, Smell, "OS_PitThought_Stockpot");
+                if (f != null && !f.Dead && f.Spawned && f.Fish != null && f.Fish.defName == Turtle) PitThoughts.Near(map, f.Position, Smell, "OS_PitThought_Stockpot", false);     // a smell, not a sight (round 1666)
             }
         }
 

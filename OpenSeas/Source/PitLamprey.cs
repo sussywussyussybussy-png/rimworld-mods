@@ -12,6 +12,7 @@
 // OS_PitCook_LampreyPie: one lamprey and ten vegetables), the dish once sent to kings. Whoever eats one feels like one
 // (OS_PitThought_LampreyPie, +4, three days); whoever eats a second while the first is still on their mind has a
 // surfeit of lampreys (IngestionOutcomeDoer_PitLampreyPie): food poisoning, as a king had once. ErrorOnce 81237920.
+// THE LAMPREY'S RING (round 1665): however it comes off, it leaves a ring of tooth marks (PitScars.LampreyRing).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -117,6 +118,13 @@ namespace OpenSeas
         {
             base.Tended(quality, maxQuality, batchPosition);
             PitLamprey.Cut(pawn, null);
+        }
+
+        // however it comes off, it leaves its ring (round 1665, PitScars.LampreyRing)
+        public override void PostRemoved()
+        {
+            base.PostRemoved();
+            PitScars.LampreyRing(pawn);
         }
 
         public override void PostTick()
