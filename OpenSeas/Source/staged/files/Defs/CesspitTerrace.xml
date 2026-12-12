@@ -273,4 +273,23 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarketStallLit</defName>
+    <label>market stall, lit</label>
+    <description>The greengrocer's stall at night, a naphtha flare roaring at each end of the awning and throwing its hot yellow light over the apples and the oranges. The night market is open, and every price is still the same.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarketStallLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,1.2)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
