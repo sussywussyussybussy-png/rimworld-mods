@@ -100,9 +100,54 @@ namespace OpenSeas
             }
         }
 
+        // (round 134) set by a place in the works quarter (the printworks, the brewery) just before its T_Around: its
+        // streets are warehouses, not terraces. T_Around clears it again.
+        static bool tWarehouses;
+
+        // One row of warehouses, x0..x1, z0..z1 (15 deep): each a long brick store three plots wide with its loading doors
+        // on the street and on the lane, the packing cases stacked in bays either side of the gangway down the middle, an
+        // oil drum in a corner, the sack hoist coming down through the floor above; between each and the next its yard,
+        // cobbled, open front and back, now and then a drum left out.
+        static void T_WarehouseRow(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
+        {
+            for (int x = x0; x + 21 <= x1; x += 28)
+            {
+                CellRect wh = Span(x, z0, x + 21, z1);
+                bool skip = false;
+                foreach (IntVec3 c in wh) if (T_Kept(keep, c) || p.Middle(c)) { skip = true; break; }
+                if (skip) continue;
+                int d1 = z1 - z0, mx = x + 10;
+                Func<int, int> Z = delegate(int d) { return frontSouth ? z0 + d : z0 + d1 - d; };
+                foreach (IntVec3 c in wh) { p.Clear(c); p.Floor(c, p.main); }
+                foreach (IntVec3 c in wh.EdgeCells) p.Wall(c);
+                foreach (int d in new[] { 0, d1 })                                                         // the loading doors
+                    for (int o = -1; o <= 1; o++) { IntVec3 c = new IntVec3(mx + o, 0, Z(d)); p.Clear(c); p.Floor(c, p.hi); p.doors.Add(c); }
+                for (int d = 1; d < d1; d++) for (int o = -1; o <= 1; o++) p.Floor(new IntVec3(mx + o, 0, Z(d)), p.hi);   // the gangway
+                for (int d = 3; d <= d1 - 3; d += 3)
+                    foreach (int o in new[] { 3, 6, 14, 17 })
+                        Most(p, F("PackingCases"), x + o, Z(d), 0.6f);
+                Most(p, F("OilDrum"), x + 1, Z(d1 - 1), 0.4f);
+                Most(p, F("SackHoist"), mx - 3, Z(d1 / 2), 0.7f);
+                // the yard to the east of it, x+21..x+28
+                if (x + 28 <= x1)
+                {
+                    CellRect yd = Span(x + 22, z0, x + 27, z1);
+                    bool clear = true;
+                    foreach (IntVec3 c in yd) if (T_Kept(keep, c) || p.Middle(c)) { clear = false; break; }
+                    if (clear)
+                    {
+                        foreach (IntVec3 c in yd) { p.Clear(c); p.Floor(c, p.hi); }
+                        for (int d = 0; d <= d1; d++) p.Wall(new IntVec3(x + 28, 0, Z(d)));
+                        Most(p, F("OilDrum"), x + 23, Z(d1 / 2), 0.3f);
+                    }
+                }
+            }
+        }
+
         static void T_Terrace(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
         {
             if (tVillas) { T_VillaRow(p, x0, x1, z0, z1, frontSouth, keep); return; }
+            if (tWarehouses) { T_WarehouseRow(p, x0, x1, z0, z1, frontSouth, keep); return; }
             int n = 0, chapelLeft = 0;
             for (int x = x0; x + 7 <= x1; x += 7, n++)
             {
@@ -241,7 +286,7 @@ namespace OpenSeas
         // the place's own bounds
         static void T_Around(PitPlan p, List<CellRect> keep, List<CellRect> lanes)
         {
-            if (keep == null || keep.Count == 0) { tVillas = false; return; }
+            if (keep == null || keep.Count == 0) { tVillas = false; tWarehouses = false; return; }
             int x0 = 6, x1 = p.W - 7, zLo = 5, zHi = p.H - 6;
             CellRect occ = keep[0];
             List<CellRect> pad = new List<CellRect>();
@@ -258,7 +303,7 @@ namespace OpenSeas
             else if (sN >= zLo) T_Ground(p, Span(x0, zLo, x1, sN), p.hi, pad);
             if (zHi - (occ.maxZ + 4) >= 18) { T_Ground(p, Span(x0, occ.maxZ + 4, x1, occ.maxZ + 6), p.hi, pad); T_Town(p, x0, x1, occ.maxZ + 7, zHi, 1, pad); }
             T_Town(p, x0, x1, Mathf.Max(zLo, sN + 1), Mathf.Min(zHi, occ.maxZ + 3), 1, pad);
-            tVillas = false;
+            tVillas = false; tWarehouses = false;
         }
 
         // (round 84) A place that stands in the country, not in bare silt: keep is the place itself, its yards and lanes.

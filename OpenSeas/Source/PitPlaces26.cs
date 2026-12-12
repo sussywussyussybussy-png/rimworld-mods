@@ -107,6 +107,7 @@ namespace OpenSeas
             // ---- the street (round 71): the works stands in its town, the high street past its doors, the terraces round
             // about that read its paper; the loading yard east kept clear
             CellRect yard = Span(b.maxX + 1, mz - 6, b.maxX + 10, mz + 6);
+            tWarehouses = true;                                                                    // (round 134) the printworks stands among warehouses
             T_Around(p, new List<CellRect> { b, yard });
             Put(p, stand, (nr.minX + nr.maxX) / 2 + 5, b.minZ - 3); Put(p, stand, mx + 12, b.minZ - 3);
             foreach (IntVec3 c in yard) if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); }

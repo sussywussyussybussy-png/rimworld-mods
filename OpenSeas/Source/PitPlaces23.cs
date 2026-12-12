@@ -117,6 +117,7 @@ namespace OpenSeas
 
             // ---- the street (round 71): the brewery stands in its town, the high street past the tap's door, the terraces
             // round about whose pubs it sent its drays to
+            tWarehouses = true;                                                                    // (round 134) the brewery stands among warehouses
             T_Around(p, new List<CellRect> { b });
 
             ClearDoors(p);
