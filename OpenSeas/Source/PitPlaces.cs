@@ -94,6 +94,59 @@ namespace OpenSeas
             }
         }
 
+        // (round 212) specks: a cell or two of open floor that nothing reaches from the middle, left between two walls that
+        // happen to stand a cell apart (a house built against its neighbour, a wall that ran past the end of another).
+        // Each pocket of at most `most` cells is filled in: with wall where a wall stands next to it, else with rock.
+        // Larger pockets are rooms, and are left for the generator's joining-up.
+        static void Unspeck(PitPlan p, int most)
+        {
+            Map map = p.map;
+            int w = p.W;
+            bool[] seen = new bool[w * p.H];
+            Queue<IntVec3> q = new Queue<IntVec3>();
+            q.Enqueue(p.mid); seen[p.mid.z * w + p.mid.x] = true;
+            while (q.Count > 0)
+            {
+                IntVec3 c = q.Dequeue();
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[i];
+                    if (!n.InBounds(map) || seen[n.z * w + n.x] || !n.Standable(map)) continue;
+                    seen[n.z * w + n.x] = true; q.Enqueue(n);
+                }
+            }
+            foreach (IntVec3 s in map.AllCells)
+            {
+                if (seen[s.z * w + s.x] || !p.In(s) || !s.Standable(map)) continue;
+                List<IntVec3> cells = new List<IntVec3>();
+                q.Enqueue(s); seen[s.z * w + s.x] = true;
+                while (q.Count > 0)
+                {
+                    IntVec3 c = q.Dequeue();
+                    cells.Add(c);
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        if (!n.InBounds(map) || seen[n.z * w + n.x] || !n.Standable(map)) continue;
+                        seen[n.z * w + n.x] = true; q.Enqueue(n);
+                    }
+                }
+                if (cells.Count > most) continue;
+                foreach (IntVec3 c in cells)
+                {
+                    if (c.GetEdifice(map) != null || p.Middle(c)) continue;
+                    bool walled = false;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        Building b = n.InBounds(map) ? n.GetEdifice(map) : null;
+                        if (b != null && b.def == ThingDefOf.Wall) walled = true;
+                    }
+                    if (walled) p.Wall(c); else p.Rock(c);
+                }
+            }
+        }
+
         // an anchor lying on the ground: a shank, a stock across its top, two flukes
         static void Anchor(PitPlan p, IntVec3 a, Rot4 r)
         {

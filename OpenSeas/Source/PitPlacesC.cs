@@ -542,6 +542,7 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            Unspeck(p, 6);                                                     // (round 212)
         }
 
         // THE DROWNED MOTOR GARAGE. "A motor garage on the corner of the square, sunk whole: two petrol pumps on the

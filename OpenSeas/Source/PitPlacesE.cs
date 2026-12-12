@@ -542,6 +542,7 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            Unspeck(p, 12);                                                    // (round 212) and a wreck's hull sealed all round
             // (round 185) the salvagers' camp on the near side of the great ship: the winch they were lifting her bell with,
             // and what they had already pulled out of the wrecks, sorted
             ThingDef winch = F("SalvageWinch"), fittings = F("FittingsPile");

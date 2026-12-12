@@ -114,6 +114,7 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            Unspeck(p, 6);                                                     // (round 212) the cell left by the burnt house
         }
     }
 }
