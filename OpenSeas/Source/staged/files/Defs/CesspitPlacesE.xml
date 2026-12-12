@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TownWell</defName>
+    <label>town well</label>
+    <description>The well in the middle of the square, its ring of cut stones worn into dips where the buckets rested, a windlass over it under a little roof. The rope goes down into dark water, under the water. Nobody can say how a well under the sea has water in it that is not the sea, but it does, and it is sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TownWell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,3)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NamelessStatue</defName>
+    <label>nameless statue</label>
+    <description>A statue on a plinth in a little square, of somebody in a long robe holding out one hand. The face has worn quite smooth, and so has the plinth where the name was cut: you can feel with your fingers where the letters were, and not one of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NamelessStatue</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlankSignpost</defName>
+    <label>fingerpost</label>
+    <description>A wooden fingerpost at a crossing, three arms pointing three ways down three streets. The names have weathered off all of them. The arms still point, very firmly, as if that were enough.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlankSignpost</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HouseHearth</defName>
+    <label>cold hearth</label>
+    <description>The hearth of a house in the sunken city, a stone chimney breast and a crane with a black kettle still on its hook. The ashes in the grate are the ashes of the last fire. Somebody swept round them first.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HouseHearth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TankGlass</defName>
+    <label>tank glass</label>
+    <description>A pane of the thick old glass that fronts a tank, green at the edges, held in a brass frame. On the outside, at about the height of a fish, the glass is clouded with nose-prints.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TankGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TankLabel</defName>
+    <label>exhibit label</label>
+    <description>A brass label screwed to the glass of a tank, three lines in a careful engraved hand, in no language anyone has. The fish stop in front of it and stay a while, as if reading.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TankLabel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TankAir</defName>
+    <label>dry air</label>
+    <description>The air inside a tank, held in behind the glass: dry, still, a little warm, with dust hanging in it in the lamplight. It has not been breathed by anybody for a very long time. Nothing in the sea can get in, and nothing in the tank has wanted to get out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TankAir</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ExhibitLamp</defName>
+    <label>standard lamp</label>
+    <description>A standard lamp with a fringed shade, inside a tank, lit. Somebody keeps it lit. The bulb never goes, and there is no wire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ExhibitLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ExhibitChair</defName>
+    <label>fireside chair</label>
+    <description>An armchair in faded chintz with a crocheted cover on its back, set at an angle to a fire that is only painted on the wall. The seat is sunk in the shape of someone sitting there, and the fish look at the shape for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ExhibitChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ExhibitTable</defName>
+    <label>tea table</label>
+    <description>A little round table with a lace cloth, inside a tank, laid for one: a cup and saucer, a plate with one biscuit on it. The tea in the cup is still faintly warm, through the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ExhibitTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ExhibitBed</defName>
+    <label>iron bed</label>
+    <description>A narrow iron bed inside a tank, made up tight with a patchwork quilt, the pillow plumped. It has never been slept in, or it has been made again every morning by somebody very careful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ExhibitBed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaintedTown</defName>
+    <label>painted backdrop</label>
+    <description>The back wall of a tank, painted: a little town with red roofs under green hills and a yellow sun, done by somebody who had only heard about towns. In the middle of it there is a little painted door with a brass knob, and the knob is real.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaintedTown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.2,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,1)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggSapling</defName>
+    <label>egg sapling</label>
+    <description>A young egg tree in the nursery rows, a pale stem no thicker than a finger and a few twigs, each with an egg on it as small as a pea in a bead of jelly. Some of the peas are moving already.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggSapling</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OrchardLadder</defName>
+    <label>orchard ladder</label>
+    <description>A three-legged orchard ladder, the kind that stands on its own between the trees, left open under a branch. The top rung is worn pale and sticky with old jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OrchardLadder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggCrate</defName>
+    <label>egg crates</label>
+    <description>Wooden crates packed with straw and eggs, stacked ready to go out, the jelly dried to a shine on them. They were never sent. Now and then one of the crates shifts by itself.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpentShells</defName>
+    <label>spent shells</label>
+    <description>A litter of broken shells and a skin of jelly gone slack on the silt, where a clutch fell and hatched. Whatever came out has gone. The shells are still warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpentShells</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GreatEgg</defName>
+    <label>great egg</label>
+    <description>An egg as big as a diver, lying in its own skin of jelly in the nest-mound, warm to the hand. There is something curled up dark inside, and if you keep your hand there long enough it turns over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GreatEgg</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Figurehead</defName>
+    <label>figurehead</label>
+    <description>The figurehead of a ship that went down the cesspit, lying on her back in the silt where the bow broke off: a carved woman with her arms crossed and her paint coming away in flakes, weed in her wooden hair. She is looking up, the way she always looked ahead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Figurehead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShipsWheel</defName>
+    <label>ship's wheel</label>
+    <description>A ship's wheel sunk half into the silt, its spokes standing up out of it. Give it a turn and it turns, and somewhere off among the wrecks something groans and shifts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShipsWheel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Rudder</defName>
+    <label>rudder</label>
+    <description>A rudder torn off its sternpost, lying flat, its iron pintles rusted to stumps. It steered something all the way down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Rudder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChainHeap</defName>
+    <label>heap of anchor chain</label>
+    <description>Anchor chain in a heap, every link as long as an arm, rusted into one great lump. Somebody paid it all out, link after link, and it never found a bottom until it found this one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChainHeap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkDinghy</defName>
+    <label>sunk rowing boat</label>
+    <description>A rowing boat lying in its row with the others, planked and patched, half full of silt, one oar still shipped. They have been laid out side by side as if somebody had come down and put them in order.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkDinghy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,4.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(2,4)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HullRibs</defName>
+    <label>boat's ribs</label>
+    <description>The ribs of a boat standing up out of the silt like the ribs of an animal, the planks long gone from them and weed growing up through. The keel between them still runs straight.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HullRibs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_UprightBell</defName>
+    <label>standing diving bell</label>
+    <description>A brass diving bell standing upright on its rim on the silt, its chain going straight up taut into the black, as if whatever was holding it up there were still holding. The portholes are dark. Knock on it and the knock comes back from inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/UprightBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChainDown</defName>
+    <label>chain from above</label>
+    <description>A chain hanging down out of the black, and the slack of it heaped on the silt where it ends. Pull on it and it is fast to something, a very long way up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChainDown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bathysphere</defName>
+    <label>bathysphere</label>
+    <description>A steel ball with three thick portholes and a round hatch, bolted shut from the inside, sunk to its middle in a crater of thrown-up silt. Its cable goes up into the dark, cut or not cut. The glass of the portholes is fogged on the inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bathysphere</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BallastWeights</defName>
+    <label>ballast weights</label>
+    <description>Cast-iron ballast weights in a row, slipped off a bell's skirt. They were meant to be dropped to come up again. Somebody dropped them, and did not come up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BallastWeights</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AirHose</defName>
+    <label>air hose</label>
+    <description>Red rubber air hose lying in loose coils on the silt, a brass coupling at its end with nothing on it. A breath of old air comes out of it now and then, from somewhere up the line.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AirHose</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>
