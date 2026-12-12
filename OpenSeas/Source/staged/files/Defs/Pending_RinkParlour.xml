@@ -33,4 +33,23 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1550: a drowned ice cream eaten at home (PitParlour, CompPitDrownedCone) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ConeAtHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a drowned ice cream</label>
+        <description>I ate one of the ice creams from the drowned parlour. It still had not melted. It tasted of the flavour on the little card, exactly, and for a minute I was back at the counter.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a drowned ice cream on a hot day</label>
+        <description>I ate one of the ice creams from the drowned parlour on a hot day, the only cold thing for miles, and it still had not melted. I made it last as long as I could.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

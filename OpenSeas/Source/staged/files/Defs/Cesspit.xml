@@ -21034,6 +21034,8 @@
     </statBases>
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
+      <!-- round 1550: a cone at home (PitParlour, CompPitDrownedCone) -->
+      <li Class="OpenSeas.CompProperties_PitDrownedCone" />
     </comps>
   </ThingDef>
   <ThoughtDef>
