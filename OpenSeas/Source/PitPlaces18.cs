@@ -114,9 +114,19 @@ namespace OpenSeas
 
             // ---- the street outside, the pillar boxes, the lamps
             int st0 = b.minZ - G(12);
-            Fill(p, Span(b.minX - G(10), st0, b.maxX + G(10), b.minZ - 1), tile);
-            for (int x = b.minX - G(6); x <= b.maxX + G(6); x += 14) { Most(p, lamp, x, st0 + 1, 0.9f); Most(p, lamp, x + 7, b.minZ - 2, 0.8f); }
+            int sx0 = Mathf.Min(6, b.minX - G(10)), sx1 = Mathf.Max(p.W - 7, b.maxX + G(10));            // (round 69) the street runs on
+            Fill(p, Span(sx0, st0, sx1, b.minZ - 1), tile);
+            for (int x = sx0 + 4; x <= sx1 - 4; x += 14) { Most(p, lamp, x, st0 + 1, 0.9f); Most(p, lamp, x + 7, b.minZ - 2, 0.8f); }
             for (int x = mx - G(70); x <= mx + G(70); x += G(35)) Put(p, pillar, x, b.minZ - G(5));
+            // (round 69) the town round about: terraces across the street, and behind, over the back lane, more streets;
+            // the parcel office's loading door onto the lane
+            T_Town(p, sx0, sx1, st0 - 1, 5, -1, null);
+            if (p.H - 6 - b.maxZ > 20)
+            {
+                T_Ground(p, Span(sx0, b.maxZ + 1, sx1, b.maxZ + 3), tile, null);
+                Gap(p, new IntVec3((w2 + b.maxX) / 2, 0, b.maxZ), true, 3);
+                T_Town(p, sx0, sx1, b.maxZ + 4, p.H - 6, 1, null);
+            }
 
             ClearDoors(p);
             p.Rim(4f);
