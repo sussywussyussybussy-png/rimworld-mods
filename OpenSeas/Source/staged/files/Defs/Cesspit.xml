@@ -17479,7 +17479,7 @@
       <wall>6</wall>
       <boulders>3</boulders>
       <feature>OS_PitFeature_GlassSponge</feature>
-      <features>55</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_GlassKelp</plant>
       <plantPatches>5</plantPatches>
@@ -18413,7 +18413,7 @@
       <rock>Marble</rock>
       <boulders>3</boulders>
       <feature>OS_PitFeature_GlassFlower</feature>
-      <features>55</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_GlassKelp</plant>
       <plantPatches>5</plantPatches>
@@ -18613,7 +18613,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_SaltPillar</feature>
-      <features>26</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>

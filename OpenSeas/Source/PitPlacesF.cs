@@ -1,0 +1,547 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.Noise;
+
+// THE GRAND INTERIORS (agent F's round): the sponge cathedral, the salt cathedral, the bone choir, the drowned garden and
+// the glass garden, each laid out as its description says and none of them the old Nave (a box with two colonnades):
+//  - the sponge cathedral has no walls at all: its church is drawn by the sponges themselves, standing in rows in the
+//    plan of a cross on the dark silt, a ring at the crossing, chapels and an apse of sponges;
+//  - the salt cathedral is cut out of the rock: a cross-shaped nave carved into a mountain of salt, saints in niches,
+//    a window let into the floor with the light coming up through it, an altar of salt in the apse, old workings beyond;
+//  - the bone choir is a choir: banks of stalls of bone stepping up either side of an aisle, a screen of white stone
+//    behind them, great ribs vaulting over, the bone organ and the choirmaster's lectern at the head;
+//  - the drowned garden is a walled formal garden gone under: walks, a pond round the hole, parterres and a sundial,
+//    a topiary lawn, a wilderness with a gazebo, a kitchen garden with the gardener's shed, a pergola, urns, benches;
+//  - the glass garden is laid out as one great glass flower: eight petal beds of glass flowers round a heart of bell
+//    jars, a ring walk hung with glass chimes, the old glasshouses fallen at the corners.
+// A partial of PitLayouts (LayBase finds <Key>Layout by name). Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public static partial class PitLayouts
+    {
+        // ---------------------------------------------------------------- helpers (F_)
+        // a direction by compass angle, worked out here rather than by FromAngleFlat, so which half of a ring is meant is plain: 0 east, 90 north
+        static Vector3 F_Dir(float deg) { float r = deg * Mathf.Deg2Rad; return new Vector3(Mathf.Cos(r), 0f, Mathf.Sin(r)); }
+        static float F_Dot(Vector3 a, Vector3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+        static IntVec3 F_C(PitPlan p, int dx, int dz) { return new IntVec3(p.mid.x + dx, 0, p.mid.z + dz); }
+        static void F_Carve(PitPlan p, CellRect r, TerrainDef t)
+        {
+            foreach (IntVec3 c in r) if (c.InBounds(p.map) && p.In(c)) { p.Clear(c); if (t != null) p.Floor(c, t); }
+        }
+        static void F_CarveDisc(PitPlan p, Vector3 v, float r, TerrainDef t)
+        {
+            p.Disc(v, r, delegate(IntVec3 c) { if (p.In(c)) { p.Clear(c); if (t != null) p.Floor(c, t); } });
+        }
+        static void F_Floor(PitPlan p, IntVec3 c, TerrainDef t) { if (t != null && c.InBounds(p.map) && !p.Middle(c) && !p.Solid(c)) p.Floor(c, t); }
+
+        // ---------------------------------------------------------------- THE SPONGE CATHEDRAL
+        // "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the
+        // water moving through them hums." No wall anywhere: the church is the sponges. On the dark silt they stand in
+        // rows in the plan of a cross: the long nave running west from the hole, the short chancel east of it ending in
+        // a half round apse, the two transept arms north and south, each arm with its inner arcade and its outer aisle
+        // wall of sponges and a path of pale glass sand down the middle. At the crossing, round the hole, a ring of them
+        // open to the four arms; little chapels of sponges in half rounds off the aisles; at the west end the great door
+        // between two spurs of rock. Here and there one has come down and lies on its side. Outside the cross the dark,
+        // with wild sponges standing about in twos and threes, and boulders.
+        static void SpongesLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            p.NoiseFloor(0.05f);
+            foreach (IntVec3 c in p.map.AllCells) if (c.GetTerrain(p.map) == p.hi) p.Floor(c, p.main);     // the pale sand only where the church is
+            ThingDef sp = F("GlassSponge"), fallen = F("FallenSponge");
+            int mx = p.mid.x, mz = p.mid.z;
+            int west = (int)(p.Reach * 0.92f), east = (int)(p.Reach * 0.5f), arm = (int)(p.Reach * 0.5f);
+            Action<int, int> pillar = delegate(int x, int z)
+            {
+                if (Chance(0.05f)) { Put(p, fallen, x, z + (Chance(0.5f) ? 1 : -1)); return; }
+                Most(p, sp, x, z, 0.96f);
+            };
+            // the pale sand down the middle of each arm, the floor of the crossing
+            Fill(p, Span(mx - west, mz - 5, mx + east, mz + 5), p.hi);
+            Fill(p, Span(mx - 5, mz - arm, mx + 5, mz + arm), p.hi);
+            p.Disc(p.MidV, 17f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
+            // the chapels off the nave: where they open, the aisle wall has a gap
+            List<int> chapels = new List<int>();
+            for (int u = -west + 14; u < -24; u += 22) chapels.Add(u);
+            // the nave and the chancel
+            for (int u = -west; u <= east; u += 3)
+            {
+                if (Mathf.Abs(u) < 20) continue;
+                pillar(mx + u, mz + 8); pillar(mx + u, mz - 8);
+                bool chapel = false;
+                foreach (int ch in chapels) if (Mathf.Abs(u - ch) <= 4) chapel = true;
+                if (!chapel) { pillar(mx + u, mz + 16); pillar(mx + u, mz - 16); }
+            }
+            // the transepts, closed at their ends
+            for (int v = -arm; v <= arm; v += 3)
+            {
+                if (Mathf.Abs(v) < 20) continue;
+                pillar(mx + 8, mz + v); pillar(mx - 8, mz + v); pillar(mx + 16, mz + v); pillar(mx - 16, mz + v);
+            }
+            for (int x = -16; x <= 16; x += 3) if (Mathf.Abs(x) > 3) { pillar(mx + x, mz + arm + 2); pillar(mx + x, mz - arm - 2); }
+            // the crossing: a ring round the hole, open to the four arms
+            for (float a = 0f; a < 360f; a += 9f)
+            {
+                if (Mathf.Abs(Mathf.DeltaAngle(a, Mathf.Round(a / 90f) * 90f)) < 26f) continue;
+                IntVec3 c = At(p, a, 19f); pillar(c.x, c.z);
+            }
+            // the chapels: a half round of sponges standing out from each gap in the aisle wall, one sponge in the middle
+            foreach (int ch in chapels)
+                foreach (int s in new[] { -1, 1 })
+                {
+                    Vector3 o = new Vector3(mx + ch + 0.5f, 0f, mz + s * 17 + 0.5f);
+                    for (float a = 0f; a < 360f; a += 24f)
+                    {
+                        Vector3 d = F_Dir(a);
+                        if (d.z * s < 0.05f) continue;
+                        IntVec3 c = (o + d * 6.5f).ToIntVec3(); pillar(c.x, c.z);
+                    }
+                    p.Disc(o + new Vector3(0f, 0f, s * 2.5f), 3.5f, delegate(IntVec3 c) { F_Floor(p, c, p.hi); });
+                    Put(p, sp, mx + ch, mz + s * 21);
+                }
+            // the apse at the east end of the chancel: two half rounds of sponges, a knot of them where the altar would be
+            Vector3 apse = new Vector3(mx + east + 0.5f, 0f, mz + 0.5f);
+            p.Disc(apse, 15f, delegate(IntVec3 c) { if (c.x >= apse.x - 1f) F_Floor(p, c, p.hi); });
+            for (float a = -90f; a <= 90f; a += 7f) { IntVec3 c = (apse + F_Dir(a) * 16f).ToIntVec3(); pillar(c.x, c.z); }
+            for (float a = -70f; a <= 70f; a += 14f) { IntVec3 c = (apse + F_Dir(a) * 9.5f).ToIntVec3(); pillar(c.x, c.z); }
+            IntVec3 heart = (apse + new Vector3(6f, 0f, 0f)).ToIntVec3();
+            for (int k = 0; k < 6; k++) { IntVec3 c = (p.V(heart) + Vector3Utility.FromAngleFlat(k * 60f) * 2f).ToIntVec3(); Put(p, sp, c.x, c.z); }
+            Put(p, sp, heart.x, heart.z);
+            // the west door: two spurs of rock and the way in between
+            foreach (int s in new[] { -1, 1 })
+                for (int k = 0; k < 6; k++) p.Disc(new Vector3(mx - west - 2 - k * 1.2f, 0f, mz + s * (12 + k * 0.6f)), 2.6f - k * 0.3f, delegate(IntVec3 c) { p.Rock(c); });
+            // outside the cross: wild sponges in twos and threes, a few fallen, and boulders
+            for (int k = 0; k < 60; k++)
+            {
+                IntVec3 at = new IntVec3(Rand.Range(8, p.W - 8), 0, Rand.Range(8, p.H - 8));
+                if (F_InCross(p, at, west, east, arm)) continue;
+                int n = Rand.Range(1, 4);
+                for (int i = 0; i < n; i++) Put(p, Chance(0.12f) ? fallen : sp, at.x + Rand.Range(-2, 3), at.z + Rand.Range(-2, 3));
+            }
+            for (int k = 0; k < 16; k++)
+            {
+                IntVec3 at = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                if (F_InCross(p, at, west + 4, east + 4, arm + 4)) continue;
+                p.Disc(p.V(at), Rand.Range(1.5f, 3.5f), delegate(IntVec3 c) { p.Rock(c); });
+            }
+            ClearDoors(p);
+            Unshut(p);
+            p.Rim(4f);
+        }
+        static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
+        {
+            int dx = c.x - p.mid.x, dz = c.z - p.mid.z;
+            if (dx >= -west - 4 && dx <= east + 18 && Mathf.Abs(dz) <= 30) return true;
+            if (Mathf.Abs(dx) <= 22 && Mathf.Abs(dz) <= arm + 6) return true;
+            return false;
+        }
+
+        // ---------------------------------------------------------------- THE SALT CATHEDRAL
+        // "A nave cut out of a mountain of rock salt, white and rose, so high the roof is lost; pillars of salt in rows
+        // down it, some of them worn into the shapes of people, and a light coming up through the floor as if through a
+        // window." Everything is the mountain (the rock) but what was cut out of it:
+        //  - the nave, north and south through the hole, with its aisles; two rows of salt pillars (PitSalt's: they are
+        //    chipped, and they speak) down the middle, and great columns left standing in the rock between nave and aisle;
+        //  - the transepts east and west, ending in round chapels where the pillars stand together like people talking;
+        //  - niches cut in the aisle walls, each with one pillar standing in it like a saint;
+        //  - the window in the floor: a rose of salt-glass at the crossing round the hole, its tracery dark brine, and
+        //    tall lancets of it down the middle of the nave, the light coming up through them;
+        //  - the apse at the north end, steps up to the altar cut out of the salt, pillars round it in a half ring;
+        //  - at the south end the narthex, and old workings: galleries wandering off into the salt from the transepts.
+        static void SaltLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            foreach (IntVec3 c in p.map.AllCells) { p.Floor(c, p.main); if (p.In(c)) p.Rock(c); }
+            ThingDef pillar = F(PitSalt.Pillar);
+            int mx = p.mid.x, mz = p.mid.z;
+            int south = (int)(p.Reach * 0.85f), north = (int)(p.Reach * 0.62f), tr = (int)(p.Reach * 0.48f);
+            // the cut
+            F_Carve(p, Span(mx - 18, mz - south, mx + 18, mz + north), p.main);
+            F_CarveDisc(p, new Vector3(mx + 0.5f, 0f, mz + north + 0.5f), 18.5f, p.main);
+            F_Carve(p, Span(mx - tr, mz - 13, mx + tr, mz + 13), p.main);
+            F_CarveDisc(p, p.MidV, 24f, p.main);
+            F_Carve(p, Span(mx - 28, mz - south - 12, mx + 28, mz - south), p.main);          // the narthex
+            foreach (int s in new[] { -1, 1 }) F_CarveDisc(p, new Vector3(mx + s * tr + 0.5f, 0f, mz + 0.5f), 12f, p.main);
+            // the aisles: the outer strip of the nave in the salt flat, worn smoother by feet
+            Fill(p, Span(mx - 18, mz - south, mx - 13, mz + north), p.hi);
+            Fill(p, Span(mx + 13, mz - south, mx + 18, mz + north), p.hi);
+            // the niches, each with its saint
+            for (int z = mz - south + 8; z < mz + north - 4; z += 14)
+            {
+                if (Mathf.Abs(z - mz) < 22) continue;
+                foreach (int s in new[] { -1, 1 })
+                {
+                    F_Carve(p, Span(mx + s * 19, z - 2, mx + s * 23, z + 2), p.hi);
+                    Put(p, pillar, mx + s * 22, z);
+                }
+            }
+            // the great columns left in the rock between nave and aisle
+            for (int z = mz - south + 4; z < mz + north; z += 10)
+            {
+                if (Mathf.Abs(z - mz) < 27) continue;
+                foreach (int s in new[] { -1, 1 }) p.Disc(new Vector3(mx + s * 12 + 0.5f, 0f, z + 0.5f), 1.6f, delegate(IntVec3 c) { p.Rock(c); });
+            }
+            for (int x = mx - tr + 6; x < mx + tr - 5; x += 10)
+            {
+                if (Mathf.Abs(x - mx) < 27) continue;
+                foreach (int s in new[] { -1, 1 }) p.Disc(new Vector3(x + 0.5f, 0f, mz + s * 9 + 0.5f), 1.4f, delegate(IntVec3 c) { p.Rock(c); });
+            }
+            // the window in the floor: lancets down the nave, the rose at the crossing
+            for (int z0 = mz - south + 6; z0 + 10 < mz + north - 4; z0 += 15)
+            {
+                if (z0 + 10 > mz - 24 && z0 < mz + 24) continue;
+                for (int z = z0; z <= z0 + 10; z++)
+                    for (int x = mx - 3; x <= mx + 3; x++)
+                    {
+                        bool lead = Mathf.Abs(x - mx) == 3 || z == z0 || z == z0 + 10 || z == z0 + 5 || (x == mx && z > z0 + 5);
+                        F_Floor(p, new IntVec3(x, 0, z), lead ? p.lo : p.hi);
+                    }
+            }
+            p.Disc(p.MidV, 22f, delegate(IntVec3 c)
+            {
+                if (p.Middle(c) && c.InHorDistOf(p.mid, 6f)) return;
+                float dx = c.x + 0.5f - p.MidV.x, dz = c.z + 0.5f - p.MidV.z, r = Mathf.Sqrt(dx * dx + dz * dz);
+                float a = Mathf.Atan2(dz, dx) * Mathf.Rad2Deg;
+                bool ring = Mathf.Abs(r - 10f) < 0.6f || Mathf.Abs(r - 15.5f) < 0.6f || r > 21.2f;
+                float spoke = Mathf.Abs(Mathf.DeltaAngle(a, Mathf.Round(a / 22.5f) * 22.5f)) * Mathf.Deg2Rad * r;
+                bool lead = ring || (r > 10f && spoke < 0.55f) || (r <= 10f && r > 6f && Mathf.Abs(Mathf.DeltaAngle(a, Mathf.Round(a / 45f) * 45f)) * Mathf.Deg2Rad * r < 0.55f);
+                // the petals of the rose between the outer rings
+                if (!lead && r > 15.5f && r < 21.2f && spoke > 2.2f) { p.Floor(c, p.main); return; }
+                p.Floor(c, lead ? p.lo : p.hi);
+            });
+            // the two rows of pillars down the nave and along the transepts
+            for (int z = mz - south + 3; z < mz + north + 6; z += 5)
+            {
+                if (Mathf.Abs(z - mz) < 26) continue;
+                Most(p, pillar, mx - 7, z, 0.94f); Most(p, pillar, mx + 7, z, 0.94f);
+            }
+            for (int x = mx - tr + 4; x < mx + tr - 3; x += 5)
+            {
+                if (Mathf.Abs(x - mx) < 26) continue;
+                Most(p, pillar, x, mz - 5, 0.9f); Most(p, pillar, x, mz + 5, 0.9f);
+            }
+            // the transept chapels: pillars standing together in a ring, like people come to see
+            foreach (int s in new[] { -1, 1 })
+            {
+                Vector3 o = new Vector3(mx + s * tr + 0.5f, 0f, mz + 0.5f);
+                p.Disc(o, 4f, delegate(IntVec3 c) { p.Floor(c, p.hi); });
+                for (int k = 0; k < 7; k++) { IntVec3 c = (o + Vector3Utility.FromAngleFlat(k * 360f / 7f + 20f) * 7.5f).ToIntVec3(); Put(p, pillar, c.x, c.z); }
+            }
+            // the apse: steps up, the altar, the half ring of pillars round it
+            Vector3 ap = new Vector3(mx + 0.5f, 0f, mz + north + 0.5f);
+            p.Disc(ap, 14f, delegate(IntVec3 c) { if (c.z >= mz + north - 6 && !p.Solid(c)) p.Floor(c, (c.z - (mz + north - 6)) % 3 == 0 ? p.main : p.hi); });
+            p.Disc(ap + new Vector3(0f, 0f, 5f), 6f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.hi); });
+            PutBig(p, F("SaltAltar"), new IntVec3(mx, 0, mz + north + 6));
+            for (float a = 10f; a <= 170f; a += 20f) { IntVec3 c = (ap + F_Dir(a) * 15f).ToIntVec3(); Put(p, pillar, c.x, c.z); }
+            // the narthex: a brine pool at either side of the doors
+            foreach (int s in new[] { -1, 1 }) p.Disc(new Vector3(mx + s * 19 + 0.5f, 0f, mz - south - 6 + 0.5f), 4f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.lo); });
+            // the old workings: galleries wandering off into the salt from the transept chapels and the narthex
+            List<Vector3> path = new List<Vector3>();
+            foreach (int s in new[] { -1, 1 })
+            {
+                Worm(p, new Vector3(mx + s * (tr + 10) + 0.5f, 0f, mz + 0.5f), s > 0 ? Rand.Range(20f, 70f) : Rand.Range(110f, 160f), 4f, 45, path);
+                Worm(p, new Vector3(mx + s * 26 + 0.5f, 0f, mz - south - 6 + 0.5f), s > 0 ? Rand.Range(-60f, -10f) : Rand.Range(190f, 240f), 3.5f, 35, path);
+            }
+            for (int i = 20; i < path.Count; i += 25)
+            {
+                F_CarveDisc(p, path[i], Rand.Range(4f, 6f), p.main);
+                p.Disc(path[i], 2.5f, delegate(IntVec3 c) { if (!p.Solid(c)) p.Floor(c, p.lo); });
+                IntVec3 c0 = (path[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 3.5f).ToIntVec3();
+                Put(p, pillar, c0.x, c0.z);
+            }
+            ClearDoors(p);
+            Unshut(p);
+            p.Rim(3f);
+        }
+
+        // ---------------------------------------------------------------- THE BONE CHOIR
+        // "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time."
+        // A choir as a cathedral has one, and nobody in it: the stalls, built of bone, in banks of four rows stepping up
+        // either side of an aisle that runs north and south through the hole, cross aisles between the banks; behind the
+        // top row of each side a screen of white stone, and outside that great ribs standing in a row, vaulting over the
+        // choir like the ribs of something enormous it was built inside. At the north end on its dais the bone organ, the
+        // hum coming out of its pipes, and the choirmaster's lectern before it with the soloists' stalls in a half ring;
+        // at the south end two tusks for a door. Out on the bone sand, among outcrops of white stone, old ribcages.
+        static void BoneLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            p.NoiseFloor(0.05f);
+            foreach (IntVec3 c in p.map.AllCells) if (c.GetTerrain(p.map) == p.lo) p.Floor(c, p.main);      // the bone sand everywhere, the shingle only round the stone
+            ThingDef stall = F("ChoirStall"), rib = F("Rib");
+            int mx = p.mid.x, mz = p.mid.z, half = (int)(p.Reach * 0.55f);
+            // the choir's floor: the aisle of silt, the banks in steps of sand and silt
+            Fill(p, Span(mx - 25, mz - half, mx + 25, mz + half), p.main);
+            Fill(p, Span(mx - 6, mz - half, mx + 6, mz + half), p.hi);
+            for (int k = 0; k < 4; k++)
+                foreach (int s in new[] { -1, 1 })
+                {
+                    int x0 = mx + s * (9 + k * 4);
+                    Fill(p, Span(x0 - s, mz - half + 4, x0 + s * 2, mz + half - 16), k % 2 == 0 ? p.main : p.hi);
+                }
+            // the stalls
+            for (int z = mz - half + 5; z <= mz + half - 17; z++)
+            {
+                if (Mathf.Abs(z - mz) < 12) continue;                                     // round the hole the floor is open
+                if ((z - (mz - half)) % 17 < 2) continue;                                // the cross aisles
+                if (z % 2 != 0) continue;
+                for (int k = 0; k < 4; k++) foreach (int s in new[] { -1, 1 }) Most(p, stall, mx + s * (9 + k * 4), z, 0.93f);
+            }
+            // the screens of white stone behind the top rows, with gaps at the cross aisles; the ribs outside them
+            foreach (int s in new[] { -1, 1 })
+            {
+                for (int z = mz - half + 2; z <= mz + half - 2; z++)
+                {
+                    bool gap = (z - (mz - half)) % 17 < 2 || Mathf.Abs(z - mz) < 3;
+                    if (!gap && Chance(0.92f)) p.Spire(new IntVec3(mx + s * 26, 0, z));
+                }
+                for (int z = mz - half; z <= mz + half; z += 5) Put(p, rib, mx + s * 29, z);
+                for (int z = mz - half + 2; z <= mz + half; z += 10) p.Disc(new Vector3(mx + s * 32 + 0.5f, 0f, z + 0.5f), 1.3f, delegate(IntVec3 c) { p.Spire(c); });
+            }
+            // the head of the choir: the dais, the organ, the lectern, the soloists in a half ring
+            Fill(p, Span(mx - 24, mz + half - 14, mx + 24, mz + half + 2), p.hi);
+            for (int x = mx - 24; x <= mx + 24; x++) F_Floor(p, new IntVec3(x, 0, mz + half - 14), p.main);
+            PutBig(p, F("BoneOrgan"), new IntVec3(mx, 0, mz + half - 1));
+            foreach (int s in new[] { -1, 1 }) for (int k = 0; k < 3; k++) p.Spire(new IntVec3(mx + s * (5 + k), 0, mz + half + 1));
+            Put(p, F("BoneLectern"), mx, mz + half - 10);
+            Vector3 head = new Vector3(mx + 0.5f, 0f, mz + half - 10 + 0.5f);
+            for (float a = 15f; a <= 165f; a += 15f) { IntVec3 c = (head + F_Dir(a) * 6.5f).ToIntVec3(); if (Mathf.Abs(c.x - mx) > 1 && c.z < mz + half - 3) Put(p, stall, c.x, c.z); }
+            // the south door: two tusks of bone, ribs leaning in
+            foreach (int s in new[] { -1, 1 })
+            {
+                p.Disc(new Vector3(mx + s * 8 + 0.5f, 0f, mz - half - 2 + 0.5f), 1.5f, delegate(IntVec3 c) { p.Spire(c); });
+                Put(p, rib, mx + s * 12, mz - half - 2); Put(p, rib, mx + s * 16, mz - half - 1);
+            }
+            // out on the bone sand: outcrops of white stone and old ribcages
+            for (int k = 0; k < 18; k++)
+            {
+                IntVec3 at = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                if (Mathf.Abs(at.x - mx) < 40 && Mathf.Abs(at.z - mz) < half + 10) continue;
+                float r = Rand.Range(1.5f, 4f);
+                p.Disc(p.V(at), r, delegate(IntVec3 c) { p.Spire(c); });
+                p.Disc(p.V(at), r + 2f, delegate(IntVec3 c) { if (!p.Solid(c) && Chance(0.5f)) p.Floor(c, p.lo); });
+            }
+            for (int k = 0; k < 5; k++)
+            {
+                IntVec3 at = new IntVec3(Rand.Range(16, p.W - 16), 0, Rand.Range(16, p.H - 16));
+                if (Mathf.Abs(at.x - mx) < 44 && Mathf.Abs(at.z - mz) < half + 12) continue;
+                bool alongX = Chance(0.5f);
+                for (int s = -4; s <= 4; s++)
+                    foreach (int side in new[] { -3, 3 })
+                        Put(p, rib, at.x + (alongX ? s * 2 : side), at.z + (alongX ? side : s * 2));
+            }
+            ClearDoors(p);
+            Unshut(p);
+            p.Rim(4f);
+        }
+
+        // ---------------------------------------------------------------- THE DROWNED GARDEN
+        // "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above." A great walled garden
+        // that went under with its gardens still laid out: inside a wall of rough rock with a gate at the end of each
+        // walk, two gravel walks crossing at a round pond (the hole in it, the light coming down into it from far above),
+        // urns at the corners of the pond and the ends of the walks, benches along them; and in the four quarters:
+        //  - the parterre: square beds of weed in a grid of gravel paths, the sundial in a round at the middle;
+        //  - the topiary lawn: clipped birds gone shaggy, standing on the silt in rows, benches to sit and look;
+        //  - the wilderness: weed let grow wild, a winding path through it to the gazebo, a bench inside;
+        //  - the kitchen garden: long beds in rows, sunflowers along the wall, the gardener's shed in the corner;
+        // and along the north wall the pergola, a gravel walk between two lines of columns.
+        static void GardenLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            p.NoiseFloor(0.05f);
+            int mx = p.mid.x, mz = p.mid.z;
+            CellRect g = Centred(p, Mathf.Min(p.W - 44, 190), Mathf.Min(p.H - 44, 176));
+            ThingDef urn = F("GardenUrn"), bench = F("Bench"), topiary = F("Topiary");
+            Fill(p, g.ContractedBy(2), p.main);
+            // the wall of rough rock round it, a gate at the end of each walk
+            Perlin n = new Perlin(0.1, 2.0, 0.5, 2, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in g.ExpandedBy(3))
+            {
+                if (!c.InBounds(p.map)) continue;
+                int e = Mathf.Min(Mathf.Min(c.x - (g.minX - 3), (g.maxX + 3) - c.x), Mathf.Min(c.z - (g.minZ - 3), (g.maxZ + 3) - c.z));
+                if (e > 2 + Mathf.RoundToInt((float)n.GetValue(c.x, 0, c.z) * 2.5f)) continue;
+                if (Mathf.Abs(c.x - mx) <= 3 || Mathf.Abs(c.z - mz) <= 3) { p.doors.Add(c); continue; }
+                p.Rock(c);
+            }
+            // the walks and the pond
+            for (int x = g.minX + 1; x <= g.maxX - 1; x++) for (int k = -2; k <= 2; k++) F_Floor(p, new IntVec3(x, 0, mz + k), p.lo);
+            for (int z = g.minZ + 1; z <= g.maxZ - 1; z++) for (int k = -2; k <= 2; k++) F_Floor(p, new IntVec3(mx + k, 0, z), p.lo);
+            p.Disc(p.MidV, 15f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.lo); });
+            p.Disc(p.MidV, 11.4f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });                  // the weed in the pond
+            RoundRoom(p, p.MidV, 12f, new float[] { 45f, 135f, 225f, 315f }, 4f);                                 // its kerb, steps down at the corners
+            for (int k = 0; k < 4; k++) { IntVec3 c = At(p, k * 90f, 14f); Put(p, urn, c.x, c.z); }
+            foreach (int s in new[] { -1, 1 })
+            {
+                Put(p, urn, mx - 4, s > 0 ? g.maxZ - 4 : g.minZ + 4); Put(p, urn, mx + 4, s > 0 ? g.maxZ - 4 : g.minZ + 4);
+                Put(p, urn, s > 0 ? g.maxX - 4 : g.minX + 4, mz - 4); Put(p, urn, s > 0 ? g.maxX - 4 : g.minX + 4, mz + 4);
+            }
+            for (int t = 22; t < 90; t += 13)
+                foreach (int s in new[] { -1, 1 })
+                {
+                    if (mx + s * t > g.minX + 6 && mx + s * t < g.maxX - 6) { Put(p, bench, mx + s * t, mz + 4); Put(p, bench, mx + s * t, mz - 4); }
+                    if (mz + s * t > g.minZ + 6 && mz + s * t < g.maxZ - 12) { Put(p, bench, mx + 4, mz + s * t); Put(p, bench, mx - 4, mz + s * t); }
+                }
+            // the quarters
+            CellRect nw = Span(g.minX + 3, mz + 5, mx - 5, g.maxZ - 11), ne = Span(mx + 5, mz + 5, g.maxX - 3, g.maxZ - 11);
+            CellRect sw = Span(g.minX + 3, g.minZ + 3, mx - 5, mz - 5), se = Span(mx + 5, g.minZ + 3, g.maxX - 3, mz - 5);
+            bool flip = Chance(0.5f);
+            F_Parterre(p, flip ? nw : ne); F_Topiary(p, flip ? ne : nw);
+            F_Wilderness(p, flip ? se : sw); F_Kitchen(p, flip ? sw : se);
+            // the pergola along the north wall
+            int pz = g.maxZ - 6;
+            for (int x = g.minX + 4; x <= g.maxX - 4; x++) for (int k = -1; k <= 1; k++) F_Floor(p, new IntVec3(x, 0, pz + k), p.lo);
+            for (int x = g.minX + 5; x <= g.maxX - 5; x += 4) { if (Mathf.Abs(x - mx) < 4) continue; Post(p, new IntVec3(x, 0, pz + 2)); Post(p, new IntVec3(x, 0, pz - 2)); }
+            // outside the wall: the weed grows as it likes, and rocks lie where they fell
+            for (int k = 0; k < 14; k++)
+            {
+                IntVec3 at = new IntVec3(Rand.Range(8, p.W - 8), 0, Rand.Range(8, p.H - 8));
+                if (g.ExpandedBy(6).Contains(at)) continue;
+                p.Disc(p.V(at), Rand.Range(1.5f, 3f), delegate(IntVec3 c) { p.Rock(c); });
+            }
+            ClearDoors(p);
+            Unshut(p);
+            p.Rim(4f);
+        }
+        static void F_Parterre(PitPlan p, CellRect q)
+        {
+            const int Bed = 7, Path = 3;
+            Vector3 mid = p.V(q.CenterCell);
+            for (int z = q.minZ + 2; z + Bed <= q.maxZ - 1; z += Bed + Path)
+                for (int x = q.minX + 2; x + Bed <= q.maxX - 1; x += Bed + Path)
+                {
+                    CellRect bed = new CellRect(x, z, Bed, Bed);
+                    if ((p.V(bed.CenterCell) - mid).magnitude < 10f) continue;
+                    foreach (IntVec3 c in bed) F_Floor(p, c, p.hi);
+                    if (Chance(0.35f)) Put(p, F("GardenUrn"), bed.CenterCell.x, bed.CenterCell.z);
+                }
+            foreach (IntVec3 c in q) if (c.GetTerrain(p.map) != p.hi) F_Floor(p, c, p.lo);
+            p.Disc(mid, 7f, delegate(IntVec3 c) { F_Floor(p, c, p.main); });
+            Put(p, F("Sundial"), q.CenterCell.x, q.CenterCell.z);
+            for (int k = 0; k < 4; k++) { IntVec3 c = (mid + Vector3Utility.FromAngleFlat(k * 90f + 45f) * 5f).ToIntVec3(); Put(p, F("Bench"), c.x, c.z); }
+        }
+        static void F_Topiary(PitPlan p, CellRect q)
+        {
+            ThingDef t = F("Topiary");
+            for (int z = q.minZ + 6; z <= q.maxZ - 6; z += 9)
+                for (int x = q.minX + 6; x <= q.maxX - 6; x += 9)
+                {
+                    p.Disc(new Vector3(x + 0.5f, 0f, z + 0.5f), 1.6f, delegate(IntVec3 c) { F_Floor(p, c, p.lo); });
+                    Most(p, t, x, z, 0.9f);
+                }
+            for (int x = q.minX + 10; x <= q.maxX - 10; x += 18) Put(p, F("Bench"), x, q.minZ + 1);
+        }
+        static void F_Wilderness(PitPlan p, CellRect q)
+        {
+            foreach (IntVec3 c in q) if (Chance(0.85f)) F_Floor(p, c, p.hi);
+            Vector3 gz = p.V(q.CenterCell) + new Vector3(Rand.Range(-8f, 8f), 0f, Rand.Range(-6f, 6f));
+            // a winding path from the walk's corner to the gazebo
+            Vector3 at = p.V(new IntVec3(q.maxX, 0, q.maxZ));
+            for (int s = 0; s < 80 && (at - gz).magnitude > 4f; s++)
+            {
+                Vector3 to = (gz - at).normalized, across = new Vector3(to.z, 0f, -to.x);
+                at += (to + across * Mathf.Sin(s * 0.35f) * 1.1f).normalized * 1.2f;
+                p.Disc(at, 1.2f, delegate(IntVec3 c) { if (q.Contains(c)) F_Floor(p, c, p.lo); });
+            }
+            p.Disc(gz, 5f, delegate(IntVec3 c) { F_Floor(p, c, p.main); });
+            for (int k = 0; k < 8; k++) { if (k == 1) continue; Post(p, (gz + Vector3Utility.FromAngleFlat(k * 45f) * 4.4f).ToIntVec3()); }
+            Put(p, F("Bench"), gz.ToIntVec3().x, gz.ToIntVec3().z + 2);
+            Put(p, F("GardenUrn"), gz.ToIntVec3().x, gz.ToIntVec3().z - 1);
+            for (int k = 0; k < 10; k++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(q.minX + 2, q.maxX - 1), 0, Rand.Range(q.minZ + 2, q.maxZ - 1));
+                if (Chance(0.5f)) Put(p, F("Topiary"), c.x, c.z); else p.Disc(p.V(c), 1.2f, delegate(IntVec3 d) { p.Rock(d); });
+            }
+        }
+        static void F_Kitchen(PitPlan p, CellRect q)
+        {
+            // long beds in rows, the corner furthest from the pond kept for the gardener's shed; sunflowers along the wall
+            bool west = q.CenterCell.x < p.mid.x;
+            int x0 = west ? q.minX + 13 : q.minX + 3, x1 = west ? q.maxX - 3 : q.maxX - 13;
+            for (int z = q.minZ + 3; z <= q.maxZ - 3; z += 4)
+                for (int x = x0; x <= x1; x++)
+                {
+                    F_Floor(p, new IntVec3(x, 0, z), p.hi); F_Floor(p, new IntVec3(x, 0, z + 1), p.hi);
+                    F_Floor(p, new IntVec3(x, 0, z + 2), p.lo);
+                }
+            for (int x = q.minX + 2; x <= q.maxX - 2; x += 2) Most(p, F("Sunflower"), x, q.minZ, 0.7f);
+            int sx = west ? q.minX + 5 : q.maxX - 5;
+            Put(p, F("GardenShed"), sx, q.minZ + 6);
+            Put(p, F("WaterTrough"), sx, q.minZ + 10);
+            Put(p, F("Bench"), sx + (west ? 3 : -3), q.minZ + 6);
+            for (int z = q.minZ + 14; z <= q.maxZ - 4; z += 3) Most(p, F("GardenUrn"), sx, z, 0.4f);        // pots stood out in a row
+        }
+
+        // ---------------------------------------------------------------- THE GLASS GARDEN
+        // "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It
+        // tinkles when the water moves." Laid out as one great glass flower, seen from above: eight petal-shaped beds of
+        // mirror round the hole, every one set thick with glass flowers (the light-eater's: their lights are drunk) and a
+        // path of sand down its midrib; at the heart a ring of bell jars, each over a flower; round the flower a ring walk
+        // with columns and glass chimes hung on crooks; and out at the corners the old glasshouses, their frames mostly
+        // fallen, cloches set out in rows on the staging, and glass flowers self-seeded all about.
+        static void GlassGardenLayout(PitPlan p)
+        {
+            p.ownExtras = true;
+            foreach (IntVec3 c in p.map.AllCells) p.Floor(c, p.main);
+            ThingDef flower = F("GlassFlower"), cloche = F("GlassCloche"), chimes = F("GlassChimes");
+            float a0 = Rand.Range(0f, 45f), petalAt = 38f, len = 24f, wid = 10f;
+            for (int k = 0; k < 8; k++)
+            {
+                Vector3 dir = Vector3Utility.FromAngleFlat(a0 + k * 45f), side = new Vector3(dir.z, 0f, -dir.x), o = p.MidV + dir * petalAt;
+                p.Disc(o, len + 1f, delegate(IntVec3 c)
+                {
+                    Vector3 d = p.V(c) - o; float u = F_Dot(d, dir) / len, v = F_Dot(d, side) / wid, e = u * u + v * v;
+                    if (e > 1f || p.Middle(c)) return;
+                    p.Floor(c, p.hi);
+                    if (Mathf.Abs(F_Dot(d, side)) < 0.8f) { p.Floor(c, p.main); return; }                   // the midrib path
+                    if (e < 0.85f && c.z % 4 == 0 && (c.x + (c.z % 8 == 0 ? 0 : 2)) % 4 == 0) Most(p, flower, c.x, c.z, 0.9f);
+                });
+            }
+            // the heart: a disc of mirror, bell jars in a ring
+            p.Disc(p.MidV, 14f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
+            for (float a = 0f; a < 360f; a += 22.5f) { IntVec3 c = At(p, a + a0 + 11.25f, 11.5f); Put(p, cloche, c.x, c.z); }
+            // the ring walk: columns, chimes between
+            float ring = 66f;
+            p.Ring(p.MidV, ring, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.6f, delegate(IntVec3 d) { if (!p.Solid(d) && !p.Middle(d)) p.Floor(d, p.hi); }); });
+            for (float a = 0f; a < 360f; a += 5f)
+            {
+                IntVec3 c = At(p, a, ring + 3f);
+                if (Mathf.RoundToInt(a) % 30 == 0) Post(p, c); else if (Mathf.RoundToInt(a) % 10 == 5) Put(p, chimes, c.x, c.z);
+            }
+            for (int k = 0; k < 8; k++) { IntVec3 c = At(p, a0 + 22.5f + k * 45f, ring - 3f); Put(p, F("Bench"), c.x, c.z); }
+            // the old glasshouses at the corners, their frames mostly fallen
+            foreach (int sx in new[] { -1, 1 })
+                foreach (int sz in new[] { -1, 1 })
+                {
+                    if (Chance(0.15f)) continue;
+                    bool alongX = Chance(0.5f);
+                    int w = alongX ? 26 : 12, h = alongX ? 12 : 26;
+                    IntVec3 cc = F_C(p, sx * 84, sz * 84);
+                    Strip(p, p.MidV + new Vector3(sx, 0f, sz).normalized * ring, p.V(cc), 2f, p.hi);                  // the path out to it
+                    CellRect gh = new CellRect(cc.x - w / 2, cc.z - h / 2, w, h);
+                    foreach (IntVec3 c in gh) F_Floor(p, c, p.hi);
+                    foreach (IntVec3 c in gh.EdgeCells) if ((c.x + c.z) % 3 == 0 && Chance(0.55f)) Post(p, c);
+                    for (int t = 2; t < (alongX ? w : h) - 2; t += 2)
+                        foreach (int o in new[] { -2, 2 })
+                        {
+                            IntVec3 c = alongX ? new IntVec3(gh.minX + t, 0, cc.z + o) : new IntVec3(cc.x + o, 0, gh.minZ + t);
+                            if (Chance(0.7f)) Put(p, Chance(0.75f) ? cloche : flower, c.x, c.z);
+                        }
+                    // broken panes: a scatter of the mirror floor round it, a column or two lying where it fell
+                    p.Disc(p.V(cc), 18f, delegate(IntVec3 c) { if (!gh.Contains(c) && Chance(0.12f)) F_Floor(p, c, p.hi); });
+                }
+            // flowers that seeded themselves outside the beds
+            for (int k = 0; k < 22; k++)
+            {
+                Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(ring + 8f, p.Reach - 4f);
+                int m = Rand.Range(2, 6);
+                for (int i = 0; i < m; i++) { IntVec3 c = (at + new Vector3(Rand.Range(-3f, 3f), 0f, Rand.Range(-3f, 3f))).ToIntVec3(); Put(p, flower, c.x, c.z); }
+            }
+            ClearDoors(p);
+            Unshut(p);
+            p.Rim(4f);
+        }
+    }
+}

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenSponge</defName>
+    <label>toppled glass sponge</label>
+    <description>A glass sponge that has come down, lying on its side in the silt like a lantern dropped in the street. Its lattice has cracked along one flank and the silica threads spill out of it, finer than hair. Water still goes through it, and it still hums, a little flatter than the others.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenSponge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltAltar</defName>
+    <label>salt altar</label>
+    <description>A long altar cut out of the living salt, white veined with rose, its steps worn hollow by knees. A cloth was laid on it once and the salt has come up through the weave and kept it, every fold, stiff as stone. Nothing has been set on it for a very long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltAltar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChoirStall</defName>
+    <label>bone choir stall</label>
+    <description>A choir stall built of long bones fitted together without a nail, the seat worn smooth and the hymn rest in front of it still holding a page. Sit in it and the hum of the place comes up through the seat, very low, as if somebody beside you had started a note and was waiting for you to find it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChoirStall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoneOrgan</defName>
+    <label>bone organ</label>
+    <description>An organ whose pipes are bones, the long bones of things nobody has names for, ranked tallest in the middle, with a keyboard of teeth. Nobody plays it. The water goes in at the bottom of the pipes and out at the top, and that is the hum.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoneOrgan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.4,3.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(5,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoneLectern</defName>
+    <label>choirmaster's lectern</label>
+    <description>A lectern of stacked vertebrae with a great book of music open on it and a baton of white bone laid across the page. The notes on the page are all the same note, written out over and over, as if the choir were learning it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoneLectern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Sundial</defName>
+    <label>drowned sundial</label>
+    <description>A sundial on a stone pillar, its gnomon gone green, the hours worn off its face. The light down here comes from straight above and casts no shadow, so it tells the same time all day: none at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Sundial</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenUrn</defName>
+    <label>garden urn</label>
+    <description>A stone urn on a plinth at the corner of a walk, chipped at the rim. Somebody planted it with something bright once. The weed has it now, and spills over the sides in long soft strands that lean all one way, towards the light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenUrn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Topiary</defName>
+    <label>overgrown topiary</label>
+    <description>A clipped box peacock that nobody has clipped since the water came. It has grown out shaggy and dark, weed through it, but if you stand back you can still see the tail spread and the small proud head.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Topiary</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassCloche</defName>
+    <label>glass cloche</label>
+    <description>A bell jar set over one of the glass flowers as if it were tender and the frost might get it. The flower inside is lit and quite still. Outside the jar the others tinkle when the water moves; this one never does.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassCloche</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(230,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassChimes</defName>
+    <label>glass chimes</label>
+    <description>Long tubes of coloured glass hung from an iron crook, with a little light at the top. They ring when the water moves and go on ringing for a while after it stops, which is how you know something has just gone past.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassChimes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,236,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
