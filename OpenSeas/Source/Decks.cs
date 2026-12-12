@@ -65,6 +65,16 @@ namespace OpenSeas
         public static IEnumerable<IntVec3> Cells(Map deck) { return Area(deck).Cells; }
         public static bool On(Map deck, IntVec3 c) { return Area(deck).Contains(c); }
 
+        // A cell of the hull itself: on the deck's map and not the framework's empty space round the hull
+        // (VMF_ImpassableFloor). A deck map is a rectangle; a ship, above all one turned on the sea, covers only part
+        // of it, and the rest is open sea to look at.
+        public static bool OnHull(Map deck, IntVec3 c)
+        {
+            if (deck == null || !c.IsValid || !c.InBounds(deck) || !On(deck, c)) return false;
+            TerrainDef td = deck.terrainGrid.TerrainAt(c);
+            return td != null && td.defName != "VMF_ImpassableFloor";
+        }
+
         // Anything left on a stacked deck's other levels (fitted there, spawned there, fell there) is brought back
         // onto the ship: pawns to a free spot, buildings to where they fit, loose items beside the middle.
         static readonly HashSet<int> toldTidy = new HashSet<int>();

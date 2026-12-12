@@ -301,8 +301,12 @@ namespace OpenSeas
                 Map d; IntVec3 dc;
                 if (!Decks.DeckAt(root, mouse, out d, out dc))
                 {
-                    // from a deck at the open sea: the aimed-spot stand-in on the sea
-                    if (onDeck && !Decks.On(map, ToCasterDeck(map, mouse))) AimOff(caster, src, root, sea, ref __result);
+                    // from a deck at the open sea: the aimed-spot stand-in on the sea. (Tested against the hull, not
+                    // the deck map's whole rectangle: a deck that is no longer stacked into levels has its whole map
+                    // as its area, and every sea spot over that rectangle - most of the water round a raft - was
+                    // taken for the raft's own deck, so no stand-in was made and every ability aimed there was
+                    // checked against the raft's small map and refused; the user, 11 Dec.)
+                    if (onDeck && !Decks.OnHull(map, ToCasterDeck(map, mouse))) AimOff(caster, src, root, sea, ref __result);
                     return;
                 }
                 if (onDeck)
