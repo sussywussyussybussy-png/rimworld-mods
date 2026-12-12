@@ -400,6 +400,8 @@ namespace OpenSeas
         public bool chaffShown;                                                 // round 1031: the first chaff of a dive has had its message
         public Dictionary<int, int> stonesNear = new Dictionary<int, int>();    // round 1030: diver -> looks at the millstones
         public List<int> groundBy = new List<int>();                            // round 1030: divers who have ground a sack, this dive
+        public bool steamBoxPlaced;                                             // round 1534: the steam box stands in the boatyard's shed, this dive
+        public List<int> steamedBy = new List<int>();                           // round 1534: divers eased in the steam box's steam, this dive
         public List<int> keeledBy = new List<int>();                            // round 1028: divers a keel bittern has righted out of a break, this dive
         public List<int> caulkedBy = new List<int>();                           // round 1027: divers caulking termites have caulked the way behind, this dive
         public bool figureheadSeen;                                             // round 1026: the figurehead thylacoleo has gone down the slip, this dive
@@ -1334,6 +1336,9 @@ namespace OpenSeas
             if (stonesNear == null) stonesNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref groundBy, "osGroundBy", LookMode.Value);
             if (groundBy == null) groundBy = new List<int>();
+            Scribe_Values.Look(ref steamBoxPlaced, "osSteamBoxPlaced", false);
+            Scribe_Collections.Look(ref steamedBy, "osSteamedBy", LookMode.Value);
+            if (steamedBy == null) steamedBy = new List<int>();
             Scribe_Collections.Look(ref keeledBy, "osKeeledBy", LookMode.Value);
             if (keeledBy == null) keeledBy = new List<int>();
             Scribe_Collections.Look(ref caulkedBy, "osCaulkedBy", LookMode.Value);

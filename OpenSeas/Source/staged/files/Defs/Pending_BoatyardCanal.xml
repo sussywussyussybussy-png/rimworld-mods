@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1534: the steam box in the drowned boatyard's shed (PitBoatyard.SteamBox) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SteamBox</defName>
+    <label>steam box</label>
+    <description>A long box of planks on trestles in the shed of the drowned boatyard, with a copper boiler under one end, where oak was steamed soft to be bent for a boat's frames. The fire went out long ago. It is still steaming.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SteamBox</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSteamEased</defName>
+    <label>eased in the steam</label>
+    <description>This one stood in the steam of the old steam box in the drowned boatyard, the way the planks were stood in it to be bent for a frame, and every stiff joint in them gave. Knocks hurt less for a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.82, 0.84, 0.86)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>9000~9000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.6</painFactor>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>bent like a plank</label>
+        <painFactor>0.6</painFactor>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.08</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>
