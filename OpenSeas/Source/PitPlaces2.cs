@@ -50,12 +50,21 @@ namespace OpenSeas
             HWall(p, b.minX, b.maxX, hallTop);
             Gap(p, new IntVec3(cx, 0, b.minZ), true, 5);
             Gap(p, new IntVec3(cx, 0, hallTop), true, 5); Gap(p, new IntVec3(b.minX + 30, 0, hallTop), true, 3); Gap(p, new IntVec3(b.maxX - 30, 0, hallTop), true, 3);
+            // (round 59) fire exits out of the stacks, on to a gangway at the back and an aisle each side (on a small map the
+            // rim comes up to the walls and the yard outside is cut into pieces the front door alone cannot reach)
+            int exitX = b.minX + 1 + 24 * Mathf.Max(1, Mathf.RoundToInt((cx - b.minX - 1) / 24f)), exitZ = hallTop + 4 + 3 * Mathf.RoundToInt((b.CenterCell.z - hallTop - 4) / 3f);
+            if (exitX >= b.maxX - 2) exitX -= 24;
+            Gap(p, new IntVec3(exitX, 0, b.maxZ), true, 3);
+            Gap(p, new IntVec3(b.minX, 0, exitZ), false, 2); Gap(p, new IntVec3(b.maxX, 0, exitZ), false, 2);
             Fill(p, Span(b.minX + 1, b.minZ + 1, b.maxX - 1, hallTop - 1), p.hi);
             ThingDef shelf = F(PitLibrary.Shelf), cat = F("CardCatalogue"), desk = F("ReadingDesk"), fallen = F("FallenBooks"), ladder = F("LibraryLadder");
             for (int x = cx - 16; x <= cx + 16; x++) if (Mathf.Abs(x - cx) > 3) Put(p, F("Counter"), x, hallTop - 5);
             for (int x = cx - 12; x <= cx + 12; x += 6) if (x != cx) Put(p, F("LedgerDesk"), x, hallTop - 3);
             for (int x = b.minX + 2; x <= b.maxX - 2; x++) if (Mathf.Abs(x - cx) > 20) Most(p, cat, x, hallTop - 1, 0.9f);
             for (int x = b.minX + 4; x <= b.maxX - 4; x += 3) if (Mathf.Abs(x - cx) > 6 && Mathf.Abs(x - cx) < 60) Most(p, F("Bench"), x, b.minZ + 2, 0.6f);
+            ThingDef trolley = F("BookTrolley");                                                        // (round 59) returns
+            Put(p, trolley, cx - 18, hallTop - 5); Put(p, trolley, cx + 18, hallTop - 5); Put(p, trolley, cx - 18, hallTop - 7);
+            Put(p, F("SchoolGlobe"), cx - 24, b.minZ + 6); Put(p, F("SchoolGlobe"), cx + 24, b.minZ + 6);
             // the reading room
             float R = 27f;
             p.Disc(p.MidV, R, delegate(IntVec3 c) { p.Clear(c); p.Floor(c, p.main); });
@@ -76,7 +85,11 @@ namespace OpenSeas
             for (int z = hallTop + 3; z < b.maxZ - 1; z += 3)
                 for (int x = b.minX + 2; x <= b.maxX - 2; x++)
                 {
-                    if ((x - b.minX) % 24 < 3) continue;                                  // the gangways across
+                    if ((x - b.minX) % 24 < 3)                                            // the gangways across
+                    {
+                        if ((x - b.minX) % 24 == 1 && Chance(0.025f) && !new IntVec3(x, 0, z).InHorDistOf(p.mid, R + 3f)) Put(p, F("BookTrolley"), x, z);
+                        continue;
+                    }
                     IntVec3 c = new IntVec3(x, 0, z);
                     if (c.InHorDistOf(p.mid, R + 3f)) continue;                          // the gallery round the reading room
                     float roll = Rand.Value;

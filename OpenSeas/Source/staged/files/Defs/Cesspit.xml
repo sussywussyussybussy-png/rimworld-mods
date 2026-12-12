@@ -37018,4 +37018,17 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 59: the library's returns trolley (art_booktrolley.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BookTrolley</defName>
+    <label>returns trolley</label>
+    <description>A wooden book trolley with a card on the end that says RETURNS, both its sloping shelves full of books lying spine up, waiting to be put back. Every one of them is overdue. Some of them were taken out by people who are still down here, and want them back on the shelf before anybody notices.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BookTrolley</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+  </ThingDef>
+
 </Defs>

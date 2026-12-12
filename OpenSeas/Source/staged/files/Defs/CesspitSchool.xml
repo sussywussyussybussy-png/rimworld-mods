@@ -47,7 +47,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_SchoolGlobe</defName>
     <label>school globe</label>
-    <description>A globe on a turned wooden stand in the drowned school. The seas on it are a faded blue, and somebody has drawn, very small, in pencil, a cross in the middle of one of them, and written beside it: HERE.</description>
+    <description>A globe on a turned wooden stand. The seas on it are a faded blue, and somebody has drawn, very small, in pencil, a cross in the middle of one of them, and written beside it: HERE.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/SchoolGlobe</texPath>
       <graphicClass>Graphic_Single</graphicClass>
