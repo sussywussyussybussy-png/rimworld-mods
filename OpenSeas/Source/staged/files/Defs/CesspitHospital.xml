@@ -114,4 +114,23 @@
     <fillPercent>0.2</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 216: the ward screen's night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WardScreenLit</defName>
+    <label>ward screen, a lamp behind it</label>
+    <description>The ward screen at night, with a lamp lit on the other side of it, so that the green cloth glows. On the middle panel is the shadow of somebody sitting up on a chair beside the bed with one hand out to it, the way the night nurses sat with the ones who were not going to see morning. Go round the screen and there is the bed, and the chair, and nobody on either. Taken apart: the frame and the cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WardScreenLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

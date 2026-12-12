@@ -191,6 +191,7 @@ namespace OpenSeas
             { "MatronDesk",    new[] { Y("WoodLog", 3, 6), Y("MedicineIndustrial", 0, 1) } },
             { "SupervisorDesk",  new[] { Y("WoodLog", 3, 6), Y("ComponentIndustrial", 0, 1) } },
             { "TeachersDesk",  new[] { Y("WoodLog", 3, 6) } },
+            { "TeachersDeskLit", new[] { Y("WoodLog", 3, 6) } },                             // round 216: its night twin
             { "RetouchingDesk",  new[] { Y("WoodLog", 3, 5), Y("Chemfuel", 0, 1) } },
             { "NatureTable",   new[] { Y("WoodLog", 2, 4) } },
             { "TrainTable",    new[] { Y("WoodLog", 4, 8), Y("Steel", 2, 5), Y("ComponentIndustrial", 0, 1) } },
@@ -532,6 +533,7 @@ namespace OpenSeas
             { "Trolley",       new[] { Y("Steel", 3, 6), Y("MedicineHerbal", 0, 1) } },
             { "DripStand",     new[] { Y("Steel", 2, 4) } },
             { "WardScreen",    new[] { Y("Steel", 1, 3), Y("Cloth", 2, 4) } },
+            { "WardScreenLit", new[] { Y("Steel", 1, 3), Y("Cloth", 2, 4) } },              // round 216: its night twin
             { "ChapelPew",     new[] { Y("WoodLog", 4, 8) } },
             { "TheatreLamp",   new[] { Y("Steel", 3, 5), Y("ComponentIndustrial", 0, 1) } },
             // the town hall

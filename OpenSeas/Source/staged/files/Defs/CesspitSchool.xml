@@ -102,4 +102,22 @@
     <fillPercent>0.3</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 216: the teacher's desk's night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TeachersDeskLit</defName>
+    <label>teacher's desk, a lamp lit on it</label>
+    <description>The teacher's desk at night, with a brass oil lamp lit on its lid over the register, the way a teacher stayed on after the children had gone to mark their books. The cane is across the desk and the hand bell beside it. A pile of exercise books is waiting, and the top one has been marked in red right to the bottom of the page. Taken apart: the desk.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TeachersDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
