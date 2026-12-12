@@ -66,6 +66,7 @@ namespace OpenSeas
             Islands.Patch(h, notes);
             NoDraftedSwimOption.Patch(h, notes);
             SwimMoveOrders.Patch(h, notes);
+            try { SunkCrew.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] a sunken ship's people: " + e.Message); }
             SeaWeather.Patch(h, notes);
             Surfacing.Patch(h, notes);
             Diving.Patch(h, notes);

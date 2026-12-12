@@ -134,6 +134,7 @@ namespace OpenSeas
             int t = Find.TickManager.TicksGame;
             try { GhostShip.Gloom(t); } catch { }
             try { Boarding.HookTick(t); } catch { }
+            try { SunkCrew.Check(); } catch { }
             if (t % 120 == 71) try { ShipPhysics.Strandings(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] stranded ships: " + e.Message, 0x0F1AE6); }
             if (t % 60 == 23) try { ShipPhysics.DeckFires(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] deck fires: " + e.Message, 0x0F1AE5); }
             if (t % 250 == 37) try { Decks.TidyAll(); } catch { }
@@ -155,6 +156,7 @@ namespace OpenSeas
         public override void GameComponentUpdate()
         {
             try { Ghostly.MainThread(); } catch { }
+            try { SunkCrew.Check(); } catch { }
             try { FishGrade.MainThread(); } catch { }
             try { if (Find.CurrentMap != null) ShipWork.DrawNets(Find.CurrentMap); } catch { }
             try { if (Find.CurrentMap != null) ShipWork.DrawRods(Decks.Root(Find.CurrentMap)); } catch { }
