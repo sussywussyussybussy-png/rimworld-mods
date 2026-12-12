@@ -51,6 +51,56 @@ def carpbubble():
     im.save(OUT + 'PitCarpBubble.png')
 
 
+def _gull(fish):
+    # a gull from above, flying up the picture (its head at the top): white head and body, pale grey wings spread wide
+    # and bent at the wrist, the arm reaching forward and the hand swept back to a point, black wingtips with a white
+    # spot, a white trailing edge, a yellow beak, a short white fan of a tail. With fish, a silver glass minnow
+    # crosswise in its beak.
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    white, grey, black, shade = (246, 248, 250, 255), (172, 182, 196, 255), (34, 36, 42, 255), (208, 216, 226, 255)
+    for side in (-1, 1):
+        def P(pts): return [(64 + side * x, y) for (x, y) in pts]
+        wing = [(6, 50), (20, 43), (34, 38), (44, 40), (54, 46), (62, 56), (52, 57), (42, 58), (30, 61), (18, 66), (6, 68)]
+        d.polygon(P(wing), fill=grey, outline=OUTLINE)
+        d.polygon(P([(46, 41), (54, 46), (62, 56), (52, 57), (46, 56), (44, 49)]), fill=black, outline=OUTLINE)  # the black tip
+        d.ellipse([64 + side * 53 - 2, 49, 64 + side * 53 + 2, 53], fill=white)                                 # its white spot
+        d.line(P([(8, 66), (20, 63), (32, 59), (42, 56)]), fill=(240, 244, 248, 255), width=3)                  # white trailing edge
+        d.line(P([(10, 50), (22, 44), (34, 40)]), fill=(214, 222, 232, 255), width=2)                           # light on the leading edge
+    d.polygon([(64, 36), (72, 46), (73, 62), (70, 78), (58, 78), (55, 62), (56, 46)], fill=white, outline=OUTLINE)  # the body
+    d.polygon([(58, 76), (70, 76), (76, 90), (64, 93), (52, 90)], fill=white, outline=OUTLINE)                       # the tail
+    d.line([(58, 52), (58, 74)], fill=shade, width=3)                                                                # shade, lower right side
+    d.ellipse([56, 24, 72, 42], fill=white, outline=OUTLINE)                                                         # the head
+    d.polygon([(61, 25), (67, 25), (64, 13)], fill=(240, 200, 60, 255), outline=OUTLINE)                            # the beak
+    d.point((64, 19), fill=(210, 50, 40, 255))
+    d.ellipse([59, 28, 63, 31], fill=(255, 255, 255, 255))                                                           # light on the crown
+    if fish:
+        d.polygon([(48, 16), (58, 13), (76, 15), (82, 11), (82, 20), (76, 17), (58, 20)], fill=(214, 230, 236, 255), outline=OUTLINE)
+        d.line([(53, 16), (74, 16)], fill=(150, 200, 214, 255), width=1)
+        d.point((52, 15), fill=OUTLINE)
+    im.save(OUT + ('PitGullFish.png' if fish else 'PitGull.png'))
+
+def gull():
+    # round 1608: the gulls over the boil (PitGulls.cs), flying with wings spread, and with a minnow in its beak
+    _gull(False); _gull(True)
+
+def gulldive():
+    # round 1608: a gull diving, from above: wings folded back tight to the body in a narrow arrow, head down first
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    white, grey, mid, black = (246, 248, 250, 255), (176, 186, 198, 255), (136, 146, 160, 255), (34, 36, 42, 255)
+    for side in (-1, 1):
+        def X(v): return 64 + side * v
+        d.polygon([(X(4), 50), (X(16), 56), (X(22), 76), (X(20), 98), (X(14), 104), (X(6), 84)], fill=grey, outline=OUTLINE)
+        d.polygon([(X(18), 84), (X(22), 76), (X(20), 98), (X(14), 108)], fill=black, outline=OUTLINE)
+        d.line([(X(6), 54), (X(16), 60)], fill=(210, 218, 228, 255), width=2)
+    d.polygon([(64, 34), (71, 46), (70, 80), (64, 94), (58, 80), (57, 46)], fill=white, outline=OUTLINE)
+    d.ellipse([57, 26, 71, 42], fill=white, outline=OUTLINE)
+    d.polygon([(61, 27), (67, 27), (64, 14)], fill=(240, 200, 60, 255), outline=OUTLINE)
+    d.line([(60, 48), (60, 78)], fill=(214, 220, 228, 255), width=2)
+    im.save(OUT + 'PitGullDive.png')
+
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or ['carpbubble']
+    names = sys.argv[1:] or ['carpbubble', 'gull', 'gulldive']
     for n in names: globals()[n]()

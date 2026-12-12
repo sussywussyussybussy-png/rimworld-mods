@@ -54,4 +54,39 @@
     </subSounds>
   </SoundDef>
 
+  <!-- the gulls find the boil (round 1608, PitGulls.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GullsOnTheBoil</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gulls on the boil</label>
+        <description>The gulls found the little fish before we did. They went round and round over the shallows, crying, and dropped into the water one after another like stones, and came up again shaking their heads.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- an ordinary gull's cry over the boil, not the storm gull's (round 1608, PitGulls.cs; Source/AudioGen/cloud/PitShoreAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_GullCry</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry3</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry4</clipPath></li>
+        </grains>
+        <volumeRange><min>11</min><max>16</max></volumeRange>
+        <pitchRange><min>0.93</min><max>1.07</max></pitchRange>
+        <distRange><min>15</min><max>60</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>
