@@ -500,6 +500,13 @@
 // gets a small lift for a day and a message says who ate. Any slices beyond the staff are thrown out: a cut
 // cake does not keep, and tomorrow's diners get none of yesterday's.
 //
+// CAKE FOR THE DISHWASHER (round 1643; slicesKept, slicesKeptTick; in LeftoverSlices and ClosedUp, SliceOut;
+// OS_DishwasherSlice). When the night's closing up is still to come, the leftover slices are not handed out at
+// once but kept by on the counter for whoever does the wiping down. When the close-up is done, the one who did it
+// eats first (a slightly better lift than the plain leftover slice, "the washing-up slice"), then the host, then
+// the apprentice, while slices last. If the bar is reopened, or ten hours go by, and nobody has closed up, the
+// slices go to the host and the apprentice as before.
+//
 // CAKE STAND (OS_CakeStand; BarProgress.CakeStandNear, CakeShown, cakeShownDay; CakeStandWatch in BarTick; in
 // Finished). A glass stand built within the bar's six cells. The cake is not carried to it: while a pressed
 // cake is in the bar's reach and the stand is near, the cake is "shown". On the morning of a booked wedding,
@@ -5131,24 +5138,53 @@ namespace OpenSeas
             return -1;
         }
         // LEFTOVER SLICES
+        public int slicesKept, slicesKeptTick = -1;     // CAKE FOR THE DISHWASHER: slices kept by for whoever closes up, and since when
         void LeftoverSlices()
         {
-            if (cakeSlices <= 0 || !Spawned || Hours || AnySeated) return;
+            if (!Spawned) return;
+            // CAKE FOR THE DISHWASHER: nobody closed up after all, so the kept slices go the old way.
+            if (slicesKept > 0 && (Hours || Find.TickManager.TicksGame - slicesKeptTick > 25000))
+            {
+                int kept = slicesKept;
+                slicesKept = 0;
+                SliceOut(null, kept);
+            }
+            if (cakeSlices <= 0 || Hours || AnySeated) return;
             int left = cakeSlices;
             cakeSlices = 0;
+            if (open && CloseDef != null && host != null)
+            {
+                // CAKE FOR THE DISHWASHER: the close-up is still to come tonight; the slices wait on the counter.
+                slicesKept += left;
+                slicesKeptTick = Find.TickManager.TicksGame;
+                MoteMaker.ThrowText(DrawPos, Map, "Cake kept by for whoever closes up", new Color(1f, 0.9f, 0.8f), 3.5f);
+                return;
+            }
+            SliceOut(null, left);
+        }
+        // Hands out leftover slices: the one who closed up first (if any), then the host, then the apprentice.
+        void SliceOut(Pawn scrubber, int left)
+        {
             ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_LeftoverSlice");
+            ThoughtDef wash = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_DishwasherSlice");
             string who = null;
-            Pawn[] staff = new Pawn[] { host, apprentice };
+            string washer = null;
+            Pawn[] staff = new Pawn[] { scrubber, host, apprentice };
+            var fed = new List<Pawn>();
             for (int i = 0; i < staff.Length && left > 0; i++)
             {
                 Pawn p = staff[i];
-                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Downed) continue;
-                if (i == 1 && p == host) continue;
-                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
-                who = who == null ? p.LabelShort : who + " and " + p.LabelShort;
+                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Downed || fed.Contains(p)) continue;
+                fed.Add(p);
+                ThoughtDef give = (i == 0 && wash != null) ? wash : th;
+                if (give != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(give);
+                if (i == 0) washer = p.LabelShort;
+                else who = who == null ? p.LabelShort : who + " and " + p.LabelShort;
                 left--;
             }
-            if (who != null) Messages.Message("The slices of cake left over at " + Label + " went to " + who + " at closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            if (washer != null)
+                Messages.Message("The slice of cake kept by at " + Label + " went to " + washer + ", who wiped the counter down" + (who != null ? ", and the rest to " + who : "") + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            else if (who != null) Messages.Message("The slices of cake left over at " + Label + " went to " + who + " at closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
         // CAKE STAND
         public int cakeShownDay = -1;
@@ -5785,6 +5821,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref fedRun, "fedRun");
             Scribe_Values.Look(ref herbDay, "herbDay", -1);
             Scribe_Values.Look(ref cakeSlices, "cakeSlices");
+            Scribe_Values.Look(ref slicesKept, "slicesKept");      // CAKE FOR THE DISHWASHER
+            Scribe_Values.Look(ref slicesKeptTick, "slicesKeptTick", -1);
             Scribe_Values.Look(ref cakeDay, "cakeDay", -1);
             Scribe_Values.Look(ref shaveLeft, "shaveLeft");
             Scribe_Values.Look(ref fansNightDay, "fansNightDay", -1);
@@ -8073,6 +8111,8 @@ namespace OpenSeas
             }
             try { ClosingDrink(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
+            try { if (slicesKept > 0) { int kept = slicesKept; slicesKept = 0; SliceOut(by, kept); } }      // CAKE FOR THE DISHWASHER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cake for the dishwasher: " + e, 81237990); }
             try { EmptyBox(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] emptying the strongbox: " + e, 81223818); }
             try { CalledOut(); }
