@@ -542,6 +542,11 @@
 // the bottles opened for night owls, how many of those were poured after midnight, and the times tea had to
 // do instead.
 //
+// LAST BOTTLE (round 1558; owlDry, saved; OwlLastBottle in the night owl's sake; cleared in LateShift; the
+// inspect pane). When a night owl takes the last bottle of sake in the bar's reach, the host is told at once:
+// a note over them and a message, once for each time the stock runs dry. Until more sake is brought within
+// reach, the bar's pane says the late shift is out of sake.
+//
 // ASKED FOR BY NAME (exportHouse; houseSent; ExportFits, ExportHouseNote; where Exports makes an order; in
 // ExportReady, PackCrate, ShipExportNow, CrateBack). When an export order goes out with bottles that carry a
 // house's label (HouseLabel.cs), the buyer's faction remembers the house. Their next order, if it is for
@@ -3475,6 +3480,7 @@ namespace OpenSeas
         public bool tastingFree;                    // ON THE HOUSE
         public int tastingGiven;
         public int owlBottles, owlAfterMidnight, owlTeas;       // SAKE FIRST
+        public bool owlDry;                         // LAST BOTTLE: a night owl took the last sake in reach (round 1558)
         public int tastingSold, tastingStayed;      // TASTING PLATE TALLY
         public int pauperPickles;                   // PICKLES ON THE SIDE: dishes of pickles given to a thin purse as the whole garnish
         public int icedSakes, iceCups;              // ICE FOR THE DRINKS: cups of sake poured over ice, and cups left in the block that is started
@@ -5339,6 +5345,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref owlBottles, "owlBottles");
             Scribe_Values.Look(ref owlAfterMidnight, "owlAfterMidnight");
             Scribe_Values.Look(ref owlTeas, "owlTeas");
+            Scribe_Values.Look(ref owlDry, "owlDry");
             Scribe_Values.Look(ref tastingFree, "tastingFree");
             Scribe_Values.Look(ref tastingGiven, "tastingGiven");
             Scribe_Values.Look(ref tastingStayed, "tastingStayed");
@@ -8901,6 +8908,18 @@ namespace OpenSeas
             MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "...dreams of the deep", new Color(0.6f, 1f, 0.9f), 4f);
         }
 
+        // LAST BOTTLE (round 1558): the owl's bottle was the last sake in reach; the host is told, once.
+        void OwlLastBottle(Pawn diner)
+        {
+            if (owlDry || !Spawned || InReach("OS_Sake") != null) return;
+            owlDry = true;
+            bool brew = pourSake && hadSake;        // LAST POUR would say so too: one message does for both
+            if (brew) { hadSake = false; sakeOut = true; }
+            bool told = host != null && host.Spawned && host.Map == Map && !host.Dead;
+            if (told) MoteMaker.ThrowText(host.DrawPos, Map, "Out of sake", new Color(1f, 0.75f, 0.5f), 4f);
+            Messages.Message((diner != null ? diner.LabelShort : "A night owl") + " has had the last bottle of sake in reach of " + Label + "." + (told ? " " + host.LabelShort + " is told at once:" : "") + " the late shift is out of sake until more is brought." + (brew ? " The catch board's \"to cook\" list asks for a brew." : ""), new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
+
         // NIGHT OWLS: keep them up while the late shift is on.
         void WakeOwls()
         {
@@ -8922,6 +8941,7 @@ namespace OpenSeas
         void LateShift()
         {
             bool late = LateShiftNow && open;
+            if (owlDry && InReach("OS_Sake") != null) owlDry = false;      // LAST BOTTLE: more has been brought
             if (late && lateOn)
             {
                 try { WakeOwls(); }
@@ -13721,6 +13741,8 @@ namespace OpenSeas
                         stars += 0.5f; why += ", who asked for a bottle before any plate and got one";
                         owlBottles++;
                         if (GenLocalDate.HourOfDay(Map) < 6) owlAfterMidnight++;
+                        try { OwlLastBottle(diner); }       // LAST BOTTLE
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the night owl's last bottle: " + e, 81237560); }
                     }
                     else if (InReach("OS_TeaPot") != null) { why += ", who asked for a bottle, found none and took tea"; owlTeas++; }
                 }
@@ -14453,6 +14475,7 @@ namespace OpenSeas
                 else if (!HerbsWatered) sb.AppendLine("The herbs on the shelf have drooped: they are watered when the bar is open with its host about.");
                 else if (Map.mapTemperature.OutdoorTemp < 0f) sb.AppendLine("It is freezing out, and the herbs are kept warm indoors: a sprig still goes on every plate.");
             }
+            if (lateOn && owlDry && InReach("OS_Sake") == null) sb.AppendLine("Out of sake for the late shift: the night owls will ask for a bottle and find none.");      // LAST BOTTLE
             if (lateOn && !BarProgress.LanternNear(this)) sb.AppendLine("The late shift has no lantern to be found by: half the night owls stay in bed. Put a bar lantern by the bar.");
             if (returnUntil >= 0) sb.AppendLine("Asked to return the master's visit: a dish its host cooked, set in the teacher's bar's ring, within " + (Mathf.Max(0, returnUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days.");
             if (BarProgress.CakeStandNear(this)) sb.AppendLine(InReach(CakeName) != null ? "A pressed cake is on the stand" + (weddingStage >= 1 ? ", for the wedding." : ".") : "The cake stand is empty.");
