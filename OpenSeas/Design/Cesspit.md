@@ -812,7 +812,7 @@ What it means for the build:
 - ~~Moonlit gardens: plants within its light at night keep growing as if it were day~~ Done in round 1468.
 - ~~The projector octopus, butchered, leaving a projector lens that throws the sky that never was onto a ceiling at home~~ Done in round 767.
 - A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded
-- The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)
+- ~~The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)~~ Done in round 1469.
 - ~~The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most~~ Done in round 769.
 - A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen
 - Children (or the youngest colonist) sleeping better under it, a cure for night terrors
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1469 (12 Dec), thank you
+At the drowned planetarium's seven o'clock show, when the constellation is one the colony has seen before, three times in ten the voice names it wrong. A diver who has looked up at the dome before calls out the right name in the dark; the voice stops, crackles, says "...thank you", very quietly, and begins again, right this time. The diver is "put the planetarium right" (+2).
+Files: Source/PitPlanetarium.cs (Show), Source/staged/files/Defs/Cesspit.xml (OS_PitThought_CorrectedSky).
 
 ### Round 1468 (12 Dec), moonlit gardens
 Plants at home within 5 cells of a piece of the moon (from the crater puffer) no longer rest at night: they keep growing by its light as if it were day (a Harmony postfix on Plant.Resting). The piece's description lost its mechanics sentence. Eleven planetarium idea lines already built in rounds 761 to 769 are struck.

@@ -43,6 +43,9 @@
 //    and the voice names it after them (PitLog.skyName). A letter; every colonist is "a constellation of our own" (+5),
 //    and that colonist is "I am in the sky" (+10). The celestial globe shows it from then on, and a sushi bar by it
 //    gets NamedStars more.
+//  - THANK YOU (round 1469, Show). When the show's constellation is one the colony has seen before, WrongOdds the voice
+//    names it wrong, and a diver who has looked up at the dome before calls out the right name: it stops, crackles,
+//    says "...thank you", and starts again. The diver is "put the planetarium right" (+2).
 //  - MOONLIT GARDENS (round 1468, Resting_Post). At home, plants within MoonGarden of a piece of the moon set down do
 //    not rest at night: they go on growing by its light as if it were day.
 // Not tested in the game. C# 5.
@@ -84,7 +87,7 @@ namespace OpenSeas
 
         // ---------------------------------------------------------------- moonlit gardens (round 1468)
         // Plants within MoonGarden of a piece of the moon do not rest at night: they keep growing by its light.
-        public const float MoonGarden = 5f;
+        public const float MoonGarden = 5f, WrongOdds = 0.3f;
 
         public static void PatchMoon(Harmony h, List<string> notes)
         {
@@ -385,6 +388,23 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the twenty-fifth constellation: " + e, 81224152); }
             }
             string ending = Endings[Rand.Range(0, Endings.Length)];
+            // the voice gets it wrong now and then, and a diver who has looked up before puts it right (round 1469)
+            Pawn fixer = null;
+            if (!fresh && log != null && Rand.Chance(WrongOdds))
+                foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+                {
+                    int looked;
+                    if (!d.Downed && log.skyLooks.TryGetValue(d.thingIDNumber, out looked) && looked > 0) { fixer = d; break; }
+                }
+            if (fixer != null)
+            {
+                string wrong = c;
+                for (int k = 0; k < 10 && wrong == c; k++) wrong = Constellations[Rand.Range(0, Constellations.Length)];
+                PitThoughts.Give(fixer, "OS_PitThought_CorrectedSky");
+                MoteMaker.ThrowText(fixer.DrawPos, map, "*that's " + Name(c) + "*", 4f);
+                Messages.Message("Seven o'clock in the drowned planetarium: the show. The projectors dimmed and the voice came down out of the dome: \"This is " + Name(wrong) + "...\" and the stars it drew were not " + Name(wrong) + " at all. " + fixer.LabelShort + ", who has looked up at that dome before, called out into the dark: \"No, that's " + Name(c) + ".\" The voice stopped. There was a long crackle. And then, quite quietly: \"...Thank you.\" And it began again, right this time: \"" + Meaning(c).CapitalizeFirst() + ", " + ending + ".\"", new LookTargets(fixer), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             Messages.Message("Seven o'clock in the drowned planetarium: the show. The projectors dimmed, the dome went dark, and a voice came down out of it, warm and slow, like a recording played a great many times: \"This is " + Name(c) + ". " + Meaning(c).CapitalizeFirst() + ", " + ending + ".\" And the stars of it were drawn across the dome, one by one, and joined up." + (watched.Count > 0 ? " " + string.Join(", ", watched.ToArray()) + (watched.Count == 1 ? " watched it from a tip-up seat." : " watched it from the tip-up seats.") : "") + (fresh && log != null ? " The colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + "." : ""), MessageTypeDefOf.PositiveEvent, false);
         }
 

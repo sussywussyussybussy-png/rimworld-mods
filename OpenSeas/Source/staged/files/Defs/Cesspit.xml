@@ -31823,4 +31823,19 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- THANK YOU: putting the planetarium's voice right (round 1469, PitPlanetarium.cs Show) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CorrectedSky</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>put the planetarium right</label>
+        <description>The voice in the drowned planetarium got a constellation wrong, and I called out the right one in the dark, and it stopped, and said thank you. Very quietly. I don't think anyone has corrected it in a hundred years.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

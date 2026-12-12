@@ -1589,3 +1589,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 355: moonlit gardens (phase 2)
 - Plants within 5 cells of a piece of the moon keep growing at night (Harmony postfix on Plant.Resting). Struck eleven built planetarium idea lines. Design round 1468.
 - Files: Source/PitPlanetarium.cs, Source/Main.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 356: thank you (phase 2)
+- The planetarium show's voice sometimes misnames a seen constellation; a diver who has looked up before corrects it and gets +2. Design round 1469.
+- Files: Source/PitPlanetarium.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
