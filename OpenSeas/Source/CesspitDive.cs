@@ -1238,6 +1238,10 @@ namespace OpenSeas
             try { lift = PitStoneCarp.Button(__instance); }  // lift the stone carp while it is a statue (PitStoneCarp.cs, round 1253)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift-the-stone-carp button: " + e, 81224474); }
             if (lift != null) mine.Add(lift);
+            Command bring = null;
+            try { bring = PitLostStatue.Button(__instance); }  // bring a lost diver's statue home (PitLostStatue.cs, round 1622)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bring-them-home button: " + e, 81237881); }
+            if (bring != null) mine.Add(bring);
             Command sift = null;
             try { sift = PitBoneMound.Button(__instance); }  // sift the sextons' bone mound (PitBoneMound.cs, round 1254)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sift-the-mound button: " + e, 81224478); }

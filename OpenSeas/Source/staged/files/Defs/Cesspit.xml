@@ -26085,6 +26085,7 @@
     <defName>OS_PitFossil</defName>
     <label>fossil</label>
     <description>A flake of buff stone from the fossil bed with a ribbed shell coiled in it, turned to stone in a sea older than any there is now. It is heavier than it looks, and cold in the hand.</description>
+    <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitFossil</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -26102,6 +26103,17 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <!-- round 1621: turned over at home (PitFossils.cs) -->
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Sit and turn the fossil over</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitFossil</compClass>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- opening a giant clam on the pearl beds (round 1167, PitClams.cs) -->
