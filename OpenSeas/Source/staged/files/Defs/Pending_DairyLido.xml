@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1599: the dairymaid's three-legged stool, from under a milkmaid assassin bug (PitDairy.Stool, PitKeepsakes); not built, only found -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMilkingStool</defName>
+    <label>milking stool</label>
+    <description>A three-legged milking stool from the floor of the drowned dairy, the one the milkmaid assassin bug kept to. The seat is worn hollow by a hundred years of dairymaids, and it still smells faintly of warm milk.</description>
+    <thingClass>OpenSeas.Building_PitMilkingStool</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMilkingStool</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+      <Comfort>0.5</Comfort>
+      <Mass>2</Mass>
+      <MarketValue>60</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isSittable>true</isSittable>
+    </building>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitOnTheStool</defName>
+    <label>on the milking stool</label>
+    <description>Milking from the dairymaid's old stool, low down and steady with a cheek against the flank, the way it was always done. The beast stands quiet for it and lets its milk down.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.93, 0.82)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600~600</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <AnimalGatherSpeed>0.5</AnimalGatherSpeed>
+          <AnimalGatherYield>0.15</AnimalGatherYield>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MilkingStool</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>milked from the old stool</label>
+        <description>I took the dairymaid's stool out to the pens and milked from it, cheek against the warm flank, and the beast stood quiet as anything and the milk came down in a rush. Some things are older than any of us.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1600: lying out on the lido's terrace beside a deckchair plaice (PitLido.Lounge); stage 1 in a striped costume -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LidoLounge</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lay out by a plaice</label>
+        <description>I lay down flat on the terrace of the drowned lido next to a plaice that was lying there already, and neither of us moved for a good while. The light came down through the sea like an afternoon in August.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>lay out in my stripes</label>
+        <description>I lay out on the terrace of the drowned lido in a striped costume from the huts, flat as the plaice beside me, the way people did on the last good day of summer. I could have stayed till closing.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
