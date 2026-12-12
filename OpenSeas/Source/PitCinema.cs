@@ -551,11 +551,21 @@ namespace OpenSeas
         // across than the room is wide (PitLayouts.Auditorium), else the nearest within ScreenReach; null on a layer
         // without screens (an old save's cinema). The rooms' doorways are open, so the game's rooms do not tell them apart.
         public const float ScreenReach = 16f;
+        // every screen on the map: the screening rooms' and the great hall's
+        static List<Thing> Screens(Map map)
+        {
+            List<Thing> all = new List<Thing>();
+            if (map == null) return all;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PitCinemaScreen.Def), grand = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PitCinemaScreen.GrandDef);
+            if (grand != null) all.AddRange(map.listerThings.ThingsOfDef(grand));
+            if (def != null) all.AddRange(map.listerThings.ThingsOfDef(def));
+            return all;
+        }
+
         public static Building_PitCinemaScreen ScreenFor(IntVec3 at, Map map)
         {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PitCinemaScreen.Def);
-            if (def == null || map == null) return null;
-            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            if (map == null) return null;
+            List<Thing> all = Screens(map);
             if (all.Count == 0) return null;
             Building_PitCinemaScreen best = null, ahead = null; float bestD = ScreenReach * ScreenReach, aheadD = float.MaxValue;
             for (int i = 0; i < all.Count; i++)
@@ -564,21 +574,24 @@ namespace OpenSeas
                 if (s == null) continue;
                 int dx = Math.Abs(s.Position.x - at.x), dz = s.Position.z - at.z;
                 float d = s.Position.DistanceToSquared(at);
-                if (dz >= 0 && dz <= 12 && dx <= 7 && d < aheadD) { aheadD = d; ahead = s; }
+                bool grand = s.Grand;       // the great hall's screen: its rows go further back and further across
+                if (dz >= 0 && dz <= (grand ? 45 : 12) && dx <= (grand ? 32 : 7) && d < aheadD) { aheadD = d; ahead = s; }
                 if (d < bestD) { bestD = d; best = s; }
             }
             return ahead ?? best;
         }
 
-        // a new reel goes up on a screen of static if there is one (the nearest to whoever threaded it), and its room lights
+        // a new reel goes up on the great hall's screen (the projector at the back is threaded with it); on a layer
+        // without one, on a screen of static if there is one (the nearest to whoever threaded it), and its room lights
         static void Thread(Map map, int f, Pawn by)
         {
             try
             {
-                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_PitCinemaScreen.Def);
-                if (def == null) return;
+                List<Thing> all = Screens(map);
+                if (all.Count == 0) return;
                 Building_PitCinemaScreen pick = null; float bestD = float.MaxValue;
-                foreach (Thing t in map.listerThings.ThingsOfDef(def))
+                foreach (Thing t in all) { Building_PitCinemaScreen g = t as Building_PitCinemaScreen; if (g != null && g.Grand) { pick = g; break; } }
+                if (pick == null) foreach (Thing t in all)
                 {
                     Building_PitCinemaScreen s = t as Building_PitCinemaScreen;
                     if (s == null || !s.Static) continue;

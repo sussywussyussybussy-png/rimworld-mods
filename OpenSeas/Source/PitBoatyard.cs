@@ -178,6 +178,7 @@ namespace OpenSeas
             if (!mem.steamBoxPlaced)
             {
                 mem.steamBoxPlaced = true;
+                if (map.listerThings.ThingsOfDef(sd).Count > 0) return;          // already in the shed (PitLayouts.BoatyardLayout)
                 Thing slip = slips.RandomElement();
                 IntVec3 c;
                 if (!CellFinder.TryFindRandomCellNear(slip.Position, map, 8, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null && !x.InHorDistOf(slip.Position, Reach + 1f), out c)
