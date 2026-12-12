@@ -7,11 +7,18 @@
 // fossil is kept): they notice one thing about it (Looks), learn a little (Intellectual, StudyXp) and feel their own
 // troubles grow very small for a while (OS_PitThought_FossilTurned, +3, two days; not again while they have it).
 // ErrorOnce 81237880.
+// THE LEEDSICHTHYS GOES OVER (round 1669). At night on the fossil bed the biggest fish there has ever been drifts over
+// with its mouth open. A diver within Hear cells of it may hear the water going through it like wind through a barn
+// (OS_Pit_LeedsPass, from Source/AudioGen/cloud/PitAudio_Creatures2.py; at most once a game hour a layer). One within
+// Watch cells who can see it, awake and not drafted, looks up as it goes over: "the leedsichthys went over"
+// (OS_PitThought_LeedsOver, +4 for a day; not again while it lasts), and the first time a visit, a message.
+// ErrorOnce 81238120.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -29,6 +36,8 @@ namespace OpenSeas
             if (map == null || depth < 1) return;
             PitBiome b = PitBiomes.Of(depth);
             if (b == null || b.key != Place) return;
+            try { LeedsOver(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the leedsichthys goes over: " + e, 81238120); }
             int n;
             found.TryGetValue(map.uniqueID, out n);
             if (n >= MaxPerVisit) return;
@@ -56,6 +65,55 @@ namespace OpenSeas
                     return;
                 }
             }
+        }
+
+        // ---------------------------------------------------------------- round 1669: the leedsichthys goes over
+        public const string Leeds = "Fish_Pit_Leedsichthys", LeedsSound = "OS_Pit_LeedsPass", LeedsThought = "OS_PitThought_LeedsOver";
+        public const float Hear = 18f, Watch = 10f, HearChance = 0.4f;
+        public const int HearEvery = 2500;
+        static readonly Dictionary<int, int> leedsHeard = new Dictionary<int, int>();   // layer map id -> tick last heard
+        static readonly HashSet<int> leedsTold = new HashSet<int>();                     // layer map ids told of it
+
+        static void LeedsOver(Map map)
+        {
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            if (ours.Count == 0) return;
+            List<Pawn> fish = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == Leeds) fish.Add(f);
+            }
+            if (fish.Count == 0) return;
+            ThoughtDef over = DefDatabase<ThoughtDef>.GetNamedSilentFail(LeedsThought);
+            Pawn loudest = null; float best = Hear * Hear;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                if (d.Dead || d.Downed) continue;
+                Pawn nearest = null; float nd = float.MaxValue;
+                for (int i = 0; i < fish.Count; i++)
+                {
+                    float dd = (fish[i].Position - d.Position).LengthHorizontalSquared;
+                    if (dd < nd) { nd = dd; nearest = fish[i]; }
+                }
+                if (nearest == null || nd > Hear * Hear) continue;
+                if (nd <= best) { best = nd; loudest = nearest; }
+                if (over == null || nd > Watch * Watch || d.Drafted || !d.Awake() || d.needs == null || d.needs.mood == null) continue;
+                if (d.needs.mood.thoughts.memories.GetFirstMemoryOfDef(over) != null) continue;
+                if (!GenSight.LineOfSight(d.Position, nearest.Position, map)) continue;
+                PitThoughts.Give(d, LeedsThought);
+                if (leedsTold.Add(map.uniqueID))
+                    Messages.Message(d.LabelShort + " looked up as the leedsichthys went over, slow as weather, with its mouth open wide enough to take a boat. It did not so much as look down.",
+                        new LookTargets(nearest), MessageTypeDefOf.NeutralEvent, false);
+            }
+            if (loudest == null || !Rand.Chance(HearChance)) return;
+            int now = Find.TickManager.TicksGame, last;
+            if (leedsHeard.TryGetValue(map.uniqueID, out last) && now - last < HearEvery) return;
+            leedsHeard[map.uniqueID] = now;
+            SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail(LeedsSound);
+            if (s != null) s.PlayOneShot(new TargetInfo(loudest.Position, map));
         }
     }
 

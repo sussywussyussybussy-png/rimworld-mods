@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE LEEDSICHTHYS GOES OVER (round 1669, PitFossils.cs; Source/AudioGen/cloud/PitAudio_Creatures2.py) -->
+  <SoundDef>
+    <defName>OS_Pit_LeedsPass</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/LeedsPass1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/LeedsPass2</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>21</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.05</max></pitchRange>
+        <distRange><min>6</min><max>36</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LeedsOver</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the leedsichthys went over</label>
+        <description>The biggest fish there has ever been went over me in the dark, so slowly I could count the pale stripes on it. It did not want anything from me. I felt the water moving for a long while after it had gone.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
