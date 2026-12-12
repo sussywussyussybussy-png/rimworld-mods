@@ -1181,6 +1181,31 @@ namespace OpenSeas
                 }
                 p.Ring(tail + d * 15.5f, 1.8f, 1, 1.5f, delegate(IntVec3 c) { p.Rock(c); });
             }
+            // (round 178) the skimmers' pitch barrels on the rims of a few pits, and a beast's tusks standing out of the edge
+            // of one or two of the others
+            ThingDef barrels = F("PitchBarrels"), tusks = F("TarTusks");
+            List<int> order = new List<int>();
+            for (int i = 1; i < pits.Count; i++) order.Add(i);
+            order.Shuffle();
+            int nb = Rand.RangeInclusive(3, 5), nt = Rand.RangeInclusive(1, 2);
+            foreach (int i in order)
+            {
+                bool tuskHere = nt > 0 && radii[i] > 5f && Chance(0.5f);
+                for (int t = 0; t < 12; t++)
+                {
+                    float h = Rand.Range(0f, 360f);
+                    if (tuskHere)
+                    {
+                        IntVec3 c = (pits[i] + Vector3Utility.FromAngleFlat(h) * (radii[i] - 0.5f)).ToIntVec3();
+                        if (!G_Room(p, tusks, c, 1)) continue;
+                        PutBig(p, tusks, c); nt--; break;
+                    }
+                    if (nb <= 0) break;
+                    IntVec3 b2 = (pits[i] + Vector3Utility.FromAngleFlat(h) * (radii[i] + 2.6f)).ToIntVec3();
+                    if (!G_Room(p, barrels, b2, 1)) continue;
+                    Put(p, barrels, b2.x, b2.z); nb--; break;
+                }
+            }
             G_End(p, 4f);
         }
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 178 of the perfect cesspit: the pitch skimmers' barrels and a beast that did not get out, in the tar pits (PitPlacesG.cs, TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchBarrels</defName>
+    <label>pitch barrels</label>
+    <description>Two coopered barrels on the rim of a tar pit, left by skimmers who came down for the pitch to caulk their hulls. The far one is lidded and full; the near one is open and brim-full, with a long-handled dipper standing in it, and black runs down both of them where the skimmers were careless. Taken apart: the staves, and the pitch, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchBarrels</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarTusks</defName>
+    <label>tusks in the tar</label>
+    <description>Two great curved tusks standing up out of the edge of a tar pit, taller than a man, yellowed ivory stained black at the roots where the tar has them. Between them the dome of a skull just shows above the surface. Whatever wore them walked in for a drink a very long time ago and never walked out. Taken apart: the tusks, sawn off at the tar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarTusks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+</Defs>
