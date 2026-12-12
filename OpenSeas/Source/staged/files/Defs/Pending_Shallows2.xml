@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- LIGHTNING IN THE SHALLOWS (round 1637, PitShallowsStorm.cs): a thunderstorm on the cesspit's own sea -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LightningShallows</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lightning in the shallows</label>
+        <description>Lightning came down into the crystal water, and for a moment the whole sea lit up green from underneath, right to the sand, every fish in it showing like a bone held up to a lamp. Then it was dark and the thunder came. I keep seeing it when I shut my eyes.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LightningInTheWater</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lightning struck the water I was in</label>
+        <description>I was standing in the crystal water when the lightning came down into it, not far off. Every hair I have stood up at once and my legs forgot what they were for. I am quite all right. I would rather not talk about it.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
