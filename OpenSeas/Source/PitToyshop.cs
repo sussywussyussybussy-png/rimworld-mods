@@ -43,6 +43,12 @@
 //    steps among them: SlipChance of the time they slip and go down for SlipStun ticks (OS_PitThought_Marbles stage 1,
 //    -1); otherwise they come up with a lucky marble (OS_PitLuckyMarble, new art; stage 0, +2). A diver carrying a lucky
 //    marble is not startled by a jack-in-the-box meerkat: no freeze, no fright, and nothing hears it (PitToyshop.Lucky).
+//  - THE CLAW MACHINE (round 1491). At the start of a dive a claw machine (OS_PitFeature_ClawMachine, new art: a glass
+//    case heaped with toys under a brass claw) is stood beside the fortune machine (clawPlaced). A diver carrying silver
+//    who stands at it ClawLooks looks puts a coin in for a go, up to ClawGoes goes a dive each (clawGoes). Usually the
+//    claw drops it. ClawChance of the time it holds, and down the chute comes something that was not in the case, a toy
+//    from a stratum above, one of ClawPrizes (clawWon; no more goes after a prize): OS_PitThought_ClawMachine stage 0
+//    (+3). Three goes and nothing, stage 1 (-1).
 //  - CLOSING TIME (round 829, the finale). Once every one of the Toys has been wound (PitLog.toysWound), the next tick
 //    a diver is on the layer (PitLog.toyshopClosed, once ever) the toymaker comes down the stairs at the back: every
 //    toy in the shop winds down and stops, and the lights in the dolls' house go out, and it is closing time. Every
@@ -162,6 +168,7 @@ namespace OpenSeas
             Nutcracker(map, mem);
             Escort(map, mem);
             Arcade(map, mem);
+            ClawMachine(map, mem);
             Marbles(map, mem);
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
@@ -362,11 +369,7 @@ namespace OpenSeas
                 mem.fortuneNear[p.thingIDNumber] = ++n;
                 if (n < FortuneLooks) continue;
                 mem.fortuneNear.Remove(p.thingIDNumber);
-                Thing coin = null;
-                if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (t.def == ThingDefOf.Silver) { coin = t; break; }
-                if (coin == null) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny, please*", 3f); continue; }
-                Thing one = coin.SplitOff(1);
-                if (one != null && !one.Destroyed) one.Destroy();
+                if (!Spend(p)) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny, please*", 3f); continue; }
                 mem.fortuneTold.Add(p.thingIDNumber);
                 Tell(p, m, map);
             }
@@ -387,6 +390,130 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_ArcadeFortune", ominous ? 1 : 0);
             MoteMaker.ThrowText(machine.DrawPos, map, "*whirr, click*", 4f);
             Messages.Message(p.LabelShort + " put a coin in the fortune machine at the back of the drowned toyshop, and the lights round the sign came on, and the brass octopus in the glass case woke, and turned its head to look at them, and shuffled its cards with all its arms, and dealt one into the chute. It said: " + card + ".", new LookTargets(p), ominous ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // A coin from a diver's pocket into a machine: false if they have no silver.
+        static bool Spend(Pawn p)
+        {
+            Thing coin = null;
+            if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (t.def == ThingDefOf.Silver) { coin = t; break; }
+            if (coin == null) return false;
+            Thing one = coin.SplitOff(1);
+            if (one != null && !one.Destroyed) one.Destroy();
+            return true;
+        }
+
+        // ---------------------------------------------------------------- the claw machine (round 1491)
+        public const string ClawDef = "OS_PitFeature_ClawMachine";
+        public const int ClawLooks = 2, ClawGoes = 3;
+        public const float ClawChance = 0.25f;
+
+        // What comes down the chute when the claw holds: "defName|what it is", things from the strata above.
+        public static readonly string[] ClawPrizes =
+        {
+            "OS_PitRattle|a rattle box from the drowned nursery, pink and hard, which rattled all the way down",
+            "OS_PitGoldfish|a goldfish in a knotted bag from the drowned fairground, going round and round, none the worse",
+            "OS_PitSouvenirGlobe|a snow globe from the drowned train, still snowing from the fall",
+            "OS_PitFairTicket|a strip of little red tickets from the drowned fairground, ADMIT ONE, ADMIT ONE",
+            "OS_PitLollipop|a barber's lollipop, red and white, in its cellophane, from the drowned barber's",
+        };
+
+        // What the claw does instead, nearly every time.
+        static readonly string[] ClawMisses =
+        {
+            "the claw came down and closed on a tin robot, and lifted it, and at the very top opened, gently, as claws do, and the robot fell back among the others",
+            "the claw came down and closed on nothing, and went back up, and over to the chute, and opened, very carefully, on nothing",
+            "the claw came down and touched a little red bus, and seemed to think about it, and went back up",
+            "the claw caught a teddy by one ear and carried it nearly all the way, and let go just over the edge of the chute, where it sat, looking out at them",
+            "the claw would not come down at all, and hung there on its chain, swinging a little, until the time ran out",
+            "the claw came down and closed on a wind-up frog, which kicked, and kicked, until it was let go",
+        };
+
+        static void ClawMachine(Map map, PitMapMemory mem)
+        {
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ClawDef);
+            if (cd == null) return;
+            if (!mem.clawPlaced)
+            {
+                mem.clawPlaced = true;
+                IntVec3 at = IntVec3.Invalid;
+                ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FortuneDef);
+                List<Thing> fortunes = fd != null ? map.listerThings.ThingsOfDef(fd) : null;
+                if (fortunes != null && fortunes.Count > 0)
+                {
+                    IntVec3 f = fortunes[0].Position;
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(f, 3f, false))
+                        if (c.InBounds(map) && c.DistanceTo(f) >= 2f && Free(c, map) && ByWall(c, map)) { at = c; break; }
+                }
+                for (int tries = 0; tries < 400 && !at.IsValid; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (Free(c, map) && ByWall(c, map)) at = c;
+                }
+                if (at.IsValid) GenSpawn.Spawn(cd, at, map);
+                return;
+            }
+            List<Thing> claws = map.listerThings.ThingsOfDef(cd);
+            if (claws.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || mem.clawWon.Contains(id)) continue;
+                int goes;
+                mem.clawGoes.TryGetValue(id, out goes);
+                if (goes >= ClawGoes) continue;
+                Thing m = Near(claws, p.Position, Reach);
+                if (m == null) { mem.clawNear.Remove(id); continue; }
+                int n;
+                mem.clawNear.TryGetValue(id, out n);
+                mem.clawNear[id] = ++n;
+                if (n < ClawLooks) continue;
+                mem.clawNear.Remove(id);
+                if (!Spend(p)) { MoteMaker.ThrowText(m.DrawPos, map, "*a penny a go*", 3f); continue; }
+                mem.clawGoes[id] = ++goes;
+                Grab(p, m, map, mem, goes);
+            }
+        }
+
+        static void Grab(Pawn p, Thing machine, Map map, PitMapMemory mem, int go)
+        {
+            string start = p.LabelShort + " put a coin in the claw machine beside the fortune machine in the drowned toyshop, and the little lights went round, and they took hold of the brass handle, and ";
+            Thing prize = null;
+            string what = null;
+            if (Rand.Chance(ClawChance))
+            {
+                string s = ClawPrizes[Rand.Range(0, ClawPrizes.Length)];
+                int k = s.IndexOf('|');
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(s.Substring(0, k));
+                if (td != null)
+                {
+                    prize = ThingMaker.MakeThing(td);
+                    what = s.Substring(k + 1);
+                    if (td.defName == "OS_PitFairTicket") prize.stackCount = Rand.RangeInclusive(2, 4);
+                    CompPitGoldfish g = prize.TryGetComp<CompPitGoldfish>();
+                    if (g != null) { g.wonTick = Find.TickManager.TicksGame; g.winner = p.LabelShort; g.name = CompPitGoldfish.Names[Rand.Range(0, CompPitGoldfish.Names.Length)]; }
+                    CompPitSouvenir sv = prize.TryGetComp<CompPitSouvenir>();
+                    if (sv != null) sv.place = PitStation.Place();
+                }
+            }
+            if (prize == null)
+            {
+                bool last = go >= ClawGoes;
+                if (last) PitThoughts.Give(p, "OS_PitThought_ClawMachine", 1);
+                MoteMaker.ThrowText(machine.DrawPos, map, "*so nearly*", 3f);
+                Messages.Message(start + ClawMisses[Rand.Range(0, ClawMisses.Length)] + "." + (last ? " That was " + p.LabelShort + "'s last go." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            mem.clawWon.Add(p.thingIDNumber);
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(prize)) GenPlace.TryPlaceThing(prize, p.PositionHeld, map, ThingPlaceMode.Near);
+            PitThoughts.Give(p, "OS_PitThought_ClawMachine", 0);
+            MoteMaker.ThrowText(machine.DrawPos, map, "*clunk*", 5f);
+            Messages.Message(start + "the claw came down, and closed, and held, and went up, and swung over to the chute, and opened, and down the chute came " + what + ". It was not one of the toys in the case. " + p.LabelShort + " has it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static bool Free(IntVec3 c, Map map)
+        {
+            return c.InBounds(map) && c.Standable(map) && c.GetEdifice(map) == null && c.GetFirstItem(map) == null;
         }
 
         // ---------------------------------------------------------------- an escort (round 826)
