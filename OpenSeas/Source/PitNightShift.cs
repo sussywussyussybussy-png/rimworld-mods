@@ -113,6 +113,10 @@ namespace OpenSeas
             new Shift("GlassSponge", "GlassSpongeLit", 0.85f, false,
                 "Night in the sponge cathedral: the deep has lit its own small lights, and the glass sponges carry them up their threads the way glass fibre carries light, every lattice drawn in cold blue. In some you can see the shrimp that live inside.",
                 "Morning in the sponge cathedral: the threads have gone dark, and the sponges are pale glass again, humming."),
+            // (round 91) the aurora shelf at night: the crystals flare, violet and red at their tips (art_auroranight.py)
+            new Shift("AuroraCrystal", "AuroraCrystalFlare", 0.6f, false,
+                "Night on the aurora shelf, and the crystals are flaring: the green brighter than by day, and running up into violet and red at their tips, the colours the far north's sky shows at its strongest. The curtains on the floor are moving faster.",
+                "Morning on the aurora shelf: the crystals have sunk back to their green, glowing and fading."),
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

@@ -582,4 +582,22 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 91: the aurora shelf at night (art_auroranight.py): the crystals flare, violet and red at their tips -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AuroraCrystalFlare</defName>
+    <label>aurora crystal, flaring</label>
+    <description>A cluster of crystals at night, flaring the way the sky in the far north does at its strongest: green at the foot, brighter than by day, running up into violet, and at the very tips a fringe of red. The light from it moves on the floor in curtains. Looking at it too long makes the teeth ache.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AuroraCrystalFlare</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(170,170,240,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
