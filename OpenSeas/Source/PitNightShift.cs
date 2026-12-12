@@ -142,7 +142,8 @@ namespace OpenSeas
             new Shift("LostKite", "LostKiteLantern", 1f, false,
                 "Night on the drowned sky: the pale blue overhead has gone dark, and on the strings of the kites little paper lanterns have been lit, the way night kites are flown. Somebody up there is still flying them.",
                 "Morning on the drowned sky: the blue is back overhead, and the lanterns on the kite strings have gone out."),
-            new Shift("PubBar", "PubBarLit", 0.5f, false, null, null),                          // round 110: the towns' pubs, a lamp lit on the bar
+            new Shift("PubBar", "PubBarLit", 0.5f, false, null, null),
+            new Shift("ParlourGrate", "ParlourGrateLit", 0.6f, false, null, null),              // round 117: the towns' parlour fires lit at night                          // round 110: the towns' pubs, a lamp lit on the bar
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

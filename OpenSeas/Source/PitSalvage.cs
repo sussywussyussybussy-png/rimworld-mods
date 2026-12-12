@@ -285,6 +285,7 @@ namespace OpenSeas
             // kitchens, dairies, yards
             { "Sink",          new[] { Y("Steel", 2, 5) } },
             { "ParlourGrate",  new[] { Y("Steel", 3, 6) } },
+            { "ParlourGrateLit", new[] { Y("Steel", 3, 6) } },                                  // round 117: its night twin
             { "NurseryFire",   new[] { Y("Steel", 3, 6), Y("WoodLog", 1, 3) } },
             { "NurseryFireLit",  new[] { Y("Steel", 3, 6), Y("WoodLog", 1, 3) } },
             { "Forge",         new[] { Y("Steel", 8, 15), Y("BlocksGranite", 4, 8) } },

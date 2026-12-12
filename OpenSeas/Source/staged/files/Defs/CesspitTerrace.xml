@@ -118,4 +118,21 @@
     </graphicData>
     <fillPercent>0.8</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParlourGrateLit</defName>
+    <label>parlour fire, lit</label>
+    <description>The front parlour's little fireplace at night with the fire lit at last, flames behind the bars and the coals red, the firelight on the green tiles and the china dogs. Best has come, it seems. Nobody is sitting by it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParlourGrateLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,170,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
