@@ -18127,6 +18127,7 @@
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassFlower</defName>
+    <thingClass>OpenSeas.Building_PitGlassFlower</thingClass>     <!-- round 1645: drawn dark while a light-eater has drunk it (PitLightEater.cs) -->
     <label>glass flower</label>
     <description>Flowers of clear glass on tall stems, each with a little light in its cup.</description>
     <graphicData>
