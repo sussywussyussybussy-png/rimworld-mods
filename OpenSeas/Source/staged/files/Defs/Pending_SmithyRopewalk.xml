@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- the drowned smithy: pull the nails (round 1518) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_NailsPulled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the nails pulled</label>
+        <description>A tongs dobsonfly in the drowned smithy took hold of the hot shoe on my foot and drew the nails one at a time, the way the smith drew an old shoe, and it came off. I have never been so glad of an insect.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the drowned ropewalk: cut loose (round 1519) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CutMeLoose</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>cut me loose</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

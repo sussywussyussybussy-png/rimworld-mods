@@ -63,6 +63,11 @@
 //    KnockOffHour, six in the evening, it rings for knocking-off time, and whoever is awake in its room has
 //    OS_PitThought_GateBell, +3 for the ropewalk's crew and +2 for the rest). Then the ropewalk is closed
 //    (PitLog.ropewalkClosed; Closed, a hush in PitHunt). ErrorOnce 81224347.
+//  - Cut loose (round 1519). A diver wound up in the ropemaker python's yarn (OS_PitWoundUp) for at least CutAfter
+//    ticks, with a friend beside them (another colonist within CutReach, awake, standing and not wound up themselves),
+//    is cut loose by that friend with the pocket knife every spinner carried: the hediff goes, and the one cut loose
+//    thinks better of whoever did it (OS_PitThought_CutMeLoose, a social memory, opinion +8 for 15 days, once per friend).
+//    Checked before the python winds anyone, so a fresh winding always holds a little while. ErrorOnce 81237371.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -89,6 +94,8 @@ namespace OpenSeas
         public const string SharkDef = "Fish_Pit_RopemakerShark", WoundDef = "OS_PitWoundUp";
         public const float WindReach = 2.5f;
         public const int WindCool = 3000;
+        public const float CutReach = 1.9f;
+        public const int CutAfter = 250;
         public const int KnockOffHour = 18;
         public const float KnockReach = 6f, KnockRest = 0.15f, KnockJoy = 0.2f;
 
@@ -144,6 +151,8 @@ namespace OpenSeas
                 try { BellWhale(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.BellWhale: " + e, 81224346); } catch { } }
             }
+            try { CutLoose(map); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.CutLoose: " + e, 81237371); } catch { } }
             try { Wind(map, mem); }
             catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitRopewalk.Wind: " + e, 81224344); } catch { } }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CoilDef);
@@ -455,7 +464,36 @@ namespace OpenSeas
                 if (old != null) d.health.RemoveHediff(old);
                 d.health.AddHediff(wound);
                 MoteMaker.ThrowText(d.DrawPos, map, "*wound up*", 4f);
-                Messages.Message("The ropemaker python paid itself out past " + d.LabelShort + " down the drowned ropewalk, the way the spinners paid out yarn, and wound them up in its coils, round and round like a spindle, arms and all. " + d.LabelShort + " can hardly move until it works loose. (A diver with a knot to remember by, from the knot raven, would have slipped out of them.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+                Messages.Message("The ropemaker python paid itself out past " + d.LabelShort + " down the drowned ropewalk, the way the spinners paid out yarn, and wound them up in its coils, round and round like a spindle, arms and all. " + d.LabelShort + " can hardly move until it works loose. (A diver with a knot to remember by, from the knot raven, would have slipped out of them, and a friend standing by can cut them loose.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- cut loose (round 1519)
+        static void CutLoose(Map map)
+        {
+            HediffDef wound = DefDatabase<HediffDef>.GetNamedSilentFail(WoundDef);
+            if (wound == null) return;
+            List<Pawn> all = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn d = all[i];
+                if (d.Dead || d.health == null) continue;
+                Hediff h = d.health.hediffSet.GetFirstHediffOfDef(wound);
+                if (h == null || h.ageTicks < CutAfter) continue;
+                Pawn friend = null;
+                for (int k = 0; k < all.Count; k++)
+                {
+                    Pawn o = all[k];
+                    if (o == d || o.Dead || o.Downed || !o.Awake() || o.InMentalState || o.health == null) continue;
+                    if (!o.Position.InHorDistOf(d.Position, CutReach) || o.health.hediffSet.HasHediff(wound)) continue;
+                    friend = o; break;
+                }
+                if (friend == null) continue;
+                d.health.RemoveHediff(h);
+                ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_CutMeLoose");
+                if (td != null && d.needs != null && d.needs.mood != null) d.needs.mood.thoughts.memories.TryGainMemory(td, friend);
+                MoteMaker.ThrowText(d.DrawPos, map, "*snick*", 4f);
+                Messages.Message(friend.LabelShort + " took out a pocket knife, the kind every spinner on the walk carried for a broken end, and cut " + d.LabelShort + " out of the ropemaker python's yarn, strand by strand, and unwound the last of it from their arms. " + d.LabelShort + " will not forget it.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
