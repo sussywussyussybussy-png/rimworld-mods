@@ -3059,6 +3059,45 @@ namespace OpenSeas
                     if (!Blocked(map, c) && p.In(c)) { lost = c; from = i; }
                 }
                 if (!lost.IsValid) return;
+                // (round 115) a crumb of a few cells (16 at most) with nothing in it, shut in by the rock or by walls: nobody could want to
+                // get to it, and a cut for it only breaks what closes it in. It becomes part of what surrounds it, rock or wall
+                // as most of its edge is; a crumb shut in only by furniture is still cut to as before.
+                {
+                    var crumb = new List<IntVec3>();
+                    var cq = new Queue<IntVec3>();
+                    var inCrumb = new HashSet<IntVec3>();
+                    cq.Enqueue(lost); inCrumb.Add(lost);
+                    bool small = true;
+                    while (cq.Count > 0 && small)
+                    {
+                        IntVec3 c = cq.Dequeue();
+                        crumb.Add(c);
+                        if (crumb.Count > 16 || c.GetEdifice(map) != null || p.Middle(c) || !p.In(c)) { small = false; break; }
+                        for (int i = 0; i < 4; i++)
+                        {
+                            IntVec3 n = c + GenAdj.CardinalDirections[i];
+                            if (!n.InBounds(map) || inCrumb.Contains(n) || Blocked(map, n)) continue;
+                            if (reached[n.z * w + n.x]) { small = false; break; }
+                            inCrumb.Add(n); cq.Enqueue(n);
+                        }
+                    }
+                    int rocks = 0, walls = 0;
+                    if (small && cq.Count == 0)
+                        foreach (IntVec3 c in crumb)
+                            for (int i = 0; i < 4; i++)
+                            {
+                                IntVec3 n = c + GenAdj.CardinalDirections[i];
+                                Building e = n.InBounds(map) ? n.GetEdifice(map) : null;
+                                if (e == null) continue;
+                                if (p.rock != null && e.def == p.rock) rocks++;
+                                else if (e.def == ThingDefOf.Wall) walls++;
+                            }
+                    if (small && cq.Count == 0 && rocks + walls > 0)
+                    {
+                        foreach (IntVec3 c in crumb) { if (walls > rocks) p.Wall(c); else p.Rock(c); reached[c.z * w + c.x] = true; }
+                        continue;
+                    }
+                }
                 // cut towards the middle until it meets the joined ground
                 Vector3 a = p.V(lost), b = p.MidV;
                 float len = (b - a).magnitude;
