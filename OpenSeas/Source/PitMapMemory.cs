@@ -459,6 +459,8 @@ namespace OpenSeas
         public List<int> tallowUsed = new List<int>();                          // round 964: tallow midshipmen that have lit coins on the boards, this dive
         public List<int> ledgerRead = new List<int>();                          // divers a ledger antlion has shown what became of it, this dive
         public List<int> redeemedBy = new List<int>();                          // divers who have redeemed a pledge, this dive
+        public List<int> graveSearched = new List<int>();                       // round 1522: ship graveyard wreck timbers felt into, this dive (PitGraveyard)
+        public int graveFound;                                                  // and how many finds this visit
         public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
         public List<int> thankedBy = new List<int>();                           // divers who have thanked a rescue, this dive
         public List<int> hoseUsed = new List<int>();                            // round 953: hose spitting cobras that have turned their hose on a hunter, this dive
@@ -474,6 +476,9 @@ namespace OpenSeas
         public bool engineWhaleSeen;                                            // round 958: the engine stegosaurus has gone out through the station, this dive
         public bool alarmRung;                                                  // round 952: the alarm terror bird has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
+        public bool stovePlaced;                                                // round 1523: the station stove stands in the watch room, this dive
+        public int stoveLitUntil;                                               // and an ember binturong keeps it lit until this tick
+        public List<int> stoveTea = new List<int>();                            // divers who have made the last tea of the watch, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
@@ -1423,6 +1428,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ticketUsed, "osTicketUsed", LookMode.Value);
             if (ticketUsed == null) ticketUsed = new List<int>();
             Scribe_Values.Look(ref pledgeWhaleSeen, "osPledgeWhaleSeen", false);
+            Scribe_Collections.Look(ref graveSearched, "osGraveSearched", LookMode.Value);
+            if (graveSearched == null) graveSearched = new List<int>();
+            Scribe_Values.Look(ref graveFound, "osGraveFound", 0);
             Scribe_Collections.Look(ref engineNear, "osEngineNear", LookMode.Value, LookMode.Value);
             if (engineNear == null) engineNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref thankedBy, "osThankedBy", LookMode.Value);
@@ -1452,6 +1460,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref bucketPassed, "osBucketPassed", LookMode.Value);
             if (bucketPassed == null) bucketPassed = new List<int>();
             Scribe_Values.Look(ref engineWhaleSeen, "osEngineWhaleSeen", false);
+            Scribe_Values.Look(ref stovePlaced, "osStationStovePlaced", false);
+            Scribe_Values.Look(ref stoveLitUntil, "osStationStoveLitUntil", 0);
+            Scribe_Collections.Look(ref stoveTea, "osStationStoveTea", LookMode.Value);
+            if (stoveTea == null) stoveTea = new List<int>();
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);

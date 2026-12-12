@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1522: the wrecks' tenants, a wreck conger in the hold of a ship graveyard wreck (PitGraveyard.Tenant) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HandInTheHold</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hand in the hold</label>
+        <description>I put my arm into the hold of a wreck, feeling about in the weed, and something in there took hold of it, and held it, and then let go. It did not have to let go.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 1523: the station stove in the drowned fire station's watch room, lit by an ember binturong (PitFireStation.Stove) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StationStove</defName>
+    <label>station stove</label>
+    <description>A squat iron stove in the watch room of the drowned fire station, its flue going off to the wall and a big dented copper kettle on top. It has been cold a long time. The kettle is still full.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StationStove</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_WatchTea</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last tea of the watch</label>
+        <description>The stove in the drowned fire station was lit, and the kettle boiled, and I made a cup from the watch's own caddy in a mug with somebody's name on it. It was quite good tea. They would not have minded.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
