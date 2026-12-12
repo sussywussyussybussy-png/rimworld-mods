@@ -57,6 +57,14 @@
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.boatsLaunched at the finale. Saved lists keep them by
 //    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - The steam box (round 1534). At the start of a dive the shed's steam box (OS_PitFeature_SteamBox, new art) stands
+//    an open cell or two off one of the slipways (steamBoxPlaced): a long plank box on trestles with a copper boiler
+//    under one end, and it is still steaming, though the fire under it went out on the night the water came. A diver
+//    who comes within SteamReach of it, once a dive each (steamedBy), stands in its steam the way the planks were
+//    stood in it to be bent for a frame, and every stiff joint in them eases: OS_PitSteamEased for a good while (pain
+//    felt x0.6). A diver with a stiff back or stiff joints already (StiffDefs: a bad back, arthritis, frailty) comes
+//    out of it bent as easily as a plank for a frame: the hediff's second stage (also Moving +0.08, Manipulation +0.05).
+//    ErrorOnce 81237450.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -86,6 +94,10 @@ namespace OpenSeas
         public const string HomeDef = "OS_PitHomeShipInBottle";
         public const float KeelReach = 2.5f;
         public const float PartyReach = 6f, PartyJoy = 0.2f;
+        public const string SteamBoxDef = "OS_PitFeature_SteamBox", SteamedDef = "OS_PitSteamEased";
+        public const float SteamReach = 2f;
+        public static readonly string[] StiffDefs = { "BadBack", "Arthritis", "Frail" };
+        static readonly string[] StiffWords = { "their bad back", "the arthritis in their knuckles", "their old bones" };
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -140,6 +152,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
             if (slips.Count == 0) return;
+            try { SteamBox(map, mem, slips); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.SteamBox: " + e, 81237450); } catch { } }
             if (!mem.launchParty && GenLocalDate.HourOfDay(map) == PartyHour) LaunchParty(map, mem, slips);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -153,6 +167,46 @@ namespace OpenSeas
                 mem.slipNear.Remove(p.thingIDNumber);
                 mem.launchedBy.Add(p.thingIDNumber);
                 Launch(p, t, map);
+            }
+        }
+
+        // ---------------------------------------------------------------- the steam box (round 1534)
+        static void SteamBox(Map map, PitMapMemory mem, List<Thing> slips)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SteamBoxDef);
+            if (sd == null) return;
+            if (!mem.steamBoxPlaced)
+            {
+                mem.steamBoxPlaced = true;
+                Thing slip = slips.RandomElement();
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(slip.Position, map, 8, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null && !x.InHorDistOf(slip.Position, Reach + 1f), out c)
+                    && !CellFinder.TryFindRandomCell(map, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null, out c)) return;
+                GenSpawn.Spawn(sd, c, map);
+                return;
+            }
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(SteamedDef);
+            if (hd == null) return;
+            List<Thing> boxes = map.listerThings.ThingsOfDef(sd);
+            if (boxes.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.steamedBy.Contains(p.thingIDNumber)) continue;
+                Thing box = Near(boxes, p.Position, SteamReach);
+                if (box == null) continue;
+                mem.steamedBy.Add(p.thingIDNumber);
+                string stiff = null;
+                foreach (Hediff h in p.health.hediffSet.hediffs)
+                {
+                    int k = Array.IndexOf(StiffDefs, h.def.defName);
+                    if (k >= 0) { stiff = StiffWords[k]; break; }
+                }
+                Hediff old = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                if (old != null) p.health.RemoveHediff(old);
+                Hediff eased = p.health.AddHediff(hd);
+                if (stiff != null && eased != null) eased.Severity = 1f;
+                MoteMaker.ThrowText(box.DrawPos, map, "*hssss*", 4f);
+                Messages.Message("The steam box in the shed of the drowned boatyard was still steaming, though the fire under its boiler went out on the night the water came, and " + p.LabelShort + " stood in the warm white breath of it the way the planks were stood in it to be bent for a frame, until every stiff joint in them gave." + (stiff != null ? " Even " + stiff + " gave: they came out of it bent as easily as a plank for a frame, and will move and work the easier for it a good while." : " For a good while they will feel their knocks less."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
