@@ -652,6 +652,7 @@ namespace OpenSeas
             int pr = Mathf.CeilToInt(R2) + 1;
             List<CellRect> plKeep = new List<CellRect> { Span(p.mid.x - pr, p.mid.z - pr, p.mid.x + pr, p.mid.z + pr), foyer, Span(cx - 18, foyer.minZ - 14, cx + 18, foyer.minZ) };
             if (sides) plKeep.Add(Span(p.mid.x - Mathf.CeilToInt(R2 + 43f), p.mid.z - 15, p.mid.x + Mathf.CeilToInt(R2 + 43f), p.mid.z + 15));
+            tVillas = true;                                                                        // (round 133) the planetarium stands among villas
             T_Around(p, plKeep, new List<CellRect> { Span(cx - 7, 3, cx + 7, foyer.minZ - 15) });
             ClearDoors(p);
             Unshut(p);

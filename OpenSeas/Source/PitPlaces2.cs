@@ -98,6 +98,7 @@ namespace OpenSeas
                     else Put(p, shelf, x, z);
                     if (Chance(0.008f)) Put(p, ladder, x, z + 1);
                 }
+            tVillas = true;                                                                        // (round 133) the library stands among villas
             // (round 85) the library stands in its town: the street past its steps, the terraces whose readers it lent to
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);

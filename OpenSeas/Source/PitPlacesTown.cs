@@ -49,8 +49,60 @@ namespace OpenSeas
         // two-up-two-down, a front parlour (the grate, the aspidistra in the window), the back kitchen (the range, the
         // table laid for tea), the yard (the mangle, the butt, the washing), the gate onto the back lane. Every other house
         // the other way round, as terraces go; now and then one shut up, now and then a ginnel through to the lane.
+        // (round 133) set by a place in a better part of town (the grand hotel, the planetarium, the library) just before
+        // its T_Around: its streets are villas, not terraces. T_Around clears it again.
+        static bool tVillas;
+
+        // One row of villas, x0..x1, z0..z1 (15 deep), the fronts on the south side (frontSouth) or the north: each one a
+        // house of its own on a plot two terrace houses wide, a front garden behind railings, the drawing room (its grate,
+        // the aspidistra in the bay) and the kitchen behind a hall, the back garden down to the lane with a lime or a
+        // clipped peacock in it, a bench, an urn.
+        static void T_VillaRow(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
+        {
+            int n = 0;
+            TerrainDef lawn = C_Terrain("OS_PitParkLawn", p.lo);
+            for (int x = x0; x + 14 <= x1; x += 14, n++)
+            {
+                CellRect plot = Span(x, z0, x + 14, z1);
+                bool skip = false;
+                foreach (IntVec3 c in plot) if (T_Kept(keep, c) || p.Middle(c)) { skip = true; break; }
+                if (skip) continue;
+                int d1 = z1 - z0, xa = x;
+                Func<int, int> Z = delegate(int d) { return frontSouth ? z0 + d : z0 + d1 - d; };
+                bool flip = (n & 1) == 1;
+                Func<int, int> X = delegate(int o) { return flip ? xa + 14 - o : xa + o; };
+                foreach (IntVec3 c in plot) { p.Clear(c); p.Floor(c, lawn); }
+                // the garden walls down the sides, the railings along the front, the back wall on the lane, a gate in each
+                for (int d = 0; d <= d1; d++) { p.Wall(new IntVec3(x, 0, Z(d))); p.Wall(new IntVec3(x + 14, 0, Z(d))); }
+                for (int o = 1; o <= 13; o++)
+                {
+                    if (o != 6 && o != 7 && (o & 1) == 0) Post(p, new IntVec3(X(o), 0, Z(0)));
+                    p.Wall(new IntVec3(X(o), 0, Z(d1)));
+                }
+                for (int d = 1; d <= 3; d++) p.Floor(new IntVec3(X(6), 0, Z(d)), p.hi);                 // the path to the door
+                // the house: X2..11, Z4..10, the hall and the stair between the drawing room and the kitchen
+                for (int o = 2; o <= 11; o++) { p.Wall(new IntVec3(X(o), 0, Z(4))); p.Wall(new IntVec3(X(o), 0, Z(10))); }
+                for (int d = 4; d <= 10; d++) { p.Wall(new IntVec3(X(2), 0, Z(d))); p.Wall(new IntVec3(X(11), 0, Z(d))); p.Wall(new IntVec3(X(7), 0, Z(d))); }
+                for (int o = 3; o <= 10; o++) for (int d = 5; d <= 9; d++) if (o != 7) p.Floor(new IntVec3(X(o), 0, Z(d)), p.main);
+                foreach (IntVec3 c in new[] { new IntVec3(X(6), 0, Z(4)), new IntVec3(X(7), 0, Z(7)), new IntVec3(X(9), 0, Z(10)) })
+                { p.Clear(c); p.Floor(c, p.hi); p.doors.Add(c); }
+                Put(p, F("ParlourGrate"), X(3), Z(9));
+                Most(p, F("Aspidistra"), X(3), Z(5), 0.85f);
+                Most(p, F("BentwoodChair"), X(4), Z(8), 0.6f);
+                Put(p, F("KitchenRange"), X(10), Z(5));
+                Most(p, F("KitchenTable"), X(10), Z(8), 0.8f);
+                // the back garden
+                ThingDef tree = Rand.Chance(0.6f) ? F("LimeTree") : F("Topiary");
+                Most(p, tree, X(4), Z(12), 0.85f);
+                Most(p, F("Bench"), X(11), Z(12), 0.6f);
+                Most(p, F("FlowerUrn"), X(2), Z(2), 0.5f);
+                foreach (IntVec3 c in new[] { new IntVec3(X(9), 0, Z(d1)) }) { p.Clear(c); p.Floor(c, p.hi); p.doors.Add(c); }
+            }
+        }
+
         static void T_Terrace(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
         {
+            if (tVillas) { T_VillaRow(p, x0, x1, z0, z1, frontSouth, keep); return; }
             int n = 0, chapelLeft = 0;
             for (int x = x0; x + 7 <= x1; x += 7, n++)
             {
@@ -189,7 +241,7 @@ namespace OpenSeas
         // the place's own bounds
         static void T_Around(PitPlan p, List<CellRect> keep, List<CellRect> lanes)
         {
-            if (keep == null || keep.Count == 0) return;
+            if (keep == null || keep.Count == 0) { tVillas = false; return; }
             int x0 = 6, x1 = p.W - 7, zLo = 5, zHi = p.H - 6;
             CellRect occ = keep[0];
             List<CellRect> pad = new List<CellRect>();
@@ -206,6 +258,7 @@ namespace OpenSeas
             else if (sN >= zLo) T_Ground(p, Span(x0, zLo, x1, sN), p.hi, pad);
             if (zHi - (occ.maxZ + 4) >= 18) { T_Ground(p, Span(x0, occ.maxZ + 4, x1, occ.maxZ + 6), p.hi, pad); T_Town(p, x0, x1, occ.maxZ + 7, zHi, 1, pad); }
             T_Town(p, x0, x1, Mathf.Max(zLo, sN + 1), Mathf.Min(zHi, occ.maxZ + 3), 1, pad);
+            tVillas = false;
         }
 
         // (round 84) A place that stands in the country, not in bare silt: keep is the place itself, its yards and lanes.
