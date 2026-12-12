@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 22 of the perfect cesspit: the drowned brewery's lit copper, the brewery tap's beer engine and the maltings' sacks,
+     laid by BreweryLayout (PitPlaces23.cs). Art: tools/cesspit-art/art_brewery.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CopperLit</defName>
+    <label>copper, fired</label>
+    <description>A copper in the drowned brewery at night, the fire lit in the grate under it though there is nothing to burn and no air to burn it, the copper ticking as it warms, the smell of malt coming up through the water. By morning the fire is out and the copper cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CopperLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeerEngine</defName>
+    <label>beer engine</label>
+    <description>The beer engine on the bar of the drowned brewery's tap room, three brass pumps with their clips still on, a pint drawn and left on the bar, still with a head on it. Pull a handle and something comes up. Taken apart: a few bottles from under the bar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeerEngine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MaltSacks</defName>
+    <label>sacks of malt</label>
+    <description>Sacks of malt stacked on the drowned brewery's malting floor, stencilled with the maltster's name, the grain spilling from one that has split. Some of it is dry inside. It is grain, and it can be eaten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MaltSacks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

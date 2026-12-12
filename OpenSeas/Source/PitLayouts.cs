@@ -1999,7 +1999,7 @@ namespace OpenSeas
         // the brewery behind: the brewhouse on the west side (the coppers along the back wall, the mash tuns before them,
         // rows of cooling trays) and the cellar on the east, a door between, long stillages of casks in rows with aisles
         // across; the named casks (PitBrewery's) go in the cellar's aisles.
-        static void BreweryLayout(PitPlan p)
+        static void BreweryOld(PitPlan p)          // the old one; BreweryLayout is in PitPlaces23.cs
         {
             p.NoiseFloor(0.05f);
             CellRect b = Centred(p, Mathf.Min(p.W - 24, 130), Mathf.Min(p.H - 24, 120));

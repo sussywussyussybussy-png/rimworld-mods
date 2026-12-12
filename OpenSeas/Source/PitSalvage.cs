@@ -91,8 +91,11 @@ namespace OpenSeas
             { "SlateShelf",     new[] { Y("Milk", 4, 8) } },
             { "MilkStand",      new[] { Y("Milk", 6, 12) } },
             // the brewery
-            { "CaskRack",       new[] { Y("@alcohol", 2, 5), Y("WoodLog", 2, 4) } },
+            { "CaskRack",       new[] { Y("@alcohol", 0, 2), Y("WoodLog", 2, 4) } },
             { "Copper",         new[] { Y("Steel", 10, 20) } },
+            { "CopperLit",      new[] { Y("Steel", 10, 20) } },
+            { "BeerEngine",     new[] { Y("@alcohol", 1, 3), Y("Steel", 1, 2) } },
+            { "MaltSacks",      new[] { Y("RawCorn", 6, 14) } },
             { "MashTun",        new[] { Y("WoodLog", 6, 12) } },
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
