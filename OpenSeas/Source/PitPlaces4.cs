@@ -90,7 +90,7 @@ namespace OpenSeas
                 }
                 CellRect inner = f.ContractedBy(3);
                 if (inner.Width < 4 || inner.Height < 4) continue;
-                int kind = Rand.Range(0, 5);
+                int kind = Rand.Range(0, 6);
                 if (kind == 4 && Chance(0.35f))                                          // (round 116) the farmhouse, its yard round it
                 {
                     CellRect house = new CellRect(inner.CenterCell.x - 6, inner.CenterCell.z - 4, 13, 9);
@@ -146,7 +146,23 @@ namespace OpenSeas
                     kind = 3;
                 }
                 bool across = Rand.Bool;
-                if (kind == 0)                                                           // a hay meadow, the ricks standing in it
+                if (kind == 5)                                                           // (round 142) the orchard: apple trees in rows
+                {
+                    int ox = inner.minX + 1 + Rand.Range(0, 2), oz = inner.minZ + 1 + Rand.Range(0, 2);
+                    bool ladder = false;
+                    for (int x = ox; x <= inner.maxX - 1; x += 4)
+                        for (int z = oz; z <= inner.maxZ - 1; z += 4)
+                        {
+                            IntVec3 c = new IntVec3(x + ((z - oz) / 4 % 2) * 2, 0, z);        // set in quincunx
+                            if (c.x > inner.maxX - 1 || !R3_Ok(p, m, c)) continue;
+                            if (Chance(0.9f)) Put(p, F("AppleTree"), c.x, c.z);
+                            if (!ladder && Chance(0.12f) && R3_Ok(p, m, c + IntVec3.East)) { Put(p, F("OrchardLadder"), c.x + 1, c.z); ladder = true; }
+                        }
+                    // the hives inside the gate, set back from it
+                    IntVec3 h = g + (side == 0 ? IntVec3.North : side == 1 ? IntVec3.South : side == 2 ? IntVec3.East : IntVec3.West) * 2 + (side < 2 ? IntVec3.West * 2 : IntVec3.South * 2);
+                    if (R3_Ok(p, m, h)) Most(p, F("BeeHive"), h.x, h.z, 0.7f);
+                }
+                else if (kind == 0)                                                      // a hay meadow, the ricks standing in it
                 {
                     int ricks = Rand.Range(2, 5);
                     for (int k = 0; k < ricks * 6 && ricks > 0; k++)
