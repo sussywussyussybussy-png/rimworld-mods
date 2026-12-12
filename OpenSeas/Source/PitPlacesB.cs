@@ -234,6 +234,8 @@ namespace OpenSeas
             Along(p, frames, office, 3, 0.8f);
             Put(p, chairs, office.maxX - 4, office.maxZ - 4);
             Put(p, cam, office.minX + 4, office.maxZ - 3);                   // an old one, put away
+            // (round 85) the studio stands in its town: the high street past its door, the terraces whose people sat for it
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -465,6 +467,8 @@ namespace OpenSeas
             for (int z = lobby.minZ + 3; z <= lobby.maxZ - 6; z += 3) Most(p, F("BentwoodChair"), lobby.minX + 2, z, 0.8f);
             Put(p, F("BentwoodChair"), fit.CenterCell.x - 3, fit.maxZ - 2);
             Put(p, F("ChevalGlass"), fit.maxX - 2, fit.maxZ - 2);
+            // (round 85) the tailor's stands in its town: the high street past its window, the terraces round about
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

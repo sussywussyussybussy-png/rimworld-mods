@@ -404,6 +404,8 @@ namespace OpenSeas
                     if (seats >= 4) Most(p, chair, tx, tz - 1, 0.85f);
                     if (Chance(0.15f)) Put(p, chair, tx + Rand.Range(2, 4), tz - 2);                      // one pushed back and left
                 }
+            // (round 85) the ice-cream parlour stands in its town: the street past its terrace, the terraces round about
+            T_Around(p, new List<CellRect> { b, terrace });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
