@@ -14,7 +14,11 @@ namespace OpenSeas
 {
     public static class ShipWake
     {
-        class Track { public Vector3 last, vel, dir; public bool has; public float seen; }
+        class Track
+        {
+            public Vector3 last, vel, dir; public bool has; public float seen;
+            public bool[] mask; public int mw, mh, maskAt = -99999; public CellRect area; public bool boxy;
+        }
         static readonly Dictionary<int, Track> tracks = new Dictionary<int, Track>();
         static Map lastMap;
         static int lastFrame = -1;
@@ -55,10 +59,31 @@ namespace OpenSeas
                 else ang = ShipHeading.DrawnAngle(ship);
                 if (!float.IsNaN(ang)) t.dir = new Vector3(Mathf.Sin(ang * Mathf.Deg2Rad), 0f, Mathf.Cos(ang * Mathf.Deg2Rad));
                 else if (t.vel.sqrMagnitude > 0.04f) t.dir = t.vel.normalized;
+                // The hull's size as it stands facing north (Vehicle Framework's way): x across, z along the heading.
+                // It used to take the longer side as the length whatever the facing, so a wide raft heading north (11
+                // across, 3 deep) broke the water as an 11-long pointed hull sticking out of it (the user, 11 Dec).
                 IntVec2 size = ship.def.size;
-                float len = Mathf.Max(size.x, size.z), wid = Mathf.Min(size.x, size.z);
-                // a hull: pointed at the stem, fuller at the stern
-                WaterBreak.Cut(map, ship.thingIDNumber, pos, t.dir, len * 0.5f, len * 0.46f, wid * 0.5f, 1.45f, 2.6f, 1f, 1f, yWater);
+                float len = size.z, wid = size.x;
+                // A built raft or barge (a deck of Vehicle Map Framework): the water breaks along the deck's own edge.
+                Map deck = Decks.DeckOf(ship);
+                if (deck != null && Deck(t, deck, ship, len, wid))
+                {
+                    Vector3 mid = pos;
+                    try
+                    {
+                        Vector3 c = new Vector3(t.area.minX + t.area.Width * 0.5f, 0f, t.area.minZ + t.area.Height * 0.5f);
+                        mid = Decks.ToSea(deck, c); mid.y = 0f;
+                        if ((mid - pos).sqrMagnitude > 25f * 25f) mid = pos;
+                    }
+                    catch (Exception) { mid = pos; }
+                    WaterBreak.CutCells(map, ship.thingIDNumber, mid, t.dir, t.mask, t.mw, t.mh, 1f, 1f, yWater);
+                }
+                else if (Boxy(ship, len, wid))
+                    // a raft or barge: a blunt, square-ended waterline the shape of the deck
+                    WaterBreak.Cut(map, ship.thingIDNumber, pos, t.dir, len * 0.5f, len * 0.5f, wid * 0.5f, 6f, 6f, 1f, 1f, yWater);
+                else
+                    // a hull: pointed at the stem, fuller at the stern
+                    WaterBreak.Cut(map, ship.thingIDNumber, pos, t.dir, len * 0.5f, len * 0.46f, wid * 0.5f, 1.45f, 2.6f, 1f, 1f, yWater);
             }
             WaterBreak.Frame(map);
 
@@ -69,6 +94,48 @@ namespace OpenSeas
                 foreach (KeyValuePair<int, Track> kv in tracks) if (real - kv.Value.seen > 5f) (gone ?? (gone = new List<int>())).Add(kv.Key);
                 if (gone != null) foreach (int id in gone) tracks.Remove(id);
             }
+        }
+
+        // The deck's cells (rebuilt every few seconds, as it may be built on), and whether it is boxy enough to break
+        // the water along them: a raft or barge, not a pointed hull (that keeps its smooth stem).
+        static bool Deck(Track t, Map deck, Pawn ship, float len, float wid)
+        {
+            if (Time.frameCount - t.maskAt < 240) return t.boxy && t.mask != null;
+            t.maskAt = Time.frameCount;
+            try
+            {
+                CellRect a = Decks.Area(deck);
+                int w = a.Width, h = a.Height, n = 0;
+                if (w < 1 || h < 1 || w * h > 4096) { t.mask = null; return false; }
+                bool[] m = new bool[w * h];
+                int minX = w, maxX = -1, minZ = h, maxZ = -1;
+                for (int z = 0; z < h; z++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        TerrainDef td = deck.terrainGrid.TerrainAt(new IntVec3(a.minX + x, 0, a.minZ + z));
+                        if (td == null || td.defName == "VMF_ImpassableFloor") continue;
+                        m[z * w + x] = true; n++;
+                        if (x < minX) minX = x; if (x > maxX) maxX = x; if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+                    }
+                if (n == 0) { t.mask = null; return false; }
+                // just the hull's own bounds
+                int cw = maxX - minX + 1, ch = maxZ - minZ + 1;
+                bool[] cm = new bool[cw * ch];
+                for (int z = 0; z < ch; z++) for (int x = 0; x < cw; x++) cm[z * cw + x] = m[(z + minZ) * w + x + minX];
+                t.mask = cm; t.mw = cw; t.mh = ch; t.area = new CellRect(a.minX + minX, a.minZ + minZ, cw, ch);
+                float fill = n / (float)(cw * ch);
+                t.boxy = fill >= 0.85f || Boxy(ship, len, wid);
+            }
+            catch (Exception) { t.mask = null; t.boxy = false; }
+            return t.boxy && t.mask != null;
+        }
+
+        // A raft, a barge, or anything no longer than it is wide: no stem to part the water.
+        static bool Boxy(Pawn ship, float len, float wid)
+        {
+            if (len <= wid * 1.2f) return true;
+            string n = ((ship.def.defName ?? "") + " " + (ship.def.label ?? "")).ToLowerInvariant();
+            return n.Contains("raft") || n.Contains("barge") || n.Contains("pontoon");
         }
     }
 }

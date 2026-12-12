@@ -79,7 +79,18 @@ namespace OpenSeas
         {
             if (!Use(m)) return;
             tmp.front = front; tmp.back = back; tmp.half = half; tmp.frontPow = frontPow; tmp.backPow = backPow; tmp.wake = wake;
+            tmp.mask = null;
             core.Cut(key, centre.x, centre.z, fwd.x, fwd.z, tmp, k, y);
+        }
+
+        // The same, with a waterline the shape of a set of cells (see WbShape.mask); centre is the middle of the mask.
+        public static void CutCells(Map m, int key, Vector3 centre, Vector3 fwd, bool[] mask, int w, int h, float wake, float k, float y)
+        {
+            if (!Use(m)) return;
+            tmp.front = h * 0.5f; tmp.back = h * 0.5f; tmp.half = w * 0.5f; tmp.frontPow = 6f; tmp.backPow = 6f; tmp.wake = wake;
+            tmp.mask = mask; tmp.maskW = w; tmp.maskH = h; tmp.maskCx = w * 0.5f; tmp.maskCz = h * 0.5f;
+            core.Cut(key, centre.x, centre.z, fwd.x, fwd.z, tmp, k, y);
+            tmp.mask = null;
         }
 
         public static void Splash(Map m, Vector3 at, float radius, float strength)

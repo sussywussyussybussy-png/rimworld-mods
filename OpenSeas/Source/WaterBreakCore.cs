@@ -23,6 +23,12 @@ namespace OpenSeas
         public float front = 1f, back = 1f, half = 0.5f;     // cells from the centre to the bow, to the stern, to each side
         public float frontPow = 2f, backPow = 2f;            // < 2 pointed, 2 round, > 2 blunt
         public float wake = 1f;                              // how much wake it leaves (a hammer pushing a wall of water: more)
+        // Optional: the waterline is the edge of these cells instead (a raft or barge, any shape it was built in).
+        // mask[z * maskW + x]; x across (left to right as it faces), z along (stern to bow); (maskCx, maskCz) is the
+        // point of it at the cutter's centre. front/back/half should still be its reach from there (for the wake).
+        public bool[] mask;
+        public int maskW, maskH;
+        public float maskCx, maskCz;
     }
 
     public class WbStrip
@@ -82,6 +88,7 @@ namespace OpenSeas
             if (fl > 1e-4f) { c.fx = fx / fl; c.fz = fz / fl; } else if (c.fx == 0f && c.fz == 0f) c.fz = 1f;
             c.shape.front = shape.front; c.shape.back = shape.back; c.shape.half = shape.half;
             c.shape.frontPow = shape.frontPow; c.shape.backPow = shape.backPow; c.shape.wake = shape.wake;
+            c.shape.mask = shape.mask; c.shape.maskW = shape.maskW; c.shape.maskH = shape.maskH; c.shape.maskCx = shape.maskCx; c.shape.maskCz = shape.maskCz;
             c.x = x; c.z = z; c.k = Clamp01(k); c.y = y; c.seen = clock;
         }
 
@@ -111,6 +118,14 @@ namespace OpenSeas
         void Outline(Cutter c, float t, out float ox, out float oz)
         {
             float ct = (float)Math.Cos(t), st = (float)Math.Sin(t);
+            if (c.shape.mask != null)
+            {
+                // out from the centre to the furthest edge of the cells that way
+                float r = MaskReach(c.shape, ct, st);
+                ox = c.x + c.fx * ct * r - c.fz * st * r;
+                oz = c.z + c.fz * ct * r + c.fx * st * r;
+                return;
+            }
             float pa = ct >= 0f ? c.shape.frontPow : c.shape.backPow, ra = ct >= 0f ? c.shape.front : c.shape.back;
             float a = ra * Math.Sign(ct) * (float)Math.Pow(Math.Abs(ct), 2f / pa);
             float pb = ct >= 0f ? c.shape.frontPow : c.shape.backPow;
@@ -118,6 +133,27 @@ namespace OpenSeas
             // world: facing (fx, fz), left side (-fz, fx)
             ox = c.x + c.fx * a - c.fz * b;
             oz = c.z + c.fz * a + c.fx * b;
+        }
+
+        static bool InMask(WbShape s, float a, float b)
+        {
+            // a along (bow +), b to the left (+): the mask's x runs to the right
+            float mx = s.maskCx - b, mz = s.maskCz + a;
+            if (mx < 0f || mz < 0f) return false;
+            int x = (int)mx, z = (int)mz;
+            return x < s.maskW && z < s.maskH && s.mask[z * s.maskW + x];
+        }
+
+        // How far from the centre the cells reach in direction (ca along, sb left).
+        static float MaskReach(WbShape s, float ca, float sb)
+        {
+            const float step = 0.2f;
+            float max = s.maskW + s.maskH + 1f, last = -1f;
+            for (float r = 0f; r <= max; r += step) if (InMask(s, ca * r, sb * r)) last = r;
+            if (last < 0f) return 0.5f;
+            float lo = last, hi = last + step;
+            for (int i = 0; i < 6; i++) { float m = (lo + hi) * 0.5f; if (InMask(s, ca * m, sb * m)) lo = m; else hi = m; }
+            return lo;
         }
 
         // ---------------------------------------------------------------- per frame
