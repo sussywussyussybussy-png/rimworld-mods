@@ -9053,7 +9053,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Scullion</defName>
     <label>scullion</label>
-    <description>A grey whiskered fish, quick and thin, that comes out in dozens at night in the drowned kitchen and clears every crumb off the floor before morning. It is very nervous of cooks.</description>
+    <description>A grey whiskered fish, quick and thin, that comes out in dozens at night in the drowned kitchen and clears every crumb off the floor before morning. What it cannot eat it pushes under the stoves. It is very nervous of cooks.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Scullion</texPath>
     </graphicData>
@@ -9449,7 +9449,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LoofahCrab</defName>
     <label>loofah star</label>
-    <description>A cushion star, puffed up like a pillow and nubbled like a dried loofah, that glides over the drowned bathhouse's tiles in slow circles, scrubbing them clean. A diver who stands still long enough finds it has come over and is scrubbing them too.</description>
+    <description>A cushion star, puffed up like a pillow and nubbled like a dried loofah, that glides over the drowned bathhouse's tiles scrubbing them clean. A diver who stands still long enough finds it scrubbing them too, and it has no patience with a verruca.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LoofahCrab</texPath>
     </graphicData>

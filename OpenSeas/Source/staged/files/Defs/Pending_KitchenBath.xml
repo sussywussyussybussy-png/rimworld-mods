@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1585: scrubbed all over by a loofah star in the drowned bathhouse (PitBath.Loofahs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LoofahScrubbed</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>scrubbed by a loofah star</label>
+        <description>I stood still a minute in the drowned bathhouse and a starfish like a cushion came and scrubbed me, everywhere, very slowly and very firmly, and would not be told. I have never been so clean. I feel about six.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
