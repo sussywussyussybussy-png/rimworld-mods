@@ -44,6 +44,46 @@ namespace OpenSeas
 
         static bool G_Open(PitPlan p, IntVec3 c) { return c.InBounds(p.map) && p.In(c) && !p.Solid(c); }
 
+        // (round 180) a rock can lean out from the wall at c and leave the way past it open: it has the wall on one side and
+        // at least two open cells on the other, and every open cell round it is still joined to the others round it
+        static bool G_Leans(PitPlan p, IntVec3 c)
+        {
+            bool ok = false;
+            foreach (IntVec3 d in GenAdj.CardinalDirections)
+                if (!G_Open(p, c + d) && G_Open(p, c - d) && G_Open(p, c - d - d)) ok = true;
+            if (!ok) return false;
+            // the open cells of the ring round c must form one run, or the rock would split them
+            int runs = 0;
+            IntVec3[] ring = { new IntVec3(1, 0, 0), new IntVec3(1, 0, 1), new IntVec3(0, 0, 1), new IntVec3(-1, 0, 1), new IntVec3(-1, 0, 0), new IntVec3(-1, 0, -1), new IntVec3(0, 0, -1), new IntVec3(1, 0, -1) };
+            for (int i = 0; i < 8; i++)
+            {
+                bool here = G_Open(p, c + ring[i]) && (i % 2 == 0 || (G_Open(p, c + ring[i - 1]) && G_Open(p, c + ring[(i + 1) % 8])));
+                int j = (i + 7) % 8;
+                bool before = G_Open(p, c + ring[j]) && (j % 2 == 0 || (G_Open(p, c + ring[j - 1]) && G_Open(p, c + ring[(j + 1) % 8])));
+                if (here && !before) runs++;
+            }
+            return runs == 1;
+        }
+
+        // c is open and joined (cardinally, through open cells) to at least n open cells: not a pocket cut off in the rock
+        static bool G_Joined(PitPlan p, IntVec3 c, int n)
+        {
+            if (!G_Open(p, c)) return false;
+            HashSet<IntVec3> seen = new HashSet<IntVec3> { c };
+            Queue<IntVec3> q = new Queue<IntVec3>();
+            q.Enqueue(c);
+            while (q.Count > 0 && seen.Count < n)
+            {
+                IntVec3 a = q.Dequeue();
+                foreach (IntVec3 d in GenAdj.CardinalDirections)
+                {
+                    IntVec3 b = a + d;
+                    if (!seen.Contains(b) && G_Open(p, b)) { seen.Add(b); q.Enqueue(b); }
+                }
+            }
+            return seen.Count >= n;
+        }
+
         // pockets of open floor that nothing reaches from the middle and are small: filled with rock, so the generator's
         // joining-up doesn't cut a straight road to a hollow of three cells
         static void G_Tidy(PitPlan p, int small)
@@ -1284,14 +1324,55 @@ namespace OpenSeas
             TerrainDef worn = G_T("OS_PitDarkSilt", p.hi);
             List<Vector3> path = new List<Vector3>();
             int ways = Rand.RangeInclusive(6, 8);
-            for (int i = 0; i < ways; i++) G_Tunnel(p, p.MidV, i * 360f / ways + Rand.Range(-20f, 20f), Mathf.RoundToInt(p.Reach * 1.5f), 2.4f, 3.8f, worn, path);
+            List<int> starts = new List<int>(), ends = new List<int>();
+            for (int i = 0; i < ways; i++) { starts.Add(path.Count); G_Tunnel(p, p.MidV, i * 360f / ways + Rand.Range(-20f, 20f), Mathf.RoundToInt(p.Reach * 1.5f), 2.4f, 3.8f, worn, path); ends.Add(path.Count - 1); }
             int trunk = path.Count;
             for (int b = 0; b < 16 && trunk > 0; b++)
+            {
                 G_Tunnel(p, path[Rand.Range(0, trunk)], Rand.Range(0f, 360f), Mathf.RoundToInt(p.Reach * 0.6f), 2.2f, 3.2f, worn, path);
+                ends.Add(path.Count - 1);
+            }
             // the walls leaning in
             foreach (IntVec3 c in p.map.AllCells)
-                if (G_Open(p, c) && !c.InHorDistOf(p.mid, 10f) && Near(p, c, 1) && Chance(0.025f)) p.Rock(c);
+                if (G_Open(p, c) && !c.InHorDistOf(p.mid, 10f) && Near(p, c, 1) && Chance(0.025f) && G_Leans(p, c)) p.Rock(c);
             G_End(p, 4f);
+            // (round 180) the divers who came down here in pairs: guide lines staked along the walls of a few of the main
+            // tunnels, so the way back can be found by touch, and caches left at the dead ends for whoever comes next; laid
+            // after the rim, so that it never shuts one in
+            ThingDef stake = F("GuideStake"), cache = F("DeadEndCache");
+            int lined = Rand.RangeInclusive(3, 4);
+            for (int i = 0; i < ways && lined > 0; i++)
+            {
+                if (!Chance(0.6f)) continue;
+                lined--;
+                for (int k = starts[i] + 10; k <= ends[i]; k += Rand.RangeInclusive(12, 16))
+                {
+                    Vector3 at = path[k];
+                    if ((at - p.MidV).magnitude < 14f) continue;
+                    Vector3 side = Vector3Utility.FromAngleFlat((path[Mathf.Min(k + 1, ends[i])] - path[Mathf.Max(k - 1, starts[i])]).AngleFlat() + (Chance(0.5f) ? 90f : -90f));
+                    IntVec3 c = at.ToIntVec3();
+                    for (float u = 0.5f; u < 3f; u += 0.5f)
+                    {
+                        IntVec3 q = (at + side * u).ToIntVec3();
+                        if (!G_Open(p, q)) break;
+                        c = q;
+                    }
+                    if (G_Joined(p, c, 60) && Free(p, c) && !p.Middle(c)) Put(p, stake, c.x, c.z);
+                }
+            }
+            List<int> deadEnds = new List<int>(ends);
+            deadEnds.Shuffle();
+            int caches = Rand.RangeInclusive(3, 5);
+            foreach (int e in deadEnds)
+            {
+                if (caches <= 0) break;
+                for (int k = e; k > e - 6 && k >= 0; k--)
+                {
+                    IntVec3 c = path[k].ToIntVec3();
+                    if ((path[k] - p.MidV).magnitude < 30f || !G_Joined(p, c, 60) || !Free(p, c) || p.Middle(c)) continue;
+                    Put(p, cache, c.x, c.z); caches--; break;
+                }
+            }
         }
     }
 }

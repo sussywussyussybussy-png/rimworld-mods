@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 180 of the perfect cesspit: the marks of the divers who went down the pressing dark's tunnels (PitPlacesG.cs, DarkLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GuideStake</defName>
+    <label>guide stake</label>
+    <description>An iron stake hammered slantwise into the tunnel wall, with a knotted guide line tied off on it and running away along the wall both ways, so that a diver who has lost the light can find the way back by touch. A little brass tag hangs on the stake with a number scratched into it. Taken apart: the iron, and the line.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GuideStake</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0.15</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DeadEndCache</defName>
+    <label>dead-end cache</label>
+    <description>A bundle wrapped in oilskin and lashed with cord, left at the end of a tunnel for whoever comes this far next, with a lantern on top that has burned itself out. On the rock behind it someone has chalked an arrow pointing back the way they came, and three strokes: three pairs have been this far. Taken apart: what was packed in it, food and dressings, and the lantern.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DeadEndCache</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.35</fillPercent>
+  </ThingDef>
+</Defs>
