@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 12 Dec: the drowned ballroom's little gold chairs, set out along the walls at the start of a dive (PitBallroom) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GoldChair</defName>
+    <label>little gold chair</label>
+    <description>A little gilt chair with a red plush seat gone dark with the water, one of a row along the drowned ballroom's wall, for sitting out the dances. Nobody has sat on it for a long time, and it still looks hopeful.</description>
+    <passability>Standable</passability>
+    <fillPercent>0.2</fillPercent>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GoldChair</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Wallflower</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a wallflower</label>
+        <description>I sat on a little gold chair by the wall in the drowned ballroom and three dances went by and nobody asked me. Not even a sardine.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>sat out with the wallflower</label>
+        <description>I sat out three dances in the drowned ballroom, and then the wallflower tapir came along the wall and sat down beside me, not too close, and we watched the dancers together. It was the nicest dance I didn't have.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

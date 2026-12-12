@@ -562,6 +562,9 @@ namespace OpenSeas
         public Dictionary<int, int> mirrorNear = new Dictionary<int, int>();  // diver -> looks at a mirror
         public bool whaleAsked;                                                 // round 776: the wallflower tapir has been asked to dance
         public Dictionary<int, int> whaleNear = new Dictionary<int, int>();   // diver -> looks beside the wallflower tapir
+        public bool chairsSet, wallflowerCame, whaleSat;                        // 12 Dec: the little gold chairs set out; a wallflower made; the tapir sat down
+        public int whaleSitBy;                                                  // the diver the wallflower tapir is coming to sit beside
+        public Dictionary<int, int> satOut = new Dictionary<int, int>();      // diver -> numbers sat out on the little gold chairs
         public bool chandelierFell;                                             // round 774: tonight's chandelier has come down
         public int fallingId, fallAt;                                           // the chandelier creaking, and when it falls
         public int bandHour = -1;                                               // round 772: the hour of the band's last number
@@ -901,6 +904,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref chandelierFell, "osChandelierFell", false);
             Scribe_Values.Look(ref whaleAsked, "osWhaleAsked", false);
             Scribe_Values.Look(ref mirrorsHung, "osMirrorsHung", false);
+            Scribe_Values.Look(ref chairsSet, "osChairsSet", false);
+            Scribe_Values.Look(ref wallflowerCame, "osWallflowerCame", false);
+            Scribe_Values.Look(ref whaleSat, "osWhaleSat", false);
+            Scribe_Values.Look(ref whaleSitBy, "osWhaleSitBy", 0);
+            Scribe_Collections.Look(ref satOut, "osSatOut", LookMode.Value, LookMode.Value);
+            if (satOut == null) satOut = new Dictionary<int, int>();
             Scribe_Collections.Look(ref machineNear, "osMachineNear", LookMode.Value, LookMode.Value);
             if (machineNear == null) machineNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref machinesOpened, "osMachinesOpened", LookMode.Value);

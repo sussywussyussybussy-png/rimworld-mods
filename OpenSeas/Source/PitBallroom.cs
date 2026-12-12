@@ -50,12 +50,19 @@
 //    every colonist is "the last waltz" (+6, those on the dive more), and the band's gramophone comes up with the
 //    divers (OS_PitGramophone, Building_PitGramophone): at home, of an evening (EveningFrom to EveningTo), it plays a
 //    dance off the colony's card, and everyone awake in its room has some recreation (GramophoneJoy) and moves a little.
+//  - THE LITTLE GOLD CHAIRS (12 Dec). At the start of a dive ChairRows rows of up to ChairsInRow little gold chairs
+//    (OS_PitFeature_GoldChair, standable) are set out along the ballroom's walls (chairsSet). A diver on or beside one
+//    when the band strikes up a new number has sat that number out (satOut); after SitOut numbers they are a
+//    wallflower ("a wallflower", OS_PitThought_Wallflower stage 0, -2), and once a dive (wallflowerCame) the wallflower
+//    tapir comes across the floor, from wherever it is or in from the dark, and sits down beside them (whaleSitBy):
+//    "sat out with the wallflower" (stage 1, +4), and of course it is right there to be asked.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -80,6 +87,9 @@ namespace OpenSeas
         public const string HomeChandelierDef = "OS_PitHomeChandelier";
         public const float DinnerStars = 0.04f, DancePerStep = 0.004f;
         public const string GramophoneDef = "OS_PitGramophone";
+        public const string ChairDef = "OS_PitFeature_GoldChair";
+        public const int ChairRows = 3, ChairsInRow = 3, SitOut = 3;
+        public const float ChairReach = 1.5f, SitBeside = 2.5f;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -130,6 +140,7 @@ namespace OpenSeas
             Midnight(map, mem, chandeliers);
             Wallflower(map, mem);
             Mirrors(map, mem);
+            try { Chairs(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the little gold chairs: " + e, 81237200); }
             if (chandeliers.Count == 0) return;
             var ready = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -236,6 +247,7 @@ namespace OpenSeas
             string t = tunes[hour % tunes.Length];
             bool slow = t.StartsWith("S|");
             string name = t.Substring(2);
+            try { SatOut(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] sitting a number out: " + e, 81237201); }
             foreach (Thing c in chandeliers) MoteMaker.ThrowText(c.DrawPos, map, slow ? "*slow number*" : "*fast number!*", 3f);
             if (!slow) Messages.Message("The band in the drowned ballroom has struck up " + name + ", a fast number, and the hunters are moving again. They keep still for the slow ones.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
             else if (map.mapPawns.FreeColonistsSpawnedCount > 0) Messages.Message("The band in the drowned ballroom plays " + name + ". A slow number: the hunters sway where they are, and do not hunt.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
@@ -359,6 +371,120 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_MirrorDance", stage);
             MoteMaker.ThrowText(mirror.DrawPos, map, "*two in the glass*", 4f);
             Messages.Message(text, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the little gold chairs (12 Dec)
+        static void Chairs(Map map, PitMapMemory mem)
+        {
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+            if (cd == null) return;
+            if (!mem.chairsSet)
+            {
+                mem.chairsSet = true;
+                int rows = 0;
+                for (int tries = 0; tries < 400 && rows < ChairRows; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!ChairCell(c, map)) continue;
+                    IntVec3 step = Rand.Bool ? IntVec3.East : IntVec3.North;
+                    GenSpawn.Spawn(cd, c, map);
+                    for (int k = 1; k < ChairsInRow; k++)
+                    {
+                        IntVec3 n = c + step * (k * 2);
+                        if (!ChairCell(n, map)) break;
+                        GenSpawn.Spawn(cd, n, map);
+                    }
+                    rows++;
+                }
+                return;
+            }
+            if (mem.whaleSitBy == 0) return;
+            Pawn p = null;
+            foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) if (c.thingIDNumber == mem.whaleSitBy) p = c;
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (p == null || p.Downed || whales.Count == 0 || Near(map.listerThings.ThingsOfDef(cd), p.Position, ChairReach) == null) { mem.whaleSitBy = 0; return; }
+            Pawn whale = whales[0];
+            if (whale.Position.InHorDistOf(p.Position, SitBeside))
+            {
+                if (mem.whaleSat) return;
+                mem.whaleSat = true;
+                if (whale.pather != null) whale.pather.StopDead();
+                Job wait = JobMaker.MakeJob(JobDefOf.Wait);
+                wait.expiryInterval = 2500;
+                whale.jobs.StartJob(wait, JobCondition.InterruptForced);
+                PitThoughts.Give(p, "OS_PitThought_Wallflower", 1);
+                MoteMaker.ThrowText(whale.DrawPos, map, "*sits down, not too close*", 4f);
+                Messages.Message("The wallflower tapir has sat down beside " + p.LabelShort + " on the little gold chairs, not too close, and is looking at the dancers, and so is " + p.LabelShort + ". Neither of them says anything. Neither of them needs to.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (whale.CurJob != null && whale.CurJob.def == JobDefOf.Goto) return;
+            IntVec3 to;
+            if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 2f, TraverseParms.For(whale), c => c.Standable(map) && c != p.Position, null, out to)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            whale.jobs.StartJob(job, JobCondition.InterruptForced);
+        }
+
+        static bool ChairCell(IntVec3 c, Map map)
+        {
+            return c.InBounds(map) && c.Standable(map) && !c.Fogged(map) && c.GetEdifice(map) == null && c.GetFirstItem(map) == null && c.GetFirstPawn(map) == null && ByWall(c, map);
+        }
+
+        // The band has struck up a new number: every diver on the little gold chairs has sat that one out.
+        static void SatOut(Map map, PitMapMemory mem)
+        {
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+            if (cd == null) return;
+            List<Thing> chairs = map.listerThings.ThingsOfDef(cd);
+            if (chairs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing ch = Near(chairs, p.Position, ChairReach);
+                if (ch == null) continue;
+                int n;
+                mem.satOut.TryGetValue(p.thingIDNumber, out n);
+                mem.satOut[p.thingIDNumber] = ++n;
+                if (n < SitOut) { MoteMaker.ThrowText(p.DrawPos, map, n == 1 ? "*sits this one out*" : "*and this one*", 2.5f); continue; }
+                if (n > SitOut || mem.wallflowerCame) continue;
+                mem.wallflowerCame = true;
+                Wallflowered(p, map, mem);
+            }
+        }
+
+        static void Wallflowered(Pawn p, Map map, PitMapMemory mem)
+        {
+            PitThoughts.Give(p, "OS_PitThought_Wallflower", 0);
+            MoteMaker.ThrowText(p.DrawPos, map, "*a wallflower*", 4f);
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            Pawn whale = whales.Count > 0 ? whales[0] : null;
+            bool came = false;
+            if (whale == null)
+            {
+                ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(WhaleDef);
+                FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+                IntVec3 at;
+                if (info != null && info.kind != null && CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 22f, TraverseParms.For(TraverseMode.PassDoors), c => c.Standable(map) && !c.Fogged(map) && !c.InHorDistOf(p.Position, 10f), null, out at))
+                {
+                    Pawn pawn = PawnGenerator.GeneratePawn(info.kind, null);
+                    if (pawn != null)
+                    {
+                        int grade = FishGrade.RollGrade();
+                        FishGrade.Give(pawn, grade, FishGrade.RollLook(grade));
+                        GenSpawn.Spawn(pawn, at, map, Rot4.Random);
+                        whale = pawn;
+                        came = true;
+                    }
+                }
+            }
+            if (whale == null)
+            {
+                Messages.Message(p.LabelShort + " has sat out three dances on the little gold chairs by the wall of the drowned ballroom, and nobody has asked them, not even a sardine. They are a wallflower. Somewhere in the dark the band plays on.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            mem.whaleSitBy = p.thingIDNumber;
+            mem.whaleSat = false;
+            Messages.Message(p.LabelShort + " has sat out three dances on the little gold chairs by the wall of the drowned ballroom, and nobody has asked them. They are a wallflower. " + (came ? "Out of the dark at the far end of the floor a vast lilac-grey tapir has come, very shyly, the wallflower tapir, and is making its way along the wall towards them." : "The wallflower tapir has seen, and is making its way along the wall towards them, very shyly."), new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the wallflower (round 776)
