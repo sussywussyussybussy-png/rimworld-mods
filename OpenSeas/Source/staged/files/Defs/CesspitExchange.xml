@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 21 of the perfect cesspit: the drowned telephone exchange's apparatus room, laid by ExchangeLayout (PitPlaces22.cs).
+     Art: tools/cesspit-art/art_exchange.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RelayRack</defName>
+    <label>rack of relays</label>
+    <description>A rack in the drowned telephone exchange's apparatus room, row on row of relays in brass and copper, the cords hanging down its side, a strip of lamps along the bottom, all of them out. By day it is quiet. Taken apart: steel, copper wire, and here and there a part that still works.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RelayRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RelayRackLive</defName>
+    <label>rack of relays, live</label>
+    <description>The rack of relays at night, clicking, row after row, its lamps flickering amber as calls go through it that nobody placed, to numbers that have not answered for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RelayRackLive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

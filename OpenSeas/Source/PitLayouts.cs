@@ -2306,7 +2306,7 @@ namespace OpenSeas
         // THE TELEPHONE EXCHANGE ("still no telephones on the wall"). The long room of switchboards: rows of boards with a
         // high stool before each, wall telephones all round the walls, a wall of directories at the west end, and the
         // supervisor's desk on its dais at the east end, where she could see every board.
-        static void ExchangeLayout(PitPlan p)
+        static void ExchangeRows(PitPlan p)          // the old one; ExchangeLayout is in PitPlaces22.cs
         {
             p.NoiseFloor(0.05f);
             CellRect b = Centred(p, Mathf.Min(p.W - 20, 150), Mathf.Min(p.H - 20, 100));
