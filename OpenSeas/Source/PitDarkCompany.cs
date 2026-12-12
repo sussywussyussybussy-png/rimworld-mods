@@ -2,7 +2,8 @@
 // lean in close." Down there nobody wants to be on their own. Each 250 ticks from PitHunt, on the pressing dark, for
 // every awake diver: with no other colonist within six cells they are "alone in the pressing dark" (-3); with one within
 // three they have "a hand on my shoulder in the dark" (+1). Each is renewed while it holds and fades soon after (a tenth of
-// a day). A reason to dive the pressing dark in pairs. ErrorOnce 81224422. Not tested in the game. C# 5.
+// a day). A reason to dive the pressing dark in pairs. Round 1564: the blind maw loses a diver who holds still
+// (PitBlindMaw.Tick, from here). ErrorOnce 81224422. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -22,6 +23,8 @@ namespace OpenSeas
             if (b == null || b.key != Place) return;
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             if (ours.Count == 0) return;
+            try { PitBlindMaw.Tick(map, ours); }          // the blind maw loses a diver who holds still (round 1564)
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the blind maw: " + e, 81237591); }
             ThoughtDef alone = DefDatabase<ThoughtDef>.GetNamedSilentFail(Alone), together = DefDatabase<ThoughtDef>.GetNamedSilentFail(Together);
             if (alone == null || together == null) return;
             for (int i = 0; i < ours.Count; i++)
