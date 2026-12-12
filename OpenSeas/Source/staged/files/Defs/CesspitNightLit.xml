@@ -336,4 +336,23 @@
     <fillPercent>0.15</fillPercent>
   </ThingDef>
 
+  <!-- Round 68: the chemist's at night (art_retortnight.py): every spirit lamp lit, the glass glowing -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RetortBenchLit</defName>
+    <label>retort bench, boiling</label>
+    <description>The chemist's retort bench at night, a spirit lamp burning blue under every vessel, and whatever is in the glass come to the boil and glowing: the retort green, the flask paler, the receiver amber, drop by drop. Whatever it is making is nearly done. It has been nearly done for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RetortBenchLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
