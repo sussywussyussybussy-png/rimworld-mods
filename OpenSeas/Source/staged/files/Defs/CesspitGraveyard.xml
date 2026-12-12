@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 185 of the perfect cesspit: the salvagers' camp beside the great ship in the ship graveyard (PitPlacesE.cs, GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SalvageWinch</defName>
+    <label>salvage winch</label>
+    <description>An A-frame of two spars lashed together beside the great ship, a hand winch at the foot of one leg and the line running up over a block and down to a hook. On the hook hangs the great ship's bell, green-bloomed, lifted halfway and left there when whoever was winding it stopped. Taken apart: the spars, the ironwork and the line.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SalvageWinch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FittingsPile</defName>
+    <label>sorted fittings</label>
+    <description>What the salvagers pulled out of the wrecks, laid out and sorted on a square of canvas: brass portholes with their glass still in, a row of cleats, a bucket of copper nails, a lantern. Someone has been careful about it. Whoever it was meant to come back down for it with a bigger boat. Taken apart: the metal, the brass worth more than the rest, and the canvas.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FittingsPile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+</Defs>

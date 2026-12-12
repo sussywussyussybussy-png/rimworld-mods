@@ -506,7 +506,8 @@ namespace OpenSeas
                 Strip(p, a, a + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(30f, 70f), Rand.Range(3f, 7f), p.lo);
             }
             // the great ship
-            E_GreatShip(p, p.MidV + new Vector3(Rand.Range(-15f, 15f), 0f, 52f), Rand.Range(-12f, 12f), Mathf.Min(90f, p.W * 0.38f), 24f, wreck);
+            Vector3 great = p.MidV + new Vector3(Rand.Range(-15f, 15f), 0f, 52f);
+            E_GreatShip(p, great, Rand.Range(-12f, 12f), Mathf.Min(90f, p.W * 0.38f), 24f, wreck);
             // the rows
             E_BoatRows(p, Span(p.mid.x - (int)(p.W * 0.4f), p.mid.z - (int)(p.H * 0.4f), p.mid.x - 22, p.mid.z - 26), wreck);
             // the heaps
@@ -541,6 +542,16 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 185) the salvagers' camp on the near side of the great ship: the winch they were lifting her bell with,
+            // and what they had already pulled out of the wrecks, sorted
+            ThingDef winch = F("SalvageWinch"), fittings = F("FittingsPile");
+            bool w = false; int piles = 2;
+            for (int t = 0; t < 60 && (!w || piles > 0); t++)
+            {
+                IntVec3 c = (great + new Vector3(Rand.Range(-26f, 26f), 0f, -Rand.Range(17f, 24f))).ToIntVec3();
+                if (!w) { if (G_Room(p, winch, c, 1) && G_Joined(p, c, 60)) { Put(p, winch, c.x, c.z); w = true; } continue; }
+                if (G_Room(p, fittings, c, 1) && G_Joined(p, c, 60)) { Put(p, fittings, c.x, c.z); piles--; }
+            }
         }
 
         // a hull: pointed at the bow, square at the stern, open in places; timbers in her, and her bits about her
