@@ -460,6 +460,9 @@ namespace OpenSeas
                     else if (along == 12 && (z - cz) % 8 == 3) { Put(p, F("TrainTable"), x, z); Put(p, F("TrainTable"), x + 1, z); }
                     else if (along == 15 && (z - cz) % 8 == 7) Put(p, F("DollsHouse"), x, z);
                 }
+            // the gasoliers over the two great aisles (round 35 of the perfect cesspit, lit at night)
+            for (int x = b.minX + 8; x <= b.maxX - 8; x += 14) if (Mathf.Abs(x - cx) > 14) Most(p, F("Gasolier"), x, cz, 0.95f);
+            for (int z = back + 8; z < backZ - 2; z += 14) if (Mathf.Abs(z - cz) > 14) Most(p, F("Gasolier"), cx, z, 0.95f);
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
