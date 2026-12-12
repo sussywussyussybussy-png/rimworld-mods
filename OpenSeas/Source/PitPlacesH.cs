@@ -580,12 +580,14 @@ namespace OpenSeas
             H_AllFloor(p, p.main);
             ThingDef star = F("Starstone");
             List<Vector3> hits = new List<Vector3>();
+            List<Vector3> craters = new List<Vector3>(), gouges = new List<Vector3>(), gougeDir = new List<Vector3>();
+            List<float> craterR = new List<float>();
             for (int i = 0; i < 6; i++)
             {
                 float r = i == 0 ? 14f : Rand.Range(6f, 11f);
                 Vector3 c = H_Spot(p, r + 26f, r + 14f, hits, r + 34f);
                 if (!H_Ok(p, c)) continue;
-                hits.Add(c);
+                hits.Add(c); craters.Add(c); craterR.Add(r);
                 H_Rays(p, c, r, Rand.Range(8, 14), 4.5f);
                 p.Disc(c, r + 3f, delegate(IntVec3 cell) { if (Chance(0.8f)) H_Floor(p, cell, p.hi); });                 // the blanket of thrown dust
                 p.Disc(c, r, delegate(IntVec3 cell) { H_Floor(p, cell, p.main); });
@@ -612,6 +614,7 @@ namespace OpenSeas
                 hits.Add(end);
                 Vector3 d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), sd = new Vector3(d.z, 0f, -d.x);
                 float len = Rand.Range(30f, 55f);
+                gouges.Add(end); gougeDir.Add(d);
                 for (float u = 0f; u < len; u += 0.7f)
                 {
                     float w = Mathf.Lerp(4.2f, 1.2f, u / len);
@@ -627,6 +630,25 @@ namespace OpenSeas
             foreach (IntVec3 c in p.map.AllCells) if (n.GetValue(c.x, 0, c.z) > 0.55f && Chance(0.5f)) H_Floor(p, c, p.hi);
             Unshut(p);
             p.Rim(4f);
+            // the people who came for them: sledges of broken star-iron left in the gouges, too heavy to drag the last of
+            // the way, and small cairns of wishes on the lips of the craters
+            ThingDef sledge = F("HaulingSledge"), cairn = F("WishCairn");
+            for (int i = 0; i < gouges.Count && i < 2; i++)
+                for (int t = 0; t < 20; t++)
+                {
+                    Vector3 d = gougeDir[i];
+                    IntVec3 c = (gouges[i] - d * Rand.Range(6f, 14f) + new Vector3(d.z, 0f, -d.x) * Rand.Range(-1f, 1f)).ToIntVec3();
+                    if (!G_Room(p, sledge, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, sledge, c.x, c.z); break;
+                }
+            int cairns = Rand.RangeInclusive(3, 5);
+            for (int t = 0; t < 60 && cairns > 0 && craters.Count > 0; t++)
+            {
+                int i = Rand.Range(0, craters.Count);
+                IntVec3 c = (craters[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (craterR[i] + Rand.Range(2.5f, 4.5f))).ToIntVec3();
+                if (!G_Room(p, cairn, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, cairn, c.x, c.z); cairns--;
+            }
         }
 
         // ---------------------------------------------------------------- the unbottom

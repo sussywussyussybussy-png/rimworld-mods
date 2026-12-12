@@ -354,6 +354,8 @@ namespace OpenSeas
             { "PackedLenses",   new[] { Y("OS_PitGlass", 10, 16), Y("WoodLog", 2, 3) } },
             { "PlasterJackets", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 190: the fossil bed
             { "ChiselRack",     new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },
+            { "HaulingSledge",  new[] { Y("Steel", 18, 30), Y("WoodLog", 5, 8) } },           // round 191: the fallen stars
+            { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

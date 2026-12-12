@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 191 of the perfect cesspit: the people who came for the fallen stars (PitPlacesH.cs, StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HaulingSledge</defName>
+    <label>hauling sledge</label>
+    <description>A low wooden sledge on iron runners, piled with lumps broken off a fallen star: black, pitted silver, and still faintly gold inside where they split. Someone dragged it this far down the gouge and no further. The rope lies in the dust where they let it go. Taken apart: the star-iron, and the sledge.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HaulingSledge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WishCairn</defName>
+    <label>wish cairn</label>
+    <description>Flat stones stacked up on the lip of a crater, one by one by everyone who came down to see it. Under the stones are scraps of cloth with wishes written on them, and on the top stone a few coins, left for whatever it was that fell. Taken apart: the stones, the coins, and the wishes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WishCairn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+</Defs>
