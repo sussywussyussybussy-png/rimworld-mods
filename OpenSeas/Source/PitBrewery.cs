@@ -54,6 +54,11 @@
 //    ToastHour, the hour of the beanfeast, everyone awake in its room raises a toast and has OS_PitThought_Toast, +3
 //    for the brewery's crew and +2 for the rest). Then the brewery is closed (PitLog.breweryClosed; Closed, a hush in
 //    PitHunt). ErrorOnce 81224327.
+//  - The drowned best (round 1527). The firkin a cask bowerbird rolls up (round 1061) is the brewery's own best bitter,
+//    not the colony's beer: RollBeer bottles of OS_PitDrownedBest, made Excellent (BestQuality; plain Beer if the def
+//    is missing). At the sushi bar it is poured as beer (BarDrinks.Classify in Integration.cs): its worth is twice a
+//    beer's, so diners pay more for it, the review tells the story of where it came up from (BarDrinks.Said), and its
+//    quality lifts the review as any good pour does. ErrorOnce 81237412 (the quality).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -70,6 +75,8 @@ namespace OpenSeas
         public const string RollDef = "Fish_Pit_CaskCrab";
         public const float RollReach = 1.9f;
         public const int RollBeer = 3;
+        public const string BestDef = "OS_PitDrownedBest";
+        public const QualityCategory BestQuality = QualityCategory.Excellent;
         public const string FrothDef = "Fish_Pit_FrothJelly", CheerDef = "OS_PitGoodCheer";
         public const float FrothReach = 1.9f;
         public const string MaltDef = "Fish_Pit_MaltSnail";
@@ -163,7 +170,8 @@ namespace OpenSeas
         // ---------------------------------------------------------------- rolled up (round 1061)
         static void Roll(Map map, PitMapMemory mem)
         {
-            ThingDef beer = DefDatabase<ThingDef>.GetNamedSilentFail("Beer");
+            ThingDef beer = DefDatabase<ThingDef>.GetNamedSilentFail(BestDef);
+            if (beer == null) beer = DefDatabase<ThingDef>.GetNamedSilentFail("Beer");
             if (beer == null) return;
             List<Pawn> crabs = null;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -176,9 +184,11 @@ namespace OpenSeas
                 mem.rolledBy.Add(p.thingIDNumber);
                 Thing t = ThingMaker.MakeThing(beer);
                 t.stackCount = RollBeer;
+                try { CompQuality cq = t.TryGetComp<CompQuality>(); if (cq != null) cq.SetQuality(BestQuality, ArtGenerationContext.Outsider); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll, the drowned best: " + e, 81237412); } catch { } }
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
-                Messages.Message("A cask bowerbird came hopping across the cellar floor of the drowned brewery, rolling something along with its beak the way it rolls treasures to its bower, and rolled it up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cask bowerbird came hopping across the cellar floor of the drowned brewery, rolling something along with its beak the way it rolls treasures to its bower, and rolled it up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound" + (beer.defName == BestDef ? ", the brewery's own best bitter, laid down before the water came" : "") + ". " + p.LabelShort + " is bringing it up (" + RollBeer + " bottles of " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

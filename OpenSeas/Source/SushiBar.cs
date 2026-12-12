@@ -13374,6 +13374,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a garnish from the seed tray: " + e, 81224168); }
             try { stars += PitBakery.Bread(this, ref why); }        // BREAD AT THE BAR (PitBakery.cs, round 832)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] bread from the drowned bakery: " + e, 81224177); }
+            try { if (!feast) stars += PitApiary.Drizzle(this, ref why); }        // HONEY AT THE BAR (PitApiary.cs, round 1526)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] honey from the drowned apiary: " + e, 81237411); }
             try { stars += PitStudio.Faces(this, ref why); }        // A FACE ON THE WALL (PitStudio.cs, round 848)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a face on the wall: " + e, 81224180); }
             try { stars += PitLaunderette.Suds(this, ref why); }        // A CLEAN KITCHEN (PitLaunderette.cs, round 788)

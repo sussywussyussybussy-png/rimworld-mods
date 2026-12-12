@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1526: lime honey brought up from a jar opened at the drowned apiary's skeps; a drizzle over a plate at the
+       sushi bar (PitApiary.BringHoney, PitApiary.Drizzle) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLimeHoney</defName>
+    <label>lime honey</label>
+    <description>Clear gold honey out of a jar put by on the bench beside the drowned apiary's skeps and never fetched. It smells of lime trees in flower, though no lime tree has flowered down there for a very long time.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLimeHoney</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 1527: the drowned best, the brewery's own best bitter, rolled up by a cask bowerbird (PitBrewery.Roll) and
+       poured as beer at the sushi bar (BarDrinks in Integration.cs). Modelled on the game's beer and the bar's sake. -->
+  <ThingDef ParentName="DrugBase">
+    <defName>OS_PitDrownedBest</defName>
+    <label>drowned best</label>
+    <description>Best bitter drawn off a firkin from the drowned brewery's cellar, the bung tight all these years. It pours clear and brown with a good head, and tastes of malt and, very faintly, of cold flagstones.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedBest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <MarketValue>18</MarketValue>
+      <Mass>0.3</Mass>
+      <Flammability>0.5</Flammability>
+      <Nutrition>0.08</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Fluid, Processed, Liquor</foodType>
+      <joyKind>Chemical</joyKind>
+      <joy>0.2</joy>
+      <nurseable>true</nurseable>
+      <drugCategory>Social</drugCategory>
+      <ingestSound>Ingest_Beer</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <chairSearchRadius>25</chairSearchRadius>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>AlcoholHigh</hediffDef>
+          <severity>0.15</severity>
+          <toleranceChemical>Alcohol</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>AlcoholTolerance</hediffDef>
+          <severity>0.016</severity>
+          <divideByBodySize>true</divideByBodySize>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Drug">
+        <chemical>Alcohol</chemical>
+        <addictiveness>0.010</addictiveness>
+        <minToleranceToAddict>0.25</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.20</existingAddictionSeverityOffset>
+        <needLevelOffset>0.9</needLevelOffset>
+        <listOrder>12</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
