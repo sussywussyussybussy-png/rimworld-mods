@@ -97,6 +97,10 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the bowling alley
+            { "Pinsetter",      new[] { Y("Steel", 10, 20), Y("ComponentIndustrial", 1, 2) } },
+            { "LaneBar",        new[] { Y("@alcohol", 2, 5), Y("@snack", 2, 5) } },
+            { "ShoeRack",       new[] { Y("Leather_Plain", 3, 8) } },
             { "CinemaPaybox",   new[] { Y("Silver", 15, 45) } },
             { "BalconyFront",   new[] { Y("Gold", 0, 2), Y("WoodLog", 2, 4) } },
             // the post office: what people send to those they love

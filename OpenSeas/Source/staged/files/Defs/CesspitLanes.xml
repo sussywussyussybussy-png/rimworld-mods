@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 19 of the perfect cesspit: the drowned bowling alley's back of house and bar, laid by LanesLayout (PitPlaces20.cs).
+     Art: tools/cesspit-art/art_lanes.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Pinsetter</defName>
+    <label>pinsetter</label>
+    <description>The machine behind the pins in the drowned bowling alley: a deck that lowers ten pins at a time, a turret wheel that feeds them, a motor in a housing striped red. Nobody reset it the night the water came, and nobody has to: now and then, very faintly, it cycles on its own. Taken apart: good steel and a working part or two.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Pinsetter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LaneBar</defName>
+    <label>lane bar</label>
+    <description>The bar at the end of the drowned bowling alley's concourse, beer taps, a hot dog on its paper, a pitcher poured and not drunk, red stools in front. Some of it is still good. Something keeps the pitcher full.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LaneBar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BowlingSign</defName>
+    <label>bowling alley sign</label>
+    <description>The sign over the drowned bowling alley's doors, a pin and a ball in neon tube, dark by day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BowlingSign</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BowlingSignLit</defName>
+    <label>bowling alley sign, lit</label>
+    <description>The sign over the drowned bowling alley's doors, lit at night: a pink pin and a blue ball rolling at it, buzzing, the light going out a long way into the water. Open late.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BowlingSignLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,110,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
