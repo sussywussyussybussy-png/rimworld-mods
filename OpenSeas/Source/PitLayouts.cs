@@ -217,7 +217,7 @@ namespace OpenSeas
             {
                 if (seen[s.z * W + s.x] || !s.Standable(map)) continue;
                 piece.Clear();
-                bool coast = true, touches = false;
+                bool coast = true, touches = false, furnished = false;
                 seen[s.z * W + s.x] = true; q.Enqueue(s);
                 while (q.Count > 0)
                 {
@@ -226,7 +226,7 @@ namespace OpenSeas
                     int e = Mathf.Min(Mathf.Min(c.x, W - 1 - c.x), Mathf.Min(c.z, H - 1 - c.z));
                     if (e > band) coast = false;
                     Building inside = c.GetEdifice(map);
-                    if (inside != null && inside.def.defName.StartsWith("OS_PitFeature")) coast = false;
+                    if (inside != null && inside.def.defName.StartsWith("OS_PitFeature")) furnished = true;
                     for (int i = 0; i < 4; i++)
                     {
                         IntVec3 n = c + GenAdj.CardinalDirections[i];
@@ -238,7 +238,18 @@ namespace OpenSeas
                     }
                 }
                 if (!coast || !touches) continue;
-                for (int i = 0; i < piece.Count; i++) if (piece[i].GetEdifice(map) == null && !Middle(piece[i])) GenSpawn.Spawn(rock, piece[i], map);
+                // (round 72) a furnished piece is left for the joining-up, unless it is only a crumb of a few cells the rim's
+                // rock closed round a piece of furniture: nobody could have got to that, and a cut through the rock for it
+                // would only leave a notch in the coast
+                bool crumb = piece.Count <= 8;
+                if (furnished && !crumb) continue;
+                for (int i = 0; i < piece.Count; i++)
+                {
+                    if (Middle(piece[i])) continue;
+                    Building inside = piece[i].GetEdifice(map);
+                    if (inside != null && crumb && inside.def.defName.StartsWith("OS_PitFeature")) { inside.Destroy(DestroyMode.Vanish); inside = null; }
+                    if (inside == null) GenSpawn.Spawn(rock, piece[i], map);
+                }
             }
         }
 
