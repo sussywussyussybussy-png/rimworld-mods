@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 186 of the perfect cesspit: the kraken's collecting and the ink gatherers in the kraken's garden (PitPlacesH.cs, KrakenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KrakenHoard</defName>
+    <label>kraken's hoard</label>
+    <description>Shiny things laid out in an arc at the lip of one of the holes the arms come up out of, the way an octopus lays out a garden in front of its den: scallop shells, silver coins, a spoon, a brass button, the mirror out of a sextant, a green glass stopper. They have been arranged, and now and then rearranged. Taken apart: the coins and the silver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KrakenHoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0.15</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InkPots</defName>
+    <label>ink pots</label>
+    <description>A row of little stoppered clay pots in a rope sling, and a long-handled ladle with black dried in its bowl, left near one of the holes by someone who comes down to catch the ink the arms let go when they are startled. It is a good ink, black and briny, and cooks pay for it. One pot has run down its side. Taken apart: the full pots.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InkPots</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.25</fillPercent>
+  </ThingDef>
+</Defs>

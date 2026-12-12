@@ -200,12 +200,14 @@ namespace OpenSeas
             p.NoiseFloor(0.025f);
             ThingDef tent = F("Tentacle");
             List<Vector3> holes = new List<Vector3>();
+            List<float> holeR = new List<float>();
             for (int i = 0; i < 16; i++)
             {
                 Vector3 h = H_Spot(p, p.keep + 18f, 18f, holes, 38f);
                 if (!H_Ok(p, h)) continue;
                 holes.Add(h);
                 float rh = Rand.Range(2.2f, 4.2f);
+                holeR.Add(rh);
                 p.Ring(h, rh + 1.6f, 0, 0f, delegate(IntVec3 c) { if (Chance(0.75f)) H_Floor(p, c, p.hi); });       // the silt churned up round it
                 p.Disc(h, rh, delegate(IntVec3 c) { H_Floor(p, c, p.lo); });                                          // the dark it comes up out of
                 int arms = Rand.RangeInclusive(2, 4);
@@ -233,6 +235,25 @@ namespace OpenSeas
             for (int k = 0; k < 24; k++) { Vector3 at = PlaceSpot(p, 10, 12f); Pad(p, at, 1.2f, p.lo); H_Put(p, tent, at); }
             Unshut(p);
             p.Rim(4f);
+            // (round 186) what the kraken collects, laid out at the lip of a hole the way an octopus lays out its garden; and
+            // the pots of someone who comes down to catch the ink the arms let go
+            ThingDef hoard = F("KrakenHoard"), pots = F("InkPots");
+            int inks = Rand.RangeInclusive(2, 3);
+            for (int i = 0; i < holes.Count; i++)
+            {
+                if (Chance(0.6f))
+                    for (int t = 0; t < 8; t++)
+                    {
+                        IntVec3 c = (holes[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (holeR[i] + 0.8f)).ToIntVec3();
+                        if (Free(p, c) && G_Joined(p, c, 60)) { Put(p, hoard, c.x, c.z); break; }
+                    }
+                if (inks > 0 && Chance(0.35f))
+                    for (int t = 0; t < 8; t++)
+                    {
+                        IntVec3 c = (holes[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (holeR[i] + Rand.Range(3f, 5f))).ToIntVec3();
+                        if (G_Room(p, pots, c, 1) && G_Joined(p, c, 60)) { Put(p, pots, c.x, c.z); inks--; break; }
+                    }
+            }
         }
 
         // ---------------------------------------------------------------- the pearl beds
