@@ -3,16 +3,25 @@
 //
 // Each piece is a loop of four chords, rendered on a thread of its own the first time it is wanted and kept:
 //  - THE PLACE (PitBiomes key) gives the key it is in, its chord progression, its pattern of notes and the kind of
-//    bell that plays them (a bell, a marimba or glass). The surface has its own.
+//    bell that plays them (a bell, a marimba or glass).
 //  - THE SEASON gives the mode: spring lydian, summer major, fall dorian, winter minor.
 //  - THE TIME OF DAY gives the pace and the colour: dawn slow and rising, day quicker with a bass pulse and running
 //    notes, dusk slow and falling, night slowest, darkest, with long echoes and only a few bells.
 //  - THE DEPTH: the deeper, the lower, slower and darker, with longer echoes; from layer 3 a sonar ping, from layer 4
 //    the long glide of something big singing, from layer 5 the drone an octave down.
 // Under all of it: a drone on the key, bubbles, and the hiss of the water.
-// It plays while a cesspit map (surface or layer) is the one in view, quiets the game's own music meanwhile, follows
-// the music volume, and fades from one piece to the next when the hour, the season or the layer changes.
-// C# 5.
+// It plays while a cesspit layer is the one in view (the cesspit's surface keeps the game's own music, so the rain
+// patter below never plays at present), quiets the game's own music meanwhile, follows the music volume, and fades
+// from one piece to the next when the hour, the season or the layer changes.
+// THE MUSIC HEARS THE HUNT (round 1634). While anything on the layer in view is hunting (a wild creature in a
+// manhunting state, not downed), the piece turns: phrygian whatever the season, eighteen beats a minute quicker, a
+// low heartbeat under it, the pad trembling, and the bells a hard running figure on the low notes. It stays for
+// twenty seconds after the last hunter is dead, down or calm, so it does not flicker, and cuts in faster than the
+// usual fade. The hunting version of what is playing is rendered ahead, in the quiet, so it is ready when wanted.
+// The pawns are looked at once a second, not every frame.
+// THE SONG OVER THE MUSIC (round 1634): when the mourning whale sings on the layer in view (PitWhaleSong.Sing), the
+// soundtrack sinks to a fifth for the length of the song (Duck) and comes back up after, so the song is heard.
+// ErrorOnce 81237038. C# 5.
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -34,15 +43,51 @@ namespace OpenSeas
         static readonly List<string> order = new List<string>();
         static readonly HashSet<string> failed = new HashSet<string>();
         static Piece job;
+        static float huntLook, huntUntil = -1f, duckUntil = -1f, duck = 1f;     // round 1634
+        public const float HuntHold = 20f, DuckLevel = 0.2f;
 
         class Piece
         {
             public string key;
             public int seed, root, mode, band, depth, timbre;
             public bool rain;          // rain on the surface: a patter of drops over the water
+            public bool hunt;          // something on the layer is hunting (round 1634)
             public float[] data;
             public int frames;
             public volatile bool done;
+        }
+
+        // the soundtrack sinks under something that should be heard, for this many seconds (round 1634)
+        public static void Duck(float seconds)
+        {
+            duckUntil = Mathf.Max(duckUntil, Time.realtimeSinceStartup + seconds);
+        }
+
+        // something on this layer is hunting: a wild creature in a manhunting state (round 1634)
+        static bool Hunting(Map m)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (now >= huntLook)
+            {
+                huntLook = now + 1f;
+                IReadOnlyList<Pawn> all = m.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Pawn a = all[i];
+                    if (a == null || a.Dead || a.Downed || a.Faction != null || a.RaceProps == null || a.RaceProps.Humanlike) continue;
+                    MentalStateDef ms = a.MentalStateDef;
+                    if (ms != null && ms.IsAggro) { huntUntil = now + HuntHold; break; }
+                }
+            }
+            return now < huntUntil;
+        }
+
+        static Piece Hunted(Piece p)
+        {
+            var h = new Piece { depth = p.depth, mode = 4, band = p.band, root = p.root, timbre = p.timbre, rain = p.rain, hunt = true };
+            h.key = p.key + "/hunt";
+            h.seed = p.seed ^ 15485863;
+            return h;
         }
 
         public static void Patch(Harmony h, List<string> notes)
@@ -83,7 +128,9 @@ namespace OpenSeas
             try { p.rain = depth == 0 && dm.weatherManager.curWeather.rainRate > 0.3f; } catch (Exception) { }
             p.key = place + "/" + season + "/" + band + "/" + p.depth + (p.rain ? "/rain" : "");
             p.seed = ph ^ (season * 7919) ^ (band * 104729) ^ (p.depth * 1299709);
-            return p;
+            bool hunt = false;
+            try { hunt = Hunting(m); } catch (Exception) { }
+            return hunt ? Hunted(p) : p;
         }
 
         static void Update()
@@ -113,9 +160,14 @@ namespace OpenSeas
             Piece want = Want();
             string key = want == null ? null : want.key;
             if (key != null && !cache.ContainsKey(key) && job == null && !failed.Contains(key)) Begin(want);
+            if (want != null && !want.hunt && job == null && cache.ContainsKey(key))
+            {
+                Piece ahead = Hunted(want);       // the hunting version, ready before it is wanted (round 1634)
+                if (!cache.ContainsKey(ahead.key) && !failed.Contains(ahead.key)) Begin(ahead);
+            }
             if (key == null || key != playing)
             {
-                fade -= dt / 2.5f;
+                fade -= dt / (want != null && want.hunt ? 0.8f : 2.5f);
                 if (fade <= 0f)
                 {
                     fade = 0f;
@@ -133,7 +185,8 @@ namespace OpenSeas
             }
             else fade = Mathf.Min(1f, fade + dt / 4f);
             if (src == null) return;
-            src.volume = Prefs.VolumeMusic * Prefs.VolumeMaster * 0.75f * fade;
+            duck = Mathf.MoveTowards(duck, Time.realtimeSinceStartup < duckUntil ? DuckLevel : 1f, dt / (Time.realtimeSinceStartup < duckUntil ? 1.2f : 3f));
+            src.volume = Prefs.VolumeMusic * Prefs.VolumeMaster * 0.75f * fade * duck;
             if (playing != null && Time.realtimeSinceStartup >= nextSilence && Find.MusicManagerPlay != null)
             {
                 nextSilence = Time.realtimeSinceStartup + 10f;
@@ -182,6 +235,7 @@ namespace OpenSeas
             new[] { 0, 2, 4, 5, 7, 9, 11 },     // summer: major
             new[] { 0, 2, 3, 5, 7, 9, 10 },     // fall: dorian
             new[] { 0, 2, 3, 5, 7, 8, 10 },     // winter: minor
+            new[] { 0, 1, 3, 5, 7, 8, 10 },     // the hunt: phrygian (round 1634)
         };
         static readonly int[][] progressions =
         {
@@ -205,8 +259,8 @@ namespace OpenSeas
         static void Render(Piece p)
         {
             var rnd = new System.Random(p.seed);
-            int[] scale = modes[Mathf.Clamp(p.mode, 0, 3)];
-            float bpm = Mathf.Max(40f, (p.band == 0 ? 70f : p.band == 1 ? 84f : p.band == 2 ? 64f : 52f) - p.depth * 2f);
+            int[] scale = modes[Mathf.Clamp(p.mode, 0, modes.Length - 1)];
+            float bpm = Mathf.Max(40f, (p.band == 0 ? 70f : p.band == 1 ? 84f : p.band == 2 ? 64f : 52f) - p.depth * 2f) + (p.hunt ? 18f : 0f);
             double beat = 60.0 / bpm, chordLen = 8 * beat, L = 4 * chordLen;
             int n = (int)(L * Rate), T = 5 * Rate, N = n + T;
             var l = new float[N];
@@ -214,7 +268,7 @@ namespace OpenSeas
             int[] prog = (int[])progressions[rnd.Next(progressions.Length)].Clone();
             if (p.band == 2) { int a = prog[1]; prog[1] = prog[3]; prog[3] = a; }
             int baseMidi = 45 + p.root - (p.depth >= 5 ? 12 : 0);
-            float bright = Mathf.Clamp((p.band == 1 ? 1f : p.band == 0 ? 0.75f : p.band == 2 ? 0.6f : 0.4f) - p.depth * 0.04f, 0.2f, 1f);
+            float bright = Mathf.Clamp((p.band == 1 ? 1f : p.band == 0 ? 0.75f : p.band == 2 ? 0.6f : 0.4f) - p.depth * 0.04f - (p.hunt ? 0.15f : 0f), 0.2f, 1f);
             int harm = 1 + Mathf.RoundToInt(bright * 4f);
             double[] bell = bells[Mathf.Clamp(p.timbre, 0, 2)];
 
@@ -247,6 +301,7 @@ namespace OpenSeas
                             float v = 0f;
                             for (int h = 1; h <= harm; h++) v += S(ff * h * t) / Mathf.Pow(h, 1.3f);
                             v *= 0.035f * env;
+                            if (p.hunt) v *= 0.7f + 0.3f * S(6.0 * i / Rate);       // the pad trembles
                             l[i] += v * (1f - pan); r[i] += v * (1f + pan);
                         }
                     }
@@ -254,23 +309,42 @@ namespace OpenSeas
             }
 
             // the bells: running at day, walking at dawn and dusk, few at night
-            double step = p.band == 1 ? beat / 2 : beat;
-            double prob = p.band == 1 ? 0.85 : p.band == 3 ? 0.3 : 0.7;
+            double step = p.band == 1 || p.hunt ? beat / 2 : beat;
+            double prob = p.hunt ? 0.95 : p.band == 1 ? 0.85 : p.band == 3 ? 0.3 : 0.7;
             var pat = new int[8];
             for (int i = 0; i < 8; i++) pat[i] = new[] { 0, 2, 4, 7, 2, 4, 9, 0 }[rnd.Next(8)];
             if (p.band == 0) Array.Sort(pat);
             if (p.band == 2) { Array.Sort(pat); Array.Reverse(pat); }
+            if (p.hunt) pat = new[] { 0, 0, 1, 0, 0, 1, 0, 3 };     // a hard running figure on the low notes (round 1634)
             int si = 0;
             for (double t = 0; t < L - 0.01; t += step, si++)
             {
                 if (rnd.NextDouble() > prob) continue;
                 int c = Math.Min(3, (int)(t / chordLen));
                 double f = Hz(Midi(scale, baseMidi + 24, prog[c] + pat[si % 8]));
-                Bell(l, r, (int)(t * Rate), f, p.band == 3 ? 2.4 : 1.2, 0.07f, (float)(rnd.NextDouble() - 0.5) * 0.8f, bell);
+                if (p.hunt) f *= 0.5;
+                Bell(l, r, (int)(t * Rate), f, p.hunt ? 0.5 : p.band == 3 ? 2.4 : 1.2, 0.07f, (float)(rnd.NextDouble() - 0.5) * 0.8f, bell);
             }
 
+            // the heartbeat under the hunt (round 1634): two low thumps every two beats
+            if (p.hunt)
+                for (double t = 0; t < L - 0.01; t += 2 * beat)
+                    for (int k = 0; k < 2; k++)
+                    {
+                        int s0 = (int)((t + k * 0.22) * Rate), s1 = Math.Min(N, s0 + (int)(0.35 * Rate));
+                        float amp = k == 0 ? 0.22f : 0.15f;
+                        double ph = 0;
+                        for (int i = s0; i < s1; i++)
+                        {
+                            double x = (i - s0) / (double)Rate;
+                            ph += (48 + 30 * Math.Exp(-x / 0.03)) / Rate;
+                            float v = amp * Mathf.Min(1f, (float)(x / 0.004)) * (float)Math.Exp(-x / 0.09) * S(ph);
+                            l[i] += v; r[i] += v;
+                        }
+                    }
+
             // the bass pulse, by day and at dawn
-            if (p.band <= 1)
+            if (p.band <= 1 && !p.hunt)
                 for (double t = 0; t < L - 0.01; t += 2 * beat)
                 {
                     int c = Math.Min(3, (int)(t / chordLen));

@@ -4,6 +4,7 @@
 // and gets "heard the mourning whale" (+3, a day): sad, and beautiful, and they could not stop listening.
 // Sound OS_Pit_WhaleSong from Source/AudioGen/cloud/PitWhaleAudio.py. ErrorOnce 81224392. Not tested in the game. C# 5.
 // Round 1598: a ghost whale on the layer hears the song and goes to it (PitGhostWhale.Heard).
+// Round 1634: on the layer in view, the cesspit's soundtrack sinks under the song while it lasts (PitMusic.Duck).
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace OpenSeas
     public static class PitWhaleSong
     {
         public const string Whale = "Fish_Pit_MourningWhale", Sound = "OS_Pit_WhaleSong", Thought = "OS_PitThought_MourningWhaleSong";
-        public const float Chance = 1f / 16f, Reach = 25f;
+        public const float Chance = 1f / 16f, Reach = 25f, SongSeconds = 7f;
 
         public static void Tick(Map map)
         {
@@ -37,6 +38,7 @@ namespace OpenSeas
         {
             SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail(Sound);
             if (s != null) try { s.PlayOneShot(new TargetInfo(whale.Position, whale.Map)); } catch { }
+            if (Find.CurrentMap == whale.Map) PitMusic.Duck(SongSeconds);     // the soundtrack sinks under the song (round 1634)
             MoteMaker.ThrowText(whale.DrawPos, whale.Map, "ooooooo", new Color(0.7f, 0.8f, 0.95f), 4f);
             for (int i = 0; i < ours.Count; i++)
             {
