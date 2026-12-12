@@ -275,6 +275,7 @@ namespace OpenSeas
                             CellRect room = north ? Span(x, zb, x + w, zb + 6) : Span(x, zb + 15, x + w, zb + 21);
                             if (E_Near(p, room, R + 2f)) continue;
                             E_Tank(p, room, north, glass, tank, label);
+                            if (Chance(0.12f)) Put(p, F("TapNotice"), x + w / 2 + 2, north ? zb + 7 : zb + 14);    // (round 60) for whoever is inside
                         }
                         x += w;
                     }
