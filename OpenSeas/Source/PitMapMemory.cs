@@ -270,6 +270,8 @@ namespace OpenSeas
         public Dictionary<int, int> callNear = new Dictionary<int, int>();      // round 920: diver -> looks at a switchboard
         public bool trunkCalled;                                                // round 928: the trunk-call macrauchenia has called, this dive
         public Dictionary<int, int> engagedUntil = new Dictionary<int, int>();  // round 927: diver -> on the line (engaged) until (tick)
+        public Dictionary<int, int> waitNear = new Dictionary<int, int>();      // round 1520: diver -> checks on the line at the boards
+        public List<int> waited = new List<int>();                              // round 1520: divers who have put a waiting call through, this dive
         public List<int> jackUsed = new List<int>();                            // round 926: jack woodpeckers that have put a diver through to somewhere better, this dive
         public bool listenWarned;                                               // round 925: the divers have heard the party-line serval pick up, this dive
         public List<int> calledHome = new List<int>();                          // round 924: divers who have rung home on a bakelite jerboa, this dive
@@ -431,6 +433,7 @@ namespace OpenSeas
         public List<int> stampedBy = new List<int>();                           // round 1002: divers a stamp peccary has stamped APPROVED, this dive
         public bool voteCast;                                                   // round 1001: the council has carried a vote to adjourn the hunt, this dive
         public int voteAt;                                                      // round 1001: the tick of the last vote called, this dive
+        public int pointOfOrder;                                                // round 1521: 0 none raised, 1 raised and noted, 2 raised and the motion carried, this dive
         public Dictionary<int, int> noticeNear = new Dictionary<int, int>();    // round 1000: diver -> looks at a noticeboard
         public List<int> postedBy = new List<int>();                            // divers who have read out a notice, this dive
         public bool forecastTrue;                                               // round 991: a forecast read out has come true at home, this dive
@@ -1375,6 +1378,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref stampedBy, "osStampedBy", LookMode.Value);
             if (stampedBy == null) stampedBy = new List<int>();
             Scribe_Values.Look(ref voteAt, "osVoteAt", 0);
+            Scribe_Values.Look(ref pointOfOrder, "osPointOfOrder", 0);
             Scribe_Collections.Look(ref noticeNear, "osNoticeNear", LookMode.Value, LookMode.Value);
             if (noticeNear == null) noticeNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref postedBy, "osPostedBy", LookMode.Value);
@@ -1494,6 +1498,10 @@ namespace OpenSeas
             if (jackUsed == null) jackUsed = new List<int>();
             Scribe_Collections.Look(ref engagedUntil, "osEngagedUntil", LookMode.Value, LookMode.Value);
             if (engagedUntil == null) engagedUntil = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref waitNear, "osWaitNear", LookMode.Value, LookMode.Value);
+            if (waitNear == null) waitNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref waited, "osWaited", LookMode.Value);
+            if (waited == null) waited = new List<int>();
             Scribe_Values.Look(ref trunkCalled, "osTrunkCalled", false);
             Scribe_Collections.Look(ref holdUntil, "osHoldUntil", LookMode.Value, LookMode.Value);
             if (holdUntil == null) holdUntil = new Dictionary<int, int>();

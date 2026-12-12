@@ -60,6 +60,11 @@
 //    colonist who is away (the one who thinks best of them), who has OS_PitThought_HomeCall too, or, if nobody is away,
 //    one of the exchange's old calls, still coming through (OS_PitThought_HomeCall, +2). From then on nothing hunts in
 //    the exchange (PitExchange.Closed, in PitHunt). PitLog.exchangeClosed. ErrorOnce 81224221.
+//  - CALL WAITING (round 1520). A diver still on the line (engagedUntil) who stays within EngagedStay of a switchboard
+//    for WaitLooks checks running hears the pips of a second call waiting, once a dive each (waited; waitNear counts the
+//    checks, and resets if they leave the boards). They put that one through too: one of Calls the colony has not put
+//    through yet if any (PitLog.callsPut, so it counts towards the sixteen), CallJoy and OS_PitThought_CallWaiting
+//    (+2), and their line is engaged for EngagedTicks again. A trunk call engages the line too, so it counts.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -92,6 +97,7 @@ namespace OpenSeas
         public const float EngagedStay = 3f;
         public const float WhaleReach = 6f;
         public const string HomeDef = "OS_PitHomeTelephone";
+        public const int WaitLooks = 4;
 
         // "who rang|what they wanted to say": sixteen calls from people who rang long ago and never got through.
         public static readonly string[] Calls =
@@ -135,6 +141,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
             if (boards.Count == 0) return;
+            CallWaiting(map, mem, boards);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.calledFor.Contains(p.thingIDNumber)) continue;
@@ -212,6 +219,36 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_PutThrough");
             MoteMaker.ThrowText(board.DrawPos, map, "*putting you through*", 4f);
             Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " For a while, as long as " + p.LabelShort + " stays at the switchboards, the line is engaged: nothing can get through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- call waiting (round 1520)
+        static void CallWaiting(Map map, PitMapMemory mem, List<Thing> boards)
+        {
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (mem.waited.Contains(id)) continue;
+                int until;
+                if (p.Downed || !mem.engagedUntil.TryGetValue(id, out until) || now >= until) { mem.waitNear.Remove(id); continue; }
+                Thing t = Near(boards, p.Position, EngagedStay);
+                if (t == null) { mem.waitNear.Remove(id); continue; }
+                int n;
+                mem.waitNear.TryGetValue(id, out n);
+                mem.waitNear[id] = ++n;
+                if (n < WaitLooks) { if (n == WaitLooks - 1) MoteMaker.ThrowText(t.DrawPos, map, "*pip-pip... pip-pip*", 3f); continue; }
+                mem.waitNear.Remove(id);
+                mem.waited.Add(id);
+                int i = Pick();
+                PitLog log = PitLog.Get;
+                bool isNew = log != null && !log.callsPut.Contains(Caller(i));
+                if (isNew) log.callsPut.Add(Caller(i));
+                mem.engagedUntil[id] = now + EngagedTicks;
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CallJoy;
+                PitThoughts.Give(p, "OS_PitThought_CallWaiting");
+                MoteMaker.ThrowText(t.DrawPos, map, "*call waiting*", 4f);
+                Messages.Message(p.LabelShort + " was still on the line at a switchboard in the drowned telephone exchange when there came a pip-pip in the headset: call waiting. A second lamp had lit beside the first. " + p.LabelShort + " stayed put, took up another plug and put that one through too: " + Caller(i) + ", who rang long ago and never got through. And they heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " The line is engaged a while longer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // ---------------------------------------------------------------- crossed lines (round 921)

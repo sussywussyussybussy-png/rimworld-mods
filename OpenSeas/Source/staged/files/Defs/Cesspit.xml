@@ -23118,12 +23118,12 @@
     <stages>
       <li>
         <label>heard the minutes</label>
-        <description>A cuttle in the drowned town hall read back the minutes of what we did there, in writing across its own skin. It was a short meeting, but it's on the record now.</description>
+        <description>A secretary bird in the drowned town hall read back the minutes of what we did there, with a quill from behind its head. It was a short meeting, but it's on the record now.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
       <li>
         <label>a good meeting</label>
-        <description>A cuttle in the drowned town hall read back the minutes of what we did there, item after item, all of it on the record. A good meeting. The town will remember it.</description>
+        <description>A secretary bird in the drowned town hall read back the minutes of what we did there, item after item, all of it on the record. A good meeting. The town will remember it.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -23152,7 +23152,7 @@
     <stages>
       <li>
         <label>approved</label>
-        <description>A crab in the drowned town hall stamped APPROVED on the back of my hand in red ink. I don't know what I was approved for, but it's nice to be.</description>
+        <description>A peccary in the drowned town hall stamped APPROVED on the back of my hand with its snout in red ink. I don't know what I was approved for, but it's nice to be.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
