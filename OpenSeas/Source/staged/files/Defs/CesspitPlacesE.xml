@@ -173,6 +173,18 @@
     </graphicData>
     <fillPercent>0.6</fillPercent>
   </ThingDef>
+  <!-- Round 58: the packing shed's own table (it had the post office's sorting table, heaped with letters). art_gradingtable.py -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GradingTable</defName>
+    <label>grading table</label>
+    <description>The packing shed's grading table: trays of eggs in their jelly, sorted big, middling and small, a tin candling lamp lit from inside to hold an egg against and see what is curled up in it, a little balance, and a ledger of grades in pencil. The last egg on the balance is still waiting to be written down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GradingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_SpentShells</defName>
     <label>spent shells</label>

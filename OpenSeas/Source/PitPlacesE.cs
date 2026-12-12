@@ -394,7 +394,16 @@ namespace OpenSeas
             Gap(p, new IntVec3(shedAt.x > p.mid.x ? shed.minX : shed.maxX, 0, shed.CenterCell.z), false, 1);
             ThingDef crate = F("EggCrate"), ladder = F("OrchardLadder"), shells = F("SpentShells"), tree = F(PitOrchard.Tree);
             Along(p, crate, shed, 2, 0.7f);
-            Put(p, F("SortingTable"), shed.CenterCell.x - 2, shed.CenterCell.z); Put(p, F("SortingTable"), shed.CenterCell.x + 2, shed.CenterCell.z);
+            Put(p, F("GradingTable"), shed.CenterCell.x - 2, shed.CenterCell.z); Put(p, F("GradingTable"), shed.CenterCell.x + 2, shed.CenterCell.z);
+            // (round 58) outside the shed door a barrow and a water butt, and benches round the pond
+            int door = shedAt.z > p.mid.z ? shed.minZ - 2 : shed.maxZ + 2;
+            Put(p, F("Wheelbarrow"), shed.CenterCell.x - 4, door); Put(p, F("WaterButt"), shed.CenterCell.x + 4, door);
+            for (int b = 0; b < 3; b++)
+            {
+                Vector3 bv = pond + Vector3Utility.FromAngleFlat(b * 120f + 60f) * 4.5f;
+                IntVec3 bc = bv.ToIntVec3();
+                if (!p.Middle(bc) && !bc.InHorDistOf(p.mid, 7f)) Put(p, F("Bench"), bc.x, bc.z);
+            }
             List<CellRect> keepOff = new List<CellRect> { shed.ExpandedBy(3) };
             // the plots
             plots.Shuffle();

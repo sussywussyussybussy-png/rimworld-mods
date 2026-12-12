@@ -100,6 +100,9 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 58: the egg orchard's packing shed (eggs left lying about hatch: PitOrchard)
+            { "GradingTable",  new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 2, 4) } },
+            { "EggCrate",      new[] { Y("OS_PitEggs", 2, 6), Y("WoodLog", 1, 2) } },
             // round 57: the layers that gave nothing but their own wonders, everything that can be taken apart
             // the clockworks
             { "Cog",           new[] { Y("Steel", 1, 3) } },
@@ -156,7 +159,6 @@ namespace OpenSeas
             { "StockPot",      new[] { Y("Steel", 4, 10), Y("@snack", 0, 2) } },
             { "PrepTable",     new[] { Y("WoodLog", 2, 4) } },
             // the egg orchard
-            { "EggCrate",      new[] { Y("WoodLog", 1, 3) } },
             { "OrchardLadder",  new[] { Y("WoodLog", 2, 3) } },
             // the barber's
             { "Dustbin",       new[] { Y("Steel", 1, 2) } },
