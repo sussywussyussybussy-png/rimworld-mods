@@ -28,6 +28,11 @@
 // down to nothing. The book's button has a page torn out: it needs a bar on the map whose host has Social 8,
 // who does it quietly, and it costs that bar a point of reputation, since a torn page is noticed.
 //
+// MINDING THE BOOK (round 1557; Minder, in Scrawl and the book's inspect text). While a bar's host is at their
+// post within six cells of a guest book, a walkout who would have scrawled in it thinks better of it with the host
+// looking on: nothing is written, a note over them says so, and the host learns a little Social for the look.
+// The book's pane names who is minding it.
+//
 // THE BOOK'S FIRST PAGE (BarWorld.firstPage; FirstPage, ReadOut; set in Flush; the inspect text and the Read
 // window; called from the bar's Anniversary in SushiBar.cs; the thought OS_FirstPageRead). The very first entry
 // written in the book is kept apart and never falls off the end when the book is full. It heads the Read window
@@ -107,8 +112,34 @@ namespace OpenSeas
             if (diner == null || !BookOn(map) || !Rand.Chance(0.25f)) return;
             List<string> all = Scrawls();
             if (all.Count >= MostScrawls) return;
+            Pawn minder = Minder(map);          // MINDING THE BOOK
+            if (minder != null)
+            {
+                if (diner.Spawned && diner.Map == map) MoteMaker.ThrowText(diner.DrawPos, map, "Thinks better of the guest book", new Color(0.85f, 0.85f, 0.75f), 3.5f);
+                if (minder.skills != null) minder.skills.Learn(SkillDefOf.Social, 20f, false, false);
+                return;
+            }
             all.Add("Day " + (GenDate.DaysPassed + 1) + ", " + diner.LabelShort + ", scrawled across the page: \"" + scrawlWords[Rand.Range(0, scrawlWords.Length)] + "\"");
             Messages.Message(diner.LabelShort + " scrawled in the guest book on the way out. It spoils the book (beauty -" + ScrawlBeauty + ") until a host with Social " + TearSkill + " has the page torn out.", MessageTypeDefOf.NegativeEvent, false);
+        }
+
+        // MINDING THE BOOK: a host at their post within six cells of a guest book on this map, or null.
+        public const float MindRadius = 6f;
+        public static Pawn Minder(Map map)
+        {
+            if (map == null) return null;
+            List<Building> books = new List<Building>();
+            List<Building> all = map.listerBuildings.allBuildingsColonist;
+            for (int i = 0; i < all.Count; i++) if (all[i] is Building_GuestBook) books.Add(all[i]);
+            if (books.Count == 0) return null;
+            foreach (Building_SushiBar bar in map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+            {
+                if (!bar.open || !bar.HostAtPost) continue;
+                Pawn h = bar.host;
+                for (int i = 0; i < books.Count; i++)
+                    if (h.Position.InHorDistOf(books[i].Position, MindRadius)) return h;
+            }
+            return null;
         }
 
         // The bar whose host could do it, or null.
@@ -339,6 +370,11 @@ bool own = false;
                 }
                 int scrawled = GuestBook.Scrawls().Count;
                 if (scrawled > 0) sb.AppendLine("Scrawled pages: " + scrawled + " (beauty -" + GuestBook.ScrawlBeauty + " each until torn out).");
+                if (Spawned)
+                {
+                    Pawn minder = GuestBook.Minder(Map);       // MINDING THE BOOK
+                    if (minder != null) sb.AppendLine("Minded by " + minder.LabelShort + " at the bar: nobody scrawls in it while they look on.");
+                }
                 string today = GuestBook.Today();
                 if (today != null) sb.AppendLine("Today's best so far: " + today);
             }
