@@ -45,6 +45,7 @@ namespace OpenSeas
         public int lookBackId = -1; public string lookedBackFace;                     // round 1402: who the last salt voice asked not to look back; whose face the new pillar has
         public List<int> sevenIds = new List<int>(), sevenRuns = new List<int>(); public int manEaterFriend = -1;  // round 1403: dives running each diver fed the man-eater at seven; whom it follows
         public int draye;                                                          // Wil and Wenna Draye: 0 not met, 1 Wenna due, 2 asked, 3 Wil first, 4 Wenna first, 5 together (PitSalt, round 1302)
+        public List<int> anemoneStings = new List<int>(), anemoneWise = new List<int>();  // round 1605: one entry per snow anemone sting; divers who know the trick (PitThorns)
         public int exhibit = -1;                                                   // the last exhibit, out of the tank (PitAquarium, round 628)
         public bool noonTold, noonFed, noonHint;                                   // round 629: fed at the door, habit broken
         public int noonDay = -1;
@@ -263,6 +264,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref history, "osPitLogHistory", 0);
             Scribe_Values.Look(ref voices, "osPitLogVoices", 0);
             Scribe_Values.Look(ref draye, "osPitLogDraye", 0);
+            Scribe_Collections.Look(ref anemoneStings, "osPitLogAnemoneStings", LookMode.Value);
+            if (anemoneStings == null) anemoneStings = new List<int>();
+            Scribe_Collections.Look(ref anemoneWise, "osPitLogAnemoneWise", LookMode.Value);
+            if (anemoneWise == null) anemoneWise = new List<int>();
             Scribe_Collections.Look(ref sevenIds, "osPitLogSevenIds", LookMode.Value);
             Scribe_Collections.Look(ref sevenRuns, "osPitLogSevenRuns", LookMode.Value);
             if (sevenIds == null || sevenRuns == null || sevenIds.Count != sevenRuns.Count) { sevenIds = new List<int>(); sevenRuns = new List<int>(); }

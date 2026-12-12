@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THUMB ON THE STALK (round 1605, PitThorns.Learn): stung three times by snow anemones, or shown by a diver who knows -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AnemoneTrick</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>learned the snow anemone's trick</label>
+        <description>A thumb on the stalk first, and the anemone closes on nothing. My hand still remembers every time before I knew it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
