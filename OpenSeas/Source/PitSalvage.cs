@@ -247,6 +247,7 @@ namespace OpenSeas
             { "BackdropSea",   new[] { Y("Cloth", 6, 12), Y("WoodLog", 2, 4) } },
             { "PaintedTown",   new[] { Y("Cloth", 6, 12), Y("WoodLog", 2, 4) } },
             { "LostKite",      new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },
+            { "LostKiteLantern", new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },          // round 95: its night twin
             { "Lash",          new[] { Y("Cloth", 2, 4) } },
             { "Scarecrow",     new[] { Y("WoodLog", 1, 3), Y("Cloth", 2, 4) } },
             // the fire station

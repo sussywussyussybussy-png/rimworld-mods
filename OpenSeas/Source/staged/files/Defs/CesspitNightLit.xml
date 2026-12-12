@@ -664,4 +664,43 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 95: the bone choir and the drowned sky at night (art_choirkitenight.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChoirStallLit</defName>
+    <label>bone choir stall, candle lit</label>
+    <description>A choir stall built of long bones fitted together without a nail, and at night a candle lit on its arm, as for an evening service, in a sconce of knuckle-bone. Nobody was seen lighting it. It burns all night and is no shorter in the morning. Sit in it and the hum comes up through the seat in two notes now, as if somebody beside you had found the second.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChoirStallLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostKiteLantern</defName>
+    <label>kite, a lantern on its string</label>
+    <description>A paper kite, red and yellow, come down on the cloud-floor with its string still trailing up into the dark, and on the string a little paper lantern tied and lit, the way night kites are flown. The string is taut. Somebody up there is holding the other end.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostKiteLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,170,100,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
