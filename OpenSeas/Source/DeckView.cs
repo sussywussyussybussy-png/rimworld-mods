@@ -141,7 +141,7 @@ namespace OpenSeas
             int x0 = int.MaxValue, z0 = int.MaxValue, x1 = -1, z1 = -1;
             foreach (IntVec3 c in whole)
             {
-                if (m.terrainGrid.TerrainAt(c) == empty && m.thingGrid.ThingsListAtFast(c).Count == 0) continue;
+                if (m.terrainGrid.TerrainAt(c) == empty && !Built(m, c)) continue;
                 if (c.x < x0) x0 = c.x; if (c.z < z0) z0 = c.z; if (c.x > x1) x1 = c.x; if (c.z > z1) z1 = c.z;
             }
             if (x1 < 0) return whole;
@@ -154,6 +154,19 @@ namespace OpenSeas
                 Log.Message("[Open Seas] deck map " + m.uniqueID + " is " + m.Size.x + "x" + m.Size.z + " with its ship in " + r.minX + "," + r.minZ + " to " + r.maxX + "," + r.maxZ + "; it is placed over its ship about the middle of that.");
             }
             return r;
+        }
+
+        // part of the ship: anything at c but people and animals, filth and passing effects (a pawn who walked off the raft
+        // does not make the raft bigger)
+        static bool Built(Map m, IntVec3 c)
+        {
+            List<Thing> l = m.thingGrid.ThingsListAtFast(c);
+            for (int i = 0; i < l.Count; i++)
+            {
+                ThingCategory k = l[i].def.category;
+                if (k != ThingCategory.Pawn && k != ThingCategory.Mote && k != ThingCategory.Filth && k != ThingCategory.Ethereal && k != ThingCategory.Projectile) return true;
+            }
+            return false;
         }
 
         static CellRect Rect(Map m, int band)

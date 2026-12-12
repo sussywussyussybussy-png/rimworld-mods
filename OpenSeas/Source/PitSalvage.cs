@@ -97,6 +97,11 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the bathhouse: what was left in the lockers, and the bathhouse's own towels
+            { "BathLockers",    new[] { Y("Silver", 3, 12), Y("Steel", 1, 3) } },
+            { "TowelStack",     new[] { Y("Cloth", 4, 9) } },
+            { "SlipperBath",    new[] { Y("Steel", 8, 14) } },
+            { "MassageSlab",    new[] { Y("BlocksMarble", 10, 20) } },
         };
 
         static PitYield Y(string what, int min, int max) { return new PitYield(what, min, max); }

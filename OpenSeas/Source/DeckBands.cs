@@ -132,7 +132,11 @@ namespace OpenSeas
             for (int i = 0; i < maps.Count; i++)
             {
                 Map m = maps[i];
-                try { if (Decks.IsDeck(m) && Bands.IsBanded(m)) { PinView(m); Gather(m); } }
+                try
+                {
+                    if (Decks.IsDeck(m) && Bands.IsBanded(m)) { PinView(m); Gather(m); }
+                    else if (Decks.IsDeck(m)) Overboard(m);
+                }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping a deck's people on its own level: " + e.Message, 0x0DEC4B5); }
             }
         }
@@ -169,6 +173,41 @@ namespace OpenSeas
                     told.Add(deck.uniqueID);
                     Log.Message("[Open Seas] " + t.LabelShort + " was on a copy of a ship's deck (map " + deck.uniqueID + ", " + deck.Size.x + "x" + deck.Size.z
                         + ", stacked by As Above, So Below before it was kept off decks) and is put back on the deck itself at " + to + ". Shown once per deck.");
+                }
+            }
+            stray.Clear();
+        }
+
+        // A stretched deck that is not stacked (a raft built since DeckLevels: its 27 x 27 deck made 27 x 128) has the
+        // empty rest of its map drawn over the open sea, and a pawn could walk off the raft into it - shown swimming, but
+        // still on the deck's map, so nothing on the sea could reach them nor they it (the user, 12 Dec: gap step from
+        // there went nowhere). Whoever is off the ship's part of the map is put in the sea where they are shown.
+        static readonly HashSet<int> toldOverboard = new HashSet<int>();
+        static void Overboard(Map deck)
+        {
+            CellRect used = DeckView.UsedRect(deck);
+            if (used.Width >= deck.Size.x && used.Height >= deck.Size.z) return;
+            Map sea = Decks.Root(deck);
+            if (sea == null || sea == deck) return;
+            stray.Clear();
+            foreach (Pawn p in deck.mapPawns.AllPawnsSpawned)
+                if (!used.Contains(p.Position) && p.GetType().Name.IndexOf("Vehicle", StringComparison.Ordinal) < 0) stray.Add(p);
+            for (int k = 0; k < stray.Count; k++)
+            {
+                Pawn p = (Pawn)stray[k];
+                IntVec3 to = Decks.ToSea(deck, p.Position.ToVector3Shifted()).ToIntVec3();
+                if (!to.InBounds(sea) || !to.Standable(sea))
+                {
+                    IntVec3 near;
+                    if (!CellFinder.TryFindRandomCellNear(to.ClampInsideMap(sea), sea, 6, delegate(IntVec3 c) { return c.Standable(sea); }, out near)) continue;
+                    to = near;
+                }
+                if (p.pather != null) p.pather.StopDead();
+                Decks.StepOnto(p, sea, to);
+                if (!toldOverboard.Contains(deck.uniqueID))
+                {
+                    toldOverboard.Add(deck.uniqueID);
+                    Log.Message("[Open Seas] " + p.LabelShort + " had walked off the ship onto the empty rest of its deck map (map " + deck.uniqueID + ") and is put in the sea where they were shown, at " + to + ". Shown once per deck.");
                 }
             }
             stray.Clear();
