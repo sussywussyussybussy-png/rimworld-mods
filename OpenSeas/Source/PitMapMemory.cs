@@ -528,6 +528,7 @@ namespace OpenSeas
         public Dictionary<int, int> mirrorUntil = new Dictionary<int, int>();   // round 905: diver -> three of them in the fitting-room mirror until (tick)
         public bool boltUnrolled;                                               // round 908: the bolt merino has unrolled, this dive
         public List<int> thimbled = new List<int>();                            // round 907: divers given a thimble by a thimble chinchilla, this dive
+        public List<int> needlePushed = new List<int>();                        // round 1545: needle hornets pushed into the floor with a thimble, this dive
         public List<int> stitchedUp = new List<int>();                          // round 906: divers a shears tailorbird has stitched, this dive
         public bool dummiesSet;                                                 // round 904: the tailor's dummies have been stood out, this dive
         public List<int> tapeMeasured = new List<int>();                        // round 903: divers a tape-measure bird-of-paradise has measured, this dive
@@ -1602,6 +1603,8 @@ namespace OpenSeas
             if (stitchedUp == null) stitchedUp = new List<int>();
             Scribe_Collections.Look(ref thimbled, "osThimbled", LookMode.Value);
             if (thimbled == null) thimbled = new List<int>();
+            Scribe_Collections.Look(ref needlePushed, "osNeedlePushed", LookMode.Value);
+            if (needlePushed == null) needlePushed = new List<int>();
             Scribe_Values.Look(ref boltUnrolled, "osBoltUnrolled", false);
             Scribe_Collections.Look(ref mirrorUntil, "osTripledUntil", LookMode.Value, LookMode.Value);
             if (mirrorUntil == null) mirrorUntil = new Dictionary<int, int>();

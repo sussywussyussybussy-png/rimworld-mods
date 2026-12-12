@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1545: a needle hornet pushed into the floorboards with a thimble (PitTailor.PushNeedle) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PushedNeedle</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pushed the needle home</label>
+        <description>The needle hornet came too close in the drowned tailor's shop, and I put my thimble to it and pushed, the way my grandmother pushed a needle through a heavy coat. It went into the floor up to its eye. I have never been so pleased with a thimble.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
