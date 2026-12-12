@@ -64,6 +64,7 @@ namespace OpenSeas
             {
                 Map map = Find.CurrentMap;
                 if (map == null || Find.TickManager == null) return;
+                DeckView.Frame();
                 CrewGraphics.Frame(map);
                 if (!Decks.IsDeck(map) && Time.frameCount % 3 == 0) { List<Map> over = Decks.MapsOver(map); for (int i = 1; i < over.Count; i++) DeckBands.PinView(over[i]); }
                 // a deck is never touched here: Vehicle Map Framework makes a deck the current map for a moment while it

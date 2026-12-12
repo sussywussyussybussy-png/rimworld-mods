@@ -66,15 +66,20 @@ namespace OpenSeas
             try
             {
                 Map deck = __0;
-                if (deck == null || !Decks.IsDeck(deck) || !Bands.IsBanded(deck)) return;
-                CellRect floor = Bands.SeaRect(deck);
+                if (deck == null || !Decks.IsDeck(deck)) return;
+                // an unstacked deck (every ship's deck made since DeckLevels): Vehicle Map Framework still asked As Above,
+                // So Below for the "level" it is viewed at, and the answer was not the deck: every ship made since was drawn
+                // shifted back along its hull, half of it missing (the user, 12 Dec). About the middle of the whole deck,
+                // as the framework puts it without As Above, So Below.
+                bool stacked = Bands.IsBanded(deck);
+                CellRect floor = stacked ? Bands.SeaRect(deck) : CellRect.WholeMap(deck);
                 if (floor.Width <= 0 || floor.Height <= 0) return;
                 Vector3 want = floor.CenterVector3;
                 if (!told.Contains(-deck.uniqueID - 1000))
                 {
                     told.Add(-deck.uniqueID - 1000);
                     Pawn ship = Decks.ShipOf(deck);
-                    Log.Message("[Open Seas] stacked deck map " + deck.uniqueID + " (" + deck.Size.x + "x" + deck.Size.z + ", floor " + floor.minX + "," + floor.minZ + " to " + floor.maxX + "," + floor.maxZ
+                    Log.Message("[Open Seas] " + (stacked ? "stacked" : "unstacked") + " deck map " + deck.uniqueID + " (" + deck.Size.x + "x" + deck.Size.z + ", floor " + floor.minX + "," + floor.minZ + " to " + floor.maxX + "," + floor.maxZ
                         + ", view level " + (viewBandF == null || compOfM == null ? "?" : Convert.ToString(viewBandF.GetValue(compOfM.Invoke(null, new object[] { deck }))))
                         + "): Vehicle Map Framework put it about " + __result + "; now about its floor's middle " + want + ". Ship " + (ship == null ? "?" : ship.LabelShort + " at " + ship.Position) + ". Shown once.");
                 }

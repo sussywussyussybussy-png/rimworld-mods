@@ -36,7 +36,7 @@ namespace OpenSeas
             Resolve();
             if (aboardP == null || ensureM == null) return;
             int f = UnityEngine.Time.frameCount;
-            if (f - lastCheck < 10 && f >= lastCheck) return;
+            if (f == lastCheck) return;
             lastCheck = f;
             try
             {
