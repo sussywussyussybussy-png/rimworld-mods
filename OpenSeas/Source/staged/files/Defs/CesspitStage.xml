@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 15 of the perfect cesspit: the drowned theatre's own pieces, laid by StageLayout (PitPlaces16.cs).
+     Art: tools/cesspit-art/art_theatre.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StageCurtain</defName>
+    <label>great curtain</label>
+    <description>The drowned theatre's great hanging curtain, red velvet heavy with the water, gathered back to the side of the proscenium in a gold tie-back with a tassel as big as a diver's head. It is always drawn back. Nobody has ever seen it close, though every so often it stirs, as if somebody behind it were waiting to go on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StageCurtain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <statBases>
+      <Beauty>10</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TheatreBox</defName>
+    <label>gilt box</label>
+    <description>A box at the side of the drowned theatre, its front all gilt plasterwork, cupids and garlands and a cartouche with the box's number, its little red curtains half drawn. Inside, one gold chair, turned to the stage. The gilt is real gold leaf, in places, under the silt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TheatreBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <statBases>
+      <Beauty>12</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GhostLightDark</defName>
+    <label>ghost light</label>
+    <description>A bare bulb in a wire cage on an iron stand, in the middle of the drowned theatre's stage. By day it is dark. A theatre's ghost light is left burning when everybody has gone home, so that nobody falls into the pit in the dark, and so the ghosts can see to perform.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.15</fillPercent>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GhostLightDark</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GhostLight</defName>
+    <label>ghost light, lit</label>
+    <description>The ghost light, burning: one bare bulb in a wire cage on an iron stand, the only light on the drowned theatre's stage at night. It is left on so that the ghosts can see to perform. Out in the dark of the house, the seats creak.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.15</fillPercent>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GhostLight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(255,240,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoxOffice</defName>
+    <label>box office</label>
+    <description>The drowned theatre's box office in the foyer: a little gilt-roofed wooden booth with a glass window and a brass ledge, tickets for tonight still laid out on it, and the night's takings, presumably, still in the drawer underneath.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoxOffice</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IntervalBar</defName>
+    <label>interval bar</label>
+    <description>The bar in the drowned theatre's foyer, set out for the interval: tubs of ice cream with their little wooden spoons, glasses in rows, bottles behind. The ice cream is still frozen, which it should not be.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IntervalBar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

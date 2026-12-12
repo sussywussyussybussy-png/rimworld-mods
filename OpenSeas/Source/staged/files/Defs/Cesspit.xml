@@ -18764,8 +18764,8 @@
     <label>theatre seats</label>
     <description>A row of tip-up seats in the stalls of the drowned theatre, red plush gone black with the water, each with a little brass number on its back and a programme still folded on one of them. They all face the stage. Every so often one of them tips down by itself, as if somebody has sat in it.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/CinemaSeats</texPath>
-      <graphicClass>Graphic_Random</graphicClass>
+      <texPath>OpenSeas/Cesspit/Features/TheatreSeats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>

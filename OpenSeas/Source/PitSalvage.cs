@@ -97,6 +97,11 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // the theatre: the takings, the interval, the gilt, the velvet
+            { "BoxOffice",      new[] { Y("Silver", 25, 70) } },
+            { "IntervalBar",    new[] { Y("@alcohol", 2, 5), Y("OS_PitIntervalIce", 2, 5) } },
+            { "TheatreBox",     new[] { Y("Gold", 1, 3), Y("WoodLog", 3, 6) } },
+            { "StageCurtain",   new[] { Y("Cloth", 15, 30) } },
             // the bathhouse: what was left in the lockers, and the bathhouse's own towels
             { "BathLockers",    new[] { Y("Silver", 3, 12), Y("Steel", 1, 3) } },
             { "TowelStack",     new[] { Y("Cloth", 4, 9) } },
