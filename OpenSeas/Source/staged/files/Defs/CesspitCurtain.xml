@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 181 of the perfect cesspit: the cargo the glowing curtain caught as it sank (PitPlacesH.cs, CurtainLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CaughtCrate</defName>
+    <label>caught crate</label>
+    <description>A cargo crate lost off some ship far above, that sank all the way down and came through the curtain on its way, and took a length of the living chain with it. The chain is still wound round it, every little animal on the thread still glowing violet, as if nothing had happened. A stencilled mark on the side has mostly gone. Taken apart: the planks, the bands, and the cargo, which is cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CaughtCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(170,110,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrustedBottles</defName>
+    <label>crusted bottles</label>
+    <description>Wine bottles spilled out of a crate that came down through the curtain, lying in the silt crusted over with pale growth. The corks are still in and the wax still over them, and the cold and the dark have been kind to what is inside. One of them landed standing up. Taken apart: the wine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrustedBottles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>15</pathCost>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+</Defs>

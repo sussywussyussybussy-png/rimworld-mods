@@ -55,6 +55,7 @@ namespace OpenSeas
             p.ownExtras = true;
             H_AllFloor(p, p.main);
             ThingDef chain = F("Siphon");
+            List<IntVec3> under = new List<IntVec3>();
             int lines = 8;
             for (int i = 0; i < lines; i++)
             {
@@ -69,7 +70,7 @@ namespace OpenSeas
                     for (int k = 1; k <= 4; k++) if (Chance(0.75f - k * 0.15f)) H_Floor(p, c + new IntVec3(0, 0, -k), p.hi);
                     if (x > nextGap) { if (x > nextGap + Rand.Range(4, 7)) nextGap = x + Rand.Range(18f, 40f); continue; }      // a parting
                     if (c.InHorDistOf(p.mid, p.keep + 5f)) continue;
-                    if (x % 2 == 0 && Chance(0.88f)) Put(p, chain, c.x, c.z);
+                    if (x % 2 == 0 && Chance(0.88f)) { Put(p, chain, c.x, c.z); if (x % 10 == 0) under.Add(c + new IntVec3(0, 0, -2)); }
                     // a fainter fold behind it
                     IntVec3 b = new IntVec3(x, 0, Mathf.FloorToInt(z + 3f + amp * 0.2f * Mathf.Sin(x / wave * 12.566f)));
                     if (x % 3 == 0 && Chance(0.3f) && !b.InHorDistOf(p.mid, p.keep + 5f)) Put(p, chain, b.x, b.z);
@@ -85,6 +86,25 @@ namespace OpenSeas
             for (int k = 0; k < 10; k++) { Vector3 at = PlaceSpot(p, 14, 12f); p.Disc(at, Rand.Range(0.8f, 2f), delegate(IntVec3 c) { p.Rock(c); }); }
             Unshut(p);
             p.Rim(3f);
+            // (round 181) what sank from the ships far above and came down through the curtain: a crate with a length of the
+            // chain still wound round it, lying under the curtain it came through, and its bottles spilled round it
+            ThingDef crate = F("CaughtCrate"), bottles = F("CrustedBottles");
+            under.Shuffle();
+            int crates = Rand.RangeInclusive(3, 5);
+            foreach (IntVec3 c in under)
+            {
+                if (crates <= 0) break;
+                if (c.InHorDistOf(p.mid, p.keep + 8f) || !G_Room(p, crate, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, crate, c.x, c.z);
+                crates--;
+                int n = Rand.RangeInclusive(1, 2);
+                for (int t = 0; t < 12 && n > 0; t++)
+                {
+                    IntVec3 b2 = c + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 1));
+                    if (b2.InHorDistOf(c, 1.5f) || !G_Room(p, bottles, b2, 0) || !G_Joined(p, b2, 60)) continue;
+                    Put(p, bottles, b2.x, b2.z); n--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the brine lake
