@@ -7,6 +7,9 @@
 //    ants, sanderlings, basilisks and leeches, nor anything pickled already) that strays into the brine sickens in it (toxic buildup,
 //    rising each few seconds it stays) and, if it does not get out, dies there and keeps. The first time each layer, a
 //    message. Divers in their suits are not touched.
+// Round 1650 fix: a thing that was carried out of the brine and rotted a while, then came back in, used to be set back to
+// the rot it had the first time it lay there (the brine un-rotted it). Now it is held at the rot it has when it comes
+// back: a thing not seen in the brine for over 400 ticks is taken afresh.
 // ErrorOnce 81224411. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
@@ -20,6 +23,8 @@ namespace OpenSeas
         public const float Sicken = 0.07f, SmallMax = 1f;
         static readonly HashSet<int> told = new HashSet<int>();
         static readonly Dictionary<int, float> held = new Dictionary<int, float>();     // thing id -> its rot when it came into the brine
+        static readonly Dictionary<int, int> seen = new Dictionary<int, int>();       // thing id -> the tick it was last seen in the brine (round 1650)
+        public const int Away = 400;
 
         public static void Tick(Map map)
         {
@@ -35,7 +40,15 @@ namespace OpenSeas
                 CompRottable r = t.TryGetComp<CompRottable>();
                 if (r == null) continue;
                 float was;
-                if (!held.TryGetValue(t.thingIDNumber, out was)) { was = r.RotProgress; if (held.Count > 4000) held.Clear(); held[t.thingIDNumber] = was; }
+                int last, now = Find.TickManager.TicksGame;
+                bool stayed = seen.TryGetValue(t.thingIDNumber, out last) && now - last <= Away;
+                if (!stayed || !held.TryGetValue(t.thingIDNumber, out was))
+                {
+                    was = r.RotProgress;
+                    if (held.Count > 4000) { held.Clear(); seen.Clear(); }
+                    held[t.thingIDNumber] = was;
+                }
+                seen[t.thingIDNumber] = now;
                 r.RotProgress = was;
             }
             // what strays into it dies there
