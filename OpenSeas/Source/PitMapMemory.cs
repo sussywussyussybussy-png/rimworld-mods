@@ -431,6 +431,7 @@ namespace OpenSeas
         public List<int> stampedBy = new List<int>();                           // round 1002: divers a stamp peccary has stamped APPROVED, this dive
         public bool voteCast;                                                   // round 1001: the council has carried a vote to adjourn the hunt, this dive
         public int voteAt;                                                      // round 1001: the tick of the last vote called, this dive
+        public int pointOfOrder;                                                // round 1521: 0 none raised, 1 raised and noted, 2 raised and the motion carried, this dive
         public Dictionary<int, int> noticeNear = new Dictionary<int, int>();    // round 1000: diver -> looks at a noticeboard
         public List<int> postedBy = new List<int>();                            // divers who have read out a notice, this dive
         public bool forecastTrue;                                               // round 991: a forecast read out has come true at home, this dive
@@ -1372,6 +1373,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref stampedBy, "osStampedBy", LookMode.Value);
             if (stampedBy == null) stampedBy = new List<int>();
             Scribe_Values.Look(ref voteAt, "osVoteAt", 0);
+            Scribe_Values.Look(ref pointOfOrder, "osPointOfOrder", 0);
             Scribe_Collections.Look(ref noticeNear, "osNoticeNear", LookMode.Value, LookMode.Value);
             if (noticeNear == null) noticeNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref postedBy, "osPostedBy", LookMode.Value);

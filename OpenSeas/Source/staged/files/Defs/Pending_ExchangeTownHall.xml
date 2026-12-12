@@ -13,4 +13,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1521: points of order, a fallen motion carried on a second vote at the drowned town hall (PitTownHall.PointOfOrder) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PointOfOrder</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>carried on a point of order</label>
+        <description>A secretary bird in the drowned town hall raised a point of order for us: members not present may not vote. They were not present. The motion was carried. I have never been so correct about anything.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
