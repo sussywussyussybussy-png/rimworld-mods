@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 27 of the perfect cesspit: the drowned lido's lamp standards and ice-cream kiosk, laid by LidoLayout (PitPlaces28.cs).
+     Art: tools/cesspit-art/art_lido.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PoolLamp</defName>
+    <label>lido lamp</label>
+    <description>A lamp standard on the drowned lido's terrace, a white fluted column and three globes on chrome arms. By day the globes are grey and dead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PoolLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PoolLampLit</defName>
+    <label>lido lamp, lit</label>
+    <description>The lido's lamp standards at night, all three globes lit, and the light going down into the pools of air so that they shine: a night swim, for nobody, the way it was the one summer they opened late.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PoolLampLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,240,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceCreamKiosk</defName>
+    <label>ice-cream kiosk</label>
+    <description>The ice-cream kiosk on the drowned lido's terrace, a pink and white awning, cones in the window. Something keeps it stocked. Opened up: ices.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceCreamKiosk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

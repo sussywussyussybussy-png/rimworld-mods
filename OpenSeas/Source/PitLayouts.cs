@@ -2415,7 +2415,7 @@ namespace OpenSeas
         // of air laid in pale-blue tile (OS_PitLidoPool, PitLido) with their diving boards at the deep ends and a
         // lifeguard's high chair at each, sun loungers along the terraces, a row of striped changing huts, the café with
         // its tables under parasols, and the clock on its pole.
-        static void LidoLayout(PitPlan p)
+        static void LidoTerraces(PitPlan p)          // the old one; LidoLayout is in PitPlaces28.cs
         {
             TerrainDef air = DefDatabase<TerrainDef>.GetNamedSilentFail(PitLido.PoolFloor);
             CellRect b = Centred(p, Mathf.Min(p.W - 24, 150), Mathf.Min(p.H - 24, 120));
