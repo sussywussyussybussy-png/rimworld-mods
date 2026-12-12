@@ -30,7 +30,7 @@ namespace OpenSeas
                 mats = new Material[WaterBreakCore.TexCount][];
                 for (int k = 0; k < WaterBreakCore.TexCount; k++)
                 {
-                    Texture2D t = Tex(WaterBreakCore.Texture(k), k == WaterBreakCore.TexWake || k == WaterBreakCore.TexBand);
+                    Texture2D t = Tex(WaterBreakCore.Texture(k), false);      // soft puffs: clamped, nothing at their edges
                     int queue = k == WaterBreakCore.TexSpray ? 3150 : k == WaterBreakCore.TexBand ? 2516 : 2514;
                     mats[k] = new Material[WaterBreakCore.Steps];
                     for (int i = 0; i < WaterBreakCore.Steps; i++)
@@ -143,7 +143,7 @@ namespace OpenSeas
 
         static void Fill(Mesh mesh, WbStrip s, float y)
         {
-            int n = s.n - (s.n & 1);
+            int n = s.n - (s.n & 3);
             var v = new Vector3[n];
             var uv = new Vector2[n];
             for (int i = 0; i < n; i++)
@@ -154,14 +154,14 @@ namespace OpenSeas
             int[] tris;
             if (!trisBySize.TryGetValue(n, out tris))
             {
-                int quads = n / 2 - 1;
-                tris = new int[quads * 12];
+                // every 4 vertices a quad, its corners clockwise seen from above (as the game's own planes): one
+                // winding only (both, drawn before, laid each piece down twice - twice as white)
+                int quads = n / 4;
+                tris = new int[quads * 6];
                 for (int q = 0; q < quads; q++)
                 {
-                    int a = q * 2, o = q * 12;
-                    // both windings: these strips may face either way
-                    tris[o] = a; tris[o + 1] = a + 2; tris[o + 2] = a + 1; tris[o + 3] = a + 1; tris[o + 4] = a + 2; tris[o + 5] = a + 3;
-                    tris[o + 6] = a; tris[o + 7] = a + 1; tris[o + 8] = a + 2; tris[o + 9] = a + 1; tris[o + 10] = a + 3; tris[o + 11] = a + 2;
+                    int a = q * 4, o = q * 6;
+                    tris[o] = a; tris[o + 1] = a + 1; tris[o + 2] = a + 2; tris[o + 3] = a; tris[o + 4] = a + 2; tris[o + 5] = a + 3;
                 }
                 trisBySize[n] = tris;
             }
