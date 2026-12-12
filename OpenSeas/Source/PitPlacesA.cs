@@ -239,6 +239,48 @@ namespace OpenSeas
         //    quarter, the floor banded as the tower is; at the bottom the great lamp (the hole) behind its lantern panes;
         //  - on the rock: the keeper's cottage (his desk with the log, the scullery, the oil store) in its walled yard, the
         //    fog horn on the seaward side, a flagstaff, and a jetty out into the sea with a path up from it round to the door.
+        // (round 103) the rocky shore sometimes closes round a little bay of sea floor nobody can walk to: a piece of open
+        // ground, not joined to the hole, no bigger than max cells and with nothing standing in it, is filled with the rock
+        static void A_ShorePockets(PitPlan p, int max)
+        {
+            Map map = p.map;
+            int w = p.W;
+            bool[] seen = new bool[w * p.H];
+            Queue<IntVec3> q = new Queue<IntVec3>();
+            q.Enqueue(p.mid); seen[p.mid.z * w + p.mid.x] = true;
+            while (q.Count > 0)
+            {
+                IntVec3 c = q.Dequeue();
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[i];
+                    if (!n.InBounds(map) || seen[n.z * w + n.x] || !n.Standable(map)) continue;
+                    seen[n.z * w + n.x] = true; q.Enqueue(n);
+                }
+            }
+            List<IntVec3> piece = new List<IntVec3>();
+            foreach (IntVec3 s in map.AllCells)
+            {
+                if (seen[s.z * w + s.x] || !s.Standable(map) || !p.In(s)) continue;
+                piece.Clear();
+                bool empty = true;
+                seen[s.z * w + s.x] = true; q.Enqueue(s);
+                while (q.Count > 0)
+                {
+                    IntVec3 c = q.Dequeue();
+                    piece.Add(c);
+                    if (c.GetEdifice(map) != null) empty = false;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        if (!n.InBounds(map) || seen[n.z * w + n.x] || !n.Standable(map)) continue;
+                        seen[n.z * w + n.x] = true; q.Enqueue(n);
+                    }
+                }
+                if (empty && piece.Count <= max) foreach (IntVec3 c in piece) p.Rock(c);
+            }
+        }
+
         static void LighthouseLayout(PitPlan p)
         {
             p.ownExtras = true;
@@ -339,8 +381,16 @@ namespace OpenSeas
             Gap(p, new IntVec3(fog.minX, 0, fog.CenterCell.z), false, 1);
             Put(p, F("Foghorn"), fog.maxX + 1, fog.CenterCell.z); Put(p, F("Foghorn"), fog.maxX + 1, fog.CenterCell.z + 2);
             Put(p, F("OilCans"), fog.minX + 2, fog.maxZ - 1);
+            // (round 103) the oil store, south-east of the tower, kept apart from the house as oil stores were: the paraffin
+            // for the lamp in cans along its walls, a way down the middle
+            CellRect oil = new CellRect(p.mid.x + 30, p.mid.z - 38, 10, 7);
+            foreach (IntVec3 c in oil.ExpandedBy(2)) if (p.In(c)) { p.Clear(c); p.Floor(c, p.main); }
+            Walls(p, oil, p.hi);
+            Gap(p, new IntVec3(oil.minX, 0, oil.CenterCell.z), false, 1);
+            for (int x = oil.minX + 2; x <= oil.maxX - 1; x++) { Most(p, F("OilCans"), x, oil.maxZ - 1, 0.9f); Most(p, F("OilCans"), x, oil.minZ + 1, 0.9f); }
             ClearDoors(p);
             Unshut(p);
+            A_ShorePockets(p, 160);
             p.Rim(4f);
         }
 
