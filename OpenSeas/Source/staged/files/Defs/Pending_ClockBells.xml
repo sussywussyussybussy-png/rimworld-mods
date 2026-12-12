@@ -15,4 +15,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1604: a bell ringer's toll startles a hunting helmet giant water bug into playing dead (PitBells.PlayDead) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SavedByTheBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saved by the bell</label>
+        <description>A water bug the length of my leg was coming for me among the diving bells, and then a great bell rang somewhere in the dark and it simply rolled over and lay there like a dead thing. I didn't wait to see if it was pretending.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
