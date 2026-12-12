@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 197 of the perfect cesspit: the physician who came down to listen to the beating heart (PitPlacesH.cs, HeartLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ListeningTrumpet</defName>
+    <label>listening trumpet</label>
+    <description>A brass ear trumpet as long as a person on a wooden stand, its bell turned to the warm red wall of the chamber and its earpiece to a little stool. Someone sat here a long time with their ear to it, listening to the beat. Their notebook lies dropped by the stool, its last page a column of numbers that gets slower, then stops, then goes on. Taken apart: the brass, and the stand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ListeningTrumpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DoctorsBag</defName>
+    <label>physician's bag</label>
+    <description>A black leather physician's bag left open on the warm floor, with brown bottles, a roll of bandage and a bunch of dried herbs showing at the mouth. It was brought down for whatever this belongs to, in case it was ill. It was never unpacked. Taken apart: the medicines, and the leather.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DoctorsBag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+</Defs>

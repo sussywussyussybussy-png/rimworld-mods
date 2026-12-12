@@ -1048,6 +1048,29 @@ namespace OpenSeas
             for (int k = 0; k < 18; k++) { Vector3 at = PlaceSpot(p, 10, 60f); H_Vessel(p, at, Rand.Range(0f, 360f), 1.6f, 2, blood); }   // fine veins all over the rest
             Unshut(p);
             p.Rim(4f);
+            // the physician who came down to listen to it: in a chamber or two a brass ear trumpet stood with its bell to the
+            // wall of muscle, the stool behind it and the notebook dropped, and the open bag left by it
+            ThingDef trumpet = F("ListeningTrumpet"), bag = F("DoctorsBag");
+            List<int> chambers = new List<int> { 0, 1, 2, 3 };
+            chambers.Shuffle();
+            int listened = 0, want = Rand.RangeInclusive(1, 2);
+            foreach (int i in chambers)
+            {
+                if (listened >= want) break;
+                for (int t = 0; t < 16; t++)
+                {
+                    IntVec3 c = (cs[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (rs[i] - Rand.Range(3f, 4.5f))).ToIntVec3();
+                    if (!G_Room(p, trumpet, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, trumpet, c.x, c.z); listened++;
+                    for (int u = 0; u < 16; u++)
+                    {
+                        IntVec3 b2 = c + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                        if (b2.InHorDistOf(c, 1.5f) || !G_Room(p, bag, b2, 1) || !G_Joined(p, b2, 60)) continue;
+                        Put(p, bag, b2.x, b2.z); break;
+                    }
+                    break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the open eye
