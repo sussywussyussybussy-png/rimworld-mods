@@ -62,6 +62,12 @@
 //    Also (round 1494): the band can no longer play The Last Tune before the end. Requests, sheet music and the
 //    euphonium pick only from the other fifteen (Pick), the finale comes when those fifteen are heard (Known, Playable),
 //    and The Last Tune goes into PitLog.tunesHeard at the finale, as the letter always said.
+//  - HUMMED OFF THE PAGE (round 1546). The sheet-music butterfly's page (round 914) had nothing to do at home. Now a
+//    page of it set down at home (CompPitSheetMusic) is read: now and then a colonist awake within HumReach of it
+//    picks it up, once a day each, and hums the tune off it, one of the tunes the colony has heard
+//    (PitLog.tunesHeard), and gets HumJoy recreation and OS_PitThought_HummedTune (+1). If the little bandstand from
+//    the finale (Building_PitHomeBandstand) is in the same room, it plays along, very small, and the thought is
+//    stage 1 (+2). ErrorOnce 81237501.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -548,6 +554,58 @@ namespace OpenSeas
             return null;
         }
     }
+
+    // HUMMED OFF THE PAGE (round 1546): a page of drowned sheet music at home. Now and then a colonist awake within HumReach
+    // hums the tune off it, once a day each: HumJoy recreation and OS_PitThought_HummedTune, stage 1 if the little
+    // bandstand is in the same room and plays along.
+    public class CompPitSheetMusic : ThingComp
+    {
+        public const float HumReach = 2f, HumJoy = 0.05f, HumChance = 0.3f;
+        int day = -1;
+        List<int> hummed = new List<int>();
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref day, "osSheetHumDay", -1);
+            Scribe_Collections.Look(ref hummed, "osSheetHummed", LookMode.Value);
+            if (hummed == null) hummed = new List<int>();
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned || !Rand.Chance(HumChance)) return;
+                Map map = parent.Map;
+                CesspitDive cd = CesspitDive.Get;
+                if (cd != null && cd.layer == map) return;      // at home, not down a layer
+                int today = GenLocalDate.DayOfYear(map) + 60 * GenLocalDate.Year(map);
+                if (today != day) { day = today; hummed.Clear(); }
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.Downed || hummed.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(parent.Position, HumReach)) continue;
+                    hummed.Add(p.thingIDNumber);
+                    PitLog log = PitLog.Get;
+                    string tune = log != null && log.tunesHeard.Count > 0 ? log.tunesHeard.RandomElement() : null;
+                    bool along = false;
+                    Room room = parent.GetRoom();
+                    if (room != null && !room.PsychologicallyOutdoors)
+                        foreach (Building_PitHomeBandstand b in map.listerBuildings.AllBuildingsColonistOfClass<Building_PitHomeBandstand>())
+                            if (b.GetRoom() == room) { along = true; break; }
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += HumJoy;
+                    PitThoughts.Give(p, "OS_PitThought_HummedTune", along ? 1 : 0);
+                    MoteMaker.ThrowText(p.DrawPos, map, tune != null ? "*hums " + tune + "*" : "*hums*", 3f);
+                    if (along) MoteMaker.ThrowText(parent.DrawPos, map, "*the little bandstand plays along*", 3f);
+                    return;
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the drowned sheet music: " + e, 81237501); } catch { } }
+        }
+    }
+
+    public class CompProperties_PitSheetMusic : CompProperties { public CompProperties_PitSheetMusic() { compClass = typeof(CompPitSheetMusic); } }
 
     // A little bandstand from the drowned park, at home (round 919): every evening at PlayHour it plays one of the
     // band's tunes, and everyone awake in its room listens.

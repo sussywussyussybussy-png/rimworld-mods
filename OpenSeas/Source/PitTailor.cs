@@ -78,6 +78,14 @@
 //    shop, a needle still cannot get through it: on any later dive the needle hornet will not start after a diver who
 //    wears or carries one (HasThimble, in Thimbled), chinchilla or no chinchilla. A diver who has one already is not
 //    given another; the chinchilla only looks at it and is satisfied. ErrorOnce 81237300.
+//  - PUSHED HOME (round 1545). The needle hornet had nothing of its own but its sting. Now, when one that is hunting
+//    comes within NeedleReach of a diver it will not go for because of a thimble (Thimbled: one from a chinchilla this
+//    dive, or one kept from an earlier dive), the diver puts the thimble to the eye end of it and pushes, the way you
+//    push a needle through heavy cloth, and it goes into the floorboards up to its eye and sticks there: its hunt ends
+//    (RecoverFromState) and it is stunned NeedleStun ticks while it works itself loose. Once a dive each hornet
+//    (needlePushed). So a diver with a thimble can stand by a diver without one. OS_PitThought_PushedNeedle (+3).
+//    ErrorOnce 81237500. Also (round 1545): a diver measured by a tape-measure bird after they have already had their
+//    fitting that dive is no longer told that their fitting will be made to measure; the chalk is only for the record.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -113,6 +121,8 @@ namespace OpenSeas
         public const string ThimbleDef = "OS_PitShopThimble";
         public const float WhaleReach = 6f;
         public const string HomeDummyDef = "OS_PitHomeDummy";
+        public const float NeedleReach = 2f;
+        public const int NeedleStun = 2500;
 
         // "def|least|most|chance": the length of cloth the bolt merino leaves, picked in order by chance, the last for sure.
         public static readonly string[] Lengths = { "Hyperweave|6|10|0.05", "DevilstrandCloth|12|20|0.15", "Synthread|15|25|0.25", "Cloth|30|50|1" };
@@ -165,6 +175,7 @@ namespace OpenSeas
             Dummies(map, mem);
             Seam(map, mem);
             Thimble(map, mem);
+            PushNeedle(map, mem);
             if (!mem.boltUnrolled) Unroll(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(TableDef);
             if (def == null) return;
@@ -421,7 +432,10 @@ namespace OpenSeas
                 finally { Rand.PopState(); }
                 PitThoughts.Give(p, "OS_PitThought_Measured");
                 MoteMaker.ThrowText(p.DrawPos, map, "*" + chest + ", " + waist + ", " + leg + "*", 4f);
-                Messages.Message("A tape-measure bird-of-paradise fluttered up to " + p.LabelShort + " in the drowned tailor's shop and laid its long tail-tapes across them, very lightly, chest and waist and inside leg, and somewhere in the shop a piece of chalk wrote it all down on the floor in a neat round hand: chest " + chest + ", waist " + waist + ", inside leg " + leg + ". Their fitting at a cutting table this dive will be made exactly to measure.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                string after = mem.fittedFor.Contains(p.thingIDNumber)
+                    ? " They have had their fitting this dive already, so the chalk is only for the record."      // round 1545
+                    : " Their fitting at a cutting table this dive will be made exactly to measure.";
+                Messages.Message("A tape-measure bird-of-paradise fluttered up to " + p.LabelShort + " in the drowned tailor's shop and laid its long tail-tapes across them, very lightly, chest and waist and inside leg, and somewhere in the shop a piece of chalk wrote it all down on the floor in a neat round hand: chest " + chest + ", waist " + waist + ", inside leg " + leg + "." + after, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -528,6 +542,32 @@ namespace OpenSeas
                 }
                 string where = GiveThimble(p, map);
                 Messages.Message("A thimble chinchilla hopped up " + p.LabelShort + "'s arm in the drowned tailor's shop and left them a thimble out of its fur, a hard silver-grey one, dimpled all over, that fits their finger as if it had been made for it" + where + ". The needle hornet knows a thimble when it sees one; a needle cannot get through a thimble, and it will not come after " + p.LabelShort + " for the rest of the dive, or on any dive after, while they keep it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- pushed home (round 1545)
+        static void PushNeedle(Map map, PitMapMemory mem)
+        {
+            List<Pawn> hornets = PitLido.Alive(map, SharkDef);
+            if (hornets.Count == 0) return;
+            foreach (Pawn f in hornets)
+            {
+                if (!Hunting(f) || mem.needlePushed.Contains(f.thingIDNumber)) continue;
+                Pawn d = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (!p.Downed && p.Position.InHorDistOf(f.Position, NeedleReach) && Thimbled(p, f, map)) { d = p; break; }
+                if (d == null) continue;
+                mem.needlePushed.Add(f.thingIDNumber);
+                try
+                {
+                    if (f.MentalState != null) f.MentalState.RecoverFromState();
+                    if (f.stances != null) f.stances.stunner.StunFor(NeedleStun, d, false, false);
+                    FleckMaker.ThrowDustPuff(f.Position, map, 0.8f);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTailor.PushNeedle: " + e, 81237500); } catch { } }
+                PitThoughts.Give(d, "OS_PitThought_PushedNeedle");
+                MoteMaker.ThrowText(f.DrawPos, map, "*pushed home*", 4f);
+                Messages.Message("The needle hornet came along a seam in the floor of the drowned tailor's shop, hunting, and passed too close to " + d.LabelShort + ", who had a thimble on; and " + d.LabelShort + " put the thimble to the eye end of it and pushed, the way you push a needle through heavy cloth, and it went into the floorboards up to its eye and stuck there. It will be a long while working itself loose, and it has forgotten whoever it was after.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

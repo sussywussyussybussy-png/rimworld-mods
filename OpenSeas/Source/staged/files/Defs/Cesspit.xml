@@ -21952,6 +21952,7 @@
     <label>drowned sheet music</label>
     <description>A page of band music, the part for second cornet, damp and a little foxed, with a title at the top in a careful hand and five staves of notes. A sheet-music butterfly left it behind in the drowned park. Whoever reads it finds they can hum the tune, though they have never heard it.</description>
     <thingClass>ThingWithComps</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitSheetMusic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -21969,6 +21970,9 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitSheetMusic" />
+    </comps>
   </ThingDef>
   <!-- round 915: locked in the drowned park after closing (PitBandstand) -->
   <ThoughtDef>
