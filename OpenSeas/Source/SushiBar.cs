@@ -957,6 +957,12 @@
 // tab). See there: on the last day of a quadrum regulars with a tab come in, clear the whole slate and tip a
 // fifth more.
 //
+// THE CLEAN SLATE DRINK (round 1627; CleanSlateCup, slateCups, saved; Regulars.StoodCup, CleanSlate in
+// BarProgress.cs; in Finished with the tab; OS_Bar_CleanSlateCup). A regular who clears the whole of their slate on
+// settling up day is stood a cup of sake by the host, if a bottle is in reach and they drink: one bottle from the
+// ring, no charge, a good memory (+4, two days), and all next quadrum they come back after two thirds of their usual
+// gap. The tab's inspect line counts the cups so stood.
+//
 // TABS THAT CARRY (carryTabs, on the menu under the tab limit; Regulars.Carried, SetCarried, Interest in
 // BarProgress.cs; in Finished with the tab). With the box ticked a regular settles only what is past half the
 // limit at each visit, so a tab really runs, and a tenth is added to a running tab each season. The fifth more
@@ -4891,6 +4897,7 @@ namespace OpenSeas
         // STANDBY STOOL
         public int stoolDay = -1, stoolSaves;
         public int stoolPours;      // A DRINK WHILE THEY WAIT (round 1559): cups poured on the house to a party on the stool
+        public int slateCups;       // THE CLEAN SLATE DRINK (round 1627): cups stood to regulars who cleared their slates
         // READING THE PARTY
         public int readTold;        // the heldUntil of the hold the host has already read
         public bool PartyRead
@@ -5744,6 +5751,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stoolDay, "stoolDay", -1);
             Scribe_Values.Look(ref stoolSaves, "stoolSaves");
             Scribe_Values.Look(ref stoolPours, "stoolPours");
+            Scribe_Values.Look(ref slateCups, "slateCups");
             Scribe_Values.Look(ref sentBy, "sentBy");
             Scribe_Values.Look(ref sentName, "sentName");
             Scribe_Values.Look(ref sentCount, "sentCount");
@@ -9184,6 +9192,25 @@ namespace OpenSeas
             bool told = host != null && host.Spawned && host.Map == Map && !host.Dead;
             if (told) MoteMaker.ThrowText(host.DrawPos, Map, "Out of sake", new Color(1f, 0.75f, 0.5f), 4f);
             Messages.Message((diner != null ? diner.LabelShort : "A night owl") + " has had the last bottle of sake in reach of " + Label + "." + (told ? " " + host.LabelShort + " is told at once:" : "") + " the late shift is out of sake until more is brought." + (brew ? " The catch board's \"to cook\" list asks for a brew." : ""), new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
+
+        // THE CLEAN SLATE DRINK (round 1627): the host stands a regular who has just cleared their whole slate on
+        // settling up day a cup of sake, if a bottle is in reach and they drink. True if one was poured.
+        bool CleanSlateCup(Pawn diner)
+        {
+            if (diner == null || diner.Dead || NoDrinker(diner) || !diner.RaceProps.Humanlike) return false;
+            Thing cup = Sake();
+            if (cup == null) return false;
+            UseNote(cup);
+            Thing one = cup.stackCount > 1 ? cup.SplitOff(1) : cup;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            Poured(BarDrinks.Sake);
+            slateCups++;
+            Regulars.StoodCup(diner);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_CleanSlateCup");
+            if (th != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(th);
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "A clean slate", new Color(0.85f, 0.95f, 0.75f), 3.5f);
+            return true;
         }
 
         // A DRINK WHILE THEY WAIT (round 1559): a cup on the house for a late party on the standby stool, once
@@ -14514,6 +14541,11 @@ namespace OpenSeas
                         Pay(settled);
                     }
                     if (slateDay) why += ", their slate cleared for settling up day";
+                    if (slateDay && due >= owed)
+                    {
+                        try { if (CleanSlateCup(diner)) why += ", and stood a cup of sake by the host for it"; }       // THE CLEAN SLATE DRINK
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the clean slate drink: " + e, 81237910); }
+                    }
                     if (carryTabs && due < owed) why += ", with " + (owed - due) + " silver left running on their tab";
                 }
                 int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
@@ -15179,7 +15211,7 @@ if (BarProgress.FishOfDay != null)
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();
-            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? (carryTabs ? " (carrying, a tenth a season)" : "") : " (no new tabs)"));
+            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? (carryTabs ? " (carrying, a tenth a season)" : "") : " (no new tabs)") + (slateCups > 0 ? "; " + slateCups + (slateCups == 1 ? " cup" : " cups") + " stood for a clean slate" : ""));
             Pawn plant = Rival.Spotted(this);
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();

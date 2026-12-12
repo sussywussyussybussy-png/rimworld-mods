@@ -113,6 +113,7 @@ namespace OpenSeas
         public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
         public List<int> noteIds = new List<int>();                // LAPSED REGULARS: those a cook has written to, until they next eat
         public int settleTold = -1;                                // SETTLING UP DAY: the day it was last announced
+        public List<int> slateIds = new List<int>(), slateTill = new List<int>();    // THE CLEAN SLATE DRINK (round 1627): stood a cup, by id, and until when
         public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
@@ -818,6 +819,14 @@ namespace OpenSeas
             Scribe_Collections.Look(ref carryIds, "carryIds", LookMode.Value);
             Scribe_Values.Look(ref interestDay, "interestDay");
             Scribe_Values.Look(ref settleTold, "settleTold", -1);
+            Scribe_Collections.Look(ref slateIds, "slateIds", LookMode.Value);
+            Scribe_Collections.Look(ref slateTill, "slateTill", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (slateIds == null) slateIds = new List<int>();
+                if (slateTill == null) slateTill = new List<int>();
+                while (slateTill.Count < slateIds.Count) slateTill.Add(0);
+            }
             Scribe_Collections.Look(ref noteIds, "noteIds", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && noteIds == null) noteIds = new List<int>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && carryIds == null) carryIds = new List<int>();
@@ -1807,6 +1816,30 @@ namespace OpenSeas
             if (owed > 0) Messages.Message("It is settling up day, the last of the quadrum: regulars with a tab will come in with any of their people who visit, and clear their slates (" + owed + " silver owed in all).", MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE CLEAN SLATE DRINK (round 1627; BarWorld.slateIds, slateTill; StoodCup, CleanSlate; in Arrive above and
+        // the bar's CleanSlateCup). A regular who clears the whole slate on settling up day is stood a cup of sake by
+        // the host, if there is a bottle in reach: they remember it kindly, and all next quadrum they come back after
+        // two thirds of their usual gap.
+        public const int SlateDays = 16;
+        public static void StoodCup(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return;
+            if (w.slateIds == null) { w.slateIds = new List<int>(); w.slateTill = new List<int>(); }
+            int now = Find.TickManager.TicksGame;
+            for (int i = w.slateIds.Count - 1; i >= 0; i--)
+                if (i >= w.slateTill.Count || w.slateTill[i] < now || w.slateIds[i] == p.thingIDNumber) { w.slateIds.RemoveAt(i); if (i < w.slateTill.Count) w.slateTill.RemoveAt(i); }
+            w.slateIds.Add(p.thingIDNumber); w.slateTill.Add(now + SlateDays * 60000);
+        }
+
+        public static bool CleanSlate(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.slateIds == null || w.slateTill == null) return false;
+            int at = w.slateIds.IndexOf(p.thingIDNumber);
+            return at >= 0 && at < w.slateTill.Count && w.slateTill[at] >= Find.TickManager.TicksGame;
+        }
+
         // TABS THAT CARRY (BarWorld.carryIds, interestDay; Carried, SetCarried, Interest; carryTabs on the bar's menu,
         // used in Finished with the tab). A bar that ticks the box has its regulars settle only what is past half
         // their limit at each visit, so a tab really runs. Whoever leaves with something still owing is noted here,
@@ -2569,6 +2602,7 @@ namespace OpenSeas
                 Pawn r = w.regulars[i];
                 int away = HasBottle(r) ? Away * 2 / 3 : Away;                     // a bottle waiting brings them back sooner
                 if (bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;          // and so does room on a generous tab
+                if (CleanSlate(r)) away = away * 2 / 3;                             // THE CLEAN SLATE DRINK: and a cup stood them last settling up day
                 if (r == null || r.Spawned || (now - w.regularSeen[i] < away && !Reminded(r) && !(w.regularTab[i] > 0 && SettlingDay(map)))) continue;       // (THE REMINDER brings them at once)
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;
