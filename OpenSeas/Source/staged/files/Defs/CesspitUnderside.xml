@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 198 of the perfect cesspit: what hangs down through the upside-down sea from the boats (PitPlacesH.cs, UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HungAnchor</defName>
+    <label>hanging anchor</label>
+    <description>A ship's anchor hanging down through the bright surface beside the great hull, its chain running up out of sight into the dark where the ship is. It never reached any bottom; there is none this way up. Rings of ripple spread round where the chain goes through and never settle. Taken apart: the anchor, and as much chain as will come.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HungAnchor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrailingNet</defName>
+    <label>trailing net</label>
+    <description>A fishing net trailed astern of one of the rowing boats, hanging down through the surface from its line of cork floats and sagging into the light. There is weed in the mesh and a crab walking about in it upside down, quite content. Whoever set it has not come to haul it in. Taken apart: the net, and the floats.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrailingNet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+</Defs>

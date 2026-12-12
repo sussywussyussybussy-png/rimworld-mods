@@ -1154,6 +1154,7 @@ namespace OpenSeas
             }
             ThingDef keel = F("Keel"), oar = F("DippedOar");
             List<Vector3> boats = new List<Vector3>();
+            List<Vector3> bows = new List<Vector3>(), sterns = new List<Vector3>();
             // the bottoms of boats floating on it, seen from beneath: each hull's planking, its keel, oars dipping through
             // beside the rowing boats, a ring of ripples round each; and the long shadow-hull of two ships
             for (int i = 0; i < 26; i++)
@@ -1176,12 +1177,32 @@ namespace OpenSeas
                     if (Mathf.Abs(w) > half) return;
                     H_Floor(p, cell, Mathf.Abs(w) > half - 1f || Mathf.Abs(w) < 0.6f ? p.lo : p.hi);
                 });
-                if (ship) continue;
+                if (ship) { for (int sg = -1; sg <= 1; sg += 2) bows.Add(c + d * (len * 0.3f) + s * (sg * (beam * 0.5f + 3f))); continue; }
+                sterns.Add(c - d * (len * 0.5f + 3f));
                 H_Put(p, keel, c);
                 if (Chance(0.6f)) for (int sg = -1; sg <= 1; sg += 2) H_Put(p, oar, c + s * (sg * (beam * 0.5f + 2.5f)));
             }
             Unshut(p);
             p.Rim(3f);
+            // what hangs down through it from the boats: an anchor beside the bow of each ship, its chain going up into the
+            // hull, and nets trailed astern of some of the rowing boats, sagging down into the light with weed in them
+            ThingDef anchor = F("HungAnchor"), net = F("TrailingNet");
+            for (int i = 0; i < bows.Count; i += 2)
+                for (int k = 0; k < 2; k++)
+                {
+                    IntVec3 c = bows[i + ((k + i / 2) % 2)].ToIntVec3();
+                    if (!G_Room(p, anchor, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, anchor, c.x, c.z); break;
+                }
+            sterns.Shuffle();
+            int nets = Rand.RangeInclusive(2, 3);
+            foreach (Vector3 st in sterns)
+            {
+                if (nets <= 0) break;
+                IntVec3 c = st.ToIntVec3();
+                if (!G_Room(p, net, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, net, c.x, c.z); nets--;
+            }
         }
     }
 }
