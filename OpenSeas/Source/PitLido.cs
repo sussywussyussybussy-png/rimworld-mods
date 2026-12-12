@@ -32,6 +32,9 @@
 //    one each dive, and one diver orders it (Special): a bubble wafer (full of air: breath topped right up), a
 //    sixpence sundae (a coin in it: a little silver), an ink ripple (their tongue goes black, "my tongue's gone
 //    black", +1), or a knickerbocker gloom (it tastes of rain, "the knickerbocker gloom", -1).
+//  - THE TICKET MACHINE (round 1465, Print). A diver with no ticket but PrintFare silver in their pack feeds the
+//    turnstile caecilian instead of being held: it prints two platform tickets, punches one, lets them through ("let
+//    in at the turnstile", +2), and the other goes in their pack for the drowned station.
 //  - THE SCOREBOARD (round 1464, Scoreboard). The humbugs' scores are kept on the big scoreboard by the deep end,
 //    across every dive ever (PitLog.bestIds, bestScores, lidoRecord, lidoRecordBy): a diver who beats their own best,
 //    or the lido record, is told so and gets "a personal best" (+3).
@@ -399,6 +402,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(eel.DrawPos, map, "*click*", 3f);
                     Messages.Message("A turnstile caecilian at the drowned lido put its little feelers to " + p.LabelShort + "'s ticket from the drowned station, and clicked round, and let them through. The coin box under it, rusted open these many years, spilled out " + n + " silver at their feet: everybody's change.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
+                else if (Print(p, eel, map)) { }
                 else
                 {
                     if (p.stances != null && p.stances.stunner != null) p.stances.stunner.StunFor(Held, eel, false, false);
@@ -406,6 +410,31 @@ namespace OpenSeas
                     Messages.Message("A turnstile caecilian at the drowned lido wound round " + p.LabelShort + "'s ankle, CLUNK, and held on. No ticket, no entry. (A ticket from the drowned station would do.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
             }
+        }
+
+        // a diver with no ticket but silver in their pack feeds the caecilian, and it prints them two platform tickets
+        // through its little mouth, punches one and lets them in; the other is for the station (round 1465)
+        public const int PrintFare = 10;
+        static bool Print(Pawn p, Pawn eel, Map map)
+        {
+            if (p.inventory == null) return false;
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.TicketDef);
+            if (td == null || p.inventory.innerContainer.TotalStackCountOfDef(ThingDefOf.Silver) < PrintFare) return false;
+            int left = PrintFare;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = inv.Count - 1; i >= 0 && left > 0; i--)
+            {
+                if (inv[i].def != ThingDefOf.Silver) continue;
+                int take = Math.Min(left, inv[i].stackCount);
+                inv[i].SplitOff(take).Destroy(DestroyMode.Vanish);
+                left -= take;
+            }
+            Thing ticket = ThingMaker.MakeThing(td);
+            if (!inv.TryAdd(ticket)) GenPlace.TryPlaceThing(ticket, p.Position, map, ThingPlaceMode.Near);
+            PitThoughts.Give(p, "OS_PitThought_Turnstile");
+            MoteMaker.ThrowText(eel.DrawPos, map, "*whirr* *chk-chk*", 3.5f);
+            Messages.Message(p.LabelShort + " had no ticket for the turnstile caecilian at the drowned lido, but fed it " + PrintFare + " silver, a coin at a time, and it swallowed them, and whirred, and printed two platform tickets out of its mouth, chk-chk, the kind the drowned station takes. It punched one and clicked round to let them through. The other is theirs to keep.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         // ---------------------------------------------------------------- chlorine (round 745)

@@ -745,7 +745,7 @@ What it means for the build:
 - ~~A diving gala as the lido finale: every board dived off in one dive, judges' cards held up by costume mullets~~ Done in round 749.
 - ~~A wave machine switched on at three in the afternoon that pushes every creature in the pools one way~~ Done in round 747.
 - ~~Verrucas as a joke hediff from the changing rooms, cured only by a chlorine ray~~ Done in round 1462.
-- A ticket machine eel that prints platform tickets if fed silver, so the station and the lido feed each other
+- ~~A ticket machine eel that prints platform tickets if fed silver, so the station and the lido feed each other~~ Done in round 1465 (the turnstile caecilian prints them).
 - ~~The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home~~ Done in round 1463.
 - Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
 - ~~A high-diving championship scoreboard that remembers each colonist's best dive across all dives~~ Done in round 1464.
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1465 (12 Dec), the ticket machine
+A diver with no ticket at the lido's turnstile caecilian but 10 silver in their pack feeds it instead of being held by the ankle: it whirrs and prints two platform tickets from its mouth, punches one and lets them through ("let in at the turnstile", +2), and the other goes in their pack, good for the drowned station's train. So the station and the lido feed each other both ways.
+Files: Source/PitLido.cs (Turnstiles, Print).
 
 ### Round 1464 (12 Dec), the scoreboard
 The costume humbugs' scores for a dive off the boards are now kept on the big scoreboard by the deep end, across every dive ever: each diver's best and the lido record (who, and how much). Beating your own best, or the record, is said in the dive's message (the record line, blank for a hundred years, turns over to the diver's name) and gives "a personal best" (+3, two days).
