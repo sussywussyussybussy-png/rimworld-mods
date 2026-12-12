@@ -15,4 +15,48 @@
     </stages>
   </ThoughtDef>
 
+  <!-- BROUGHT HOME (round 1622, PitLostStatue.cs): a lost diver's statue from the drowned hall, worked loose and carried up -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLostStatueHome</defName>
+    <label>statue of a lost diver</label>
+    <description>One of the drowned hall's stone divers, with a face you know, brought up into the air and set on a plinth with a small brass plate. It is very heavy and very still, and it seems glad of the light.</description>
+    <thingClass>OpenSeas.Building_PitLostStatue</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLostStatueHome</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <MarketValue>250</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LostStatueHome</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought them home</label>
+        <description>The hall kept them in stone, and we went down and fetched them back. It is only a statue. It is better than nothing, and much better than the hall.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
