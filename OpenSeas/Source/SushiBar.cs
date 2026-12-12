@@ -258,6 +258,12 @@
 // one who has had three or more courses thinks half a star the better of it ("the courses paced by the
 // clock"). Banquets are not counted. The inspect pane counts both.
 //
+// SLOW FOOD (round 1542; in Finished, under COURSE PACING). Not everybody minds being rushed. A diner with a
+// steady temper (the Nerves trait above nothing: steadfast or iron-willed) or a regular, who knows the house,
+// takes courses close on one another in their stride: no half star off, and the review says they did not
+// mind. A nervous or volatile diner (Nerves below nothing) minds it twice as much: a whole star off, "which
+// set their nerves on edge". The rest lose the half star as before. All of them are still counted as rushed.
+//
 // THE TASTING MENU (tastingMenu, menusSold, TastingMenuPrice, TakesMenu; JobDriver_DineAtBar.menu, menuAsked;
 // in BeginSoup and Finished). With "Offer the tasting menu" ticked, a wealthy diner, a magnate or the critic
 // who sits down while fish stock is in reach and the condiment set can make a tasting plate takes the tasting
@@ -13255,7 +13261,15 @@ namespace OpenSeas
                         c.Sort();
                         bool rushed = false;
                         for (int i = 0; i + 2 < c.Count; i++) if (c[i + 2] - c[i] < PaceTicks) rushed = true;
-                        if (rushed) { stars -= 0.5f; rushedPlates++; why += ", the courses rushed one on another"; }
+                        if (rushed)
+                        {
+                            // SLOW FOOD (round 1542): a steady diner or a regular does not mind; a nervous one minds it twice
+                            rushedPlates++;
+                            int nerves = TraitDegree(diner, "Nerves");
+                            if (nerves > 0 || regular) why += ", the courses close on one another, which " + (regular ? "a regular" : "a steady sort") + " did not mind";
+                            else if (nerves < 0) { stars -= 1f; why += ", the courses rushed one on another, which set their nerves on edge"; }
+                            else { stars -= 0.5f; why += ", the courses rushed one on another"; }
+                        }
                     }
                 }
             }
