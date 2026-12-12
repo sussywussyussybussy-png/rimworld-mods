@@ -168,6 +168,10 @@ namespace OpenSeas
             new Shift("WishCairn", "WishCairnLit", 0.5f, false, null, null),                   // round 200: candles at the fallen stars
             new Shift("HuntersBlind", "HuntersBlindLit", 0.5f, false, null, null),             // round 200: waiting on the leviathan's road
             new Shift("ListeningTrumpet", "ListeningTrumpetLit", 1f, false, null, null),       // round 200: sitting up with the heart
+            new Shift("ChiselRack", "ChiselRackLit", 1f, false, null, null),                 // round 204: digging on by lamplight
+            new Shift("PlantedPennant", "PlantedPennantLit", 0.5f, false, null, null),         // round 204: a light to come back to
+            new Shift("ToothTackle", "ToothTackleLit", 1f, false, null, null),               // round 204: in the black maw
+            new Shift("KneelingMat", "KneelingMatLit", 0.6f, false, null, null),             // round 204: on the mirror floor
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

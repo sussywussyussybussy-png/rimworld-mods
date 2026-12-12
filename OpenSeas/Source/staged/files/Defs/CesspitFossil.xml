@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
+  <!-- Round 204: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChiselRackLit</defName>
+    <label>diggers' rack, a lantern hung on it</label>
+    <description>The diggers' rack at night, a lantern lit and hung from its rail as if they meant to go on working by it. Its light falls along the great skeleton's flank and the bones seem to shift in it. The mallet still lies where it was dropped. Taken apart: the tools, the lantern, and the wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChiselRackLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

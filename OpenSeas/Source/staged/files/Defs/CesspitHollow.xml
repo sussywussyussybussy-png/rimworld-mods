@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
+  <!-- Round 204: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlantedPennantLit</defName>
+    <label>planted pennant, a lamp hung on it</label>
+    <description>The pennant's pole at night with a little lamp hung on it, so that a walker out among the craters could find the way back to it. It is the only light on the grey for as far as can be seen, and nothing has come to it but the divers. Taken apart: the pole, the lamp, and the cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlantedPennantLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,206,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

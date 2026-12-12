@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.45</fillPercent>
   </ThingDef>
+  <!-- Round 204: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ToothTackleLit</defName>
+    <label>tooth tackle, a lantern on it</label>
+    <description>The tooth tackle at night, a lantern hung on one leg of the tripod. The pulled fang turns slowly on its chain in the warm breath of the place and throws its shadow on the gum, and the rows of teeth all round are lit along their edges. Taken apart: the poles, the ironwork, the lantern, and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ToothTackleLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
