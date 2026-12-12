@@ -16,8 +16,9 @@
 // is"). This board lists no legendary corpse; the trophy board (TrophyBoard.cs) takes only legendary fish, and is now
 // scored the same way (FishMounts.Score, with its rarity at 7), raised in beauty and value by the same StatPart,
 // admired at +6, and draws its fish's own picture on it (BarMap.DrawTrophies, SushiBar.cs).
-// The old stuffed coelacanth is no longer built; those already standing are kept. ErrorOnce 81224486. Not tested in
-// the game. C# 5.
+// The old stuffed coelacanth is no longer built; those already standing are kept. ErrorOnce 81224486.
+// Round 1626: a board deconstructed or destroyed drops its fish first (DeSpawn); before, the corpse went with it.
+// Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -127,6 +128,15 @@ namespace OpenSeas
             Thing dropped;
             held.TryDrop(c, Position, Map, ThingPlaceMode.Near, out dropped);
             score = -1f;
+        }
+
+        // round 1626: a board deconstructed, burnt or broken lets its fish fall rather than taking it into nowhere
+        // (uninstalled and carried, the fish stays on the board, inside the packed thing)
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            try { if (mode != DestroyMode.Vanish && mode != DestroyMode.WillReplace && Spawned && Mounted) TakeDown(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] taking a fish off a board as it comes down: " + e, 81237901); }
+            base.DeSpawn(mode);
         }
 
         public override IEnumerable<Gizmo> GetGizmos()

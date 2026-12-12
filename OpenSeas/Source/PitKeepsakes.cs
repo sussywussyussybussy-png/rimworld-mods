@@ -21,6 +21,9 @@
 // Round 1294: the chorister's singing bones (OS_PitSingingBone), which build the stage's bone xylophone.
 // Round 1433: the tail-lamp glowworm's lamp (OS_PitTailLamp, CompPitTailLamp in PitStation.cs).
 // Round 1599: the milkmaid assassin bug's milking stool (OS_PitMilkingStool, Building_PitMilkingStool in PitDairy.cs).
+// Round 1626: the three shells at home (ThoughtWorker_PitShellsByBed, below): kept in a colonist's own bedroom, the
+// nautilus, ammonite and orthocone shells are a comfort at night (OS_PitThought_ShellsByBed): one kind +1, two +2,
+// all three +4.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -169,6 +172,37 @@ namespace OpenSeas
             if (d != null && butcher.mindState.inspirationHandler.TryStartInspiration(d, butcher.LabelShort + " cut up the wishing tanuki, and made a wish without meaning to."))
                 return;
             Messages.Message(butcher.LabelShort + " cut up the wishing tanuki and made a wish; nothing came of it, this time.", butcher, MessageTypeDefOf.NeutralEvent, false);
+        }
+    }
+
+    // round 1626: the shelled ones' shells kept by the bed, in a colonist's own room. Held to the ear the nautilus
+    // sounds like the pearl beds at night; the three together are the whole bottom of the cesspit in a row, emptied.
+    public class ThoughtWorker_PitShellsByBed : ThoughtWorker
+    {
+        static readonly string[] Shells = { "OS_PitNautilusShell", "OS_PitAmmoniteShell", "OS_PitOrthoconeShell" };
+        static ThingDef[] defs;
+
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || p.ownership == null || !p.RaceProps.Humanlike) return ThoughtState.Inactive;
+            Building_Bed bed = p.ownership.OwnedBed;
+            if (bed == null || !bed.Spawned || bed.Map != p.MapHeld) return ThoughtState.Inactive;
+            Room room = p.ownership.OwnedRoom;
+            if (room == null || room.PsychologicallyOutdoors) return ThoughtState.Inactive;
+            if (defs == null)
+            {
+                defs = new ThingDef[Shells.Length];
+                for (int i = 0; i < Shells.Length; i++) defs[i] = DefDatabase<ThingDef>.GetNamedSilentFail(Shells[i]);
+            }
+            int kinds = 0;
+            for (int i = 0; i < defs.Length; i++)
+            {
+                if (defs[i] == null) continue;
+                List<Thing> all = bed.Map.listerThings.ThingsOfDef(defs[i]);
+                for (int j = 0; j < all.Count; j++)
+                    if (all[j].Spawned && all[j].GetRoom() == room) { kinds++; break; }
+            }
+            return kinds <= 0 ? ThoughtState.Inactive : ThoughtState.ActiveAtStage(Math.Min(kinds, 3) - 1);
         }
     }
 }
