@@ -540,21 +540,64 @@ namespace OpenSeas
                 IntVec3 door = north ? new IntVec3(r.CenterCell.x, 0, r.minZ) : south ? new IntVec3(r.CenterCell.x, 0, r.maxZ) : west ? new IntVec3(r.maxX, 0, r.CenterCell.z) : new IntVec3(r.minX, 0, r.CenterCell.z);
                 Gap(p, door, north || south, 3);
                 bool alongX = north || south;
-                // which shop it was: a counter across it, and behind the counter its stock against the back wall
-                int kind = Rand.Range(0, 6);
-                ThingDef stock = kind == 0 ? F("BreadShelf") : kind == 1 ? F("ToyShelf") : kind == 2 ? F("Pigeonholes") : kind == 3 ? F("BarberMirror") : null;
+                // which shop it was (round 28 of the perfect cesspit: every shop fitted out as what it was, none left bare):
+                // a counter across it, its stock along the back and the side walls behind the counter, something in the
+                // window, and a stockroom walled off at the back
+                int kind = Rand.Range(0, 8);
+                ThingDef stock, show, counterDef = F("Counter");
+                switch (kind)
+                {
+                    case 0: stock = F("BreadShelf"); show = F("CakeStand"); break;                          // the baker's
+                    case 1: stock = F("ToyShelf"); show = F("JackInTheBox"); break;                         // the toyshop
+                    case 2: stock = F("Pigeonholes"); show = F("ParcelRack"); counterDef = F("PostCounter"); break;   // the sub-post office
+                    case 3: stock = F("BarberMirror"); show = F("BarberChair"); break;                      // the barber's
+                    case 4: stock = F("CakeStand"); show = F("MarbleTable"); break;                         // the tea room
+                    case 5: stock = F("IronStock"); show = F("CartWheels"); break;                          // the ironmonger's
+                    case 6: stock = F("DispensaryShelf"); show = F("CarboyGreen"); break;                   // the chemist's
+                    default: stock = F("Bookshelf"); show = F("NewsStand"); break;                          // the newsagent's
+                }
+                if (counterDef == null) counterDef = F("Counter");
                 IntVec3 inward = north ? IntVec3.North : south ? IntVec3.South : west ? IntVec3.West : IntVec3.East;
                 IntVec3 across = alongX ? IntVec3.East : IntVec3.North;
-                int depth = alongX ? r.Height : r.Width;
-                for (int k = -7; k <= 7; k++)
+                int depth = alongX ? r.Height : r.Width, width = alongX ? r.Width : r.Height;
+                int half = width / 2 - 1;
+                // the stockroom at the back, a door in its wall
+                int sr = depth - 7;
+                for (int k = -half - 1; k <= half + 1; k++) { IntVec3 w = door + inward * sr + across * k; if (r.Contains(w)) p.Wall(w); }
+                IntVec3 srDoor = door + inward * sr + across * (half - 1);
+                p.Clear(srDoor); p.doors.Add(srDoor);
+                for (int k = -half + 1; k <= half - 3; k += 2) { IntVec3 c = door + inward * (depth - 2) + across * k; Most(p, F("PaperBales"), c.x, c.z, 0.5f); }
+                if (kind == 3 || kind == 4)
                 {
-                    IntVec3 front = door + inward * 6 + across * k, back = door + inward * (depth - 2) + across * k;
-                    if (kind == 3) { if (k % 4 == 0) { Most(p, F("BarberChair"), front.x, front.z, 0.9f); Most(p, stock, (front + inward).x, (front + inward).z, 0.9f); } continue; }
-                    if (kind == 4) { if (k % 4 == 0) Most(p, F("MarbleTable"), front.x, front.z, 0.8f); continue; }
-                    if (kind == 5) continue;
-                    Most(p, F("Counter"), front.x, front.z, 0.85f);
+                    // the barber's chairs before their mirrors, or the tea room's tables, in rows down the shop
+                    for (int d = 4; d < sr - 2; d += 4)
+                        for (int k = -half + 1; k <= half - 1; k += 4)
+                        {
+                            IntVec3 c = door + inward * d + across * k;
+                            if (kind == 3) continue;
+                            else { Most(p, show, c.x, c.z, 0.85f); IntVec3 ch = c + across; Most(p, F("BentwoodChair"), ch.x, ch.z, 0.8f); IntVec3 ch2 = c - across; Most(p, F("BentwoodChair"), ch2.x, ch2.z, 0.8f); }
+                        }
+                    if (kind == 3)
+                        for (int d = 4; d < sr - 1; d += 3)
+                        {
+                            // the mirrors down one side wall, a chair before each, the benches to wait on down the other
+                            IntVec3 m = door + inward * d + across * half, c = m - across, w = door + inward * d - across * half;
+                            Most(p, stock, m.x, m.z, 0.95f); Most(p, show, c.x, c.z, 0.9f); Most(p, F("Bench"), w.x, w.z, 0.6f);
+                        }
+                    if (kind == 4) for (int k = -half + 1; k <= half - 1; k++) { IntVec3 c = door + inward * (sr - 2) + across * k; Most(p, counterDef, c.x, c.z, 0.9f); if (k % 3 == 0) { IntVec3 s2 = c - inward; Most(p, stock, s2.x, s2.z, 0.8f); } }
+                    continue;
+                }
+                int cd = Mathf.Min(6, sr - 4);
+                for (int k = -half + 1; k <= half - 1; k++)
+                {
+                    if (Mathf.Abs(k) == half - 1) continue;                               // the flap in the counter
+                    IntVec3 front = door + inward * cd + across * k, back = door + inward * (sr - 1) + across * k;
+                    Most(p, counterDef, front.x, front.z, 0.9f);
                     Most(p, stock, back.x, back.z, 0.85f);
                 }
+                for (int d = cd + 1; d < sr - 1; d += 2)
+                    foreach (int s in new[] { -half, half }) { IntVec3 c = door + inward * d + across * s; Most(p, stock, c.x, c.z, 0.7f); }
+                foreach (int s in new[] { -half + 1, half - 1 }) { IntVec3 c = door + inward * 2 + across * s; Most(p, show, c.x, c.z, 0.8f); }
             }
             // the garage: the forecourt
             Fill(p, Span(mx + G(8), mz + G(35), mx + G(60), mz + G(52)), concrete);
