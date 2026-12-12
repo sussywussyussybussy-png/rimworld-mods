@@ -302,6 +302,8 @@ namespace OpenSeas
             p.Ring(p.MidV, 13f, 0, 0f, delegate(IntVec3 c) { p.Disc(p.V(c), 1.2f, delegate(IntVec3 d) { if (!p.Solid(d)) p.Floor(d, p.hi); }); });
             for (int k = 0; k < 15; k++) { IntVec3 c = At(p, k * 24f + 6f, 17f); Most(p, bench, c.x, c.z, 0.85f); }
             for (int k = 0; k < 8; k++) { IntVec3 c = At(p, k * 45f + 22.5f, 20f); Put(p, palm, c.x, c.z); }
+            // (round 99) the aquarium stands in its town: the street past its doors, the terraces round about
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
