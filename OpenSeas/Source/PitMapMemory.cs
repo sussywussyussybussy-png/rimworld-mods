@@ -274,6 +274,7 @@ namespace OpenSeas
         public List<int> crossedUsed = new List<int>();                         // round 921: cord velvet worms that have crossed a hunter's line, this dive
         public bool effigySeen;                                                 // round 948: the effigy moa has gone by, this dive
         public List<int> sealUsed = new List<int>();                            // round 947: seal hyraxes pressed to a figure's card, this dive
+        public List<int> dripBy = new List<int>();                              // round 1508: divers the drip mealybugs have warmed with wax, this dive
         public List<int> mouldUsed = new List<int>();                           // round 945: mould house martins that have set a hunter in plaster, this dive
         public bool softDone;                                                   // round 944: the waxworks has gone soft, this dive
         public int softUntil;                                                   // round 944: the figures are slumped until (tick)
@@ -1445,6 +1446,8 @@ namespace OpenSeas
             if (mouldUsed == null) mouldUsed = new List<int>();
             Scribe_Collections.Look(ref sealUsed, "osSealUsed", LookMode.Value);
             if (sealUsed == null) sealUsed = new List<int>();
+            Scribe_Collections.Look(ref dripBy, "osDripBy", LookMode.Value);
+            if (dripBy == null) dripBy = new List<int>();
             Scribe_Values.Look(ref effigySeen, "osEffigySeen", false);
             Scribe_Collections.Look(ref pressedBy, "osPressedBy", LookMode.Value);
             if (pressedBy == null) pressedBy = new List<int>();

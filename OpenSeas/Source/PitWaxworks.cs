@@ -59,6 +59,11 @@
 //    everyone awake in its room gets OS_PitThought_WaxLikeness (+2), or, if the one it is of has died, its second
 //    stage (+4), for having their likeness still. From then on nothing hunts in the waxworks (PitWaxworks.Closed, in
 //    PitHunt). PitLog.waxworksClosed. ErrorOnce 81224232.
+//  - WARM WAX (round 1508). The drip mealybugs were only scenery. Now by day a diver who comes within DripReach of a
+//    cluster of them, once a dive each diver (dripBy), holds out their cold hands, and the mealybugs let fall drops of
+//    warm wax over them, slowly, until both hands are gloved in it: OS_PitThought_WarmWaxHands (+2, half a day), and
+//    the cold eased (Hypothermia less by Thaw). The drops that missed have set on the carpet into a little wax flower,
+//    which the diver picks (OS_PitWaxFlower, new art; a curio that never wilts). ErrorOnce 81237320.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -128,6 +133,11 @@ namespace OpenSeas
             if (!mem.curtainWarned) CurtainWarn(map, mem);
             if (!mem.effigySeen) Effigy(map, mem);
             if (!mem.softDone && GenLocalDate.HourOfDay(map) == SoftHour) SoftWax(map, mem);
+            if (!PitBiomes.NightNow())
+            {
+                try { Drip(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Drip: " + e, 81237320); }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
@@ -354,6 +364,35 @@ namespace OpenSeas
                 FleckMaker.ThrowDustPuff(f.Position, map, 2f);
                 MoteMaker.ThrowText(f.DrawPos, map, "*set in plaster*", 5f);
                 Messages.Message("The mould house martins in the drowned waxworks flew round " + f.LabelShort + " as it came for " + d.LabelShort + " and plastered it all over with wet plaster from the workshop, a beakful at a time, as martins build a nest, and left it set fast in a plaster mould. It will be a while cracking its way out.", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- warm wax (round 1508)
+        public const string DripDef = "Fish_Pit_DripJelly", FlowerDef = "OS_PitWaxFlower";
+        public const float DripReach = 2f, Thaw = 0.15f;
+
+        static void Drip(Map map, PitMapMemory mem)
+        {
+            List<Pawn> bugs = PitLido.Alive(map, DripDef);
+            if (bugs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.dripBy.Contains(p.thingIDNumber)) continue;
+                Pawn b = null;
+                for (int i = 0; i < bugs.Count; i++) if (bugs[i].Position.InHorDistOf(p.Position, DripReach)) { b = bugs[i]; break; }
+                if (b == null) continue;
+                mem.dripBy.Add(p.thingIDNumber);
+                bool thawed = false;
+                if (p.health != null)
+                {
+                    Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) { cold.Severity -= Thaw; thawed = true; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                }
+                PitThoughts.Give(p, "OS_PitThought_WarmWaxHands");
+                ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FlowerDef);
+                if (fd != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(fd), p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(b.DrawPos, map, "*warm wax*", 3f);
+                Messages.Message(p.LabelShort + " held out their cold hands under a cluster of drip mealybugs in the drowned waxworks, and the mealybugs let fall drops of warm wax over them, slowly, one after another, until both hands were gloved in it and warm right through" + (thawed ? ", and the worst of the cold went out of them" : "") + ". When it set they peeled it off whole. The drops that missed had set on the carpet into little white flowers" + (fd != null ? ", and " + p.LabelShort + " picked one." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
