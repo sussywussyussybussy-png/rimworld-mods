@@ -13,4 +13,22 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1556: looking oneself in the eye on the mirror floor (PitMirror.Looked) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LookedInTheEye</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked myself in the eye</label>
+        <description>I stood on the mirror floor and looked down until I was looking myself in the eye, and I put down there what I had been carrying. I expect it is still there, under the floor. Let it stay.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>nothing in my own face</label>
+        <description>I stood on the mirror floor and looked myself in the eye for an hour, and found nothing there I did not already know. It was restful, being known that well.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
