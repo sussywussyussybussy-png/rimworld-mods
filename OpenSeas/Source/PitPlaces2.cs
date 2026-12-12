@@ -218,6 +218,37 @@ namespace OpenSeas
                     if (!placed) break;
                 }
             }
+            // (round 51) the striking train, east of the pendulum where the going trains cannot reach: its own wheels from
+            // a great wheel by the case wall, running north and south
+            {
+                float r0 = 12f;
+                Vector3 anchor = new Vector3(px + 0.5f + r0 + 6f, 0f, p.mid.z - 6.5f);
+                bool ok = (anchor - p.MidV).magnitude + r0 < big - 4f;
+                for (int i = 0; i < centres.Count && ok; i++) if ((centres[i] - anchor).magnitude < radii[i] + r0 - 0.5f) ok = false;
+                if (ok)
+                {
+                    centres.Add(anchor); radii.Add(r0);
+                    foreach (float head0 in new[] { 0f, 180f })        // north and south (FromAngleFlat: 0 is north)
+                    {
+                        Vector3 at = anchor; float r = r0, head = head0;
+                        for (int step = 0; step < 5; step++)
+                        {
+                            bool placed = false;
+                            for (int tries = 0; tries < 12 && !placed; tries++)
+                            {
+                                float nr = Rand.Range(5f, 11f), dir = head + Rand.Range(-50f, 50f);
+                                Vector3 nc = at + Vector3Utility.FromAngleFlat(dir) * (r + nr + 1f);
+                                if ((nc - p.MidV).magnitude + nr > big - 4f || nc.x - nr < px + 3f) continue;
+                                bool clash = false;
+                                for (int i = 0; i < centres.Count; i++) if ((centres[i] - nc).magnitude < radii[i] + nr - 0.5f) clash = true;
+                                if (clash) continue;
+                                centres.Add(nc); radii.Add(nr); at = nc; r = nr; head = dir; placed = true;
+                            }
+                            if (!placed) break;
+                        }
+                    }
+                }
+            }
             for (int i = 0; i < centres.Count; i++)
             {
                 Vector3 c0 = centres[i]; float r = radii[i];
