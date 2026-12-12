@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- OUTLASTED (round 1623, PitGaribaldi.GaveUp): thumped three times on a garibaldi's patch, and still there -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GaribaldiGaveUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>outlasted a garibaldi</label>
+        <description>A small orange fish hit me on the mask three times for standing on its bit of floor. Then it gave up and went back to its weeding round my boots. I think I have been accepted, or at least put up with.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- HOLDING PAWS (round 1624, PitOtter.Paws): a sea otter put two divers' hands together on the pearl beds -->
+  <ThoughtDef>
+    <defName>OS_PitThought_OtterPawsWith</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>held paws on the pearl beds</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_OtterPaws</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held paws, at an otter's say-so</label>
+        <description>An otter took my hand and put it in someone else's, quite firmly, as if we might drift off otherwise. Perhaps we might have. Neither of us let go straight away.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
