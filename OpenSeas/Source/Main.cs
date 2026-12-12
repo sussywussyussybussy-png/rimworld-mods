@@ -89,6 +89,7 @@ namespace OpenSeas
             try { PitPlanetarium.PatchMoon(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] moonlit gardens: " + e.Message); }
             try { PitMenagerie.PatchBars(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] eel bars in a cell: " + e.Message); }
             try { PitMusic.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] the cesspit's music: " + e.Message); }
+            try { PitStranded.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] fish thrown up on the cesspit's sand: " + e.Message); }
             FishGrade.Patch(h, notes);
             BarProgress.Patch(h, notes);
             Carey.Patch(h, notes);

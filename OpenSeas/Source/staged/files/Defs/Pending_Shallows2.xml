@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- LIGHTNING IN THE SHALLOWS (round 1637, PitShallowsStorm.cs): a thunderstorm on the cesspit's own sea -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LightningShallows</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lightning in the shallows</label>
+        <description>Lightning came down into the crystal water, and for a moment the whole sea lit up green from underneath, right to the sand, every fish in it showing like a bone held up to a lamp. Then it was dark and the thunder came. I keep seeing it when I shut my eyes.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LightningInTheWater</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lightning struck the water I was in</label>
+        <description>I was standing in the crystal water when the lightning came down into it, not far off. Every hair I have stood up at once and my legs forgot what they were for. I am quite all right. I would rather not talk about it.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THROWN UP ON THE SAND (round 1638, PitStranded.cs): a fish the waves left on the beach, put back -->
+  <JobDef>
+    <defName>OS_PitPutBack</defName>
+    <driverClass>OpenSeas.JobDriver_PitPutBack</driverClass>
+    <reportString>putting TargetA back in the water.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PutFishBack</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>put a glass minnow back</label>
+        <description>It was so small and so clear I nearly trod on it, flapping on the sand. I could see its heart going. I put it back in the water and lost sight of it at once, which I think is how it likes things.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>put a prism perch back</label>
+        <description>It was throwing little rainbows all over the sand, as cross as anything, and when I picked it up it tried my finger. I put it back in the water anyway. Somebody has to be the bigger fish.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>put a sunsucker back</label>
+        <description>A sunsucker, flat on the dry sand like a dropped plate. It was warm in my hands, warmer than I was. I slid it back into the water and it settled on the bottom as if it had never been anywhere.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>put a crystal ribbon back</label>
+        <description>A crystal ribbon, left on the sand in a tangle. The knack is to take it gently behind the head, and I did, and it poured out of my hands into the water like a scarf going back to its drawer.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>put a bubble carp back</label>
+        <description>A bubble carp, gasping on the sand. I picked it up and put it back in the water, and it blew a bubble at me and hid behind it. That is gratitude, from a carp.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
