@@ -51,6 +51,12 @@
 //    is asked for next and how many films are seen; its button, "Choose the next reel", lists the sixteen (the unseen
 //    marked) and sets PitMapMemory.reelWanted: the next diver to change the reel this dive threads that film, an old
 //    favourite or a new one. Disabled once the reel is changed, or with no reel millipede alive. ErrorOnce 81237270-1.
+//  - THE TICKET STUB (round 1565). The usherette who shows a diver to a seat (round 811) tears their ticket on the way
+//    and gives them back the stub, OS_PitCinemaTicket (ADMIT ONE, new art). At the drowned toyshop's penny arcade it
+//    pays for a go like a penny (PitToyshop.Tickets). At home (CompUseEffect_PitCinemaTicket) a colonist turns it over
+//    and finds a film's title pencilled on the back, one the colony has seen if any, and remembers it: StubJoy recreation
+//    (Television) and OS_PitThought_CinemaTicket (+1), once a day; the stub is kept. And the late show no longer warns
+//    of the tarpon after THE END, when nothing in the cinema hunts. ErrorOnce 81237600.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -84,6 +90,7 @@ namespace OpenSeas
         public const string NewsreelDef = "Fish_Pit_NewsreelSquid";
         public const float NewsReach = 5f;
         public const int NewsItems = 3;
+        public const string StubDef = "OS_PitCinemaTicket";
 
         // The films on the drowned cinema's screen: "title|what happens in it". Nobody made them.
         public static readonly string[] Films =
@@ -324,7 +331,8 @@ namespace OpenSeas
                 seated++;
                 PitThoughts.Give(p, "OS_PitThought_LateShow");
             }
-            bool sharks = PitLido.Alive(map, SharkDef).Count > 0;
+            PitLog log = PitLog.Get;
+            bool sharks = (log == null || !log.theEnd) && PitLido.Alive(map, SharkDef).Count > 0;   // after the end nothing hunts (round 1565)
             Messages.Message("Eleven o'clock. The lights in the drowned cinema went down to nothing, and the screen flickered, and the late show began: \"" + Title(f) + "\". Anyone may sit and watch it." + (sharks ? " Something long and pale has started down the aisles. The late show tarpon leaves alone anyone in their seat. Anyone out of their seat, it takes." : "") + (seated > 0 ? " (" + seated + " in their seats already.)" : ""), new LookTargets(divers[0]), sharks ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.NeutralEvent, false);
         }
 
@@ -497,9 +505,20 @@ namespace OpenSeas
                 if (u == null) continue;
                 mem.shownToSeat.Add(p.thingIDNumber);
                 PitThoughts.Give(p, "OS_PitThought_ShownToSeat");
+                bool stub = GiveStub(p, map);
                 MoteMaker.ThrowText(u.DrawPos, map, "*this way, please*", 4f);
-                Messages.Message("An usherette lanternfly in the drowned cinema came up the aisle to " + p.LabelShort + " and looked at them, and turned, and went ahead of them down the dark aisle, slowly, lighting the way with the lamp on the end of its snout, and stopped at a row of seats, and waited. " + p.LabelShort + " has been shown to a seat. While they are in it, nothing in here will touch them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("An usherette lanternfly in the drowned cinema came up the aisle to " + p.LabelShort + " and looked at them, and turned, and went ahead of them down the dark aisle, slowly, lighting the way with the lamp on the end of its snout, and stopped at a row of seats, and waited. " + p.LabelShort + " has been shown to a seat. While they are in it, nothing in here will touch them." + (stub ? " On the way it took their ticket, which they had not known they had, tore it neatly in half, and gave them back the stub: ADMIT ONE." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the ticket stub (round 1565)
+        static bool GiveStub(Pawn p, Map map)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(StubDef);
+            if (td == null) return false;
+            Thing t = ThingMaker.MakeThing(td);
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            return true;
         }
 
         public static bool Seated(Pawn d, Map map)
@@ -652,6 +671,47 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             string mine = "Films seen: " + (log != null ? log.filmsSeen.Count : 0) + " of " + PitCinema.Films.Length + ", and the one about us\nReels of film here: " + (Spawned ? Reels() : 0);
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A cinema ticket stub at home (round 1565): turn it over, and the film is pencilled on the back.
+    public class CompUseEffect_PitCinemaTicket : CompUseEffect
+    {
+        public const string ThoughtName = "OS_PitThought_CinemaTicket";
+        public const float StubJoy = 0.12f;
+
+        static bool RememberedToday(Pawn p)
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ThoughtName);
+            return th != null && p.needs != null && p.needs.mood != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (RememberedToday(p)) return "Has remembered the pictures already today.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                // a film the colony has seen; any film if it has seen none
+                PitLog log = PitLog.Get;
+                var seen = new List<int>();
+                for (int i = 0; i < PitCinema.Films.Length; i++) if (log != null && log.filmsSeen.Contains(PitCinema.Title(i))) seen.Add(i);
+                int f = seen.Count > 0 ? seen.RandomElement() : Rand.Range(0, PitCinema.Films.Length);
+                if (usedBy.needs != null && usedBy.needs.joy != null)
+                {
+                    JoyKindDef jk = DefDatabase<JoyKindDef>.GetNamedSilentFail("Television");
+                    usedBy.needs.joy.GainJoy(StubJoy, jk ?? JoyKindDefOf.Meditative);
+                }
+                PitThoughts.Give(usedBy, ThoughtName);
+                if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "*" + PitCinema.Title(f) + "*", 4f);
+                Messages.Message(usedBy.LabelShort + " found a ticket stub from the drowned cinema in a pocket, soft as cloth, ADMIT ONE, and turned it over. On the back somebody had written in pencil the name of the film: \"" + PitCinema.Title(f) + "\". And they remembered it, all of it, sitting there: " + PitCinema.Plot(f) + ". They put the stub back where they keep it.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] a cinema ticket stub at home: " + e, 81237600); } catch { } }
         }
     }
 }

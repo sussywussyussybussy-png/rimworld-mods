@@ -482,6 +482,7 @@ namespace OpenSeas
             "OS_PitFairTicket|a little red fair ticket, ADMIT ONE,",
             "OS_PitTicketStub|a lost property ticket stub, its number still stamped on it,",
             "OS_PitPlatformTicket|a platform ticket from the drowned station, buff with a green stripe,",
+            "OS_PitCinemaTicket|a torn cinema ticket stub from the drowned picture house, ADMIT ONE,",   // round 1565 (PitCinema)
         };
 
         static string Spend(Pawn p)
