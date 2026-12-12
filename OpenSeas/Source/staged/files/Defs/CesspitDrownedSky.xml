@@ -23,4 +23,35 @@
     </graphicData>
     <fillPercent>0.45</fillPercent>
   </ThingDef>
+  <!-- Round 221: the nests on the cloudbanks, and the fallen balloon's night twin (PitPlacesH.cs, DrownedSkyLayout; PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CloudNest</defName>
+    <label>cloud nest</label>
+    <description>A nest as wide as a cartwheel heaped on top of a cloudbank, sticks that never grew on any tree down here laid round and round, with strands of kite ribbon woven through them. Two big pale eggs lie in the cup. Whatever built it likes bright things: a ring, a key, a spoon and a scatter of coins are tucked in among the sticks, all of them fallen out of the pale blue and all of them picked up. Taken apart: the sticks, and what the bird had been keeping in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CloudNest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BalloonBasketLit</defName>
+    <label>fallen balloon, a lantern by it</label>
+    <description>The fallen balloon at night, with a lantern set down on the cloud beside the basket, as if the balloonist meant to come back for it. The striped cloth shows red in it, and the brass compass on the floor catches it and turns. Taken apart: the cloth, the wicker, and the brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BalloonBasketLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -1015,6 +1015,21 @@ namespace OpenSeas
                     Put(p, basket, c.x, c.z); baskets--; break;
                 }
             }
+            // (round 221) on the tops of some of the other banks, the nest of a bird that collects what falls through the sky
+            ThingDef nest = F("CloudNest");
+            int nests = Rand.RangeInclusive(3, 6);
+            banks.Shuffle();
+            foreach (Vector3 cl in banks)
+            {
+                if (nest == null || nests <= 0) break;
+                for (int t = 0; t < 10; t++)
+                {
+                    IntVec3 c = (cl + new Vector3(Rand.Range(-6f, 6f), 0f, Rand.Range(-2f, 3f))).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.hi) continue;
+                    if (!G_Room(p, nest, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, nest, c.x, c.z); nests--; break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the beating heart
