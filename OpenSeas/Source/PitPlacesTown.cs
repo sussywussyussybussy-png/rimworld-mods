@@ -266,7 +266,7 @@ namespace OpenSeas
                     for (int d = 0; d <= d1; d++) { p.Wall(new IntVec3(x, 0, Z(d))); p.Wall(new IntVec3(x + 7, 0, Z(d))); }
                     continue;
                 }
-                if (Rand.Chance(0.08f)) { foreach (IntVec3 c in plot) { p.Clear(c); p.Wall(c); } continue; }   // shut up
+                bool shut = Rand.Chance(0.08f);                     // (round 155) shut up: built like the rest, opened below
                 foreach (IntVec3 c in plot) { p.Clear(c); p.Floor(c, p.hi); }
                 foreach (IntVec3 c in plot.EdgeCells) p.Wall(c);
                 for (int o = 1; o <= 6; o++) { p.Wall(new IntVec3(X(o), 0, Z(6))); p.Wall(new IntVec3(X(o), 0, Z(10))); }
@@ -274,6 +274,20 @@ namespace OpenSeas
                 // the doors: the front door, through to the kitchen, out to the yard, the yard gate
                 foreach (IntVec3 c in new[] { new IntVec3(X(2), 0, Z(0)), new IntVec3(X(5), 0, Z(6)), new IntVec3(X(5), 0, Z(10)), new IntVec3(X(2), 0, Z(d1)) })
                 { p.Clear(c); p.Floor(c, p.hi); p.doors.Add(c); }
+                if (shut)
+                {
+                    // (round 155) the house shut up: the front door boarded over with a bill pasted on it, but the yard gate
+                    // and the back door are off the latch; inside, everything under dust sheets, the grate and the range cold
+                    // and gone, the yard's ash bin still by the gate
+                    IntVec3 fd = new IntVec3(X(2), 0, Z(0));
+                    p.doors.Remove(fd);
+                    Put(p, F("BoardedDoor"), fd.x, fd.z);
+                    Most(p, F("DustSheets"), X(3), Z(3), 0.9f);
+                    Most(p, F("DustSheets"), X(1), Z(4), 0.6f);
+                    Most(p, F("DustSheets"), X(2), Z(8), 0.8f);
+                    Most(p, F("AshBin"), X(4), Z(d1 - 1), 0.6f);
+                    continue;
+                }
                 // the parlour, the kitchen, the yard; (round 109) now and then the front room is the corner shop or the pub,
                 // its counter across the room with a way past it to the back
                 int trade = n % 17 == 11 && Rand.Chance(0.7f) ? 2 : n % 9 == 8 && Rand.Chance(0.6f) ? 1 : 0;

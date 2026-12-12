@@ -338,4 +338,27 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoardedDoor</defName>
+    <label>boarded-up door</label>
+    <description>The front door of a house shut up: green paint flaking, planks nailed across it, the brass knocker still on, and a bill pasted over the letterbox that nobody can read now. Whoever shut it up left the back gate off the latch. Taken apart: the planks, the nails, the knocker.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoardedDoor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DustSheets</defName>
+    <label>dust sheets</label>
+    <description>Furniture under dust sheets in a shut-up house, an armchair, a little table, a standard lamp's shade poking up, all of it gone slack and grey in the folds. Somebody meant to come back for it. Taken apart: the sheets, and the furniture under them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DustSheets</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
