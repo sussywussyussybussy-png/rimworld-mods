@@ -33,5 +33,35 @@ def limehoney():
     im.save(OUT + 'PitLimeHoney.png')
 
 
+def drownedbest():
+    # round 1527: a bottle of the drowned best: a squat brown stoneware beer bottle, a swing stopper of pale china
+    # held down by wire, a cream label with a little hooped cask and XX chalked under it, a strand of green weed
+    # caught round the neck
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    brown, dark, hi = (128, 78, 40, 255), (92, 54, 28, 255), (196, 140, 86, 255)
+    d.ellipse([30, 110, 98, 122], fill=(0, 0, 0, 50))                                                     # shadow
+    d.rounded_rectangle([34, 52, 94, 118], radius=12, fill=brown, outline=OUTLINE, width=4)               # the body
+    d.polygon([(42, 54), (54, 34), (74, 34), (86, 54)], fill=brown, outline=OUTLINE)                       # the shoulder
+    d.line([(42, 54), (86, 54)], fill=brown, width=4)
+    d.rectangle([54, 20, 74, 36], fill=brown, outline=OUTLINE, width=3)                                    # the neck
+    d.rectangle([75, 58, 90, 114], fill=dark)                                                              # shade, right
+    d.rounded_rectangle([34, 52, 94, 118], radius=12, outline=OUTLINE, width=4)
+    d.line([(41, 62), (41, 108)], fill=hi, width=4)                                                        # light, upper left
+    d.line([(50, 42), (56, 36)], fill=hi, width=3)
+    d.ellipse([52, 8, 76, 22], fill=(236, 232, 222, 255), outline=OUTLINE, width=3)                       # the china stopper
+    d.line([(56, 18), (52, 32)], fill=(170, 174, 180, 255), width=2)                                       # the wire
+    d.line([(72, 18), (76, 32)], fill=(170, 174, 180, 255), width=2)
+    d.rectangle([42, 66, 86, 104], fill=(236, 224, 190, 255), outline=OUTLINE, width=2)                    # the label
+    d.ellipse([54, 70, 74, 90], fill=(170, 112, 58, 255), outline=(80, 50, 24, 255), width=2)              # a hooped cask
+    d.line([(55, 76), (73, 76)], fill=(60, 60, 64, 255), width=2)
+    d.line([(55, 84), (73, 84)], fill=(60, 60, 64, 255), width=2)
+    for x0 in (55, 65):                                                                                    # XX
+        d.line([(x0, 93), (x0 + 7, 101)], fill=(150, 40, 40, 255), width=2)
+        d.line([(x0 + 7, 93), (x0, 101)], fill=(150, 40, 40, 255), width=2)
+    d.line([(52, 30), (60, 26), (68, 32), (78, 28), (84, 38), (82, 48)], fill=(70, 130, 70, 255), width=3)  # weed round the neck
+    im.save(OUT + 'PitDrownedBest.png')
+
+
 if __name__ == '__main__':
     for n in sys.argv[1:]: globals()[n]()
