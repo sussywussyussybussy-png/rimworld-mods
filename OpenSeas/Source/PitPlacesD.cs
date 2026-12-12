@@ -136,6 +136,7 @@ namespace OpenSeas
             CellRect veg = Span(house.minX + 2, house.minZ - 20, house.maxX + 10, house.minZ - 4);
             Fill(p, veg, p.lo);
             for (int z = veg.minZ + 2; z < veg.maxZ; z += 4) for (int x = veg.minX; x <= veg.maxX; x++) p.Floor(new IntVec3(x, 0, z), p.main);
+            R3_MillCountry(p, river, tx, mill, house, gran, wx, pondZ);                      // the country round it (PitPlaces4.cs)
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -313,6 +314,7 @@ namespace OpenSeas
                 Gap(p, new IntVec3(x, 0, h.minZ), true, 1);
                 Put(p, F("RecipeShelf"), x - 3, h.maxZ - 1); Most(p, F("Bench"), x + 2, h.CenterCell.z, 0.8f); Most(p, F("Nightstand"), x + 4, h.maxZ - 1, 0.7f);
             }
+            R3_RopewalkCountry(p, x0, x1, cz, lz);                                            // the gardens and the fields (PitPlaces4.cs)
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -478,6 +480,7 @@ namespace OpenSeas
             ThingDef boat = F("Narrowboat");
             for (int z = upper + 9; z + 6 < top; z += 11) PutBig(p, boat, new IntVec3(cc - 3, 0, z));
             for (int z = upper + 15; z + 6 < top; z += 11) if (Chance(0.75f)) PutBig(p, boat, new IntVec3(cc + 5, 0, z));
+            R3_CanalCountry(p, cc, locks, len, cot, garden, stable);                          // the country round it (PitPlaces4.cs)
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

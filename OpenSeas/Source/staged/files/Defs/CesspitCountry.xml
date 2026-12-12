@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hedgerow</defName>
+    <label>hedgerow</label>
+    <description>A hawthorn hedge between drowned fields, thick and old, laid by hand a long time ago and grown out since. There is may blossom on it, white, in the dark, in every season. A wren's nest in it, empty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hedgerow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FieldGate</defName>
+    <label>field gate</label>
+    <description>A five-bar gate into a drowned field, grey with weather, hung on its post and latched. It swings open at a push and closes again behind with a clack, as gates do, as if somebody were always just going through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FieldGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Haystack</defName>
+    <label>haystack</label>
+    <description>A round hay rick in a drowned meadow, thatched against a rain that never came and roped down with stones. The hay inside is still sweet. Somebody built it carefully, for a winter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Haystack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Scarecrow</defName>
+    <label>scarecrow</label>
+    <description>A scarecrow in a drowned cornfield: an old coat on a cross of sticks, a turnip for a head under a hat. Its face has been drawn on with a burnt stick, and whoever drew it gave it a kind face.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Scarecrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WillowTree</defName>
+    <label>willow</label>
+    <description>A weeping willow on the bank, leaning out over water that is not there, its long fronds hanging to the silt and moving a little, all the time, in no wind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WillowTree</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.4,4.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Reeds</defName>
+    <label>reeds</label>
+    <description>A clump of reeds and bulrushes at the water's edge, dry and rattling, where there is no water any more. A moorhen's nest among them, with an egg in it, cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Reeds</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Milestone</defName>
+    <label>milestone</label>
+    <description>A white-painted milestone by the lane, the miles cut into it and painted black: so many miles to a town whose name has worn off. Someone has been keeping the paint fresh.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Milestone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HayCart</defName>
+    <label>hay cart</label>
+    <description>A farm wain heaped with hay, its shafts down on the ground where the horse was taken out of them, waiting in the yard to be unloaded. The horse never came back for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HayCart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GorseBush</defName>
+    <label>gorse</label>
+    <description>A gorse bush on the headland, dark and prickly and in yellow flower, as gorse always is. When gorse is out of blossom, the saying goes, kissing is out of fashion. It is always in blossom here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GorseBush</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cairn</defName>
+    <label>cairn</label>
+    <description>A cairn on a top of the headland, a heap of grey stones, one added by everyone who ever came up here. The newest stone on it is still wet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cairn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Flagstaff</defName>
+    <label>flagstaff</label>
+    <description>The weather station's white flagstaff, its yard and halyards, a storm signal still flying from it, red: gales expected. It has been flying for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Flagstaff</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Privy</defName>
+    <label>privy</label>
+    <description>The earth closet at the bottom of a ropemaker's garden, a heart cut in its door, a nail of torn newspaper inside, the dates on the newspaper all the same week.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Privy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+</Defs>

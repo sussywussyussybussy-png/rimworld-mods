@@ -1,0 +1,267 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.Noise;
+
+// THE COUNTRY ROUND THE PLACES (round 3 of the perfect cesspit). The watermill, the canal lock, the ropewalk and the
+// weather station were each a few buildings on bare ground. They are country places, and now the country is round them:
+//  - farmland: the open ground cut into fields of different sizes by hawthorn hedgerows, a five-bar gate into each, a
+//    hedgerow tree now and then; each field a hay meadow with its ricks, a ploughed field, a cornfield with its
+//    scarecrow, or a pasture with a trough and a shade tree;
+//  - willows along the river and the canal, reeds at the water's edge, milestones by the lanes, a hay cart in a yard;
+//  - the ropemakers' back gardens, hedged, in rows of beans;
+//  - on the weather station's headland, gorse in drifts, sheepfolds of dry stone, cairns on the tops, a flagstaff, and a
+//    line of fence posts along the cliff top with a bench looking out to sea.
+// The layouts (PitPlacesC/D.cs) call these at their ends, before ClearDoors. Not tested in the game. C# 5.
+
+namespace OpenSeas
+{
+    public static partial class PitLayouts
+    {
+        // cells the country must leave alone (rivers, lanes, yards, the buildings and their gardens)
+        static bool[] R3_Mask(PitPlan p) { return new bool[p.W * p.H]; }
+        static void R3_Keep(PitPlan p, bool[] m, CellRect r) { foreach (IntVec3 c in r) if (c.InBounds(p.map)) m[c.z * p.W + c.x] = true; }
+        static bool R3_Kept(PitPlan p, bool[] m, IntVec3 c) { return !c.InBounds(p.map) || m[c.z * p.W + c.x]; }
+        static bool R3_Ok(PitPlan p, bool[] m, IntVec3 c) { return Free(p, c) && !R3_Kept(p, m, c); }
+
+        static void R3_Split(CellRect r, int min, int max, List<CellRect> fields)
+        {
+            bool alongX = r.Width >= r.Height;
+            int len = alongX ? r.Width : r.Height;
+            if ((r.Width <= max && r.Height <= max) || len < 2 * min) { fields.Add(r); return; }
+            int cut = Rand.Range(min, len - min);
+            if (alongX)
+            {
+                R3_Split(CellRect.FromLimits(r.minX, r.minZ, r.minX + cut, r.maxZ), min, max, fields);
+                R3_Split(CellRect.FromLimits(r.minX + cut, r.minZ, r.maxX, r.maxZ), min, max, fields);
+            }
+            else
+            {
+                R3_Split(CellRect.FromLimits(r.minX, r.minZ, r.maxX, r.minZ + cut), min, max, fields);
+                R3_Split(CellRect.FromLimits(r.minX, r.minZ + cut, r.maxX, r.maxZ), min, max, fields);
+            }
+        }
+
+        // the open ground in area cut into hedged fields; a field that would run into something kept is left as open ground
+        static void R3_Farmland(PitPlan p, bool[] m, CellRect area, int min, int max)
+        {
+            ThingDef hedge = F("Hedgerow"), gate = F("FieldGate"), tree = F("LimeTree"), rick = F("Haystack"), crow = F("Scarecrow"), trough = F("WaterTrough");
+            if (hedge == null || area.Width < min || area.Height < min) return;
+            var fields = new List<CellRect>();
+            R3_Split(area, min, max, fields);
+            foreach (CellRect whole in fields)
+            {
+                // each field drawn in from its neighbours: a green lane three cells wide runs between the hedges, and
+                // every gate opens on to a lane, never into the next field
+                CellRect f = whole.ContractedBy(2);
+                int bad = 0, n = 0;
+                foreach (IntVec3 c in f)
+                {
+                    n++;
+                    if (R3_Kept(p, m, c) || p.Middle(c) || c.GetEdifice(p.map) != null) bad++;
+                }
+                if (n == 0 || bad > n * 0.1f || f.Width < 10 || f.Height < 10) continue;
+                // the gate, in the middle half of one side
+                var sides = new List<int>();
+                if (whole.minZ > area.minZ) sides.Add(0);
+                if (whole.maxZ < area.maxZ) sides.Add(1);
+                if (whole.minX > area.minX) sides.Add(2);
+                if (whole.maxX < area.maxX) sides.Add(3);
+                int side = sides.Count > 0 ? sides.RandomElement() : Rand.Range(0, 4);
+                IntVec3 g = side == 0 ? new IntVec3(Rand.Range(f.minX + f.Width / 4, f.maxX - f.Width / 4), 0, f.minZ)
+                          : side == 1 ? new IntVec3(Rand.Range(f.minX + f.Width / 4, f.maxX - f.Width / 4), 0, f.maxZ)
+                          : side == 2 ? new IntVec3(f.minX, 0, Rand.Range(f.minZ + f.Height / 4, f.maxZ - f.Height / 4))
+                          : new IntVec3(f.maxX, 0, Rand.Range(f.minZ + f.Height / 4, f.maxZ - f.Height / 4));
+                foreach (IntVec3 c in f.EdgeCells)
+                {
+                    if (c == g)
+                    {
+                        Building e = c.GetEdifice(p.map);
+                        if (e != null && e.def == hedge) e.Destroy(DestroyMode.Vanish);
+                        if (gate != null && Free(p, c)) GenSpawn.Spawn(gate, c, p.map);
+                        continue;
+                    }
+                    if (!R3_Ok(p, m, c)) continue;
+                    if (Chance(0.025f)) { Put(p, tree, c.x, c.z); continue; }          // a hedgerow tree
+                    if (Chance(0.03f)) continue;                                         // a gap where it died back
+                    GenSpawn.Spawn(hedge, c, p.map);
+                }
+                CellRect inner = f.ContractedBy(3);
+                if (inner.Width < 4 || inner.Height < 4) continue;
+                int kind = Rand.Range(0, 4);
+                bool across = Rand.Bool;
+                if (kind == 0)                                                           // a hay meadow, the ricks standing in it
+                {
+                    int ricks = Rand.Range(2, 5);
+                    for (int k = 0; k < ricks * 6 && ricks > 0; k++)
+                    {
+                        IntVec3 c = inner.RandomCell;
+                        if (!R3_Ok(p, m, c)) continue;
+                        PutBig(p, rick, c);
+                        if (c.GetEdifice(p.map) != null) ricks--;
+                    }
+                }
+                else if (kind == 1 || kind == 2)                                         // ploughed, or standing corn with its scarecrow
+                {
+                    int every = kind == 1 ? 3 : 2;
+                    TerrainDef furrow = kind == 1 ? p.lo : p.hi;
+                    foreach (IntVec3 c in f.ContractedBy(1))
+                    {
+                        if (((across ? c.z : c.x) - (across ? f.minZ : f.minX)) % every != 0 || R3_Kept(p, m, c)) continue;
+                        if (c.GetTerrain(p.map) == p.main) p.Floor(c, furrow);
+                    }
+                    if (kind == 2) Put(p, crow, f.CenterCell.x, f.CenterCell.z);
+                }
+                else                                                                     // a pasture: a trough by the gate, a tree for shade
+                {
+                    IntVec3 t = g + (side == 0 ? IntVec3.North : side == 1 ? IntVec3.South : side == 2 ? IntVec3.East : IntVec3.West) * 2 + (side < 2 ? IntVec3.East * 2 : IntVec3.North * 2);
+                    Put(p, trough, t.x, t.z);
+                    IntVec3 s = inner.RandomCell;
+                    if (R3_Ok(p, m, s)) Put(p, tree, s.x, s.z);
+                }
+            }
+        }
+
+        // THE WATERMILL'S COUNTRY: fields either side of the dry river, willows along its banks and reeds in its bed, the
+        // hay cart waiting in the yard, a milestone where the track comes in
+        static void R3_MillCountry(PitPlan p, int[] river, int tx, CellRect mill, CellRect house, CellRect gran, int wx, int pondZ)
+        {
+            bool[] m = R3_Mask(p);
+            int lo = int.MaxValue, hi = int.MinValue;
+            for (int x = 0; x < p.W; x++)
+            {
+                lo = Mathf.Min(lo, river[x]); hi = Mathf.Max(hi, river[x]);
+                for (int k = -11; k <= 11; k++) { IntVec3 c = new IntVec3(x, 0, river[x] + k); if (c.InBounds(p.map)) m[c.z * p.W + c.x] = true; }
+            }
+            R3_Keep(p, m, Span(tx - 5, 0, tx + 5, mill.minZ));                                         // the track
+            R3_Keep(p, m, Span(wx - 24, mill.minZ - 12, gran.maxX + 4, Mathf.Max(gran.maxZ, pondZ + 32) + 3));   // the mill, the pond, the granary
+            R3_Keep(p, m, Span(0, pondZ + 4, wx, pondZ + 24));                                       // the leat
+            R3_Keep(p, m, Span(house.minX - 2, house.minZ - 23, house.maxX + 13, house.minZ));       // the miller's garden
+            R3_Farmland(p, m, Span(6, 6, p.W - 7, lo - 13), 18, 34);
+            R3_Farmland(p, m, Span(6, hi + 13, p.W - 7, p.H - 7), 20, 36);
+            ThingDef willow = F("WillowTree"), reeds = F("Reeds");
+            for (int x = Rand.Range(3, 9); x < p.W - 3; x += Rand.Range(7, 15))
+            {
+                Put(p, willow, x, river[x] + 11);
+                int x2 = Mathf.Min(p.W - 4, x + Rand.Range(2, 6));
+                Put(p, willow, x2, river[x2] - 11);
+            }
+            for (int x = 3; x < p.W - 3; x++)
+            {
+                if (Chance(0.18f)) Put(p, reeds, x, river[x] + 7);
+                if (Chance(0.18f)) Put(p, reeds, x, river[x] - 7);
+            }
+            PutBig(p, F("HayCart"), new IntVec3(tx + 7, 0, mill.minZ - 6));
+            Put(p, F("Milestone"), tx + 5, 12); Put(p, F("Milestone"), tx - 5, river[tx] - 14);
+        }
+
+        // THE CANAL'S COUNTRY: fields either side behind the hedges, willows leaning over the water, reeds at its edges in
+        // the pounds, mileposts on the towpath, the hay cart by the stable
+        static void R3_CanalCountry(PitPlan p, int cc, int[] locks, int len, CellRect cot, CellRect garden, CellRect stable)
+        {
+            bool[] m = R3_Mask(p);
+            R3_Keep(p, m, Span(cc - 12, 0, cc + 15, p.H - 1));
+            R3_Keep(p, m, Span(p.mid.x - 17, p.mid.z - 17, cc, p.mid.z + 16));                       // the side pond and its culvert
+            R3_Keep(p, m, Span(garden.minX - 4, cot.minZ - 4, cc, cot.maxZ + 4));                     // the cottage, its garden, its path
+            R3_Keep(p, m, stable.ExpandedBy(6));
+            R3_Farmland(p, m, Span(6, 6, cc - 14, p.H - 7), 18, 32);
+            R3_Farmland(p, m, Span(cc + 17, 6, p.W - 7, p.H - 7), 18, 32);
+            ThingDef willow = F("WillowTree"), reeds = F("Reeds");
+            int upper = locks[locks.Length - 1] + len;
+            for (int z = 4; z < p.H - 4; z++)
+            {
+                bool inLock = false;
+                foreach (int lz in locks) if (z > lz - 7 && z < lz + len + 4) inLock = true;
+                if (inLock) continue;
+                if (z % 13 == 0 && Chance(0.7f)) Put(p, willow, cc - 12, z);
+                if (z % 17 == 5 && Chance(0.7f)) Put(p, willow, cc + (z > upper + 4 ? 13 : 13), z);
+                if (Chance(0.16f)) Put(p, reeds, cc + (z > upper + 4 ? 9 : 3), z);
+                if (Chance(0.08f)) Put(p, reeds, cc - 3, z);
+            }
+            Put(p, F("Milestone"), cc - 6, locks[0] - 30); Put(p, F("Milestone"), cc - 6, upper + 30);
+            PutBig(p, F("HayCart"), new IntVec3(stable.minX - 5, 0, stable.CenterCell.z));
+        }
+
+        // THE ROPEWALK'S COUNTRY: the ropemakers' back gardens behind their cottages, hedged, in rows of beans with a water
+        // butt; fields beyond, and south of the works
+        static void R3_RopewalkCountry(PitPlan p, int x0, int x1, int cz, int lz)
+        {
+            bool[] m = R3_Mask(p);
+            ThingDef hedge = F("Hedgerow"), gate = F("FieldGate"), beans = F("BeanCanes"), butt = F("WaterButt");
+            for (int x = x0 + 20; x < x1 - 15; x += 26)
+            {
+                CellRect g = Span(x - 7, lz + 12, x + 7, lz + 30);
+                foreach (IntVec3 c in g.EdgeCells)
+                {
+                    if (c.x == g.maxX && c.z == g.minZ + 3) { if (gate != null && Free(p, c)) GenSpawn.Spawn(gate, c, p.map); continue; }
+                    if (Free(p, c) && hedge != null) GenSpawn.Spawn(hedge, c, p.map);
+                }
+                for (int z = g.minZ + 3; z < g.maxZ - 1; z += 3)
+                    for (int q = g.minX + 2; q <= g.maxX - 2; q++)
+                        if (z < g.minZ + 10) p.Floor(new IntVec3(q, 0, z), p.lo); else Most(p, beans, q, z, 0.7f);
+                Put(p, butt, g.minX + 1, g.minZ + 1);
+                Most(p, F("Privy"), g.maxX - 2, g.maxZ - 2, 0.6f);
+            }
+            R3_Keep(p, m, Span(0, cz - 68, p.W - 1, lz + 32));
+            R3_Farmland(p, m, Span(6, 6, p.W - 7, cz - 70), 20, 36);
+            R3_Farmland(p, m, Span(6, lz + 34, p.W - 7, p.H - 7), 18, 32);
+        }
+
+        // THE WEATHER STATION'S HEADLAND: gorse in drifts on the turf, sheepfolds of dry stone, cairns on the tops, the
+        // flagstaff by the station house, fence posts along the cliff top and a bench looking out to sea
+        static void R3_WeatherCountry(PitPlan p, int cx, int cz, int cliff, int down)
+        {
+            bool[] m = R3_Mask(p);
+            R3_Keep(p, m, Span(cx - 30, cz - down - 4, cx + 38, cz + 54));
+            R3_Keep(p, m, Span(cx + 6, cz + 44, cx + 52, p.H - 1));
+            ThingDef gorse = F("GorseBush"), cairn = F("Cairn");
+            Perlin n = new Perlin(0.06, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                if (c.z < cliff + 14 || !R3_Ok(p, m, c)) continue;
+                float v = (float)n.GetValue(c.x, 0, c.z);
+                if ((v > 0.35f && Chance(0.3f)) || Chance(0.004f)) Put(p, gorse, c.x, c.z);
+            }
+            // sheepfolds: a ring of dry stone, its gap to the south
+            for (int k = 0, made = 0; k < 60 && made < 3; k++)
+            {
+                IntVec3 at = new IntVec3(Rand.Range(16, p.W - 16), 0, Rand.Range(cliff + 26, p.H - 16));
+                bool clear = true;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 9f, true)) if (!c.InBounds(p.map) || R3_Kept(p, m, c) || c.GetEdifice(p.map) != null && c.GetEdifice(p.map).def != gorse) { clear = false; break; }
+                if (!clear) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 7.5f, true))
+                {
+                    Building e = c.GetEdifice(p.map);
+                    if (e != null) e.Destroy(DestroyMode.Vanish);
+                    if (c.DistanceTo(at) < 6.5f) continue;
+                    if (c.z < at.z - 5 && Mathf.Abs(c.x - at.x) <= 1) continue;             // the way in
+                    p.Wall(c);
+                }
+                Put(p, F("WaterTrough"), at.x, at.z + 4);
+                R3_Keep(p, m, CellRect.CenteredOn(at, 9));
+                made++;
+            }
+            // cairns on the tops, far from the station
+            for (int k = 0, made = 0; k < 40 && made < 3; k++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(14, p.W - 14), 0, Rand.Range(p.H * 2 / 3, p.H - 12));
+                if (!R3_Ok(p, m, c)) continue;
+                Put(p, cairn, c.x, c.z); made++;
+            }
+            Put(p, F("Flagstaff"), cx - 24, cz + 40);
+            // the cliff top: a post every few cells along it, a bench looking out
+            bool benched = false;
+            for (int x = 6; x < p.W - 6; x += 4)
+            {
+                int z = cliff - 12;
+                while (z < cliff + 14 && (z < 0 || p.Solid(new IntVec3(x, 0, z)))) z++;
+                IntVec3 c = new IntVec3(x, 0, z + 2);
+                if (!c.InBounds(p.map) || Mathf.Abs(x - cx - 20) < 10) continue;
+                Post(p, c);
+                if (!benched && Mathf.Abs(x - cx + 40) < 4) { Put(p, F("Bench"), x + 2, z + 4); benched = true; }
+            }
+        }
+    }
+}

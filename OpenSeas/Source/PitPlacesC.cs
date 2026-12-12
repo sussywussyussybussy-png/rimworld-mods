@@ -490,6 +490,7 @@ namespace OpenSeas
             foreach (IntVec3 c in look.ExpandedBy(1)) p.Clear(c);
             Walls(p, look, boards); Gap(p, new IntVec3(cx + 20, 0, look.maxZ), true, 3);
             Put(p, F("LookoutGlass"), cx + 20, look.minZ + 1); Put(p, F("LedgerDesk"), look.minX + 2, look.CenterCell.z);
+            R3_WeatherCountry(p, cx, cz, cliff, down);                                         // the headland round it (PitPlaces4.cs)
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
