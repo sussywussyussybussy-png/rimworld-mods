@@ -210,4 +210,22 @@
     <fillPercent>0.6</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InnSignLit</defName>
+    <label>inn sign, its lantern lit</label>
+    <description>A country inn's sign on its post by the lane at night, a lantern lit on the post under the bracket and its light across the painted board: the plough and the sheaf, the name over them still too pale to read. It is lit for somebody on the road. Taken apart: the post, the board, the ironwork.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InnSignLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

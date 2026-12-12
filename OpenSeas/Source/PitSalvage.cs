@@ -295,6 +295,7 @@ namespace OpenSeas
             { "ScarecrowLantern", new[] { Y("WoodLog", 1, 3), Y("Cloth", 2, 4) } },           // round 152: its night twin
             { "Headstone",      new[] { Y("BlocksSlate", 2, 5) } },                            // round 153: the slate
             { "InnSign",        new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },              // round 160: the inn
+            { "InnSignLit",     new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },              // round 161: its night twin
             { "TapCasks",       new[] { Y("WoodLog", 2, 4), Y("@alcohol", 1, 3) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin

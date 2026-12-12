@@ -1,6 +1,7 @@
 # Round 160 of the perfect cesspit: InnSign.png, a country inn's sign on its post by the lane: a painted board hanging
 # from an iron bracket, a plough and a sheaf painted on it under an arch of blocky lettering, the paint faded. 128x128.
-# Also TapCasks.png: the inn's tap: two casks lying on their stillage, a brass tap in each head, a jug under one and a
+# Also InnSignLit.png (round 161): the sign at night, dusked, a lantern lit on the post under the bracket throwing its
+# light across the board. And TapCasks.png: the inn's tap: two casks lying on their stillage, a brass tap in each head, a jug under one and a
 # tankard on the stillage's end.
 #   python art_innsign.py "<staged Textures>/OpenSeas/Cesspit/Features"
 import sys, os
@@ -25,6 +26,25 @@ d.line((70, 80, 64, 66), fill=OUT, width=3); d.line((64, 66, 58, 64), fill=OUT, 
 d.polygon([(88, 92), (96, 92), (98, 62), (86, 62)], fill=(222, 186, 90, 255), outline=OUT)   # the sheaf
 d.line((84, 76, 100, 76), fill=(160, 120, 50, 255), width=2)
 im.save(os.path.join(D, 'InnSign.png'))
+
+# (round 161) the night twin: everything in the dusk, a lantern hung on the post, its light on the board
+lit = im.copy(); px = lit.load()
+for y in range(128):
+    for x in range(128):
+        r, g, b, a = px[x, y]
+        if a: px[x, y] = (int(r * 0.55), int(g * 0.55), int(b * 0.65), a)
+for y in range(30, 105):                                                                  # the light falling on the board
+    for x in range(44, 113):
+        r, g, b, a = px[x, y]
+        if not a: continue
+        k = max(0.0, 1.0 - (((x - 40) ** 2 + (y - 50) ** 2) ** 0.5) / 80.0)
+        px[x, y] = (min(255, int(r + 120 * k)), min(255, int(g + 90 * k)), min(255, int(b + 30 * k)), a)
+d = ImageDraw.Draw(lit)
+d.line((30, 40, 38, 40), fill=OUT, width=2)                                               # the lantern's hook
+d.rectangle((33, 40, 43, 58), fill=(255, 214, 120, 255), outline=OUT, width=2)            # the lantern
+d.rectangle((36, 44, 40, 54), fill=(255, 246, 200, 255))
+d.polygon([(31, 40), (45, 40), (38, 34)], fill=(50, 46, 44, 255), outline=OUT)
+lit.save(os.path.join(D, 'InnSignLit.png'))
 
 # the tap casks
 im = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
