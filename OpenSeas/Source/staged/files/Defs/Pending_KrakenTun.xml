@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- WHAT THE ARMS LEAVE (round 1647, PitKrakenArms.cs Leaves): held by a great tentacle of the kraken's garden -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TentacleHeld</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held by the garden</label>
+        <description>A great tentacle curled round me and held me, not to kill me, the way you hold a thing to find out what it is. Then it let go. I keep wondering what it decided.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSuckerRing</defName>
+    <label>kraken's sucker ring</label>
+    <description>A ring of pale horn as wide as a bracelet, toothed all round its inner edge, that came away on a diver's sleeve when a great tentacle let them go. It still smells of the deep.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSuckerRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- THE HUSK (round 1648, PitTun.cs Up): the dust bear of the hollow moon gets up again -->
+  <ThoughtDef>
+    <defName>OS_PitThought_DustBearUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the dust bear get up</label>
+        <description>It was dead. I would have sworn to it, dried out like an old barrel on the dust. Then it drank, and uncurled, and walked out of its own skin. I don't know what we are supposed to make of that, but I liked it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitDustBearHusk</defName>
+    <label>dust bear husk</label>
+    <description>The dried skin a dust bear of the hollow moon left behind when it woke and walked off: a pale papery barrel with eight little empty sleeves where the legs went. It weighs nothing and smells faintly of rain.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDustBearHusk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>
