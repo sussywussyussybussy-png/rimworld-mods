@@ -356,10 +356,12 @@ namespace OpenSeas
             { "ChiselRack",     new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },
             { "HaulingSledge",  new[] { Y("Steel", 18, 30), Y("WoodLog", 5, 8) } },           // round 191: the fallen stars
             { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },
+            { "WishCairnLit", new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },   // round 200: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "RopeCoils",      new[] { Y("Cloth", 10, 18), Y("Steel", 3, 6), Y("WoodLog", 1, 1) } },
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
             { "HuntersBlind",   new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },
+            { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "SampleCase",     new[] { Y("OS_PitGlass", 3, 6), Y("Gold", 0, 1), Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
@@ -367,6 +369,7 @@ namespace OpenSeas
             { "RainbowPot",     new[] { Y("Gold", 3, 6), Y("Silver", 10, 25), Y("Steel", 4, 6) } },   // round 196: the drowned sky
             { "BalloonBasket",  new[] { Y("Cloth", 12, 22), Y("WoodLog", 3, 5), Y("Steel", 1, 2) } },
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
+            { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },
             { "HungAnchor",     new[] { Y("Steel", 25, 40) } },                                // round 198: the upside-down sea
             { "TrailingNet",    new[] { Y("Cloth", 8, 14), Y("WoodLog", 2, 3) } },

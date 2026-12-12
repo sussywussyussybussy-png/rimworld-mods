@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
   </ThingDef>
+  <!-- Round 200: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ListeningTrumpetLit</defName>
+    <label>listening trumpet, a candle by it</label>
+    <description>The listening trumpet at night, a candle burning on the stool where the physician sat, the brass bell catching its light. The beat sounds louder in the dark, and slower. Somebody has lit a candle to sit up with it, as you would with anyone in a bad way. Taken apart: the brass, and the stand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ListeningTrumpetLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

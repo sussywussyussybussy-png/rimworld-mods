@@ -165,6 +165,9 @@ namespace OpenSeas
             new Shift("GlassFloats", "GlassFloatsLit", 0.5f, false,                         // round 173: a jelly in the bloom's floats
                 "Night in the jellyfish bloom, and the jellies are lit all through the water, more of them than there are stars. Here and there one has drifted down into the net of a glass float and lights it from inside.",
                 "Morning in the bloom: the jellies have dimmed, and the floats on the silt are only glass again."),
+            new Shift("WishCairn", "WishCairnLit", 0.5f, false, null, null),                   // round 200: candles at the fallen stars
+            new Shift("HuntersBlind", "HuntersBlindLit", 0.5f, false, null, null),             // round 200: waiting on the leviathan's road
+            new Shift("ListeningTrumpet", "ListeningTrumpetLit", 1f, false, null, null),       // round 200: sitting up with the heart
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

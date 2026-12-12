@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 200: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HuntersBlindLit</defName>
+    <label>hunters' blind, a lantern behind it</label>
+    <description>The hunters' blind at night, a shuttered lantern hung on the spear behind it and its light leaking out at the seams of the hide. It is at night that the thing comes along the road. Somebody is waiting for it again, or something that remembers waiting. Taken apart: the hide, the lashings, and the spear.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HuntersBlindLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
