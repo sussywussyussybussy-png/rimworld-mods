@@ -6124,26 +6124,66 @@
     </building>
   </ThingDef>
 
-  <ThingDef ParentName="OS_PitFeatureBase">
+  <!-- coral heads and kelp trunks are plants, so they can be cut (the user, 11 Dec); placed fully grown with the layer -->
+  <ThingDef Name="OS_PitBigPlantBase" ParentName="PlantBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <selectable>true</selectable>
+    <neverMultiSelect>false</neverMultiSelect>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Beauty>6</Beauty>
+      <Flammability>0</Flammability>
+      <Nutrition>0.1</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Tree</foodType>
+      <preferability>RawBad</preferability>
+    </ingestible>
+    <plant>
+      <growDays>20</growDays>
+      <harvestWork>300</harvestWork>
+      <sowTags Inherit="False" />
+      <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
+      <fertilityMin>0</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <wildClusterWeight>0</wildClusterWeight>
+      <dieIfLeafless>false</dieIfLeafless>
+      <dieIfNoSunlight>false</dieIfNoSunlight>
+      <neverBlightable>true</neverBlightable>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <maxMeshCount>1</maxMeshCount>
+      <purpose>Beauty</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitBigPlantBase">
     <defName>OS_PitFeature_CoralHead</defName>
     <label>coral head</label>
     <description>A head of living coral in one bright colour, knobbed and branched, home to a hundred tiny things.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CoralHead</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <plant>
+      <visualSizeRange>1.35~1.6</visualSizeRange>
+    </plant>
   </ThingDef>
 
-  <ThingDef ParentName="OS_PitFeatureBase">
+  <ThingDef ParentName="OS_PitBigPlantBase">
     <defName>OS_PitFeature_KelpTrunk</defName>
     <label>kelp trunk</label>
     <description>The stem of a giant kelp as thick as a tree trunk, going up out of sight, hung with golden floats.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/KelpTrunk</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(1.7,1.7)</drawSize>
     </graphicData>
+    <plant>
+      <visualSizeRange>1.55~1.85</visualSizeRange>
+    </plant>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">

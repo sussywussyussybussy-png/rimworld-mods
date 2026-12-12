@@ -328,7 +328,7 @@ namespace OpenSeas
                     bool close = false;
                     for (int u = 0; u < used.Count; u++) if (used[u].InHorDistOf(s, 3f)) { close = true; break; }
                     if (close || !Fits(map, feat, s)) continue;
-                    GenSpawn.Spawn(feat, s, map);
+                    Grown(GenSpawn.Spawn(feat, s, map));
                     used.Add(s);
                     placedFeatures++;
                 }
@@ -342,8 +342,8 @@ namespace OpenSeas
                     foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 2.5f, true))
                     {
                         if (n <= 0 || k >= featureCount) break;
-                        if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || !Rand.Chance(0.45f)) continue;
-                        GenSpawn.Spawn(feat, c, map);
+                        if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetPlant(map) != null || !Rand.Chance(0.45f)) continue;
+                        Grown(GenSpawn.Spawn(feat, c, map));
                         n--; k++;
                     }
                     if (n > 0) k++;     // never loop for ever on a crowded floor
@@ -426,6 +426,13 @@ namespace OpenSeas
         }
 
         // A feature fits at c if every cell it covers is open ground.
+        // A feature that is a plant (coral heads, kelp trunks) stands fully grown from the start.
+        static void Grown(Thing t)
+        {
+            Plant p = t as Plant;
+            if (p != null) p.Growth = 1f;
+        }
+
         static bool Fits(Map map, ThingDef def, IntVec3 c)
         {
             foreach (IntVec3 o in GenAdj.OccupiedRect(c, def.defaultPlacingRot, def.size))

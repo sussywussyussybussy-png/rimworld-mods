@@ -11,6 +11,7 @@ using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -156,6 +157,74 @@ namespace OpenSeas
                 if (p != null && p.Drafted) { __result = null; return false; }
             }
             return true;
+        }
+    }
+
+    // A drafted move into deep water right beside the shore or a boat (the user, 11 Dec). Achtung! takes drafted
+    // right-clicks and swaps a clicked tile that is not "standable" for the nearest standable one within 2.9 tiles.
+    // Deep water is only standable inside the game's own move order (Waves), so a click on water one or two tiles out
+    // snapped back onto the shore or deck and the pawn stayed put; only clicks 3+ tiles out got through. Now a deep
+    // water tile pawns can swim through is kept as the destination, both in Achtung's swap and in the game's own
+    // "nearest good cell" search it calls next.
+    public static class SwimMoveOrders
+    {
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            int n = 0;
+            try
+            {
+                MethodInfo anchor = AccessTools.Method(AccessTools.TypeByName("AchtungMod.Tools"), "TryGetStandableMoveAnchor");
+                if (anchor != null) { h.Patch(anchor, new HarmonyMethod(typeof(SwimMoveOrders), "Anchor_Prefix")); n++; }
+            }
+            catch (Exception e) { Log.Warning("[Open Seas] could not let Achtung moves end in deep water: " + e.Message); }
+            try
+            {
+                MethodInfo best = AccessTools.Method(typeof(RCellFinder), "BestOrderedGotoDestNear");
+                if (best != null) { h.Patch(best, null, new HarmonyMethod(typeof(SwimMoveOrders), "Best_Post")); n++; }
+            }
+            catch (Exception e) { Log.Warning("[Open Seas] could not let move orders end in deep water: " + e.Message); }
+            notes.Add("moves into deep water beside shore and boats: " + n + " of 2 places");
+        }
+
+        // A deep water tile a pawn could swim into, that the standable test turns away.
+        public static bool SwimTile(IntVec3 c, Map map)
+        {
+            if (map == null || !c.IsValid || !c.InBounds(map)) return false;
+            if (!Exhaustion.IsDeep(map.terrainGrid.TerrainAt(c))) return false;
+            if (c.Standable(map)) return false;                                   // already fine
+            if (c.GetEdifice(map) != null) return false;
+            return map.pathing.Normal.pathGrid.Walkable(c);                       // swimming is on: pawns can path through it
+        }
+
+        static bool Anchor_Prefix(IntVec3 cell, Map map, ref IntVec3 result, ref bool __result)
+        {
+            try
+            {
+                if (!SwimTile(cell, map)) return true;
+                result = cell;
+                __result = true;
+                return false;
+            }
+            catch { return true; }
+        }
+
+        static void Best_Post(object[] __args, ref IntVec3 __result)
+        {
+            try
+            {
+                if (__args == null || __args.Length < 2) return;
+                IntVec3 root = (IntVec3)__args[0];
+                Pawn p = __args[1] as Pawn;
+                if (p == null || __result == root || p.Faction != Faction.OfPlayer) return;
+                Map map = p.Map;
+                if (!SwimTile(root, map)) return;
+                Predicate<IntVec3> ok = __args.Length > 2 ? __args[2] as Predicate<IntVec3> : null;
+                if (ok != null && !ok(root)) return;
+                if (!map.pawnDestinationReservationManager.CanReserve(root, p, true)) return;
+                if (!p.CanReach(root, PathEndMode.OnCell, Danger.Deadly)) return;
+                __result = root;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] deep water move order: " + e.Message, 81229151); }
         }
     }
 }

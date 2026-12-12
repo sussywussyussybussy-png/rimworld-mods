@@ -49,9 +49,23 @@ namespace OpenSeas
             if (d == null || d.layer == null || pawn.MapHeld != d.layer) Severity = 0f;
         }
 
+        // The share left, and how long that is at this depth with what they wear (the user, 11 Dec: a percentage alone
+        // never showed that a tank or a helmet makes the air last longer).
         public override string LabelInBrackets
         {
-            get { return Mathf.RoundToInt((1f - Severity) * 100f) + "% air"; }
+            get
+            {
+                string pct = Mathf.RoundToInt((1f - Severity) * 100f) + "% air";
+                try
+                {
+                    CesspitDive d = CesspitDive.Get;
+                    if (d == null || d.layer == null || pawn == null || pawn.MapHeld != d.layer) return pct;
+                    int left = CesspitBody.AirLeft(pawn, d.depth);
+                    if (left == int.MaxValue) return pct;
+                    return pct + ", " + CesspitBody.Time(left) + " left";
+                }
+                catch { return pct; }
+            }
         }
     }
 

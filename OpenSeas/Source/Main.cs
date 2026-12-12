@@ -65,6 +65,7 @@ namespace OpenSeas
             Exhaustion.Patch(h, notes);
             Islands.Patch(h, notes);
             NoDraftedSwimOption.Patch(h, notes);
+            SwimMoveOrders.Patch(h, notes);
             SeaWeather.Patch(h, notes);
             Surfacing.Patch(h, notes);
             Diving.Patch(h, notes);
