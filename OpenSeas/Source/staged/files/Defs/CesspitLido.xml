@@ -42,4 +42,21 @@
     </graphicData>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceCreamKioskLit</defName>
+    <label>ice-cream kiosk, lit</label>
+    <description>The ice-cream kiosk at night, strung with coloured bulbs along its awning and down both sides, the seaside illuminations, its window lit and the cones still in it. Open late. Something inside is still cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceCreamKioskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

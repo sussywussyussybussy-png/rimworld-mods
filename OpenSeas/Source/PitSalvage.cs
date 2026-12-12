@@ -640,6 +640,7 @@ namespace OpenSeas
             { "MedicineCabinet", new[] { Y("MedicineIndustrial", 1, 3), Y("MedicineHerbal", 1, 4) } },
             // the lido
             { "IceCreamKiosk",  new[] { Y("@snack", 3, 7), Y("Silver", 3, 12) } },
+            { "IceCreamKioskLit",  new[] { Y("@snack", 3, 7), Y("Silver", 3, 12) } },   // round 146: its night twin
             { "SunLounger",     new[] { Y("WoodLog", 2, 4), Y("Cloth", 1, 3) } },
             // the town hall
             { "RegaliaCase",    new[] { Y("Gold", 4, 9) } },
