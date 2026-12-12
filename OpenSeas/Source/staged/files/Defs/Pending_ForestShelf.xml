@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1553: a glass spire with something caught in it, in the glass forest (PitCaughtGlass.cs) -->
+  <ThingDef ParentName="RockBase">
+    <defName>OS_PitGlassSpireCaught</defName>
+    <label>glass spire (something inside)</label>
+    <thingClass>OpenSeas.Building_PitCaughtSpire</thingClass>
+    <description>A spire of the glass forest's glass, darker and cloudier than the rest, with a shape held quite still in the middle of it. Whatever it is has been in there a long time and does not seem to mind.</description>
+    <graphicData>
+      <color>(118,160,170)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>OS_PitGlass</mineableThing>
+      <mineableYield>12</mineableYield>
+      <mineableDropChance>1</mineableDropChance>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+    </building>
+  </ThingDef>
+
+  <!-- round 1553: what was caught in it, most often: a fish in a lump of glass -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGlassFish</defName>
+    <label>fish in glass</label>
+    <description>A little silver fish caught halfway through a turn inside a lump of the glass forest's glass, its fins spread and its mouth a little open. It has been about to finish that turn for longer than anyone has been alive.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGlassFish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.8</Mass>
+      <Beauty>10</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>

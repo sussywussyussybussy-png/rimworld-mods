@@ -35,6 +35,7 @@ namespace OpenSeas
         public int W, H;
         public TerrainDef main, hi, lo, pool;
         public ThingDef rock, stuff;
+        public ThingDef spire;          // round 1553: the place's spire rock (the glass forest's glass), for a pillar forest's pillars; else rock
         public readonly List<IntVec3> slots = new List<IntVec3>();
         public float keep = 8f;         // the middle left open for the hole
 
@@ -47,6 +48,14 @@ namespace OpenSeas
         {
             if (rock == null || !In(c) || Middle(c) || c.GetEdifice(map) != null) return;
             GenSpawn.Spawn(rock, c, map);
+        }
+
+        // round 1553: a pillar of the place's spire rock (the glass forest's glass spires), or of its rock if it has none
+        public void Spire(IntVec3 c)
+        {
+            if (spire == null) { Rock(c); return; }
+            if (!In(c) || Middle(c) || c.GetEdifice(map) != null) return;
+            GenSpawn.Spawn(spire, c, map);
         }
 
         public void Wall(IntVec3 c)
@@ -1145,10 +1154,12 @@ namespace OpenSeas
                     if (Chance(0.08f))                    // round 54: a pillar fallen, lying in a line of broken rock
                     {
                         Vector3 fd = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
-                        for (float u = 0f; u < spacing * 0.9f; u += 1f) if (Chance(0.75f)) p.Rock((c + fd * u).ToIntVec3());
+                        for (float u = 0f; u < spacing * 0.9f; u += 1f) if (Chance(0.75f)) p.Spire((c + fd * u).ToIntVec3());
                         continue;
                     }
-                    p.Disc(c, thick * Rand.Range(0.6f, 1.2f), delegate(IntVec3 cell) { p.Rock(cell); });
+                    // round 1553: the pillars are the place's spire rock where it has one (the glass forest's were marble since
+                    // the layouts came in, so its glass spires of round 1171 never grew); the rim stays rock
+                    p.Disc(c, thick * Rand.Range(0.6f, 1.2f), delegate(IntVec3 cell) { p.Spire(cell); });
                 }
             p.Rim(3f);
         }

@@ -111,6 +111,8 @@
       <rock>Marble</rock>
       <spireRock>OS_PitGlassSpire</spireRock>
       <spires>45</spires>
+      <caughtRock>OS_PitGlassSpireCaught</caughtRock>   <!-- round 1553: something caught in the glass (PitCaughtGlass) -->
+      <caught>3</caught>
       <boulders>3</boulders>
     </genStep>
   </GenStepDef>
