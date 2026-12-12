@@ -161,6 +161,42 @@ namespace OpenSeas
             Put(p, F("LawnMower"), hut.minX + 2, hut.minZ + 2); Put(p, F("LawnMower"), hut.minX + 4, hut.minZ + 2);
             Put(p, F("Bench"), hut.maxX - 2, hut.minZ + 2); Put(p, F("FlowerUrn"), hut.CenterCell.x + 3, hut.minZ - 2); Put(p, F("FlowerUrn"), hut.CenterCell.x - 3, hut.minZ - 2);
             Strip(p, O + C_Dir(40f) * 38f, new Vector3(hut.CenterCell.x + 0.5f, 0f, hut.minZ - 1.5f), 3f, gravel);
+            // (round 39 of the perfect cesspit: the four quarters of lawn were empty)
+            // north-west, the rose garden: rings of beds round an urn, gravel walks between, benches facing in
+            Vector3 rg = new Vector3(cx - 62.5f, 0f, cz + 62.5f);
+            if (park.Contains(rg.ToIntVec3()) && rg.x - 16f > park.minX && rg.z + 16f < park.maxZ)
+            {
+                C_Annulus(p, rg, 0f, 2.6f, gravel); C_Annulus(p, rg, 2.6f, 6f, p.lo); C_Annulus(p, rg, 6f, 8f, gravel);
+                C_Annulus(p, rg, 8f, 11.5f, p.lo); C_Annulus(p, rg, 11.5f, 13.5f, gravel);
+                for (int k = 0; k < 4; k++) Strip(p, rg + C_Dir(k * 90f + 45f) * 2f, rg + C_Dir(k * 90f + 45f) * 13f, 1.5f, gravel);
+                Put(p, F("FlowerUrn"), rg.ToIntVec3().x, rg.ToIntVec3().z);
+                for (int k = 0; k < 4; k++) { IntVec3 c = (rg + C_Dir(k * 90f) * 15f).ToIntVec3(); Put(p, F("Bench"), c.x, c.z); IntVec3 u = (rg + C_Dir(k * 90f + 45f) * 15f).ToIntVec3(); Put(p, F("FlowerUrn"), u.x, u.z); }
+            }
+            // north-east, the refreshment pavilion off the east avenue: open to the south, its counter at the back,
+            // tables out on the gravel, the ice-cream kiosk by it
+            CellRect pav = new CellRect(cx + 50, cz + 14, 26, 13);
+            if (pav.maxX < park.maxX - 4 && !pav.Overlaps(hut.ExpandedBy(3)))
+            {
+                foreach (IntVec3 c in pav.ExpandedBy(5)) if (!p.Solid(c) && park.Contains(c)) p.Floor(c, gravel);
+                foreach (IntVec3 c in pav) p.Clear(c);
+                foreach (IntVec3 c in pav.EdgeCells) if (c.z != pav.minZ) p.Wall(c);
+                for (int x = pav.minX; x <= pav.maxX; x += 5) Post(p, new IntVec3(x, 0, pav.minZ));
+                for (int x = pav.minX + 2; x <= pav.maxX - 2; x++) Put(p, F("Counter"), x, pav.maxZ - 3);
+                Put(p, F("Gasolier"), pav.CenterCell.x, pav.CenterCell.z - 1);
+                for (int x = pav.minX + 3; x <= pav.maxX - 3; x += 6)
+                    for (int z = pav.minZ + 2; z <= pav.maxZ - 6; z += 4) { Put(p, F("CafeTable"), x, z); Most(p, F("BentwoodChair"), x - 1, z, 0.8f); Most(p, F("BentwoodChair"), x + 1, z, 0.8f); }
+                for (int x = pav.minX + 2; x <= pav.maxX - 2; x += 6) { Put(p, F("CafeTable"), x, pav.minZ - 3); Most(p, F("BentwoodChair"), x + 1, pav.minZ - 3, 0.7f); }
+                Put(p, F("IceCreamKiosk"), pav.minX - 3, pav.minZ + 4);
+            }
+            // south-east, the bowling green: a square of fine lawn inside a low box hedge, benches along its north
+            CellRect bg = new CellRect(cx + 44, park.minZ + 18, 38, 34);
+            if (bg.maxX < park.maxX - 4 && bg.maxZ < cz - 20)
+            {
+                foreach (IntVec3 c in bg) if (!p.Solid(c)) p.Floor(c, p.main);
+                foreach (IntVec3 c in bg.ExpandedBy(1).EdgeCells) if (!(c.z == bg.maxZ + 1 && Mathf.Abs(c.x - bg.CenterCell.x) <= 1)) Put(p, F("BoxHedge"), c.x, c.z);
+                foreach (IntVec3 c in bg.ExpandedBy(3).EdgeCells) if (!p.Solid(c)) p.Floor(c, gravel);
+                for (int x = bg.minX + 2; x <= bg.maxX - 2; x += 6) Most(p, F("Bench"), x, bg.maxZ + 4, 0.85f);
+            }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
