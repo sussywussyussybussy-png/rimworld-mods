@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 175 of the perfect cesspit: the watchers' ring and their light jars on the aurora shelf (PitPlacesG.cs, AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TallyStone</defName>
+    <label>tally stone</label>
+    <description>One of a ring of tall slate stones stood up under the lights by people who came down to watch them. One face is scored with rows of notches, four strokes and a slash, one for every night the floor burned, and the notches have been rubbed with something green so they can be read in the dark. Somebody kept count for a long time. Taken apart: good slate blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TallyStone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LightJars</defName>
+    <label>light jars</label>
+    <description>Three stoppered jars set out on a patch of ice, each with a scoop of the shelf's glowing silt in it, put there by someone who wanted to take the lights home. Away from the curtains the glow has gone soft and steady, like a nightlight. Taken apart: the glass of the jars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LightJars</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(110,240,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

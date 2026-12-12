@@ -915,15 +915,24 @@ namespace OpenSeas
                     if (dw < 0f && dw > -len && Mathf.Sin(u * 1.3f + Mathf.Sin(u * 0.11f + p3[i]) * 3f) > 0.05f && Chance((1f + dw / len) * 0.95f)) { p.Floor(c, glow); break; }
                 }
             }
+            List<IntVec3> ice_jars = new List<IntVec3>();
             for (int k = 0; k < 7; k++)
             {
                 Vector3 at = PlaceSpot(p, 14, 20f);
                 G_Blob(p, at, Rand.Range(3f, 6.5f), 0.35f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, ice); });
+                if (Chance(0.7f)) ice_jars.Add((at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 1.5f)).ToIntVec3());   // someone's jars of the glow, set out on the ice
             }
             Vector3 ring = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
             p.Disc(ring, 3.5f, delegate(IntVec3 c) { p.Floor(c, glow); });
-            for (int k = 0; k < 9; k++) p.Disc(ring + Vector3Utility.FromAngleFlat(k * 40f) * 6.5f, 0.8f, delegate(IntVec3 c) { p.Rock(c); });
+            // the watchers' ring: nine tally stones, scored with a notch for every night of lights
+            for (int k = 0; k < 9; k++)
+            {
+                IntVec3 c = (ring + Vector3Utility.FromAngleFlat(k * 40f) * 6.5f).ToIntVec3();
+                if (Free(p, c)) Put(p, F("TallyStone"), c.x, c.z);
+                else p.Disc(p.V(c), 0.8f, delegate(IntVec3 q) { p.Rock(q); });
+            }
             p.Slot(ring.ToIntVec3());
+            foreach (IntVec3 c in ice_jars) Put(p, F("LightJars"), c.x, c.z);
             G_End(p, 3f);
         }
 
