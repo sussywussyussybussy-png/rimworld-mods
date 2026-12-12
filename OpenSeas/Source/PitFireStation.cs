@@ -53,6 +53,14 @@
 //    and whenever there is a fire in the home area it rings by itself, the alarm, no more often than every AlarmGap
 //    ticks. From then on nothing hunts in the fire station (PitFireStation.Closed, in PitHunt).
 //    PitLog.fireStationClosed. ErrorOnce 81224241.
+//  - THE STATION STOVE (round 1523). At the start of a dive a cold iron stove (OS_PitFeature_StationStove, new art)
+//    stands in the watch room, an open cell near one of the engines (stovePlaced), a kettle on top. While a diver is
+//    within StoveCall of it and it is cold, the nearest ember binturong within StoveFetch that is not hunting pads over
+//    to it, and when one gets within StoveLight it crawls into the firebox and curls up, and the stove is lit for
+//    StoveTicks (stoveLitUntil). While it burns, every diver within StoveWarm is warm (StoveWarmth off any hypothermia
+//    and StoveComfort comfort each look), and each of them, once a dive (stoveTea), has the kettle come to the boil
+//    and makes the last tea of the watch from the caddy on the shelf: StoveJoy recreation and OS_PitThought_WatchTea
+//    (+3). ErrorOnce 81237391, 81237392.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -83,6 +91,9 @@ namespace OpenSeas
         public const string HelmetJellyDef = "Fish_Pit_HelmetJelly", HelmetedDef = "OS_PitHelmeted", BucketDef = "Fish_Pit_BucketSnail";
         public const float HelmetReach = 1.5f, BucketReach = 4f;
         public const int BucketDivers = 2;
+        public const string StoveDef = "OS_PitFeature_StationStove";
+        public const float StoveCall = 4f, StoveFetch = 40f, StoveLight = 2f, StoveWarm = 5f, StoveWarmth = 0.1f, StoveComfort = 0.05f, StoveJoy = 0.12f;
+        public const int StoveTicks = 5000;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -128,6 +139,8 @@ namespace OpenSeas
             Hydrants(map, mem);
             Helmets(map, mem);
             Buckets(map, mem);
+            try { Stove(map, mem, engines); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Stove: " + e, 81237391); } catch { } }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -463,6 +476,82 @@ namespace OpenSeas
                 foreach (Pawn p in line) { PitThoughts.Give(p, "OS_PitThought_BucketChain"); names.Add(p.LabelShort); }
                 MoteMaker.ThrowText(s.DrawPos, map, "*hand to hand*", 4f);
                 Messages.Message(names.ToCommaList(true) + " stood in a line in the drowned fire station and passed a bucket quokka along it, hand to hand, smiling all the way down the line, the way the watch passed the buckets down to a fire, and none of them could have said why, but each of them felt part of something.", new LookTargets(line[0]), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the station stove (round 1523)
+        static void Stove(Map map, PitMapMemory mem, List<Thing> engines)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(StoveDef);
+            if (sd == null) return;
+            if (!mem.stovePlaced)
+            {
+                mem.stovePlaced = true;
+                Thing eng = engines.RandomElement();
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(eng.Position, map, 10, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null && !x.InHorDistOf(eng.Position, 3f), out c)
+                    && !CellFinder.TryFindRandomCell(map, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null, out c)) return;
+                GenSpawn.Spawn(sd, c, map);
+                return;
+            }
+            List<Thing> stoves = map.listerThings.ThingsOfDef(sd);
+            if (stoves.Count == 0) return;
+            Thing stove = stoves[0];
+            int now = Find.TickManager.TicksGame;
+            if (now >= mem.stoveLitUntil)
+            {
+                bool wanted = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(stove.Position, StoveCall)) { wanted = true; break; }
+                if (!wanted) return;
+                Pawn best = null;
+                float bd = StoveFetch * StoveFetch;
+                foreach (Pawn b in PitLido.Alive(map, EmberDef))
+                {
+                    if (Hunting(b)) continue;
+                    float dd = b.Position.DistanceToSquared(stove.Position);
+                    if (dd < bd) { bd = dd; best = b; }
+                }
+                if (best == null) return;
+                if (!best.Position.InHorDistOf(stove.Position, StoveLight))
+                {
+                    if (best.jobs == null || (best.CurJob != null && best.CurJob.def == JobDefOf.Goto)) return;
+                    Pawn ember = best;
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomCellNear(stove.Position, map, 1, x => x.Standable(map) && x != stove.Position && ember.CanReach(x, PathEndMode.OnCell, Danger.Deadly), out to)) return;
+                    Job go = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    go.locomotionUrgency = LocomotionUrgency.Jog;
+                    best.jobs.StartJob(go, JobCondition.InterruptForced);
+                    MoteMaker.ThrowText(best.DrawPos, map, "*pad pad pad*", 3f);
+                    return;
+                }
+                mem.stoveLitUntil = now + StoveTicks;
+                if (best.jobs != null)
+                {
+                    Job wait = JobMaker.MakeJob(JobDefOf.Wait);
+                    wait.expiryInterval = StoveTicks;
+                    best.jobs.StartJob(wait, JobCondition.InterruptForced);
+                }
+                MoteMaker.ThrowText(stove.DrawPos, map, "*the stove is lit*", 5f);
+                Messages.Message("An ember binturong in the drowned fire station padded over to the cold iron stove in the watch room, where somebody was standing, opened the little door with its nose, crawled into the firebox and curled up there, glowing, and the stove was lit, and ticked, and began to get warm, as if the watch had come in off a call and wanted their tea.", new LookTargets(stove), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            FleckMaker.ThrowFireGlow(stove.DrawPos, map, 1f);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(stove.Position, StoveWarm)) continue;
+                try
+                {
+                    Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) { cold.Severity -= StoveWarmth; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                    if (p.needs != null && p.needs.comfort != null) p.needs.comfort.CurLevel += StoveComfort;
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Stove warmth: " + e, 81237392); } catch { } }
+                if (mem.stoveTea.Contains(p.thingIDNumber)) continue;
+                mem.stoveTea.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += StoveJoy;
+                PitThoughts.Give(p, "OS_PitThought_WatchTea");
+                MoteMaker.ThrowText(p.DrawPos, map, "*tea*", 3f);
+                Messages.Message("The kettle on the station stove came to the boil, and " + p.LabelShort + " found the caddy on the shelf with the last of the watch's tea still in it, dry after everything, and a mug off the hooks with somebody's name on it, and made a cup, and drank it by the stove. The last tea of the watch.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

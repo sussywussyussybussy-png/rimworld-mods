@@ -471,6 +471,9 @@ namespace OpenSeas
         public bool engineWhaleSeen;                                            // round 958: the engine stegosaurus has gone out through the station, this dive
         public bool alarmRung;                                                  // round 952: the alarm terror bird has set the bell going, this dive
         public List<int> poleSlid = new List<int>();                            // round 951: divers who have gone down the pole, this dive
+        public bool stovePlaced;                                                // round 1523: the station stove stands in the watch room, this dive
+        public int stoveLitUntil;                                               // and an ember binturong keeps it lit until this tick
+        public List<int> stoveTea = new List<int>();                            // divers who have made the last tea of the watch, this dive
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
@@ -1448,6 +1451,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref bucketPassed, "osBucketPassed", LookMode.Value);
             if (bucketPassed == null) bucketPassed = new List<int>();
             Scribe_Values.Look(ref engineWhaleSeen, "osEngineWhaleSeen", false);
+            Scribe_Values.Look(ref stovePlaced, "osStationStovePlaced", false);
+            Scribe_Values.Look(ref stoveLitUntil, "osStationStoveLitUntil", 0);
+            Scribe_Collections.Look(ref stoveTea, "osStationStoveTea", LookMode.Value);
+            if (stoveTea == null) stoveTea = new List<int>();
             Scribe_Collections.Look(ref figuredBy, "osFiguredBy", LookMode.Value);
             if (figuredBy == null) figuredBy = new List<int>();
             Scribe_Collections.Look(ref stillSince, "osStillSince", LookMode.Value, LookMode.Value);
