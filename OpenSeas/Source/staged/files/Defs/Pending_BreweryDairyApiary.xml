@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1526: lime honey brought up from a jar opened at the drowned apiary's skeps; a drizzle over a plate at the
+       sushi bar (PitApiary.BringHoney, PitApiary.Drizzle) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLimeHoney</defName>
+    <label>lime honey</label>
+    <description>Clear gold honey out of a jar put by on the bench beside the drowned apiary's skeps and never fetched. It smells of lime trees in flower, though no lime tree has flowered down there for a very long time.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLimeHoney</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>

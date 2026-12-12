@@ -63,6 +63,11 @@
 //    (Building_PitHomeLittleSkep: every morning at TellHour, ten o'clock, it hums, and whoever is awake in its room
 //    tells it the news and has OS_PitThought_LittleSkep, +3 for the apiary's crew and +2 for the rest). Then the
 //    apiary is closed (PitLog.apiaryClosed; Closed, a hush in PitHunt). ErrorOnce 81224357.
+//  - Honey at the bar (round 1526). A diver who opens a jar at the skeps brings up what is left in it: HoneyTake
+//    of lime honey (OS_PitLimeHoney) into their inventory, or at their feet. Kept in a sushi bar's stock ring (not
+//    forbidden), it goes over the plates a drizzle at a time, one a plate: HoneyStars on the review, which names whose
+//    jar it came out of (PitLog.jarsOpened). PitApiary.Drizzle, from Building_SushiBar.Finished beside the drowned
+//    bakery's bread. ErrorOnce 81237410 (bringing it up) and 81237411 (at the bar).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -92,6 +97,9 @@ namespace OpenSeas
         public const int TellHour = 10;
         public const string HomeDef = "OS_PitHomeLittleSkep";
         public const float TellReach = 6f, TellJoy = 0.2f;
+        public const string HoneyDef = "OS_PitLimeHoney";
+        public const int HoneyTake = 3;
+        public const float HoneyStars = 0.25f;
         static readonly string[] News = { "that the harvest is in", "that there is a new face at the table", "that we came through the winter", "who has been walking out with whom", "that the roof is mended at last", "that nobody has been lost this season", "that the dog had puppies", "that we have been down here before, and will come again" };
 
         // "whose it was|what it was put by for"
@@ -494,7 +502,46 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += OpenJoy;
             PitThoughts.Give(p, "OS_PitThought_JarOpened");
             MoteMaker.ThrowText(skep.DrawPos, map, "*lime flowers*", 5f);
-            Messages.Message(p.LabelShort + " took a jar of honey down off the bench by the skeps in the drowned apiary, its cloth cap still tied on with string, and read the label: " + Whose(i) + ", for " + ForWhat(i) + ". Put by for them and never fetched. " + p.LabelShort + " untied the string and opened it at last, and it was clear and golden right through, and smelled of the lime trees in flower, and they had a spoonful for whoever it was meant for. Fetched at last." + (first ? " And as the first jar was opened, every skep in the walled garden hummed at once, low and warm, as if the bees were home." : "") + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            bool brought = false;
+            try { brought = BringHoney(p, map); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.BringHoney: " + e, 81237410); } catch { } }
+            Messages.Message(p.LabelShort + " took a jar of honey down off the bench by the skeps in the drowned apiary, its cloth cap still tied on with string, and read the label: " + Whose(i) + ", for " + ForWhat(i) + ". Put by for them and never fetched. " + p.LabelShort + " untied the string and opened it at last, and it was clear and golden right through, and smelled of the lime trees in flower, and they had a spoonful for whoever it was meant for. Fetched at last." + (brought ? " What was left in the jar, " + p.LabelShort + " is bringing up." : "") + (first ? " And as the first jar was opened, every skep in the walled garden hummed at once, low and warm, as if the bees were home." : "") + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- honey at the bar (round 1526)
+        static bool BringHoney(Pawn p, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HoneyDef);
+            if (def == null) return false;
+            Thing t = ThingMaker.MakeThing(def);
+            t.stackCount = HoneyTake;
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            return true;
+        }
+
+        // A drizzle of lime honey over the plate, from a jar kept in the bar's stock ring; one a plate.
+        public static float Drizzle(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HoneyDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                if (t.stackCount > 1) t.SplitOff(1).Destroy(DestroyMode.Vanish); else t.Destroy(DestroyMode.Vanish);
+                string whose = null;
+                PitLog log = PitLog.Get;
+                if (log != null && log.jarsOpened.Count > 0)
+                {
+                    whose = log.jarsOpened[Rand.Range(0, log.jarsOpened.Count)];
+                    if (whose == Whose(Jars.Length - 1)) whose = null;
+                }
+                why += ", with a drizzle of lime honey over it from the drowned apiary" + (whose != null ? ", out of the jar put by for " + whose : "") + ", which turned it sweet";
+                return HoneyStars;
+            }
+            return 0f;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
