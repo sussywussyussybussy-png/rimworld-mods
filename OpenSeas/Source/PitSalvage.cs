@@ -100,6 +100,9 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 64: the barber's pole, by day and by night
+            { "BarberPole",    new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } },
+            { "BarberPoleLit", new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } },
             // round 62: the places still thin on what they give
             // the wishing well: what was thrown in, and what it was built of
             { "CoinHeap",      new[] { Y("Silver", 15, 60) } },

@@ -272,4 +272,23 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 64: the barber's at night (art_nightlit4.py): the pole lit inside its glass and turning -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BarberPoleLit</defName>
+    <label>barber's pole, lit</label>
+    <description>The barber's pole at night, lit up inside its glass case, the red and white spiral turning upward for ever and never getting anywhere. The motor that turned it is still rusted solid. It turns anyway.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BarberPoleLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
