@@ -70,6 +70,17 @@ public static class WaterMain
             FeederTex t = tex[s.tex];
             bool wrap = s.tex == WaterBreakCore.TexWake || s.tex == WaterBreakCore.TexBand;
             float a = s.level / (float)WaterBreakCore.Steps;
+            if (s.quads)
+            {
+                // every 4 vertices one quad (the puffs), as the game draws them
+                for (int q = 0; q + 3 < s.n; q += 4)
+                {
+                    float[] c0 = P(s, q), c1 = P(s, q + 1), c2 = P(s, q + 2), c3 = P(s, q + 3);
+                    Tri(img, t, false, a, c0, c1, c2);
+                    Tri(img, t, false, a, c0, c2, c3);
+                }
+                continue;
+            }
             for (int q = 0; q + 3 < s.n; q += 2)
             {
                 float[] L0 = P(s, q), R0 = P(s, q + 1), L1 = P(s, q + 2), R1 = P(s, q + 3);

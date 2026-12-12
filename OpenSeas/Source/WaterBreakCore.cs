@@ -57,6 +57,10 @@ namespace OpenSeas
         public const int TexWake = 0, TexBand = 1, TexSpray = 2, TexFleck = 3, TexCount = 4;
         public const float FullSpeed = 2.4f;        // cells a second at which the water is as white as it gets
         const int MaxPuffs = 2500;
+        // Everything smaller, all round (the user, 11 Dec: "it should also be downscaled in size on all ends"): every puff
+        // and drop is SizeK its size, moves SpreadK as fast (so the foam stays near the hull and the wake stays narrow) and
+        // lasts LifeK as long (so the wake is shorter).
+        public const float SizeK = 0.68f, SpreadK = 0.5f, LifeK = 0.6f;
 
         class Cutter
         {
@@ -142,12 +146,14 @@ namespace OpenSeas
         {
             if (a < 0.5f / Steps) return;
             if (puffs.Count >= MaxPuffs) puffs.RemoveRange(0, puffs.Count - MaxPuffs + 1);
+            s0 *= SizeK; s1 *= SizeK; vx *= SpreadK; vz *= SpreadK; life *= LifeK;
             puffs.Add(new Puff { x = x, z = z, vx = vx, vz = vz, born = clock, life = life, s0 = s0, s1 = s1, a = a, rot = R(0f, 6.2832f), spin = R(-0.25f, 0.25f), tex = tex, layer = layer, y = y });
         }
 
         void AddDrop(float x, float z, float vx, float vz, float vh, float size)
         {
             if (drops.Count >= 600) return;
+            size *= SizeK; vx *= SpreadK; vz *= SpreadK; vh *= SpreadK;
             drops.Add(new Drop { x = x, z = z, h = 0.05f, vx = vx, vz = vz, vh = vh, born = clock, life = 3f, s0 = size * 0.45f, s1 = size, a = R(0.5f, 0.8f), rot = R(0f, 6.2832f) });
         }
 
