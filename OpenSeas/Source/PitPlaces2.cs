@@ -172,6 +172,8 @@ namespace OpenSeas
             foreach (IntVec3 c in sorting.EdgeCells) if (Chance(0.12f)) Put(p, Chance(0.3f) ? stand : heap, c.x, c.z);
             Anchor(p, new IntVec3(sorting.minX + 3, 0, sorting.maxZ - 4), Rot4.East);
             Put(p, F(PitToyshop.HorseDef), sorting.maxX - 3, sorting.minZ + 3);
+            // (round 83) the lost property office stands in its town: the street past its doors, the terraces whose umbrellas it keeps
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -351,6 +353,8 @@ namespace OpenSeas
             for (int x = linen.minX + 4; x <= linen.maxX - 4; x += 5) Most(p, F("WashingLine"), x, linen.minZ + 4, 0.85f);
             Put(p, F("UmbrellaStand"), cx + 3, south.minZ + 2); Put(p, F("PottedPalm"), cx - 4, south.minZ + 2); Put(p, F("PottedPalm"), cx + 5, south.minZ + 2);
             Put(p, F("Gasolier"), cx, south.CenterCell.z);
+            // (round 83) the nursery stands in its town: the street past its door, the terraces round about, every house with its own cradle
+            T_Around(p, new List<CellRect> { Span(night.minX, south.minZ, night.maxX, north.maxZ) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

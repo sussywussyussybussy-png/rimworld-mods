@@ -314,6 +314,8 @@ namespace OpenSeas
                     if (B_InEllipse(x, z, cx, cz, a + 4f, bb + 4f) || !Chance(0.85f)) continue;
                     Put(p, F("RinkTable"), x, z); Most(p, F("BentwoodChair"), x - 1, z, 0.8f); Most(p, F("BentwoodChair"), x + 1, z, 0.8f);
                 }
+            // (round 83) the rink stands in its town: the street past its doors, the terraces round about, the back lanes
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -382,6 +384,8 @@ namespace OpenSeas
             ThingDef cab = F("MedicineCabinet");
             for (int x = dispensary.minX + 6; x <= dispensary.maxX - 6; x += 6) Most(p, cab, x, dispensary.CenterCell.z - 2, 0.85f);
             for (int z = stock.minZ + 4; z <= stock.maxZ - 4; z += 5) Most(p, cab, stock.maxX - 1, z, 0.7f);
+            // (round 83) the chemist's stands in its town: the high street past its window of carboys, the terraces round about
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

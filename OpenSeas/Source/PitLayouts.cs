@@ -185,8 +185,15 @@ namespace OpenSeas
                 float ang = (side == 0 ? 0f : side == 1 ? 180f : side == 2 ? 90f : 270f) + Rand.Range(-30f, 30f);
                 Vector3 dir = Vector3Utility.FromAngleFlat(ang);
                 float len = Rand.Range(6f, 14f);
+                // (round 83) a spur stops at the first built thing it comes to: it ran on through a terrace house's
+                // front wall and split its parlour, and the room it cut off was shut
                 for (float u = 0f; u < len; u += 0.7f)
+                {
+                    bool built = false;
+                    Disc(at + dir * u, Mathf.Lerp(1.6f, 0.4f, u / len), delegate(IntVec3 c) { Building ed = c.GetEdifice(map); if (ed != null && ed.def != rock) built = true; });
+                    if (built) break;
                     Disc(at + dir * u, Mathf.Lerp(1.6f, 0.4f, u / len), delegate(IntVec3 c) { if (!guard.Contains(c)) Rock(c); });
+                }
             }
             CoastPockets(thick + 18f);
         }

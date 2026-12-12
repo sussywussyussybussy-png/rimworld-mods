@@ -464,6 +464,8 @@ namespace OpenSeas
             // the gasoliers over the two great aisles (round 35 of the perfect cesspit, lit at night)
             for (int x = b.minX + 8; x <= b.maxX - 8; x += 14) if (Mathf.Abs(x - cx) > 14) Most(p, F("Gasolier"), x, cz, 0.95f);
             for (int z = back + 8; z < backZ - 2; z += 14) if (Mathf.Abs(z - cz) > 14) Most(p, F("Gasolier"), cx, z, 0.95f);
+            // (round 83) the store stands in its town: the high street past its doors, the terraces round about, the back lanes
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
