@@ -115,10 +115,9 @@ namespace OpenSeas
                 for (int z = st.maxZ; z >= st.maxZ - 5; z--) p.Wall(new IntVec3(x, 0, z));
             for (int x = st.minX + 2; x <= st.maxX - 2; x += 6) { Most(p, hay, x, st.maxZ, 0.8f); Most(p, trough, x + 1, st.maxZ, 0.6f); }
 
-            // ---- the street
-            for (int z = b.minZ - 12; z < b.minZ; z++)
-                for (int x = b.minX - 6; x <= b.maxX + 6; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
-            for (int x = b.minX - 2; x <= b.maxX + 2; x += 14) Most(p, lamp, x, b.minZ - 11, 0.9f);
+            // ---- the street (round 71): the brewery stands in its town, the high street past the tap's door, the terraces
+            // round about whose pubs it sent its drays to
+            T_Around(p, new List<CellRect> { b });
 
             ClearDoors(p);
             p.Rim(4f);

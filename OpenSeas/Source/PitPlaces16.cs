@@ -156,13 +156,14 @@ namespace OpenSeas
             for (int z = fBot + 8; z <= Mathf.Min(sb, fBot + 8 + G(10)); z += 2) { Put(p, z % 4 == 0 ? cloaks : rail, mx + fw - 2, z); Put(p, counter, mx + fw - 4, z); }
 
             // ---- the street outside, the lamps, the queue's rope posts
-            int street0 = fBot - G(10);
-            Fill(p, Span(mx - fw - G(20), street0, mx + fw + G(20), fBot - 1), tile);
-            for (int x = mx - fw - G(16); x <= mx + fw + G(16); x += 12) { Most(p, lamp, x, street0 + 1, 0.9f); Most(p, lamp, x + 6, fBot - 2, 0.8f); }
-            for (int x = mx - 10; x <= mx - 5; x++) Put(p, rope, x, fBot - 4);
-            for (int x = mx + 5; x <= mx + 10; x++) Put(p, rope, x, fBot - 4);
             // and the alley behind, by the stage door
-            Fill(p, Span(mx + wing + 2, stageBack - 4, mx + wing + G(14), backRow + 4), dark);
+            CellRect alley = Span(mx + wing + 2, stageBack - 4, mx + wing + G(14), backRow + 4);
+            Fill(p, alley, dark);
+            // (round 71) the theatre stands in its town: the high street past the foyer doors, the terraces round about, the
+            // back lanes; the queue's rope posts on the pavement
+            T_Around(p, new List<CellRect> { house, Span(mx - wing - 1, sz - 1, mx + wing + 1, backRow), foyer, alley });
+            for (int x = mx - 10; x <= mx - 5; x++) Put(p, rope, x, fBot - 2);
+            for (int x = mx + 5; x <= mx + 10; x++) Put(p, rope, x, fBot - 2);
 
             ClearDoors(p);
             p.Rim(4f);
