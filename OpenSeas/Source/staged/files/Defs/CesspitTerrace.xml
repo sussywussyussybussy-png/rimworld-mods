@@ -292,4 +292,22 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GiltWindowLit</defName>
+    <label>office window, lit</label>
+    <description>An office window lit late at night, a lamp burning somewhere inside, the gilt letters black against the glow and the frosted glass bright. A clerk is working late on a column that will not add up. Taken apart: the frame, a scraping of gold leaf, the curtain.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GiltWindowLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

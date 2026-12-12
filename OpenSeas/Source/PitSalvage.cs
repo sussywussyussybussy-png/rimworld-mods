@@ -112,6 +112,7 @@ namespace OpenSeas
             { "PlaybillHoarding", new[] { Y("WoodLog", 4, 8) } },                         // round 138: the boards
             { "PlaybillHoardingLit", new[] { Y("WoodLog", 4, 8), Y("Steel", 1, 2) } },          // round 144: its night twin, and the lamp
             { "GiltWindow",     new[] { Y("WoodLog", 1, 3), Y("Gold", 0, 1), Y("Cloth", 0, 2) } },   // round 140: the frame, the leaf, the curtain
+            { "GiltWindowLit",     new[] { Y("WoodLog", 1, 3), Y("Gold", 0, 1), Y("Cloth", 0, 2) } },   // round 148: its night twin
             // round 125: pieces that gave nothing though there is something in them
             { "Reeds",          new[] { Y("Hay", 2, 5) } },                                  // dry reeds and bulrushes
             { "BarberTill",     new[] { Y("Silver", 1, 6), Y("Steel", 1, 2) } },             // the change in the drawer
