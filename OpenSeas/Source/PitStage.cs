@@ -67,6 +67,12 @@
 //    it no longer counts at the bow or calls for an encore. A stage's inspect line shows the house by day (how many,
 //    whether that is enough for an ovation, the prompt mockingbird in its box), who is on the boards and which scene of
 //    Looks they are at (or their curtain call), the ghost light at night, and the programmes collected. ErrorOnce 81237272.
+//  - THE FOOTLIGHTS (round 1594, Footlights). The footlight fireflies had nothing of their own on the layer. At night a
+//    diver on the stage calls them in out of the dark (up to FootCall within FootFrom walk over and settle along its
+//    front); with FootNeed or more there for FootLooks looks, their lanterns come up one after another and the diver,
+//    lit from below, gives a soliloquy to the black house: "in the footlights" (OS_PitThought_Footlights, +3), Artistic
+//    and a little recreation, once a dive (PitMapMemory.footlit). The stage's night inspect line counts the fireflies.
+//    ErrorOnce 81237745.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -140,6 +146,8 @@ namespace OpenSeas
                         mem.toldGhostLight = true;
                         Messages.Message(p.LabelShort + " is standing on the drowned theatre's stage in the dark. There is one light on it, as there always is in a theatre at night, so that nobody falls into the pit, and so that the ghosts can see to perform. Nobody comes to watch at night. Except the understudy, who wants this part.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                     }
+                    try { Footlights(p, stage, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the footlight fireflies: " + e, 81237745); }
                     continue;
                 }
                 if (mem.bowed.Contains(p.thingIDNumber))
@@ -976,6 +984,80 @@ namespace OpenSeas
             return 0.15f;
         }
 
+        // ---------------------------------------------------------------- the footlights (round 1594)
+        // At night a diver on the stage calls the footlight fireflies in out of the dark (up to FootCall of them within
+        // FootFrom come and settle along its front). With FootNeed or more within FootReach of the stage for FootLooks
+        // looks, their lanterns come up one after another and the diver, lit from below, gives a soliloquy to the dark
+        // house: OS_PitThought_Footlights (+3), Artistic and a little recreation. Once a dive (PitMapMemory.footlit).
+        public const string FireflyDef = "Fish_Pit_FootlightSnail";
+        public const int FootNeed = 2, FootLooks = 3, FootCall = 4;
+        public const float FootReach = 3.5f, FootFrom = 30f, FootArtistic = 1500f, FootJoy = 0.2f;
+        static readonly string[] Soliloquies =
+        {
+            "the one about the sea, and what it keeps",
+            "the one where the king forgives everybody, too late",
+            "the one about a lighthouse keeper who forgot what the light was for",
+            "the one that is mostly a list of people who are not coming back",
+            "the one that ends, \"and so to bed\"",
+            "the one about a drowned town, and the bells that still ring in it on Sundays",
+        };
+
+        public static List<FishPawn> Fireflies(Map map, IntVec3 at, float r)
+        {
+            var near = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != FireflyDef || Hunting(f)) continue;
+                if (f.Position.InHorDistOf(at, r)) near.Add(f);
+            }
+            return near;
+        }
+
+        static void Footlights(Pawn p, Thing stage, Map map, PitMapMemory mem)
+        {
+            int id = p.thingIDNumber;
+            if (p.Downed || mem.footlit.Contains(id)) return;
+            List<FishPawn> lit = Fireflies(map, stage.Position, FootReach);
+            if (lit.Count < FootNeed)
+            {
+                mem.footLooks.Remove(id);
+                int called = 0;
+                foreach (FishPawn f in Fireflies(map, stage.Position, FootFrom))
+                {
+                    if (called >= FootCall) break;
+                    if (f.Position.InHorDistOf(stage.Position, FootReach)) continue;
+                    if (f.CurJob != null && f.CurJob.def == JobDefOf.Goto && f.CurJob.targetA.Cell.InHorDistOf(stage.Position, FootReach)) { called++; continue; }
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomReachableNearbyCell(stage.Position, map, 2.5f, TraverseParms.For(f), c => c.Standable(map) && c.GetFirstPawn(map) == null, null, out to)) continue;
+                    Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    job.locomotionUrgency = LocomotionUrgency.Walk;
+                    f.jobs.StartJob(job, JobCondition.InterruptForced);
+                    MoteMaker.ThrowText(f.DrawPos, map, "*flicker*", 2f);
+                    called++;
+                }
+                return;
+            }
+            int n;
+            mem.footLooks.TryGetValue(id, out n);
+            mem.footLooks[id] = ++n;
+            for (int i = 0; i < lit.Count; i++) if (i < n * 2) MoteMaker.ThrowText(lit[i].DrawPos, map, "*glow*", 2f);
+            if (n < FootLooks) return;
+            mem.footLooks.Remove(id);
+            mem.footlit.Add(id);
+            PitThoughts.Give(p, "OS_PitThought_Footlights");
+            if (p.skills != null) p.skills.Learn(SkillDefOf.Artistic, FootArtistic, true);
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(FootJoy, JoyKindDefOf.Meditative);
+            MoteMaker.ThrowText(p.DrawPos, map, "*a soliloquy*", 4f);
+            bool fennec = false;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == GhostLightDef && f.Position.InHorDistOf(stage.Position, 6f)) { fennec = true; break; }
+            }
+            Messages.Message("The footlight fireflies have come in out of the dark and settled along the front of the drowned stage, " + lit.Count + " of them, and one after another their lanterns came up amber, the whole line, the way footlights come up before a play. " + p.LabelShort + " stood in the light of them, lit from below, the house beyond gone quite black, and gave a soliloquy to nobody: " + Soliloquies[Rand.Range(0, Soliloquies.Length)] + ", the long kind that a play stops for." + (fennec ? " Out by the ghost light two eyes shone, and did not blink until it was over." : "") + " Nobody clapped. It did not matter.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public const string GhostLightDef = "Fish_Pit_GhostLightJelly";
         static readonly string[] Parts = { "a crown of paper", "a ruff", "a sailor's cap", "a wig of seaweed", "a cloak of red velvet", "a fool's motley", "a long white gown" };
 
@@ -1224,7 +1306,11 @@ namespace OpenSeas
                 PitMapMemory mem = PitMapMemory.Of(map);
                 if (mem == null) return null;
                 var lines = new List<string>();
-                if (PitBiomes.NightNow()) lines.Add("Night: the ghost light is on, and nobody comes to watch.");
+                if (PitBiomes.NightNow())
+                {
+                    int flies = PitStage.Fireflies(map, parent.Position, PitStage.FootReach).Count;      // round 1594
+                    lines.Add("Night: the ghost light is on, and nobody comes to watch." + (flies == 0 ? "" : " Footlight fireflies along the front: " + flies + (flies >= PitStage.FootNeed ? ", enough to light a soliloquy" : "")));
+                }
                 else
                 {
                     List<FishPawn> house = PitStage.InTheHouse(map, parent.Position);

@@ -60,6 +60,8 @@ namespace OpenSeas
         public int intervalDay = -1;                                       // the interval at noon (round 656)
         public List<int> iced = new List<int>();
         public List<int> ghosted = new List<int>();                       // divers who saw the ghosts at night (round 659)
+        public List<int> footlit = new List<int>();                       // round 1594: divers lit from below by the footlight fireflies this dive
+        public Dictionary<int, int> footLooks = new Dictionary<int, int>(); // round 1594: diver -> looks in the footlights so far
         public bool toldGhosts;                          // divers who have performed this dive
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
         public int wound, strikes, cuckooHour = -1, unwound, unwinds;                        // the drowned clockworks (round 660)
@@ -781,6 +783,10 @@ namespace OpenSeas
             if (iced == null) iced = new List<int>();
             Scribe_Collections.Look(ref ghosted, "osGhosted", LookMode.Value);
             if (ghosted == null) ghosted = new List<int>();
+            Scribe_Collections.Look(ref footlit, "osFootlit", LookMode.Value);
+            if (footlit == null) footlit = new List<int>();
+            Scribe_Collections.Look(ref footLooks, "osFootLooks", LookMode.Value, LookMode.Value);
+            if (footLooks == null) footLooks = new Dictionary<int, int>();
             Scribe_Values.Look(ref toldGhosts, "osToldGhosts", false);
             if (bowed == null) bowed = new List<int>();
             Scribe_Collections.Look(ref ovation, "osOvation", LookMode.Value);

@@ -18,4 +18,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The footlights (round 1594, PitStage.Footlights): a soliloquy at night on the drowned stage, lit from below by the footlight fireflies. -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Footlights</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the footlights</label>
+        <description>I stood on a drowned stage at night with a row of fireflies lighting me from below, and said the whole long speech to a house I couldn't see. Nobody clapped. I think it was the best I have ever done anything.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
