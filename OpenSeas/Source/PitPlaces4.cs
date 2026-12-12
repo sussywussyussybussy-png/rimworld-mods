@@ -172,8 +172,31 @@ namespace OpenSeas
                 {
                     IntVec3 t = g + (side == 0 ? IntVec3.North : side == 1 ? IntVec3.South : side == 2 ? IntVec3.East : IntVec3.West) * 2 + (side < 2 ? IntVec3.East * 2 : IntVec3.North * 2);
                     Put(p, trough, t.x, t.z);
-                    IntVec3 s = inner.RandomCell;
-                    if (R3_Ok(p, m, s)) Put(p, tree, s.x, s.z);
+                    // (round 123) now and then the pasture's pond, long dry: a hollow of dark silt, reeds round its edge, a
+                    // willow leaning out over it from the bank
+                    float pr = Mathf.Min(inner.Width, inner.Height) / 4.5f;
+                    if (pr >= 2.5f && Chance(0.45f))
+                    {
+                        pr = Mathf.Min(pr, 6f);
+                        Vector3 pc = new Vector3(inner.CenterCell.x + Rand.Range(-inner.Width / 6, inner.Width / 6) + 0.5f, 0f,
+                                                 inner.CenterCell.z + Rand.Range(-inner.Height / 6, inner.Height / 6) + 0.5f);
+                        float sq = Rand.Range(0.7f, 1f);
+                        foreach (IntVec3 c in GenRadial.RadialCellsAround(pc.ToIntVec3(), pr + 1.6f, true))
+                        {
+                            if (!c.InBounds(p.map) || !R3_Ok(p, m, c)) continue;
+                            float dx = (c.x + 0.5f - pc.x), dz = (c.z + 0.5f - pc.z) / sq;
+                            float e = Mathf.Sqrt(dx * dx + dz * dz);
+                            if (e < pr) p.Floor(c, p.lo);
+                            else if (e < pr + 1.5f && Chance(0.4f)) Put(p, F("Reeds"), c.x, c.z);
+                        }
+                        IntVec3 wl = (pc + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (pr + 2.5f)).ToIntVec3();
+                        if (R3_Ok(p, m, wl)) Put(p, F("WillowTree"), wl.x, wl.z);
+                    }
+                    else
+                    {
+                        IntVec3 s = inner.RandomCell;
+                        if (R3_Ok(p, m, s)) Put(p, tree, s.x, s.z);
+                    }
                 }
             }
         }
