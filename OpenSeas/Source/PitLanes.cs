@@ -52,6 +52,10 @@
 //    are awake in its room, they play a game of skittles, PlayJoy recreation each, and OS_PitThought_Skittles (+2), or +3
 //    for whoever beats the house record, which it keeps. From then on nothing hunts in the bowling alley
 //    (PitLanes.Closed, in PitHunt). PitLog.lanesClosed. ErrorOnce 81224255.
+//  - Also (round 1517): The last game of the night the water came, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.gamesFinished at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -109,6 +113,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Games[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Needed(int i) { string s = Games[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last game (the last of Games) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Games.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.gamesFinished.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -116,7 +130,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.lanesClosed && fin.gamesFinished.Count >= Games.Length) { LastGame(map, fin); return; }
+            if (fin != null && !fin.lanesClosed && Known(fin) >= Ordinary) { LastGame(map, fin); return; }
             if (!mem.perfectSeen) PerfectGame(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LaneDef);
             if (def == null) return;
@@ -149,8 +163,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Games.Length; i++) if (log == null || !log.gamesFinished.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Games.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.gamesFinished.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Bowl(Pawn p, Thing lane, Map map)
@@ -162,7 +176,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FrameJoy;
             PitThoughts.Give(p, "OS_PitThought_LastFrame");
             MoteMaker.ThrowText(lane.DrawPos, map, "*CRASH*", 5f);
-            Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + Known(log) + " of " + Ordinary + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the last game (round 979)
@@ -173,6 +187,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.lanesClosed = true;
+            if (!log.gamesFinished.Contains(Whose(Games.Length - 1))) log.gamesFinished.Add(Whose(Games.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -228,7 +243,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LastFrame");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a perfect game*", 6f);
-                Messages.Message("The perfect-game uintatherium went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The perfect-game uintatherium went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

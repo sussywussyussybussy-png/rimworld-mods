@@ -63,6 +63,10 @@
 //    (Building_PitHomeLittleSkep: every morning at TellHour, ten o'clock, it hums, and whoever is awake in its room
 //    tells it the news and has OS_PitThought_LittleSkep, +3 for the apiary's crew and +2 for the rest). Then the
 //    apiary is closed (PitLog.apiaryClosed; Closed, a hush in PitHunt). ErrorOnce 81224357.
+//  - Also (round 1517): The jar on the extractor, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.jarsOpened at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -117,6 +121,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Jars[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Jars[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The jar on the extractor (the last of Jars) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Jars.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.jarsOpened.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -124,7 +138,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.apiaryClosed && fin.jarsOpened.Count >= Jars.Length) { LastJar(map, fin); return; }
+            if (fin != null && !fin.apiaryClosed && Known(fin) >= Ordinary) { LastJar(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Comb(map, mem); }
@@ -336,7 +350,7 @@ namespace OpenSeas
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             Thing at = Near(skeps, tellers[0].Position, TellReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*telling the bees*", 5f);
-            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- stung all over (round 1096, the queen honey buzzard's danger)
@@ -426,7 +440,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*back to the hive*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the whole hive, humming*", 6f);
-                Messages.Message("The hive mammoth came over the wall of the drowned apiary, vast and woolly and straw-gold and banded like a skep, and as it stood under the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The hive mammoth came over the wall of the drowned apiary, vast and woolly and straw-gold and banded like a skep, and as it stood under the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -439,6 +453,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.apiaryClosed = true;
+            if (!log.jarsOpened.Contains(Whose(Jars.Length - 1))) log.jarsOpened.Add(Whose(Jars.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -480,8 +495,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Jars.Length; i++) if (log == null || !log.jarsOpened.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Jars.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.jarsOpened.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Open(Pawn p, Thing skep, Map map)
@@ -494,7 +509,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += OpenJoy;
             PitThoughts.Give(p, "OS_PitThought_JarOpened");
             MoteMaker.ThrowText(skep.DrawPos, map, "*lime flowers*", 5f);
-            Messages.Message(p.LabelShort + " took a jar of honey down off the bench by the skeps in the drowned apiary, its cloth cap still tied on with string, and read the label: " + Whose(i) + ", for " + ForWhat(i) + ". Put by for them and never fetched. " + p.LabelShort + " untied the string and opened it at last, and it was clear and golden right through, and smelled of the lime trees in flower, and they had a spoonful for whoever it was meant for. Fetched at last." + (first ? " And as the first jar was opened, every skep in the walled garden hummed at once, low and warm, as if the bees were home." : "") + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " took a jar of honey down off the bench by the skeps in the drowned apiary, its cloth cap still tied on with string, and read the label: " + Whose(i) + ", for " + ForWhat(i) + ". Put by for them and never fetched. " + p.LabelShort + " untied the string and opened it at last, and it was clear and golden right through, and smelled of the lime trees in flower, and they had a spoonful for whoever it was meant for. Fetched at last." + (first ? " And as the first jar was opened, every skep in the walled garden hummed at once, low and warm, as if the bees were home." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " jars.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

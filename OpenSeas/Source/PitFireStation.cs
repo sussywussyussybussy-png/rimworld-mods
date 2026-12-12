@@ -53,6 +53,10 @@
 //    and whenever there is a fire in the home area it rings by itself, the alarm, no more often than every AlarmGap
 //    ticks. From then on nothing hunts in the fire station (PitFireStation.Closed, in PitHunt).
 //    PitLog.fireStationClosed. ErrorOnce 81224241.
+//  - Also (round 1517): The last call-out, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.rescuesThanked at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -108,6 +112,16 @@ namespace OpenSeas
         public static string Who(int i) { string s = Rescues[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string How(int i) { string s = Rescues[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last call-out (the last of Rescues) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Rescues.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.rescuesThanked.Contains(Who(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -115,7 +129,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.fireStationClosed && fin.rescuesThanked.Count >= Rescues.Length) { LastRescue(map, fin); return; }
+            if (fin != null && !fin.fireStationClosed && Known(fin) >= Ordinary) { LastRescue(map, fin); return; }
             if (!mem.engineWhaleSeen) EngineWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(EngineDef);
             if (def == null) return;
@@ -148,8 +162,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Rescues.Length; i++) if (log == null || !log.rescuesThanked.Contains(Who(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Rescues.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.rescuesThanked.Contains(Who(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Thank(Pawn p, Thing engine, Map map)
@@ -161,7 +175,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ThankJoy;
             PitThoughts.Give(p, "OS_PitThought_Thanked");
             MoteMaker.ThrowText(engine.DrawPos, map, "*thank you*", 5f);
-            Messages.Message(p.LabelShort + " found the day book of the drowned fire station open on the running board of an engine, and read an entry in it, in a hurried hand: " + Who(i) + ", " + How(i) + ". Nobody ever thanked them for it. " + p.LabelShort + " said thank you, out loud, to the empty station." + (isNew ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found the day book of the drowned fire station open on the running board of an engine, and read an entry in it, in a hurried hand: " + Who(i) + ", " + How(i) + ". Nobody ever thanked them for it. " + p.LabelShort + " said thank you, out loud, to the empty station." + (isNew ? " (" + Known(log) + " of " + Ordinary + " rescues.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- down the pole (round 951)
@@ -367,6 +381,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.fireStationClosed = true;
+            if (!log.rescuesThanked.Contains(Who(Rescues.Length - 1))) log.rescuesThanked.Add(Who(Rescues.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -423,7 +438,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Thanked");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the engine stegosaurus*", 6f);
-                Messages.Message("The engine stegosaurus went out through the drowned fire station as an engine goes out to a call, red and brass, its plates up like an engine's ladder and a bell going somewhere among them, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The engine stegosaurus went out through the drowned fire station as an engine goes out to a call, red and brass, its plates up like an engine's ladder and a bell going somewhere among them, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

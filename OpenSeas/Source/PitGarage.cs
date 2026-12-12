@@ -55,6 +55,10 @@
 //    lights come on, and every awake colonist in its room has OS_PitThought_Forecourt, +3 for those who passed the
 //    annual test, PitLog.testsPassed, and +2 for the rest). Then the garage is closed (PitLog.garageClosed; Closed, a
 //    hush in PitHunt). ErrorOnce 81224283.
+//  - Also (round 1517): The car brought in on the night the water came, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.jobsDone at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -110,6 +114,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Jobs[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Needed(int i) { string s = Jobs[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The car brought in on the night the water came (the last of Jobs) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Jobs.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.jobsDone.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -117,7 +131,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.garageClosed && fin.jobsDone.Count >= Jobs.Length) { LastJob(map, fin); return; }
+            if (fin != null && !fin.garageClosed && Known(fin) >= Ordinary) { LastJob(map, fin); return; }
             OilTrail(map, mem);
             Tighten(map, mem);
             if (!mem.floatedUp) FloatUp(map, mem);
@@ -153,6 +167,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.garageClosed = true;
+            if (!log.jobsDone.Contains(Whose(Jobs.Length - 1))) log.jobsDone.Add(Whose(Jobs.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -246,7 +261,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*left behind*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*parp parp*", 6f);
-                Messages.Message("The charabanc paraceratherium pulled up on the forecourt of the drowned motor garage, long and slow and tall and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : "") + (left > 0 ? " And the tow-truck leopard, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The charabanc paraceratherium pulled up on the forecourt of the drowned motor garage, long and slow and tall and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " jobs.)" : "") + (left > 0 ? " And the tow-truck leopard, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -458,8 +473,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Jobs.Length; i++) if (log == null || !log.jobsDone.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Jobs.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.jobsDone.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void DoJob(Pawn p, Thing pump, Map map)
@@ -472,7 +487,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += JobJoy;
             PitThoughts.Give(p, "OS_PitThought_JobDone");
             MoteMaker.ThrowText(pump.DrawPos, map, "*clank, clank*", 5f);
-            Messages.Message(p.LabelShort + " found a job card, soft as cloth, in the little brass holder on a petrol pump on the forecourt of the drowned motor garage, for a car booked in and never collected: " + Whose(i) + ", which needed " + Needed(i) + ". " + p.LabelShort + " found the tools still laid out on the bench, and did the job at last, and signed the card, and hung it back up: DONE." + (first ? " And out in the workshop, the car up on the ramp, that nobody had touched since the night the water came, started at the first turn and sounded its horn once, as if to say thank you." : "") + (isNew ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found a job card, soft as cloth, in the little brass holder on a petrol pump on the forecourt of the drowned motor garage, for a car booked in and never collected: " + Whose(i) + ", which needed " + Needed(i) + ". " + p.LabelShort + " found the tools still laid out on the bench, and did the job at last, and signed the card, and hung it back up: DONE." + (first ? " And out in the workshop, the car up on the ramp, that nobody had touched since the night the water came, started at the first turn and sounded its horn once, as if to say thank you." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

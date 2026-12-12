@@ -57,6 +57,10 @@
 //    them, minified, as OS_PitHomeCheeseDome (Building_PitHomeCheeseDome: every day at LunchHour, whoever is awake in
 //    its room lifts the dome and cuts a sliver and has OS_PitThought_CheeseDome, +3 for the dairy's crew and +2 for the
 //    rest). Then the dairy is closed (PitLog.dairyClosed; Closed, a hush in PitHunt). ErrorOnce 81224337.
+//  - Also (round 1517): The cheese in the press, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.cheesesUnwrapped at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -109,6 +113,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Cheeses[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Cheeses[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The cheese in the press (the last of Cheeses) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Cheeses.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.cheesesUnwrapped.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -116,7 +130,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.dairyClosed && fin.cheesesUnwrapped.Count >= Cheeses.Length) { LastCheese(map, fin); return; }
+            if (fin != null && !fin.dairyClosed && Known(fin) >= Ordinary) { LastCheese(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Churn(map, mem); }
@@ -333,6 +347,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.dairyClosed = true;
+            if (!log.cheesesUnwrapped.Contains(Whose(Cheeses.Length - 1))) log.cheesesUnwrapped.Add(Whose(Cheeses.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -400,7 +415,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*stands with the herd*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the herd comes in*", 6f);
-                Messages.Message("The herd aurochs came slowly up to the door of the drowned dairy, vast and creamy-white and patched black like the best cow in the herd, its great horns curving forward, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The herd aurochs came slowly up to the door of the drowned dairy, vast and creamy-white and patched black like the best cow in the herd, its great horns curving forward, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -439,7 +454,7 @@ namespace OpenSeas
             }
             Thing at = Near(presses, hands[0].Position, MilkingReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the milking hour*", 5f);
-            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
@@ -448,8 +463,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Cheeses.Length; i++) if (log == null || !log.cheesesUnwrapped.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Cheeses.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.cheesesUnwrapped.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Unwrap(Pawn p, Thing press, Map map)
@@ -462,7 +477,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += UnwrapJoy;
             PitThoughts.Give(p, "OS_PitThought_Unwrapped");
             MoteMaker.ThrowText(press.DrawPos, map, "*ripe to the rind*", 5f);
-            Messages.Message(p.LabelShort + " took a cheese down off the slate shelf by the press in the drowned dairy, wrapped in its cloth, and read the paper label: " + Whose(i) + ", for " + ForWhat(i) + ". Made for them and never fetched. " + p.LabelShort + " unwrapped it, and it was perfect, ripe right through to the rind, the best the dairy ever made, and they cut a sliver off for whoever it was meant for, and ate it. Fetched at last." + (first ? " And as the first cheese was unwrapped, every pan of milk on the cool slate shelves turned to cream at once, thick and yellow, as if it had stood the night." : "") + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " took a cheese down off the slate shelf by the press in the drowned dairy, wrapped in its cloth, and read the paper label: " + Whose(i) + ", for " + ForWhat(i) + ". Made for them and never fetched. " + p.LabelShort + " unwrapped it, and it was perfect, ripe right through to the rind, the best the dairy ever made, and they cut a sliver off for whoever it was meant for, and ate it. Fetched at last." + (first ? " And as the first cheese was unwrapped, every pan of milk on the cool slate shelves turned to cream at once, thick and yellow, as if it had stood the night." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " cheeses.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

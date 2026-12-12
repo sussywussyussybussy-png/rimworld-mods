@@ -58,6 +58,10 @@
 //    as OS_PitHomeHandprintJug (Building_PitHomeHandprintJug: every morning at WarmHour it is warm as if fresh from the
 //    kiln, and every awake colonist in its room has OS_PitThought_WarmJug, +3 for those whose handprint is on it and +2
 //    for the rest). Then the pottery is closed (PitLog.potteryClosed; Closed, a hush in PitHunt). ErrorOnce 81224308.
+//  - Also (round 1517): The last pot, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.potsFired at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -110,6 +114,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Pots[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Pots[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last pot (the last of Pots) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Pots.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.potsFired.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -117,7 +131,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.potteryClosed && fin.potsFired.Count >= Pots.Length) { LastFiring(map, fin); return; }
+            if (fin != null && !fin.potteryClosed && Known(fin) >= Ordinary) { LastFiring(map, fin); return; }
             if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
             Cake(map, mem);
             Centre(map, mem);
@@ -152,6 +166,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.potteryClosed = true;
+            if (!log.potsFired.Contains(Whose(Pots.Length - 1))) log.potsFired.Add(Whose(Pots.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -219,7 +234,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*cools*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a kiln at full fire*", 6f);
-                Messages.Message("The bottle-kiln gigantopithecus came through the drowned pottery, vast and brick-red and round-shouldered as a kiln, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (cooled > 0 ? " And the kiln clouded leopard cooled, grey as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The bottle-kiln gigantopithecus came through the drowned pottery, vast and brick-red and round-shouldered as a kiln, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " pots.)" : "") + (cooled > 0 ? " And the kiln clouded leopard cooled, grey as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -253,7 +268,7 @@ namespace OpenSeas
             }
             Thing at = Near(kilns, guests[0].Position, FiringReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the kiln is lit*", 5f);
-            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (lay > 0 ? " And the kiln clouded leopard came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " pots.)" : "") + (lay > 0 ? " And the kiln clouded leopard came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the kiln's breath (round 1046)
@@ -420,8 +435,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Pots.Length; i++) if (log == null || !log.potsFired.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Pots.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.potsFired.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Fire(Pawn p, Thing kiln, Map map)
@@ -434,7 +449,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FireJoy;
             PitThoughts.Give(p, "OS_PitThought_Fired");
             MoteMaker.ThrowText(kiln.DrawPos, map, "*the kiln glows*", 5f);
-            Messages.Message(p.LabelShort + " took a pot down from the shelves of the drowned pottery, made to order and never fired, and turned it over to read the name scratched into its foot: " + Whose(i) + ", " + ForWhat(i) + ". " + p.LabelShort + " set it in the bottle kiln and shut the door on it, and the kiln glowed for them, red and then orange and then white, without a stick of fuel, and when it cooled the pot rang like a bell when they tapped it. Fired at last." + (first ? " And out of the top of the cold kiln, once, came a ring of smoke, as if somebody had lit it after all." : "") + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " took a pot down from the shelves of the drowned pottery, made to order and never fired, and turned it over to read the name scratched into its foot: " + Whose(i) + ", " + ForWhat(i) + ". " + p.LabelShort + " set it in the bottle kiln and shut the door on it, and the kiln glowed for them, red and then orange and then white, without a stick of fuel, and when it cooled the pot rang like a bell when they tapped it. Fired at last." + (first ? " And out of the top of the cold kiln, once, came a ring of smoke, as if somebody had lit it after all." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " pots.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

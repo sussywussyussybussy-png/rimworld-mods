@@ -53,6 +53,10 @@
 //    its room gets OS_PitThought_LockedUp (+2); and every GiftDays days somebody, nobody, comes back for something, and
 //    leaves the money on the hook: GiftMin to GiftMax silver beside it. From then on nothing hunts in the pawnshop
 //    (PitPawnshop.Closed, in PitHunt). PitLog.pawnshopClosed. ErrorOnce 81224248.
+//  - Also (round 1517): The broker's own keys, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.pledgesRedeemed at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -129,6 +133,16 @@ namespace OpenSeas
         public static string What(int i) { string s = Pledges[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Why(int i) { string s = Pledges[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The broker's own keys (the last of Pledges) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Pledges.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.pledgesRedeemed.Contains(What(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -136,7 +150,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.pawnshopClosed && fin.pledgesRedeemed.Count >= Pledges.Length) { LastPledge(map, fin); return; }
+            if (fin != null && !fin.pawnshopClosed && Known(fin) >= Ordinary) { LastPledge(map, fin); return; }
             if (!mem.pledgeWhaleSeen) PledgeWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
@@ -169,8 +183,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Pledges.Length; i++) if (log == null || !log.pledgesRedeemed.Contains(What(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Pledges.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.pledgesRedeemed.Contains(What(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Redeem(Pawn p, Thing counter, Map map)
@@ -184,7 +198,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += RedeemJoy;
             PitThoughts.Give(p, "OS_PitThought_Redeemed");
             MoteMaker.ThrowText(counter.DrawPos, map, "*redeemed*", 5f);
-            Messages.Message(p.LabelShort + " stood at the counter of the drowned pawnshop and found a pledge in the broker's ledger that was never redeemed: " + What(i) + ", " + Why(i) + ". " + p.LabelShort + " took it down from the shelf and held it a while, and wrote REDEEMED across the ticket, and put it back for whoever pawned it, in case they come." + (isNew ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood at the counter of the drowned pawnshop and found a pledge in the broker's ledger that was never redeemed: " + What(i) + ", " + Why(i) + ". " + p.LabelShort + " took it down from the shelf and held it a while, and wrote REDEEMED across the ticket, and put it back for whoever pawned it, in case they come." + (isNew ? " (" + Known(log) + " of " + Ordinary + " pledges.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the grille (round 961)
@@ -246,6 +260,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.pawnshopClosed = true;
+            if (!log.pledgesRedeemed.Contains(What(Pledges.Length - 1))) log.pledgesRedeemed.Add(What(Pledges.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -302,7 +317,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Redeemed");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the pledge brachiosaurus*", 6f);
-                Messages.Message("The pledge brachiosaurus went slowly along the shelves of the drowned pawnshop as if it were counting them, its small head going along the top shelves, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The pledge brachiosaurus went slowly along the shelves of the drowned pawnshop as if it were counting them, its small head going along the top shelves, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

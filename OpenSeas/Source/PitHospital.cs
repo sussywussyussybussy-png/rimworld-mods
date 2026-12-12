@@ -60,6 +60,10 @@
 //    in its room is looked in on (OS_PitThought_LookedInOn, +2), and anyone hurt among them sleeps a little better
 //    (LampRest). From then on nothing hunts in the hospital (PitHospital.Closed, in PitHunt). PitLog.hospitalClosed.
 //    ErrorOnce 81224263.
+//  - Also (round 1517): The last patient admitted, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.patientsDischarged at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -126,6 +130,16 @@ namespace OpenSeas
         public static string Who(int i) { string s = Patients[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string InFor(int i) { string s = Patients[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last patient (the last of Patients) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Patients.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.patientsDischarged.Contains(Who(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -133,7 +147,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.hospitalClosed && fin.patientsDischarged.Count >= Patients.Length) { LastPatient(map, fin); return; }
+            if (fin != null && !fin.hospitalClosed && Known(fin) >= Ordinary) { LastPatient(map, fin); return; }
             if (!mem.linenSeen) LinenWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return;
@@ -167,8 +181,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Patients.Length; i++) if (log == null || !log.patientsDischarged.Contains(Who(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Patients.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.patientsDischarged.Contains(Who(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Discharge(Pawn p, Thing bed, Map map)
@@ -180,7 +194,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += DischargeJoy;
             PitThoughts.Give(p, "OS_PitThought_Discharged");
             MoteMaker.ThrowText(bed.DrawPos, map, "*DISCHARGED, WELL*", 5f);
-            Messages.Message(p.LabelShort + " sat a while by a bed in the drowned cottage hospital and read the chart at its foot: " + Who(i) + ", in for " + InFor(i) + ", and a line of temperatures coming down, and down, that stopped on the night the water came. Under it, where the doctor never got to, " + p.LabelShort + " wrote DISCHARGED, WELL, and the sheets went flat, as a bed does when somebody gets up out of it to go home." + (isNew ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " sat a while by a bed in the drowned cottage hospital and read the chart at its foot: " + Who(i) + ", in for " + InFor(i) + ", and a line of temperatures coming down, and down, that stopped on the night the water came. Under it, where the doctor never got to, " + p.LabelShort + " wrote DISCHARGED, WELL, and the sheets went flat, as a bed does when somebody gets up out of it to go home." + (isNew ? " (" + Known(log) + " of " + Ordinary + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- screens (round 981)
@@ -221,6 +235,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.hospitalClosed = true;
+            if (!log.patientsDischarged.Contains(Who(Patients.Length - 1))) log.patientsDischarged.Add(Who(Patients.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -316,7 +331,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Discharged");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*fresh sheets*", 6f);
-                Messages.Message("The linen chalicothere went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The linen chalicothere went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
