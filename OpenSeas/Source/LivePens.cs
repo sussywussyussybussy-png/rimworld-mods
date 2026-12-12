@@ -119,6 +119,7 @@ namespace OpenSeas
 
         public static void Live(Building_Storage pen)
         {
+            if (CompPitCrystalCase.Is(pen)) return;     // the crystal-water case's fish forget they were caught (round 1611)
             List<Thing> fish = Fish(pen);
             if (fish.Count < 2) return;
             Map map = pen.Map;

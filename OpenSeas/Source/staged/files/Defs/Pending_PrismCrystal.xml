@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- watching the crystal-water case (round 1611, PitCrystalCase.cs): stage 1 when one of the cesspit's own fish is in it -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CrystalCase</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the crystal-water case</label>
+        <description>The fish in the glass case had stopped minding the glass. They turned and hung and turned again, and for a while I stopped minding whatever it was I had been minding.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>watched a pit fish in the crystal-water case</label>
+        <description>It swam in the little case as if it were still down there in the dark, going about its business. It does not seem to know it was ever brought up. I was almost jealous.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
