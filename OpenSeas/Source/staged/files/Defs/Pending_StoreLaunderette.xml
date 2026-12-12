@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Round 1591: stuck in the lift with the lift-operator spider for an hour, and friends after (PitStore.Stuck) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LiftStuck</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stuck in the lift</label>
+        <description>A drowned lift stuck between floors with me in it, and the spider that runs it, for a whole hour in the dark. It told me about every floor and everyone it has ever taken up. I think we are friends now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Round 1592: watched a spin dolphin go round in a washing machine's drum at night (PitLaunderette.Watch) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WatchedWash</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the wash go round</label>
+        <description>I stood at a drowned washing machine in the night and watched a little dolphin go round and round in the drum. I did not think about anything at all. I would like to do that again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
