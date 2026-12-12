@@ -434,4 +434,23 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 77: the egg orchard's packing shed at night (art_gradingnight.py): candling in the dark -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GradingTableLit</defName>
+    <label>grading table, candling</label>
+    <description>The packing shed's grading table at night, when candling is done: an egg held on the tin lamp and lit right through, amber, and what is curled up in it showing dark against the light, its eye, its folded hands. While you watch, it turns over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GradingTableLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
