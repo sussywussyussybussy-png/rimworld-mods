@@ -740,22 +740,22 @@ What it means for the build:
 - Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area. (Round 1444: the seafront and the deckchair that folds are built.)
 - Round 743 ideas: opening time at eight, the turnstile eels let divers through a turnstile in a click and the first in gets a "first in the pool" mood; a diver who leaves before the bell gets an "out before closing" small mood; after closing, the pools' air goes stale and stops refilling breath until morning. (Round 1445: first in the pool is built.) (Round 1446: the stale air after closing is built.) (Round 1452: out before closing is built; the turnstile opening was already in round 746, so all three are done.)
 - Round 744 ideas: a freezer from the café brought home that keeps food frozen with no power, very slowly melting; an ice-cream van that comes to the colony once a season playing its tune (a trader with only ices and pit things); the café's menu board, chalked, with a special that changes each dive, and a diver who orders it gets something odd. (Round 1450: the café's menu special is built.) (Round 1451: the café freezer is built.)
-- Turnstile eels that count divers through and refuse a second turn without a ticket from the station
-- A lost-property box at the lido with one thing from every earlier stratum in it
-- A diving gala as the lido finale: every board dived off in one dive, judges' cards held up by costume mullets
-- A wave machine switched on at three in the afternoon that pushes every creature in the pools one way
-- Verrucas as a joke hediff from the changing rooms, cured only by a chlorine ray
+- ~~Turnstile eels that count divers through and refuse a second turn without a ticket from the station~~ Done in round 746.
+- ~~A lost-property box at the lido with one thing from every earlier stratum in it~~ Done in round 748 (the drain snakehead holds it).
+- ~~A diving gala as the lido finale: every board dived off in one dive, judges' cards held up by costume mullets~~ Done in round 749.
+- ~~A wave machine switched on at three in the afternoon that pushes every creature in the pools one way~~ Done in round 747.
+- ~~Verrucas as a joke hediff from the changing rooms, cured only by a chlorine ray~~ Done in round 1462.
 - A ticket machine eel that prints platform tickets if fed silver, so the station and the lido feed each other
 - The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home
 - Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
 - A high-diving championship scoreboard that remembers each colonist's best dive across all dives
 - A lilo crab that a diver can float on across a pool of air, drifting with the waves
 - Changing huts that swap a diver's outfit for a striped bathing costume (and back at the surface)
-- A lost-property box in the attendant's hut holding one thing from every earlier stratum
-- The diving gala finale: judges' cards held up by costume mullets, scored for every board dived off
+- ~~A lost-property box in the attendant's hut holding one thing from every earlier stratum~~ Done in round 748 (the drain snakehead holds it).
+- ~~The diving gala finale: judges' cards held up by costume mullets, scored for every board dived off~~ Done in round 749.
 - A lost-property clerk crab that swaps any keepsake handed in for a different one from the lost-property list
 - Odd socks as a joke item, always one, never a pair, that can be stitched together at a tailoring bench into a pair
-- The diving gala: a diver who dives off every board in one dive is scored by mullets holding up cards, and the colony gets a gala cup
+- ~~The diving gala: a diver who dives off every board in one dive is scored by mullets holding up cards, and the colony gets a gala cup~~ Done in round 749.
 - ~~The gala cup on display at home makes deckchairs in the same room give a better mood~~ Done in round 1461.
 - A second gala at sixteen dives with a gold cup and a rival team of seals
 - For the department store: a lift operator anglerfish who calls out each floor, and floors that are not the floors it says
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1462 (12 Dec), verrucas
+The first time in a dive a diver stands in one of the lido's pools, 15%, they pick up a verruca off the tiles (OS_PitVerruca, on a foot): a tiny pain (0.02) that never goes away by itself and that no doctor can treat. A chlorine goby going over them cleans it off along with stings and lampreys. Seven lido idea lines that were already built (turnstiles, lost property, wave machine, gala) are struck too.
+Files: Source/PitLido.cs (Feet, Cleans, Chlorine), Source/PitMapMemory.cs (poolFeet), Source/staged/files/Defs/Cesspit.xml (OS_PitVerruca).
 
 ### Round 1461 (12 Dec), a sit by the gala cup
 With the diving gala's silver cup on show in the same indoor room, a colonist sitting in a deckchair gets "a sit by the gala cup" (+6) instead of the plain or seafront sit, with a *champions* mote now and then.

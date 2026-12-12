@@ -32,6 +32,9 @@
 //    one each dive, and one diver orders it (Special): a bubble wafer (full of air: breath topped right up), a
 //    sixpence sundae (a coin in it: a little silver), an ink ripple (their tongue goes black, "my tongue's gone
 //    black", +1), or a knickerbocker gloom (it tastes of rain, "the knickerbocker gloom", -1).
+//  - VERRUCAS (round 1462, Feet). The first time in a dive a diver stands in a pool, VerrucaOdds, they pick up a verruca
+//    off the tiles (OS_PitVerruca, on a foot): a tiny nagging pain that never goes away on its own and that no doctor
+//    can touch. Only a chlorine goby going over them cleans it off (Cleans).
 //  - THE HIGH CHAIR (round 1449). Laying each pool also stands a lifeguard's chair (OS_PitFeature_LifeguardChair) at
 //    its far corner. A diver who comes within Reach of one climbs up, once a dive each (chairSat), and from up there
 //    sees the whole lido: every wild hunter on the layer is marked (*seen*) and named in a message, and they are "up in
@@ -94,7 +97,7 @@ namespace OpenSeas
         public const float IceStars = 0.1f;
         public const string RayDef = "Fish_Pit_ChlorineRay";
         public const int RayLooks = 2;
-        static readonly string[] Cleans = { "OS_PitSting", "OS_PitLamprey" };
+        static readonly string[] Cleans = { "OS_PitSting", "OS_PitLamprey", "OS_PitVerruca" };
         public const string DrainDef = "Fish_Pit_DrainShark";
         public const string TurnstileDef = "Fish_Pit_TurnstileEel";
         public const int Held = 240;
@@ -144,6 +147,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's high chair: " + e, 81237129); }
             try { Pulled(map, boards); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lifeguard pulling a diver out: " + e, 81237127); }
+            try { Feet(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a verruca at the lido: " + e, 81237141); }
             try { FirstIn(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] first in the pool: " + e, 81237125); }
             try { Chlorine(map, mem); }
@@ -394,7 +399,7 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_Chlorine");
                 MoteMaker.ThrowText(p.DrawPos, map, "*so clean*", 3f);
-                Messages.Message("A chlorine goby has gone over " + p.LabelShort + " in the drowned lido, quick and thorough, its green stripe glowing, nose to toes, smelling of swimming baths, and left them clean, very clean" + (gone > 0 ? ": every sting and lamprey on them is gone (" + gone + ")." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A chlorine goby has gone over " + p.LabelShort + " in the drowned lido, quick and thorough, its green stripe glowing, nose to toes, smelling of swimming baths, and left them clean, very clean" + (gone > 0 ? ": every sting, lamprey and verruca on them is gone (" + gone + ")." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -540,6 +545,28 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, "*cough cough*", 4f);
                 Find.LetterStack.ReceiveLetter("Pulled out", p.LabelShort + " was going under, out of air, the black water coming in, when something took them by the scruff: big teeth, very gently. The lifeguard. The great capybara came down off the high chair at a run, which nobody had ever seen, and hauled " + p.LabelShort + " up and over the tiles and dropped them, coughing, into the pool of air, and stood over them dripping until they breathed. Then it went back up the ladder, slowly, and blew its whistle at nobody in particular.", LetterDefOf.PositiveEvent, new LookTargets(p));
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- verrucas (round 1462)
+        public const float VerrucaOdds = 0.15f;
+        static void Feet(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.poolFeet.Contains(p.thingIDNumber) || !InPool(p.Position, map)) continue;
+                mem.poolFeet.Add(p.thingIDNumber);
+                if (!Rand.Chance(VerrucaOdds)) continue;
+                if (hd == null) hd = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitVerruca");
+                if (hd == null || p.health.hediffSet.HasHediff(hd)) continue;
+                BodyPartRecord foot = null;
+                foreach (BodyPartRecord r in p.health.hediffSet.GetNotMissingParts())
+                    if (r.def.defName == "Foot") { foot = r; break; }
+                if (foot == null) continue;
+                p.health.AddHediff(hd, foot);
+                MoteMaker.ThrowText(p.DrawPos, map, "*ow*", 3f);
+                Messages.Message(p.LabelShort + " has picked up a verruca off the tiles of the drowned lido, the way everybody did at the baths. It will not go away on its own. A chlorine goby might see to it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 

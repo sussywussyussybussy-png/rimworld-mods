@@ -1561,3 +1561,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 348: a sit by the gala cup (phase 2)
 - Deckchairs in a room with the gala cup give "a sit by the gala cup" (+6). Design round 1461.
 - Files: Source/PitLido.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 349: verrucas (phase 2)
+- 15% on a diver's first step into a lido pool each dive: a permanent tiny-pain verruca that only a chlorine goby cleans. Struck seven built lido idea lines. Design round 1462.
+- Files: Source/PitLido.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.

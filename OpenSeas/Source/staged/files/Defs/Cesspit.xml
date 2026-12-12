@@ -31702,4 +31702,21 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- VERRUCAS from the lido's tiles (round 1462, PitLido.cs Feet; cleaned only by a chlorine goby) -->
+  <HediffDef>
+    <defName>OS_PitVerruca</defName>
+    <label>verruca</label>
+    <description>A verruca, picked up off the wet tiles of the drowned lido the way everybody used to pick them up at the swimming baths. Small, hard, and sore when stood on. Nothing a doctor has will shift it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.75, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painOffset>0.02</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>
