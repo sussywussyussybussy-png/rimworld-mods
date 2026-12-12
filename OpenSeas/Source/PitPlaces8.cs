@@ -50,16 +50,30 @@ namespace OpenSeas
             // front six cells, the rock never reaches them), the shelves along the back wall, the counter across it with
             // a way round its end, room in front of it to stand
             string[] shelves = { "PantryShelf", "BreadShelf", "IronStock", "PantryShelf" };
+            HashSet<IntVec3> stock = new HashSet<IntVec3>();
             for (int zs = bot; zs + 4 <= top; zs += 5)
             {
                 int u = (zs - bot) / 5;
-                if (u % 4 != 1) continue;
+                if (u % 2 != 1) continue;                                                       // (round 202) one in two, not four
                 IntVec3 door = new IntVec3(F0 - 20, 0, zs + 1);
                 if (!door.InBounds(p.map) || !new IntVec3(F0 - 27, 0, zs).InBounds(p.map)) continue;
                 for (int x = F0 - 26; x <= F0 - 21; x++) for (int z = zs; z <= zs + 3; z++) { IntVec3 q = new IntVec3(x, 0, z); p.Clear(q); p.Floor(q, p.main); }
                 p.Clear(door); p.Floor(door, p.hi);
-                string sh = shelves[(u / 4) % shelves.Length];
-                for (int z = zs; z <= zs + 3; z++) Most(p, F(sh), F0 - 26, z, 0.85f);
+                string sh = shelves[(u / 2) % shelves.Length];
+                // (round 202) and behind it, through a door in the back wall, its stockroom: shelves down the far wall,
+                // the stock that would not fit in the shop (only where the stockroom is clear of the pit's rock)
+                bool back = true;
+                for (int x = F0 - 31; x <= F0 - 27 && back; x++) for (int z = zs; z <= zs + 3 && back; z++) { IntVec3 q = new IntVec3(x, 0, z); if (!q.InBounds(p.map) || !p.In(q) || p.Middle(q)) back = false; }
+                if (back)
+                {
+                    for (int x = F0 - 32; x <= F0 - 27; x++) for (int z = zs - 1; z <= zs + 4; z++) stock.Add(new IntVec3(x, 0, z));   // and its walls
+                    for (int x = F0 - 31; x <= F0 - 28; x++) for (int z = zs; z <= zs + 3; z++) { IntVec3 q = new IntVec3(x, 0, z); p.Clear(q); p.Floor(q, p.main); }
+                    IntVec3 bd = new IntVec3(F0 - 27, 0, zs + 2);
+                    p.Clear(bd); p.Floor(bd, p.main);
+                    for (int z = zs; z <= zs + 3; z++) Most(p, F(sh), F0 - 31, z, 0.8f);
+                    Most(p, F(sh), F0 - 29, zs, 0.5f);
+                }
+                for (int z = zs; z <= zs + 3; z++) if (!(back && z == zs + 2)) Most(p, F(sh), F0 - 26, z, 0.85f);
                 foreach (int z in new[] { zs, zs + 2, zs + 3 }) Put(p, F("ShopCounter"), F0 - 23, z);
             }
             // the back lane, and over it the back yards of the next street: a privy, the washing, the bins
@@ -71,7 +85,7 @@ namespace OpenSeas
             // reflections, north and south, silt with the glass in it
             foreach (IntVec3 c in p.map.AllCells)
             {
-                if (p.Middle(c)) continue;
+                if (p.Middle(c) || stock.Contains(c)) continue;
                 bool westOf = c.x < F0 - 26 - (int)(VNoise(c.x * 0.13f, c.z * 0.13f) * 6f);
                 bool eastOf = c.x > yardEnd + (int)(VNoise(c.x * 0.13f + 40f, c.z * 0.13f) * 3f);
                 if (westOf || eastOf) { p.Rock(c); continue; }
