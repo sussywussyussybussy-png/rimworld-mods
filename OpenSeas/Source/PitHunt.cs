@@ -490,6 +490,7 @@ namespace OpenSeas
                     if (PitWaxworks.Still(d, f, map)) continue;             // taken for a wax figure (round 941)
                     if (PitWaxworks.Candlelit(d, f, map)) continue;         // the curtain devil will not come near a wick candlefish's glow (round 943)
                     if (PitFireStation.UpTheLadder(d, map)) continue;       // up an engine's ladder, out of reach (round 955)
+                    if (PitPawnshop.AfterHours(f, map)) continue;           // the broker skua waits at the counter after the night bell (round 1538)
                     if (PitHospital.LooksIn(d, map)) continue;              // a patient in a bed, and the night sister about (round 982)
                     if (PitHospital.OffDuty(f, map)) continue;              // the night sister is off duty, and the divers know the hour (round 984)
                     if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor mandrill respects the town's own stamp (round 1002)

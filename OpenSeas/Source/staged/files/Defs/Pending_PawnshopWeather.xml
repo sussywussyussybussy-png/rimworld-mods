@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1538: the night bell at the end of the drowned pawnshop's counter (PitPawnshop.NightBell) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PawnshopNightBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the night bell</label>
+        <description>I pulled the bell at the end of the counter in the drowned pawnshop, the one for after hours, and the thing that was after my friend came grumbling to see who it was. I have never been so glad to keep somebody waiting.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

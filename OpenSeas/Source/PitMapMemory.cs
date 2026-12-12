@@ -449,6 +449,8 @@ namespace OpenSeas
         public List<int> gutterUsed = new List<int>();                          // round 971: gutter coypus that have sent a hunter down the gutter, this dive
         public List<int> bowledBy = new List<int>();                            // divers who have bowled a last frame, this dive
         public Dictionary<int, int> pawnNear = new Dictionary<int, int>();      // round 960: diver -> looks at the pawnshop counter
+        public bool pawnBellRung;                                               // round 1538: the pawnshop's night bell has been pulled, this dive
+        public Dictionary<int, int> pawnBellUntil = new Dictionary<int, int>(); // round 1538: broker skua -> tick it waits at the counter after the night bell until
         public Dictionary<int, int> grilleBit = new Dictionary<int, int>();     // round 961: hunter -> tick it last bit the pawnshop grille
         public List<int> brokerValued = new List<int>();                        // round 962: divers the broker skua has priced, this dive
         public Dictionary<int, int> redeemedWhat = new Dictionary<int, int>();  // round 963: diver -> the pledge they redeemed, this dive
@@ -1411,6 +1413,9 @@ namespace OpenSeas
             if (pinsSet == null) pinsSet = new List<int>();
             Scribe_Collections.Look(ref pawnNear, "osPawnNear", LookMode.Value, LookMode.Value);
             if (pawnNear == null) pawnNear = new Dictionary<int, int>();
+            Scribe_Values.Look(ref pawnBellRung, "osPawnBellRung", false);
+            Scribe_Collections.Look(ref pawnBellUntil, "osPawnBellUntil", LookMode.Value, LookMode.Value);
+            if (pawnBellUntil == null) pawnBellUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref redeemedBy, "osRedeemedBy", LookMode.Value);
             if (redeemedBy == null) redeemedBy = new List<int>();
             Scribe_Collections.Look(ref grilleBit, "osGrilleBit", LookMode.Value, LookMode.Value);
