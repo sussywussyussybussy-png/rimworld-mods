@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 170 of the perfect cesspit: what the whale left besides its bones (PitPlacesG.cs, WhaleFallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpentHarpoon</defName>
+    <label>spent harpoon</label>
+    <description>An old iron harpoon that fell out of the whale as it rotted away round it: the head rusted red, its toggle barb turned across the way it was meant to turn inside the flesh, the shank, the wooden pole broken short, and a coil of tarred line that somebody once let run out after it. Barnacles have settled on it. The whale got away from them, and came all the way down here to die. Taken apart: the iron, and the line.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpentHarpoon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Ambergris</defName>
+    <label>ambergris</label>
+    <description>A lump of ambergris from the whale's gut, lying in the sand where the belly was: grey and waxy, marbled paler and darker, and set in it the black hooked beaks of the squid the whale ate, which is what it formed round. It smells, close to, of the sea and something sweeter. Apothecaries used to pay its weight in gold for it. Taken apart: pieces for the apothecary's jars, and pieces to sell.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Ambergris</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

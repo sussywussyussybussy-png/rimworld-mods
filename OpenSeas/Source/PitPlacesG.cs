@@ -541,6 +541,28 @@ namespace OpenSeas
                     Put(p, heap, c.x, c.z);
                 }
             }
+            // (round 170) what the whale left besides its bones: the harpoons that were in it, fallen out beside the ribs as
+            // it rotted, and a lump or two of ambergris where its belly was, in the middle of the rib cage. Each only on a
+            // cell with open floor all round it, so nothing narrows a way between the ribs.
+            ThingDef harpoon = F("SpentHarpoon"), amber = F("Ambergris");
+            int harpoons = 0, lumps = 0;
+            for (int t = 0; t < 200 && ribs.Count > 0 && harpoons < 3; t++)
+            {
+                Thing r = ribs[Rand.Range(0, ribs.Count)];
+                Vector3 off = p.V(r.Position) - centre;
+                IntVec3 c = (p.V(r.Position) + off.normalized * Rand.Range(2f, 4f)).ToIntVec3();
+                if (harpoon == null || !G_Room(p, harpoon, c, 1)) continue;
+                Put(p, harpoon, c.x, c.z);
+                harpoons++;
+            }
+            for (int t = 0; t < 200 && lumps < 2 && amber != null; t++)
+            {
+                IntVec3 c = (centre + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2f, 12f)).ToIntVec3();
+                if (!G_Room(p, amber, c, 1)) continue;
+                p.Disc(p.V(c), 1.6f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, p.lo); });
+                Put(p, amber, c.x, c.z);
+                lumps++;
+            }
             G_End(p, 4f);
         }
 
