@@ -43,11 +43,15 @@
 //    and the voice names it after them (PitLog.skyName). A letter; every colonist is "a constellation of our own" (+5),
 //    and that colonist is "I am in the sky" (+10). The celestial globe shows it from then on, and a sushi bar by it
 //    gets NamedStars more.
+//  - MOONLIT GARDENS (round 1468, Resting_Post). At home, plants within MoonGarden of a piece of the moon set down do
+//    not rest at night: they go on growing by its light as if it were day.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using HarmonyLib;
+using System.Reflection;
 
 namespace OpenSeas
 {
@@ -77,6 +81,33 @@ namespace OpenSeas
         public const int UsherLooks = 2;
         public const float SeatRest = 0.35f, DomeStars = 0.1f;
         public const string GlobeDef = "OS_PitNeverGlobe", BlackoutDef = "Fish_Pit_BlackoutShark", MoonPieceDef = "OS_PitMoonPiece";
+
+        // ---------------------------------------------------------------- moonlit gardens (round 1468)
+        // Plants within MoonGarden of a piece of the moon do not rest at night: they keep growing by its light.
+        public const float MoonGarden = 5f;
+
+        public static void PatchMoon(Harmony h, List<string> notes)
+        {
+            MethodInfo m = AccessTools.PropertyGetter(typeof(Plant), "Resting");
+            if (m != null) h.Patch(m, null, new HarmonyMethod(typeof(PitPlanetarium), "Resting_Post"));
+            else notes.Add("moonlit gardens: plants' night rest was not found, so a piece of the moon does not keep them growing");
+        }
+
+        static ThingDef moonDef;
+        static void Resting_Post(Plant __instance, ref bool __result)
+        {
+            if (!__result) return;
+            try
+            {
+                if (__instance == null || !__instance.Spawned) return;
+                if (moonDef == null) moonDef = DefDatabase<ThingDef>.GetNamedSilentFail(MoonPieceDef);
+                if (moonDef == null) return;
+                List<Thing> moons = __instance.Map.listerThings.ThingsOfDef(moonDef);
+                for (int i = 0; i < moons.Count; i++)
+                    if (moons[i].Spawned && moons[i].Position.InHorDistOf(__instance.Position, MoonGarden)) { __result = false; return; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a moonlit garden: " + e, 81237146); }
+        }
         public const int GlobeAt = 6;
         public const float GlobeStarEach = 0.01f, GlobeStarMax = 0.2f;
 

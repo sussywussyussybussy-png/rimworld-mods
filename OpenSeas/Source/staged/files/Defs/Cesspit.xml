@@ -16166,7 +16166,7 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitMoonPiece</defName>
     <label>piece of the moon</label>
-    <description>A round pale stone, grey-white and pocked with little craters, cool to the touch, that was inside the crater puffer from the drowned planetarium, which was the moon for as long as it stayed. It gives off a soft white light, like moonlight, all the time, and it is very beautiful to look at.\n\nSet down, it lights the room like a full moon through a window.</description>
+    <description>A round pale stone, grey-white and pocked with little craters, cool to the touch, that was inside the crater puffer from the drowned planetarium, which was the moon for as long as it stayed. It gives off a soft white light, like moonlight, all the time, and it is very beautiful to look at. Things grow under it at night as if they had forgotten it was night.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitMoonPiece</texPath>

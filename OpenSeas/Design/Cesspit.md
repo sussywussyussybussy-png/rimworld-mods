@@ -791,29 +791,29 @@ What it means for the build:
 - ~~Closing-down sale finale: the store's lights all come on at once, the last dive, everything free, and the grotto seal waves from the window~~ Done in round 759.
 - ~~The till ringing up a specific number once a season that matches a colonist's age, and that colonist has a lucky day~~ Done in round 1467.
 - For the planetarium: a projector octopus whose ink paints constellations on the dome, and naming a constellation after a colonist
-- For the planetarium: tip-up seats that tip a diver back to look up, and they doze off and dream the sky
-- The usher crab showing a diver to a tip-up seat, where they tip back and doze and dream the sky, waking rested
-- Wishing on a meteor eel as it shoots across: a diver who sees one makes a wish (a small random good thing at home)
+- ~~For the planetarium: tip-up seats that tip a diver back to look up, and they doze off and dream the sky~~ Done in round 762.
+- ~~The usher crab showing a diver to a tip-up seat, where they tip back and doze and dream the sky, waking rested~~ Done in round 762.
+- ~~Wishing on a meteor eel as it shoots across: a diver who sees one makes a wish (a small random good thing at home)~~ Done in round 761.
 - A star chart of the sky that never was, drawn at home from the constellations seen, a wall hanging that grows more beautiful with each one
-- The crater whale alive: while it hangs under the dome, the layer is lit as if by a full moon, and the blackout shark will not come
+- ~~The crater whale alive: while it hangs under the dome, the layer is lit as if by a full moon, and the blackout shark will not come~~ Done in round 764.
 - A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true
 - A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish
 - The projector octopus inking a new constellation on the dome if a diver stands with it long enough, named after that diver
 - A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen
-- Planetarium shows at set hours: a voice narrates the sky that never was, and every diver seated hears a story
-- The orrery fish circling a diver instead of the projector if the diver stands still, making them the sun for a while
+- ~~Planetarium shows at set hours: a voice narrates the sky that never was, and every diver seated hears a story~~ Done in round 766.
+- ~~The orrery fish circling a diver instead of the projector if the diver stands still, making them the sun for a while~~ Done in round 768.
 - Spinning the globe at home: a colonist who spins it and stops it with a finger gets a small fortune for the day from the constellation under it
-- The finale at all 24 seen: the projector shows a 25th constellation, new, in the shape of one of the colonists, and the dome names it
-- The crater whale alive giving the layer moonlight, and the blackout shark staying away while it hangs there
-- The crater whale butchered leaving a piece of the moon, a pale stone that glows softly at home and makes night work easier nearby
+- ~~The finale at all 24 seen: the projector shows a 25th constellation, new, in the shape of one of the colonists, and the dome names it~~ Done in round 769.
+- ~~The crater whale alive giving the layer moonlight, and the blackout shark staying away while it hangs there~~ Done in round 764.
+- ~~The crater whale butchered leaving a piece of the moon, a pale stone that glows softly at home and makes night work easier nearby~~ Done in round 765.
 - Tides: while the crater whale is up, the cesspit's water moves, and everything not tied down drifts one way across the layer
 - Moon phases: the crater whale shows a different amount of its face each dive, and a full moon brings something out
 - The piece of the moon pulling at water: set beside a well or a fishing spot at home, it brings a "tide" that improves fishing nearby
-- Moonlit gardens: plants within its light at night keep growing as if it were day
-- The projector octopus, butchered, leaving a projector lens that throws the sky that never was onto a ceiling at home
+- ~~Moonlit gardens: plants within its light at night keep growing as if it were day~~ Done in round 1468.
+- ~~The projector octopus, butchered, leaving a projector lens that throws the sky that never was onto a ceiling at home~~ Done in round 767.
 - A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded
 - The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)
-- The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most
+- ~~The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most~~ Done in round 769.
 - A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen
 - Children (or the youngest colonist) sleeping better under it, a cure for night terrors
 - Several lenses in one room joining their skies into one constellation of the real sky, the colony's own
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1468 (12 Dec), moonlit gardens
+Plants at home within 5 cells of a piece of the moon (from the crater puffer) no longer rest at night: they keep growing by its light as if it were day (a Harmony postfix on Plant.Resting). The piece's description lost its mechanics sentence. Eleven planetarium idea lines already built in rounds 761 to 769 are struck.
+Files: Source/PitPlanetarium.cs (PatchMoon, Resting_Post), Source/Main.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitMoonPiece).
 
 ### Round 1467 (12 Dec), the till's lucky number
 The till from the drowned department store, which rings itself up once a day at home, now and then (a quarter of the days, at most once a season) rings up a number that is exactly one colonist's age: in the store that meant the customer's lucky day, and it is theirs, "the till rang up my age" (+4), with the number floating up and a message. Six store idea lines already built in rounds 751, 757 and 759 are struck.
