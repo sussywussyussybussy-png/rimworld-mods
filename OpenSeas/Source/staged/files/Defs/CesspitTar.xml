@@ -42,4 +42,45 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 220: the skimmers' camp out on the bare ground between the pits (PitPlacesG.cs, TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchKettle</defName>
+    <label>pitch kettle</label>
+    <description>A squat iron kettle on three stones over a fire pit, brim-full of pitch boiled down from the seeps, with a paddle stood up in it that nobody could pull out now if they tried. The fire under it is banked to a few red coals in the ash, enough to keep the pitch from setting, and a thread of smoke goes up from it all day. Split wood is stacked to hand. Taken apart: the kettle, the pitch in it, and the wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchKettle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchKettleLit</defName>
+    <label>pitch kettle, the fire built up</label>
+    <description>The skimmers' kettle at night, the fire under it built up high so the pitch comes to the boil by morning, flames licking round the iron belly and the smoke going up in a column. It is the only warm light on the tar flats, and the black in the kettle shines in it. Taken apart: the kettle, the pitch in it, and the wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchKettleLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,150,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkimmersShelter</defName>
+    <label>skimmers' lean-to</label>
+    <description>A lean-to of old sailcloth on a ridge pole and two uprights, daubed with pitch wherever it tore, the low side pegged down against the wind off the flats. A red bedroll is half pulled out from under it, a coil of rope lies by the end, and a pair of boots black with tar to the shins stands where somebody stepped out of them. Taken apart: the sailcloth, the poles, and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkimmersShelter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
 </Defs>

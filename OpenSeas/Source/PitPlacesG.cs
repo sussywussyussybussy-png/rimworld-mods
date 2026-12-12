@@ -1308,6 +1308,52 @@ namespace OpenSeas
                     Put(p, barrels, b2.x, b2.z); nb--; break;
                 }
             }
+            // (round 220) the skimmers' camp out on the bare flat between the pits, as far from any tar as can be found:
+            // a floor of boards, the pitch kettle on its fire in the middle, the lean-to and a barrel or two to the sides,
+            // and a boardwalk out to the rim of the nearest pit
+            ThingDef kettle = F("PitchKettle"), shelter = F("SkimmersShelter");
+            TerrainDef planks = G_T("WoodPlankFloor", p.main);
+            List<Vector3> camps = new List<Vector3>();
+            int ncamp = p.Reach > 85f ? 2 : 1;
+            for (int t = 0; t < 120 && kettle != null && camps.Count < ncamp; t++)
+            {
+                Vector3 best = Vector3.zero; float bestFree = -1f;
+                for (int k = 0; k < 40; k++)
+                {
+                    Vector3 at = PlaceSpot(p, 16, 20f);
+                    float free = 1e9f;
+                    for (int i = 0; i < pits.Count; i++) free = Mathf.Min(free, (pits[i] - at).magnitude - radii[i]);
+                    bool near = false;
+                    foreach (Vector3 o in camps) if ((o - at).magnitude < 45f) near = true;
+                    if (!near && free > bestFree) { bestFree = free; best = at; }
+                }
+                if (bestFree < 9f) continue;
+                IntVec3 kc = best.ToIntVec3();
+                if (!G_Room(p, kettle, kc, 3) || !G_Joined(p, kc, 60)) continue;
+                camps.Add(best);
+                // the nearest pit, and the boardwalk out to its rim
+                int np = 0; float nd = 1e9f;
+                for (int i = 0; i < pits.Count; i++) { float dd = (pits[i] - best).magnitude - radii[i]; if (dd < nd) { nd = dd; np = i; } }
+                Vector3 toPit = (pits[np] - best).normalized;
+                Strip(p, best, pits[np] - toPit * (radii[np] + 0.5f), 1.2f, planks);
+                Pad(p, best, 4.6f, planks);
+                Put(p, kettle, kc.x, kc.z);
+                Vector3 side = new Vector3(-toPit.z, 0f, toPit.x);
+                if (Chance(0.5f)) side = -side;
+                for (int k = 0; k < 6 && shelter != null; k++)
+                {
+                    IntVec3 sc = (best + side * Rand.Range(3.5f, 4.5f) - toPit * Rand.Range(0f, 2f)).ToIntVec3();
+                    if (!G_Room(p, shelter, sc, 0)) continue;
+                    PutBig(p, shelter, sc); break;
+                }
+                int nbar = Rand.RangeInclusive(1, 2);
+                for (int k = 0; k < 10 && barrels != null && nbar > 0; k++)
+                {
+                    IntVec3 bc = (best - side * Rand.Range(2.8f, 3.8f) + toPit * Rand.Range(-1.5f, 1.5f)).ToIntVec3();
+                    if (!G_Room(p, barrels, bc, 0)) continue;
+                    Put(p, barrels, bc.x, bc.z); nbar--;
+                }
+            }
             G_End(p, 4f);
         }
 
