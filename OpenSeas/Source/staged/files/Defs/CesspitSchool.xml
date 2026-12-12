@@ -88,4 +88,18 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
+
+  <!-- Round 97: the school's milk, crates of it by the front door for morning break (art_schoolmilk.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SchoolMilkCrate</defName>
+    <label>crate of school milk</label>
+    <description>A wire crate of little third-pint bottles of school milk with silver foil tops, left by the door for morning break, a straw across the top. The milk is still cold. A blue tit has had the tops off two of them and drunk the cream, the way they learned to on doorsteps all over the country.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SchoolMilkCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

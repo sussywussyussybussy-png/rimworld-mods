@@ -51,6 +51,7 @@ namespace OpenSeas
             C1_Hopscotch(p, p.mid.x - 22, z0 - 12);
             p.Ring(new Vector3(p.mid.x + 0.5f, 0f, (site.minZ + z0) / 2 + 0.5f), Mathf.Min(14f, (z0 - site.minZ) / 3f), 0, 0f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
             Put(p, F("DrinkingFountain"), p.mid.x - 8, z0 - 2); Put(p, F("DrinkingFountain"), p.mid.x + 8, z0 - 2);
+            foreach (int dx in new[] { -5, -4, 4, 5 }) Put(p, F("SchoolMilkCrate"), p.mid.x + dx, z0 - 1);    // (round 97) the milk, for break
             // the netball court painted on the yard, benches along the school wall, the old trees by the railings
             CellRect court = Span(p.mid.x + 26, site.minZ + 8, Mathf.Min(p.mid.x + 70, site.maxX - 18), Mathf.Min(site.minZ + 34, z0 - 8));
             if (court.Width > 20) { foreach (IntVec3 c in court.EdgeCells) p.Floor(c, p.lo); for (int z = court.minZ; z <= court.maxZ; z++) p.Floor(new IntVec3(court.CenterCell.x, 0, z), p.lo); }

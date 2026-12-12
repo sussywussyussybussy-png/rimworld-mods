@@ -100,6 +100,8 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 97: the school's milk
+            { "SchoolMilkCrate", new[] { Y("Milk", 2, 5) } },
             // round 96: the ballroom's maze
             { "MazeHedge",     new[] { Y("WoodLog", 1, 2) } },
             // round 81: the field of bells, a lamp lit inside
