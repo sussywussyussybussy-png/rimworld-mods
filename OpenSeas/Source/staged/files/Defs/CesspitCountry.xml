@@ -138,4 +138,22 @@
     </graphicData>
     <fillPercent>0.8</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ScarecrowLantern</defName>
+    <label>scarecrow, its head lit</label>
+    <description>The scarecrow at night: somebody has hollowed out its turnip head and set a candle in it, and the kind face drawn on with a burnt stick shines out over the corn through its cut eyes and mouth. It keeps the dark off the field.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ScarecrowLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,160,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
