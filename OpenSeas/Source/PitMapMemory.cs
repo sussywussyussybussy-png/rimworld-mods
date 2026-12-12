@@ -292,6 +292,9 @@ namespace OpenSeas
         public Dictionary<int, int> laneNear = new Dictionary<int, int>();      // round 970: diver -> looks at a bowling lane
         public List<int> pinsSet = new List<int>();                             // round 978: divers who have set the tenpin cranes back up, this dive
         public List<int> shownTheWay = new List<int>();                         // round 988: divers a starch mountain goat has shown back to a ward bed, this dive
+        public List<int> sweptBy = new List<int>();                             // round 1531: divers a bedpan spoonbill has swept a patient's lost property out for, this dive
+        public Dictionary<int, int> propertyBed = new Dictionary<int, int>();   // round 1531: diver -> the ward bed (thingIDNumber) their lost property belongs to
+        public Dictionary<int, int> propertyWhat = new Dictionary<int, int>();  // round 1531: diver -> whose it is (index into PitHospital.Patients)
         public bool linenSeen;                                                  // round 987: the linen chalicothere has made up every bed, this dive
         public List<int> dripUsed = new List<int>();                            // round 986: drip mosquitoes that have put a hunter under, this dive
         public bool visitBell;                                                  // round 985: the bell for visiting hours has gone, this dive
@@ -1402,6 +1405,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref fallUntil, "osFallUntil", 0);
             Scribe_Collections.Look(ref shownTheWay, "osShownTheWay", LookMode.Value);
             if (shownTheWay == null) shownTheWay = new List<int>();
+            Scribe_Collections.Look(ref sweptBy, "osSweptBy", LookMode.Value);
+            if (sweptBy == null) sweptBy = new List<int>();
+            Scribe_Collections.Look(ref propertyBed, "osPropertyBed", LookMode.Value, LookMode.Value);
+            if (propertyBed == null) propertyBed = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref propertyWhat, "osPropertyWhat", LookMode.Value, LookMode.Value);
+            if (propertyWhat == null) propertyWhat = new Dictionary<int, int>();
             Scribe_Collections.Look(ref dripUsed, "osDripUsed", LookMode.Value);
             if (dripUsed == null) dripUsed = new List<int>();
             Scribe_Collections.Look(ref visitedBy, "osVisitedBy", LookMode.Value);

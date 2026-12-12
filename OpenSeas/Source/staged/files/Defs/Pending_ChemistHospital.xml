@@ -20,4 +20,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- LOST PROPERTY (round 1531, PitHospital.Sweep and ReturnProperty): a patient's things put back on the locker -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ThankYouNote</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a thank-you note</label>
+        <description>I took something a patient had left behind back to their bed in the drowned hospital, and there was a note under the water jug thanking me. They had looked everywhere, it said. They went home well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
