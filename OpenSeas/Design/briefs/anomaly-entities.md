@@ -17,7 +17,7 @@ inspect string and gizmos show only three named comps of the held pawn (4.1, 4.7
 this build's `Verse.ModLoadFolders`; two simpler, name-stable safety-net patch points for holder restriction (4.7a).
 The ready-made ildump scripts print generic calls as `TryGetComp<>`; an improved copy that prints the type argument
 is `SrmDump2.cs` + `dump2.ps1` in
-a scratch folder on the local PC
+`C:\Users\ripan\AppData\Local\Temp\claude\1c17f2f4abed040d\9aae7558-f9e1-4c05-84fe-ded1d90bf774\scratchpad\ae\`
 (scratch, may be cleaned up; it is the stock SrmDump.cs with MethodSpec/TypeSpec argument decoding added).
 
 ---------------------------------------------------------------------------------------------------------------
