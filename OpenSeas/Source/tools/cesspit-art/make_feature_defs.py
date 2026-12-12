@@ -10,7 +10,11 @@ if 'ITEMS' not in globals(): ITEMS = [
     # ("Forge", "forge", "The drowned smithy's forge, ...", 0.7, None, None),
 ]
 if 'LAYERS_TO_ZERO' not in globals(): LAYERS_TO_ZERO = []      # e.g. ["OS_CesspitLayer9_Kitchen"]: the layout places the place's own feature itself, so no random ones
-p = sys.argv[1]; t = open(p, encoding='utf-8', newline='').read()
+import os
+p = sys.argv[1]
+if not os.path.exists(p):      # a defs file of its own (e.g. CesspitPlacesC.xml): RimWorld loads every xml under Defs
+    open(p, 'w', encoding='utf-8', newline='').write('<?xml version="1.0" encoding="utf-8"?>\r\n<Defs>\r\n</Defs>\r\n')
+t = open(p, encoding='utf-8', newline='').read()
 NL = '\r\n' if '\r\n' in t else '\n'
 out = []
 for it in ITEMS:

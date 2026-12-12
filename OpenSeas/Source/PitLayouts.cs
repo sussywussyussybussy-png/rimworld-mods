@@ -39,6 +39,7 @@ namespace OpenSeas
         public readonly List<IntVec3> slots = new List<IntVec3>();
         public readonly List<CellRect> rooms = new List<CellRect>();        // Complex's rooms, walls included (furnished after, by place)
         public readonly List<bool> roomDoorNorth = new List<bool>();
+        public bool ownExtras;                                              // set by a place's own layout (<Key>Layout) that does its own touches, so Extras skips it
         public readonly List<IntVec3> doors = new List<IntVec3>();          // the doorways Gap cut, kept clear of furniture (PitPlaces.ClearDoors)
         public float keep = 8f;         // the middle left open for the hole
 
@@ -207,7 +208,7 @@ namespace OpenSeas
         public static bool Lay(PitPlan p, string key)
         {
             if (!LayBase(p, key)) return false;
-            Extras(p, key);
+            if (!p.ownExtras) Extras(p, key);
             return true;
         }
 
@@ -799,6 +800,15 @@ namespace OpenSeas
 
         static bool LayBase(PitPlan p, string key)
         {
+            // a place with a layout of its own: a method <Key>Layout(PitPlan) in any part of this class (PitPlaces*.cs)
+            System.Reflection.MethodInfo own = key == null ? null : typeof(PitLayouts).GetMethod(key + "Layout",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, null, new Type[] { typeof(PitPlan) }, null);
+            if (own != null)
+            {
+                try { own.Invoke(null, new object[] { p }); }
+                catch (System.Reflection.TargetInvocationException e) { throw e.InnerException ?? e; }
+                return true;
+            }
             switch (key)
             {
                 // the first layer, by season

@@ -63,7 +63,7 @@ public static class Program
         bool laid = PitLayouts.Lay(p, key);
         int before = map.things.Count(t => t.def.passability == Traversability.Impassable);
         // what the generator does after: the random features, the hole cleared, every open part joined to the middle
-        int feats = int.Parse(Tag(g, "features") ?? "0");
+        int feats = int.Parse(Tag(g, "features") ?? "0"); if (Environment.GetEnvironmentVariable("SIM_NOFEAT") == "1") feats = 0;
         string feat = Tag(g, "feature");
         int slotsUsed = 0;
         if (feat != null && feats > 0) { ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(feat); if (fd != null) foreach (IntVec3 s in p.slots) { if (slotsUsed >= feats) break; if (s.Standable(map) && s.GetEdifice(map) == null) { GenSpawn.Spawn(fd, s, map); slotsUsed++; } } }
