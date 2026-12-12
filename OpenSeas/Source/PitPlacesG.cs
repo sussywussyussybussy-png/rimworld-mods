@@ -826,6 +826,7 @@ namespace OpenSeas
             for (int i = 0; i < spine.Count; i++) p.Disc(spine[i], 2.6f, delegate(IntVec3 c) { if (Chance(0.85f)) p.Floor(c, dark); });
             // the gullies and their caves
             List<Vector3> caves = new List<Vector3>();
+            HashSet<IntVec3> gully = new HashSet<IntVec3>();
             for (int k = 0; k < 8 && spine.Count > 0; k++)
             {
                 int i = Rand.Range(0, spine.Count);
@@ -837,7 +838,7 @@ namespace OpenSeas
                 {
                     h += Rand.Range(-12f, 12f);
                     at += Vector3Utility.FromAngleFlat(h);
-                    p.Disc(at, Rand.Range(1.6f, 2.3f), delegate(IntVec3 c) { cut(c); p.Floor(c, p.main); });
+                    p.Disc(at, Rand.Range(1.6f, 2.3f), delegate(IntVec3 c) { cut(c); p.Floor(c, p.main); gully.Add(c); });
                 }
                 if (!p.In(at.ToIntVec3())) continue;
                 G_Blob(p, at, Rand.Range(4f, 6f), 0.3f, delegate(IntVec3 c) { cut(c); p.Floor(c, p.hi); });
@@ -850,10 +851,30 @@ namespace OpenSeas
                 Vector3 at = spine[i] + side * Rand.Range(4f, width[i] - 3f) * (Chance(0.5f) ? 1f : -1f);
                 if ((at - p.MidV).magnitude > 14f) G_Blob(p, at, Rand.Range(0.8f, 1.5f), 0.3f, delegate(IntVec3 c) { p.Rock(c); });
             }
+            // (round 174) the amber pickers' workings in some of the caves: the sieve cradle they washed the silt in and
+            // the basket of what they found, each with floor all round it, away from the rim
+            ThingDef basket = F("AmberBasket"), cradle = F("SieveCradle");
+            int worked = 0;
+            foreach (Vector3 cave in caves)
+            {
+                if (basket == null || cradle == null || (worked > 0 && !Chance(0.6f))) continue;
+                IntVec3 c = cave.ToIntVec3();
+                if (c.x < 14 || c.z < 14 || c.x > p.W - 15 || c.z > p.H - 15 || !G_Room(p, cradle, c, 2)) continue;     // clear of the rim, room all round
+                PutBig(p, cradle, c);
+                for (int t = 0; t < 12; t++)
+                {
+                    IntVec3 b = c + new IntVec3(Rand.Range(-3, 4), 0, Rand.Range(-3, 4));
+                    if (b.InHorDistOf(c, 2f) || !G_Room(p, basket, b, 1)) continue;
+                    Put(p, basket, b.x, b.z);
+                    break;
+                }
+                worked++;
+            }
             // amber in the walls; the caves' stones
             foreach (IntVec3 c in p.map.AllCells)
             {
                 if (!G_Open(p, c) || p.Middle(c) || !Near(p, c, 1)) continue;
+                if (gully.Contains(c)) continue;     // (round 174) never in a gully: two stones across one shut its cave off
                 if (Chance(0.06f)) p.Slot(c);
                 else if (Chance(0.008f)) p.Disc(p.V(c), Rand.Range(1f, 1.7f), delegate(IntVec3 d) { if (!p.Solid(d)) p.Floor(d, p.hi); });
             }

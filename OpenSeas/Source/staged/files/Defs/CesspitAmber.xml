@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 174 of the perfect cesspit: the amber pickers' workings in the amber trench's caves (PitPlacesG.cs, AmberLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AmberBasket</defName>
+    <label>basket of raw amber</label>
+    <description>A wicker basket left in a cave off the amber trench, heaped with raw amber the pickers dug out of its walls: honey and dark cherry lumps, cloudy and clear, the best piece on top with a gnat in it that has been dead since before there were people. A short pick leans on the basket. Taken apart: the amber, which works like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AmberBasket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SieveCradle</defName>
+    <label>sieve cradle</label>
+    <description>A rocking cradle on curved feet, a long wooden box with a wire-mesh bottom and a handle at one end, for washing amber out of the trench's silt: shovel it in, rock it, and the silt goes through and the amber stays. A few lumps are still caught on the mesh. Taken apart: its wood, the wire, and what was on the mesh.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SieveCradle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+</Defs>
