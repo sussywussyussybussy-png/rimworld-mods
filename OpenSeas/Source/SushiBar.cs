@@ -887,6 +887,11 @@
 // read off the review itself: the wait, not being given what they wanted, the host's manner, or the dish. The
 // book keeps the last thirty. Three of the same complaint inside a season (fifteen days) are called out in a
 // message, with what would mend it. The ledger shows the season's tally and the last six entries.
+// A CLEAN MONTH (round 1587; cleanFrom, cleanServedAt, cleanMonths; CleanMonth in BarTick; in ComplaintLines).
+// Thirty days running with nothing new written in the complaint book, and at least twenty plates served in them
+// (a shut bar has nothing to be proud of), is noted on the ledger under the book, with a message, and the staff
+// on the map share a small good mood for three days (OS_Bar_CleanMonth, +4). A new run of thirty begins at once,
+// and a one-star entry starts it again from that day. A month with too few plates begins again quietly.
 //
 // AN APOLOGY IN PERSON (apologyHost, apologyUntil; Apologise, a button while bad talk lasts; ApologyBack in
 // BarTick; the inspect text). While a one-star review is being repeated in town, the host can be sent to say
@@ -923,6 +928,10 @@
 // Clicking a heading of the regulars' table sorts by that column: names and usuals by the alphabet, most stamps,
 // biggest tab, kept bottles first, or the next birthday counted on from today. The heading sorted by is marked,
 // and clicking it again goes back to the usual order. The choice lasts until the game is closed; nothing is saved.
+// FIND A REGULAR (round 1588; Dialog_BarLedger.cardFind, FindRow, Matches). A small text box over the regulars'
+// table filters the rows as it is typed: a regular is shown if what is typed is in their name or their usual, in
+// any case. The count of those shown out of all is beside it, a cross clears it, and an empty table says nothing
+// matched. Like the sort, it lasts until the game is closed and is not saved.
 //
 // SETTLING UP DAY (Regulars.SettlingDay, SettleNotice, in BarProgress.cs; in Finished at the tip and with the
 // tab). See there: on the last day of a quadrum regulars with a tab come in, clear the whole slate and tip a
@@ -3614,6 +3623,8 @@ namespace OpenSeas
         public List<string> goldSeatNames = new List<string>();
         public List<string> complaints = new List<string>(), complaintCauses = new List<string>();      // THE COMPLAINT BOOK
         public List<int> complaintDays = new List<int>();
+        public int cleanFrom = -1, cleanServedAt, cleanMonths;      // A CLEAN MONTH (round 1587): the day the run began, plates served then, months kept
+        public const int CleanMonthDays = 30, CleanMonthPlates = 20;
         Pawn apologyHost;                           // AN APOLOGY IN PERSON: the host who has gone to town, and until when
         int apologyUntil;
         int specimenDay = -1;                       // SPECIMEN OF THE DAY: the day one was last served
@@ -5578,6 +5589,9 @@ namespace OpenSeas
             {
                 complaints = new List<string>(); complaintCauses = new List<string>(); complaintDays = new List<int>();
             }
+            Scribe_Values.Look(ref cleanFrom, "cleanFrom", -1);      // A CLEAN MONTH (round 1587)
+            Scribe_Values.Look(ref cleanServedAt, "cleanServedAt");
+            Scribe_Values.Look(ref cleanMonths, "cleanMonths");
             Scribe_Values.Look(ref apologyUntil, "apologyUntil");
             Scribe_Defs.Look(ref goldFriendDish, "goldFriendDish");
             Scribe_Collections.Look(ref goldSeatIds, "goldSeatIds", LookMode.Value);
@@ -6161,6 +6175,7 @@ namespace OpenSeas
             int day = GenDate.DaysPassed;
             complaints.Add("Day " + (day + 1) + ": " + (diner == null ? "a diner" : diner.LabelShort) + ", " + (dish == null ? "a plate" : dish.label) + ": " + cause + ".");
             complaintCauses.Add(cause); complaintDays.Add(day);
+            cleanFrom = day; cleanServedAt = served;        // A CLEAN MONTH: the run begins again
             while (complaints.Count > 30) { complaints.RemoveAt(0); complaintCauses.RemoveAt(0); complaintDays.RemoveAt(0); }
             int same = 0;
             for (int i = 0; i < complaintCauses.Count; i++) if (complaintCauses[i] == cause && day - complaintDays[i] < 15) same++;
@@ -6172,11 +6187,42 @@ namespace OpenSeas
             Messages.Message("The complaint book at " + Label + " has three entries this season with the same cause: " + cause + ". " + mend, new LookTargets(this), MessageTypeDefOf.CautionInput, false);
         }
 
+        // A CLEAN MONTH (round 1587): from BarTick. Thirty days with nothing new in the book and twenty plates
+        // served in them; then a new run begins.
+        void CleanMonth()
+        {
+            if (!Spawned) return;
+            int day = GenDate.DaysPassed;
+            if (cleanFrom < 0 || cleanFrom > day) { if (served > 0) { cleanFrom = day; cleanServedAt = served; } return; }
+            if (day - cleanFrom < CleanMonthDays) return;
+            int plates = served - cleanServedAt;
+            cleanFrom = day; cleanServedAt = served;
+            if (plates < CleanMonthPlates) return;          // a quiet month proves nothing: begin again
+            cleanMonths++;
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_CleanMonth");
+            List<Pawn> staff = WageStaff();
+            var glad = new List<string>();
+            for (int i = 0; i < staff.Count; i++)
+            {
+                Pawn p = staff[i];
+                if (p == null || p.Dead || !p.Spawned || p.Map != Map || p.Faction != Faction.OfPlayer) continue;
+                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                glad.Add(p.LabelShort);
+            }
+            Messages.Message("Thirty days at " + Label + " and nothing new in the complaint book, over " + plates + " plates. "
+                + (glad.Count == 0 ? "It is noted on the ledger." : GenText.ToCommaList(glad, true) + (glad.Count == 1 ? " is" : " are") + " quietly pleased, and it is noted on the ledger."),
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public List<string> ComplaintLines()
         {
             var lines = new List<string>();
-            if (complaints == null || complaints.Count == 0) return lines;
             int day = GenDate.DaysPassed;
+            if (complaints == null || complaints.Count == 0)
+            {
+                if (cleanMonths > 0) lines.Add("Nothing written in the book yet. Clean months: " + cleanMonths + ".");      // A CLEAN MONTH
+                return lines;
+            }
             var causes = new List<string>(); var counts = new List<int>();
             for (int i = 0; i < complaintCauses.Count; i++)
             {
@@ -6187,6 +6233,9 @@ namespace OpenSeas
             string tally = "";
             for (int i = 0; i < causes.Count; i++) tally += (tally.Length > 0 ? ", " : "") + causes[i] + " " + counts[i] + (counts[i] >= 3 ? " (!)" : "");
             lines.Add("One-star reviews this season: " + (tally.Length == 0 ? "none" : tally) + ". " + complaints.Count + " kept in all.");
+            // A CLEAN MONTH
+            if (cleanFrom >= 0 && day >= cleanFrom)
+                lines.Add("Towards a clean month, with nothing new written: " + (day - cleanFrom) + " of " + CleanMonthDays + " days, " + Mathf.Min(CleanMonthPlates, Mathf.Max(0, served - cleanServedAt)) + " of " + CleanMonthPlates + " plates." + (cleanMonths > 0 ? " Clean months kept: " + cleanMonths + "." : ""));
             for (int i = complaints.Count - 1; i >= 0 && i >= complaints.Count - 6; i--) lines.Add(complaints[i]);
             return lines;
         }
@@ -9214,6 +9263,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] takeaway and deliveries: " + e, 81234020); }
             try { ApologyBack(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the host back from the apology: " + e, 81223637); }
+            try { CleanMonth(); }       // A CLEAN MONTH (round 1587)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a clean month: " + e, 81237710); }
             try { MoneyTick(now); }       // WAGES (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's wages: " + e, 81233009); }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
@@ -16571,6 +16622,44 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         static readonly float[] cardWidths = new float[] { 0.20f, 0.30f, 0.12f, 0.15f, 0.09f, 0.14f };
 
         static int cardSort = -1;           // SORT THE CARDS: the column sorted by, or -1
+        static string cardFind = "";        // FIND A REGULAR (round 1588): what is typed in the box over the table
+
+        // FIND A REGULAR: true if the row's name or usual has the typed text in it.
+        static bool Matches(string[] row, string find)
+        {
+            if (find.NullOrEmpty()) return true;
+            for (int c = 0; c < 2 && c < row.Length; c++)
+                if (row[c] != null && row[c].IndexOf(find, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
+        }
+
+        // FIND A REGULAR: the box, a cross to clear it, and how many rows are shown of all.
+        void FindRow(Rect row, int shown, int all)
+        {
+            Color was = GUI.color;
+            TextAnchor anchorWas = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = BarStyle.Muted;
+            Widgets.Label(new Rect(row.x + 4f, row.y, 40f, row.height), "Find");
+            GUI.color = was;
+            Rect box = new Rect(row.x + 44f, row.y + 1f, 200f, row.height - 2f);
+            string typed = Widgets.TextField(box, cardFind ?? "");
+            if (typed != null && typed.Length > 40) typed = typed.Substring(0, 40);
+            cardFind = typed ?? "";
+            TooltipHandler.TipRegion(box, "Type part of a regular's name or of their usual to show only those rows.");
+            if (cardFind.Length > 0)
+            {
+                Rect clear = new Rect(box.xMax + 4f, row.y + (row.height - 18f) / 2f, 18f, 18f);
+                if (Widgets.ButtonImage(clear, TexButton.CloseXSmall)) { cardFind = ""; GUI.FocusControl(null); }
+                TooltipHandler.TipRegion(clear, "Clear, and show every regular.");
+                GUI.color = BarStyle.Muted;
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(new Rect(clear.xMax + 8f, row.y, row.width - (clear.xMax + 8f - row.x), row.height), shown + " of " + all + " shown");
+                Text.Font = GameFont.Small;
+                GUI.color = was;
+            }
+            Text.Anchor = anchorWas;
+        }
 
         void CardsTable(Listing_Standard l)
         {
@@ -16583,8 +16672,19 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort.");
             Text.Font = GameFont.Small;
             GUI.color = was;
+            var found = new List<string[]>();         // FIND A REGULAR
+            for (int i = 0; i < rows.Count; i++) if (Matches(rows[i], cardFind)) found.Add(rows[i]);
+            FindRow(l.GetRect(24f), found.Count, rows.Count);
+            l.Gap(2f);
             CardRow(l.GetRect(22f), cardHeads, true, false);
-            for (int i = 0; i < rows.Count; i++) CardRow(l.GetRect(22f), rows[i], false, i % 2 == 1);
+            for (int i = 0; i < found.Count; i++) CardRow(l.GetRect(22f), found[i], false, i % 2 == 1);
+            if (found.Count == 0)
+            {
+                Color quiet = GUI.color;
+                GUI.color = BarStyle.Muted;
+                l.Label("  No regular's name or usual has \"" + cardFind + "\" in it.");
+                GUI.color = quiet;
+            }
         }
 
         void CardRow(Rect row, string[] cells, bool heading, bool shaded)
