@@ -423,4 +423,15 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MedicineCabinet</defName>
+    <label>medicine cabinet</label>
+    <description>A locked glass-fronted cabinet in the drowned chemist's dispensary, a red cross on its board, its shelves of brown and blue bottles still stoppered. Some of it is still good. Opened up: medicine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MedicineCabinet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

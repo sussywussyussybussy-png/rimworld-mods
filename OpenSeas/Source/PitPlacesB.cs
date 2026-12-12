@@ -336,12 +336,15 @@ namespace OpenSeas
             B_Col(p, drawers, b.maxX - 1, b.minZ + 4, back - 1, 1f);
             B_Row(p, drawers, b.minX + 2, b.maxX - 2, back - 1, 1f);
             // the jars in the middle of the floor
-            for (int z = b.minZ + 16; z <= back - 15; z += 6)
-                for (int x = b.minX + 16; x <= b.maxX - 16; x++)
+            // (round 29 of the perfect cesspit: fewer of them, in short island cases with a way round each, and the
+            //  customers' chairs at the counters; it was 1300 shelves of jars, a warehouse, not a shop)
+            for (int z = b.minZ + 18; z <= back - 15; z += 9)
+                for (int x = b.minX + 18; x <= b.maxX - 18; x++)
                 {
-                    if (Mathf.Abs(x - cx) < 5 || (x - b.minX) % 12 >= 8 || new IntVec3(x, 0, z).InHorDistOf(p.mid, 15f)) continue;
-                    Most(p, jars, x, z, 0.92f);
+                    if (Mathf.Abs(x - cx) < 6 || (x - b.minX) % 16 >= 6 || new IntVec3(x, 0, z).InHorDistOf(p.mid, 16f)) continue;
+                    Most(p, jars, x, z, 0.85f);
                 }
+            for (int z = b.minZ + 16; z <= back - 11; z += 5) { Most(p, F("BentwoodChair"), b.minX + 11, z, 0.6f); Most(p, F("BentwoodChair"), b.maxX - 11, z, 0.6f); }
             // the back rooms
             CellRect dispensary = Span(b.minX, back, x1, b.maxZ), lab = Span(x1, back, x2, b.maxZ), stock = Span(x2, back, b.maxX, b.maxZ);
             Along(p, drawers, dispensary, 1, 0.9f);
@@ -350,8 +353,12 @@ namespace OpenSeas
             Put(p, disp, dispensary.CenterCell.x, dispensary.CenterCell.z);
             for (int z = lab.minZ + 5; z <= lab.maxZ - 4; z += 6) { B_Row(p, F("RetortBench"), lab.minX + 5, lab.CenterCell.x - 3, z, 0.9f); B_Row(p, F("RetortBench"), lab.CenterCell.x + 3, lab.maxX - 5, z, 0.9f); }
             Along(p, jars, lab, 4, 0.6f);
-            for (int z = stock.minZ + 3; z <= stock.maxZ - 2; z += 3)
-                for (int x = stock.minX + 3; x <= stock.maxX - 3; x++) if ((x - stock.minX) % 18 < 14) Most(p, jars, x, z, 0.93f);
+            for (int z = stock.minZ + 3; z <= stock.maxZ - 2; z += 4)
+                for (int x = stock.minX + 3; x <= stock.maxX - 3; x++) if ((x - stock.minX) % 18 < 14) Most(p, jars, x, z, 0.75f);
+            // the poisons cupboards and the locked medicine cabinets (medicine), in the dispensary and the stockroom
+            ThingDef cab = F("MedicineCabinet");
+            for (int x = dispensary.minX + 6; x <= dispensary.maxX - 6; x += 6) Most(p, cab, x, dispensary.CenterCell.z - 2, 0.85f);
+            for (int z = stock.minZ + 4; z <= stock.maxZ - 4; z += 5) Most(p, cab, stock.maxX - 1, z, 0.7f);
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
