@@ -26645,6 +26645,9 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitMegalodonTooth" />     <!-- round 1641: kept by the butcher's block (PitMegalodonTooth.cs) -->
+    </comps>
   </ThingDef>
 
   <!-- the shelled ones' shells, from butchering them (round 1188, PitKeepsakes.cs) -->
@@ -33656,6 +33659,7 @@
   <!-- round 1553: what was caught in it, most often: a fish in a lump of glass -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitGlassFish</defName>
+    <thingClass>OpenSeas.Thing_PitGlassFish</thingClass>     <!-- round 1642: drawn facing the other way once it has turned -->
     <label>fish in glass</label>
     <description>A little silver fish caught halfway through a turn inside a lump of the glass forest's glass, its fins spread and its mouth a little open. It has been about to finish that turn for longer than anyone has been alive.</description>
     <graphicData>
@@ -33675,6 +33679,10 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitGlassFish" />     <!-- round 1642: it finishes its turn at home (PitGlassFishTurn.cs) -->
+    </comps>
   </ThingDef>
 
   <!-- round 1554: the lumenfish put their lights out for the sixgill, on the twilight shelf (PitLightsOut.cs) -->

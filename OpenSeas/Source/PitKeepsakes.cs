@@ -24,6 +24,7 @@
 // Round 1626: the three shells at home (ThoughtWorker_PitShellsByBed, below): kept in a colonist's own bedroom, the
 // nautilus, ammonite and orthocone shells are a comfort at night (OS_PitThought_ShellsByBed): one kind +1, two +2,
 // all three +4.
+// Round 1641: the megalodon's tooth at home (PitMegalodonTooth.cs): by a butcher's block, butchering goes 20% quicker.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
