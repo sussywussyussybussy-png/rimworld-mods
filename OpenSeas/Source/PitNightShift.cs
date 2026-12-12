@@ -149,6 +149,7 @@ namespace OpenSeas
             new Shift("WindowDisplay", "WindowDisplayLit", 0.8f, false, null, null),            // round 122: the pawnshop's window lit for a late customer
             new Shift("BusShelter", "BusShelterLit", 1f, false, null, null),                    // round 127: the bus shelters lit for the last bus
             new Shift("VacancyCard", "VacancyCardLit", 0.7f, false, null, null),               // round 141: the boarding houses' front-room lamps
+            new Shift("PlaybillHoarding", "PlaybillHoardingLit", 1f, false, null, null),       // round 144: theatre-land's bills lit for the evening
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

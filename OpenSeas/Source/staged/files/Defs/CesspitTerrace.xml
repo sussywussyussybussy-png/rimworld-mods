@@ -255,4 +255,22 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlaybillHoardingLit</defName>
+    <label>playbill hoarding, lit</label>
+    <description>The playbill hoarding at night, the gas lamp on its bracket lit over the bills so they can be read from across the street: the great red-and-yellow one with the star, tonight, tonight. The house will be full. Taken apart: the boards, the lamp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlaybillHoardingLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,1.2)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,214,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
