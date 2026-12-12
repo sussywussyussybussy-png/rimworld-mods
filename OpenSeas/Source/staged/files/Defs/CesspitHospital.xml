@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OperatingTable</defName>
+    <label>operating table</label>
+    <description>The operating table in the drowned hospital's theatre, white enamel on its column, the straps undone, a folded sheet at the foot. The last operation was a success, the surgeon wrote in the book. The patient is in Bed 4.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OperatingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TheatreLamp</defName>
+    <label>theatre lamp</label>
+    <description>The great round lamp over the operating table, on its stand, still lit, a cold white light without a shadow in it. Fish come to it and hang there, very still, as if waiting to be seen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TheatreLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wheelchair</defName>
+    <label>bath chair</label>
+    <description>A cane-backed bath chair on big wheels, a tartan rug folded on the seat, left out on the path where a patient was taken for some air and then fetched in, in a hurry, and the chair forgotten.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wheelchair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HospitalCot</defName>
+    <label>child's cot</label>
+    <description>A small iron cot in the children's ward of the drowned hospital, high sides, a knitted blanket, a woollen rabbit with one ear chewed. The chart on the end says the child was much better and going home on the Monday.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HospitalCot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WardTable</defName>
+    <label>ward table</label>
+    <description>A scrubbed table down the middle of a ward in the drowned hospital: a vase of flowers from somebody's garden, still fresh, a water jug and glasses, the afternoon post waiting to be given out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WardTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Ambulance</defName>
+    <label>motor ambulance</label>
+    <description>The drowned hospital's motor ambulance in its shed, a square cream van with a red cross on its side and a brass bell on the bonnet. The back doors are shut. It was the last thing to come in that night, and nobody got out of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Ambulance</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,5)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChapelPew</defName>
+    <label>pew</label>
+    <description>A plain oak pew in a little chapel, a hymn book left on it face down and a hassock on the floor in front, worn at one end, where somebody knelt a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChapelPew</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChapelAltar</defName>
+    <label>altar</label>
+    <description>A small altar under a white cloth, a brass cross, two candles lit, a vase of lilies. The lilies are always fresh. Somebody keeps them so, and is never seen to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChapelAltar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WashingLine</defName>
+    <label>washing line</label>
+    <description>A washing line between two props, sheets pegged out on it, white and stirring, though they will never dry down here. Every sheet has the same laundry mark in the corner.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WashingLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

@@ -900,7 +900,7 @@ namespace OpenSeas
                 case "FireStation": Complex(p, 16, 18, 7); Furnish(p, key); return true;
                 case "Pawnshop": Maze(p, 4, true, 0.1f); return true;
                 case "Lanes": Alley(p); return true;
-                case "Hospital": HospitalLayout(p); return true;
+                case "Hospital": HospitalGrid(p); return true;
                 case "Weather": Shelf(p, 5, true); return true;
                 case "TownHall": TownHallLayout(p); return true;
                 case "Garage": Lattice(p, 14, 8, true, false); return true;
@@ -2470,7 +2470,7 @@ namespace OpenSeas
         // (Complex), and round the hole the entrance hall: the reception counter, the matron's desk, benches to wait on.
         // Every ward: iron beds down both long walls with a chart at the foot (PitHospital's beds), a drip stand and a
         // screen between them, a trolley; one room in five the dispensary, shelves of brown bottles.
-        static void HospitalLayout(PitPlan p)
+        static void HospitalGrid(PitPlan p)          // the old one; HospitalLayout is in PitPlaces7.cs
         {
             Complex(p, 21, 13, 5);
             CellRect hall = Centred(p, 36, 26);
