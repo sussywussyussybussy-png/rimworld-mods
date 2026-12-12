@@ -35,4 +35,18 @@
     </subSounds>
   </SoundDef>
 
+  <!-- the fish write in light on a sea-fire night, watched from the sand (Surface round 2, PitSeaFire.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaFireFish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the fish wrote in light</label>
+        <description>Out in the dark crystal water the little fish were drawing lines of blue light behind them, crossing and crossing again. I stood at the edge and watched them write something I could not read.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

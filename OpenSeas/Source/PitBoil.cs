@@ -4,6 +4,8 @@
 // message says so if anyone is on the map. While it boils, the cesspit's fishing (PitShoreFishing) lands a full catch
 // instead of half: a reason to have a fisher on the beach at dawn. From PitHunt's 250-tick list on the surface. Kept
 // per map, not saved. ErrorOnce 81224408. Not tested in the game. C# 5.
+// Surface round 2: on the evening before a sea-fire night the dusk boil lasts two hours, on into the dark, and froths
+// blue light there instead of silver (PitSeaFire.Glow).
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -40,12 +42,15 @@ namespace OpenSeas
             if (!Rand.Chance(Chance)) return;
             IntVec3 c;
             if (!Spot(map, out c)) return;
-            until[map.uniqueID] = now + Lasts;
+            bool intoFire = h == 19 && PitSeaFire.Coming();                          // the sea fire keeps it going into the dark
+            until[map.uniqueID] = now + (intoFire ? Lasts * 2 : Lasts);
             at[map.uniqueID] = c;
             Shoal(map, c);
             Froth(map, c);
             if (map.mapPawns.FreeColonistsSpawnedCount > 0)
-                Messages.Message("A shoal of glass minnows has come up in the shallows by the beach, and the water boils silver with them. Fishing there will be good for an hour.",
+                Messages.Message(intoFire
+                    ? "A shoal of glass minnows has come up in the shallows by the beach, and the water boils silver with them. The sea fire is in tonight: they will go on boiling into the dark, blue, and fishing there will be good for two hours."
+                    : "A shoal of glass minnows has come up in the shallows by the beach, and the water boils silver with them. Fishing there will be good for an hour.",
                     new LookTargets(new TargetInfo(c, map)), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -95,10 +100,13 @@ namespace OpenSeas
                 SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_ShoalSplash");
                 if (s != null) try { s.PlayOneShot(new TargetInfo(c, map)); } catch { }
             }
+            bool fire = PitSeaFire.Tonight();                                         // past dusk on a sea-fire night it froths blue (Surface round 2)
             for (int i = 0; i < 4; i++)
             {
                 IntVec3 x = c + GenRadial.RadialPattern[Rand.Range(0, GenRadial.NumCellsInRadius(Spread))];
-                if (x.InBounds(map) && x.ShouldSpawnMotesAt(map)) FleckMaker.ThrowDustPuffThick(x.ToVector3Shifted(), map, 1.1f, new Color(0.85f, 0.95f, 1f, 0.8f));
+                if (!x.InBounds(map) || !x.ShouldSpawnMotesAt(map)) continue;
+                if (fire) PitSeaFire.Glow(map, x.ToVector3Shifted(), 1.3f);
+                else FleckMaker.ThrowDustPuffThick(x.ToVector3Shifted(), map, 1.1f, new Color(0.85f, 0.95f, 1f, 0.8f));
             }
         }
     }
