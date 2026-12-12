@@ -40,7 +40,7 @@ namespace OpenSeas
 
         // (each returns false to pass over As Above, So Below's step for a deck)
         static bool Before_Pre(MapParent parent) { return !IsDeckParent(parent); }
-        static bool After_Pre(Map __result) { return !IsDeckMap(__result); }
+        static bool After_Pre(Map __0) { return !IsDeckMap(__0); }          // (its first argument, named __result there: a void method has no result to bind)
         static bool Carve_Pre(Map map) { return !IsDeckMap(map); }
     }
 }
