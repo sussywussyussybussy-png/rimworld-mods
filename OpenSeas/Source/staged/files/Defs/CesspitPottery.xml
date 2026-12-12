@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drowned pottery's own pieces. Round 218: a night twin (PitNightShift). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KickWheelLit</defName>
+    <label>kick wheel, a lamp lit by it</label>
+    <description>The potter's kick wheel at night, a brass oil lamp lit on the end of its frame, the way a potter kept on throwing after dark to finish an order. The jug on the wheel head stands in the light with the marks of the fingers spiralling up it, and the clay on it is wet. Taken apart: the wheel's frame and its iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KickWheelLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

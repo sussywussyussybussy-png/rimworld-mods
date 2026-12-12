@@ -249,6 +249,7 @@ namespace OpenSeas
             { "BigWheel",      new[] { Y("Steel", 30, 60), Y("ComponentIndustrial", 1, 3) } },
             { "BigWheelLit",   new[] { Y("Steel", 30, 60), Y("ComponentIndustrial", 1, 3) } },
             { "HoneyExtractor",  new[] { Y("Steel", 4, 8), Y("OS_PitLimeHoney", 0, 2) } },
+            { "HoneyExtractorLit", new[] { Y("Steel", 4, 8), Y("OS_PitLimeHoney", 0, 2) } },   // round 218: its night twin
             { "ButterWorker",  new[] { Y("WoodLog", 3, 5) } },
             { "Foghorn",       new[] { Y("Steel", 10, 20), Y("ComponentIndustrial", 1, 2) } },
             { "UprightBell",   new[] { Y("Steel", 15, 30), Y("ComponentIndustrial", 1, 2) } },
@@ -751,6 +752,7 @@ namespace OpenSeas
             { "CookFireLit",    new[] { Y("@snack", 1, 3) } },                              // round 119: its night twin
             // the pottery
             { "KickWheel",      new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
+            { "KickWheelLit",   new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },              // round 218: its night twin
             // the tailor's
             { "ClothBolts",     new[] { Y("Cloth", 1, 4) } },
             { "SewingMachine",  new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },

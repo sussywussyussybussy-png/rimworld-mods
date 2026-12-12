@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drowned apiary's own pieces. Round 218: a night twin (PitNightShift). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HoneyExtractorLit</defName>
+    <label>honey extractor, a lantern on it</label>
+    <description>The honey extractor at night, a lantern stood on its lid. They spun the honey out after dark, when the bees were in and would not come after it. The jar under the tap shines in the light, and it is fuller than it was this morning. Taken apart: the drum, and whatever honey is in the jar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HoneyExtractorLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
