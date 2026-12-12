@@ -98,7 +98,7 @@ namespace OpenSeas
             if (depth >= 1)
             {
                 // the biome's own, by day or by night (PitBiomes)
-                string[] r = PitBiomes.Roster(PitBiomes.Of(depth), PitBiomes.NightNow());
+                string[] r = PitBiomes.Roster(PitBiomes.Of(depth), PitBiomes.NightNow() && !PitClock.Evening(map));      // the evening again in the clockworks (round 1603)
                 if (r != null && r.Length > 0) return r;
             }
             if (depth >= 1 && depth <= Layers.Length) return Layers[depth - 1];

@@ -46,6 +46,9 @@
 //    is being done ("!ookcuc"). At eight looks the night runs back to before anything noticed the divers: every creature
 //    on the layer that was hunting forgets it was, and goes about its business (its hunt given up), and the winding
 //    forward is lost too (wound back to nothing). Twice a dive (unwinds). A message.
+//  - THE EVENING AGAIN (round 1603, EveningAgain). The second winding back of a dive goes past dusk: for two hours it is
+//    the evening before on the layer (PitMapMemory.eveningUntil; CesspitFish.For gives the day roster), the night's life
+//    has not come up yet (it vanishes), the clock winds forward again, and the divers have "the evening again" (+3).
 //  - THE MUSIC BOX (round 668, Building_PitMusicBox). A cog limpet, butchered, leaves two brass cogs (OS_PitCog,
 //    PitKeepsakes). Six cogs, a tick firefly timer and some wood build a music box at home (OS_PitMusicBox, Joy, once the
 //    cesspit is known). Its command winds it: it plays for a day (it says how long is left), and every colonist awake
@@ -109,7 +112,9 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather: " + e, 81224055); }
             try { Pendulum(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] under the pendulum: " + e, 81224058); }
-            bool night = PitBiomes.NightNow();
+            bool night = PitBiomes.NightNow() && !Evening(map);
+            try { EveningEnds(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the evening again: " + e, 81237790); }
             if (!night && mem.strikes >= MaxStrikes) return;
             if (night && mem.unwinds >= MaxUnwinds) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SpringDef);
@@ -159,7 +164,68 @@ namespace OpenSeas
                 calmed++;
             }
             MoteMaker.ThrowText(winder.DrawPos, map, "*the night runs back*", 4f);
+            if (mem.unwinds >= MaxUnwinds)
+            {
+                try { if (EveningAgain(map, mem, winder)) return; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the evening again: " + e, 81237791); }
+            }
             Messages.Message(winder.LabelShort + " has wound the drowned clockworks backwards, against the ratchet, and the night has run back to before anything noticed the divers. " + (calmed == 0 ? "Nothing was hunting them; now nothing remembers they came." : calmed + (calmed == 1 ? " thing that was hunting has" : " things that were hunting have") + " forgotten all about it.") + " The clock's winding is gone too." + (mem.unwinds >= MaxUnwinds ? " It will not wind back again this dive." : ""), new LookTargets(winder), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE EVENING AGAIN (round 1603). The second winding back of a dive (the last the ratchet allows) runs so far back
+        // that it goes past dusk: on the clockworks layer it is the evening before again, for EveningHours hours
+        // (PitMapMemory.eveningUntil). The night's life was never here yet: every creature of the night roster that is not
+        // downed, kept or the rare visitor goes (vanishes), and the layer's roster is the day's again (CesspitFish.For asks
+        // Evening), so the day's life comes back in its own time, the clock winds forward again and may strike, and the
+        // pendulum swings. The divers have "the evening again" (+3). When the hours are up, night comes down again,
+        // and a message says so. Once a dive at most (it needs both unwindings).
+        public const int EveningHours = 2;
+
+        public static bool Evening(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.eveningUntil > Find.TickManager.TicksGame;
+        }
+
+        static bool EveningAgain(Map map, PitMapMemory mem, Pawn winder)
+        {
+            PitBiome b = PitBiomes.Named(Key);
+            string[] dark = PitBiomes.Roster(b, true), light = PitBiomes.Roster(b, false);
+            if (dark == null) return false;
+            mem.eveningUntil = Find.TickManager.TicksGame + EveningHours * Hour;
+            string rare = PitBiomes.RareNow(map);
+            int gone = 0;
+            var all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            foreach (Pawn x in all)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || f.Fish == null) continue;
+                string n = f.Fish.defName;
+                if (n == rare || n == GrandfatherDef || Array.IndexOf(dark, n) < 0 || (light != null && Array.IndexOf(light, n) >= 0)) continue;
+                if (map.designationManager.DesignationOn(f, DesignationDefOf.Hunt) != null) continue;
+                if (gone < 5) MoteMaker.ThrowText(f.DrawPos, map, "*not yet*", 2.5f);
+                f.Destroy(DestroyMode.Vanish);
+                gone++;
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_EveningAgain");
+            Find.LetterStack.ReceiveLetter("The evening again",
+                winder.LabelShort + " has gone on winding the drowned clockworks backwards, against the ratchet, further than anyone should, and the night has run all the way back past dusk. It is the evening before again down here: the water has a little of the day's last light in it, the hands overhead stand at a quarter to eight, and "
+                + (gone == 0 ? "nothing of the night had come up yet anyway." : gone + (gone == 1 ? " creature of the night has" : " creatures of the night have") + " simply not come up yet.")
+                + " The day's life will be about again soon, and the clock can be wound forward.\n\nIt will not last. In about " + EveningHours + " hours the night will come down again, the way it did the first time.",
+                LetterDefOf.PositiveEvent, new LookTargets(winder));
+            return true;
+        }
+
+        static void EveningEnds(Map map, PitMapMemory mem)
+        {
+            if (mem.eveningUntil <= 0 || mem.eveningUntil > Find.TickManager.TicksGame) return;
+            mem.eveningUntil = 0;
+            if (!PitBiomes.NightNow() || map.mapPawns.FreeColonistsSpawnedCount == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) { MoteMaker.ThrowText(p.DrawPos, map, "*dusk*", 2.5f); break; }
+            Messages.Message("The borrowed evening in the drowned clockworks is over: the hands overhead have come round to eight again, the last of the light has gone out of the water, and the night's life is coming up for the second time. Some of it hunts.", MessageTypeDefOf.NeutralEvent, false);
         }
 
         // the clock strikes, and while it strikes nothing else moves
@@ -283,7 +349,7 @@ namespace OpenSeas
         // by day the pendulum sea lily swings and a diver under it is mesmerised; at night the ratchet mantis clicks (round 665)
         static void Pendulum(Map map, PitMapMemory mem)
         {
-            bool night = PitBiomes.NightNow();
+            bool night = PitBiomes.NightNow() && !Evening(map);
             var rays = new List<FishPawn>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
@@ -356,7 +422,7 @@ namespace OpenSeas
         // on the hour at night, the cuckoo toadfish
         static void Cuckoos(Map map, PitMapMemory mem)
         {
-            if (!PitBiomes.NightNow()) return;
+            if (!PitBiomes.NightNow() || Evening(map)) return;
             int hour = GenLocalDate.HourOfDay(map);
             if (hour == mem.cuckooHour) return;
             mem.cuckooHour = hour;

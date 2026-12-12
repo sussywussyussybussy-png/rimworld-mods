@@ -67,6 +67,7 @@ namespace OpenSeas
         public Dictionary<int, int> onStage = new Dictionary<int, int>();  // diver -> looks spent on the stage so far
         public int wound, strikes, cuckooHour = -1, unwound, unwinds;                        // the drowned clockworks (round 660)
         public bool toldWinding, grandfatherGave;
+        public int eveningUntil;                                          // the evening again, wound back past dusk (round 1603)
         public Dictionary<int, int> swung = new Dictionary<int, int>();      // diver -> looks under a pendulum sea lily (round 665)
         public List<int> mesmerised = new List<int>();
         public Dictionary<int, int> gazing = new Dictionary<int, int>();     // the drowned observatory (round 670): diver -> looks at a telescope
@@ -816,6 +817,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cuckooHour, "osCuckooHour", -1);
             Scribe_Values.Look(ref toldWinding, "osToldWinding", false);
             Scribe_Values.Look(ref grandfatherGave, "osGrandfatherGave", false);
+            Scribe_Values.Look(ref eveningUntil, "osEveningUntil", 0);
             Scribe_Collections.Look(ref swung, "osSwung", LookMode.Value, LookMode.Value);
             if (swung == null) swung = new Dictionary<int, int>();
             Scribe_Collections.Look(ref mesmerised, "osMesmerised", LookMode.Value);
