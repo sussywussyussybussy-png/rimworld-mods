@@ -2451,7 +2451,7 @@ namespace OpenSeas
         // THE TOYSHOP ("just as lame as the smithery and bakery"). One tall shop: the window along the front, the rocking
         // horse in it (PitToyshop's), the door, the counter by it; aisles of tall shelves of toys going back into the dark
         // (PitToyshop's toy shelves); at the back the dolls' house with its lights on and the train going round its table.
-        static void ToyshopLayout(PitPlan p)
+        static void ToyshopShelves(PitPlan p)          // the old one; ToyshopLayout is in PitPlaces21.cs
         {
             p.NoiseFloor(0.05f);
             CellRect b = Centred(p, Mathf.Min(p.W - 24, 120), Mathf.Min(p.H - 24, 110));

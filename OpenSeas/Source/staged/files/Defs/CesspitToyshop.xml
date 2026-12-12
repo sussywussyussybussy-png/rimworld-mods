@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 20 of the perfect cesspit: the drowned toyshop's jack-in-the-box and workshop, laid by ToyshopLayout (PitPlaces21.cs).
+     Art: tools/cesspit-art/art_toyshop.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JackInTheBox</defName>
+    <label>jack-in-the-box</label>
+    <description>A jack-in-the-box on the drowned toyshop's floor, red, letter blocks painted on its sides, the lid shut and the crank still. By day it does not move. Something inside is waiting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JackInTheBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JackInTheBoxSprung</defName>
+    <label>jack-in-the-box, sprung</label>
+    <description>A jack-in-the-box in the drowned toyshop at night, its lid flung back and the jack up on his spring, nodding, grinning, his ruff gone yellow. Nobody turned the crank. At dawn he goes back in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JackInTheBoxSprung</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ToymakerBench</defName>
+    <label>toymaker's bench</label>
+    <description>The bench in the drowned toyshop's workshop where the toys were made: a rocking horse's head half carved on the block, a top being painted, the paint pots open, the chisel down, curls of shavings. Some of the shavings are new. Taken apart: good wood, a little steel, a working part or two from the clockwork drawer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ToymakerBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>
