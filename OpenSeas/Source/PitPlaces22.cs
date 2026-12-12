@@ -124,10 +124,9 @@ namespace OpenSeas
             for (int z = sr.minZ + 3; z <= sr.maxZ - 3; z += 6) Put(p, phone, sr.maxX, z);
             foreach (int d in nDoors) Put(p, phone, d + 3, sr.maxZ - 1);
 
-            // ---- the street
-            for (int z = b.minZ - 12; z < b.minZ; z++)
-                for (int x = b.minX - 6; x <= b.maxX + 6; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
-            for (int x = b.minX - 2; x <= b.maxX + 2; x += 14) Most(p, lamp, x, b.minZ - 11, 0.9f);
+            // ---- the street (round 71): the exchange stands in its town, the high street past its doors, the terraces round
+            // about whose telephones it put through
+            T_Around(p, new List<CellRect> { b });
             Put(p, box, ccx - 8, b.minZ - 3); Put(p, box, ccx + 8, b.minZ - 3);
 
             ClearDoors(p);

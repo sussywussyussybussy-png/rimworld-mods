@@ -92,6 +92,8 @@ namespace OpenSeas
                 }
             Put(p, sign, b.minX - 1, mz + 4); Put(p, sign, b.minX - 1, mz - 4);
             for (int z = mz - half; z <= mz + half; z += 7) Most(p, lamp, b.minX - 10, z, 0.9f);
+            // (round 71) the alley stands in its town: the terraces round about, the street past its doors running on into them
+            T_Around(p, new List<CellRect> { b, Span(b.minX - 12, mz - half, b.minX - 1, mz + half) });
             // the service doors at the far end of the concourse, too
             Gap(p, new IntVec3(b.maxX, 0, mz + half - 2), false, 3);
 

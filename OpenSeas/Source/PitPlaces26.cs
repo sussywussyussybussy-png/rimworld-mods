@@ -104,12 +104,12 @@ namespace OpenSeas
                 for (int z = pub.minZ + 2; z <= pub.maxZ - 2; z += 3) { if (Mathf.Abs(z - mz) <= 4) continue; Most(p, bales, x, z, 0.45f); }
             Put(p, dray, b.maxX + 5, mz + 2);
 
-            // ---- the street
-            for (int z = b.minZ - 12; z < b.minZ; z++)
-                for (int x = b.minX - 6; x <= b.maxX + 6; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
-            for (int x = b.minX - 2; x <= b.maxX + 2; x += 14) Most(p, lamp, x, b.minZ - 11, 0.9f);
+            // ---- the street (round 71): the works stands in its town, the high street past its doors, the terraces round
+            // about that read its paper; the loading yard east kept clear
+            CellRect yard = Span(b.maxX + 1, mz - 6, b.maxX + 10, mz + 6);
+            T_Around(p, new List<CellRect> { b, yard });
             Put(p, stand, (nr.minX + nr.maxX) / 2 + 5, b.minZ - 3); Put(p, stand, mx + 12, b.minZ - 3);
-            for (int z = mz - 6; z <= mz + 6; z++) for (int x = b.maxX + 1; x <= b.maxX + 10; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
+            foreach (IntVec3 c in yard) if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); }
 
             ClearDoors(p);
             p.Rim(4f);
