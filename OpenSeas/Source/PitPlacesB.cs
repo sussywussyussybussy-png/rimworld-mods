@@ -238,6 +238,7 @@ namespace OpenSeas
             Put(p, chairs, office.maxX - 4, office.maxZ - 4);
             Put(p, cam, office.minX + 4, office.maxZ - 3);                   // an old one, put away
             // (round 85) the studio stands in its town: the high street past its door, the terraces whose people sat for it
+            tTheatre = true;                                                                       // (round 138) the picture studio stands in theatre-land
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
@@ -320,6 +321,7 @@ namespace OpenSeas
                     Put(p, F("RinkTable"), x, z); Most(p, F("BentwoodChair"), x - 1, z, 0.8f); Most(p, F("BentwoodChair"), x + 1, z, 0.8f);
                 }
             // (round 83) the rink stands in its town: the street past its doors, the terraces round about, the back lanes
+            tTheatre = true;                                                                       // (round 138) the rink stands in theatre-land
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);

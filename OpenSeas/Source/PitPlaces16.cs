@@ -161,6 +161,7 @@ namespace OpenSeas
             Fill(p, alley, dark);
             // (round 71) the theatre stands in its town: the high street past the foyer doors, the terraces round about, the
             // back lanes; the queue's rope posts on the pavement
+            tTheatre = true;                                                                       // (round 138) the stage stands in theatre-land
             T_Around(p, new List<CellRect> { house, Span(mx - wing - 1, sz - 1, mx + wing + 1, backRow), foyer, alley });
             for (int x = mx - 10; x <= mx - 5; x++) Put(p, rope, x, fBot - 2);
             for (int x = mx + 5; x <= mx + 10; x++) Put(p, rope, x, fBot - 2);

@@ -213,4 +213,16 @@
     <fillPercent>0.4</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlaybillHoarding</defName>
+    <label>playbill hoarding</label>
+    <description>A board fence along the pavement pasted over with playbills, layer on layer, the newest a great red-and-yellow bill with a star on it, every one of them for the same night. Nobody pasted the next week's. Taken apart: the boards.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlaybillHoarding</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,1.2)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
 </Defs>
