@@ -887,7 +887,7 @@ namespace OpenSeas
                 case "Toyshop": ToyshopLayout(p); return true;
                 case "Bakery": BakeryLayout(p); return true;
                 case "Studio": Complex(p, 18, 14, 6); return true;
-                case "Hotel": HotelLayout(p); return true;
+                case "Hotel": HotelGrid(p); return true;
                 case "Rink": Oval(p); return true;
                 case "Parlour": ParlourLayout(p); return true;
                 case "Barber": Complex(p, 9, 8, 5); return true;
@@ -2192,7 +2192,7 @@ namespace OpenSeas
         // THE GRAND HOTEL ("has no reception and the rooms are all empty"). Corridors of guest rooms (Complex), and round the
         // hole the lobby: carpet, pillars, palms, armchairs, the reception desk along its back with the keys behind it
         // (PitHotel's front desks); every room a bed turned down, a nightstand, a wardrobe and a chair.
-        static void HotelLayout(PitPlan p)
+        static void HotelGrid(PitPlan p)          // the old one; HotelLayout is in PitPlaces6.cs
         {
             Complex(p, 10, 10, 4);
             CellRect lobby = Centred(p, 44, 30);

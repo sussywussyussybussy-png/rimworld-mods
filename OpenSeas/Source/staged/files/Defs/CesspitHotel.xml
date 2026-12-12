@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LockedDoor</defName>
+    <label>locked door</label>
+    <description>A numbered door in a corridor of the drowned grand hotel, mahogany, a brass number, a brass handle that will not turn. Locked. Behind it, now and then, somebody moves about, and a drawer is opened and shut, and they are quiet again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LockedDoor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LockedDoorDND</defName>
+    <label>locked door, do not disturb</label>
+    <description>A numbered door in a corridor of the drowned grand hotel with a card hung on its handle: PLEASE DO NOT DISTURB. Locked. Whoever hung it out has not taken it in since the night the water came.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LockedDoorDND</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BreakfastTray</defName>
+    <label>breakfast tray</label>
+    <description>A breakfast tray left on the carpet outside a door of the drowned grand hotel, a silver dome, a pot of tea, the morning paper folded. Nobody has taken it in. The tea is still hot. The paper is the same day's every morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BreakfastTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RevolvingDoor</defName>
+    <label>revolving door</label>
+    <description>The drowned grand hotel's revolving door, four glazed wings on a brass post in a round drum. It turns by itself, slowly, as if someone were always just going in or coming out, and it gives a little push to whoever passes through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RevolvingDoor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <size>(2,2)</size>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DiningTable</defName>
+    <label>restaurant table</label>
+    <description>A round table in the drowned grand hotel's restaurant, a white cloth, laid for two, a rose in a silver vase, the two chairs pulled out a little. A table for two, booked for eight o'clock, every night.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DiningTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BarCounter</defName>
+    <label>bar</label>
+    <description>The mahogany bar of the drowned grand hotel, its brass foot rail, the beer pulls, glasses set out upside down on a cloth, a bottle left open. Last orders was called a long time ago and nobody went home.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BarCounter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GrandPiano</defName>
+    <label>grand piano</label>
+    <description>A black grand piano in the drowned hotel's palm court, its lid up on the stick, the music open at something light for the afternoon. Sometimes at tea time it plays a little, and the palms lean towards it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GrandPiano</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HotelStair</defName>
+    <label>grand staircase</label>
+    <description>The drowned grand hotel's staircase, white marble with a red carpet held down by brass rods, going up from the lobby to the first floor, which is not there. The carpet is worn in the middle, from guests coming down to dinner.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HotelStair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <fillPercent>0.0</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>
