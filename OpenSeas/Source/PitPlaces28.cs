@@ -87,6 +87,9 @@ namespace OpenSeas
             for (int x = mx - 4; x <= mx + 4; x += 2) Put(p, turn, x, b.minZ + 2);
             Put(p, counter, mx - 7, b.minZ + 3); Put(p, counter, mx - 6, b.minZ + 3); Put(p, counter, mx + 6, b.minZ + 3); Put(p, counter, mx + 7, b.minZ + 3);
             for (int z = b.minZ - 10; z < b.minZ; z++) for (int x = mx - 20; x <= mx + 20; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c)) { p.Clear(c); p.Floor(c, p.hi); } }
+            // (round 82) the lido stands in its seaside town: the front past the gate, the terraces of boarding houses round
+            // about, the back lanes
+            T_Around(p, new List<CellRect> { b, Span(mx - 20, b.minZ - 10, mx + 20, b.minZ - 1) });
 
             ClearDoors(p);
             p.Rim(4f);

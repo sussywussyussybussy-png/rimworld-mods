@@ -128,6 +128,9 @@ namespace OpenSeas
             }
             for (int x = g.minX + 10; x < shedX0; x += 16)
                 if (Mathf.Abs(x - cx) > 10) { Post(p, new IntVec3(x, 0, cz - 4)); Post(p, new IntVec3(x, 0, cz + 4)); }
+            // (round 79) the paraffin heaters down the walk, midway between the columns, to keep the frost off (lit at night)
+            for (int x = g.minX + 18; x < shedX0 - 4; x += 16)
+                if (Mathf.Abs(x - cx) > 12) Put(p, F("ParaffinHeater"), x, cz + (((x - g.minX) / 16) % 2 == 0 ? 2 : -2));
             // the gardener's yard at the far end
             Fill(p, Span(shedX0, g.minZ + 1, g.maxX - 1, g.maxZ - 1), p.hi);
             Put(p, F(PitGreenhouse.ShedDef), g.maxX - 2, cz + 10);

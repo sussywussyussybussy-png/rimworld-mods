@@ -118,7 +118,7 @@ namespace OpenSeas
         static void KitchenLayout(PitPlan p)
         {
             p.NoiseFloor(0.05f);
-            CellRect b = Centred(p, Mathf.Min(p.W - 24, 170), Mathf.Min(p.H - 24, 140));
+            CellRect b = Centred(p, p.W - 16, p.H - 16);          // (round 82) bigger than a town: the tiles go on to the dark
             Walls(p, b, p.main);
             int cx = b.CenterCell.x, cz = b.CenterCell.z;
             int nz = b.maxZ - 20, bx = b.maxX - 32, pass = b.minZ + 5;
