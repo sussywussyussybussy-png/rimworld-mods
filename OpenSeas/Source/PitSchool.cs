@@ -66,6 +66,11 @@
 //    photoNames). Its inspect string names everyone in it, and who is gone. Every evening at LookHour everyone in its
 //    room looks at it: OS_PitThought_SchoolPhoto, "the school photograph" (+1), "in the school photograph" (+2, if they
 //    are in it) or "faces in the photograph" (+1, if someone in it has died or left). ErrorOnce 81237230.
+//  - KEEPING CAVE (round 1572). The prefect caddisflies, in their blazer cases, are meant to keep order; but the first
+//    time the headmaster marabou would turn on a diver with a prefect caddisfly within CaveReach of them, the prefect
+//    hisses "cave!" (what you say at school when a master is coming), and the marabou does not start after that diver
+//    for CaveTicks (PitSchool.Cave, a per-pair skip in PitHunt; mem.caveKept and caveUntil, once a dive each diver).
+//    The diver has "someone kept cave" (OS_PitThought_KeptCave, +2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -245,6 +250,9 @@ namespace OpenSeas
         public const float TruantReach = 2.5f;
         public const int PhotoHour = 10;
         public const string PhotoDef = "OS_PitSchoolPhoto";
+        public const string PrefectDef = "Fish_Pit_PrefectCuttle", CaveThought = "OS_PitThought_KeptCave";
+        public const float CaveReach = 6f;
+        public const int CaveTicks = 1500;
 
         // The parts in the drowned school's play, "The Sea Comes In", handed out from a cardboard box.
         public static readonly string[] Parts =
@@ -334,6 +342,32 @@ namespace OpenSeas
                 Messages.Message("The " + f.LabelNoCount + " saw " + d.LabelShort + " and started forward, and the lollipop elephant swung up its trunk like a sign and held it there, and the " + f.LabelNoCount + " stopped, and waited, as it was taught, until " + d.LabelShort + " was safely across.", new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
             }
             else if (Rand.Chance(0.1f)) MoteMaker.ThrowText(whale.DrawPos, map, "*STOP*", 2f);
+            return true;
+        }
+
+        // ---------------------------------------------------------------- keeping cave (round 1572)
+        public static bool Cave(Pawn d, FishPawn f, Map map)
+        {
+            if (d == null || f == null || map == null || f.Fish == null || f.Fish.defName != HeadDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            int now = Find.TickManager.TicksGame;
+            int k = mem.caveKept.IndexOf(d.thingIDNumber);
+            if (k >= 0) return k < mem.caveUntil.Count && now < mem.caveUntil[k];
+            List<Pawn> prefects = PitLido.Alive(map, PrefectDef);
+            Pawn pr = null;
+            for (int i = 0; i < prefects.Count; i++)
+                if (prefects[i].Faction == null && !prefects[i].InMentalState && prefects[i].Position.InHorDistOf(d.Position, CaveReach)) { pr = prefects[i]; break; }
+            if (pr == null) return false;
+            mem.caveKept.Add(d.thingIDNumber);
+            while (mem.caveUntil.Count < mem.caveKept.Count - 1) mem.caveUntil.Add(0);
+            mem.caveUntil.Add(now + CaveTicks);
+            MoteMaker.ThrowText(pr.DrawPos, map, "*cave!*", 4f);
+            PitThoughts.Give(d, CaveThought);
+            Messages.Message("The headmaster marabou came round the corner of the corridor and saw " + d.LabelShort + ", and a prefect caddisfly by the coat pegs hissed \"cave!\" out of its blazer case, which is what you say at school when a master is coming; and " + d.LabelShort + " was round the next corner before the marabou had its gown straight. Prefects are not supposed to do that.",
+                new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             return true;
         }
 

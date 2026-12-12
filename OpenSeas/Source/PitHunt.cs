@@ -474,6 +474,7 @@ namespace OpenSeas
                     if (PitSchool.SeenAcross(d, f, map)) continue;          // the lollipop elephant sees them across (round 793)
                     if (PitSchool.Pupil(f, map)) continue;                  // a hunter that learned its lesson in detention (round 795)
                     if (PitSchool.Interviewing(f, map)) continue;           // the headmaster at parents' evening (round 796)
+                    if (PitSchool.Cave(d, f, map)) continue;                // a prefect caddisfly keeps cave for a diver (round 1572)
                     if (PitGreenhouse.ByTheShed(d, map)) continue;          // the lamp in the gardener's shed (round 801)
                     if (PitCinema.Seated(d, map)) continue;                 // shown to a seat by the usherette (round 811)
                     if (PitCinema.InTheirSeat(d, f, map)) continue;         // the late show tarpon lets the seated watch (round 814)

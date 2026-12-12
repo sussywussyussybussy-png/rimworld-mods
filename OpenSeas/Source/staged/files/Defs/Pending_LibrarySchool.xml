@@ -67,4 +67,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1572: a prefect caddisfly kept cave for a diver, when the headmaster marabou would have turned on them (PitSchool.Cave) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeptCave</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>someone kept cave</label>
+        <description>A caddisfly in a little blazer case hissed "cave" at me in the drowned school, just before the headmaster marabou came round the corner. A prefect. They are meant to be on the other side. I won't tell anyone.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
