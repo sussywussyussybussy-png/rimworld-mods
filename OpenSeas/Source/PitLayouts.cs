@@ -2360,7 +2360,7 @@ namespace OpenSeas
         // round the hole, each a shop at the front (the counter, the scales on it, shelves of loaves and tins behind) and
         // the bakehouse at the back through a door: the ovens along the back wall, fires still burning (PitBakery's),
         // kneading troughs before them, flour sacks against the walls.
-        static void BakeryLayout(PitPlan p)
+        static void BakeryShops(PitPlan p)          // the old one; BakeryLayout is in PitPlaces25.cs
         {
             p.NoiseFloor(0.05f);
             ThingDef oven = F(PitBakery.OvenDef), ctr = F("Counter"), scales = F("BakeryScales"), shelf = F("BreadShelf"), trough = F("KneadingTrough"), sacks = F("FlourSacks");

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 24 of the perfect cesspit: the drowned bakery's risen dough and the tea room's cake stands, laid by BakeryLayout
+     (PitPlaces25.cs). Art: tools/cesspit-art/art_bakery.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KneadingTroughRisen</defName>
+    <label>kneading trough, risen</label>
+    <description>A kneading trough in the drowned bakehouse in the small hours, the dough set to prove last thing at night risen up over its lip in great pale domes, breathing. The bakers came in at three to knock it back. Nobody comes now. By morning it has sunk again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KneadingTroughRisen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CakeStand</defName>
+    <label>cake stand</label>
+    <description>A cake on a silver stand in the drowned bakery's tea room, two tiers, pink icing, a cherry on the top, never cut. Under the water it has not gone stale. Some of it is still good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CakeStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>
