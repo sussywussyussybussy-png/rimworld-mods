@@ -31,6 +31,36 @@ def suckerring():
     im.save(OUT + 'PitSuckerRing.png')
 
 
+def dustbearhusk():
+    # round 1648: the dust bear's husk: its dried skin, a pale papery barrel lying on its side, ringed in bands like
+    # hoops, the round little mouth at the left end, torn open at the right end where it climbed out, and four of its
+    # eight little leg sleeves hanging empty and crumpled underneath; light from the upper left
+    S = 128
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    skin, shade, lit, band = (230, 222, 196, 255), (184, 172, 140, 255), (252, 248, 232, 255), (198, 186, 152, 255)
+    for x in (34, 52, 70, 88):                                                                            # leg sleeves
+        d.polygon([(x - 6, 78), (x + 6, 78), (x + 8, 96), (x + 2, 100), (x - 4, 94)], fill=shade, outline=OUTLINE)
+        d.line([(x - 2, 88), (x + 4, 90)], fill=(150, 138, 108, 255), width=2)
+    d.rounded_rectangle([14, 34, 112, 88], 26, fill=skin, outline=OUTLINE, width=4)                       # the barrel
+    for x in (34, 52, 70, 88):                                                                            # the hoops
+        d.arc([x - 10, 36, x + 10, 86], 300, 60, fill=band, width=3)
+    d.chord([16, 64, 110, 86], 0, 180, fill=shade)                                                        # shade below
+    d.rounded_rectangle([14, 34, 112, 88], 26, outline=OUTLINE, width=4)
+    d.line([(30, 42), (80, 40)], fill=lit, width=4)                                                       # light, upper left
+    d.ellipse([16, 52, 28, 66], fill=(120, 106, 84, 255), outline=OUTLINE, width=2)                       # the little mouth
+    d.rectangle([100, 30, 127, 92], fill=(0, 0, 0, 0))                                                    # cut the end off
+    rim = []
+    for k in range(13):                                                                                   # the torn rim
+        a = -math.pi / 2 + k / 12.0 * math.pi
+        r = 1.0 if k % 2 == 0 else 0.72
+        rim.append((100 + 10 * r * math.cos(a) * 1.4, 61 + 27 * r * math.sin(a)))
+    d.polygon([(100, 34)] + rim + [(100, 88)], fill=skin, outline=OUTLINE)
+    d.ellipse([92, 40, 110, 82], fill=(58, 50, 44, 255), outline=OUTLINE, width=3)                         # the opening
+    d.ellipse([96, 48, 106, 74], fill=(40, 34, 30, 255))
+    d.line([(101, 38), (110, 42)], fill=lit, width=2)                                                     # a papery flap
+    im.save(OUT + 'PitDustBearHusk.png')
+
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or ['suckerring']
+    names = sys.argv[1:] or ['suckerring', 'dustbearhusk']
     for n in names: globals()[n]()
