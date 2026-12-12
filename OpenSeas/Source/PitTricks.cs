@@ -9,11 +9,18 @@
 //    redesign 72; within 6 cells)
 //    long enough (about an hour and a half, all told) sees the old pictures they have cleaned, and is inspired: once a
 //    dive each, if an inspiration is to be had. And they make out the next piece of the cesspit's history (PitHistory).
+//  - THE SNAIL IS HEARD (round 1655). A diver within Hear cells of a clockwork snail that is still going hears it tick
+//    (OS_Pit_SnailTick, "*tick*" now and then); in its last Hurry ticks it ticks fast (OS_Pit_SnailHurry), and a
+//    message says so once as it starts to hurry, if anyone is on the layer. When it stops the spring is heard running
+//    out (OS_Pit_SnailStop), the great toll goes over the whole field and a ring of light goes out from every diving
+//    bell on it (PitStir.Peal). Sounds from Source/AudioGen/cloud/PitStirTricksAudio.py. ErrorOnce 81238050.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -22,6 +29,9 @@ namespace OpenSeas
         public const string Hermit = "Fish_Pit_ToothHermit", Inside = "Fish_Pit_Viperfish", Clock = "Fish_Pit_ClockworkSnail";
         public const float NotChance = 0.1f;
         public const int Countdown = 30000;
+        public const float Hear = 10f;          // round 1655: how near a diver must be to hear the snail
+        public const int Hurry = 3000;          // and for how long before it stops it ticks fast
+        static readonly Color Brass = new Color(0.9f, 0.75f, 0.4f);
 
         // what they remember is kept on the layer (PitMapMemory, round 594)
         public const string Mosaic = "Fish_Pit_MosaicFish";
@@ -39,7 +49,7 @@ namespace OpenSeas
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null) continue;
                 if (f.Fish.defName == Hermit && !f.Downed && f.Faction == null) NotAHermit(f, ours, mem);
-                else if (f.Fish.defName == Clock) Count(f, now, mem);
+                else if (f.Fish.defName == Clock) Count(f, now, mem, ours);
             }
             if (!PitBiomes.NightNow()) Mosaics(map, all, ours, mem);
         }
@@ -87,13 +97,21 @@ namespace OpenSeas
             Messages.Message("That was no tooth fangblenny: a viperfish was hiding in its tooth, and it has come out at " + by.LabelShort + ".", new LookTargets(v), MessageTypeDefOf.ThreatSmall, false);
         }
 
-        static void Count(FishPawn f, int now, PitMapMemory mem)
+        static void Count(FishPawn f, int now, PitMapMemory mem, IReadOnlyList<Pawn> ours)
         {
             int since;
             if (!mem.ticking.TryGetValue(f.thingIDNumber, out since)) { mem.ticking[f.thingIDNumber] = now; return; }
-            if (since < 0 || now - since < Countdown) return;
+            if (since < 0) return;
+            if (now - since < Countdown)
+            {
+                try { Heard(f, now - since, ours); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the clockwork snail ticking: " + e, 81238050); }
+                return;
+            }
             mem.ticking[f.thingIDNumber] = -1;
             Map map = f.Map;
+            try { Stopped(f, map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the clockwork snail ticking: " + e, 81238050); }
             // another stratum's rare visitor comes to see
             List<PitBiome> st = PitBiomes.Strata();
             var others = new List<string>();
@@ -112,6 +130,36 @@ namespace OpenSeas
             }
             Messages.Message("The clockwork snail has stopped ticking, and every bell on the field rang at once." + (visitor != null ? " Something has come to see what the bells were for." : ""),
                 new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // round 1655: a diver near the snail hears it; in its last hour it hurries
+        static void Heard(FishPawn f, int run, IReadOnlyList<Pawn> ours)
+        {
+            bool hurry = run >= Countdown - Hurry;
+            if (hurry && run - 250 < Countdown - Hurry && ours.Count > 0)
+                Messages.Message("The clockwork snail is ticking faster, the way a clock does near the end of its spring. Out on the field the bells are very still.",
+                    new LookTargets(f), MessageTypeDefOf.NeutralEvent, false);
+            bool near = false;
+            for (int j = 0; j < ours.Count && !near; j++) if (!ours[j].Dead && ours[j].Position.InHorDistOf(f.Position, Hear)) near = true;
+            if (!near) return;
+            SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail(hurry ? "OS_Pit_SnailHurry" : "OS_Pit_SnailTick");
+            if (s != null) s.PlayOneShot(new TargetInfo(f.Position, f.Map));
+            if (Rand.Chance(hurry ? 0.5f : 0.25f)) MoteMaker.ThrowText(f.DrawPos, f.Map, hurry ? "*tickticktick*" : "*tick*", Brass, 2f);
+        }
+
+        // round 1655: the spring runs out, and every bell on the field answers
+        static void Stopped(FishPawn f, Map map)
+        {
+            SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_SnailStop");
+            if (s != null) s.PlayOneShot(new TargetInfo(f.Position, map));
+            MoteMaker.ThrowText(f.DrawPos, map, "*click*", Brass, 3f);
+            if (Find.CurrentMap == map)
+            {
+                SoundDef toll = DefDatabase<SoundDef>.GetNamedSilentFail(PitBells.Toll);
+                if (toll != null) toll.PlayOneShotOnCamera(map);
+            }
+            PitStir stir = map.GetComponent<PitStir>();
+            if (stir != null) stir.Peal();
         }
 
         internal static Pawn Make(string defName)
