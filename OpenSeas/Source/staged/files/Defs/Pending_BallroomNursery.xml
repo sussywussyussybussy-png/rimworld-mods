@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1581: a masked ball at home, masquerade masks set out at a party (PitBallroom, CompPitMaskedBall) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MaskedBall</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a masked ball</label>
+        <description>There were masks from the drowned ballroom at the party and I wore one. For an evening nobody knew who I was, and I danced with people I see every day as if we had only just met.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

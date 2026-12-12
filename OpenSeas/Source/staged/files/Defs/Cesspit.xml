@@ -16564,6 +16564,7 @@
     <label>masquerade mask</label>
     <description>A gold half-mask on a stick, banded with black like the masquerade angelfish it came out of, with a little plume of red feathers at one side. Whoever holds it up is a stranger to everyone, and, for a moment, to themselves.</description>
     <thingClass>ThingWithComps</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitMasqueradeMask</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -16581,6 +16582,9 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitMaskedBall" />
+    </comps>
   </ThingDef>
   <!-- round 755: the floorwalker crocodile's name badge (PitKeepsakes, PitStore) -->
   <ThingDef ParentName="ResourceBase">
