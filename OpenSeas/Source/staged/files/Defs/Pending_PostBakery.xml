@@ -15,4 +15,46 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1576: a drowned loaf rolled flat by the rolling pin rhinoceros in the drowned bakery (PitBakery.Flatten) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitDrownedFlatbread</defName>
+    <label>rolled-flat loaf</label>
+    <description>A loaf from the drowned ovens, rolled out as flat and round as a plate by something very heavy and very patient. It is still warm, and still good, and it fits in a pocket now.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedFlatbread</texPath>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>MealSimple</preferability>
+      <joy>0.1</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.6</Nutrition>
+      <Mass>0.1</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RolledFlat</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rolled flat (the bread, not me)</label>
+        <description>A rhinoceros made like a rolling pin came for me in the drowned bakery, and smelt the bread in my pack, and rolled that flat instead. I have never been so glad to have brought a packed lunch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

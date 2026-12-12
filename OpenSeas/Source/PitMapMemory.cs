@@ -212,6 +212,7 @@ namespace OpenSeas
         public List<int> doughRisen = new List<int>();                          // round 837: dough camels that have risen, this dive
         public Dictionary<int, int> doughLifted = new Dictionary<int, int>(); // diver -> out of reach until (tick)
         public List<int> crumbsGiven = new List<int>();                         // round 838: divers who scattered crumbs for the crusty sparrows, this dive
+        public Dictionary<int, int> rhinoRolled = new Dictionary<int, int>(); // round 1576: a rolling pin rhinoceros that has rolled a diver's bread flat -> busy rolling until (tick)
         public List<int> turnedDown = new List<int>();                          // round 852: divers a chambermaid magpie has turned down, this dive
         public Dictionary<int, int> dndHung = new Dictionary<int, int>();     // diver -> do-not-disturb until (tick)
         public List<int> sleptAsGuest = new List<int>();                        // round 1566: turned-down divers seen asleep on the layer, this dive
@@ -1685,6 +1686,8 @@ namespace OpenSeas
             if (satForPortrait == null) satForPortrait = new List<int>();
             Scribe_Collections.Look(ref crumbsGiven, "osCrumbsGiven", LookMode.Value);
             if (crumbsGiven == null) crumbsGiven = new List<int>();
+            Scribe_Collections.Look(ref rhinoRolled, "osRhinoRolled", LookMode.Value, LookMode.Value);
+            if (rhinoRolled == null) rhinoRolled = new Dictionary<int, int>();
             Scribe_Collections.Look(ref doughRisen, "osDoughRisen", LookMode.Value);
             if (doughRisen == null) doughRisen = new List<int>();
             Scribe_Collections.Look(ref doughLifted, "osDoughLifted", LookMode.Value, LookMode.Value);

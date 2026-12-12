@@ -480,6 +480,7 @@ namespace OpenSeas
                     if (PitToyshop.Cracking(f, map)) continue;              // the nutcracker hyena is busy with a nut (round 825)
                     if (PitToyshop.Escorted(d, map)) continue;              // an escort of tin soldier ants (round 826)
                     if (PitBakery.Lifted(d, map)) continue;                 // lifted out of reach by a dough camel (round 837)
+                    if (PitBakery.Rolling(f, map)) continue;                // the rolling pin rhinoceros is busy rolling out bread (round 1576)
                     if (PitStudio.InNegative(d, f, map)) continue;          // a negative of themselves, a gap in the dark (round 847)
                     if (PitHotel.NotDisturbed(d, f, map)) continue;         // a do-not-disturb sign from the chambermaid (round 852)
                     if (PitHotel.Spun(f, map)) continue;                    // sent round the revolving door by the doorman (round 855)

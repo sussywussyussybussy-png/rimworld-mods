@@ -58,6 +58,13 @@
 //    body size over 3, hold their place); a hunter is knocked off its stride and stunned for SpillStun ticks; a diver
 //    has OS_PitThought_PushedByDough (+1). Nothing near, and the dough only sighs back in. Not once the baker has shut
 //    the ovens (round 839). ErrorOnce 81237260.
+//  - THE ROLLING PIN (round 1576). The rolling pin rhinoceros flattens what it finds. When one comes within FlattenReach
+//    of a diver carrying bread from the drowned bakery (a drowned loaf, bread rolls or sticky buns), it goes for the
+//    bread and not the diver: it rolls their pack flat. Every drowned loaf they carry comes out a rolled-flat loaf
+//    (OS_PitDrownedFlatbread, new art: the same meal, a third of the weight, and a side of bread at the sushi bar too);
+//    the rolls and buns are pressed into the flagstones and gone. If it was hunting, its hunt ends, and for RollTicks it
+//    hunts nobody, busy rolling out the flagstones (rhinoRolled, rhino -> until; PitBakery.Rolling, in PitHunt). Each
+//    rhinoceros once a dive. OS_PitThought_RolledFlat (+2). ErrorOnce 81237651.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -94,6 +101,9 @@ namespace OpenSeas
         public const string CrockDef = "OS_PitSourdoughCrock";
         public const int RiseTicks = 2500, SpillPush = 3, SpillStun = 300;
         public const float SpillReach = 2.9f;
+        public const string FlatDef = "OS_PitDrownedFlatbread";
+        public const float FlattenReach = 2f;
+        public const int RollTicks = 2500;
 
         // The loaves in the drowned ovens: "the loaf|what it tastes of".
         public static readonly string[] Loaves =
@@ -132,6 +142,8 @@ namespace OpenSeas
             Buns(map, mem);
             Dough(map, mem);
             Crumbs(map, mem);
+            try { Flatten(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rolling pin rhinoceros: " + e, 81237651); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(OvenDef);
             if (def == null) return;
             List<Thing> ovens = map.listerThings.ThingsOfDef(def);
@@ -246,7 +258,7 @@ namespace OpenSeas
             if (bar == null || !bar.Spawned) return 0f;
             PitLog log = PitLog.Get;
             if (log == null || log.loavesTasted.Count == 0) return 0f;
-            string[] defs = { LoafDef, RollDef };
+            string[] defs = { LoafDef, RollDef, FlatDef };
             for (int d = 0; d < defs.Length; d++)
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defs[d]);
@@ -455,6 +467,60 @@ namespace OpenSeas
             return mem != null && mem.doughLifted.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
+        // ---------------------------------------------------------------- the rolling pin (round 1576)
+        static void Flatten(Map map, PitMapMemory mem)
+        {
+            List<Pawn> rhinos = PitLido.Alive(map, SharkDef);
+            if (rhinos.Count == 0) return;
+            ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FlatDef);
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.inventory == null) continue;
+                Pawn r = null;
+                for (int i = 0; i < rhinos.Count; i++)
+                    if (!mem.rhinoRolled.ContainsKey(rhinos[i].thingIDNumber) && rhinos[i].Spawned && rhinos[i].Position.InHorDistOf(p.Position, FlattenReach)) { r = rhinos[i]; break; }
+                if (r == null) continue;
+                var bread = new List<Thing>();
+                foreach (Thing t in p.inventory.innerContainer)
+                    if (t.def.defName == LoafDef || t.def.defName == RollDef || t.def.defName == BunDef) bread.Add(t);
+                if (bread.Count == 0) continue;
+                mem.rhinoRolled[r.thingIDNumber] = now + RollTicks;
+                int loaves = 0, small = 0;
+                for (int i = 0; i < bread.Count; i++)
+                {
+                    if (bread[i].def.defName == LoafDef) loaves += bread[i].stackCount; else small += bread[i].stackCount;
+                    bread[i].Destroy();
+                }
+                if (loaves > 0 && fd != null)
+                {
+                    Thing flat = ThingMaker.MakeThing(fd);
+                    flat.stackCount = Math.Min(loaves, fd.stackLimit);
+                    if (!p.inventory.innerContainer.TryAdd(flat)) GenPlace.TryPlaceThing(flat, p.PositionHeld, map, ThingPlaceMode.Near);
+                }
+                bool hunting = r.InMentalState && r.MentalStateDef == MentalStateDefOf.ManhunterPermanent;
+                if (r.InMentalState && r.MentalState != null) r.MentalState.RecoverFromState();
+                PitThoughts.Give(p, "OS_PitThought_RolledFlat");
+                MoteMaker.ThrowText(r.DrawPos, map, "*flat*", 4f);
+                string what = loaves > 0 ? "every loaf in it came out as flat as a plate" + (small > 0 ? ", and the rolls and buns went into the flagstones and did not come out at all" : "")
+                                         : "the " + (small == 1 ? "bread" : small + " rolls and buns") + " in it went into the flagstones and did not come out at all";
+                Messages.Message("The rolling pin rhinoceros came down the aisle of the drowned bakery to " + p.LabelShort + (hunting ? ", which it had been hunting," : "") + " and stopped, and put its great pale nose to their pack, and smelt the bread in it, and rolled over the pack instead of them, back and forth, slowly, the way it was made to: " + what + ". Then it went off along the flagstones, rolling them out, very satisfied. It will not be after anybody for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // a rolling pin rhinoceros that has just rolled a diver's bread flat is busy rolling out the floor: it hunts nobody
+        public static bool Rolling(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            FishPawn fp = f as FishPawn;
+            if (fp == null || fp.Fish == null || fp.Fish.defName != SharkDef) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.rhinoRolled.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+        }
+
         // ---------------------------------------------------------------- the last loaf (round 839)
         static void LastLoaf(Map map, PitLog log)
         {
@@ -497,7 +563,7 @@ namespace OpenSeas
             if (PitBiomes.NightNow()) return;
             List<Pawn> crabs = PitLido.Alive(map, CrabDef);
             if (crabs.Count == 0) return;
-            string[] order = { BunDef, RollDef, LoafDef };
+            string[] order = { BunDef, RollDef, LoafDef, FlatDef };      // round 1576: a rolled-flat loaf crumbles too
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || p.inventory == null || mem.crumbsGiven.Contains(p.thingIDNumber)) continue;
