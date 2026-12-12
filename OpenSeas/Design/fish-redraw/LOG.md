@@ -1997,3 +1997,123 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 457: the fare dodger (phase 2, parallel batch 6)
 - Design round 1570. A diver with no ticket for the drowned line but a red fair ticket from the drowned fairground in their pack holds that up to the guard swordfish instead.
 - Files: Source/PitStation.cs, Source/PitLog.cs, Source/PitMapMemory.cs, Defs Pending_FairStation.xml Compiled clean.
+
+## 2026-12-12, round 458: the candle honeyguide (phase 2, parallel batch 7)
+- Design round 1571. At night in the drowned library a candle honeyguide chatters at a diver and flies off to a shelf and calls from it, back and forth the way honeyguides do; the diver who follows it finds the librarian's hidden drawer of candle ends, the page cockroaches scatter, the bird gets the wax, and OS_PitThought_FollowedTheHoneyguide (+3).
+- Files: Source/PitLibrary.cs, Source/PitLog.cs, Defs Pending_LibrarySchool.xml, PitArt_LibrarySchool.py, Textures/OpenSeas/Cesspit/PitLibraryCandle.png Compiled clean.
+
+## 2026-12-12, round 459: the prefect keeps cave (phase 2, parallel batch 7)
+- Design round 1572. In the drowned school, the first time the headmaster marabou would turn on a diver with a prefect caddisfly near them, the prefect hisses "cave!" and the marabou does not start after them for a while, once a dive each.
+- Files: Source/PitSchool.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_LibrarySchool.xml Compiled clean.
+
+## 2026-12-12, round 460: the thorn shrike's pruning (phase 2, parallel batch 7)
+- Design round 1573. The first time in a dive a hunting thorn shrike reaches a diver it does not bite: it prunes them, cropping their hair short (or, with none to spare, snipping at what they wear), and they have OS_PitThought_PrunedByShrike (-2).
+- Files: Source/PitGreenhouse.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_GreenhouseOrchard.xml Compiled clean.
+
+## 2026-12-12, round 461: the crossbill's snipping (phase 2, parallel batch 7)
+- Design round 1574. A pruner crossbill keeping beside a diver hops up into the egg tree they stand under and snips the dead grey eggs off, so the ripe clutch drops at once with a couple more eggs than the tree gives by itself, and OS_PitThought_CrossbillSnipped (+2).
+- Files: Source/PitOrchard.cs, Defs Pending_GreenhouseOrchard.xml Compiled clean.
+
+## 2026-12-12, round 462: the envelope mussel's letter (phase 2, parallel batch 7)
+- Design round 1575. By day an envelope mussel lies shut on the drowned post office floor like an unopened envelope, and a diver who stands over one a while sees it open, once a dive each: inside is a letter addressed to them by name, in their own handwriting, which they do not remember writing, from a later self.
+- Files: Source/PitPost.cs, Source/PitMapMemory.cs, Defs Pending_PostBakery.xml Compiled clean.
+
+## 2026-12-12, round 463: the rolling pin rhinoceros rolls bread flat (phase 2, parallel batch 7)
+- Design round 1576. A rolling pin rhinoceros that comes close to a diver carrying bread from the drowned bakery goes for the bread, not the diver, and rolls their pack flat: each drowned loaf becomes a rolled-flat loaf (OS_PitDrownedFlatbread), the same meal at a third of the weight, and rolls and buns are pressed into the flagstones.
+- Files: Source/PitBakery.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_PostBakery.xml, PitArt_PostBakery.py, Textures/OpenSeas/Cesspit/PitDrownedFlatbread.png Compiled clean.
+
+## 2026-12-12, round 464: the keeper's telescope looks out (phase 2, parallel batch 7)
+- Design round 1577. The keeper's telescope from the lighthouse's finale had no use at home.
+- Files: Source/PitLighthouse.cs, Defs Cesspit.xml (OS_PitKeeperTelescope), Pending_LighthouseLamps.xml Compiled clean.
+
+## 2026-12-12, round 465: looking in at the lit windows (phase 2, parallel batch 7)
+- Design round 1578. In the sunken city at night, a diver who stands at a window the lamplighter octopus has lit looks in, once a visit each, at a little lit room kept as somebody left it (OS_PitThought_LitWindow, +2), and now and then somebody at the table who was not there a moment ago looks up and lifts a hand (+4).
+- Files: Source/PitLamplighter.cs, Defs Pending_LighthouseLamps.xml Compiled clean.
+
+## 2026-12-12, round 466: leftovers for the cat (phase 2, parallel batch 7)
+- Design round 1579. On a day the family meal was held, the bar's cat is given a staff meal left over from it, one that would not keep till the next, instead of the fish trimming, and the trimming is saved.
+- Files: Source/SushiBar.cs (CatLeftover, FeedBowl) Compiled clean.
+
+## 2026-12-12, round 467: the clock strikes (phase 2, parallel batch 7)
+- Design round 1580. A bar clock chimes the hour softly while the bar is open and strikes twice at closing (new sounds, OS_Bar_ClockHour and OS_Bar_ClockClosing).
+- Files: Source/SushiBar.cs (ClockStrikes, KnewTheHour), Defs Pending_SushiBar4.xml, Cooking.xml (OS_BarClock description), Source/AudioGen/cloud/ClockStrike.py, Sounds/OpenSeas/Bar/ClockStrike1.wav, ClockStrike2.wav Compiled clean.
+
+## 2026-12-12, round 468: a masked ball at home (phase 2, parallel batch 7)
+- Design round 1581. The masquerade masks from the drowned ballroom had no use at home.
+- Files: Source/PitBallroom.cs, Defs Cesspit.xml (OS_PitMasqueradeMask), Pending_BallroomNursery.xml Compiled clean.
+
+## 2026-12-12, round 469: the rattle boxfish (phase 2, parallel batch 7)
+- Design round 1582. By day a rattle boxfish swims over to a diver and rattles its pebbles at them, once a dive each, choosing first a diver in a quiet mental break, which ends at once, then one close to one, then the nearest: OS_PitThought_RattledAt, +5 for one who needed it, +2 otherwise.
+- Files: Source/PitNursery.cs, Source/PitMapMemory.cs, Defs Pending_BallroomNursery.xml Compiled clean.
+
+## 2026-12-12, round 470: the keeper's keys rattled (phase 2, parallel batch 7)
+- Design round 1583. During a prison break at home, a colonist carrying the menagerie keeper's keys (OS_PitKeeperKeys) has a button to rattle them, and every escaping prisoner near stops dead at the sound, the way the menagerie's animals did at feeding time, and waits where they are to be taken back in.
+- Files: Source/PitMenagerie.cs, Defs Pending_MenagerieAquarium.xml Compiled clean.
+
+## 2026-12-12, round 471: the snorer hides divers (phase 2, parallel batch 7)
+- Design round 1584. On the upturned aquarium at night the snorer grouper sleeps on the floor and snores, and the turnkey dimetrodon, which hunts by listening at the glass for breathing, cannot hear a diver lying up beside one: it will not start on them, and one already hunting gives up when it comes near.
+- Files: Source/PitAquarium.cs, Source/PitMapMemory.cs, Defs Pending_MenagerieAquarium.xml Compiled clean.
+
+## 2026-12-12, round 472: the loofah star's scrub (phase 2, parallel batch 7)
+- Design round 1585. By day in the drowned bathhouse a loofah star glides over to a diver who keeps still and settles at their feet, and if they stay still a while it scrubs them all over, once a dive each: OS_PitThought_LoofahScrubbed (+3), and it counts as a bath for the matron.
+- Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/PitLido.cs (comment), Defs Cesspit.xml (loofah star), Pending_KitchenBath.xml Compiled clean.
+
+## 2026-12-12, round 473: the scullions' sweepings (phase 2, parallel batch 7)
+- Design round 1586. At night the scullions clear every crumb off the drowned kitchen's floor and push what they cannot eat under the stoves.
+- Files: Source/PitKitchen.cs, Source/PitMapMemory.cs, Defs Cesspit.xml (scullion) Compiled clean.
+
+## 2026-12-12, round 474: a clean month (phase 2, parallel batch 7)
+- Design round 1587. Each bar keeps count of the days with nothing new in its complaint book.
+- Files: Source/SushiBar.cs (CleanMonth, Complain, ComplaintLines), Defs Pending_SushiBar5.xml Compiled clean.
+
+## 2026-12-12, round 475: find a regular (phase 2, parallel batch 7)
+- Design round 1588. The ledger's regulars' cards have a little Find box over them: as you type, only the regulars whose name or usual matches stay in the table, with a count of how many are shown and a cross to clear it..
+- Files: Source/SushiBar.cs (Dialog_BarLedger) Compiled clean.
+
+## 2026-12-12, round 476: the moonfish's warmth (phase 2, parallel batch 7)
+- Design round 1589. The moonfish of the hollow moon is the one warm-blooded fish, and the hollow moon is cold: now a diver beside a moonfish has the pit's chill eased, and hypothermia too, and OS_PitThought_MoonfishWarm (+3).
+- Files: Source/PitHollow.cs, Defs Pending_HollowUnderside.xml Compiled clean.
+
+## 2026-12-12, round 477: the evening gourami's bubble nest (phase 2, parallel batch 7)
+- Design round 1590. A diver who comes up to the evening gourami in the upside-down sea, once a dive each, gets their head into one of its bubble rafts and has some of the air they have used back, with OS_PitThought_BubbleNest (+4).
+- Files: Source/PitUnderside.cs, Source/PitMapMemory.cs, Defs Pending_HollowUnderside.xml Compiled clean.
+
+## 2026-12-12, round 478: stuck in the lift (phase 2, parallel batch 7)
+- Design round 1591. Now and then, once a dive, the lift-operator spider's bell sticks between floors of the drowned department store with a diver in it, and they are held there an hour, safe from anything that hunts.
+- Files: Source/PitStore.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_StoreLaunderette.xml Compiled clean.
+
+## 2026-12-12, round 479: the wash going round (phase 2, parallel batch 7)
+- Design round 1592. At night a diver standing still at a washing machine in the drowned launderette calls a spin dolphin into the drum, and watches it go round, once a dive each: a little rest and recreation, the dizziness from being tumbled taken away, and OS_PitThought_WatchedWash (+3).
+- Files: Source/PitLaunderette.cs, Source/PitMapMemory.cs, Defs Pending_StoreLaunderette.xml Compiled clean.
+
+## 2026-12-12, round 480: dreams under the projector lens (phase 2, parallel batch 7)
+- Design round 1593. The projector lens from the drowned planetarium counts the nights each colonist sleeps in its room, and after five they dream one of the constellations the colony has not seen, and it counts as seen: OS_PitThought_LensDream (+2).
+- Files: Source/PitPlanetarium.cs, Defs Pending_TheatreStars.xml Compiled clean.
+
+## 2026-12-12, round 481: the footlights (phase 2, parallel batch 7)
+- Design round 1594. At night a diver standing on the drowned stage calls the footlight fireflies in out of the dark, and when enough have settled along the front their lanterns come up one after another and the diver, lit from below, gives a soliloquy to the black house: OS_PitThought_Footlights (+3), artistic practice and a little recreation, once a dive.
+- Files: Source/PitStage.cs, Source/PitMapMemory.cs, Defs Pending_TheatreStars.xml Compiled clean.
+
+## 2026-12-12, round 482: reading the guest book together (phase 2, parallel batch 7)
+- Design round 1595. With chairs on two sides of the guest book, two colonists can sit and read it at once, and once a day a pair reading together talk over it and read lines aloud: each has OS_ReadTogether about the other (+5 opinion) and a little social recreation.
+- Files: Source/GuestBook.cs, Defs Cooking.xml (OS_ReadGuestBookSit), Pending_SushiBar6.xml Compiled clean.
+
+## 2026-12-12, round 483: the best seat (phase 2, parallel batch 7)
+- Design round 1596. The best seat in the house is the one across from the host's post.
+- Files: Source/SushiBar.cs (BestSeat, WantsBestSeat, BestFor) Compiled clean.
+
+## 2026-12-12, round 484: easy pickings at the tar (phase 2, parallel batch 7)
+- Design round 1597. The basilosaurus hunts the tar pits at night, where anything stuck is easy: now it goes for wild creatures stuck in the tar and takes them, and divers near see it.
+- Files: Source/PitBasilosaurus.cs (new), Source/PitHunt.cs, Source/PitTarPools.cs (comment) Compiled clean.
+
+## 2026-12-12, round 485: what the ghost whale lost (phase 2, parallel batch 7)
+- Design round 1598. The ghost whale really does circle the whale fall, slow and always the same way round, as if looking for something it lost.
+- Files: Source/PitGhostWhale.cs (new), Source/PitWhaleSong.cs, Source/PitHunt.cs, Defs Pending_TarWhale.xml Compiled clean.
+
+## 2026-12-12, round 486: the evening again (phase 2, parallel batch 7)
+- Design round 1603. The second winding back of a dive in the drowned clockworks, the last the ratchet allows, runs past dusk, and it is the evening before again for two hours: the night's life has not come up yet and goes, the day's life comes back, the clock can strike again and the cuckoos are quiet.
+- Files: Source/PitClock.cs, Source/PitMapMemory.cs, Source/CesspitFish.cs, Defs Pending_ClockBells.xml Compiled clean.
+
+## 2026-12-12, round 487: saved by the bell (phase 2, parallel batch 7)
+- Design round 1604. Giant water bugs play dead when startled, and the great bell's toll startles them: when a bell ringer tolls at night, every helmet giant water bug near it lies still a while, and a diver it was hunting is saved by the bell (OS_PitThought_SavedByTheBell, +3).
+- Files: Source/PitBells.cs, Defs Pending_ClockBells.xml Compiled clean.

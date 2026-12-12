@@ -579,7 +579,7 @@ What it means for the build:
 - ~~Turning the hourglass during a raid: the raid's first hour unhappens for the raiders too (they forget where they were going).~~ Done in round 1408.
 - ~~A colonist mesmerised too often starting to keep the clockworks' time at home, waking on the hour.~~ Done in round 1389.
 - ~~A tick crab timer by a cook's stove making them work in time, a little faster.~~ Done in round 1321.
-- Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).
+- ~~Winding back so far that the night itself turns back into the previous evening (dusk again, the day roster returns).~~ Done in round 1603.
 - ~~A music box left playing by the cesspit hole calling the cogfish up to the beach.~~ Done in round 1318.
 - ~~The observatory's telescopes showing, if you look down one, the layer below this one, and what is on it.~~ Done in round 1388.
 - ~~A star chart drawn of the colony's twelve constellations, hung at home, that tells the colonists which night a comet eel crosses.~~ Done in round 1387 (the great star chart).
@@ -734,7 +734,7 @@ What it means for the build:
 - Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one. (Round 1441: the home lamp's wick, trimmed by one who trimmed the real one, is built, as a bonus rather than a chore.) (Round 1481: the crossing beams and the lost trader ship are built.)
 - Round 737 ideas: wick-lights set in a row at home along a path light it for colonists at night with a small "lit path" mood; five wick-lights at a dining table make a candlelit dinner (a sushi bar or meal mood); a wick octopus kept in the aquarium goes round lighting the other tanks. (Round 1438: the candlelit dinner is built, and wick-lights glow at home.) (Round 1453: the lit path is built.)
 - Round 738 ideas: at a round number of steps (150, 200) something new is at the bottom, a second lamp room below the first; a colonist who counts and gets a different number from the keeper's log, and the log corrects itself; the steps counted at home, a stair built down into the cesspit that is one step longer every season. (Round 1455: the miscount the log corrects is built.)
-- Round 739 ideas: the telescope used by a colonist at night shows something out to sea, a ship, a storm, a whale, a day early (a forecast); after the keeper is relieved, the next dive to the lighthouse has a new keeper in the log, writing in a colonist's hand; the drowned lido at 740: a diving board over nothing, a tiled pool of clearer water inside the sea, and a lifeguard's chair with something in it. (Round 1443: the log in a colonist's hand after the relief is built.)
+- Round 739 ideas: the telescope used by a colonist at night shows something out to sea, a ship, a storm, a whale, a day early (a forecast); after the keeper is relieved, the next dive to the lighthouse has a new keeper in the log, writing in a colonist's hand; the drowned lido at 740: a diving board over nothing, a tiled pool of clearer water inside the sea, and a lifeguard's chair with something in it. (Round 1443: the log in a colonist's hand after the relief is built.) (Round 1577: the keeper's telescope looks out is built.)
 - Round 740 ideas for the drowned lido (741-749): the lifeguard alive, who blows a whistle and every hunter on the layer leaves the pool alone; the café on the terrace, opening at eleven, ices; the drain shark coming out of the deep end at closing time (a bell at 18:00), so the pools empty; a bathing hut that changes a diver's clothes into a striped costume (cosmetic) and keeps their pack dry; a deckchair brought home, a comfortable seat with a seaside mood; a gala, every board dived off in one dive, the finale.
 - Round 741 ideas: the whistle blown at home calls every colonist out of the water (out of a swimming area, if Open Seas has one) at once; the lifeguard's chair as a feature, and a diver who sits in it watches the whole pool and sees what's coming (hunters marked); a drowning diver at the lido pulled out by the lifeguard, alive, once. (Round 1447: the whistle at home is built.) (Round 1448: the drowning diver pulled out is built.) (Round 1449: the lifeguard's chair as a feature is built; all three are done.)
 - Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area. (Round 1444: the seafront and the deckchair that folds are built.) (Round 1485: the striped windbreak is built.)
@@ -765,7 +765,7 @@ What it means for the build:
 - Mannequin crabs that copy a diver's pose, and a diver who stands still beside one long enough is mistaken for a mannequin by hunters
 - The floorwalker shark's "can I help you?": it follows a diver without attacking unless they pick something up
 - Things for sale on the deep floors, paid for in silver at a till that rings itself up
-- The lift stuck between floors now and then: a diver and the angler trapped for an hour, and they become friends (the angler follows them for the rest of the dive)
+- ~~The lift stuck between floors now and then: a diver and the angler trapped for an hour, and they become friends (the angler follows them for the rest of the dive)~~ Done in round 1591.
 - Lift music: while a diver is in the store at night a faint tune plays and calms the floorwalker shark for a while
 - A roof garden feature with potted kelp and a sundial that tells the time of the surface, not the sea
 - A naughty-and-nice list kept by the grotto seal across dives, readable at home, that changes as colonists do good and bad things
@@ -814,7 +814,7 @@ What it means for the build:
 - ~~A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded~~ Done in round 1470.
 - ~~The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)~~ Done in round 1469.
 - ~~The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most~~ Done in round 769.
-- A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen
+- ~~A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen~~ Done in round 1593.
 - Children (or the youngest colonist) sleeping better under it, a cure for night terrors
 - Several lenses in one room joining their skies into one constellation of the real sky, the colony's own
 - Two divers standing still with orrery fish round both becoming a double star, and the fish going round both in figure eights
@@ -830,7 +830,7 @@ What it means for the build:
 - ~~For the ballroom: little gold chairs along the wall; a diver who sits out three dances is a wallflower, and the wallflower whale comes to sit beside them~~ Done in round 1479.
 - ~~For the ballroom: find the band; it is behind the last mirror, and a diver who finds it can ask for a number~~ Done in round 1480.
 - For the ballroom: a conductor's baton from the band, and a colony band at home that plays a slow number for a raid
-- For the ballroom: a masked ball at home; colonists holding masks at a party have a better time
+- ~~For the ballroom: a masked ball at home; colonists holding masks at a party have a better time~~ Done in round 1581.
 - For the ballroom: the unmasking at midnight, when every masquerade cuttle shows what is under its bands
 - For the ballroom: a chandelier at home from forty cut-glass drops, that fills its room with little rainbows (beauty, and a mood for anyone who eats under it)
 - For the ballroom: lure the cutting-in shark under the midnight chandelier
@@ -880,18 +880,18 @@ What it means for the build:
 - Sowing the packets at home: a seed tray building that grows one strange plant per packet.
 - The orchid whale on the roof turns the whole house pink: hunters cannot see in the pink light.
 - Who lives in the shed: when all sixteen pieces of advice are heard, the door opens all the way.
-- The thorn shark prunes: a diver it catches among the beds loses a lock of hair (cosmetic) and the bed grows taller.
+- ~~The thorn shark prunes: a diver it catches among the beds loses a lock of hair (cosmetic) and the bed grows taller.~~ Done in round 1573.
 - The orchid whale on the roof: the whole house goes pink, and hunters cannot see in the pink light.
-- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
-- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
+- ~~The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.~~ Done in round 1573.
+- ~~The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.~~ Done in round 1573.
 - The sunflowers all turn at once to face something coming down the aisle.
 - Sunflower seeds: a diver who picks a head that is not looking at anything gets seeds that make a fine snack at home.
-- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
-- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
+- ~~The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.~~ Done in round 1573.
+- ~~The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.~~ Done in round 1573.
 - The greenhouse finale (809): every packet sown at home, and the greenhouse flowers all at once, up through the glass.
-- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
+- ~~The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.~~ Done in round 1573.
 - The gardener revealed (809): all sixteen pieces of advice heard, and the shed door opens all the way.
-- The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.
+- ~~The thorn shark's pruning: a diver it catches among the beds has their hair trimmed and the beds grow taller.~~ Done in round 1573.
 - The gardener revealed (809): all sixteen pieces of advice heard, and the shed door opens all the way.
 - The greenhouse finale (809): the gardener revealed when all sixteen pieces of advice are heard, or every packet come up at home: the greenhouse flowers all at once.
 - The drowned cinema (810): velvet seats, a film nobody made, an usherette with a torch, ices at the interval.
@@ -963,7 +963,7 @@ What it means for the build:
 - Bread at the sushi bar: a loaf from the drowned oven within reach of a sushi bar, a side of bread, the review better for every loaf tasted.
 - - The loaves that never stop rising: a loaf left on the layer swells each hour and shoves creatures and divers aside.
 - - The wedding cake whale waits to be cut: two divers together cut a slice and share it (a romance nudge).
-- - Yeast squid make the dough rise at night; flour cuttle leave white footprints that hunters follow; the rolling pin shark flattens.
+- ~~- Yeast squid make the dough rise at night; flour cuttle leave white footprints that hunters follow; the rolling pin shark flattens.~~ Done in round 1576.
 - - The loaves that never stop rising: a loaf left on the layer swells each hour and shoves creatures and divers aside.
 - - Yeast squid breathe on the dough at night; flour cuttle leave white footprints that hunters follow; the rolling pin shark flattens.
 - - A bakery finale at 839: all sixteen loaves tasted, and the baker's starter (a sourdough crock) for home.
@@ -4550,6 +4550,126 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1604 (12 Dec), saved by the bell
+Giant water bugs play dead when startled, and the great bell's toll startles them: when a bell ringer tolls at night, every helmet giant water bug near it lies still a while, and a diver it was hunting is saved by the bell (OS_PitThought_SavedByTheBell, +3). ErrorOnce 81237792.
+Files: Source/PitBells.cs, Defs Pending_ClockBells.xml
+
+### Round 1603 (12 Dec), the evening again
+The second winding back of a dive in the drowned clockworks, the last the ratchet allows, runs past dusk, and it is the evening before again for two hours: the night's life has not come up yet and goes, the day's life comes back, the clock can strike again and the cuckoos are quiet. OS_PitThought_EveningAgain (+3), and a message when night comes down again. ErrorOnce 81237790-81237791.
+Files: Source/PitClock.cs, Source/PitMapMemory.cs, Source/CesspitFish.cs, Defs Pending_ClockBells.xml
+
+### Round 1598 (12 Dec), what the ghost whale lost
+The ghost whale really does circle the whale fall, slow and always the same way round, as if looking for something it lost. When the mourning whale sings it turns to the song and goes to it, and the two sing together: every colonist near has OS_PitThought_GhostWhaleFound (+5), and an hour later the ghost whale fades out over the ribs and is gone. ErrorOnce 81237761-81237762.
+Files: Source/PitGhostWhale.cs (new), Source/PitWhaleSong.cs, Source/PitHunt.cs, Defs Pending_TarWhale.xml
+
+### Round 1597 (12 Dec), easy pickings at the tar
+The basilosaurus hunts the tar pits at night, where anything stuck is easy: now it goes for wild creatures stuck in the tar and takes them, and divers near see it. While it is busy with what it took from the tar it turns on no diver, but a diver stuck in the tar is seen from twice as far, so wading is worse than keeping to the bones. ErrorOnce 81237760.
+Files: Source/PitBasilosaurus.cs (new), Source/PitHunt.cs, Source/PitTarPools.cs (comment)
+
+### Round 1596 (12 Dec), the best seat
+The best seat in the house is the one across from the host's post. A critic, or a wealthy diner, takes it if it is free and not kept for anyone, and a wealthy diner who eats there while the host is at the post tips a little more, and says so in the review. ErrorOnce 81237751-81237752.
+Files: Source/SushiBar.cs (BestSeat, WantsBestSeat, BestFor)
+
+### Round 1595 (12 Dec), reading the guest book together
+With chairs on two sides of the guest book, two colonists can sit and read it at once, and once a day a pair reading together talk over it and read lines aloud: each has OS_ReadTogether about the other (+5 opinion) and a little social recreation. ErrorOnce 81237750.
+Files: Source/GuestBook.cs, Defs Cooking.xml (OS_ReadGuestBookSit), Pending_SushiBar6.xml
+
+### Round 1594 (12 Dec), the footlights
+At night a diver standing on the drowned stage calls the footlight fireflies in out of the dark, and when enough have settled along the front their lanterns come up one after another and the diver, lit from below, gives a soliloquy to the black house: OS_PitThought_Footlights (+3), artistic practice and a little recreation, once a dive. The understudy still hunts the stage at night. ErrorOnce 81237745.
+Files: Source/PitStage.cs, Source/PitMapMemory.cs, Defs Pending_TheatreStars.xml
+
+### Round 1593 (12 Dec), dreams under the projector lens
+The projector lens from the drowned planetarium counts the nights each colonist sleeps in its room, and after five they dream one of the constellations the colony has not seen, and it counts as seen: OS_PitThought_LensDream (+2). Once all are seen they dream an old one, or now and then the old sky. The lens shows each colonist's nights. ErrorOnce 81237740-81237741.
+Files: Source/PitPlanetarium.cs, Defs Pending_TheatreStars.xml
+
+### Round 1592 (12 Dec), the wash going round
+At night a diver standing still at a washing machine in the drowned launderette calls a spin dolphin into the drum, and watches it go round, once a dive each: a little rest and recreation, the dizziness from being tumbled taken away, and OS_PitThought_WatchedWash (+3). ErrorOnce 81237735.
+Files: Source/PitLaunderette.cs, Source/PitMapMemory.cs, Defs Pending_StoreLaunderette.xml
+
+### Round 1591 (12 Dec), stuck in the lift
+Now and then, once a dive, the lift-operator spider's bell sticks between floors of the drowned department store with a diver in it, and they are held there an hour, safe from anything that hunts. Then it moves on: OS_PitThought_LiftStuck (+3), and the spider is their friend for the rest of the dive, keeping by them, and once, when something hunting comes near, it takes them into its bell and up a floor out of reach. A diver drafted away climbs out through the roof hatch. ErrorOnce 81237730-81237731.
+Files: Source/PitStore.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_StoreLaunderette.xml
+
+### Round 1590 (12 Dec), the evening gourami's bubble nest
+A diver who comes up to the evening gourami in the upside-down sea, once a dive each, gets their head into one of its bubble rafts and has some of the air they have used back, with OS_PitThought_BubbleNest (+4). ErrorOnce 81237721.
+Files: Source/PitUnderside.cs, Source/PitMapMemory.cs, Defs Pending_HollowUnderside.xml
+
+### Round 1589 (12 Dec), the moonfish's warmth
+The moonfish of the hollow moon is the one warm-blooded fish, and the hollow moon is cold: now a diver beside a moonfish has the pit's chill eased, and hypothermia too, and OS_PitThought_MoonfishWarm (+3). Its curious habit already brings it up to divers. ErrorOnce 81237720.
+Files: Source/PitHollow.cs, Defs Pending_HollowUnderside.xml
+
+### Round 1588 (12 Dec), find a regular
+The ledger's regulars' cards have a little Find box over them: as you type, only the regulars whose name or usual matches stay in the table, with a count of how many are shown and a cross to clear it.
+Files: Source/SushiBar.cs (Dialog_BarLedger)
+
+### Round 1587 (12 Dec), a clean month
+Each bar keeps count of the days with nothing new in its complaint book. Thirty of them, with at least twenty plates served, is a clean month: a message, and the paid staff have OS_Bar_CleanMonth (+4). A new one-star entry starts the count again. The ledger shows how far along the bar is and how many clean months it has kept. ErrorOnce 81237710.
+Files: Source/SushiBar.cs (CleanMonth, Complain, ComplaintLines), Defs Pending_SushiBar5.xml
+
+### Round 1586 (12 Dec), the scullions' sweepings
+At night the scullions clear every crumb off the drowned kitchen's floor and push what they cannot eat under the stoves. On a morning after they were out, the first diver to a stove reaches under it, once a morning: a few old coins and a curio, and now and then a swallowed ring, a sealed jar, or a recipe card. ErrorOnce 81237701-81237702.
+Files: Source/PitKitchen.cs, Source/PitMapMemory.cs, Defs Cesspit.xml (scullion)
+
+### Round 1585 (12 Dec), the loofah star's scrub
+By day in the drowned bathhouse a loofah star glides over to a diver who keeps still and settles at their feet, and if they stay still a while it scrubs them all over, once a dive each: OS_PitThought_LoofahScrubbed (+3), and it counts as a bath for the matron. It has no patience with a verruca from the drowned lido's tiles and scrubs that away too, the second cure besides the chlorine goby. ErrorOnce 81237700.
+Files: Source/PitBath.cs, Source/PitMapMemory.cs, Source/PitLido.cs (comment), Defs Cesspit.xml (loofah star), Pending_KitchenBath.xml
+
+### Round 1584 (12 Dec), the snorer hides divers
+On the upturned aquarium at night the snorer grouper sleeps on the floor and snores, and the turnkey dimetrodon, which hunts by listening at the glass for breathing, cannot hear a diver lying up beside one: it will not start on them, and one already hunting gives up when it comes near. OS_PitThought_HidInSnoring (+2). ErrorOnce 81237692.
+Files: Source/PitAquarium.cs, Source/PitMapMemory.cs, Defs Pending_MenagerieAquarium.xml
+
+### Round 1583 (12 Dec), the keeper's keys rattled
+During a prison break at home, a colonist carrying the menagerie keeper's keys (OS_PitKeeperKeys) has a button to rattle them, and every escaping prisoner near stops dead at the sound, the way the menagerie's animals did at feeding time, and waits where they are to be taken back in. OS_PitThought_KeysRattled (+3). ErrorOnce 81237690-81237691.
+Files: Source/PitMenagerie.cs, Defs Pending_MenagerieAquarium.xml
+
+### Round 1582 (12 Dec), the rattle boxfish
+By day a rattle boxfish swims over to a diver and rattles its pebbles at them, once a dive each, choosing first a diver in a quiet mental break, which ends at once, then one close to one, then the nearest: OS_PitThought_RattledAt, +5 for one who needed it, +2 otherwise. ErrorOnce 81237681.
+Files: Source/PitNursery.cs, Source/PitMapMemory.cs, Defs Pending_BallroomNursery.xml
+
+### Round 1581 (12 Dec), a masked ball at home
+The masquerade masks from the drowned ballroom had no use at home. Now masks set out in a party's gathering place are worn, one guest to a mask, and the masked guests have a better time of it (OS_PitThought_MaskedBall, +5, and a little more recreation while the party lasts), now and then asking "who is that?". ErrorOnce 81237680.
+Files: Source/PitBallroom.cs, Defs Cesspit.xml (OS_PitMasqueradeMask), Pending_BallroomNursery.xml
+
+### Round 1580 (12 Dec), the clock strikes
+A bar clock chimes the hour softly while the bar is open and strikes twice at closing (new sounds, OS_Bar_ClockHour and OS_Bar_ClockClosing). After that a seated diner whose patience runs out before the plate comes knew the hour and leaves quietly: no one-star review, no scrawl in the guest book, no walkout counted. Not at a banquet or a wedding. ErrorOnce 81237671-81237672.
+Files: Source/SushiBar.cs (ClockStrikes, KnewTheHour), Defs Pending_SushiBar4.xml, Cooking.xml (OS_BarClock description), Source/AudioGen/cloud/ClockStrike.py, Sounds/OpenSeas/Bar/ClockStrike1.wav, ClockStrike2.wav
+
+### Round 1579 (12 Dec), leftovers for the cat
+On a day the family meal was held, the bar's cat is given a staff meal left over from it, one that would not keep till the next, instead of the fish trimming, and the trimming is saved. It counts as the day's bowl all the same, and the bar counts the meals that went to the cat. ErrorOnce 81237670.
+Files: Source/SushiBar.cs (CatLeftover, FeedBowl)
+
+### Round 1578 (12 Dec), looking in at the lit windows
+In the sunken city at night, a diver who stands at a window the lamplighter octopus has lit looks in, once a visit each, at a little lit room kept as somebody left it (OS_PitThought_LitWindow, +2), and now and then somebody at the table who was not there a moment ago looks up and lifts a hand (+4). ErrorOnce 81237661.
+Files: Source/PitLamplighter.cs, Defs Pending_LighthouseLamps.xml
+
+### Round 1577 (12 Dec), the keeper's telescope looks out
+The keeper's telescope from the lighthouse's finale had no use at home. Now a colonist can sit and look out through it, out of doors, for recreation, and once a night whoever is at it sees something a day early: lights coming when a raid is on its way, a ship's lights before a trader comes, a storm that really does arrive, a whale, or a light going round far out where there is nothing, which is the drowned lighthouse itself. OS_PitThought_KeeperTelescope. ErrorOnce 81237660.
+Files: Source/PitLighthouse.cs, Defs Cesspit.xml (OS_PitKeeperTelescope), Pending_LighthouseLamps.xml
+
+### Round 1576 (12 Dec), the rolling pin rhinoceros rolls bread flat
+A rolling pin rhinoceros that comes close to a diver carrying bread from the drowned bakery goes for the bread, not the diver, and rolls their pack flat: each drowned loaf becomes a rolled-flat loaf (OS_PitDrownedFlatbread), the same meal at a third of the weight, and rolls and buns are pressed into the flagstones. Its hunt ends and it leaves off hunting for a while; OS_PitThought_RolledFlat, "the bread, not me" (+2). The flat loaf is still a side of bread at the sushi bar. ErrorOnce 81237651.
+Files: Source/PitBakery.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_PostBakery.xml, PitArt_PostBakery.py, Textures/OpenSeas/Cesspit/PitDrownedFlatbread.png
+
+### Round 1575 (12 Dec), the envelope mussel's letter
+By day an envelope mussel lies shut on the drowned post office floor like an unopened envelope, and a diver who stands over one a while sees it open, once a dive each: inside is a letter addressed to them by name, in their own handwriting, which they do not remember writing, from a later self. Read at home, OS_PitThought_LetterFromMyself (+4); anyone else reading it has the ordinary letter thought, and writing back still works. Sometimes a sea pearl comes with it. ErrorOnce 81237650.
+Files: Source/PitPost.cs, Source/PitMapMemory.cs, Defs Pending_PostBakery.xml
+
+### Round 1574 (12 Dec), the crossbill's snipping
+A pruner crossbill keeping beside a diver hops up into the egg tree they stand under and snips the dead grey eggs off, so the ripe clutch drops at once with a couple more eggs than the tree gives by itself, and OS_PitThought_CrossbillSnipped (+2). A brood oviraptor near enough at night still sees the eggs fall. Also fixed: the first "ripe eggs have fallen" message pointed at an egg stack that could merge away. ErrorOnce 81237641.
+Files: Source/PitOrchard.cs, Defs Pending_GreenhouseOrchard.xml
+
+### Round 1573 (12 Dec), the thorn shrike's pruning
+The first time in a dive a hunting thorn shrike reaches a diver it does not bite: it prunes them, cropping their hair short (or, with none to spare, snipping at what they wear), and they have OS_PitThought_PrunedByShrike (-2). Then it drops the hunt and flies to the nearest sunflower to hang up what it took, and that sunflower grows a foot taller and gives twice the seeds; it will not hunt that diver again that dive. ErrorOnce 81237640.
+Files: Source/PitGreenhouse.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_GreenhouseOrchard.xml
+
+### Round 1572 (12 Dec), the prefect keeps cave
+In the drowned school, the first time the headmaster marabou would turn on a diver with a prefect caddisfly near them, the prefect hisses "cave!" and the marabou does not start after them for a while, once a dive each. Prefects are not supposed to do that. OS_PitThought_KeptCave (+2).
+Files: Source/PitSchool.cs, Source/PitHunt.cs, Source/PitMapMemory.cs, Defs Pending_LibrarySchool.xml
+
+### Round 1571 (12 Dec), the candle honeyguide
+At night in the drowned library a candle honeyguide chatters at a diver and flies off to a shelf and calls from it, back and forth the way honeyguides do; the diver who follows it finds the librarian's hidden drawer of candle ends, the page cockroaches scatter, the bird gets the wax, and OS_PitThought_FollowedTheHoneyguide (+3). The first time ever there is the librarian's own candle with a letter (OS_PitLibraryCandle), a little light for home that never burns down; every night at ten, everyone awake in its room reads after hours (+2, and a little learning). Later finds are the library's fines tin. ErrorOnce 81237630-81237631.
+Files: Source/PitLibrary.cs, Source/PitLog.cs, Defs Pending_LibrarySchool.xml, PitArt_LibrarySchool.py, Textures/OpenSeas/Cesspit/PitLibraryCandle.png
 
 ### Round 1570 (12 Dec), the fare dodger
 A diver with no ticket for the drowned line but a red fair ticket from the drowned fairground in their pack holds that up to the guard swordfish instead. It punches it and leaves them be for the rest of the dive, and they have OS_PitThought_FareDodger (+3). Once in a diver's life: after that the guard knows the face and is not having it twice. ErrorOnce 81237622.

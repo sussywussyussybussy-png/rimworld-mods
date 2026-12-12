@@ -33937,4 +33937,539 @@
     </stages>
   </ThoughtDef>
 
+  <!-- from batch 7: BallroomNursery -->
+
+  <!-- round 1581: a masked ball at home, masquerade masks set out at a party (PitBallroom, CompPitMaskedBall) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MaskedBall</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a masked ball</label>
+        <description>There were masks from the drowned ballroom at the party and I wore one. For an evening nobody knew who I was, and I danced with people I see every day as if we had only just met.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1582: the rattle boxfish rattles at a diver in the drowned nursery (PitNursery.Rattles) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_RattledAt</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rattled at by a boxfish</label>
+        <description>A little pink boxfish in the drowned nursery swam right up to me and shook its pebbles at me, very seriously, as if I were a baby. I laughed. I think that was the idea.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a rattle when I needed one</label>
+        <description>I was at the end of my rope down there, and a boxfish full of pebbles came and rattled at me like I was a baby who wouldn't stop crying. I laughed, despite everything. I didn't know I still could.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: ClockBells -->
+
+  <!-- round 1603: the drowned clockworks wound back past dusk, and the evening before comes again (PitClock.EveningAgain) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_EveningAgain</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the evening again</label>
+        <description>We wound the clock back so far that the night undid itself, and it was yesterday evening again at the bottom of the sea. I had the same light twice. I don't know what I did with it the first time.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1604: a bell ringer's toll startles a hunting helmet giant water bug into playing dead (PitBells.PlayDead) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SavedByTheBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saved by the bell</label>
+        <description>A water bug the length of my leg was coming for me among the diving bells, and then a great bell rang somewhere in the dark and it simply rolled over and lay there like a dead thing. I didn't wait to see if it was pretending.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: GreenhouseOrchard -->
+
+  <!-- round 1573: the thorn shrike's pruning, in the drowned greenhouse (PitGreenhouse.Pruning) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PrunedByShrike</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pruned by the thorn shrike</label>
+        <description>The thorn shrike caught me among the beds in the drowned greenhouse, and it did not bite. It pruned me. One snip, very neat, and off it went to hang the bit of me up among the flowers. I keep putting my hand up to where it was.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1574: the crossbill's snipping, in the egg orchard (PitOrchard.Snipped) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CrossbillSnipped</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a crossbill went over the tree for me</label>
+        <description>A little red finch with its bill crossed like a pair of shears hopped up into an egg tree over my head and snipped all the dead eggs off it, and then the good ones fell into my hands. It did not look at me once. It knew its job.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: HollowUnderside -->
+
+  <!-- the moonfish's warmth (round 1589, PitHollow.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MoonfishWarm</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>warmed by a moonfish</label>
+        <description>A round silver fish came and hung beside me on the hollow moon, and it was warm. Warm as a hand. Everything else down there was cold and grey and still, and it stayed with me a while.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the evening gourami's bubble nest (round 1590, PitUnderside.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_BubbleNest</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>breathed a bubble nest</label>
+        <description>A fish the size of a cow and the colour of a sunset blew a raft of bubbles over me, and I put my head in it and breathed. The air in it was warm, and it tasted of evening.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: KitchenBath -->
+
+  <!-- round 1585: scrubbed all over by a loofah star in the drowned bathhouse (PitBath.Loofahs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LoofahScrubbed</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>scrubbed by a loofah star</label>
+        <description>I stood still a minute in the drowned bathhouse and a starfish like a cushion came and scrubbed me, everywhere, very slowly and very firmly, and would not be told. I have never been so clean. I feel about six.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: LibrarySchool -->
+
+  <!-- round 1571: following the candle honeyguide to the librarian's drawer of candle ends (PitLibrary.Honeyguide) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FollowedTheHoneyguide</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>followed the honeyguide</label>
+        <description>A little olive bird chattered at me in the dark and flew off down an aisle, and came back, and went again, until I followed it. Behind the books there was a drawer of candle ends. It had the wax. That seemed to be the arrangement, and I kept my side.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1571: the librarian's candle, given the first time a honeyguide leads a diver to the drawer; not built, only given (Building_PitLibraryCandle) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLibraryCandle</defName>
+    <label>librarian's candle</label>
+    <description>A stub of yellow wax in a dented tin holder, from a drawer of them hidden behind the books of the drowned library. It was alight under all that water, and it has not burned any lower since.</description>
+    <thingClass>OpenSeas.Building_PitLibraryCandle</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLibraryCandle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>0.4</Mass>
+      <MarketValue>180</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- round 1571: reading a while by the librarian's candle, last thing at night (Building_PitLibraryCandle) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ReadAfterHours</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read after hours</label>
+        <description>I sat up and read a while by the candle from the drowned library, after the others had gone to bed. It doesn't burn down, so there was never a reason to stop, only that I was tired.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1572: a prefect caddisfly kept cave for a diver, when the headmaster marabou would have turned on them (PitSchool.Cave) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeptCave</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>someone kept cave</label>
+        <description>A caddisfly in a little blazer case hissed "cave" at me in the drowned school, just before the headmaster marabou came round the corner. A prefect. They are meant to be on the other side. I won't tell anyone.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: LighthouseLamps -->
+
+  <!-- the keeper's telescope at home, looked out through at night (round 1577, Building_PitKeeperTelescope in PitLighthouse.cs) -->
+  <JobDef>
+    <defName>OS_LookThroughKeeperTelescope</defName>
+    <driverClass>JobDriver_SitFacingBuilding</driverClass>
+    <reportString>looking out through the keeper's telescope.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Meditative</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>OS_LookThroughKeeperTelescope</defName>
+    <giverClass>JoyGiver_InteractBuildingSitAdjacent</giverClass>
+    <baseChance>1.5</baseChance>
+    <thingDefs>
+      <li>OS_PitKeeperTelescope</li>
+    </thingDefs>
+    <jobDef>OS_LookThroughKeeperTelescope</jobDef>
+    <joyKind>Meditative</joyKind>
+    <unroofedOnly>true</unroofedOnly>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KeeperTelescope</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a ship coming in</label>
+        <description>Through the keeper's telescope, a long way off, lights coming this way. I knew before anyone. It is a strange, quiet sort of pleasure, knowing first.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>saw a storm a day early</label>
+        <description>Through the keeper's telescope I watched a storm make up its mind, very far away. It will be here tomorrow. I feel oddly responsible for it.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>saw something out there</label>
+        <description>Through the keeper's telescope, far out, something enormous came up into the moonlight and went down again. Nobody else saw it. I am not sure I want to tell anyone.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>saw the drowned light</label>
+        <description>Through the keeper's telescope, out where there is nothing, a light going round. It was the drowned lighthouse, I am sure of it, still turning at the bottom of everything, and somehow I could see it from here.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- looking in at a window the lamplighter octopus lit, in the sunken city (round 1578, PitLamplighter.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LitWindow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked in at a lit window</label>
+        <description>Down in the sunken city a window was lit, and I looked in. A little warm room, kept just as somebody left it. Nobody home. I stood there longer than I meant to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>somebody waved from a lit window</label>
+        <description>I looked in at a lit window in the sunken city, and somebody at the table inside looked up and lifted a hand to me. I lifted mine. I do not know who it was, and I was not afraid.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: MenagerieAquarium -->
+
+  <!-- round 1583: the keeper's keys rattled at home in a prison break (PitMenagerie.Rattle) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KeysRattled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rattled the keeper's keys</label>
+        <description>I shook the menagerie keeper's keys and they all stopped and stood still, waiting to be put back. I did not know I could do that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1584: hidden from the turnkey beside the snorer on the upturned aquarium (PitAquarium.Snores) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HidInSnoring</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>hid in the snoring</label>
+        <description>The turnkey came along the glass in the dark, listening for breathing, and I kept still beside a sleeping fish that snored. It listened for a long time. Then it went past.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: PostBakery -->
+
+  <!-- round 1575: a letter out of an envelope mussel in the sea's post office, in the reader's own hand (PitPost.Mussels) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LetterFromMyself</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter from myself</label>
+        <description>A mussel at the bottom of the sea had a letter in it for me, in my own handwriting, from somewhere further on. I don't remember writing it. I think I will, one day. It was kind.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1576: a drowned loaf rolled flat by the rolling pin rhinoceros in the drowned bakery (PitBakery.Flatten) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>OS_PitDrownedFlatbread</defName>
+    <label>rolled-flat loaf</label>
+    <description>A loaf from the drowned ovens, rolled out as flat and round as a plate by something very heavy and very patient. It is still warm, and still good, and it fits in a pocket now.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedFlatbread</texPath>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <thingCategories Inherit="False">
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <preferability>MealSimple</preferability>
+      <joy>0.1</joy>
+      <joyKind>Gluttonous</joyKind>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.6</Nutrition>
+      <Mass>0.1</Mass>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_RolledFlat</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rolled flat (the bread, not me)</label>
+        <description>A rhinoceros made like a rolling pin came for me in the drowned bakery, and smelt the bread in my pack, and rolled that flat instead. I have never been so glad to have brought a packed lunch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: StoreLaunderette -->
+
+  <!-- Round 1591: stuck in the lift with the lift-operator spider for an hour, and friends after (PitStore.Stuck) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LiftStuck</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stuck in the lift</label>
+        <description>A drowned lift stuck between floors with me in it, and the spider that runs it, for a whole hour in the dark. It told me about every floor and everyone it has ever taken up. I think we are friends now.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Round 1592: watched a spin dolphin go round in a washing machine's drum at night (PitLaunderette.Watch) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WatchedWash</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the wash go round</label>
+        <description>I stood at a drowned washing machine in the night and watched a little dolphin go round and round in the drum. I did not think about anything at all. I would like to do that again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: SushiBar4 -->
+
+  <!-- THE CLOCK STRIKES (SushiBar.cs, ClockStrikes, round 1580): the bar clock chimes the hour softly while the bar
+       is open, made by Source/AudioGen/cloud/ClockStrike.py. -->
+  <SoundDef>
+    <defName>OS_Bar_ClockHour</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/ClockStrike1</clipPath></li>
+        </grains>
+        <volumeRange><min>20</min><max>24</max></volumeRange>
+        <pitchRange><min>0.99</min><max>1.01</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- THE CLOCK STRIKES (round 1580): and twice at the closing. -->
+  <SoundDef>
+    <defName>OS_Bar_ClockClosing</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Bar/ClockStrike2</clipPath></li>
+        </grains>
+        <volumeRange><min>24</min><max>28</max></volumeRange>
+        <pitchRange><min>0.99</min><max>1.01</max></pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- from batch 7: SushiBar5 -->
+
+  <!-- A CLEAN MONTH (round 1587): the staff of a bar whose complaint book has had nothing new in it for thirty days -->
+  <ThoughtDef>
+    <defName>OS_Bar_CleanMonth</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a clean month at the bar</label>
+        <description>Thirty days, and nobody has written a word against us in the book. I looked twice to be sure. The last page is still the last page.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: SushiBar6 -->
+
+  <!-- READING TOGETHER (round 1595; GuestBook.cs, Building_GuestBook.Together): two colonists sitting at the guest book
+       at once talk over what is written in it. -->
+  <ThoughtDef>
+    <defName>OS_ReadTogether</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>read the guest book together</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: TarWhale -->
+
+  <!-- what the ghost whale lost (round 1598, PitGhostWhale.cs): it hears the mourning whale's song and goes to it -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GhostWhaleFound</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the whales together</label>
+        <description>The pale one heard the song and came, and the two of them swam over the bones side by side, singing, until there was only one of them again. I do not know what I saw. I think it was a kind thing.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 7: TheatreStars -->
+  <!-- Dreams under the projector lens (round 1593, PitPlanetarium.LensDream): five nights asleep in a room with a projector lens. -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LensDream</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dreamed a constellation</label>
+        <description>I have been sleeping under the stars on the ceiling, and last night I dreamed one that was not up there. I knew its name before I woke. It is real now, or as real as the rest of that sky.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>dreamed of the old sky</label>
+        <description>I dreamed of the stars on the ceiling again, the ones we know. Nothing new. It was like walking down a street I grew up on.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- The footlights (round 1594, PitStage.Footlights): a soliloquy at night on the drowned stage, lit from below by the footlight fireflies. -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Footlights</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the footlights</label>
+        <description>I stood on a drowned stage at night with a row of fireflies lighting me from below, and said the whole long speech to a house I couldn't see. Nobody clapped. I think it was the best I have ever done anything.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
