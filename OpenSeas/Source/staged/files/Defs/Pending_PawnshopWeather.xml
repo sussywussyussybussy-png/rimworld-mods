@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1538: the night bell at the end of the drowned pawnshop's counter (PitPawnshop.NightBell) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_PawnshopNightBell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rang the night bell</label>
+        <description>I pulled the bell at the end of the counter in the drowned pawnshop, the one for after hours, and the thing that was after my friend came grumbling to see who it was. I have never been so glad to keep somebody waiting.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 1539: a shower from a cloud alpaca in the drowned weather station (PitWeather.Shower) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CloudShower</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a shower under the sea</label>
+        <description>A cloud alpaca rained on me in the drowned weather station, a little soft shower out of its own breath, under the sea. I stood in it with my face up like a child. I had forgotten how much I missed rain.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

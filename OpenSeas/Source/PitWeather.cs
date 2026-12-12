@@ -57,6 +57,11 @@
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.forecastsRead at the finale. Saved lists keep them by
 //    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - A SHOWER (round 1539). Once a dive (cloudShowered), a cloud alpaca with a diver in its mist (within MistReach) and
+//    something hunting within ShowerReach of it rains: a small soft shower out of its breath, there and nowhere else.
+//    Every diver under it (within ShowerReach) is refreshed, ShowerRest rest and OS_PitThought_CloudShower (+2); and
+//    everything hunting under it loses the scent in the wet (RecoverFromState) and cannot start on anyone again for
+//    ShowerHold ticks (rainedOffUntil; RainedOff, a per-hunter skip in PitHunt). ErrorOnce 81237471.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -79,6 +84,8 @@ namespace OpenSeas
         public const int SockRun = 12;
         public const string CloudDef = "Fish_Pit_CloudCuttle";
         public const float MistReach = 3f, MistSight = 0.5f;
+        public const float ShowerReach = 6f, ShowerRest = 0.2f;
+        public const int ShowerHold = 1500;
         public static readonly int[] ShippingHours = { 5, 17 };
         public const float ShipJoy = 0.08f;
         public const string IsobarDef = "Fish_Pit_IsobarEel";
@@ -151,6 +158,7 @@ namespace OpenSeas
             Windsock(map, mem);
             if (GenLocalDate.HourOfDay(map) == GustHour) Gust(map, mem, screens);
             Cloud(map, mem);
+            if (!mem.cloudShowered) Shower(map, mem);
             if (!mem.chartDrawn && mem.readOutBy.Count > 0) Chart(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -373,6 +381,60 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*sea-fret*", 4f);
                 Messages.Message("A cloud alpaca wandered past " + p.LabelShort + " in the drowned weather station, humming, its breath puffing out white, and left a fine low mist all round them like a sea-fret coming in off the water. While " + p.LabelShort + " keeps close to it, nothing hunting can see much of them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- a shower (round 1539)
+        static void Shower(Map map, PitMapMemory mem)
+        {
+            List<Pawn> alpacas = PitLido.Alive(map, CloudDef);
+            if (alpacas.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in alpacas)
+            {
+                if (Hunting(c)) continue;
+                Pawn under = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, MistReach)) { under = p; break; }
+                if (under == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed && a.MentalState != null) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                var caught = new List<Pawn>();
+                foreach (Pawn a in hunters) if (a.Spawned && Hunting(a) && a.Position.InHorDistOf(c.Position, ShowerReach)) caught.Add(a);
+                if (caught.Count == 0) continue;
+                mem.cloudShowered = true;
+                int until = Find.TickManager.TicksGame + ShowerHold;
+                foreach (Pawn a in caught)
+                {
+                    mem.rainedOffUntil[a.thingIDNumber] = until;
+                    try { if (a.MentalState != null) a.MentalState.RecoverFromState(); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.Shower: " + e, 81237471); } catch { } }
+                    MoteMaker.ThrowText(a.DrawPos, map, "*lost the scent*", 4f);
+                }
+                var names = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || !p.Position.InHorDistOf(c.Position, ShowerReach)) continue;
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += ShowerRest;
+                    PitThoughts.Give(p, "OS_PitThought_CloudShower");
+                    names.Add(p.LabelShort);
+                }
+                MoteMaker.ThrowText(c.DrawPos, map, "*pitter-patter*", 5f);
+                Messages.Message("The cloud alpaca by " + under.LabelShort + " in the drowned weather station hummed, and its breath went up white and gathered over it, and then it rained: a small soft shower under the sea, there and nowhere else, pattering on the boards. " + names.ToCommaList(true) + " stood in it with their faces up and came out of it rested, and " + (caught.Count == 1 ? "the " + caught[0].LabelShort + " that was hunting" : "the " + caught.Count + " things that were hunting") + " lost the scent in the wet, and went round and round in it.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        public static bool RainedOff(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.rainedOffUntil.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         public static float InTheMist(Pawn d, Pawn f, Map map)
