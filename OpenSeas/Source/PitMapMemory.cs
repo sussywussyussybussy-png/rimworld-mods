@@ -676,6 +676,7 @@ namespace OpenSeas
         public List<int> ladleTasted = new List<int>();                     // round 1496: divers a ladle shoveler gave a taste, this dive
         public bool potPutRight;                                            // ... and a good cook has told it what the pot wanted
         public int plateNight = -1;                                         // the drowned kitchen's night shift (round 606)
+        public int scullionSeen = -1, sweptAt = -1;                         // round 1586: tick the scullions were last seen out at night, and tick their sweepings were last found
         public List<int> lookedInto = new List<int>();                      // divers the open eye has looked into (round 602)
         public int grown;                                                   // how many of them have grown up this dive
 
@@ -723,6 +724,8 @@ namespace OpenSeas
             if (mirrorLooked == null) mirrorLooked = new List<int>();
             Scribe_Collections.Look(ref lookedInto, "osLookedInto", LookMode.Value);
             Scribe_Values.Look(ref plateNight, "osPlateNight", -1);
+            Scribe_Values.Look(ref scullionSeen, "osScullionSeen", -1);
+            Scribe_Values.Look(ref sweptAt, "osSweptAt", -1);
             Scribe_Values.Look(ref cookWatcher, "osCookWatcher", -1);
             Scribe_Values.Look(ref cookWatched, "osCookWatched", 0);
             Scribe_Values.Look(ref cookFollowed, "osCookFollowed", false);

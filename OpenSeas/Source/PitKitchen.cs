@@ -27,6 +27,12 @@
 //    have OS_PitThought_TasteFromTheLadle (+3). A diver with Cooking TasterSkill or more knows what the pot wants and
 //    says so; the shoveler stirs it in, and once a dive (potPutRight) the smell over the whole kitchen comes right:
 //    every other colonist on the layer has OS_PitThought_PotPutRight (+2). ErrorOnce 81237261.
+//  - THE SCULLIONS' SWEEPINGS (round 1586, Sweepings). The scullions (Fish_Pit_Scullion, the night roster) clear every
+//    crumb off the floor in the night, and push what they cannot eat under the stoves, out of a cook's way. On a
+//    morning (SweepFrom to SweepTill) after a night they were about while the colony was down (scullionSeen), the first
+//    diver to come to a stove (within SweepReach) reaches under it, once a morning (sweptAt): a few silver in old
+//    coins, one of Curios (said only), now and then a ring (SweepRing), a sealed jar (SweepJar), and one time in four a
+//    recipe card (PitImagine.FromCard, as the dressers give). ErrorOnce 81237701, 81237702.
 // What it remembers is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -82,6 +88,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned kitchen's recipe shelves: " + e, 81224001); }
             try { Shovelers(map, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned kitchen's ladle shovelers: " + e, 81237261); }
+            try { Sweepings(map, stoves, ours, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the scullions' sweepings: " + e, 81237701); }
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++)
             {
@@ -125,6 +133,62 @@ namespace OpenSeas
                 }
                 else if (knows) msg += " " + p.LabelShort + " told it what it wanted, and it went back to stir it in.";
                 Messages.Message(msg, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the scullions' sweepings (round 1586)
+        public const string ScullionDef = "Fish_Pit_Scullion";
+        public const float SweepReach = 2.5f, SweepCard = 0.25f, SweepJar = 0.15f, SweepRing = 0.1f;
+        public const int SweepFrom = 6, SweepTill = 12;
+        // what is left under a stove when every crumb has gone, a hundred years of it (said, not given)
+        static readonly string[] Curios =
+        {
+            "a thimble", "three buttons off a cook's whites", "a wishbone, picked clean", "a bent teaspoon", "a cork",
+            "a glass marble", "a key to nothing in the kitchen", "a tooth that is not a fish's", "a hairpin", "a pastry cutter shaped like a heart",
+        };
+
+        static void Sweepings(Map map, List<Thing> stoves, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (PitBiomes.NightNow())
+            {
+                if (ours.Count > 0 && PitLido.Alive(map, ScullionDef).Count > 0) mem.scullionSeen = now;
+                return;
+            }
+            int hour = GenLocalDate.HourOfDay(PitBiomes.Clock() ?? map);
+            if (hour < SweepFrom || hour >= SweepTill || stoves.Count == 0) return;
+            // out last night (seen in the dark within the half day), and not yet reached under for since
+            if (mem.scullionSeen < 0 || now - mem.scullionSeen > GenDate.TicksPerDay / 2 || mem.sweptAt >= mem.scullionSeen) return;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Downed || p.InMentalState) continue;
+                Thing stove = null;
+                for (int i = 0; i < stoves.Count; i++) if (stoves[i].Position.InHorDistOf(p.Position, SweepReach)) { stove = stoves[i]; break; }
+                if (stove == null) continue;
+                mem.sweptAt = now;
+                IntVec3 at = p.Position;
+                var found = new List<string>();
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = Rand.RangeInclusive(4, 14);
+                if (GenPlace.TryPlaceThing(silver, at, map, ThingPlaceMode.Near)) found.Add(silver.stackCount + " silver in old coins");
+                ThingDef ringDef = DefDatabase<ThingDef>.GetNamedSilentFail(Swallowed.RingName);
+                if (ringDef != null && Rand.Chance(SweepRing) && GenPlace.TryPlaceThing(ThingMaker.MakeThing(ringDef), at, map, ThingPlaceMode.Near))
+                    found.Add("a ring somebody took off to make the pastry");
+                ThingDef jarDef = DefDatabase<ThingDef>.GetNamedSilentFail(Jar);
+                if (jarDef != null && Rand.Chance(SweepJar) && GenPlace.TryPlaceThing(ThingMaker.MakeThing(jarDef), at, map, ThingPlaceMode.Near))
+                    found.Add("a sealed jar that rolled off a shelf");
+                found.Add(Curios.RandomElement());
+                bool card = Rand.Chance(SweepCard) && PitImagine.Get != null;
+                if (card) found.Add("and a recipe card, face down");
+                MoteMaker.ThrowText(stove.DrawPos, map, "*sweepings*", 3f);
+                Messages.Message("The scullions were out in the drowned kitchen in the night, dozens of them, and every crumb is gone from the floor. What they could not eat they pushed under the stoves, out of a cook's way, and " + p.LabelShort + " has knelt and reached under one: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (card)
+                {
+                    try { PitImagine.Get.FromCard(p, "a recipe card the scullions swept under a stove of the drowned kitchen"); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the scullions' recipe card: " + e, 81237702); }
+                }
+                return;
             }
         }
 
