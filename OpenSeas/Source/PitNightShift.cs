@@ -125,6 +125,14 @@ namespace OpenSeas
             new Shift("GlassShard", "GlassShardBlaze", 0.7f, false,
                 "Night in the lava gardens, and the rock is deciding: the cracks in the black glass have opened and blaze yellow, and the seams at their feet have gone molten. The water over them boils harder.",
                 "Morning in the lava gardens: the cracks have dulled to a glow again, and the glass has set a little harder."),
+            // (round 93) the open eye and the ice grotto at night (art_eyeicenight.py): the lashes beaded with tears; the
+            // lanternfish frozen in the ice, seen by their own light once no light comes through it
+            new Shift("Lash", "LashWet", 1f, false,
+                "Night on the open eye. It has not closed; it does not close. But it is watering now, every lash beaded with tears, and the floor around them glistens.",
+                "Morning on the open eye: the tears have dried on the lashes. It is still looking at you."),
+            new Shift("IcePillar", "IcePillarDark", 0.5f, false,
+                "Night in the ice grotto: no light comes through the ice now, and in the dark you can see what is frozen in the pillars by its own light, lanternfish, caught in the ice with their lamps still lit.",
+                "Morning in the ice grotto: the blue light comes through the ice again, and the fish in it are only shadows."),
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

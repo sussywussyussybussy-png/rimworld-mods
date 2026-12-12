@@ -635,4 +635,33 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 93: the open eye and the ice grotto at night (art_eyeicenight.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LashWet</defName>
+    <label>lashes, wet</label>
+    <description>Eyelashes as tall as a diver, curving up out of the floor in a fan, and at night beaded all along with tears, each the size of a fist, warm and a little salt. They fall when you touch the lash and the floor around it twitches. The eye has not closed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LashWet</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IcePillarDark</defName>
+    <label>ice pillar, by night</label>
+    <description>A pillar of old ice, from the grotto's roof to its floor, gone dark now that no light comes through it, and frozen inside it, seen by their own light, a lanternfish or two: caught in the ice who knows how long ago with the little lamps along their bellies still lit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IcePillarDark</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
