@@ -69,7 +69,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DrinkingFountain</defName>
     <label>drinking fountain</label>
-    <description>A stone drinking fountain by the wall of the drowned school's playground, a brass push-tap at the top and a tin cup on a chain. Press the tap and it still runs, cold and clean, out of the deep.</description>
+    <description>A stone drinking fountain, a brass push-tap at the top and a tin cup on a chain. Press the tap and it still runs, cold and clean, out of the deep.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DrinkingFountain</texPath>
       <graphicClass>Graphic_Single</graphicClass>

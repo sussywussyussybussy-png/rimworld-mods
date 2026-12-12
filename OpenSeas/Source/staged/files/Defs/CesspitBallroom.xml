@@ -14,7 +14,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_CardTable</defName>
     <label>card table</label>
-    <description>A card table in the drowned ballroom's card room, green baize, a hand of whist dealt for four, the cards face down, the scores kept in pencil on a card. It is somebody's turn. It has been somebody's turn for a long time.</description>
+    <description>A card table, green baize, a hand of whist dealt for four, the cards face down, the scores kept in pencil on a card. It is somebody's turn. It has been somebody's turn for a long time.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CardTable</texPath>
       <graphicClass>Graphic_Single</graphicClass>

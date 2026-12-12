@@ -54,6 +54,13 @@ namespace OpenSeas
                 Strip(p, new Vector3(square.minX, 0f, square.CenterCell.z + 0.5f), new Vector3(square.maxX, 0f, square.CenterCell.z + 0.5f), 3f, pave);
                 p.Disc(new Vector3(mx + 0.5f, 0f, square.CenterCell.z + 0.5f), 4.5f, delegate(IntVec3 c) { p.Floor(c, pave); });
                 Put(p, F("Statue"), mx, square.CenterCell.z);
+                // (round 63) urns round the statue, lamps down the walks, a drinking fountain, the news-stand at the gate
+                int sqz = square.CenterCell.z;
+                foreach (int dx in new[] { -5, 5 }) foreach (int dz in new[] { -5, 5 }) Put(p, F("FlowerUrn"), mx + dx, sqz + dz);
+                for (int x = square.minX + 6; x <= square.maxX - 6; x += 12) if (Mathf.Abs(x - mx) > 7) Put(p, F("IronLamppost"), x, sqz + (((x - square.minX) / 12) % 2 == 0 ? 2 : -2));
+                for (int z = square.minZ + 5; z <= square.maxZ - 5; z += 10) if (Mathf.Abs(z - sqz) > 7) Put(p, F("IronLamppost"), mx + 2, z);
+                Put(p, F("DrinkingFountain"), mx - 3, sqz + 7);
+                Put(p, F("NewsStand"), mx + 5, square.maxZ + 2);
                 for (int x = square.minX + 4; x <= square.maxX - 4; x += 9) { Put(p, F("LimeTree"), x, square.minZ + 3); Put(p, F("LimeTree"), x, square.maxZ - 3); }
                 for (int x = square.minX + 8; x <= square.maxX - 8; x += 18) if (Mathf.Abs(x - mx) > 6) { Put(p, F("Bench"), x, square.CenterCell.z + 2); Put(p, F("Bench"), x + 3, square.CenterCell.z - 2); }
             }
@@ -113,6 +120,14 @@ namespace OpenSeas
                 HWall(p, east.minX, east.maxX, split); Gap(p, new IntVec3(east.CenterCell.x, 0, split), true, 3);
                 for (int x = east.minX + 3; x <= east.maxX - 3; x++) Put(p, F("BarCounter"), x, split - 4);
                 for (int x = east.minX + 4; x <= east.maxX - 4; x += 3) Put(p, F("Bench"), x, split - 6);
+                // (round 63) the bar's floor: card tables, an armchair either side, a palm here and there
+                for (int x = east.minX + 5; x <= east.maxX - 5; x += 8)
+                    for (int z = front + 4; z <= split - 11; z += 6)
+                    {
+                        if (!Chance(0.85f)) continue;
+                        Put(p, F("CardTable"), x, z); Put(p, arm, x - 1, z); Put(p, arm, x + 1, z);
+                        if (Chance(0.25f)) Put(p, palm, x + 4, z + 2);
+                    }
                 for (int x = east.minX + 5; x <= east.maxX - 5; x += 7)
                     for (int z = split + 4; z <= top - 4; z += 6) { Put(p, arm, x, z); Put(p, arm, x + 2, z); Most(p, palm, x + 1, z + 2, 0.4f); }
             }
