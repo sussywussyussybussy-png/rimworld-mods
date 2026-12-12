@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The drowned bowling alley: the seven-ten split (round 1536). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SevenTen</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>made the seven-ten split</label>
+        <description>Two tenpin cranes stood at the far corners of the lane like the seven and the ten, and I went between them and touched neither, and the scoreboard chalked a spare. Nobody makes that one. I did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
