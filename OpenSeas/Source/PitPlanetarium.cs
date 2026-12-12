@@ -48,6 +48,10 @@
 //    says "...thank you", and starts again. The diver is "put the planetarium right" (+2).
 //  - MOONLIT GARDENS (round 1468, Resting_Post). At home, plants within MoonGarden of a piece of the moon set down do
 //    not rest at night: they go on growing by its light as if it were day.
+//  - THE METEOR SHOWER (round 1473, Shower). Once a season (PitLog.showerSeason, a quadrum), the first night hour
+//    (ShowerFrom to ShowerTo) a dive is in the planetarium, the dome fills with meteor arrow worms: ShowerWorms of them
+//    shoot in across it (spawned, they stay), and every diver makes a wish at once (Wish: an inspiration if one is to be
+//    had) and is "a night of shooting stars" (+4, three days). A letter. It counts as their wish for the dive.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -166,6 +170,8 @@ namespace OpenSeas
                 try { Matinee(map, Projectors(map)); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the planetarium matinee: " + e, 81237147); }
             }
+            try { Shower(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the meteor shower: " + e, 81237160); }
             if (!mem.moonRose && Whale(map) != null)
             {
                 mem.moonRose = true;
@@ -405,14 +411,60 @@ namespace OpenSeas
                 mem.wished.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(eel.DrawPos, map, "*whoosh*", 3f);
                 PitThoughts.Give(p, "OS_PitThought_WishedOnStar");
-                bool came = false;
-                if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
-                {
-                    InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
-                    if (d != null) came = p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
-                }
+                bool came = Wish(p, p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
                 if (!came) Messages.Message(p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, white and fast, from one side to the other, and made a wish before it was gone. Nothing has happened yet. It might still.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // A wish on a shooting star: an inspiration, if one is to be had. True if it came.
+        static bool Wish(Pawn p, string reason)
+        {
+            if (p.mindState == null || p.mindState.inspirationHandler == null || p.mindState.inspirationHandler.Inspired) return false;
+            InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+            return d != null && p.mindState.inspirationHandler.TryStartInspiration(d, reason);
+        }
+
+        // ---------------------------------------------------------------- the meteor shower (round 1473)
+        // Once a season, on the first night hour of a dive in the planetarium, the dome fills with meteor arrow worms and
+        // every diver wishes at once.
+        public const int ShowerFrom = 22, ShowerTo = 4, ShowerWorms = 6;
+        public const float ShowerSpread = 12f;
+        static void Shower(Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            int season = GenDate.DaysPassed / GenDate.DaysPerQuadrum;
+            if (log.showerSeason == season) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < ShowerFrom && h >= ShowerTo) return;
+            var divers = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) divers.Add(p);
+            if (divers.Count == 0) return;
+            log.showerSeason = season;
+            int came = 0;
+            for (int i = 0; i < ShowerWorms; i++)
+            {
+                Pawn by = divers[i % divers.Count];
+                IntVec3 at = CellFinder.RandomClosewalkCellNear(by.Position, map, (int)ShowerSpread);
+                FishPawn w = PitMenagerie.Spawn(MeteorDef, map, at);
+                if (w == null) continue;
+                came++;
+                MoteMaker.ThrowText(w.DrawPos, map, "*whoosh*", 3f);
+            }
+            var names = new List<string>();
+            var lucky = new List<string>();
+            foreach (Pawn p in divers)
+            {
+                if (!mem.wished.Contains(p.thingIDNumber)) mem.wished.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_MeteorShower");
+                names.Add(p.LabelShort);
+                if (Wish(p, p.LabelShort + " was under the dome of the drowned planetarium on the night of the meteor shower, and made a wish with everyone else.")) lucky.Add(p.LabelShort);
+                MoteMaker.ThrowText(p.DrawPos, map, "*a wish*", 4f);
+            }
+            string who = names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+            string luck = lucky.Count == 0 ? "Nothing has come of any of the wishes yet. There is no hurry; they keep."
+                : string.Join(", ", lucky.ToArray()) + (lucky.Count == 1 ? " has already felt something come of theirs." : " have already felt something come of theirs.") + " The rest are still waiting, which is allowed.";
+            Find.LetterStack.ReceiveLetter("A meteor shower", "Late in the night, under the dome of the drowned planetarium, the first meteor arrow worm went over, white and fast, one side to the other. Then another. Then " + (came > 2 ? "the whole dome was full of them" : "more") + ", glass-clear with their white streaks, the trails crossing and fading, as if the sky that never was had saved them up all season for tonight.\n\n" + who + (names.Count == 1 ? " stood and wished" : " all stood and wished") + ", not out loud, and nobody asked anyone else what for. That is the rule.\n\n" + luck + (came > 0 ? "\n\nSome of the worms have stayed, going round and round the dome." : ""), LetterDefOf.PositiveEvent, new LookTargets(divers[0]));
         }
 
         // ---------------------------------------------------------------- the show (round 766)

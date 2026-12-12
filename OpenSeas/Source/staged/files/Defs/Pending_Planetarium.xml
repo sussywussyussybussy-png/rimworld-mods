@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1473: the meteor shower in the drowned planetarium, once a season (PitPlanetarium.Shower) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MeteorShower</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a night of shooting stars</label>
+        <description>The whole dome of the drowned planetarium filled up with shooting stars, all at once, crossing and crossing, and we all stood there and wished. I don't know what the others wished for. I know what I did.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
