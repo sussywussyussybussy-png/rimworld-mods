@@ -197,4 +197,23 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 47: the hospital's ward table at night, the flowers out and the night nurse's lamp lit (art_wardnight.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WardTableNight</defName>
+    <label>ward table, at night</label>
+    <description>The ward table at night. The flowers have been taken out, as they always were at night, and a green-shaded lamp is lit on the table for the night nurse, the night report open beside it in a neat hand. Her chair is pushed back. She will be back in a minute.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WardTableNight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,230,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
