@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
   </ThingDef>
+  <!-- Round 205: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoundingReelLit</defName>
+    <label>sounding reel, a lantern on its crank</label>
+    <description>The sounding reel at night, a lantern hung on its crank. Its light runs down the line over the lip of the hole and goes on down it a long way, smaller and smaller, and does not reach the end. Taken apart: the frame, the ironwork, the lantern, and what line can be hauled back up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoundingReelLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

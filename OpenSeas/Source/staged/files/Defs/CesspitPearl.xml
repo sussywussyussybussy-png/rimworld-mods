@@ -24,4 +24,23 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 205: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShuckingBenchLit</defName>
+    <label>shucking bench, a lantern on it</label>
+    <description>The shucking bench at night, a lantern stood on it among the opened shells. Somebody works on by its light, or did: the knife is by the bowl, the bowl has a few pearls in it, and the shells are still wet. Taken apart: the bench, the knife, the lantern, and whatever is in the bowl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShuckingBenchLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

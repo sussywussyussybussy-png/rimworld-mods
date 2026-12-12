@@ -347,11 +347,13 @@ namespace OpenSeas
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
+            { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
             { "KneelingMatLit", new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },   // round 204: its night twin
             { "LensGrinder",    new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 189: the prism caves
+            { "LensGrinderLit", new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 205: its night twin
             { "PackedLenses",   new[] { Y("OS_PitGlass", 10, 16), Y("WoodLog", 2, 3) } },
             { "PlasterJackets", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 190: the fossil bed
             { "ChiselRack",     new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },
@@ -360,6 +362,7 @@ namespace OpenSeas
             { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },
             { "WishCairnLit", new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },   // round 200: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
+            { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin
             { "RopeCoils",      new[] { Y("Cloth", 10, 18), Y("Steel", 3, 6), Y("WoodLog", 1, 1) } },
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
             { "HuntersBlind",   new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },

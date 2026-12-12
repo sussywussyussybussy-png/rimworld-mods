@@ -23,4 +23,22 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 205: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LensGrinderLit</defName>
+    <label>lens grinder, a lantern by it</label>
+    <description>The lens grinder at night, a lantern stood on the floor beside it. The half-ground lens in its clamp throws the lantern's light across the chamber in a little bright patch, and the finished lenses on the tray each hold a small flame. Taken apart: the frame, the ironwork, and the lenses.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LensGrinderLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
