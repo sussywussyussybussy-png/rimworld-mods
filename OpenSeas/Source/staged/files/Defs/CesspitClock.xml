@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 107 of the perfect cesspit: the clockworks' striking and driving. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HourBell</defName>
+    <label>hour bell</label>
+    <description>A bronze bell as tall as a man, hung from an iron yoke in its frame, the striking hammer drawn back on its arm beside it. There is a ring of them, each a note lower than the last. Every so often the hammer falls, and the bell does not sound. A long time afterwards, far off, something counts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HourBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DrivingWeight</defName>
+    <label>driving weight</label>
+    <description>One of the great cast-iron weights that drive the clock, hanging on its chain, the chain going straight up into the dark. It has come almost all the way down. Nobody has wound it, and it never quite reaches the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DrivingWeight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+</Defs>

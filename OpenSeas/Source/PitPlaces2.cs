@@ -278,6 +278,32 @@ namespace OpenSeas
                 for (int k = 0; k < 3; k++) if (Chance(0.6f)) { IntVec3 c = (c0 + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (r + Rand.Range(2.5f, 5f))).ToIntVec3(); Put(p, cog, c.x, c.z); }
             }
             for (int k = 0; k < 6; k++) PutBig(p, F("GearWheel"), (p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(30f, big - 10f)).ToIntVec3());
+            // (round 107) the ring of hour bells the striking train strikes, round the case wall to the south-east, each clear
+            // of the wheels turning overhead; and the driving weights hanging on their chains west of the pendulum's pivot
+            Func<Vector3, float, bool> underWheel = delegate(Vector3 v, float pad)
+            {
+                for (int i = 0; i < centres.Count; i++) if ((centres[i] - v).magnitude < radii[i] + pad) return true;
+                return false;
+            };
+            ThingDef hourBell = F("HourBell"), weight = F("DrivingWeight");
+            if (hourBell != null)
+            {
+                float br = big - 7f, stepA = 5f / br * Mathf.Rad2Deg;
+                int bells = 0;
+                for (float a = 112f; a <= 168f && bells < 8; a += stepA)
+                {
+                    IntVec3 c = At(p, a, br);
+                    if (underWheel(p.V(c), 2f)) continue;
+                    PutBig(p, hourBell, c);
+                    if (c.GetEdifice(p.map) != null && c.GetEdifice(p.map).def == hourBell) bells++;
+                }
+            }
+            if (weight != null)
+                foreach (int dx in new[] { -12, -15, -18 })
+                {
+                    IntVec3 c = new IntVec3(px + dx, 0, top - 10 - (dx % 2 == 0 ? 0 : 4));
+                    if (!p.Middle(c) && !underWheel(p.V(c), 1f)) Put(p, weight, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(3f);
