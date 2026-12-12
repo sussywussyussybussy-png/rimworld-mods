@@ -18,6 +18,7 @@ namespace OpenSeas
         {
             public Vector3 last, vel, dir; public bool has; public float seen;
             public bool[] mask; public int mw, mh, maskAt = -99999; public CellRect area; public bool boxy;
+            public Vector3 bow, off, ax, az; public bool placed;
         }
         static readonly Dictionary<int, Track> tracks = new Dictionary<int, Track>();
         static Map lastMap;
@@ -66,17 +67,23 @@ namespace OpenSeas
                 float len = size.z, wid = size.x;
                 // A built raft or barge (a deck of Vehicle Map Framework): the water breaks along the deck's own edge.
                 Map deck = Decks.DeckOf(ship);
-                if (deck != null && Deck(t, deck, ship, len, wid))
+                Vector3 mid = pos, ax = Vector3.right, az = Vector3.forward;
+                bool onDeck = deck != null && Deck(t, deck, ship, len, wid);
+                if (onDeck)
                 {
-                    Vector3 mid = pos;
-                    try
-                    {
-                        Vector3 c = new Vector3(t.area.minX + t.area.Width * 0.5f, 0f, t.area.minZ + t.area.Height * 0.5f);
-                        mid = Decks.ToSea(deck, c); mid.y = 0f;
-                        if ((mid - pos).sqrMagnitude > 25f * 25f) mid = pos;
-                    }
-                    catch (Exception) { mid = pos; }
-                    WaterBreak.CutCells(map, ship.thingIDNumber, mid, t.dir, t.mask, t.mw, t.mh, 1f, 1f, yWater);
+                    if (DeckOnSea(deck, t.area, pos, out mid, out ax, out az)) { t.off = mid - pos; t.ax = ax; t.az = az; t.placed = true; }
+                    else if (t.placed) { mid = pos + t.off; ax = t.ax; az = t.az; }      // a frame it could not be read: as last seen
+                    else onDeck = false;
+                }
+                if (onDeck)
+                {
+                    // Where the deck's cells are is taken from where Vehicle Map Framework puts the deck on the sea (its
+                    // +x and +z there), not from the heading: on a raft the two can be a quarter turn apart, and the white
+                    // water was drawn round a raft lying across the real one (the user, 11 Dec). A raft has no bow, so it
+                    // breaks the water the way it is going, turning to it smoothly (else the way its deck points).
+                    if (t.bow == Vector3.zero) t.bow = az;
+                    if (t.vel.sqrMagnitude > 0.09f) t.bow = Vector3.Slerp(t.bow, t.vel.normalized, Mathf.Clamp01(dt * 2.5f));
+                    WaterBreak.CutCells(map, ship.thingIDNumber, mid, t.bow, ax, az, t.mask, t.mw, t.mh, 1f, 1f, yWater);
                 }
                 else if (Boxy(ship, len, wid))
                     // a raft or barge: a blunt, square-ended waterline the shape of the deck
@@ -122,12 +129,33 @@ namespace OpenSeas
                 int cw = maxX - minX + 1, ch = maxZ - minZ + 1;
                 bool[] cm = new bool[cw * ch];
                 for (int z = 0; z < ch; z++) for (int x = 0; x < cw; x++) cm[z * cw + x] = m[(z + minZ) * w + x + minX];
-                t.mask = cm; t.mw = cw; t.mh = ch; t.area = new CellRect(a.minX + minX, a.minZ + minZ, cw, ch);
+                // (the same cells as before: keep the same array, so the outline is not worked out again)
+                bool same = t.mask != null && t.mw == cw && t.mh == ch;
+                if (same) for (int i = 0; i < cm.Length; i++) if (cm[i] != t.mask[i]) { same = false; break; }
+                if (!same) { t.mask = cm; t.mw = cw; t.mh = ch; }
+                t.area = new CellRect(a.minX + minX, a.minZ + minZ, cw, ch);
                 float fill = n / (float)(cw * ch);
                 t.boxy = fill >= 0.85f || Boxy(ship, len, wid);
             }
             catch (Exception) { t.mask = null; t.boxy = false; }
             return t.boxy && t.mask != null;
+        }
+
+        // Where the middle of the hull's cells is on the sea, and which way the deck's +x and +z run there.
+        static bool DeckOnSea(Map deck, CellRect a, Vector3 pos, out Vector3 mid, out Vector3 ax, out Vector3 az)
+        {
+            mid = pos; ax = Vector3.right; az = Vector3.forward;
+            try
+            {
+                Vector3 c = new Vector3(a.minX + a.Width * 0.5f, 0f, a.minZ + a.Height * 0.5f);
+                Vector3 m = Decks.ToSea(deck, c), px = Decks.ToSea(deck, c + Vector3.right), pz = Decks.ToSea(deck, c + Vector3.forward);
+                m.y = px.y = pz.y = 0f;
+                Vector3 x = px - m, z = pz - m;
+                if ((m - pos).sqrMagnitude > 25f * 25f || x.sqrMagnitude < 0.25f || z.sqrMagnitude < 0.25f) return false;
+                mid = m; ax = x.normalized; az = z.normalized;
+                return true;
+            }
+            catch (Exception) { return false; }
         }
 
         // A raft, a barge, or anything no longer than it is wide: no stem to part the water.
