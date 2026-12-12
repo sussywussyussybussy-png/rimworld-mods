@@ -391,6 +391,11 @@
 // apprentice) sit down to them together: each eats one such plate (the soonest to spoil first), is fed by
 // it, and has a small lift for a day; a message says how many were saved from the bin. Plates beyond the
 // staff are left where they are. Nothing happens if nothing would spoil.
+// THE COOK AT THE TABLE (round 1628; TonightsCook; in LastPlates). Whoever cooked most of the plates eaten at the
+// bar that evening (the same count TEA FOR THE COOK keeps) is asked to sit down to the last plates as well, if they
+// are not the host or the apprentice already and are about, awake and not drafted. They eat the next plate that
+// would spoil if one is left after the staff, and take the staff's thought (OS_LastPlates) either way; the
+// message names them as the cook of the night.
 //
 // REMINDER CARDS (OS_ReminderCard, OS_MakeReminderCards; CardName, cardsSent; in Bookings at noon). Printed
 // cards, cut from wood at a crafting spot, six from five logs. A host with Social 8 confirms the evening's
@@ -4840,7 +4845,50 @@ namespace OpenSeas
             }
             if (eaten == 0) return;
             lastPlatesEaten += eaten;
-            Messages.Message(who + (eaten == 1 ? " ate" : " sat down together to") + " the last " + (eaten == 1 ? "plate" : "plates") + " at " + Label + " after closing: " + eaten + (eaten == 1 ? " that" : " that") + " would not have kept until opening.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            string cookWord = "";
+            try
+            {
+                // THE COOK AT THE TABLE (round 1628): the cook of the night is asked to sit down with them
+                Pawn cook = TonightsCook();
+                if (cook != null)
+                {
+                    bool fed = false;
+                    if (going.Count > 0)
+                    {
+                        Thing plate = going[0];
+                        UseNote(plate);
+                        Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+                        if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                        if (cook.needs != null && cook.needs.food != null) cook.needs.food.CurLevel = Mathf.Min(cook.needs.food.MaxLevel, cook.needs.food.CurLevel + 0.5f);
+                        lastPlatesEaten++;
+                        fed = true;
+                    }
+                    if (th != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(th);
+                    cookWord = " " + cook.LabelShort + ", who cooked most of the night's plates, was asked to sit down with them" + (fed ? " and had one too." : ", and was passed a fork.");
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook at the table: " + e, 81237911); }
+            Messages.Message(who + (eaten == 1 ? " ate" : " sat down together to") + " the last " + (eaten == 1 ? "plate" : "plates") + " at " + Label + " after closing: " + eaten + (eaten == 1 ? " that" : " that") + " would not have kept until opening." + cookWord, new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
+
+        // THE COOK AT THE TABLE (round 1628): the colonist whose plates were eaten most at this bar this evening (the
+        // count kept for TEA FOR THE COOK, while it is still the evening's), if they are about and are not already at
+        // the table as host or apprentice. Null otherwise.
+        Pawn TonightsCook()
+        {
+            int oldest = GenLocalDate.HourOfDay(Map) < 4 ? GenDate.DaysPassed - 1 : GenDate.DaysPassed;     // (after midnight, the evening before)
+            if (dayCooks == null || dayCookN == null || dayCooks.Count == 0 || dayCooksOf < oldest) return null;
+            string best = null; int most = 0;
+            for (int i = 0; i < dayCooks.Count && i < dayCookN.Count; i++)
+                if (dayCookN[i] > most) { most = dayCookN[i]; best = dayCooks[i]; }
+            if (best.NullOrEmpty()) return null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == null || p.LabelShort != best) continue;
+                if (p == host || p == apprentice || p.Dead || p.Downed || p.Drafted || !p.Awake() || p.InMentalState) return null;
+                return p;
+            }
+            return null;
         }
         // REMINDER CARDS
         public const string CardName = "OS_ReminderCard";
