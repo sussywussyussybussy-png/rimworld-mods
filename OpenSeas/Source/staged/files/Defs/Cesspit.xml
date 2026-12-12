@@ -26643,6 +26643,9 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitMegalodonTooth" />     <!-- round 1641: kept by the butcher's block (PitMegalodonTooth.cs) -->
+    </comps>
   </ThingDef>
 
   <!-- the shelled ones' shells, from butchering them (round 1188, PitKeepsakes.cs) -->

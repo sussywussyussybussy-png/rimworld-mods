@@ -774,6 +774,8 @@ namespace OpenSeas
             AddPart(StatDefOf.Nutrition, false);
             try { StatPart_PitTickTimer.Add(); }      // a tick crab timer by the stove (PitClock.cs, round 1321)
             catch (Exception e) { Log.Error("[Open Seas] the tick timer stat: " + e); }
+            try { StatPart_PitMegalodonTooth.Add(); }      // a megalodon's tooth by the butcher's block (PitMegalodonTooth.cs, round 1641)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the megalodon's tooth stat: " + e, 81237980); }
             try { StatPart_FameScroll.Add(); }
             catch (Exception e) { Log.Warning("[Open Seas] the scroll of names: " + e.Message); }
             try { StatPart_RunnerUp.Add(); }        // THE RUNNER-UP (SushiBar.cs)
