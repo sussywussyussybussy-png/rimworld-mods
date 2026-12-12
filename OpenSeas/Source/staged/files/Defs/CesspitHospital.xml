@@ -22,6 +22,12 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
     <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(230,240,255,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Wheelchair</defName>

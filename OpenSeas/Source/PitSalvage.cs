@@ -604,6 +604,7 @@ namespace OpenSeas
             { "StrawBale",      new[] { Y("Hay", 6, 14) } },
             { "ShowmansWagon",  new[] { Y("WoodLog", 6, 12), Y("Cloth", 2, 8), Y("Silver", 0, 10) } },
             { "CookFire",       new[] { Y("@snack", 1, 3) } },
+            { "CookFireLit",    new[] { Y("@snack", 1, 3) } },                              // round 119: its night twin
             // the pottery
             { "KickWheel",      new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
             // the tailor's

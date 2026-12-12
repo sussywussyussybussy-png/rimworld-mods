@@ -53,4 +53,20 @@
     </graphicData>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CookFireLit</defName>
+    <label>cook fire, burning</label>
+    <description>The showmen's cook fire at night, burning up round the black kettle on its tripod, the ring of stones lit red. The kettle is on the boil. Nobody has come out of the vans to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CookFireLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

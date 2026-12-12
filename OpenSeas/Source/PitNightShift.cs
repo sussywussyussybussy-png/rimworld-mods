@@ -145,6 +145,7 @@ namespace OpenSeas
             new Shift("PubBar", "PubBarLit", 0.5f, false, null, null),                          // round 110: the towns' pubs, a lamp lit on the bar
             new Shift("ParlourGrate", "ParlourGrateLit", 0.6f, false, null, null),              // round 117: the towns' parlour fires lit at night
             new Shift("KitchenRange", "KitchenRangeLit", 0.6f, false, null, null),              // round 118: the ranges drawn up for supper
+            new Shift("CookFire", "CookFireLit", 0.9f, false, null, null),                      // round 119: the showmen's fires burning up at night
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
