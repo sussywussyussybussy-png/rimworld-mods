@@ -186,6 +186,7 @@ namespace OpenSeas
         public bool skyNamed;                                                       // the twenty-fifth constellation has been named (round 769)
         public string skyName;
         public bool neverGlobe;                                                     // the celestial globe of the sky that never was has been given (round 763)
+        public int showerSeason = -1;                                               // the quadrum (days passed / 15) of the planetarium's last meteor shower (round 1473)
         public bool storeClosed;                                                    // the drowned department store's closing-down sale has been (PitStore, round 759)
         public int storeDeepest;                                                    // the deepest floor of the drowned department store reached, ever (PitStore, round 750)
         public List<int> bestIds = new List<int>(); public List<float> bestScores = new List<float>(); public float lidoRecord; public string lidoRecordBy;   // round 1464: the lido's scoreboard
@@ -362,6 +363,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref storeDeepest, "osPitLogStoreDeepest", 0);
             Scribe_Values.Look(ref storeClosed, "osPitLogStoreClosed", false);
             Scribe_Values.Look(ref neverGlobe, "osPitLogNeverGlobe", false);
+            Scribe_Values.Look(ref showerSeason, "osPitLogShowerSeason", -1);
             Scribe_Collections.Look(ref fortunes, "osPitLogFortunes", LookMode.Value, LookMode.Value);
             if (fortunes == null) fortunes = new Dictionary<int, string>();
             Scribe_Collections.Look(ref notices, "osPitLogNotices", LookMode.Value, LookMode.Value);
