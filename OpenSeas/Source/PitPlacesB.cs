@@ -17,6 +17,14 @@ namespace OpenSeas
         {
             for (int x = Mathf.Min(x0, x1); x <= Mathf.Max(x0, x1); x++) Most(p, d, x, z, keep);
         }
+        // a plant put down fully grown (a crop ready to pick)
+        static void B_Grow(PitPlan p, ThingDef d, int x, int z)
+        {
+            IntVec3 c = new IntVec3(x, 0, z);
+            if (d == null || !Free(p, c)) return;
+            Plant pl = GenSpawn.Spawn(d, c, p.map) as Plant;
+            if (pl != null) pl.Growth = 1f;
+        }
         static void B_Col(PitPlan p, ThingDef d, int x, int z0, int z1, float keep)
         {
             for (int z = Mathf.Min(z0, z1); z <= Mathf.Max(z0, z1); z++) Most(p, d, x, z, keep);
@@ -46,6 +54,12 @@ namespace OpenSeas
             CellRect g = Centred(p, w, h);
             int cx = p.mid.x, cz = p.mid.z, shedX0 = g.maxX - 16;
             Fill(p, g, p.main);
+            List<ThingDef> crops = new List<ThingDef>();
+            foreach (string cn in new[] { "OS_PitPlant_LanternTomato", "OS_PitPlant_PearlBean", "OS_PitPlant_BrineMarrow" })
+            {
+                ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(cn);
+                if (cd != null) crops.Add(cd);
+            }
             ThingDef pane = F("GlassPane"), bench = F(PitGreenhouse.BenchDef), beans = F("BeanCanes"), toms = F("TomatoVines"), butt = F("WaterButt"), sun = F(PitGreenhouse.SunflowerDef);
             foreach (IntVec3 c in g.EdgeCells) if (!Chance(0.03f)) Put(p, pane, c.x, c.z);
             int[] sideDoors = { cx - 64, cx, cx + 64 };
@@ -91,8 +105,16 @@ namespace OpenSeas
                     for (int s = 0; s < PitGreenhouse.Sunflowers; s++) Put(p, sun, bx1 - 2 - s * 3, bz0 + 2);
                     continue;
                 }
-                ThingDef crop = Chance(0.5f) ? beans : toms;
-                B_Row(p, crop, bx0 + 1, bx1 - 1, bz0 + 2, 0.85f);
+                // the garden gone strange (12 Dec): every bed a crop that can be picked, and grows again
+                // (half the beds; the rest still the old canes and vines, gone over)
+                if (crops.Count > 0 && Chance(0.5f))
+                {
+                    ThingDef crop = crops[Rand.Range(0, crops.Count)];
+                    int step = crop.defName.EndsWith("BrineMarrow") ? 3 : 2;
+                    for (int x = bx0 + 1; x <= bx1 - 1; x += step)
+                        if (Chance(0.85f)) B_Grow(p, crop, x, bz0 + 2);
+                }
+                else B_Row(p, Chance(0.5f) ? beans : toms, bx0 + 1, bx1 - 1, bz0 + 2, 0.85f);
                 if (Chance(0.3f)) Put(p, butt, bx0 - 1, bz0 + 2);
                 if (Chance(0.3f)) Put(p, butt, bx1 + 1, bz0 + 2);
             }

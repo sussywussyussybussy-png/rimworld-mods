@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drowned greenhouse's garden, gone on growing in the deep and gone strange (the user, 12 Dec 2026: "actual alien
+     plants that are harvestable"). Laid in its beds by PitPlacesB.GreenhouseLayout, fully grown; harvested, they grow
+     their crop again. Art: tools/cesspit-art/art_greenhouse.py. -->
+<Defs>
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>OS_PitLanternTomatoes</defName>
+    <label>lantern tomatoes</label>
+    <description>Tomatoes from the drowned greenhouse, pale green all the way through and lit from inside like paper lanterns. They taste of tomato, mostly, and a little of the sea, and for an hour after eating one your fingertips glow.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLanternTomatoes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.4</MarketValue>
+    </statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>12</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>OS_PitPearlBeans</defName>
+    <label>pearl beans</label>
+    <description>Runner beans from the drowned greenhouse, shelled out of their pods: hard, white, lustrous, each one exactly like a pearl until you bite it. Boiled, they go soft and taste of chestnut. They keep for a long time.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPearlBeans</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>2</MarketValue>
+    </statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>60</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>OS_PitBrineMarrow</defName>
+    <label>brine marrow</label>
+    <description>A marrow from the drowned greenhouse, grey-blue and striped, crusted with salt where it lay in the bed. Cut open it is pale and wet and seasoned already, as if it had been growing in a pickling jar.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBrineMarrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>1.6</MarketValue>
+    </statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>25</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="OS_PitGreenhouseCropBase" ParentName="OS_PitBigPlantBase" Abstract="True">
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+    <plant>
+      <purpose>Food</purpose>
+      <harvestTag>Standard</harvestTag>
+      <harvestWork>220</harvestWork>
+      <harvestAfterGrowth>0.35</harvestAfterGrowth>
+      <harvestMinGrowth>0.9</harvestMinGrowth>
+      <harvestFailable>false</harvestFailable>
+      <growDays>6</growDays>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitGreenhouseCropBase">
+    <defName>OS_PitPlant_LanternTomato</defName>
+    <label>lantern tomato vine</label>
+    <description>A tomato plant from the drowned greenhouse, tied to its cane and grown higher than a diver, and its fruit has gone pale and lit, hanging in the dark water like lanterns at a fete nobody came to. It can be harvested, and grows its fruit again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LanternTomato</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <plant>
+      <harvestedThingDef>OS_PitLanternTomatoes</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <visualSizeRange>1.3~1.5</visualSizeRange>
+    </plant>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(150,220,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitGreenhouseCropBase">
+    <defName>OS_PitPlant_PearlBean</defName>
+    <label>pearl bean wigwam</label>
+    <description>Runner beans up a wigwam of canes in the drowned greenhouse, climbed past the top of it into the water. The flowers have gone white and the pods hang split, and in every pod is a row of beans like pearls. They can be harvested, and grow again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PearlBean</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <plant>
+      <harvestedThingDef>OS_PitPearlBeans</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <visualSizeRange>1.3~1.5</visualSizeRange>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitGreenhouseCropBase">
+    <defName>OS_PitPlant_BrineMarrow</defName>
+    <label>brine marrow</label>
+    <description>A marrow plant sprawled across its bed in the drowned greenhouse, its leaves furred with salt, and under them one great grey-blue striped marrow, as heavy as a child. It can be harvested, and grows another.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrineMarrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <plant>
+      <harvestedThingDef>OS_PitBrineMarrow</harvestedThingDef>
+      <harvestYield>7</harvestYield>
+      <visualSizeRange>1.2~1.4</visualSizeRange>
+    </plant>
+  </ThingDef>
+
+</Defs>
