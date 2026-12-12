@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StationClock</defName>
+    <label>station clock</label>
+    <description>The great round clock of the drowned railway station on its green iron pillar, its face as white as a plate. It stopped at a quarter to, and everybody under it still looks up at it, now and then, out of habit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StationClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LuggageTrolley</defName>
+    <label>luggage trolley</label>
+    <description>A porter's iron trolley with two big wheels, loaded with a trunk, a case and a hatbox, all labelled for the same place. It was waiting for a train. It is still waiting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LuggageTrolley</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TeaShutter</defName>
+    <label>tea room shutter</label>
+    <description>The front of the station tea room with its roller shutter pulled down and padlocked, and a card hung on it: CLOSED UNTIL THE NEXT TRAIN. Through a gap at the bottom you can see the cake stand, still full.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TeaShutter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TeaTable</defName>
+    <label>tea room table</label>
+    <description>A little round marble table in the station tea room with its chairs turned upside down on top of it, legs in the air, the way they are put when the floor is going to be swept. The sugar bowl has been left out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TeaTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LanternPane</defName>
+    <label>lantern pane</label>
+    <description>A pane of the lighthouse lantern, thick glass in a bronze lattice gone green, warm to the hand. The great lamp behind it is still lit and still turning, and every so often the beam comes round and goes through you.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LanternPane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,230,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Foghorn</defName>
+    <label>fog horn</label>
+    <description>The lighthouse fog horn, a red trumpet as wide as a door on its iron housing, pointing out at the dark. On thick nights it still sounds, once, very low, and everything in the water goes still to hear it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Foghorn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OilCans</defName>
+    <label>oil store</label>
+    <description>Cans of paraffin for the lamp, red and green, and a drum with a funnel on it, all full. The keeper kept the store full to the end. Each can is dated in chalk.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OilCans</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KeepersDesk</defName>
+    <label>keeper's desk</label>
+    <description>The lightkeeper's desk with the log open on it at the last night: WIND NIL. SEA CALM. LAMP LIT 6.14. The barometer over it has stuck at Fair. The tea in the mug is the same water as everything else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KeepersDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassCounter</defName>
+    <label>glass counter</label>
+    <description>A counter of glass on a mahogany base, its brass edges worn bright: under the glass are gloves laid out in pairs, scent bottles, hat pins, all priced in a copperplate hand. The bell for service is on the top. Nobody answers it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassCounter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoatRail</defName>
+    <label>rail of coats</label>
+    <description>A brass rail of coats on wooden hangers, tweed and camel and one in black with a velvet collar, each with its price on a string at the cuff. They sway together when the water moves, like people waiting for a bus.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoatRail</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HatStand</defName>
+    <label>hat stand</label>
+    <description>A bentwood hat stand in the millinery department, hung with a bowler, a boater and a cloche, as if three customers had taken them off to try something on and not come back for them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HatStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Mannequin</defName>
+    <label>mannequin</label>
+    <description>A dressmaker's dummy in a blue frock with a price ticket pinned to it, no head, on a turned wooden stand. It has been turned to face the door. Nobody remembers turning it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Mannequin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GrandStair</defName>
+    <label>grand staircase</label>
+    <description>The store's grand staircase, white marble with a red runner held down by brass rods, going up between its balustrades to a floor that is not there any more. Nobody uses it. Everyone takes the escalators, which only go down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GrandStair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.4,4.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(4,4)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LiftGate</defName>
+    <label>lift gate</label>
+    <description>The lift, its brass lattice gate drawn across, the car stopped a little below the floor so that you can see its carpet through the gate at the level of your knees. The dial over it points between floors.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LiftGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DomeSeats</defName>
+    <label>tip-up seats</label>
+    <description>A row of tip-up seats in blue plush gone black, all facing up. One of them is down, as if somebody were sitting in it, watching the stars of a sky that never was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DomeSeats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Orrery</defName>
+    <label>orrery</label>
+    <description>A brass orrery on its table, a gilt sun in the middle and the planets going round it on their wires, slowly, by themselves. There are more planets on it than there ought to be. One of them is going the other way.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Orrery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ProjectorConsole</defName>
+    <label>lecturer's console</label>
+    <description>The lecturer's sloping desk of dials and switches, a little green lamp still lit over a script whose last page says: AND NOW, IF YOU LOOK DIRECTLY OVERHEAD. The pointer is laid across it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ProjectorConsole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+</Defs>
