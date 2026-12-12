@@ -32,6 +32,9 @@
 //    one each dive, and one diver orders it (Special): a bubble wafer (full of air: breath topped right up), a
 //    sixpence sundae (a coin in it: a little silver), an ink ripple (their tongue goes black, "my tongue's gone
 //    black", +1), or a knickerbocker gloom (it tastes of rain, "the knickerbocker gloom", -1).
+//  - THE COIN BOX (round 1463). A turnstile caecilian butchered leaves the turnstile's coin box (OS_PitCoinBox,
+//    PitKeepsakes, CompPitCoinBox). Set down at home, it fills slowly: every CoinDays days a few silver (CoinDrop) turn
+//    up in it, spilled at its foot, change from bathers a hundred years gone.
 //  - VERRUCAS (round 1462, Feet). The first time in a dive a diver stands in a pool, VerrucaOdds, they pick up a verruca
 //    off the tiles (OS_PitVerruca, on a foot): a tiny nagging pain that never goes away on its own and that no doctor
 //    can touch. Only a chlorine goby going over them cleans it off (Cleans).
@@ -100,6 +103,7 @@ namespace OpenSeas
         static readonly string[] Cleans = { "OS_PitSting", "OS_PitLamprey", "OS_PitVerruca" };
         public const string DrainDef = "Fish_Pit_DrainShark";
         public const string TurnstileDef = "Fish_Pit_TurnstileEel";
+        public const string CoinBoxDef = "OS_PitCoinBox";
         public const int Held = 240;
         public const int WaveHour = 15, WaveShove = 4;
         public const string MulletDef = "Fish_Pit_CostumeMullet";
@@ -847,6 +851,48 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             return "Humming. Cold inside.";
+        }
+    }
+
+    // the turnstile's coin box at home: a little silver now and then (round 1463)
+    public class CompProperties_PitCoinBox : CompProperties
+    {
+        public CompProperties_PitCoinBox() { compClass = typeof(CompPitCoinBox); }
+    }
+
+    public class CompPitCoinBox : ThingComp
+    {
+        public const float CoinDays = 2f;
+        static readonly IntRange CoinDrop = new IntRange(3, 9);
+        int next = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref next, "osCoinNext", -1);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned) return;
+                int now = Find.TickManager.TicksGame;
+                if (next < 0) { next = now + (int)(CoinDays * GenDate.TicksPerDay); return; }
+                if (now < next) return;
+                next = now + (int)(CoinDays * GenDate.TicksPerDay);
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = CoinDrop.RandomInRange;
+                GenPlace.TryPlaceThing(silver, parent.Position, parent.Map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(parent.DrawPos, parent.Map, "*clink*", 2.5f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the turnstile's coin box: " + e, 81237142); }
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return "Something rattles in it.";
         }
     }
 }

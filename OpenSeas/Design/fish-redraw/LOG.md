@@ -1565,3 +1565,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 349: verrucas (phase 2)
 - 15% on a diver's first step into a lido pool each dive: a permanent tiny-pain verruca that only a chlorine goby cleans. Struck seven built lido idea lines. Design round 1462.
 - Files: Source/PitLido.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 350: the turnstile's coin box (phase 2)
+- Turnstile caecilians butcher into a coin box that drops 3-9 silver every two days wherever it sits. New art PitCoinBox. Design round 1463.
+- Files: Source/PitLido.cs, Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitCoinBox.png, Design/Cesspit.md. Compiled clean.

@@ -746,7 +746,7 @@ What it means for the build:
 - ~~A wave machine switched on at three in the afternoon that pushes every creature in the pools one way~~ Done in round 747.
 - ~~Verrucas as a joke hediff from the changing rooms, cured only by a chlorine ray~~ Done in round 1462.
 - A ticket machine eel that prints platform tickets if fed silver, so the station and the lido feed each other
-- The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home
+- ~~The coin box as a keepsake: a rusted turnstile box that slowly fills with silver at home~~ Done in round 1463.
 - Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
 - A high-diving championship scoreboard that remembers each colonist's best dive across all dives
 - A lilo crab that a diver can float on across a pool of air, drifting with the waves
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1463 (12 Dec), the turnstile's coin box
+A turnstile caecilian butchered now leaves the turnstile's coin box (OS_PitCoinBox, new art: a rusted iron box with a brass slot and its little door open on silver). Wherever it is set down it fills slowly: every two days 3 to 9 silver turn up at its foot (*clink*), change from bathers a hundred years gone. Inspect: "Something rattles in it."
+Files: Source/PitLido.cs (CompPitCoinBox), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml (OS_PitCoinBox), Source/AudioGen/cloud/CesspitArt.py (coinbox), Textures/OpenSeas/Cesspit/PitCoinBox.png.
 
 ### Round 1462 (12 Dec), verrucas
 The first time in a dive a diver stands in one of the lido's pools, 15%, they pick up a verruca off the tiles (OS_PitVerruca, on a foot): a tiny pain (0.02) that never goes away by itself and that no doctor can treat. A chlorine goby going over them cleans it off along with stings and lampreys. Seven lido idea lines that were already built (turnstiles, lost property, wave machine, gala) are struck too.

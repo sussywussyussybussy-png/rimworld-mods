@@ -31719,4 +31719,33 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </HediffDef>
 
+
+  <!-- THE TURNSTILE'S COIN BOX (round 1463, PitLido.cs CompPitCoinBox; from a turnstile caecilian, PitKeepsakes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitCoinBox</defName>
+    <label>turnstile coin box</label>
+    <description>The iron coin box from under a turnstile at the drowned lido, rusted brown, with a brass slot on top and its little door hanging open. Every bather who ever went through dropped a coin in it. It is never quite empty, and every so often it is a bit fuller than it was.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCoinBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>3</Mass>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitCoinBox" />
+    </comps>
+  </ThingDef>
+
 </Defs>

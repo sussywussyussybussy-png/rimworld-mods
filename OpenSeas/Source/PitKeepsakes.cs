@@ -89,6 +89,7 @@ namespace OpenSeas
                 case "Fish_Pit_DeckchairCrab": if (Rand.Chance(PitLido.ChairOdds)) { ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.ChairDef); if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc))); } break;
                 case "Fish_Pit_Lifeguard": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.WhistleDef), 1); break;
                 case "Fish_Pit_DrainShark": PitLido.LostProperty(body, made); break;
+                case "Fish_Pit_TurnstileEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CoinBoxDef), 1); break;     // round 1463
                 case "Fish_Pit_FloorwalkerShark": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStore.BadgeDef), 1); break;
                 case "Fish_Pit_GrottoSeal": PitStore.Sack(body, made); break;
                 case "Fish_Pit_ProjectorOctopus": if (Rand.Chance(PitPlanetarium.LensOdds)) { ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(PitPlanetarium.LensDef); if (ld != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(ld))); } break;
