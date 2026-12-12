@@ -151,7 +151,7 @@ namespace OpenSeas
             return c;
         }
 
-        static void Fill(Rect r, Color c) { Color was = GUI.color; GUI.color = c; GUI.DrawTexture(r, white); GUI.color = was; }
+        public static void Fill(Rect r, Color c) { Color was = GUI.color; GUI.color = c; GUI.DrawTexture(r, white); GUI.color = was; }
 
         static void Tile(Rect r, float alpha)
         {

@@ -832,6 +832,11 @@
 // Winning it back within a season (StarLostSeason) chimes as a new star does, with its own message, and the staff
 // remember it gladly (OS_Bar_StarWonBack, +4, five days). After a season the lost star is simply lost and forgotten.
 // The inspect pane says how long is left to win it back.
+// STARS ON THE LEDGER (round 1514; Dialog_BarLedger.RepChip, PointsToNextHalf, NextHalfLine, BarMap.PaintedStars).
+// The ledger's reputation figure has the bar's own gold stars drawn under it, the same pictures as under the name
+// (greyed while shut; the plain five-star strip if the pictures are missing), and a caption with the points still
+// wanted for the next half star. The reputation gauge says the same, with a faint gold tick where the next half
+// star is won, and both carry a tooltip in words. ErrorOnce 81237350.
 //
 // A PAGE TORN OUT (GuestBook.cs: Scrawl, called from Walkout; TearOut costs this bar a point of reputation).
 //
@@ -2518,6 +2523,23 @@ namespace OpenSeas
         int starsShown = -1;                    // whole stars at the last count (-1: not yet counted)
         public int starLostFrom = -1, starLostTick = -1;    // A STAR LOST (round 1499): the stars held before, and when
         public const int StarLostSeason = 15 * 60000, StarLostQuiet = 3 * 60000;
+        // STARS ON THE LEDGER (round 1514): the points of reputation still wanted for the next half star (0 at five stars).
+        public int PointsToNextHalf
+        {
+            get
+            {
+                int h = HalfStars;
+                if (h >= 10) return 0;
+                return Mathf.Max(1, Mathf.CeilToInt((h + 0.5f) * 10f - reputation));
+            }
+        }
+        public string NextHalfLine()
+        {
+            int h = HalfStars, need = PointsToNextHalf;
+            string held = (h / 2) + (h % 2 == 1 ? " and a half" : "") + (h / 2 == 1 && h % 2 == 0 ? " star" : " stars");
+            if (need <= 0) return held + ", as many as a bar can have.";
+            return held + "; " + need + (need == 1 ? " point" : " points") + " more for the next half star.";
+        }
 
         public string UnderWord()
         {
@@ -16053,7 +16075,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             Rect top = l.GetRect(62f);
             float gap = 8f, w = (top.width - gap * 4f) / 5f;
             float avg = bar.reviews > 0 ? bar.starSum / bar.reviews : 0f;
-            BarStyle.Chip(new Rect(top.x, top.y, w, top.height), bar.reputation.ToString("0"), "reputation", RepColour(bar.reputation));
+            RepChip(new Rect(top.x, top.y, w, top.height));
             Rect starChip = new Rect(top.x + (w + gap), top.y, w, top.height);
             BarStyle.Panel(starChip, new Color(0f, 0f, 0f, 0f));
             BarStyle.Stars(new Rect(starChip.x + 8f, starChip.y + 8f, starChip.width - 16f, 22f), avg);
@@ -16071,8 +16093,43 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             BarStyle.Chip(new Rect(top.x + 3f * (w + gap), top.y, w, top.height), bar.earned.ToString(), "silver taken", BarStyle.Gold);
             BarStyle.Chip(new Rect(top.x + 4f * (w + gap), top.y, w, top.height), bar.walkouts.ToString(), "walked out", bar.walkouts > 0 ? BarStyle.Bad : BarStyle.Good);
             l.Gap(6f);
-            BarStyle.Gauge(l.GetRect(20f), bar.reputation / 100f, RepColour(bar.reputation), "Reputation " + bar.reputation.ToString("0") + " of 100: " + Building_SushiBar.Standing(bar.reputation));
+            Rect gauge = l.GetRect(20f);
+            int need = bar.PointsToNextHalf;
+            BarStyle.Gauge(gauge, bar.reputation / 100f, RepColour(bar.reputation), "Reputation " + bar.reputation.ToString("0") + " of 100: " + Building_SushiBar.Standing(bar.reputation)
+                + (need > 0 ? ", " + need + " to the next half star" : ", every star there is"));
+            if (need > 0 && need < 100)        // STARS ON THE LEDGER: a faint tick on the gauge where the next half star is won
+            {
+                float at = Mathf.Clamp01((bar.reputation + need) / 100f);
+                BarStyle.Fill(new Rect(gauge.x + 1f + (gauge.width - 2f) * at - 1f, gauge.y + 1f, 2f, gauge.height - 2f), new Color(BarStyle.Gold.r, BarStyle.Gold.g, BarStyle.Gold.b, 0.7f));
+            }
+            TooltipHandler.TipRegion(gauge, bar.NextHalfLine());
             l.Gap(6f);
+        }
+
+        // STARS ON THE LEDGER (round 1514): the reputation figure with the bar's own painted stars under it, the same
+        // gold pictures as under its name on the map, and how far off the next half star is.
+        void RepChip(Rect r)
+        {
+            BarStyle.Panel(r, new Color(0f, 0f, 0f, 0f));
+            TextAnchor anchor = Text.Anchor;
+            GameFont font = Text.Font;
+            Color was = GUI.color;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Text.Font = GameFont.Medium;
+            GUI.color = RepColour(bar.reputation);
+            Widgets.Label(new Rect(r.x, r.y + 1f, r.width, 28f), bar.reputation.ToString("0"));
+            bool painted = false;
+            try { painted = BarMap.PaintedStars(r.center.x, r.y + 30f, 11f, bar.HalfStars, bar.open ? Color.white : new Color(0.6f, 0.6f, 0.6f, 0.9f)); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stars on the ledger: " + e, 81237350); }
+            if (!painted) BarStyle.Stars(new Rect(r.center.x - 30f, r.y + 30f, 60f, 11f), bar.HalfStars / 2f);
+            Text.Font = GameFont.Tiny;
+            GUI.color = BarStyle.Muted;
+            int need = bar.PointsToNextHalf;
+            Widgets.Label(new Rect(r.x, r.y + 42f, r.width, 18f), need > 0 ? "reputation, " + need + " to go" : "reputation, all stars");
+            GUI.color = was;
+            Text.Anchor = anchor;
+            Text.Font = font;
+            TooltipHandler.TipRegion(r, "The bar's stars: " + bar.NextHalfLine() + " A star for every twenty points of reputation, a half for every ten.");
         }
 
         // REVIEWERS: who writes, for whom, and what they last made of a bar
@@ -17019,6 +17076,17 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
         static bool starLooked;
         bool DrawStars(Building_SushiBar bar, Vector2 screen)
         {
+            if (!PaintedStars(screen.x, screen.y + 9f, 12f, bar.HalfStars, bar.open ? Color.white : new Color(0.6f, 0.6f, 0.6f, 0.9f))) return false;
+            string word = bar.UnderWord();
+            if (word == null) word = bar.ClosedWhy();        // THE CLOSED SIGN
+            if (word != null) GenMapUI.DrawThingLabel(screen + new Vector2(0f, 28f), word, bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
+            return true;
+        }
+
+        // A PAINTED STAR: the gold pictures in a row, centred on x, top at y; a half star last for an odd count. Also
+        // used by the ledger (STARS ON THE LEDGER, round 1514). False if the pictures are not there.
+        public static bool PaintedStars(float centreX, float y, float size, int halves, Color tint)
+        {
             if (!starLooked)
             {
                 starLooked = true;
@@ -17026,22 +17094,19 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 starHalfTex = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/StarHalf", false);
             }
             if (starTex == null || starHalfTex == null) return false;
-            int halves = bar.HalfStars;
             int shown = (halves + 1) / 2;
-            const float size = 12f, gap = 1f;
+            if (shown <= 0) return true;
+            float gap = Mathf.Max(1f, size / 12f);
             float wide = shown * size + (shown - 1) * gap;
-            float x = screen.x - wide / 2f, y = screen.y + 9f;
+            float x = centreX - wide / 2f;
             Color was = GUI.color;
-            GUI.color = bar.open ? Color.white : new Color(0.6f, 0.6f, 0.6f, 0.9f);
+            GUI.color = tint;
             for (int i = 0; i < shown; i++)
             {
                 bool half = i == shown - 1 && halves % 2 == 1;
                 GUI.DrawTexture(new Rect(x + i * (size + gap), y, size, size), half ? starHalfTex : starTex);
             }
             GUI.color = was;
-            string word = bar.UnderWord();
-            if (word == null) word = bar.ClosedWhy();        // THE CLOSED SIGN
-            if (word != null) GenMapUI.DrawThingLabel(screen + new Vector2(0f, 28f), word, bar.open ? new Color(1f, 0.82f, 0.35f) : new Color(0.6f, 0.6f, 0.6f));
             return true;
         }
 
