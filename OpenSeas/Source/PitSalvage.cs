@@ -314,6 +314,8 @@ namespace OpenSeas
             { "PaneRackLit", new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },   // round 208: its night twin
             { "SpentHarpoon",   new[] { Y("Steel", 3, 6), Y("Cloth", 1, 3) } },                 // round 170: the whale fall
             { "Ambergris",      new[] { Y("MedicineHerbal", 2, 5), Y("Silver", 10, 25) } },
+            { "VertebraLamp",   new[] { Y("Chemfuel", 3, 6), Y("Steel", 1, 2) } },              // round 209: the ambergris diggers' lamp
+            { "VertebraLampLit", new[] { Y("Chemfuel", 3, 6), Y("Steel", 1, 2) } },             // round 209: its night twin
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
             { "BrineCrystals",  new[] { Y("OS_SeaSalt", 8, 16) } },
             { "GhostNet",       new[] { Y("Cloth", 3, 6) } },                                   // round 172: the twilight shelf

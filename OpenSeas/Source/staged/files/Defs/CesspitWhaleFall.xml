@@ -25,4 +25,37 @@
     <fillPercent>0.3</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 209: the ambergris diggers' lamp, and its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VertebraLamp</defName>
+    <label>vertebra lamp</label>
+    <description>One of the whale's own vertebrae, as big as a cartwheel hub, prised out of the spine and rolled over by the belly, with its middle hollowed out into a bowl and the bowl filled with oil rendered from the whale. A twist of rope lies in the oil for a wick, its end black. Whoever comes down for the ambergris lights it, and leaves their tin oil can beside it to fill it again. Taken apart: the oil, and the can.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VertebraLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VertebraLampLit</defName>
+    <label>vertebra lamp, lit</label>
+    <description>The whale's vertebra lamp at night, its wick burning. The oil in the bowl gives off a smell of the sea cooking, and the light goes up the arch of the ribs and throws their shadows across the bone sand, so that the whale seems for a moment to have its shape back. Taken apart: the oil, and the can.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VertebraLampLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

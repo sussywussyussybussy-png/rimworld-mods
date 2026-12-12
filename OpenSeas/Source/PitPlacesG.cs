@@ -586,6 +586,7 @@ namespace OpenSeas
             // cell with open floor all round it, so nothing narrows a way between the ribs.
             ThingDef harpoon = F("SpentHarpoon"), amber = F("Ambergris");
             int harpoons = 0, lumps = 0;
+            List<IntVec3> lumpAt = new List<IntVec3>();
             for (int t = 0; t < 200 && ribs.Count > 0 && harpoons < 3; t++)
             {
                 Thing r = ribs[Rand.Range(0, ribs.Count)];
@@ -601,7 +602,31 @@ namespace OpenSeas
                 if (!G_Room(p, amber, c, 1)) continue;
                 p.Disc(p.V(c), 1.6f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, p.lo); });
                 Put(p, amber, c.x, c.z);
+                lumpAt.Add(c);
                 lumps++;
+            }
+            // (round 209) the ambergris diggers' lamps: one of the whale's own vertebrae hollowed into a bowl of its oil, set
+            // down a few steps from each lump they are digging round, and one more out under the ribs. Lit at night.
+            ThingDef lamp = F("VertebraLamp");
+            int lamps = 0;
+            foreach (IntVec3 at in lumpAt)
+                for (int t = 0; t < 40 && lamp != null; t++)
+                {
+                    IntVec3 c = (p.V(at) + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2.5f, 4.5f)).ToIntVec3();
+                    if (!G_Room(p, lamp, c, 1)) continue;
+                    Put(p, lamp, c.x, c.z);
+                    lamps++;
+                    break;
+                }
+            for (int t = 0; t < 200 && ribs.Count > 0 && lamp != null && lamps < lumpAt.Count + 1; t++)
+            {
+                Thing r = ribs[Rand.Range(0, ribs.Count)];
+                Vector3 off = centre - p.V(r.Position);
+                if (off.magnitude < 6f) continue;
+                IntVec3 c = (p.V(r.Position) + off.normalized * Rand.Range(2.5f, 4f)).ToIntVec3();
+                if (!G_Room(p, lamp, c, 1)) continue;
+                Put(p, lamp, c.x, c.z);
+                lamps++;
             }
             G_End(p, 4f);
         }
