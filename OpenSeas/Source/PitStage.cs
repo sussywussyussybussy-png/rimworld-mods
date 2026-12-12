@@ -63,6 +63,10 @@
 //    died), one of them is up there among the ghosts, in costume, taking a bow, and looks straight at the diver:
 //    "saw them on the ghost-lit stage" (+4 for three days), and the diver's grief for that one wears off half again as
 //    fast (PitLost.Soften). If the colony has no dead, it is the theatre's own old company, and only a message.
+//  - THE HOUSE (round 1498, InTheHouse, CompPitStageHouse). A creature that is downed or out hunting is not in the house:
+//    it no longer counts at the bow or calls for an encore. A stage's inspect line shows the house by day (how many,
+//    whether that is enough for an ovation, the prompt mockingbird in its box), who is on the boards and which scene of
+//    Looks they are at (or their curtain call), the ghost light at night, and the programmes collected. ErrorOnce 81237272.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -177,15 +181,27 @@ namespace OpenSeas
         static readonly string[] Lines = { "to be, or...", "alas!", "*a little dance*", "*juggles shells*", "a horse!", "*sings, badly*", "*mimes a wall*", "out, out!", "*a long pause*", "*a pratfall*" };
         static string Line() { return Lines[Rand.Range(0, Lines.Length)]; }
 
+        // THE HOUSE (round 1498): the creatures watching, within House of a spot. A creature that is down, or out hunting,
+        // is not watching anybody's show, and no longer counts at the bow or calls for an encore.
+        public static List<FishPawn> InTheHouse(Map map, IntVec3 at)
+        {
+            var house = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || Hunting(f) || !f.Position.InHorDistOf(at, House)) continue;
+                house.Add(f);
+            }
+            return house;
+        }
+
         // the show is over: who was in the house
         static bool Bow(Pawn p, Thing stage, Map map)
         {
             var house = new List<FishPawn>();
             bool prompted = false;
-            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            foreach (FishPawn f in InTheHouse(map, p.Position))
             {
-                FishPawn f = x as FishPawn;
-                if (f == null || f.Dead || f.Fish == null || !f.Position.InHorDistOf(p.Position, House)) continue;
                 house.Add(f);
                 if (f.Fish.defName == PromptDef && f.Position.InHorDistOf(p.Position, 4f)) prompted = true;
             }
@@ -242,12 +258,7 @@ namespace OpenSeas
         {
             int id = p.thingIDNumber;
             if (!mem.ovation.Contains(id) || mem.encored.Contains(id)) return;
-            var house = new List<FishPawn>();
-            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
-            {
-                FishPawn f = x as FishPawn;
-                if (f != null && !f.Dead && f.Fish != null && f.Position.InHorDistOf(p.Position, House)) house.Add(f);
-            }
+            List<FishPawn> house = InTheHouse(map, p.Position);
             if (house.Count == 0) return;
             int n;
             mem.onStage.TryGetValue(id, out n);
@@ -1189,6 +1200,50 @@ namespace OpenSeas
             if (order.Count > 5) parts.Add("others");
             if (parts.Count == 1) return parts[0];
             return string.Join(", ", parts.GetRange(0, parts.Count - 1).ToArray()) + " and " + parts[parts.Count - 1];
+        }
+    }
+
+    // THE HOUSE (round 1498): a drowned stage's inspect line says how the house stands: by day who is in it (the
+    // creatures PitStage.InTheHouse counts at the bow), whether the prompt mockingbird is in its box, and who is on the
+    // boards, how far into their show; at night, the ghost light; and the colony's programmes.
+    public class CompProperties_PitStageHouse : CompProperties
+    {
+        public CompProperties_PitStageHouse() { compClass = typeof(CompPitStageHouse); }
+    }
+
+    public class CompPitStageHouse : ThingComp
+    {
+        public override string CompInspectStringExtra()
+        {
+            try
+            {
+                if (!parent.Spawned) return null;
+                Map map = parent.Map;
+                CesspitDive cd = CesspitDive.Get;
+                if (cd == null || cd.layer != map || cd.biome != PitStage.Key) return null;
+                PitMapMemory mem = PitMapMemory.Of(map);
+                if (mem == null) return null;
+                var lines = new List<string>();
+                if (PitBiomes.NightNow()) lines.Add("Night: the ghost light is on, and nobody comes to watch.");
+                else
+                {
+                    List<FishPawn> house = PitStage.InTheHouse(map, parent.Position);
+                    bool prompt = false;
+                    for (int i = 0; i < house.Count; i++) if (house[i].Fish.defName == PitStage.PromptDef && house[i].Position.InHorDistOf(parent.Position, 4f + PitStage.Reach)) prompt = true;
+                    string h = house.Count == 0 ? "In the house: nobody, not even a fish" : "In the house: " + house.Count + (house.Count == 1 ? " creature" : " creatures") + (house.Count >= 3 ? ", enough for an ovation" : ", a smattering at most");
+                    lines.Add(h + (prompt ? "; the prompt mockingbird is in its box" : ""));
+                    foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    {
+                        int n;
+                        if (!p.Position.InHorDistOf(parent.Position, PitStage.Reach) || !mem.onStage.TryGetValue(p.thingIDNumber, out n)) continue;
+                        lines.Add(mem.bowed.Contains(p.thingIDNumber) ? "On the boards: " + p.LabelShort + ", taking a curtain call" : "On the boards: " + p.LabelShort + ", scene " + Math.Min(n, PitStage.Looks) + " of " + PitStage.Looks);
+                    }
+                }
+                PitLog log = PitLog.Get;
+                if (log != null) lines.Add("Programmes collected: " + log.plays.Count + " of " + PitStage.Plays.Length);
+                return string.Join("\n", lines.ToArray());
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drowned stage's house: " + e, 81237272); return null; }
         }
     }
 

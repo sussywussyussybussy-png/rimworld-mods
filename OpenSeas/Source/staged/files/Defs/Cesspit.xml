@@ -17917,6 +17917,7 @@
         <glowRadius>3</glowRadius>
         <glowColor>(255,220,150,0)</glowColor>
       </li>
+      <li Class="OpenSeas.CompProperties_PitStageHouse" />      <!-- round 1498: the house, in the inspect line -->
     </comps>
   </ThingDef>
 
