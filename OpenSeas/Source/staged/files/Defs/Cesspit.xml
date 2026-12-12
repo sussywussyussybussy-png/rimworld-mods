@@ -18179,7 +18179,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GiltMirror</defName>
     <label>gilt mirror</label>
-    <description>A tall mirror in a gilt frame all scrolls and shells, the glass gone green and spotted at the edges, still hanging on the drowned ballroom's wall. In it the ballroom is a little brighter than it is, and fuller.</description>
+    <description>A tall mirror in a gilt frame all scrolls and shells, the glass gone green and spotted at the edges, still hanging on its wall. In it the room is a little brighter than it is, and fuller.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/GiltMirror</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -18190,7 +18190,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Chandelier</defName>
     <label>chandelier</label>
-    <description>A great chandelier come down from the drowned ballroom's ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.</description>
+    <description>A great chandelier come down from the ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Chandelier</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -32276,7 +32276,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GoldChair</defName>
     <label>little gold chair</label>
-    <description>A little gilt chair with a red plush seat gone dark with the water, one of a row along the drowned ballroom's wall, for sitting out the dances. Nobody has sat on it for a long time, and it still looks hopeful.</description>
+    <description>A little gilt chair with a red plush seat gone dark with the water, one of a row along the wall, for sitting out the dances or the interval. Nobody has sat on it for a long time, and it still looks hopeful.</description>
     <passability>Standable</passability>
     <fillPercent>0.2</fillPercent>
     <statBases>
@@ -32309,7 +32309,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DrownedBand</defName>
     <label>drowned band</label>
-    <description>The band of the drowned ballroom, come out from behind the last mirror with its music stands: a double bass, a drum with a gilt rim, music gone soft as lettuce, and a few small silver fish who have been playing all this time and are a little shy of the light.</description>
+    <description>A drowned band with its music stands: a double bass, a drum with a gilt rim, music gone soft as lettuce, and a few small silver fish who have been playing all this time and are a little shy of the light.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DrownedBand</texPath>
       <graphicClass>Graphic_Random</graphicClass>

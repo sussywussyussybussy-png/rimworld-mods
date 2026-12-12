@@ -81,7 +81,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BallroomStair</defName>
     <label>grand staircase</label>
-    <description>The grand staircase in the drowned ballroom's foyer, white marble with a red carpet held down by gilt rods, sweeping up to a gallery that is not there any more. Everyone came down it to be announced.</description>
+    <description>A grand staircase, white marble with a red carpet held down by gilt rods, sweeping up to a gallery that is not there any more. Everyone came down it to be announced.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/BallroomStair</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -93,7 +93,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_EveningCloaks</defName>
     <label>evening cloaks</label>
-    <description>A rail in the drowned ballroom's cloakroom, hung with evening cloaks and opera hats, each with its numbered ticket. Every ticket is still on its peg. Everybody who came is still here.</description>
+    <description>A cloakroom rail hung with evening cloaks and opera hats, each with its numbered ticket. Every ticket is still on its peg. Everybody who came is still here.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/EveningCloaks</texPath>
       <graphicClass>Graphic_Single</graphicClass>
