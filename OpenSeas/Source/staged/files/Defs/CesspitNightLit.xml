@@ -323,4 +323,17 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 67: the department store at night (art_mannequinnight.py): the dummies gone walking -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MannequinGone</defName>
+    <label>dummy's stand, bare</label>
+    <description>A dressmaker's dummy's turned wooden stand at night, bare. The dummy has stepped down off it and gone walking in the aisles. Its price ticket is on the floor, and there are wet footprints going away, small ones, close together, the way somebody walks in a long frock.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MannequinGone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+  </ThingDef>
+
 </Defs>

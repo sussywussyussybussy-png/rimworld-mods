@@ -100,6 +100,9 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 67: the store's dummies, by day in their frocks and by night their bare stands
+            { "Mannequin",     new[] { Y("WoodLog", 1, 3), Y("Cloth", 3, 6) } },
+            { "MannequinGone", new[] { Y("WoodLog", 1, 3) } },
             // round 66: the tailor's sewing machine running at night, and the waistcoat it finished
             { "SewingMachineLit", new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1), Y("Cloth", 2, 5) } },
             // round 65: the umbrella stand with its umbrellas out for the night
