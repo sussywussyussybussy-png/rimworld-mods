@@ -7090,7 +7090,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_BarClock</defName>
     <label>bar clock</label>
-    <description>A small round clock on a post, its face turned to the host. It ticks loudly enough to be heard over a quiet bar, and the host glances at it between courses.</description>
+    <description>A small round clock on a post, its face turned to the host. It ticks loudly enough to be heard over a quiet bar and strikes the hours on a soft coiled note. The host glances at it between courses.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarClock</texPath>

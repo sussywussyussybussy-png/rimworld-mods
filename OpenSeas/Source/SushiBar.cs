@@ -258,6 +258,14 @@
 // one who has had three or more courses thinks half a star the better of it ("the courses paced by the
 // clock"). Banquets are not counted. The inspect pane counts both.
 //
+// THE CLOCK STRIKES (round 1580; ClockStrikes from BarTick; clockShut, clockLeft; KnewTheHour, from the driver's
+// patience; OS_Bar_ClockHour, OS_Bar_ClockClosing). A bar clock within six cells chimes the hour softly while the
+// bar is open (one stroke, and one at the opening), and when the bar's hours end, closing or the end of the late
+// shift, it strikes twice. The diners still seated then know the hour: one whose patience runs out before the
+// plate comes gets up and goes quietly ("knew the hour"), with no one-star review, no scrawl in the guest book
+// and no walkout counted. The host still serves them if they can. Not at a banquet or a wedding. The inspect
+// pane counts those who went so.
+//
 // SLOW FOOD (round 1542; in Finished, under COURSE PACING). Not everybody minds being rushed. A diner with a
 // steady temper (the Nerves trait above nothing: steadfast or iron-willed) or a regular, who knows the house,
 // takes courses close on one another in their stride: no half star off, and the review says they did not
@@ -3709,6 +3717,12 @@ namespace OpenSeas
         // COURSE PACING
         public const int PaceTicks = 1500;
         public int pacedPlates, rushedPlates;
+        // THE CLOCK STRIKES (round 1580): the hour last struck and whether the bar was in its hours then (not saved);
+        // whether the closing has been struck since the bar was last in its hours, and how many went quietly at it.
+        int clockHour = -1;
+        bool clockWasHours;
+        public bool clockShut;
+        public int clockLeft;
         // THE TASTING MENU
         public const int TastingMenuPrice = 60;
         public bool tastingMenu;
@@ -5633,6 +5647,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref menusSold, "menusSold");
             Scribe_Values.Look(ref pacedPlates, "pacedPlates");
             Scribe_Values.Look(ref rushedPlates, "rushedPlates");
+            Scribe_Values.Look(ref clockShut, "clockShut");      // THE CLOCK STRIKES (round 1580)
+            Scribe_Values.Look(ref clockLeft, "clockLeft");
             Scribe_Values.Look(ref bowlOffers, "bowlOffers");
             Scribe_Values.Look(ref snackDrinks, "snackDrinks");
             Scribe_Values.Look(ref snackDrinkSilver, "snackDrinkSilver");
@@ -9284,6 +9300,8 @@ namespace OpenSeas
             Requests(now);
             Murmur();
             LastOrders();
+            try { ClockStrikes(); }        // THE CLOCK STRIKES (round 1580)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the clock strikes: " + e, 81237671); }
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { ReturnVisit(now); }
@@ -11163,6 +11181,39 @@ namespace OpenSeas
             Sound("OS_Bar_Bell");
             if (AnySeated || BarMap.Of(Map).GuestCount() > 0)
                 Messages.Message("Last orders at " + Label + ": it shuts at " + closeHour + "h. Anyone seated now and served in time will tip a quarter more.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---- THE CLOCK STRIKES (round 1580): once a BarTick. The hour while the bar is in its hours, and twice when
+        // they end.
+        void ClockStrikes()
+        {
+            if (!Spawned) return;
+            bool hours = open && Hours;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (hours) clockShut = false;
+            if (clockHour < 0) { clockHour = h; clockWasHours = hours; return; }       // just loaded: nothing to strike
+            if (h == clockHour && hours == clockWasHours) return;
+            bool was = clockWasHours;
+            clockHour = h; clockWasHours = hours;
+            if (!BarProgress.BarClockNear(this)) return;
+            if (hours) { Sound("OS_Bar_ClockHour"); return; }
+            if (!was || !open) return;          // only the end of the bar's hours, not a bar switched off
+            Sound("OS_Bar_ClockClosing");
+            if (BanquetOn || WeddingNow) return;
+            clockShut = true;
+            if (AnySeated) MoteMaker.ThrowText(DrawPos, Map, "The clock strikes closing", new Color(0.9f, 0.85f, 0.7f), 4f);
+        }
+
+        // THE CLOCK STRIKES (round 1580): a seated diner whose patience has run out after the clock struck closing
+        // goes quietly. True if they did (the driver then ends without a walkout).
+        public bool KnewTheHour(Pawn diner)
+        {
+            if (!clockShut || !open || Hours || BanquetOn || WeddingNow || diner == null || !Spawned) return false;
+            try { TidyPointBill(diner); }              // TIDY THE POINTED FISH
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tidying a pointed-at fish's order at the closing: " + e, 81237672); }
+            clockLeft++;
+            MoteMaker.ThrowText(diner.DrawPos, Map, "Knew the hour", new Color(0.85f, 0.85f, 0.75f), 3.5f);
+            return true;
         }
 
         // ---- the room's murmur
@@ -14713,6 +14764,7 @@ if (BarProgress.FishOfDay != null)
             if (firstIn != null && firstInDay == GenDate.DaysPassed) sb.AppendLine("First through the door today: " + firstIn.LabelShort + (firstInUsed ? " (found everything fresh)." : " (half a star when they finish)."));      // FIRST THROUGH THE DOOR
             if (platesFled > 0) sb.AppendLine("Plates that got up and left: " + platesFled);
             if (pacedPlates + rushedPlates > 0) sb.AppendLine("Courses paced by the clock: " + pacedPlates + "; rushed: " + rushedPlates);
+            if (clockLeft > 0) sb.AppendLine("Diners who heard the clock strike closing and went without complaint: " + clockLeft);      // THE CLOCK STRIKES (round 1580)
             if (menusSold > 0) sb.AppendLine("Tasting menus sold: " + menusSold + " (" + TastingMenuPrice + " silver each, up front)");
             if (snackDrinks > 0) sb.AppendLine("Drinks sold with bar snacks: " + snackDrinks + " (" + snackDrinkSilver + " silver)." + (secondRounds > 0 ? " Second rounds: " + secondRounds + " (" + secondRoundSilver + " silver)." : "") + (snacksDry ? " None now: the snacks go out dry." : ""));      // A SECOND ROUND (round 1529)
             else if (snacksDry && (BarProgress.SnackBowlNear(this) || InReach(SnackName) != null)) sb.AppendLine("Bar snacks go out dry: the drinks are kept for the plate.");      // DRY SNACKS ONLY (round 1528)
@@ -18056,6 +18108,7 @@ if (!DrawStars(bar, screen))
                 }        // THE KNIFE ON THE TICKET: half speed while a cook is at it; BACK IN FIVE MINUTES: half again
                 if (!bar.open || waited > bar.PatienceAt(pawn.Position))
                 {
+                    if (bar.KnewTheHour(pawn)) { EndJobWith(JobCondition.Incompletable); return; }      // THE CLOCK STRIKES (round 1580)
                     bar.Walkout(pawn, false);
                     EndJobWith(JobCondition.Incompletable);
                     return;
