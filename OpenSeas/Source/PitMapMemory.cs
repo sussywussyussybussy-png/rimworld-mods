@@ -335,6 +335,8 @@ namespace OpenSeas
         public List<int> birdClockedBy = new List<int>();                       // round 1110: divers who have clocked a bird in, this dive
         public bool paintedSeen;                                                // round 1108: the painted iguanodon has been, this dive
         public bool lockOpened;                                                 // round 1107: the keeper's horn has sounded for the lock opening, this dive
+        public Dictionary<int, int> dragCount = new Dictionary<int, int>();     // round 1535: diver -> times a paddle shoebill has dragged them under, this dive
+        public List<int> washedUpBy = new List<int>();                          // round 1535: divers the sluice has washed up at the lock gates, this dive
         public Dictionary<int, int> draggedAt = new Dictionary<int, int>();     // round 1106: paddle shoebill -> tick it last dragged a diver under
         public List<int> steeredBy = new List<int>();                           // round 1105: divers who have watched a tiller spider monkey, this dive
         public List<int> leggedBy = new List<int>();                            // round 1104: divers who have legged it with a legger stick insect, this dive
@@ -1222,6 +1224,10 @@ namespace OpenSeas
             if (birdClockedBy == null) birdClockedBy = new List<int>();
             Scribe_Values.Look(ref paintedSeen, "osPaintedSeen", false);
             Scribe_Values.Look(ref lockOpened, "osLockOpened", false);
+            Scribe_Collections.Look(ref dragCount, "osDragCount", LookMode.Value, LookMode.Value);
+            if (dragCount == null) dragCount = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref washedUpBy, "osWashedUpBy", LookMode.Value);
+            if (washedUpBy == null) washedUpBy = new List<int>();
             Scribe_Collections.Look(ref draggedAt, "osDraggedAt", LookMode.Value, LookMode.Value);
             if (draggedAt == null) draggedAt = new Dictionary<int, int>();
             Scribe_Collections.Look(ref steeredBy, "osSteeredBy", LookMode.Value);
