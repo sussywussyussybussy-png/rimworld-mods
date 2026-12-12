@@ -680,10 +680,12 @@ namespace OpenSeas
                 if (kind[i1] == 0 && edge > 2.4f) p.Rock(c);
             }
             // holes that are not the hole: each opening on more of the same, further down
+            List<Vector3> holes = new List<Vector3>(); List<float> holeR = new List<float>();
             for (int k = 0; k < 7; k++)
             {
                 Vector3 at = PlaceSpot(p, 20, 26f);
                 float r = Rand.Range(2.8f, 4.5f);
+                holes.Add(at); holeR.Add(r);
                 p.Disc(at, r + 4f, delegate(IntVec3 c) { p.Clear(c); });
                 p.Ring(at, r + 3f, 0, 0f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.hi); });
                 p.Ring(at, r + 1.5f, 0, 0f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, p.lo); });
@@ -694,6 +696,26 @@ namespace OpenSeas
             foreach (float r in new[] { 10.5f, 14f, 18f }) p.Ring(p.MidV, r, 0, 0f, delegate(IntVec3 c) { p.Floor(c, p.lo); });
             Unshut(p);
             p.Rim(4f);
+            // the people who tried to sound it: at some of the holes a reel on its frame with every fathom of its line paid
+            // out over the lip and the end still knotted to the drum, and by others the climbers' rope dropped in coils
+            ThingDef reel = F("SoundingReel"), coils = F("RopeCoils");
+            List<int> order = new List<int>();
+            for (int i = 0; i < holes.Count; i++) order.Add(i);
+            order.Shuffle();
+            int reels = Rand.RangeInclusive(2, 3), dropped = Rand.RangeInclusive(2, 3);
+            foreach (int i in order)
+            {
+                ThingDef d = reels > 0 ? reel : dropped > 0 ? coils : null;
+                if (d == null) break;
+                for (int t = 0; t < 16; t++)
+                {
+                    IntVec3 c = (holes[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (holeR[i] + Rand.Range(3f, 4.5f))).ToIntVec3();
+                    if (!G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, d, c.x, c.z);
+                    if (d == reel) reels--; else dropped--;
+                    break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the leviathan's road
