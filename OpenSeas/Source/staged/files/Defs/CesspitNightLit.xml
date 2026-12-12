@@ -600,4 +600,39 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 92: the tar pits and the lava gardens at night (art_tarlavanight.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarBonesWisp</defName>
+    <label>tar bones, a wisp over them</label>
+    <description>A pool of tar with the bones of something that stepped in it, and hanging just above it in the dark a will-o'-the-wisp: a little cold blue flame of marsh gas, burning on nothing, drifting when you come near and settling again when you stop. The old stories say it leads travellers into the bog. It has not gone far from these.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarBonesWisp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(120,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassShardBlaze</defName>
+    <label>black glass, blazing</label>
+    <description>Shards of black volcanic glass at night, the cracks in them opened and blazing yellow-orange, new ones running up from the foot where the seam has gone molten. The water touching it boils. It is still deciding.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassShardBlaze</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

@@ -117,6 +117,14 @@ namespace OpenSeas
             new Shift("AuroraCrystal", "AuroraCrystalFlare", 0.6f, false,
                 "Night on the aurora shelf, and the crystals are flaring: the green brighter than by day, and running up into violet and red at their tips, the colours the far north's sky shows at its strongest. The curtains on the floor are moving faster.",
                 "Morning on the aurora shelf: the crystals have sunk back to their green, glowing and fading."),
+            // (round 92) the tar pits and the lava gardens at night (art_tarlavanight.py): a will-o'-the-wisp over some of
+            // the pools; the cracks in the black glass blazing
+            new Shift("TarBones", "TarBonesWisp", 0.3f, false,
+                "Night at the tar pits, and over some of the pools a light has come up: a will-o'-the-wisp, a little cold blue flame of marsh gas, hanging just above the bones. The old stories say it leads travellers into the bog. It is hanging over the ones it led.",
+                "Morning at the tar pits: the wisps have gone out, and the pools are only black again."),
+            new Shift("GlassShard", "GlassShardBlaze", 0.7f, false,
+                "Night in the lava gardens, and the rock is deciding: the cracks in the black glass have opened and blaze yellow, and the seams at their feet have gone molten. The water over them boils harder.",
+                "Morning in the lava gardens: the cracks have dulled to a glow again, and the glass has set a little harder."),
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
