@@ -61,6 +61,10 @@
 //    the bottom (OS_PitLoyaltyCard, CompPitLoyalty), and every escalator ride stamps the card they carry, LoyaltyFull
 //    stamps to a card. A diver carrying a full card who takes the lift to the top floor hands it in at the gift counter
 //    in the roof restaurant (Redeem) and is given a store gift (Gifts), and is "a full loyalty card" (+3).
+//  - THE HATBOX TOWER (Store round 2). By day (DayFrom to DayTo) a diver who keeps beside a hatbox lamp shell (within
+//    Reach) TowerLooks looks climbs the tower the shells have stacked themselves into, once a dive for the whole layer
+//    (mem.towerSeen): the fog on the layer clears, the message says how many floorwalker crocodiles and escalators they
+//    saw from the top (and the grotto reindeer, if it is there), and they are "up the hatbox tower" (+2).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -98,6 +102,8 @@ namespace OpenSeas
         public const int LoyaltyFull = 10;
         static readonly string[] Gifts = { "OS_PitHatbox", "OS_PitMusicBox", "Chocolate" };
         static readonly int[] GiftCounts = { 1, 1, 10 };
+        public const string HatboxShellDef = "Fish_Pit_HatboxSnail";
+        public const int TowerLooks = 3, DayFrom = 6, DayTo = 19;
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -132,6 +138,8 @@ namespace OpenSeas
             }
             try { Poses(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a mannequin egret: " + e, 81224136); }
+            try { Tower(map, mem, escalators.Count); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the hatbox tower: " + e, 81237172); }
             try { Grotto(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grotto reindeer: " + e, 81224134); }
             int now = Find.TickManager.TicksGame;
@@ -231,6 +239,39 @@ namespace OpenSeas
                 PitThoughts.Give(p, "OS_PitThought_Posed");
                 MoteMaker.ThrowText(p.DrawPos, map, "*strikes a pose*", 3f);
                 Messages.Message(p.LabelShort + " has stood a while beside a mannequin egret in a window of the drowned department store, and the egret lifted one wing a little, and turned its long neck just so, and " + p.LabelShort + " did the same, and for a moment there were two figures in the window, posed, very elegant, modelling nothing at all for nobody at the bottom of the sea.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the hatbox tower (Store round 2)
+        static void Tower(Map map, PitMapMemory mem, int escalators)
+        {
+            if (mem.towerSeen) return;
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour < DayFrom || hour >= DayTo) return;
+            List<Pawn> shells = Alive(map, HatboxShellDef);
+            if (shells.Count == 0) { mem.towerNear.Clear(); return; }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Pawn shell = null;
+                for (int i = 0; i < shells.Count; i++) if (shells[i].Position.InHorDistOf(p.Position, Reach)) { shell = shells[i]; break; }
+                if (shell == null) { mem.towerNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.towerNear.TryGetValue(p.thingIDNumber, out n);
+                mem.towerNear[p.thingIDNumber] = ++n;
+                if (n < TowerLooks) { MoteMaker.ThrowText(shell.DrawPos, map, n == 1 ? "*stack*" : "*wobble*", 2f); continue; }
+                mem.towerNear.Clear();
+                mem.towerSeen = true;
+                try { map.fogGrid.ClearAllFog(); } catch { }
+                PitThoughts.Give(p, "OS_PitThought_HatboxTower");
+                MoteMaker.ThrowText(p.DrawPos, map, "*up the hatboxes*", 3f);
+                int walkers = Alive(map, FloorwalkerDef).Count;
+                bool reindeer = Alive(map, SealDef).Count > 0;
+                string saw = (walkers == 0 ? "no floorwalker crocodiles anywhere, for once" : walkers == 1 ? "one floorwalker crocodile, lying very still in an aisle with its eyes open" : walkers + " floorwalker crocodiles, lying very still in the aisles with their eyes open")
+                    + ", and " + (escalators == 1 ? "one escalator" : escalators + " escalators") + ", all going down"
+                    + (reindeer ? ", and right at the back, among the paper snow, the grotto reindeer in its grotto, looking up at them" : "");
+                Messages.Message("The hatbox lamp shells in the drowned department store had stacked themselves into a tower, one on another, cream and pink, all the way up to the chandeliers, and " + p.LabelShort + " climbed it, slowly, each box giving a little underfoot, and from the top they could see the whole floor laid out below like a plan of itself: every counter and rail, " + saw + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

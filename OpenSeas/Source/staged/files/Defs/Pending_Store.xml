@@ -40,4 +40,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Store round 2: up the hatbox tower, the whole store floor seen from the top (PitStore.Tower) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HatboxTower</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>up the hatbox tower</label>
+        <description>I climbed a tower of hatboxes in a drowned shop and saw the whole floor from the top, every counter, every rail, and everything lying still in the aisles. It is a very nice shop from up there.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
