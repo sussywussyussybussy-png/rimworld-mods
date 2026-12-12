@@ -46,6 +46,22 @@ namespace OpenSeas
                 if (((z - bot) % 5) == 2) GenSpawn.Spawn(F("ShopBlind"), c, p.map); else p.Wall(c);
                 for (int x = F0 - 32; x < F0 - 20; x++) { IntVec3 q = new IntVec3(x, 0, z); if (q.InBounds(p.map)) p.Wall(q); }
             }
+            // (round 156) but one in four of them is open after all, its door off the latch: a shallow shop (only its
+            // front six cells, the rock never reaches them), the shelves along the back wall, the counter across it with
+            // a way round its end, room in front of it to stand
+            string[] shelves = { "PantryShelf", "BreadShelf", "IronStock", "PantryShelf" };
+            for (int zs = bot; zs + 4 <= top; zs += 5)
+            {
+                int u = (zs - bot) / 5;
+                if (u % 4 != 1) continue;
+                IntVec3 door = new IntVec3(F0 - 20, 0, zs + 1);
+                if (!door.InBounds(p.map) || !new IntVec3(F0 - 27, 0, zs).InBounds(p.map)) continue;
+                for (int x = F0 - 26; x <= F0 - 21; x++) for (int z = zs; z <= zs + 3; z++) { IntVec3 q = new IntVec3(x, 0, z); p.Clear(q); p.Floor(q, p.main); }
+                p.Clear(door); p.Floor(door, p.hi);
+                string sh = shelves[(u / 4) % shelves.Length];
+                for (int z = zs; z <= zs + 3; z++) Most(p, F(sh), F0 - 26, z, 0.85f);
+                foreach (int z in new[] { zs, zs + 2, zs + 3 }) Put(p, F("ShopCounter"), F0 - 23, z);
+            }
             // the back lane, and over it the back yards of the next street: a privy, the washing, the bins
             Fill(p, Span(B0 + 27, bot, B0 + 31, top), p.hi);
             int yardEnd = B0 + 50;
