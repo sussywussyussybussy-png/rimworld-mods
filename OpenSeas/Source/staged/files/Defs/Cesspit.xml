@@ -6109,19 +6109,28 @@
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
     <fillPercent>0.5</fillPercent>
-    <useHitPoints>false</useHitPoints>
-    <destroyable>false</destroyable>
+    <!-- every feature can be broken: deconstructed (nobody owns them, so alwaysDeconstructible) or attacked
+         (the user, 11 Dec); it says what it is when selected (PitFeatureInfo.cs) -->
+    <useHitPoints>true</useHitPoints>
+    <destroyable>true</destroyable>
     <selectable>true</selectable>
     <rotatable>false</rotatable>
     <drawerType>MapMeshOnly</drawerType>
     <statBases>
       <Beauty>6</Beauty>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
     </statBases>
     <building>
       <isInert>true</isInert>
       <claimable>false</claimable>
-      <deconstructible>false</deconstructible>
+      <deconstructible>true</deconstructible>
+      <alwaysDeconstructible>true</alwaysDeconstructible>
     </building>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitFeatureInfo" />
+    </comps>
   </ThingDef>
 
   <!-- coral heads and kelp trunks are plants, so they can be cut (the user, 11 Dec); placed fully grown with the layer -->
@@ -6158,6 +6167,9 @@
       <maxMeshCount>1</maxMeshCount>
       <purpose>Beauty</purpose>
     </plant>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitFeatureInfo" />
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitBigPlantBase">
@@ -17318,11 +17330,21 @@
     <defName>OS_PitFeature_Starstone</defName>
     <label>fallen star</label>
     <description>A stone that fell out of the sky a very long time ago, still faintly lit from inside.</description>
+    <!-- mined like a rock, for its star-iron (the user, 11 Dec) -->
+    <thingClass>Mineable</thingClass>
+    <mineable>true</mineable>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Starstone</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
+    <building>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+      <mineableThing>Steel</mineableThing>
+      <mineableYield>20</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+    </building>
     <comps>
       <li Class="CompProperties_Glower">
         <glowRadius>5</glowRadius>
