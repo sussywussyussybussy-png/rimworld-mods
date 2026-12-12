@@ -103,6 +103,12 @@ namespace OpenSeas
             // round 112: the terraces' back yards
             { "AshBin",         new[] { Y("Steel", 2, 4) } },
             { "RagCart",        new[] { Y("Cloth", 4, 10), Y("WoodLog", 2, 4) } },          // round 124: the rag-and-bone man's cart
+            // round 125: pieces that gave nothing though there is something in them
+            { "Reeds",          new[] { Y("Hay", 2, 5) } },                                  // dry reeds and bulrushes
+            { "BarberTill",     new[] { Y("Silver", 1, 6), Y("Steel", 1, 2) } },             // the change in the drawer
+            { "TowelSteamer",   new[] { Y("Steel", 3, 6), Y("Cloth", 1, 3) } },              // the copper urn, its towels
+            { "WaitingTable",   new[] { Y("WoodLog", 2, 4) } },
+            { "CapPegs",        new[] { Y("Cloth", 1, 3), Y("Steel", 0, 1) } },              // the caps and the muffler on them
             { "YardPrivy",      new[] { Y("WoodLog", 2, 4) } },
             // round 109: the terraces' corner shops and pubs
             { "ShopCounter",    new[] { Y("WoodLog", 3, 6), Y("@snack", 0, 2) } },
