@@ -31,6 +31,8 @@ namespace OpenSeas
         public List<int> unguarded = new List<int>();                       // egg trees left unguarded by a dead warden, till morning (round 1279)
         public int stripAfter;                                              // and not stripped before this tick (round 1279)
         public bool toldEggs, toldHatch;
+        public Dictionary<int, int> brooding = new Dictionary<int, int>();  // brood oviraptors sitting on pit eggs: oviraptor -> eggs (round 1511)
+        public bool toldBrood;
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
@@ -659,6 +661,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref stripAfter, "osStripAfter", 0);
             Scribe_Values.Look(ref toldEggs, "osToldEggs", false);
             Scribe_Values.Look(ref toldHatch, "osToldHatch", false);
+            Scribe_Collections.Look(ref brooding, "osBrooding", LookMode.Value, LookMode.Value);
+            if (brooding == null) brooding = new Dictionary<int, int>();
+            Scribe_Values.Look(ref toldBrood, "osToldBrood", false);
             Scribe_Values.Look(ref concertUntil, "osConcertUntil", -1);
             Scribe_Values.Look(ref nextConcert, "osNextConcert", 0);
             Scribe_Collections.Look(ref inspired, "osInspired", LookMode.Value);
