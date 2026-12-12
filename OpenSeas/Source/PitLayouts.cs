@@ -166,10 +166,14 @@ namespace OpenSeas
         public void Rim(float thick)
         {
             Perlin rim = new Perlin(0.08, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium);
+            // round 63: the rock never fills a doorway, nor the cell either side of one (a terrace house at the edge had
+            // both its doors filled and was shut)
+            HashSet<IntVec3> guard = new HashSet<IntVec3>();
+            foreach (IntVec3 d in doors) { guard.Add(d); for (int i = 0; i < 4; i++) guard.Add(d + GenAdj.CardinalDirections[i]); }
             foreach (IntVec3 c in map.AllCells)
             {
                 int e = Mathf.Min(Mathf.Min(c.x, W - 1 - c.x), Mathf.Min(c.z, H - 1 - c.z));
-                if (e < thick + (float)rim.GetValue(c.x, 0, c.z) * 3f && rock != null && c.GetEdifice(map) == null) GenSpawn.Spawn(rock, c, map);
+                if (e < thick + (float)rim.GetValue(c.x, 0, c.z) * 3f && rock != null && c.GetEdifice(map) == null && (e < 2 || !guard.Contains(c))) GenSpawn.Spawn(rock, c, map);
             }
             // round 51: spurs of rock run in from the rim here and there, tapering, so the edge is a coast and not a wall
             int spurs = (W + H) / 25;
@@ -182,7 +186,59 @@ namespace OpenSeas
                 Vector3 dir = Vector3Utility.FromAngleFlat(ang);
                 float len = Rand.Range(6f, 14f);
                 for (float u = 0f; u < len; u += 0.7f)
-                    Disc(at + dir * u, Mathf.Lerp(1.6f, 0.4f, u / len), delegate(IntVec3 c) { Rock(c); });
+                    Disc(at + dir * u, Mathf.Lerp(1.6f, 0.4f, u / len), delegate(IntVec3 c) { if (!guard.Contains(c)) Rock(c); });
+            }
+            CoastPockets(thick + 18f);
+        }
+
+        // Round 59: where a building stands close to the edge (a small map), the rim and its spurs can cut the strip of
+        // ground outside its walls into pieces nobody can walk to. A piece that touches the rock, lies wholly within the
+        // coast and has nothing in it is only a cut-off bit of silt: it becomes part of the coast. (A yard with something
+        // in it is left for the joining-up, which cuts a way in. Furniture round its edge does not count: Unshut has
+        // already opened every pocket that furniture shut, so what bounds one here is a wall, or a wall of glass panes.)
+        void CoastPockets(float band)
+        {
+            if (rock == null) return;
+            bool[] seen = new bool[W * H];
+            Queue<IntVec3> q = new Queue<IntVec3>();
+            q.Enqueue(mid); seen[mid.z * W + mid.x] = true;
+            while (q.Count > 0)
+            {
+                IntVec3 c = q.Dequeue();
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[i];
+                    if (!n.InBounds(map) || seen[n.z * W + n.x] || !n.Standable(map)) continue;
+                    seen[n.z * W + n.x] = true; q.Enqueue(n);
+                }
+            }
+            List<IntVec3> piece = new List<IntVec3>();
+            foreach (IntVec3 s in map.AllCells)
+            {
+                if (seen[s.z * W + s.x] || !s.Standable(map)) continue;
+                piece.Clear();
+                bool coast = true, touches = false;
+                seen[s.z * W + s.x] = true; q.Enqueue(s);
+                while (q.Count > 0)
+                {
+                    IntVec3 c = q.Dequeue();
+                    piece.Add(c);
+                    int e = Mathf.Min(Mathf.Min(c.x, W - 1 - c.x), Mathf.Min(c.z, H - 1 - c.z));
+                    if (e > band) coast = false;
+                    Building inside = c.GetEdifice(map);
+                    if (inside != null && inside.def.defName.StartsWith("OS_PitFeature")) coast = false;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        if (!n.InBounds(map)) continue;
+                        Building b = n.GetEdifice(map);
+                        if (b != null && b.def == rock) touches = true;
+                        if (seen[n.z * W + n.x] || !n.Standable(map)) continue;
+                        seen[n.z * W + n.x] = true; q.Enqueue(n);
+                    }
+                }
+                if (!coast || !touches) continue;
+                for (int i = 0; i < piece.Count; i++) if (piece[i].GetEdifice(map) == null && !Middle(piece[i])) GenSpawn.Spawn(rock, piece[i], map);
             }
         }
 
