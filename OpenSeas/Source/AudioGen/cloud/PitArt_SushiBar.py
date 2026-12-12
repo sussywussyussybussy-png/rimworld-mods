@@ -71,6 +71,66 @@ def snackbowlempty():
     im.save(COOKING + 'SnackBowl_Empty.png')
 
 
+def _shutters(W, x0, x1, wood, dark, light, iron, out):
+    # round 1567, THE SHUTTERS: wooden storm shutters drawn over a bar's counter, the same size as the bar's own
+    # picture (W x 200) so they lie on it: horizontal boards between the two lanterns, from the back edge to the
+    # cupboards (left showing), two battens nailed across, an iron hasp and padlock at the middle, and a paper
+    # slip pinned to the left board saying the house is shut
+    S = 4
+    im = Image.new('RGBA', (W * S, 200 * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y0, y1 = 14, 152
+    rows = 5
+    h = (y1 - y0) / float(rows)
+    rnd = random.Random(1567 + W)
+    d.rectangle([x0 * S, y0 * S, x1 * S, y1 * S], fill=dark, outline=OUTLINE, width=4 * S)
+    for k in range(rows):
+        top = y0 + k * h + 1.5; bot = y0 + (k + 1) * h - 1.5
+        shade = rnd.randint(-10, 10)
+        col = tuple(max(0, min(255, c + shade)) for c in wood[:3]) + (255,)
+        d.rectangle([(x0 + 3) * S, top * S, (x1 - 3) * S, bot * S], fill=col, outline=OUTLINE, width=2 * S)
+        d.line([((x0 + 6) * S, (top + 2.5) * S), ((x1 - 8) * S, (top + 2.5) * S)], fill=light, width=2 * S)   # light, upper edge
+        for g in range(int((x1 - x0) / 34)):                                                        # the grain
+            gx = rnd.uniform(x0 + 12, x1 - 40); gy = rnd.uniform(top + 7, bot - 4); gl = rnd.uniform(16, 40)
+            d.line([(gx * S, gy * S), ((gx + gl) * S, (gy + rnd.uniform(-1, 1)) * S)], fill=dark, width=S)
+        if rnd.random() < 0.6:                                                                      # a knot
+            kx = rnd.uniform(x0 + 30, x1 - 30); ky = (top + bot) / 2
+            d.ellipse([(kx - 4) * S, (ky - 2.5) * S, (kx + 4) * S, (ky + 2.5) * S], outline=dark, width=S)
+    span = x1 - x0
+    for bx in (x0 + span * 0.2, x1 - span * 0.2):                                                    # the battens
+        d.rectangle([(bx - 9) * S, (y0 + 2) * S, (bx + 9) * S, (y1 - 2) * S], fill=tuple(max(0, c - 18) for c in wood[:3]) + (255,), outline=OUTLINE, width=3 * S)
+        d.line([((bx - 6) * S, (y0 + 6) * S), ((bx - 6) * S, (y1 - 6) * S)], fill=light, width=2 * S)
+        for k in range(rows):
+            ny = y0 + (k + 0.5) * h
+            d.ellipse([(bx - 2.5) * S, (ny - 2.5) * S, (bx + 2.5) * S, (ny + 2.5) * S], fill=iron, outline=OUTLINE, width=S)
+    mx = (x0 + x1) / 2.0; my = (y0 + y1) / 2.0                                                      # the hasp and padlock
+    d.rounded_rectangle([(mx - 22) * S, (my - 7) * S, (mx + 22) * S, (my + 7) * S], 3 * S, fill=iron, outline=OUTLINE, width=3 * S)
+    d.line([((mx - 18) * S, (my - 4) * S), ((mx + 14) * S, (my - 4) * S)], fill=(150, 150, 156, 255), width=S * 2)
+    d.arc([(mx - 9) * S, (my - 4) * S, (mx + 9) * S, (my + 16) * S], 180, 360, fill=OUTLINE, width=6 * S)
+    d.arc([(mx - 9) * S, (my - 4) * S, (mx + 9) * S, (my + 16) * S], 180, 360, fill=(170, 170, 176, 255), width=3 * S)
+    d.rounded_rectangle([(mx - 12) * S, (my + 6) * S, (mx + 12) * S, (my + 28) * S], 4 * S, fill=(200, 160, 70, 255), outline=OUTLINE, width=3 * S)
+    d.line([((mx - 8) * S, (my + 10) * S), ((mx - 8) * S, (my + 22) * S)], fill=(250, 220, 140, 255), width=2 * S)
+    d.ellipse([(mx - 2.5) * S, (my + 13) * S, (mx + 2.5) * S, (my + 18) * S], fill=OUTLINE)
+    d.line([(mx * S, (my + 17) * S), (mx * S, (my + 23) * S)], fill=OUTLINE, width=2 * S)
+    px = x0 + span * 0.2 + 26; py = y0 + 18                                                         # the paper slip
+    slip = [(px * S, py * S), ((px + 30) * S, (py - 2) * S), ((px + 32) * S, (py + 50) * S), ((px + 2) * S, (py + 52) * S)]
+    d.polygon(slip, fill=(240, 232, 210, 255), outline=OUTLINE)
+    d.line(slip + [slip[0]], fill=OUTLINE, width=3 * S)
+    d.ellipse([(px + 12) * S, (py + 1) * S, (px + 18) * S, (py + 7) * S], fill=(160, 40, 34, 255), outline=OUTLINE, width=S)   # the pin
+    ink = (30, 26, 28, 255)
+    for (ax, ay, bx2, by2) in ((px + 9, py + 14, px + 24, py + 13), (px + 16, py + 10, px + 17, py + 44), (px + 16, py + 22, px + 8, py + 36), (px + 17, py + 22, px + 26, py + 34)):
+        d.line([(ax * S, ay * S), (bx2 * S, by2 * S)], fill=ink, width=3 * S)
+    return im.resize((W, 200), Image.LANCZOS)
+
+
+def shutters():
+    wood, dark, light, iron = (138, 96, 60, 255), (74, 50, 34, 255), (190, 150, 108, 255), (70, 70, 78, 255)
+    _shutters(480, 52, 428, wood, dark, light, iron, OUTLINE).save(COOKING + 'Shutters.png')
+    _shutters(800, 52, 748, wood, dark, light, iron, OUTLINE).save(COOKING + 'ShuttersLong.png')
+    # the pit bar's: driftwood bleached grey-green by the cesspit's air
+    _shutters(480, 52, 428, (132, 150, 140, 255), (72, 88, 84, 255), (188, 206, 196, 255), (60, 76, 78, 255), OUTLINE).save(COOKING + 'ShuttersPit.png')
+
+
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['mopbucketwet']:
         globals()[n]()

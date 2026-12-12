@@ -1221,6 +1221,12 @@
 // more diner seated at once the next day, on top of the three who always are. The inspect pane counts the
 // notes on the day, and they are cleared when the day after is over.
 //
+// THE SHUTTERS (round 1567; BarMap.DrawClosed, ShutterMat; Shutters.png, ShuttersLong.png, ShuttersPit.png). A bar
+// that is switched off, or on its day off, is drawn with wooden shutters over its counter, the whole width between
+// its two lanterns, battened and padlocked, with a paper slip pinned on, in place of the small closed board. They
+// turn with the bar, and the long bar and the pit's bar have their own (the pit's are bleached driftwood). Outside
+// its hours on an ordinary day a bar still shows only the closed board, and nothing is drawn while anyone is seated.
+//
 // THE APPRENTICE SWEEPS (in CloseUp, Scrubber and ClosedUp; sweeps). A bar with an apprentice leaves the
 // nightly closing up to them: the apprentice is asked first and the host goes to bed. Each night they do it
 // they learn a little Cooking and Social from the quiet of it, and the bar counts the nights (the inspect
@@ -1464,6 +1470,13 @@
 // visiting trader who can trade now, or the colony's orbital trade beacon. They look over the wares and buy nothing
 // (a note says so), but sit down in a better humour: their wait counts at half in the review, and the review says
 // they had a look at what was for sale. Once a sitting; not at a banquet.
+//
+// SIGNS THE BOOK WHILE WAITING (round 1568; bookBound, bookSigned, waitLineDay, waitLinesToday; SignWhileWaiting,
+// in QueueTidy for ticket holders; GuestBook.WaitLine). A ticket holder who has gone to look at the guest book
+// (TAKE A NUMBER) and reaches it writes a line in it about the wait: kind if they have waited under a third of
+// what their patience allows, wry past that, sour past two thirds ("If you are reading this, I am still in the
+// queue."). It goes in as an ordinary entry (not a scrawl: it costs the book no beauty), with a note over them.
+// Once a sitting each (forgotten when the queue is empty), and two such lines a day at most for each bar, so the book is not filled with the queue.
 //
 // LIVERY (BarMap.DrawLivery; Livery_Apron.png). A bar with a house colour dresses its staff in it: while the host is
 // at their post (HostAtPost) and while the apprentice tends the second post (SecondAtPost), an apron of the house
@@ -2678,6 +2691,38 @@ namespace OpenSeas
         static readonly string[] sightNames = { "OS_FishTank", BarProgress.ShowTankName, "OS_FameScroll", "OS_GuestBook", "OS_TrophyBoard" };
         // TICKET IN THE POCKET
         List<int> ticketShopped = new List<int>();          // ticket holders who browsed what was for sale (not saved)
+        // SIGNS THE BOOK WHILE WAITING
+        List<int> bookBound = new List<int>();              // ticket holders on their way to the guest book (not saved)
+        List<int> bookSigned = new List<int>();             // and those who have written in it this sitting (not saved)
+        int waitLineDay = -1, waitLinesToday;
+        public const int WaitLinesADay = 2;
+        // True if they wrote just now (they stay at the book this time round).
+        bool SignWhileWaiting(Pawn p, float waited)
+        {
+            if (!bookBound.Contains(p.thingIDNumber)) return false;
+            Thing book = null;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_GuestBook");
+            if (def != null)
+            {
+                List<Thing> all = Map.listerThings.ThingsOfDef(def);
+                for (int k = 0; k < all.Count && book == null; k++)
+                    if (all[k] != null && all[k].Spawned && all[k].Faction == Faction.OfPlayer && all[k].Position.InHorDistOf(p.Position, 2.9f)) book = all[k];
+            }
+            if (book == null)
+            {
+                if (p.CurJobDef != JobDefOf.Goto) bookBound.Remove(p.thingIDNumber);      // gone off elsewhere
+                return false;
+            }
+            bookBound.Remove(p.thingIDNumber);
+            if (waitLineDay != GenDate.DaysPassed) { waitLineDay = GenDate.DaysPassed; waitLinesToday = 0; }
+            if (waitLinesToday >= WaitLinesADay) return false;
+            waitLinesToday++;
+            if (bookSigned.Count > 40) bookSigned.RemoveRange(0, 20);
+            bookSigned.Add(p.thingIDNumber);
+            int tone = GuestBook.WaitLine(p, waited);
+            MoteMaker.ThrowText(p.DrawPos, Map, tone == 0 ? "Writes a kind line about the wait" : tone == 1 ? "Writes a wry line about the wait" : "Writes a sour line about the wait", tone == 2 ? new Color(1f, 0.75f, 0.6f) : new Color(0.9f, 0.9f, 0.75f), 3.5f);
+            return true;
+        }
         Thing ShopNear(out string what)
         {
             what = null;
@@ -2741,6 +2786,11 @@ namespace OpenSeas
             p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced, null, false, true);
             if (sight == null) return;
             MoteMaker.ThrowText(p.DrawPos, Map, "Number in hand: goes to look at the " + sight.LabelShort, new Color(0.85f, 0.95f, 1f), 3.5f);
+            if (sight.def.defName == "OS_GuestBook" && !bookSigned.Contains(p.thingIDNumber) && !bookBound.Contains(p.thingIDNumber))      // SIGNS THE BOOK WHILE WAITING
+            {
+                if (bookBound.Count > 40) bookBound.RemoveRange(0, 20);
+                bookBound.Add(p.thingIDNumber);
+            }
             if (!ticketLooked.Contains(p.thingIDNumber)) { if (ticketLooked.Count > 40) ticketLooked.RemoveRange(0, 20); ticketLooked.Add(p.thingIDNumber); }
         }
         // TOLD THE WAIT: how many stayed and how many went, all told
@@ -9593,6 +9643,7 @@ namespace OpenSeas
             try { bowl = queue.Count > 0 && !BanquetOn && HostAvailable && BarProgress.SnackBowlNear(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl: " + e, 81223730); }
             if (queue.Count == 0 && ticketCalled.Count > 0) ticketCalled.Clear();
+            if (queue.Count == 0 && bookSigned.Count > 0) bookSigned.Clear();        // SIGNS THE BOOK WHILE WAITING: a new sitting
             for (int i = queue.Count - 1; i >= 0; i--)
             {
                 Pawn p = queue[i];
@@ -9654,6 +9705,8 @@ namespace OpenSeas
                 }
                 if (ticketed)
                 {
+                    try { if (SignWhileWaiting(p, (now - queued[i]) / (QueueFor * 3f * reads))) continue; }      // SIGNS THE BOOK WHILE WAITING
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] signing the book while waiting: " + e, 81237610); }
                     try { LookRound(p); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] take a number: " + e, 81223675); }
                     continue;                           // they keep their place and wander
@@ -17008,18 +17061,41 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 closedTried = true;
                 if (ContentFinder<Texture2D>.Get("OpenSeas/Cooking/ClosedSign", false) != null) closedMat = MaterialPool.MatFrom("OpenSeas/Cooking/ClosedSign", ShaderDatabase.Transparent);
             }
-            if (closedMat == null) return;
             CellRect view = Find.CameraDriver.CurrentViewRect;
             float y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.011f;
             for (int b = 0; b < bars.Count; b++)
             {
                 Building_SushiBar bar = bars[b];
-                if (bar == null || !bar.Spawned || !view.Contains(bar.Position) || bar.Position.Fogged(map)) continue;
+                if (bar == null || !bar.Spawned || bar.Position.Fogged(map)) continue;
                 if (bar.open && bar.Hours) continue;
                 if (bar.AnySeated) continue;
                 Vector3 at = bar.DrawPos;
+                if (!bar.open || (bar.DayOffToday && !bar.Hours))        // THE SHUTTERS: switched off, or its day off
+                {
+                    Material sm = ShutterMat(bar.def);
+                    if (sm != null)
+                    {
+                        if (!bar.OccupiedRect().ExpandedBy(1).Overlaps(view)) continue;
+                        Vector2 size = bar.def.graphicData != null ? bar.def.graphicData.drawSize : new Vector2(bar.def.size.x, bar.def.size.z);
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y - 0.002f, at.z), bar.Rotation.AsQuat, new Vector3(size.x, 1f, size.y)), sm, 0);
+                        continue;
+                    }
+                }
+                if (closedMat == null || !view.Contains(bar.Position)) continue;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, y, at.z + 0.05f), Quaternion.identity, new Vector3(0.6f, 1f, 0.6f)), closedMat, 0);
             }
+        }
+
+        // THE SHUTTERS: the bar's own, by its look (the long bar's and the pit's have their own); null if missing
+        static Dictionary<string, Material> shutterMats = new Dictionary<string, Material>();
+        static Material ShutterMat(ThingDef def)
+        {
+            string tex = def.defName == "OS_PitSushiBar" ? "ShuttersPit" : def.graphicData != null && def.graphicData.drawSize.x > 4.5f ? "ShuttersLong" : "Shutters";
+            Material m;
+            if (shutterMats.TryGetValue(tex, out m)) return m;
+            m = ContentFinder<Texture2D>.Get("OpenSeas/Cooking/" + tex, false) != null ? MaterialPool.MatFrom("OpenSeas/Cooking/" + tex, ShaderDatabase.Transparent) : null;
+            shutterMats[tex] = m;
+            return m;
         }
 
         // BACK IN FIVE MINUTES: the chalk slate on the counter while the host is away rushing an order

@@ -22,6 +22,10 @@
 // pages who finds an entry of their own that they have not seen before is pleased for two days, more than by
 // the book in general; each entry does it once, however many times it is read.
 //
+// SIGNS THE BOOK WHILE WAITING (round 1568; WaitLine, called from the bar's SignWhileWaiting in SushiBar.cs). A
+// diner holding a numbered ticket who goes to look at the book writes a line about the wait: kind, wry or sour by
+// how long they have stood. It is an ordinary entry, kept as the others are.
+//
 // A PAGE TORN OUT (BarWorld.scrawls; Scrawl, from the bar's Walkout; Scrawls, TearOut; in Beauty, the inspect
 // text, the Read window and a button on the book). One walkout in four, on a map with a guest book, scrawls
 // something in it on the way out (three such pages at most). Each scrawl takes four from the book's beauty,
@@ -93,6 +97,26 @@ namespace OpenSeas
             if (w.ownCounts[at] >= own) { w.ownCounts[at] = own; return false; }       // (the book drops old pages: keep in step)
             w.ownCounts[at] = own;
             return true;
+        }
+
+        // SIGNS THE BOOK WHILE WAITING: waited is the share of their patience spent so far. Returns the tone written
+        // (0 kind, 1 wry, 2 sour).
+        static readonly string[] waitKind = { "Hardly had time to read a page before my number came round.", "A short wait and a kind word at the door. I would wait longer.", "Number in my hand and no hurry. A good house to wait in." };
+        static readonly string[] waitWry = { "Still waiting. The book is good company.", "I have read every page twice now. The fish had better be worth it.", "The queue moves like the tide: it does, in the end." };
+        static readonly string[] waitSour = { "If you are reading this, I am still in the queue.", "Grew older at this book, waiting for a number to be called.", "Evening came and went with a number in my hand." };
+        public static int WaitLine(Pawn p, float waited)
+        {
+            int tone = waited < 0.34f ? 0 : waited < 0.67f ? 1 : 2;
+            string[] words = tone == 0 ? waitKind : tone == 1 ? waitWry : waitSour;
+            List<string> all = Entries();
+            all.Add("Day " + (GenDate.DaysPassed + 1) + ", " + p.LabelShort + ", waiting with a number in hand: \"" + words[Rand.Range(0, words.Length)] + "\"");
+            while (all.Count > Most)
+            {
+                int oldest = 0;
+                for (int i = 0; i < all.Count; i++) if (!Signed(all[i])) { oldest = i; break; }
+                all.RemoveAt(oldest);
+            }
+            return tone;
         }
 
         // A PAGE TORN OUT
