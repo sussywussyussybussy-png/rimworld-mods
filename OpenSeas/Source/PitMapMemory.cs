@@ -483,6 +483,7 @@ namespace OpenSeas
         public Dictionary<int, int> figureNear = new Dictionary<int, int>();    // round 940: diver -> looks at a wax figure
         public List<int> figuredBy = new List<int>();                           // divers who have named a wax figure, this dive
         public Dictionary<int, int> pressNear = new Dictionary<int, int>();     // round 930: diver -> looks at a printing press
+        public List<int> frontPageHeld = new List<int>();                       // round 1541: downed divers the presses are holding the front page for
         public bool broadsheetRead;                                             // round 938: the broadsheet quetzalcoatlus has turned over the works, this dive
         public bool stopPressed;                                                // round 937: the stop press has been called, this dive
         public bool lineWarned;                                                 // round 936: the divers have been told about the guillotine falcon's lines, this dive
@@ -1497,6 +1498,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref lineWarned, "osLineWarned", false);
             Scribe_Values.Look(ref stopPressed, "osStopPressed", false);
             Scribe_Values.Look(ref broadsheetRead, "osBroadsheetRead", false);
+            Scribe_Collections.Look(ref frontPageHeld, "osFrontPageHeld", LookMode.Value);
+            if (frontPageHeld == null) frontPageHeld = new List<int>();
             Scribe_Collections.Look(ref inkUntil, "osInkUntil", LookMode.Value, LookMode.Value);
             if (inkUntil == null) inkUntil = new Dictionary<int, int>();
             Scribe_Collections.Look(ref crossedUsed, "osCrossedUsed", LookMode.Value);
