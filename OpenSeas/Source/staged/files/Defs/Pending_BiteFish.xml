@@ -79,4 +79,55 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE SCAR AND THE STORY (PitCookiecutter.cs, round 1630): a cookiecutter scar shown off at home -->
+  <InteractionDef>
+    <defName>OS_PitCookieScarStory</defName>
+    <label>cookiecutter scar story</label>
+    <workerClass>OpenSeas.InteractionWorker_PitCookieScar</workerClass>
+    <interactionMote>Mote_Speech</interactionMote>
+    <symbol>OpenSeas/Cesspit/PitCookieScarStory</symbol>
+    <initiatorXpGainSkill>Social</initiatorXpGainSkill>
+    <initiatorXpGainAmount>6</initiatorXpGainAmount>
+    <recipientThought>OS_PitThought_CookieScarHeard</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] showed [RECIPIENT_nameDef] [INITIATOR_possessive] cookiecutter scar, and told the story of it [story_manner].</li>
+        <li>r_logentry->[INITIATOR_nameDef] pulled up a shirt to show [RECIPIENT_nameDef] the neat round scar a cookiecutter shark left, and told the story [story_manner].</li>
+        <li>r_logentry->[INITIATOR_nameDef] let [RECIPIENT_nameDef] put a finger in the round dent of [INITIATOR_possessive] cookiecutter scar, and told the story [story_manner].</li>
+        <li>story_manner->at some length</li>
+        <li>story_manner->with gestures</li>
+        <li>story_manner->not for the first time</li>
+        <li>story_manner->with the shark a little bigger than last time</li>
+        <li>story_manner->very quietly, as if it might hear</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CookieScarHeard</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>showed me a cookiecutter scar</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CookieScarTold</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the cookiecutter story</label>
+        <description>I showed someone where the little shark took its round bite out of me, and told them how it went. It gets better every time.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

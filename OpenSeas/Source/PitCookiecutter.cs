@@ -4,7 +4,14 @@
 // layer with cookiecutters, now and then one goes for the nearest big creature (within Reach) and, once beside it,
 // takes another plug: one more mark, a little hurt, and a message the first time a diver sees it. The marks are drawn
 // over the creature (PitCookieDraw: pale rings, PitCookieScar.png), at places fixed for each creature.
-// ErrorOnce 81224498. Not tested in the game. C# 5.
+// ErrorOnce 81224498.
+// THE SCAR AND THE STORY (round 1630): a colonist who keeps a cookiecutter's scar (OS_CookiecutterScar, PitScars.cs)
+// shows it off at home now and then, the way people do (OS_PitCookieScarStory, InteractionWorker_PitCookieScar, a
+// social interaction, only off the cesspit's layers): the listener thinks a little better of them for a while
+// (OS_PitThought_CookieScarHeard, opinion +5, ten days, once per teller), and the teller enjoys telling it
+// (OS_PitThought_CookieScarTold, +2, a day). Someone who has heard it lately is not told again; two who both have
+// scars compare them, and both are glad of it. ErrorOnce 81237922.
+// Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -139,6 +146,44 @@ namespace OpenSeas
                 }
             }
             finally { Rand.PopState(); }
+        }
+    }
+
+    // THE SCAR AND THE STORY (round 1630): the cookiecutter scar shown off at home
+    public class InteractionWorker_PitCookieScar : InteractionWorker
+    {
+        public const float Weight = 0.04f;      // chitchat is 1, a deep talk about 0.075
+        public const string Scar = "OS_CookiecutterScar", Heard = "OS_PitThought_CookieScarHeard", Told = "OS_PitThought_CookieScarTold";
+        static HediffDef scar;
+        static ThoughtDef heard;
+
+        static bool Has(Pawn p)
+        {
+            if (scar == null) scar = DefDatabase<HediffDef>.GetNamedSilentFail(Scar);
+            return scar != null && p != null && p.health != null && p.health.hediffSet.HasHediff(scar);
+        }
+
+        public override float RandomSelectionWeight(Pawn initiator, Pawn recipient)
+        {
+            try
+            {
+                if (initiator == null || recipient == null || !Has(initiator) || initiator.Map == null || CesspitLayers.DepthOf(initiator.Map) >= 1) return 0f;
+                if (recipient.RaceProps == null || !recipient.RaceProps.Humanlike || recipient.needs == null || recipient.needs.mood == null) return 0f;
+                if (heard == null) heard = DefDatabase<ThoughtDef>.GetNamedSilentFail(Heard);
+                if (heard == null) return 0f;
+                List<Thought_Memory> mems = recipient.needs.mood.thoughts.memories.Memories;
+                for (int i = 0; i < mems.Count; i++)
+                    if (mems[i].def == heard && mems[i].otherPawn == initiator) return 0f;     // heard it already
+                return Weight;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cookiecutter scar story: " + e, 81237922); return 0f; }
+        }
+
+        public override void Interacted(Pawn initiator, Pawn recipient, List<RulePackDef> extraSentencePacks, out string letterText, out string letterLabel, out LetterDef letterDef, out LookTargets lookTargets)
+        {
+            letterText = null; letterLabel = null; letterDef = null; lookTargets = null;
+            PitThoughts.Give(initiator, Told);
+            if (Has(recipient)) PitThoughts.Give(recipient, Told);       // they have one too, and compare
         }
     }
 }

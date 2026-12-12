@@ -49,6 +49,22 @@ def lampreypie():
     im.save(OUT + 'PitLampreyPie.png')
 
 
+def cookiescarstory():
+    # round 1630: the speech symbol for showing off a cookiecutter scar: a little cigar-shaped shark in dark grey,
+    # its belly glowing pale, nosing at a neat round ring (the scar), like the other speech symbols, dark on clear
+    S = 64
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    ink, belly = (44, 46, 52, 255), (170, 210, 200, 255)
+    d.ellipse([6, 8, 44, 26], fill=ink)                                                                  # the body
+    d.polygon([(8, 17), (0, 8), (2, 17), (0, 26)], fill=ink)                                             # the tail
+    d.polygon([(20, 10), (26, 2), (30, 10)], fill=ink)                                                   # the fin
+    d.chord([10, 14, 42, 26], 0, 180, fill=belly)                                                        # the glowing belly
+    d.ellipse([34, 12, 38, 16], fill=(230, 230, 220, 255))                                               # the eye
+    d.ellipse([24, 30, 58, 62], outline=ink, width=6)                                                    # the scar, a ring
+    d.ellipse([33, 39, 49, 53], fill=(120, 110, 110, 255))
+    im.save(OUT + 'PitCookieScarStory.png')
+
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or ['lampreypie']
+    names = sys.argv[1:] or ['lampreypie', 'cookiescarstory']
     for n in names: globals()[n]()
