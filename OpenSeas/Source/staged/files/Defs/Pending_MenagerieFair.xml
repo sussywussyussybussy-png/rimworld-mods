@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE MERMAID'S RING (round 1506, PitMenagerie.Rings): the mermaid's scale set in silver at a smithy. Worn on the right
+       hand (no worn graphic), it carries a little more air in the cesspit (PitGear); asleep at night, its wearer dreams of her. -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitMermaidRing</defName>
+    <label>mermaid's ring</label>
+    <description>A plain silver band with a piece of the mermaid's scale set in it like a stone, cut small, green shading to pale and every colour when the hand moves. It is always cold, the way the sea is, and a little damp.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMermaidRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <MarketValue>700</MarketValue>
+      <Mass>0.05</Mass>
+      <EquipDelay>1</EquipDelay>
+      <Beauty>10</Beauty>
+    </statBases>
+    <costList>
+      <OS_PitMermaidScale>1</OS_PitMermaidScale>
+      <Silver>30</Silver>
+    </costList>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>RightHand</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>640</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="OpenSeas.PitGear">
+        <air>2500</air>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>
