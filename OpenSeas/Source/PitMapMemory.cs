@@ -607,6 +607,8 @@ namespace OpenSeas
         public Dictionary<int, int> shedNear = new Dictionary<int, int>();    // diver -> looks at the shed door
         public Dictionary<int, int> benchNear = new Dictionary<int, int>();   // round 800: diver -> looks at a potting bench
         public List<int> packetTaken = new List<int>();                         // round 800: divers who took a seed packet, this dive
+        public List<int> shrikePruned = new List<int>();                        // round 1573: divers the thorn shrike has pruned, this dive
+        public List<int> shrikeHung = new List<int>();                          // round 1573: sunflowers the thorn shrike has hung a pruning on, this dive
         public int question = -1;                                               // round 790: the blackboard's question this dive
         public Dictionary<int, int> boardNear = new Dictionary<int, int>();   // diver -> looks at a blackboard
         public List<int> answered = new List<int>();                            // divers who have answered the question, this dive
@@ -1725,6 +1727,10 @@ namespace OpenSeas
             if (benchNear == null) benchNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref packetTaken, "osPacketTaken", LookMode.Value);
             if (packetTaken == null) packetTaken = new List<int>();
+            Scribe_Collections.Look(ref shrikePruned, "osShrikePruned", LookMode.Value);
+            if (shrikePruned == null) shrikePruned = new List<int>();
+            Scribe_Collections.Look(ref shrikeHung, "osShrikeHung", LookMode.Value);
+            if (shrikeHung == null) shrikeHung = new List<int>();
             Scribe_Values.Look(ref bellHung, "osBellHung", false);
             Scribe_Values.Look(ref registerCalled, "osRegisterCalled", false);
             Scribe_Values.Look(ref truantAbsent, "osTruantAbsent", false);
