@@ -468,6 +468,29 @@ namespace OpenSeas
                 float len = Rand.Range(6f, 13f);
                 for (float u = 0f; u < len; u += 1f) { IntVec3 c = (a + d * u).ToIntVec3(); if (!open.Contains(c) && Chance(0.8f)) p.Spire(c); }
             }
+            // (round 169) the glass-cutters' clearing: a patch of the wood away from the spire ring where they sawed the spires
+            // off a foot above the floor and left the stumps standing, glass dust over the floor, and the rack of panes they
+            // cut in the middle of it, waiting to be carried out
+            ThingDef stump = F("SpireStump"), rack = F("PaneRack");
+            for (int t = 0; t < 60 && rack != null; t++)
+            {
+                Vector3 at = PlaceSpot(p, 18, 30f);
+                if ((at - ring).magnitude < 24f) continue;
+                List<IntVec3> cut = new List<IntVec3>();
+                p.Disc(at, 7.5f, delegate(IntVec3 q)
+                {
+                    if (!p.In(q) || p.Middle(q)) return;
+                    Building e = q.GetEdifice(p.map);
+                    if (e != null && p.spire != null && e.def == p.spire) cut.Add(q);
+                });
+                if (cut.Count < 6) continue;
+                foreach (IntVec3 q in cut) p.Clear(q);
+                p.Disc(at, 7.5f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q) && Chance(0.45f)) p.Floor(q, p.hi); });
+                IntVec3 c = at.ToIntVec3();
+                if (G_Room(p, rack, c, 1)) PutBig(p, rack, c);
+                foreach (IntVec3 q in cut) if (!q.InHorDistOf(c, 2.5f) && Chance(0.6f)) Put(p, stump, q.x, q.z);
+                break;
+            }
             // light in pieces
             for (int k = 0; k < 90; k++) Pad(p, PlaceSpot(p, 6, 10f), Rand.Range(0.8f, 1.9f), p.hi);
             G_End(p, 3f);

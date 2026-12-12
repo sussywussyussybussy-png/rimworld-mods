@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 169 of the perfect cesspit: the glass forest's glass-cutters' clearing (PitPlacesG.cs, GlassLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpireStump</defName>
+    <label>sawn spire</label>
+    <description>What is left of a glass spire that somebody sawed off a foot above the floor: a hexagon of pale glass, its cut face still shining, saw marks across it, chips of glass all round, and the bow saw put down beside it as if they meant to come back for the next one. Taken apart: the glass of the stump, and the saw's blade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpireStump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaneRack</defName>
+    <label>rack of cut glass</label>
+    <description>An A-frame rack of rough wood in the glass-cutters' clearing with the panes they cut from the spires leaning against it on both sides, rough-edged and pale, some wrapped in sacking for the carrying, a coil of rope and a mallet at its foot. Nobody came to carry them out. Taken apart: the panes, and the rack's wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaneRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+</Defs>
