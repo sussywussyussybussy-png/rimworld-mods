@@ -26603,6 +26603,10 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitKeeperFang" />     <!-- round 1625: told again at home (PitKeeperFang.cs) -->
+    </comps>
   </ThingDef>
 
   <!-- a megalodon's tooth, from butchering one (round 1187, PitKeepsakes.cs) -->

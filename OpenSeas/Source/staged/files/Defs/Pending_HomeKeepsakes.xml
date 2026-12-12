@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1625: the keeper's fang, told again at home (PitKeeperFang.cs, CompPitKeeperFang) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ToldKeeperTale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the story of the keeper</label>
+        <description>I had the fang in my hand and somehow I was telling it again, the lair, the dark, the size of the thing. It gets a little bigger every time. Nobody minds.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HeardKeeperTale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard about the keeper</label>
+        <description>Someone picked up the fang and told us about the keeper of the lair at the bottom of the cesspit. I have heard it before. I listened to the end anyway.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
