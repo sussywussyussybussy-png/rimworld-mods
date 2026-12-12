@@ -72,6 +72,7 @@ namespace OpenSeas
             {
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null || PitGlow.LightOf(f.Fish.defName) == null) continue;
+                if (PitLightsOut.Dark(f)) continue;            // round 1554: a lumenfish hiding from the sixgill, its lights out
                 bool sun = f.Fish.defName == Sunsucker;
                 if (sun ? (hour >= 19 && hour <= 22) : night) glowing.Add(f);
             }

@@ -239,6 +239,8 @@ namespace OpenSeas
         public string rock = "Limestone", spireRock;
         public float wall = 3.5f;
         public int boulders = 7, spires = 0, vents = 0;
+        public string caughtRock;           // round 1553: a spire with something caught in it (PitCaughtGlass), this many a layer
+        public int caught;
         public string plant;                // the layer's own plant (round 530), grown in patches, ready to harvest
         public int plantPatches = 9;
         // the seasonal biomes' own features (round 532)
@@ -275,7 +277,7 @@ namespace OpenSeas
             // the layers are as big as the surface now (the user, 9 Dec): what was counted for 100 x 100 grows with it
             float grow = Mathf.Clamp(w * h / 10000f, 1f, 4f);
             // each place's own shape (PitLayouts); the old floor of noise for anything without one
-            PitPlan plan = new PitPlan { map = map, mid = mid, W = w, H = h, main = main, hi = hi, lo = lo, rock = wallRock };
+            PitPlan plan = new PitPlan { map = map, mid = mid, W = w, H = h, main = main, hi = hi, lo = lo, rock = wallRock, spire = spireRock.NullOrEmpty() ? null : spire };
             plan.pool = poolFloor.NullOrEmpty() ? null : T(poolFloor, null);
             plan.stuff = DefDatabase<ThingDef>.GetNamedSilentFail("Blocks" + (wallRock == null ? "Granite" : wallRock.defName)) ?? DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
             string key = LayoutKey(map);
@@ -293,6 +295,13 @@ namespace OpenSeas
                 }
                 for (int k = 0; k < boulders * grow; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
                 for (int k = 0; k < spires * grow; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
+            }
+            // round 1553: something caught in a few of the spires (the glass forest; PitCaughtGlass)
+            ThingDef caughtDef = caughtRock.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(caughtRock);
+            if (caughtDef != null && spire != null && caught > 0)
+            {
+                try { PitCaughtGlass.Place(map, spire, caughtDef, caught); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] something caught in the glass spires: " + e, 81237540); }
             }
             for (int k = 0; k < vents; k++)
             {

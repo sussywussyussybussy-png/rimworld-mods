@@ -174,10 +174,14 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hole breathing: " + e, 81224390); }
             try { PitLure.Tick(map); }        // the lamp-jaw's lure (PitLure.cs, round 1133)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp-jaw's lure: " + e, 81224389); }
+            try { PitLightsOut.Tick(map); }        // the lumenfish put their lights out for the sixgill (PitLightsOut.cs, round 1554)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lumenfish going dark: " + e, 81237543); }
             try { PitCrown.Tick(map); }        // the crownfish looks (PitCrown.cs, round 1126)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crownfish's look: " + e, 81224384); }
             try { PitChorus.Tick(map); PitChorus.HumTick(map); }        // the bellfish chorus (PitChorus.cs, round 1125)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bellfish chorus: " + e, 81224383); }
+            try { PitCaughtGlass.Tick(map); }        // something caught in the glass forest's spires (PitCaughtGlass.cs, round 1553)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] something seen in the glass: " + e, 81237542); }
             try { PitThorns.Tick(map); }        // the plants that bite back (PitThorns.cs, round 1123)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plants that bite back: " + e, 81224381); }
             try { PitSealPup.Tick(map); }        // a harp seal pup on the ice (PitSealPup.cs, round 1268)
@@ -848,6 +852,7 @@ namespace OpenSeas
                 FishPawn q = prey[i];
                 if (q == h || q.def == h.def) continue;
                 if (diet != null) { if (q.Fish == null || Array.IndexOf(diet, q.Fish.defName, 1) < 0) continue; }
+                if (PitLightsOut.Dark(q)) continue;         // round 1554: a lumenfish with its lights out cannot be found
                 else if (q.BodySize > most) continue;
                 float dist = (q.Position - h.Position).LengthHorizontalSquared;
                 if (dist >= bestDist || !h.CanReach(q, PathEndMode.Touch, Danger.Deadly)) continue;
