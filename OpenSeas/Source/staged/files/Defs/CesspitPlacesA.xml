@@ -196,4 +196,30 @@
     </graphicData>
     <fillPercent>0.6</fillPercent>
   </ThingDef>
+  <!-- Round 50: the planet walk down the approach to the planetarium (art_planets.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlanetPlinth</defName>
+    <label>planet on its plinth</label>
+    <description>One of the planets of the planet walk, a painted globe on a stone plinth beside the path, set out at its right distance from the sun at the head of the walk so that children could walk the sky. It is not a planet anybody knows. The plate on the plinth gives its name, its distance and its year, in letters nobody can read.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlanetPlinth</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlanetSun</defName>
+    <label>sun of the planet walk</label>
+    <description>The sun at the head of the planet walk, a great gilt globe on a broad plinth, its rays in brass round it. It is warm to the hand, very slightly. The planets go off down the path from it into the dark, further and further apart.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlanetSun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+
 </Defs>

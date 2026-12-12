@@ -544,6 +544,21 @@ namespace OpenSeas
             for (int z = foyer.minZ + 2; z <= foyer.maxZ - 2; z += 2) { Most(p, F("Bench"), foyer.minX + 1, z, 0.8f); Most(p, F("Bench"), foyer.maxX - 1, z, 0.8f); }
             Put(p, F("Orrery"), cx, foyer.CenterCell.z + 3);
             for (int z = foyer.minZ - 14; z < foyer.minZ; z++) for (int k = -3; k <= 3; k++) A_Floor(p, new IntVec3(cx + k, 0, z), p.hi);
+            // the planet walk (round 50): the approach goes on south from the doors, lamps down it, the sun at its head and
+            // the planets of a sky that never was on their plinths beside it, each further from the last
+            {
+                int z0 = foyer.minZ - 15, zEnd = 10;
+                for (int z = zEnd; z <= z0; z++) for (int k = -2; k <= 2; k++) A_Floor(p, new IntVec3(cx + k, 0, z), Mathf.Abs(k) == 2 ? p.lo : p.hi);
+                PutBig(p, F("PlanetSun"), new IntVec3(cx + 5, 0, z0 - 3));
+                float at = z0 - 7, gap = 3f; int side = -1;
+                while (at > zEnd + 2)
+                {
+                    Put(p, F("PlanetPlinth"), cx + side * 4, Mathf.RoundToInt(at));
+                    if (gap >= 6f) Most(p, F("Bench"), cx - side * 4, Mathf.RoundToInt(at), 0.6f);
+                    side = -side; at -= gap; gap = Mathf.Min(gap * 1.3f, 14f);
+                }
+                for (int z = z0 - 6; z > zEnd + 2; z -= 12) { Most(p, F("IronLamppost"), cx - 5, z, 0.9f); Most(p, F("IronLamppost"), cx + 5, z - 6, 0.9f); }
+            }
             // the little domes east and west, down their galleries
             if (sides)
             {

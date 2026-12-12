@@ -101,6 +101,8 @@ namespace OpenSeas
             // round 49: the ballroom shares the park's music stands, the canal the bakery's kneading troughs
             { "Ballroom", new[] { "Night in the drowned ballroom, and the little lamps have come on over the music stands on the band's dais, the music open at a waltz. The floor has been chalked for dancing. Nobody has come.",
                                   "Morning in the drowned ballroom: the lamps over the music stands are out, and there are scuff marks in the chalk on the floor that were not there last night." } },
+            { "Planetarium", new[] { "Dusk at the drowned planetarium, and the lamps have come on down the planet walk, one by one, from the sun to the last planet, the way they did when there was an evening show.",
+                                     "Morning at the drowned planetarium. The lamps along the planet walk are out, and one of the planets is on the other side of the path from where it was." } },
             { "Canal",    new[] { "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null } },
         };
 

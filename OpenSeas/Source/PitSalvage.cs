@@ -100,6 +100,9 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 50: the planet walk
+            { "PlanetPlinth",   new[] { Y("BlocksMarble", 4, 8) } },
+            { "PlanetSun",      new[] { Y("BlocksMarble", 8, 14), Y("Gold", 1, 4) } },
             // round 48: the ropewalk's tar copper, the weather station's storm signal
             { "TarCopper",      new[] { Y("Steel", 6, 12), Y("Chemfuel", 0, 3) } },
             { "TarCopperLit",   new[] { Y("Steel", 6, 12), Y("Chemfuel", 1, 4) } },
