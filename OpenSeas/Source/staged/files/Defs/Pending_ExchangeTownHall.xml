@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1520: call waiting, a second call put through at the drowned exchange's switchboards (PitExchange.CallWaiting) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CallWaiting</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>put a waiting call through</label>
+        <description>I was still on the line at a drowned switchboard when a second lamp lit beside the first. Call waiting. I stayed put and put that one through as well. Two in one sitting, after all those years.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

@@ -269,6 +269,8 @@ namespace OpenSeas
         public Dictionary<int, int> callNear = new Dictionary<int, int>();      // round 920: diver -> looks at a switchboard
         public bool trunkCalled;                                                // round 928: the trunk-call macrauchenia has called, this dive
         public Dictionary<int, int> engagedUntil = new Dictionary<int, int>();  // round 927: diver -> on the line (engaged) until (tick)
+        public Dictionary<int, int> waitNear = new Dictionary<int, int>();      // round 1520: diver -> checks on the line at the boards
+        public List<int> waited = new List<int>();                              // round 1520: divers who have put a waiting call through, this dive
         public List<int> jackUsed = new List<int>();                            // round 926: jack woodpeckers that have put a diver through to somewhere better, this dive
         public bool listenWarned;                                               // round 925: the divers have heard the party-line serval pick up, this dive
         public List<int> calledHome = new List<int>();                          // round 924: divers who have rung home on a bakelite jerboa, this dive
@@ -1489,6 +1491,10 @@ namespace OpenSeas
             if (jackUsed == null) jackUsed = new List<int>();
             Scribe_Collections.Look(ref engagedUntil, "osEngagedUntil", LookMode.Value, LookMode.Value);
             if (engagedUntil == null) engagedUntil = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref waitNear, "osWaitNear", LookMode.Value, LookMode.Value);
+            if (waitNear == null) waitNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref waited, "osWaited", LookMode.Value);
+            if (waited == null) waited = new List<int>();
             Scribe_Values.Look(ref trunkCalled, "osTrunkCalled", false);
             Scribe_Collections.Look(ref holdUntil, "osHoldUntil", LookMode.Value, LookMode.Value);
             if (holdUntil == null) holdUntil = new Dictionary<int, int>();
