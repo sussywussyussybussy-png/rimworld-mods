@@ -190,6 +190,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lumenfish going dark: " + e, 81237543); }
             try { PitCrown.Tick(map); }        // the crownfish looks (PitCrown.cs, round 1126)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crownfish's look: " + e, 81224384); }
+            try { PitBends.Tick(map); }        // the diver's ears pop: safe to climb (PitBends.cs, round 1667)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ears popping: " + e, 81238111); }
             try { PitChorus.Tick(map); PitChorus.HumTick(map); }        // the bellfish chorus (PitChorus.cs, round 1125)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bellfish chorus: " + e, 81224383); }
             try { PitCaughtGlass.Tick(map); }        // something caught in the glass forest's spires (PitCaughtGlass.cs, round 1553)

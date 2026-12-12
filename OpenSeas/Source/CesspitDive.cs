@@ -1099,6 +1099,8 @@ namespace OpenSeas
                     }
                 };
                 c.defaultDesc += "\n\n" + PartyStatus(p.Map, d.depth);
+                try { string bends = PitBends.SurfaceNote(p.Map, d.depth); if (bends != null) c.defaultDesc += "\n\n" + bends; }      // who would get the bends (round 1667)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bends on the Surface button: " + e, 81238110); }
                 if (wait > 0) c.Disable(p.LabelShort + " is still getting their breath: " + Mathf.CeilToInt(wait / 60f) + "s.");
                 else if (party)
                     foreach (Pawn o in d.layer.mapPawns.FreeColonistsSpawned)
