@@ -14,11 +14,18 @@
 //    counter (OS_PitOrchardOmelette, OS_PitMake_OrchardOmelette). Left lying about (spawned) HatchDays without being
 //    eaten, one hatches on the plate: the omelette is gone, and a hatchling climbs out of it and makes for the nearest
 //    water (spawned there, within HatchWater cells), or out of the door if there is none. A message.
+//  - THE OVIRAPTOR SITS (round 1511, Brood). By night a brood oviraptor with pit eggs lying on the orchard's floor
+//    within SitReach walks to the nearest and settles over them, arms spread (PitMapMemory.brooding, saved). Divers
+//    within SitSeen who see it settle have "a brood oviraptor on the eggs" (OS_PitThought_OviraptorBrooding, +2); the
+//    first time a dive, a message. Eggs kept warm under it hatch SatHatch times as often. It gets up at dawn. Take the
+//    eggs out from under it and it goes for whoever has them (a diver carrying pit eggs within TakenReach, else the
+//    nearest diver within TakenNear of it). ErrorOnce 81237332.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -87,7 +94,115 @@ namespace OpenSeas
             Fall(map, mem);
             try { PitEggWarden.Tick(map, mem); }        // the warden's row (PitEggWarden.cs, round 1279)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the warden's row: " + e, 81224496); }
+            try { Brood(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the oviraptor on the eggs: " + e, 81237332); }
             if (PitBiomes.NightNow() && hatchlings.Count < MostHatchlings) Hatch(map, mem);
+        }
+
+        // ---------------------------------------------------------------- the oviraptor sits (round 1511)
+        public const float SitReach = 10f, SitSeen = 8f, SatHatch = 4f, TakenReach = 12f, TakenNear = 4f;
+        public const int SitTicks = 600;
+
+        static void Brood(Map map, PitMapMemory mem)
+        {
+            ThingDef eggs = DefDatabase<ThingDef>.GetNamedSilentFail(PitLandmarks.Eggs);
+            if (eggs == null) return;
+            if (mem.brooding == null) mem.brooding = new Dictionary<int, int>();
+            List<Thing> lying = map.listerThings.ThingsOfDef(eggs);
+            var birds = new List<Pawn>();
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && !f.Dead && f.Spawned && f.Fish != null && f.Fish.defName == Eel && f.Faction == null) birds.Add(f);
+            }
+            bool night = PitBiomes.NightNow();
+            // those already sitting: still there, got up at dawn, or robbed
+            foreach (int id in new List<int>(mem.brooding.Keys))
+            {
+                Pawn o = ById(birds, id);
+                Thing egg = ThingById(lying, mem.brooding[id]);
+                if (o == null || o.Downed || o.InMentalState || !night) { mem.brooding.Remove(id); continue; }
+                if (egg == null) { mem.brooding.Remove(id); Robbed(o, map, eggs); continue; }
+                if (!o.Position.InHorDistOf(egg.Position, 1.5f)) { mem.brooding.Remove(id); continue; }
+                Sit(o);
+            }
+            if (!night || lying.Count == 0) return;
+            for (int i = 0; i < birds.Count; i++)
+            {
+                Pawn o = birds[i];
+                if (o.Downed || o.InMentalState || mem.brooding.ContainsKey(o.thingIDNumber)) continue;
+                Thing best = null; float bd = SitReach * SitReach;
+                for (int k = 0; k < lying.Count; k++)
+                {
+                    Thing t = lying[k];
+                    if (!t.Spawned || mem.brooding.ContainsValue(t.thingIDNumber)) continue;
+                    float dd = (t.Position - o.Position).LengthHorizontalSquared;
+                    if (dd <= bd) { bd = dd; best = t; }
+                }
+                if (best == null) continue;
+                if (o.Position.InHorDistOf(best.Position, 1.5f))
+                {
+                    mem.brooding[o.thingIDNumber] = best.thingIDNumber;
+                    Sit(o);
+                    MoteMaker.ThrowText(o.DrawPos, map, "*settles on the eggs*", 3f);
+                    PitThoughts.Near(map, o.Position, SitSeen, "OS_PitThought_OviraptorBrooding");
+                    if (!mem.toldBrood)
+                    {
+                        mem.toldBrood = true;
+                        Messages.Message("A brood oviraptor has found pit eggs lying on the orchard's floor and settled down over them, slowly, feathered arms spread wide and the crest laid flat, the way it would sit on its own. Eggs kept warm like that hatch sooner. Taking them out from under it would be unwise.", new LookTargets(o), MessageTypeDefOf.NeutralEvent, false);
+                    }
+                    continue;
+                }
+                if (o.CurJobDef == JobDefOf.Goto && o.CurJob.targetA.Cell == best.Position) continue;
+                if (!o.CanReach(best.Position, Verse.AI.PathEndMode.OnCell, Danger.Deadly)) continue;
+                Job go = JobMaker.MakeJob(JobDefOf.Goto, best.Position);
+                go.locomotionUrgency = LocomotionUrgency.Walk;
+                o.jobs.StartJob(go, JobCondition.InterruptForced);
+            }
+        }
+
+        static void Sit(Pawn o)
+        {
+            if (o.jobs == null || o.CurJobDef == JobDefOf.Wait) return;
+            Job sit = JobMaker.MakeJob(JobDefOf.Wait);
+            sit.expiryInterval = SitTicks;
+            o.jobs.StartJob(sit, JobCondition.InterruptForced);
+        }
+
+        // the eggs it was sitting on are gone, and not hatched: whoever has them, or whoever is standing over it
+        static void Robbed(Pawn o, Map map, ThingDef eggs)
+        {
+            Pawn thief = null; float bd = float.MaxValue;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Dead || p.Downed) continue;
+                float dd = (p.Position - o.Position).LengthHorizontalSquared;
+                bool has = (p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def == eggs)
+                    || (p.inventory != null && p.inventory.innerContainer.Contains(eggs));
+                if (has && dd <= TakenReach * TakenReach) dd -= 10000f;      // whoever has eggs on them first
+                else if (dd > TakenNear * TakenNear) continue;
+                if (dd < bd) { bd = dd; thief = p; }
+            }
+            if (thief == null || o.mindState == null) return;
+            if (!o.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, transitionSilently: true)) return;
+            o.mindState.enemyTarget = thief;
+            MoteMaker.ThrowText(o.DrawPos, map, "*crest up*", 3f);
+            Messages.Message(thief.LabelShort + " took the pit eggs a brood oviraptor was sitting on, out from under it, and it has got up off the silt with its crest raised and its arms spread, and it is coming for them.", new LookTargets(o), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        static Pawn ById(List<Pawn> ps, int id)
+        {
+            for (int i = 0; i < ps.Count; i++) if (ps[i].thingIDNumber == id) return ps[i];
+            return null;
+        }
+
+        static Thing ThingById(List<Thing> ts, int id)
+        {
+            for (int i = 0; i < ts.Count; i++) if (ts[i].thingIDNumber == id && ts[i].Spawned) return ts[i];
+            return null;
         }
 
         static void Fall(Map map, PitMapMemory mem)
@@ -143,12 +258,16 @@ namespace OpenSeas
             for (int i = lying.Count - 1; i >= 0; i--)
             {
                 Thing t = lying[i];
-                if (!t.Spawned || !Rand.Chance(HatchChance)) continue;
+                bool warm = mem.brooding != null && mem.brooding.ContainsValue(t.thingIDNumber);     // under an oviraptor (round 1511)
+                if (!t.Spawned || !Rand.Chance(HatchChance * (warm ? SatHatch : 1f))) continue;
                 Pawn h = PitTricks.Make(Hatchling);
                 if (h == null) return;
                 IntVec3 at = t.Position;
+                int tid = t.thingIDNumber;
                 if (t.stackCount > 1) t.SplitOff(1).Destroy(DestroyMode.Vanish); else t.Destroy(DestroyMode.Vanish);
+                if (warm && t.Destroyed) foreach (KeyValuePair<int, int> kv in new List<KeyValuePair<int, int>>(mem.brooding)) if (kv.Value == tid) mem.brooding.Remove(kv.Key);
                 GenSpawn.Spawn(h, at, map, Rot4.Random);
+                if (warm) MoteMaker.ThrowText(at.ToVector3Shifted(), map, "*hatched under it*", 3f);
                 if (mem.toldHatch) continue;
                 IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
                 for (int j = 0; j < ours.Count; j++)
