@@ -79,6 +79,20 @@ namespace OpenSeas
                 }
                 if (!sep && ((x - mx) % 10 + 10) % 10 == 3) { Most(p, F("WaterButt"), x, front + 13, 0.6f); if (Rand.Chance(0.4f)) for (int z = front + 16; z <= svc - 4; z += 3) Put(p, F("WashingLine"), x + 2, z); Most(p, F("Mangle"), x + 4, svc - 2, 0.3f); }
             }
+            // (round 158) now and then a shop on the parade is the newsagent's, open on a Sunday morning: the shutter up
+            // over its door, the counter across the shop with a way round its end, the shelves at the back, the news-stand
+            // inside the door
+            for (int xs = mx - pw; xs + 8 <= mx + pw; xs++)
+            {
+                if (((xs - mx) % 10 + 10) % 10 != 2) continue;
+                if (xs + 8 >= mx - 31 && xs <= mx + 31) continue;
+                if (!Rand.Chance(0.35f)) continue;
+                for (int x = xs; x <= xs + 8; x++) for (int z = front + 1; z <= front + 10; z++) { IntVec3 q = new IntVec3(x, 0, z); p.Clear(q); p.Floor(q, lino); }
+                foreach (int x in new[] { xs + 3, xs + 4 }) { IntVec3 q = new IntVec3(x, 0, front); p.Clear(q); p.Floor(q, p.hi); }
+                for (int x = xs; x <= xs + 8; x++) if (x != xs + 7) Put(p, F("ShopCounter"), x, front + 6);
+                for (int x = xs + 1; x <= xs + 7; x++) Most(p, F("PantryShelf"), x, front + 10, 0.85f);
+                Put(p, F("NewsStand"), xs + 7, front + 2);
+            }
             // the launderette
             CellRect L = Span(mx - 31, front, mx + 31, back);
             Walls(p, L, lino);
