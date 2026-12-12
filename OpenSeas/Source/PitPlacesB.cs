@@ -446,6 +446,13 @@ namespace OpenSeas
             Put(p, arm, fit.maxX - 3, fit.minZ + 3);
             Put(p, tapes, fit.maxX - 1, mz);
             Put(p, dummy, fit.minX + 3, fit.maxZ - 2);
+            // (round 53) the waiting room: the rails of finished orders waiting to be called for, each with its ticket, and
+            // chairs for the customers; in the fitting room a chair and a cheval glass by the mirror
+            for (int z = lobby.minZ + 3; z <= lobby.maxZ - 6; z += 4)
+                for (int x = lobby.minX + 10; x <= lobby.maxX - 3; x++) Most(p, F("CoatRail"), x, z, 0.85f);
+            for (int z = lobby.minZ + 3; z <= lobby.maxZ - 6; z += 3) Most(p, F("BentwoodChair"), lobby.minX + 2, z, 0.8f);
+            Put(p, F("BentwoodChair"), fit.CenterCell.x - 3, fit.maxZ - 2);
+            Put(p, F("ChevalGlass"), fit.maxX - 2, fit.maxZ - 2);
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
