@@ -33,4 +33,33 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- 12 Dec: the band, found behind the last gilt mirror (PitBallroom) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DrownedBand</defName>
+    <label>drowned band</label>
+    <description>The band of the drowned ballroom, come out from behind the last mirror with its music stands: a double bass, a drum with a gilt rim, music gone soft as lettuce, and a few small silver fish who have been playing all this time and are a little shy of the light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DrownedBand</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_AskedTheBand</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked the band for a number</label>
+        <description>The band of the drowned ballroom was behind the last mirror all along, and I went up and asked for a number, and they played it, just for me. Then they played slow ones, and the whole floor swayed.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -56,6 +56,12 @@
 //    wallflower ("a wallflower", OS_PitThought_Wallflower stage 0, -2), and once a dive (wallflowerCame) the wallflower
 //    tapir comes across the floor, from wherever it is or in from the dark, and sits down beside them (whaleSitBy):
 //    "sat out with the wallflower" (stage 1, +4), and of course it is right there to be asked.
+//  - FIND THE BAND (12 Dec). A diver at a gilt mirror, once they have had their reflection, feels behind its frame
+//    (mirrorsTried). The band is always behind the last mirror anyone tries: it swings open like a door and the band
+//    shuffles out with its music stands (OS_PitFeature_DrownedBand, bandFound). A diver who stands by it BandLooks looks
+//    asks for a number, once a dive (numberAsked): a dance not yet on the colony's card if there is one (it goes on
+//    the card, and can bring on the last waltz), and then slow ones for RequestTicks (requestUntil), when the hunters
+//    sway and do not hunt (Slow). "asked the band for a number" (OS_PitThought_AskedTheBand, +5).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -90,6 +96,8 @@ namespace OpenSeas
         public const string ChairDef = "OS_PitFeature_GoldChair";
         public const int ChairRows = 3, ChairsInRow = 3, SitOut = 3;
         public const float ChairReach = 1.5f, SitBeside = 2.5f;
+        public const string BandDef = "OS_PitFeature_DrownedBand";
+        public const int BandLooks = 2, RequestTicks = 5000;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -140,6 +148,7 @@ namespace OpenSeas
             Midnight(map, mem, chandeliers);
             Wallflower(map, mem);
             Mirrors(map, mem);
+            try { TheBand(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] asking the band for a number: " + e, 81237202); }
             try { Chairs(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the little gold chairs: " + e, 81237200); }
             if (chandeliers.Count == 0) return;
             var ready = new List<Pawn>();
@@ -171,13 +180,8 @@ namespace OpenSeas
             mem.danced.Add(p.thingIDNumber);
             if (with != null) { mem.danceNear.Remove(with.thingIDNumber); mem.danced.Add(with.thingIDNumber); }
             PitLog log = PitLog.Get;
-            var fresh = new List<string>();
-            for (int i = 0; i < Dances.Length; i++)
-                if (log == null || !log.danceCard.Contains(Name(Dances[i]))) fresh.Add(Dances[i]);
-            string d = fresh.Count > 0 ? fresh.RandomElement() : Dances[Rand.Range(0, Dances.Length)];
-            bool isNew = log != null && !log.danceCard.Contains(Name(d));
-            if (isNew) log.danceCard.Add(Name(d));
-            if (isNew && log.danceCard.Count >= Dances.Length && !log.lastWaltz) LastWaltz(p, map, log);
+            bool isNew;
+            string d = CardDance(p, map, out isNew);
             string partner;
             Pawn shark = with != null && PitBiomes.NightNow() ? Shark(map) : null;
             if (shark != null)
@@ -231,6 +235,21 @@ namespace OpenSeas
             Messages.Message(who + " under the chandeliers of the drowned ballroom, and the band, wherever it is, played " + Name(d) + ": " + How(d) + "." + (isNew ? " The colony's dance card has " + n + " of the ballroom's " + Dances.Length + " dances on it." : " It is on the colony's dance card already."), new LookTargets(p), isNew ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // One of the ballroom's dances, one not yet on the colony's dance card if there is one; a new one goes on the card,
+        // and the last of them brings on the last waltz.
+        static string CardDance(Pawn by, Map map, out bool isNew)
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<string>();
+            for (int i = 0; i < Dances.Length; i++)
+                if (log == null || !log.danceCard.Contains(Name(Dances[i]))) fresh.Add(Dances[i]);
+            string d = fresh.Count > 0 ? fresh.RandomElement() : Dances[Rand.Range(0, Dances.Length)];
+            isNew = log != null && !log.danceCard.Contains(Name(d));
+            if (isNew) log.danceCard.Add(Name(d));
+            if (isNew && log.danceCard.Count >= Dances.Length && !log.lastWaltz) LastWaltz(by, map, log);
+            return d;
+        }
+
         // ---------------------------------------------------------------- the band (round 772)
         static string[] TunesNow()
         {
@@ -248,6 +267,11 @@ namespace OpenSeas
             bool slow = t.StartsWith("S|");
             string name = t.Substring(2);
             try { SatOut(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] sitting a number out: " + e, 81237201); }
+            if (Find.TickManager.TicksGame < mem.requestUntil)
+            {
+                foreach (Thing c in chandeliers) MoteMaker.ThrowText(c.DrawPos, map, "*by request*", 3f);
+                return;
+            }
             foreach (Thing c in chandeliers) MoteMaker.ThrowText(c.DrawPos, map, slow ? "*slow number*" : "*fast number!*", 3f);
             if (!slow) Messages.Message("The band in the drowned ballroom has struck up " + name + ", a fast number, and the hunters are moving again. They keep still for the slow ones.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
             else if (map.mapPawns.FreeColonistsSpawnedCount > 0) Messages.Message("The band in the drowned ballroom plays " + name + ". A slow number: the hunters sway where they are, and do not hunt.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
@@ -259,6 +283,8 @@ namespace OpenSeas
             if (map == null) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null && Find.TickManager.TicksGame < mem.requestUntil) return true;     // a slow one, by request
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
         }
@@ -323,16 +349,72 @@ namespace OpenSeas
             if (mirrors.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
-                if (p.Downed || mem.giltLooked.Contains(p.thingIDNumber)) continue;
+                if (p.Downed) continue;
                 Thing m = Near(mirrors, p.Position, 1.5f);
                 if (m == null) { mem.mirrorNear.Remove(p.thingIDNumber); continue; }
+                bool looked = mem.giltLooked.Contains(p.thingIDNumber);
+                bool tried = mem.bandFound || mem.mirrorsTried.Contains(m.thingIDNumber);
+                if (looked && tried) continue;
                 int n;
                 mem.mirrorNear.TryGetValue(p.thingIDNumber, out n);
                 mem.mirrorNear[p.thingIDNumber] = ++n;
-                if (n < MirrorLooks) { MoteMaker.ThrowText(m.DrawPos, map, "*a shape behind you*", 2f); continue; }
+                if (n < MirrorLooks) { MoteMaker.ThrowText(m.DrawPos, map, looked ? "*feels behind the frame*" : "*a shape behind you*", 2f); continue; }
                 mem.mirrorNear.Remove(p.thingIDNumber);
-                mem.giltLooked.Add(p.thingIDNumber);
-                Reflect(p, m, map);
+                if (!looked) { mem.giltLooked.Add(p.thingIDNumber); Reflect(p, m, map); }
+                else if (!tried) Behind(p, m, mirrors, map, mem);
+            }
+        }
+
+        // ---------------------------------------------------------------- find the band (12 Dec)
+        // The band is always behind the last mirror anyone tries.
+        static void Behind(Pawn p, Thing mirror, List<Thing> mirrors, Map map, PitMapMemory mem)
+        {
+            mem.mirrorsTried.Add(mirror.thingIDNumber);
+            int left = 0;
+            for (int i = 0; i < mirrors.Count; i++) if (!mem.mirrorsTried.Contains(mirrors[i].thingIDNumber)) left++;
+            if (left > 0)
+            {
+                MoteMaker.ThrowText(mirror.DrawPos, map, left == 1 ? "*only wall; one left*" : "*only wall*", 3f);
+                return;
+            }
+            mem.bandFound = true;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BandDef);
+            Thing band = null;
+            IntVec3 at;
+            if (bd != null && CellFinder.TryFindRandomCellNear(mirror.Position, map, 2, c => c.Standable(map) && c.GetEdifice(map) == null && c.GetFirstPawn(map) == null && c.GetFirstItem(map) == null, out at))
+                band = GenSpawn.Spawn(bd, at, map);
+            MoteMaker.ThrowText(mirror.DrawPos, map, "*creak*", 4f);
+            if (band != null) MoteMaker.ThrowText(band.DrawPos, map, "*a long note*", 4f);
+            Messages.Message(p.LabelShort + " felt behind the frame of the last gilt mirror in the drowned ballroom, the only one nobody had tried, and it swung open like a door. Behind it, in a little alcove no bigger than a cupboard, was the band: three little silver sardines with a double bass, a cornet and a drum with a gilt rim, playing, as they have been all along. They blinked at the light, and shuffled out onto the floor with their music stands." + (band != null ? " A diver who goes to them might ask for a number." : ""), band != null ? new LookTargets(band) : new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static void TheBand(Map map, PitMapMemory mem)
+        {
+            if (!mem.bandFound || mem.numberAsked) return;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BandDef);
+            if (bd == null) return;
+            List<Thing> bands = map.listerThings.ThingsOfDef(bd);
+            if (bands.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing band = Near(bands, p.Position, Reach);
+                if (band == null) { mem.bandNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.bandNear.TryGetValue(p.thingIDNumber, out n);
+                mem.bandNear[p.thingIDNumber] = ++n;
+                if (n < BandLooks) { MoteMaker.ThrowText(band.DrawPos, map, "*tuning up*", 2f); continue; }
+                mem.bandNear.Clear();
+                mem.numberAsked = true;
+                mem.requestUntil = Find.TickManager.TicksGame + RequestTicks;
+                bool isNew;
+                string d = CardDance(p, map, out isNew);
+                PitLog log = PitLog.Get;
+                int k = log != null ? log.danceCard.Count : 0;
+                PitThoughts.Give(p, "OS_PitThought_AskedTheBand");
+                MoteMaker.ThrowText(band.DrawPos, map, "*" + Name(d) + ", by request*", 4f);
+                Messages.Message(p.LabelShort + " has gone up to the band in the drowned ballroom and asked for a number, " + Name(d) + ": " + How(d) + ". The sardine on the drum counted them in. After it, because they were asked so nicely, the band played slow ones, one after another, and every hunter on the floor stopped where it was and swayed." + (isNew ? " The colony's dance card has " + k + " of the ballroom's " + Dances.Length + " dances on it." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 

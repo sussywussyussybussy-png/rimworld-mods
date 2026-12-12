@@ -565,6 +565,10 @@ namespace OpenSeas
         public bool chairsSet, wallflowerCame, whaleSat;                        // 12 Dec: the little gold chairs set out; a wallflower made; the tapir sat down
         public int whaleSitBy;                                                  // the diver the wallflower tapir is coming to sit beside
         public Dictionary<int, int> satOut = new Dictionary<int, int>();      // diver -> numbers sat out on the little gold chairs
+        public bool bandFound, numberAsked;                                     // 12 Dec: the band found behind the last mirror; a number asked for
+        public int requestUntil;                                                // slow numbers, by request, until this tick
+        public List<int> mirrorsTried = new List<int>();                        // gilt mirrors felt behind, this dive
+        public Dictionary<int, int> bandNear = new Dictionary<int, int>();    // diver -> looks by the band
         public bool chandelierFell;                                             // round 774: tonight's chandelier has come down
         public int fallingId, fallAt;                                           // the chandelier creaking, and when it falls
         public int bandHour = -1;                                               // round 772: the hour of the band's last number
@@ -910,6 +914,13 @@ namespace OpenSeas
             Scribe_Values.Look(ref whaleSitBy, "osWhaleSitBy", 0);
             Scribe_Collections.Look(ref satOut, "osSatOut", LookMode.Value, LookMode.Value);
             if (satOut == null) satOut = new Dictionary<int, int>();
+            Scribe_Values.Look(ref bandFound, "osBandFound", false);
+            Scribe_Values.Look(ref numberAsked, "osNumberAsked", false);
+            Scribe_Values.Look(ref requestUntil, "osRequestUntil", 0);
+            Scribe_Collections.Look(ref mirrorsTried, "osMirrorsTried", LookMode.Value);
+            if (mirrorsTried == null) mirrorsTried = new List<int>();
+            Scribe_Collections.Look(ref bandNear, "osBandNear", LookMode.Value, LookMode.Value);
+            if (bandNear == null) bandNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref machineNear, "osMachineNear", LookMode.Value, LookMode.Value);
             if (machineNear == null) machineNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref machinesOpened, "osMachinesOpened", LookMode.Value);
