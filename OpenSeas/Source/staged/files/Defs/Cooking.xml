@@ -5850,7 +5850,8 @@
     <defName>OS_MopBucket</defName>
     <label>mop and bucket</label>
     <description>A wooden bucket with a mop stood in it. Within six cells of a sushi bar, closing up and scrubbing down take half as long, and while the bar is open the mop goes round between plates: one piece of filth in the bar's ring is cleared every two hours.</description>
-    <thingClass>Building</thingClass>
+    <thingClass>OpenSeas.Building_MopBucket</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/MopBucket</texPath>
       <graphicClass>Graphic_Single</graphicClass>
