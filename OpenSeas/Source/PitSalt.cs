@@ -17,12 +17,16 @@
 //    the diver is glad of it (+3). Kept in the Pit Log (draye).
 //  - SALT-BAKED (round 612): a dish at the pit sushi counter: any creature of the cesspit, baked whole in a crust of
 //    cathedral salt, cracked open at the table (+4 for whoever eats it).
+//  - THE SEA HARE'S TONGUE (round 1606). By day the salt sea hares go from pillar to pillar licking them, and a pillar
+//    a diver has chipped they lick smooth again (once a pillar a dive): the face is whole, and it can be chipped once
+//    more (mem.chipped, mem.licked). A diver who can see one at it is glad of it (+2). ErrorOnce 81237801.
 // What it remembers is kept with the layer (PitMapMemory: the pillars already chipped, and heard). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -92,8 +96,70 @@ namespace OpenSeas
             try { Listen(map, pillars, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt pillars' voices: " + e, 81224004); }
             int hour = GenLocalDate.HourOfDay(PitBiomes.Clock() ?? map);
+            try { if (hour >= 6 && hour < 19) Hares(map, pillars, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the salt sea hares at the pillars: " + e, 81237801); }
             if (hour >= 11 && hour < 13)
                 for (int i = 0; i < pillars.Count; i++) PitThoughts.Near(map, pillars[i].Position, Light, "OS_PitThought_SaltLight");
+        }
+
+        // ------------------------------------------------------------------ the sea hare's tongue (round 1606)
+        public const string SeaHare = "Fish_Pit_SaltSunfish";
+        public const float HareSeeks = 30f, HareWanders = 15f, HareWatched = 6f;
+
+        static void Hares(Map map, List<Thing> pillars, PitMapMemory mem)
+        {
+            if (pillars.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || !f.Spawned || f.Faction != null || f.InMentalState || f.Fish == null || f.Fish.defName != SeaHare) continue;
+                if (f.mindState != null && f.mindState.lastHarmTick > 0 && now - f.mindState.lastHarmTick < 2500) continue;   // frightened: it has inked and gone
+                Job j = f.CurJob;
+                if (j != null && (j.def == JobDefOf.Flee || j.def == JobDefOf.FleeAndCower || j.def == JobDefOf.AttackMelee)) continue;
+                Thing at = null;
+                for (int k = 0; k < pillars.Count; k++)
+                    if (pillars[k].Spawned && pillars[k].Position.InHorDistOf(f.Position, 1.5f)) { at = pillars[k]; break; }
+                if (at != null)
+                {
+                    Lick(map, f, at, mem);
+                    continue;
+                }
+                if (j != null && j.def == JobDefOf.Goto) continue;
+                if (!Rand.Chance(0.25f)) continue;
+                // a chipped pillar it can find, the nearest; else any pillar near by
+                Thing to = null;
+                float best = HareSeeks * HareSeeks;
+                for (int k = 0; k < pillars.Count; k++)
+                {
+                    if (!mem.chipped.Contains(pillars[k].thingIDNumber) || mem.licked.Contains(pillars[k].thingIDNumber)) continue;
+                    float d = (pillars[k].Position - f.Position).LengthHorizontalSquared;
+                    if (d < best) { best = d; to = pillars[k]; }
+                }
+                if (to == null)
+                {
+                    Thing any = pillars[Rand.Range(0, pillars.Count)];
+                    if (any.Position.InHorDistOf(f.Position, HareWanders)) to = any;
+                }
+                if (to == null) continue;
+                IntVec3 c;
+                IntVec3 p0 = to.Position;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(p0, map, 2, TraverseParms.For(f), x => x.Standable(map) && x.InHorDistOf(p0, 1.5f), null, out c)) continue;
+                Job go = JobMaker.MakeJob(JobDefOf.Goto, c);
+                go.locomotionUrgency = LocomotionUrgency.Walk;
+                f.jobs.StartJob(go, JobCondition.InterruptForced);
+            }
+        }
+
+        static void Lick(Map map, FishPawn f, Thing pillar, PitMapMemory mem)
+        {
+            if (Rand.Chance(0.3f)) MoteMaker.ThrowText(f.DrawPos, map, "lick", new Color(0.95f, 0.85f, 0.88f), 1.5f);
+            PitThoughts.Near(map, f.Position, HareWatched, "OS_PitThought_SeaHareLicks");
+            if (!mem.chipped.Contains(pillar.thingIDNumber) || mem.licked.Contains(pillar.thingIDNumber)) return;
+            mem.chipped.Remove(pillar.thingIDNumber);
+            mem.licked.Add(pillar.thingIDNumber);                    // once a pillar a dive: the salt does not grow back faster than that
+            Messages.Message("A salt sea hare has licked a chipped pillar smooth again. The face on it is whole, and there is salt in it to chip once more.", new LookTargets(pillar), MessageTypeDefOf.NeutralEvent, false);
         }
 
         public const int Hear = 10;

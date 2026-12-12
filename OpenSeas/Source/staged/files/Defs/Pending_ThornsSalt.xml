@@ -15,4 +15,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE SEA HARE'S TONGUE (round 1606, PitSalt.Hares): a salt sea hare licking a pillar, seen by a diver -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaHareLicks</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched a sea hare at the pillars</label>
+        <description>A sea slug the size of a cow, licking a pillar of salt very slowly, as if it had all the time there is. Perhaps it has.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
