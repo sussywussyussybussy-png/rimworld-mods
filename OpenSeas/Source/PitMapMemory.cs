@@ -35,6 +35,8 @@ namespace OpenSeas
         public bool toldBrood;
         public int concertUntil = -1, nextConcert;                          // the bone choir's concerts (round 599)
         public List<int> inspired = new List<int>();                        // divers who have heard one this dive
+        public int lostNote = -1, lostNoteHum;                              // round 1555: the chorister that has lost its note, and how long it has been hummed to
+        public bool lostNotePicked, lostNoteTold, lostNoteFound;            // round 1555: chosen (or not) this dive, seen, given back
         public bool shelved;                                                // the drowned kitchen's dressers are up (round 607)
         public int fedDay = -1;                                             // the upturned aquarium's feeding time (round 623)
         public bool toldTank;
@@ -693,6 +695,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref concertUntil, "osConcertUntil", -1);
             Scribe_Values.Look(ref nextConcert, "osNextConcert", 0);
             Scribe_Collections.Look(ref inspired, "osInspired", LookMode.Value);
+            Scribe_Values.Look(ref lostNote, "osLostNote", -1);
+            Scribe_Values.Look(ref lostNoteHum, "osLostNoteHum", 0);
+            Scribe_Values.Look(ref lostNotePicked, "osLostNotePicked", false);
+            Scribe_Values.Look(ref lostNoteTold, "osLostNoteTold", false);
+            Scribe_Values.Look(ref lostNoteFound, "osLostNoteFound", false);
             Scribe_Collections.Look(ref lookedInto, "osLookedInto", LookMode.Value);
             Scribe_Values.Look(ref plateNight, "osPlateNight", -1);
             Scribe_Values.Look(ref cookWatcher, "osCookWatcher", -1);

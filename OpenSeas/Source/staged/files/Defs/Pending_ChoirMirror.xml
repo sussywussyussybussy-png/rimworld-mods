@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1555: the chorister that has lost its note (PitChoir.LostNote) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GaveNote</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gave a chorister its note</label>
+        <description>One of the choristers had lost the note, and stood apart from the others with its mouth open and nothing coming out. I hummed it until it took the note from me. Somewhere in the bone choir's hum now there is a bit of mine.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
