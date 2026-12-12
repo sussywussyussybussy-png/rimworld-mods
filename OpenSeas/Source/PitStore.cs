@@ -57,6 +57,10 @@
 //  - THE LUCKY NUMBER (round 1467, Building_PitTill.Lucky). Once a season (a quarter of the days it rings, at most one
 //    a season), the till rings up a number that is exactly a colonist's age: it is their lucky day, "the till rang up
 //    my age" (+4).
+//  - THE LOYALTY CARD (Store round 1). A diver who rides an escalator with no loyalty card on them is handed one at
+//    the bottom (OS_PitLoyaltyCard, CompPitLoyalty), and every escalator ride stamps the card they carry, LoyaltyFull
+//    stamps to a card. A diver carrying a full card who takes the lift to the top floor hands it in at the gift counter
+//    in the roof restaurant (Redeem) and is given a store gift (Gifts), and is "a full loyalty card" (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -90,6 +94,10 @@ namespace OpenSeas
         public const float SpecialStars = 0.1f;
         static readonly string[] Bargains = { "ComponentIndustrial", "MedicineIndustrial", "Cloth", "Chocolate", "Apparel_Parka", "Apparel_CowboyHat" };
         static readonly int[] BargainCounts = { 2, 2, 25, 8, 1, 1 };
+        public const string LoyaltyDef = "OS_PitLoyaltyCard";
+        public const int LoyaltyFull = 10;
+        static readonly string[] Gifts = { "OS_PitHatbox", "OS_PitMusicBox", "Chocolate" };
+        static readonly int[] GiftCounts = { 1, 1, 10 };
 
         // What is on each floor, going down from the ground floor.
         static readonly string[] Floors =
@@ -166,6 +174,8 @@ namespace OpenSeas
             int floor = mem.storeFloor++;
             string called = floor < Floors.Length ? Floors[floor] : "Floor " + (floor + 1) + " below the ground: nothing for sale, and the escalator goes on down";
             PitThoughts.Give(p, "OS_PitThought_Escalator");
+            try { Stamp(p, map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's loyalty card: " + e, 81237170); }
             if (floor > BargainFloor && floor < Floors.Length && !mem.deepFinds.Contains(floor))
             {
                 mem.deepFinds.Add(floor);
@@ -319,8 +329,68 @@ namespace OpenSeas
                 mem.storeFloor = 0;
                 called = "Top floor: the restaurant, and the roof garden";
                 if (!mem.roofTea) { mem.roofTea = true; tea = true; PitThoughts.Give(p, "OS_PitThought_RoofTea"); }
+                try { Redeem(p, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the store's gift counter: " + e, 81237171); }
             }
             Messages.Message("The lift-operator spider in the drowned department store took " + p.LabelShort + " into its bell of air, silver, as big as a lift car, and drew a brass gate of silk across, CLANG, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the loyalty card (Store round 1)
+        static CompPitLoyalty CardOn(Pawn p, bool fullOnly)
+        {
+            if (p == null || p.inventory == null) return null;
+            ThingOwner held = p.inventory.innerContainer;
+            CompPitLoyalty best = null;
+            for (int i = 0; i < held.Count; i++)
+            {
+                if (held[i].def.defName != LoyaltyDef) continue;
+                CompPitLoyalty c = held[i].TryGetComp<CompPitLoyalty>();
+                if (c == null) continue;
+                if (fullOnly) { if (c.stamps >= LoyaltyFull) return c; continue; }
+                if (c.stamps < LoyaltyFull && (best == null || c.stamps > best.stamps)) best = c;
+            }
+            return best;
+        }
+
+        static void Stamp(Pawn p, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LoyaltyDef);
+            if (def == null || p.inventory == null) return;
+            CompPitLoyalty card = CardOn(p, false);
+            if (card == null)
+            {
+                if (CardOn(p, true) != null) return;            // a full card, not yet handed in: nothing to stamp
+                Thing t = ThingMaker.MakeThing(def);
+                if (!p.inventory.innerContainer.TryAdd(t)) { t.Destroy(); return; }
+                card = t.TryGetComp<CompPitLoyalty>();
+                if (card == null) return;
+                card.stamps = 1;
+                MoteMaker.ThrowText(p.DrawPos, map, "*stamp*", 3f);
+                Messages.Message("At the foot of the escalator in the drowned department store a price-tag butterflyfish came and hung in front of " + p.LabelShort + "'s face with a little card on its thread, cream, in the store's red and gold, ten boxes on the back, and " + p.LabelShort + "'s name already written on it in copperplate. Do you have our loyalty card? They do now. The first box is stamped.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            card.stamps++;
+            MoteMaker.ThrowText(p.DrawPos, map, "*stamp*", 3f);
+            if (card.stamps >= LoyaltyFull)
+                Messages.Message("The escalator stamped the last box on " + p.LabelShort + "'s loyalty card for the drowned department store, the tenth, a little gold crown, and on the back, under the boxes, it says: present this card at the gift counter, top floor.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static void Redeem(Pawn p, Map map)
+        {
+            CompPitLoyalty card = CardOn(p, true);
+            if (card == null) return;
+            int k = Rand.Range(0, Gifts.Length);
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(Gifts[k]);
+            int n = GiftCounts[k];
+            if (d == null) { d = ThingDefOf.Silver; n = 60; }
+            Thing t = ThingMaker.MakeThing(d, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null);
+            t.stackCount = Math.Max(1, Math.Min(n, d.stackLimit));
+            Thing gift = d.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+            card.parent.Destroy();
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(gift)) GenPlace.TryPlaceThing(gift, p.PositionHeld, map, ThingPlaceMode.Near);
+            PitThoughts.Give(p, "OS_PitThought_LoyaltyGift");
+            MoteMaker.ThrowText(p.DrawPos, map, "*thank you for shopping with us*", 3f);
+            Messages.Message("At the top of the drowned department store, by the roof restaurant, there is a gift counter, and behind it, in the dark, something with a great many arms took " + p.LabelShort + "'s loyalty card, all ten boxes stamped, and punched a hole in it, and gave them their gift, wrapped in the store's paper: " + (t.stackCount > 1 ? t.stackCount + " " + d.label : Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label)) + ". Thank you for shopping with us.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- everything must go (round 754)
@@ -529,6 +599,29 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has lifted the lid off the hatbox from the drowned department store: tissue paper, dry, rustling, and folded in it, " + Find.ActiveLanguageWorker.WithIndefiniteArticle(hat.LabelNoCount) + ", never worn, with the store's little paper label still on the band.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] opening a hatbox: " + e, 81224139); }
+        }
+    }
+
+    // The drowned department store's loyalty card (Store round 1): its stamps, LoyaltyFull to a card.
+    public class CompPitLoyalty : ThingComp
+    {
+        public int stamps;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref stamps, "osLoyaltyStamps", 0);
+        }
+
+        public override string TransformLabel(string label)
+        {
+            return label + " (" + stamps + "/" + PitStore.LoyaltyFull + ")";
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (stamps >= PitStore.LoyaltyFull) return "Every box stamped. Present this card at the gift counter, top floor.";
+            return "Stamped " + stamps + " of " + PitStore.LoyaltyFull + ".";
         }
     }
 

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Store round 1: the drowned department store's loyalty card, stamped on every escalator ride (PitStore.Stamp, CompPitLoyalty) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLoyaltyCard</defName>
+    <label>store loyalty card</label>
+    <description>A little cream card in the drowned department store's red and gold, with ten boxes on the back and a name already written on the front in copperplate. It has been in the sea for a hundred years and is not even damp.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLoyaltyCard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompPitLoyalty</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LoyaltyGift</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a full loyalty card</label>
+        <description>I filled every box on a loyalty card at the bottom of the sea and took it up to the gift counter on the top floor, and they gave me a present and thanked me for shopping with them. Nobody has ever thanked me for shopping before.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
