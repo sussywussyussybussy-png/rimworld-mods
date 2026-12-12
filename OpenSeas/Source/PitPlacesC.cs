@@ -318,6 +318,8 @@ namespace OpenSeas
                 for (int x = shop.minX + 5; x <= shop.maxX - 5; x += 5) { Most(p, F("WaxBench"), x, z, 0.85f); Most(p, F("EyeTray"), x + 1, z, 0.6f); }
             Put(p, F("WaxPot"), shop.CenterCell.x - 2, shop.maxZ - 4); Put(p, F("WaxPot"), shop.CenterCell.x + 6, shop.maxZ - 4);
             Put(p, F("EyeTray"), cx - 6, b.minZ + 6);                                                               // one left out in the foyer
+            // (round 100) the waxworks stands in its town: the street past its doors, the terraces round about
+            T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             for (int k = -1; k <= 1; k++) Put(p, F("HorrorsCurtain"), hd + k, h);                                   // the curtain over the horrors' door
             Unshut(p);
