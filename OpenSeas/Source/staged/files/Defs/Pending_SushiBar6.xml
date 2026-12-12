@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- READING TOGETHER (round 1595; GuestBook.cs, Building_GuestBook.Together): two colonists sitting at the guest book
+       at once talk over what is written in it. -->
+  <ThoughtDef>
+    <defName>OS_ReadTogether</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>read the guest book together</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

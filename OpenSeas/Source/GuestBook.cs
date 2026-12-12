@@ -43,6 +43,11 @@
 // and the inspect text. On each anniversary of a bar on a map with a guest book it is read out: a message with
 // the words, and every colonist on that map has a small good mood for three days.
 //
+// READING TOGETHER (round 1595; Together, in Readers; the thought OS_ReadTogether; the reading job now takes two).
+// With chairs on two sides of the book, two colonists may sit and read it at once. While two sit there reading it
+// they talk over what is written: each thinks a little better of the other (+5 opinion for ten days, once a day a
+// pair), a note goes up over both, and the joy of it is a little more. The book's pane says who is reading together.
+//
 // READING THE BOOK (Building_GuestBook.TickRare; the thought OS_ReadGuestBook). A colonist who is within three
 // cells of a book with entries in it, awake and not drafted, may turn a few pages as they pass: once a day
 // each at most, one time in four each time the book looks. It is a little recreation, and for anyone who cooks
@@ -327,6 +332,20 @@ namespace OpenSeas
             return false;
         }
 
+        // READING TOGETHER: how many sides of the book have something to sit on.
+        int ChairsBy()
+        {
+            int n = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 c = Position + GenAdj.CardinalDirections[i];
+                if (!c.InBounds(Map)) continue;
+                Building b = c.GetEdifice(Map);
+                if (b != null && b.def.building != null && b.def.building.isSittable) n++;
+            }
+            return n;
+        }
+
         int visitorDay = -1;
         static readonly string[] visitorWords = { "Passing through. I will come this way again.", "A good house. May it stand.", "Read every page while I waited. Now I am hungry.", "From far off, and glad I stopped." };
 
@@ -346,11 +365,58 @@ namespace OpenSeas
             }
         }
 
+        // READING TOGETHER: the colonists sitting at the book reading it now.
+        public List<Pawn> SittingReaders()
+        {
+            List<Pawn> sitting = new List<Pawn>();
+            if (!Spawned) return sitting;
+            List<Pawn> all = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || p.Downed || p.CurJob == null || p.CurJobDef == null) continue;
+                if (p.CurJobDef.defName == "OS_ReadGuestBookSit" && p.CurJob.targetA.Thing == this && p.Position.InHorDistOf(Position, 1.5f)) sitting.Add(p);
+            }
+            return sitting;
+        }
+
+        List<string> togetherPairs = new List<string>();        // pairs who have talked over the book today (not saved)
+        int togetherDay = -1;
+        public const int TogetherOpinion = 5;
+
+        void Together()
+        {
+            if (GuestBook.Entries().Count == 0) return;
+            List<Pawn> sitting = SittingReaders();
+            if (sitting.Count < 2) return;
+            if (togetherDay != GenDate.DaysPassed) { togetherDay = GenDate.DaysPassed; togetherPairs.Clear(); }
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ReadTogether");
+            for (int a = 0; a < sitting.Count; a++)
+                for (int b = a + 1; b < sitting.Count; b++)
+                {
+                    Pawn x = sitting[a], y = sitting[b];
+                    string key = Mathf.Min(x.thingIDNumber, y.thingIDNumber) + "-" + Mathf.Max(x.thingIDNumber, y.thingIDNumber);
+                    if (togetherPairs.Contains(key)) continue;
+                    togetherPairs.Add(key);
+                    if (th != null)
+                    {
+                        if (x.needs != null && x.needs.mood != null) x.needs.mood.thoughts.memories.TryGainMemory(th, y);
+                        if (y.needs != null && y.needs.mood != null) y.needs.mood.thoughts.memories.TryGainMemory(th, x);
+                    }
+                    if (x.needs != null && x.needs.joy != null) x.needs.joy.GainJoy(0.04f, JoyKindDefOf.Social);
+                    if (y.needs != null && y.needs.joy != null) y.needs.joy.GainJoy(0.04f, JoyKindDefOf.Social);
+                    MoteMaker.ThrowText(x.DrawPos, Map, "Talks over the guest book with " + y.LabelShort, new Color(0.9f, 0.9f, 0.75f), 3.5f);
+                    MoteMaker.ThrowText(y.DrawPos, Map, "Reads a line aloud", new Color(0.9f, 0.9f, 0.75f), 3.5f);
+                }
+        }
+
         void Readers()
         {
             if (!Spawned || Faction != Faction.OfPlayer) return;
             try { VisitorLine(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a visitor's line in the guest book: " + e, 81223643); }
+            try { Together(); }         // READING TOGETHER (round 1595)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the guest book together: " + e, 81237750); }
             if (GuestBook.Entries().Count == 0) return;
             if (readersDay != GenDate.DaysPassed) { readersDay = GenDate.DaysPassed; readers.Clear(); }
             List<Pawn> all = Map.mapPawns.FreeColonistsSpawned;
@@ -398,6 +464,9 @@ bool own = false;
                 {
                     Pawn minder = GuestBook.Minder(Map);       // MINDING THE BOOK
                     if (minder != null) sb.AppendLine("Minded by " + minder.LabelShort + " at the bar: nobody scrawls in it while they look on.");
+                    List<Pawn> reading = SittingReaders();      // READING TOGETHER
+                    if (reading.Count >= 2) sb.AppendLine(reading[0].LabelShort + " and " + reading[1].LabelShort + " are reading it together, and talking over what is written.");
+                    else if (ChairsBy() >= 2) sb.AppendLine("Chairs on two sides: two may sit and read it together.");
                 }
                 string today = GuestBook.Today();
                 if (today != null) sb.AppendLine("Today's best so far: " + today);
