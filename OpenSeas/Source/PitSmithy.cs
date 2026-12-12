@@ -119,6 +119,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Slates[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string What(int i) { string s = Slates[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last slate (the last of Slates) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Slates.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.slatesDone.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -126,7 +136,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.smithyClosed && fin.slatesDone.Count >= Slates.Length) { LastJob(map, fin); return; }
+            if (fin != null && !fin.smithyClosed && Known(fin) >= Ordinary) { LastJob(map, fin); return; }
             if (!mem.shireSeen)
             {
                 try { Shire(map, mem); }
@@ -258,8 +268,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Slates.Length; i++) if (log == null || !log.slatesDone.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Slates.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.slatesDone.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Smith(Pawn p, Thing anvil, Map map)
@@ -287,6 +297,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.smithyClosed = true;
+            if (!log.slatesDone.Contains(Whose(Slates.Length - 1))) log.slatesDone.Add(Whose(Slates.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -312,7 +323,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*one last ring*", 6f);
-            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 1) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier rattlesnake lay coiled on the cold forge with its rattle still, and did not hunt anyone. The tongs dobsonflies lay still on the rack among the tongs. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 2) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier rattlesnake lay coiled on the cold forge with its rattle still, and did not hunt anyone. The tongs dobsonflies lay still on the rack among the tongs. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)

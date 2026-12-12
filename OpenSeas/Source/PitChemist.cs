@@ -49,6 +49,12 @@
 //    its coloured light across its room, and everyone awake there stands in a colour, as at dusk in the shop
 //    (OS_PitThought_CarboyLight; red recreation, green rest, blue a calm). From then on nothing hunts in the shop
 //    (PitChemist.Closed, in PitHunt). PitLog.chemistClosed. ErrorOnce 81224202.
+//  - Also (round 1516): The Last Prescription can no longer come across the counter at the bell, or out of the right
+//    drawer, before the end. The bell and the anteater pick only from the ordinary remedies (Pick, Dispensable), of
+//    which there are sixteen again, as the letter always said (Syrup of Squills and Sea Air was added before it); the
+//    finale comes when those sixteen are given (Known), and The Last Prescription goes into PitLog.remediesGiven at
+//    the finale. Saved lists keep the remedies by name, so an old save that already had The Last Prescription from the
+//    bell simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -112,10 +118,21 @@ namespace OpenSeas
             "Balm of Being Missed|for when nobody has written",
             "The Cure for Hiccups|which is the only one anybody has ever asked for, and it works",
             "Smelling Salts of the Deep|for fainting at the sight of the sea",
+            "Syrup of Squills and Sea Air|for missing somewhere you have never been",
             "The Last Prescription|written out for somebody who never came to collect it",
         };
         public static string Remedy(int i) { string s = Remedies[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string For(int i) { string s = Remedies[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        // The Last Prescription (the last of Remedies) is only handed over at the end; the bell gives the other sixteen (round 1516).
+        public static int Dispensable { get { return Remedies.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Dispensable; i++) if (log.remediesGiven.Contains(Remedy(i))) n++;
+            return n;
+        }
 
         public static void Tick(Map map)
         {
@@ -124,7 +141,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.chemistClosed && fin.remediesGiven.Count >= Remedies.Length) { LastPrescription(map, fin); return; }
+            if (fin != null && !fin.chemistClosed && Known(fin) >= Dispensable) { LastPrescription(map, fin); return; }
             Leech(map, mem);
             GroundDown(map, mem);
             ClearHead(map, mem);
@@ -160,6 +177,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.chemistClosed = true;
+            if (!log.remediesGiven.Contains(Remedy(Remedies.Length - 1))) log.remediesGiven.Add(Remedy(Remedies.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -292,7 +310,7 @@ namespace OpenSeas
                     given.Add(Remedy(i) + " for " + p.LabelShort);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the right drawer*", 6f);
-                Messages.Message("The apothecary anteater came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its small pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer with its long nose, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The apothecary anteater came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its small pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer with its long nose, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + Known(log) + " of " + Dispensable + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -441,8 +459,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Remedies.Length; i++) if (log == null || !log.remediesGiven.Contains(Remedy(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Remedies.Length);
+            for (int i = 0; i < Dispensable; i++) if (log == null || !log.remediesGiven.Contains(Remedy(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Dispensable);
         }
 
         static void Dispense(Pawn p, Thing counter, Map map)
@@ -459,7 +477,7 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_Dispensed");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Remedy(i) + "*", 4f);
-            Messages.Message(p.LabelShort + " rang the bell on the counter of the drowned chemist's shop, ting, and after a while one of the little drawers behind the counter slid open by itself, and then another, and the pestle went round in the mortar, and a little blue bottle came across the counter with a label tied round its neck in faded copperplate: " + Remedy(i) + ", " + For(i) + ". To be taken as required." + (isNew ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " rang the bell on the counter of the drowned chemist's shop, ting, and after a while one of the little drawers behind the counter slid open by itself, and then another, and the pestle went round in the mortar, and a little blue bottle came across the counter with a label tied round its neck in faded copperplate: " + Remedy(i) + ", " + For(i) + ". To be taken as required." + (isNew ? " (" + Known(log) + " of " + Dispensable + " remedies.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -515,7 +533,7 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             PitLog log = PitLog.Get;
-            string mine = "Remedies from the drowned chemist's shop: " + (log != null ? log.remediesGiven.Count : 0) + " of " + PitChemist.Remedies.Length + "\nEvenings it has glowed: " + evenings;
+            string mine = "Remedies from the drowned chemist's shop: " + PitChemist.Known(log) + " of " + PitChemist.Dispensable + "\nEvenings it has glowed: " + evenings;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }

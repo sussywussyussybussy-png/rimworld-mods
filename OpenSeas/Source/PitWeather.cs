@@ -53,6 +53,10 @@
 //    reads SET FAIR (OS_PitThought_SetFair, +2); and every FairDays days, if the weather at home is anything but clear,
 //    the needle rises and it clears. From then on nothing hunts in the weather station (PitWeather.Closed, in PitHunt).
 //    PitLog.weatherClosed. ErrorOnce 81224269.
+//  - Also (round 1517): The last forecast, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.forecastsRead at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -119,6 +123,16 @@ namespace OpenSeas
         public static string ForWhom(int i) { string s = Forecasts[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Said(int i) { string s = Forecasts[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last forecast (the last of Forecasts) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Forecasts.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.forecastsRead.Contains(ForWhom(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -126,7 +140,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.weatherClosed && fin.forecastsRead.Count >= Forecasts.Length) { LastForecast(map, fin); return; }
+            if (fin != null && !fin.weatherClosed && Known(fin) >= Ordinary) { LastForecast(map, fin); return; }
             if (!mem.rainbowSeen) RainbowWhale(map, mem);
             if (!mem.barometerFell && PitBiomes.NightNow()) GlassFalling(map, mem);
             ShippingForecast(map, mem);
@@ -159,8 +173,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Forecasts.Length; i++) if (log == null || !log.forecastsRead.Contains(ForWhom(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Forecasts.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.forecastsRead.Contains(ForWhom(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static int ReadOut(Pawn p, Thing screen, Map map)
@@ -172,7 +186,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ReadJoy;
             PitThoughts.Give(p, "OS_PitThought_ReadOut");
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
-            Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + Known(log) + " of " + Ordinary + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
         }
 
@@ -184,6 +198,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.weatherClosed = true;
+            if (!log.forecastsRead.Contains(ForWhom(Forecasts.Length - 1))) log.forecastsRead.Add(ForWhom(Forecasts.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -299,7 +314,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.RainbowWhale: " + e, 81224267); } catch { } }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a rainbow*", 6f);
-                Messages.Message("The rainbow megatherium reared up once over the drowned weather station on its hind legs and its tail, its shaggy back curving over like a rainbow, pale and faintly coloured like a rainbow after rain, and with one slow sweep of its great claws every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The rainbow megatherium reared up once over the drowned weather station on its hind legs and its tail, its shaggy back curving over like a rainbow, pale and faintly coloured like a rainbow after rain, and with one slow sweep of its great claws every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

@@ -117,6 +117,16 @@ namespace OpenSeas
         public static string What(int i) { string s = Notices[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhom(int i) { string s = Notices[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last notice (the last of Notices) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Notices.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.noticesRead.Contains(What(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -124,7 +134,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.townHallClosed && fin.noticesRead.Count >= Notices.Length) { Freedom(map, fin); return; }
+            if (fin != null && !fin.townHallClosed && Known(fin) >= Ordinary) { Freedom(map, fin); return; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -162,6 +172,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.townHallClosed = true;
+            if (!log.noticesRead.Contains(What(Notices.Length - 1))) log.noticesRead.Add(What(Notices.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -253,7 +264,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(m.DrawPos, map, "*bows*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*clink... clink...*", 6f);
-                Messages.Message("The chain-of-office deinotherium went over the drowned town hall, slow and grand, its great gold chain of office swinging round its shoulders, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : "") + (hats > 0 ? " And the mayor mandrill, seeing the chain go over, bowed its bright face as a mayor doffs a hat, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The chain-of-office deinotherium went over the drowned town hall, slow and grand, its great gold chain of office swinging round its shoulders, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " notices.)" : "") + (hats > 0 ? " And the mayor mandrill, seeing the chain go over, bowed its bright face as a mayor doffs a hat, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -528,8 +539,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Notices.Length; i++) if (log == null || !log.noticesRead.Contains(What(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Notices.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.noticesRead.Contains(What(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void ReadOut(Pawn p, Thing board, Map map)
@@ -542,7 +553,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += NoticeJoy;
             PitThoughts.Give(p, "OS_PitThought_NoticeRead");
             MoteMaker.ThrowText(board.DrawPos, map, "*hear ye*", 5f);
-            Messages.Message(p.LabelShort + " opened the glass front of a noticeboard in the porch of the drowned town hall and took down a notice that was pinned up and never read out: " + What(i) + ", for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, loud and clear, into the empty porch, the way notices were read out on the steps." + (first ? " And up the stairs, in the tower, the town clock that stopped on the night the water came struck once, as if somebody had been waiting a long time for that." : "") + (isNew ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " opened the glass front of a noticeboard in the porch of the drowned town hall and took down a notice that was pinned up and never read out: " + What(i) + ", for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, loud and clear, into the empty porch, the way notices were read out on the steps." + (first ? " And up the stairs, in the tower, the town clock that stopped on the night the water came struck once, as if somebody had been waiting a long time for that." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " notices.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

@@ -122,6 +122,16 @@ namespace OpenSeas
         public static string Caller(int i) { string s = Calls[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Said(int i) { string s = Calls[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The Last Call (the last of Calls) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Calls.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.callsPut.Contains(Caller(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -129,7 +139,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.exchangeClosed && fin.callsPut.Count >= Calls.Length) { LastCall(map, fin); return; }
+            if (fin != null && !fin.exchangeClosed && Known(fin) >= Ordinary) { LastCall(map, fin); return; }
             CrossedLines(map, mem);
             HoldTheLine(map, mem);
             Lamps(map, mem);
@@ -165,6 +175,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.exchangeClosed = true;
+            if (!log.callsPut.Contains(Caller(Calls.Length - 1))) log.callsPut.Add(Caller(Calls.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -186,7 +197,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last call*", 6f);
-            Find.LetterStack.ReceiveLetter("The last call", col + " has put through every call that was waiting on the boards of the drowned telephone exchange now, all sixteen of them, from the woman in the call box by the sea to the sailor home from the docks, every one of them said at last to somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every lamp on every switchboard in the exchange lit at once, hundreds of them, amber in the dark water, and then went out, one by one, down the long room, until there was only one left. It was the last call: the one that was put in on the night the water came, and was still waiting on the board.\n\nIt was for " + col + ". " + by.LabelShort + " sat down and put on the headset and put it through, and on the line there was nobody, only the sound of a great many people, very far off, all saying at once, thank you, thank you, it's all right now, you can hang up.\n\nThe cord velvet worms coiled their cords. The dial kinkajous stopped turning. The party-line serval laid down its great ears, click, and did not hunt anyone. And on the supervisor's desk there was a telephone, an old candlestick one in black and brass, with its cord neatly wound, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every day, it rings.\n\nThe exchange is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last call", col + " has put through every call that was waiting on the boards of the drowned telephone exchange now, all fifteen of them, from the woman in the call box by the sea to the sailor home from the docks, every one of them said at last to somebody.\n\nAnd when " + string.Join(", ", names.ToArray()) + " came down, every lamp on every switchboard in the exchange lit at once, hundreds of them, amber in the dark water, and then went out, one by one, down the long room, until there was only one left. It was the last call: the one that was put in on the night the water came, and was still waiting on the board.\n\nIt was for " + col + ". " + by.LabelShort + " sat down and put on the headset and put it through, and on the line there was nobody, only the sound of a great many people, very far off, all saying at once, thank you, thank you, it's all right now, you can hang up.\n\nThe cord velvet worms coiled their cords. The dial kinkajous stopped turning. The party-line serval laid down its great ears, click, and did not hunt anyone. And on the supervisor's desk there was a telephone, an old candlestick one in black and brass, with its cord neatly wound, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every day, it rings.\n\nThe exchange is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -203,8 +214,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Calls.Length; i++) if (log == null || !log.callsPut.Contains(Caller(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Calls.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.callsPut.Contains(Caller(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void PutThrough(Pawn p, Thing board, Map map)
@@ -218,7 +229,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += CallJoy;
             PitThoughts.Give(p, "OS_PitThought_PutThrough");
             MoteMaker.ThrowText(board.DrawPos, map, "*putting you through*", 4f);
-            Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " For a while, as long as " + p.LabelShort + " stays at the switchboards, the line is engaged: nothing can get through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " sat down at a switchboard in the drowned telephone exchange and put on the headset hanging there, and after a while a lamp lit over one of the jacks, and there was a call coming in: " + Caller(i) + ", who rang long ago and never got through. " + p.LabelShort + " took up a plug and put it through, at last, and heard it said: " + Said(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " calls.)" : "") + " For a while, as long as " + p.LabelShort + " stays at the switchboards, the line is engaged: nothing can get through to them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- call waiting (round 1520)
@@ -480,7 +491,7 @@ namespace OpenSeas
                     mem.engagedUntil[p.thingIDNumber] = now + EngagedTicks;
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*trunk call*", 6f);
-                Messages.Message("The trunk-call macrauchenia came along the switchboards of the drowned telephone exchange and called down its trunk, from so far away that the call had been on its way for years, and every lamp on every board lit at once: a trunk call, with somebody on it for every diver down here. " + string.Join("; ", heard.ToArray()) + "." + (log != null ? " (" + log.callsPut.Count + " of " + Calls.Length + " calls.)" : "") + " While they stay at the switchboards, their lines are engaged.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The trunk-call macrauchenia came along the switchboards of the drowned telephone exchange and called down its trunk, from so far away that the call had been on its way for years, and every lamp on every board lit at once: a trunk call, with somebody on it for every diver down here. " + string.Join("; ", heard.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " calls.)" : "") + " While they stay at the switchboards, their lines are engaged.", new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -581,7 +592,7 @@ namespace OpenSeas
                 }
                 else
                 {
-                    int i = Rand.Range(0, PitExchange.Calls.Length);
+                    int i = Rand.Range(0, PitExchange.Ordinary);
                     Messages.Message("The candlestick telephone from the drowned exchange rang at noon, as it does, and " + by.LabelShort + " picked up, and it was one of the old calls, still coming through from very far away: " + PitExchange.Caller(i) + ", " + PitExchange.Said(i) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
                 }
             }

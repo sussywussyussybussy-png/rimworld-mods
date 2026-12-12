@@ -50,6 +50,11 @@
 //    OS_PitBarberPole (Building_PitBarberPole, new art): every morning at PoleHour it turns by itself, and everyone
 //    awake in its room smartens up, OS_PitThought_SmartenedUp (+2) and PoleJoy recreation. From then on nothing hunts in
 //    the shop (PitBarber.Closed, in PitHunt). PitLog.barberClosed. ErrorOnce 81224199.
+//  - Also (round 1516): nobody can be given The Last Customer at a chair, or at Next!, before the end. Haircuts pick only
+//    from the ordinary styles (Pick, Cuttable), of which there are sixteen again, as the letter always said (The Parting
+//    of the Waves was added after The Mirror Image; The Quiff is still Style 12); the finale comes when those sixteen
+//    are cut (Known), and The Last Customer goes into PitLog.stylesCut at the finale. Saved lists keep the styles by
+//    name, so an old save that already had The Last Customer from a chair simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -101,11 +106,22 @@ namespace OpenSeas
             "The Mermaid|long, and moving slightly by itself, even out of the water",
             "The Quiff|swept up and back in a great glossy wave, like the quiff hoopoe's crest",
             "The Mirror Image|the same as the person in the next chair, though there was nobody in the next chair",
+            "The Parting of the Waves|a parting straight down the middle, and the hair held back on either side like the sea",
             "The Hot Towel|soft and warm and steaming slightly, which does not stop",
             "The Last Customer|the one the barber was cutting when the shop went under, finished at last",
         };
         public static string Style(int i) { string s = Styles[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Look(int i) { string s = Styles[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        // The Last Customer (the last of Styles) is only finished at the end; the chairs cut the other sixteen (round 1516).
+        public static int Cuttable { get { return Styles.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Cuttable; i++) if (log.stylesCut.Contains(Style(i))) n++;
+            return n;
+        }
 
         public static void Tick(Map map)
         {
@@ -114,7 +130,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.barberClosed && fin.stylesCut.Count >= Styles.Length) { LastCustomer(map, fin); return; }
+            if (fin != null && !fin.barberClosed && Known(fin) >= Cuttable) { LastCustomer(map, fin); return; }
             InTheMirror(map, mem);
             Strop(map, mem);
             Lather(map, mem);
@@ -151,6 +167,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.barberClosed = true;
+            if (!log.stylesCut.Contains(Style(Styles.Length - 1))) log.stylesCut.Add(Style(Styles.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -267,7 +284,7 @@ namespace OpenSeas
                 Restyle(p);
                 PitThoughts.Give(p, "OS_PitThought_LookingSharp");
                 MoteMaker.ThrowText(c.DrawPos, map, "*looking sharp*", 4f);
-                Messages.Message("A quiff hoopoe came up beside " + p.LabelShort + " at the mirrors of the drowned barber's shop, in the dark, and looked at their new haircut, and at itself, and at their haircut again, and then with the tip of its long bill combed it all up and back into a great glossy quiff exactly like its own, and they both turned their heads this way and that in the glass, a hundred of them, admiring." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A quiff hoopoe came up beside " + p.LabelShort + " at the mirrors of the drowned barber's shop, in the dark, and looked at their new haircut, and at itself, and at their haircut again, and then with the tip of its long bill combed it all up and back into a great glossy quiff exactly like its own, and they both turned their heads this way and that in the glass, a hundred of them, admiring." + (isNew ? " (" + Known(log) + " of " + Cuttable + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -409,8 +426,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Styles.Length; i++) if (log == null || !log.stylesCut.Contains(Style(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Styles.Length);
+            for (int i = 0; i < Cuttable; i++) if (log == null || !log.stylesCut.Contains(Style(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Cuttable);
         }
 
         // ---------------------------------------------------------------- next! (round 888)
@@ -451,7 +468,7 @@ namespace OpenSeas
             string how = again
                 ? "Somebody, nobody, called \"Next!\" in the drowned barber's shop, and the chair " + p.LabelShort + " had already had their hair cut in spun them round by itself to face the other way, and the snipping started again from the back, where the barber left off when the shop went under, for a long time."
                 : p.LabelShort + " sat down in one of the cracked red chairs of the drowned barber's shop to rest a moment, and it tipped back by itself, and a sheet settled over them, and there was a great deal of snipping from nobody at all, all round their head, for a long time.";
-            Messages.Message(how + " When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + (isNew ? " (" + log.stylesCut.Count + " of " + Styles.Length + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(how + " When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + (isNew ? " (" + Known(log) + " of " + Cuttable + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // A new hairstyle that suits them, at random; false if there was none to give.
@@ -523,7 +540,7 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             PitLog log = PitLog.Get;
-            string mine = "Styles cut in the drowned barber's shop: " + (log != null ? log.stylesCut.Count : 0) + " of " + PitBarber.Styles.Length + "\nMornings it has turned: " + mornings;
+            string mine = "Styles cut in the drowned barber's shop: " + PitBarber.Known(log) + " of " + PitBarber.Cuttable + "\nMornings it has turned: " + mornings;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }

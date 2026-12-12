@@ -59,6 +59,10 @@
 //    is missing). At the sushi bar it is poured as beer (BarDrinks.Classify in Integration.cs): its worth is twice a
 //    beer's, so diners pay more for it, the review tells the story of where it came up from (BarDrinks.Said), and its
 //    quality lifts the review as any good pour does. ErrorOnce 81237412 (the quality).
+//  - Also (round 1517): The cask with no name, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.casksTapped at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -114,6 +118,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Casks[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Casks[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The cask with no name (the last of Casks) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Casks.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.casksTapped.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -121,7 +135,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.breweryClosed && fin.casksTapped.Count >= Casks.Length) { LastCask(map, fin); return; }
+            if (fin != null && !fin.breweryClosed && Known(fin) >= Ordinary) { LastCask(map, fin); return; }
             if (!mem.vatSeen)
             {
                 try { VatWhale(map, mem); }
@@ -200,6 +214,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.breweryClosed = true;
+            if (!log.casksTapped.Contains(Whose(Casks.Length - 1))) log.casksTapped.Add(Whose(Casks.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -267,7 +282,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*stands and stares*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*vast and round as the great vat*", 6f);
-                Messages.Message("The vat glyptodon came through the vat house of the drowned brewery, its domed shell vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier sat and stared after it and forgot what it was carrying." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The vat glyptodon came through the vat house of the drowned brewery, its domed shell vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier sat and stared after it and forgot what it was carrying." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -300,7 +315,7 @@ namespace OpenSeas
             }
             Thing at = Near(casks, guests[0].Position, FeastReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the beanfeast*", 5f);
-            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + Known(log) + " of " + Ordinary + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- hauled off (round 1066, the drayman lammergeier's danger)
@@ -443,8 +458,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Casks.Length; i++) if (log == null || !log.casksTapped.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Casks.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.casksTapped.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Tap(Pawn p, Thing cask, Map map)
@@ -457,7 +472,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += TapJoy;
             PitThoughts.Give(p, "OS_PitThought_Tapped");
             MoteMaker.ThrowText(cask.DrawPos, map, "*tap, tap, and the spile out*", 5f);
-            Messages.Message(p.LabelShort + " wiped the silt off the head of a cask in the cellar of the drowned brewery and read the chalk on it: " + Whose(i) + ", for " + ForWhat(i) + ". Laid down for the occasion and never tapped. " + p.LabelShort + " took the mallet down off its hook and knocked the tap in, the way the cellarman did, and drew off a little into a pewter tankard from the shelf, and drank to it. Tapped at last." + (first ? " And as the first cask was broached the smell of malt came up through the whole brewery, warm and sweet, and somewhere above, the cold copper ticked, as if it were warming for a brew." : "") + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " wiped the silt off the head of a cask in the cellar of the drowned brewery and read the chalk on it: " + Whose(i) + ", for " + ForWhat(i) + ". Laid down for the occasion and never tapped. " + p.LabelShort + " took the mallet down off its hook and knocked the tap in, the way the cellarman did, and drew off a little into a pewter tankard from the shelf, and drank to it. Tapped at last." + (first ? " And as the first cask was broached the smell of malt came up through the whole brewery, warm and sweet, and somewhere above, the cold copper ticked, as if it were warming for a brew." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " casks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)

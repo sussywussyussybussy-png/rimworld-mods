@@ -64,6 +64,10 @@
 //    warm wax over them, slowly, until both hands are gloved in it: OS_PitThought_WarmWaxHands (+2, half a day), and
 //    the cold eased (Hypothermia less by Thaw). The drops that missed have set on the carpet into a little wax flower,
 //    which the diver picks (OS_PitWaxFlower, new art; a curio that never wilts). ErrorOnce 81237320.
+//  - Also (round 1517): The Last Figure, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.figuresNamed at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -121,6 +125,16 @@ namespace OpenSeas
         public static string Name(int i) { string s = Figures[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Card(int i) { string s = Figures[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The Last Figure (the last of Figures) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Figures.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.figuresNamed.Contains(Name(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -128,7 +142,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.waxworksClosed && fin.figuresNamed.Count >= Figures.Length) { LastFigure(map, fin); return; }
+            if (fin != null && !fin.waxworksClosed && Known(fin) >= Ordinary) { LastFigure(map, fin); return; }
             if (PitBiomes.NightNow()) { Likeness(map, mem); Mould(map, mem); }
             if (!mem.curtainWarned) CurtainWarn(map, mem);
             if (!mem.effigySeen) Effigy(map, mem);
@@ -167,6 +181,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.waxworksClosed = true;
+            if (!log.figuresNamed.Contains(Name(Figures.Length - 1))) log.figuresNamed.Add(Name(Figures.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -207,8 +222,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Figures.Length; i++) if (log == null || !log.figuresNamed.Contains(Name(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Figures.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.figuresNamed.Contains(Name(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void NameFigure(Pawn p, Thing figure, Map map)
@@ -220,7 +235,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += NameJoy;
             PitThoughts.Give(p, "OS_PitThought_Named");
             MoteMaker.ThrowText(figure.DrawPos, map, "*" + Name(i) + "*", 5f);
-            Messages.Message(p.LabelShort + " stood a while in front of a wax figure in the drowned waxworks, its face gone soft and running, and stooped to read the faded card at its feet, and made it out at last: " + Name(i) + ", " + Card(i) + ". Somebody remembers them now." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood a while in front of a wax figure in the drowned waxworks, its face gone soft and running, and stooped to read the faded card at its feet, and made it out at last: " + Name(i) + ", " + Card(i) + ". Somebody remembers them now." + (isNew ? " (" + Known(log) + " of " + Ordinary + " figures.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a likeness (round 942)
@@ -291,7 +306,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Named");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the effigy*", 6f);
-                Messages.Message("The effigy moa went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The effigy moa went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -316,7 +331,7 @@ namespace OpenSeas
                 if (isNew) log.figuresNamed.Add(Name(i));
                 PitThoughts.Give(d, "OS_PitThought_Named");
                 MoteMaker.ThrowText(fig.DrawPos, map, "*" + Name(i) + "*", 5f);
-                Messages.Message(d.LabelShort + " picked up a seal hyrax in the drowned waxworks, warm, with foot pads as soft as sealing wax just melted, and pressed its foot to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(d.LabelShort + " picked up a seal hyrax in the drowned waxworks, warm, with foot pads as soft as sealing wax just melted, and pressed its foot to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

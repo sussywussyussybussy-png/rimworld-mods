@@ -122,6 +122,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Coils[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Coils[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The rope on the jack (the last of Coils) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Coils.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.coilsLaidOut.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -129,7 +139,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.ropewalkClosed && fin.coilsLaidOut.Count >= Coils.Length) { LastCoil(map, fin); return; }
+            if (fin != null && !fin.ropewalkClosed && Known(fin) >= Ordinary) { LastCoil(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Yarn(map, mem); }
@@ -318,6 +328,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.ropewalkClosed = true;
+            if (!log.coilsLaidOut.Contains(Whose(Coils.Length - 1))) log.coilsLaidOut.Add(Whose(Coils.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -501,8 +512,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Coils.Length; i++) if (log == null || !log.coilsLaidOut.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Coils.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.coilsLaidOut.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void LayOut(Pawn p, Thing peg, Map map)
