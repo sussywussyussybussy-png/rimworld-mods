@@ -144,6 +144,12 @@ namespace OpenSeas
             }
         }
 
+        // (round 135) set by a shop's own layout (the toyshop, the chemist's, the tailor's, the pawnshop, the waxworks, the
+        // department store) just before its T_Around: its terraces are a high street, every front room a shop of its kind
+        // (the grocer's, the baker's, the ironmonger's, the chemist's, the newsagent's), a pub every so often. T_Around
+        // clears it again.
+        static bool tHighStreet;
+
         static void T_Terrace(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
         {
             if (tVillas) { T_VillaRow(p, x0, x1, z0, z1, frontSouth, keep); return; }
@@ -245,6 +251,7 @@ namespace OpenSeas
                 // the parlour, the kitchen, the yard; (round 109) now and then the front room is the corner shop or the pub,
                 // its counter across the room with a way past it to the back
                 int trade = n % 17 == 11 && Rand.Chance(0.7f) ? 2 : n % 9 == 8 && Rand.Chance(0.6f) ? 1 : 0;
+                if (tHighStreet) trade = n % 7 == 3 ? 2 : 1;
                 if (trade == 0)
                 {
                     Put(p, F("ParlourGrate"), X(1), Z(3));
@@ -261,8 +268,13 @@ namespace OpenSeas
                     }
                     else
                     {
-                        Most(p, F("Aspidistra"), X(6), Z(1), 0.6f);
-                        for (int o = 1; o <= 3; o++) Most(p, F("PantryShelf"), X(o), Z(5), 0.85f);       // (round 128) the shelves behind the counter
+                        // which shop: the grocer's (round 128), or on a high street (round 135) the baker's, the
+                        // ironmonger's, the chemist's, the newsagent's; the shelves behind the counter, something in the window
+                        int kind = tHighStreet ? (n + z0) % 5 : 0;
+                        string shelf = kind == 1 ? "BreadShelf" : kind == 2 ? "IronStock" : "PantryShelf";
+                        string window = kind == 1 ? "CakeStand" : kind == 2 ? "CartWheels" : kind == 3 ? "CarboyGreen" : kind == 4 ? "NewsStand" : "Aspidistra";
+                        Most(p, F(window), X(6), Z(1), kind == 0 ? 0.6f : 0.85f);
+                        for (int o = 1; o <= 3; o++) Most(p, F(shelf), X(o), Z(5), 0.85f);
                     }
                 }
                 Put(p, F("KitchenRange"), X(1), Z(8));
@@ -286,7 +298,7 @@ namespace OpenSeas
         // the place's own bounds
         static void T_Around(PitPlan p, List<CellRect> keep, List<CellRect> lanes)
         {
-            if (keep == null || keep.Count == 0) { tVillas = false; tWarehouses = false; return; }
+            if (keep == null || keep.Count == 0) { tVillas = false; tWarehouses = false; tHighStreet = false; return; }
             int x0 = 6, x1 = p.W - 7, zLo = 5, zHi = p.H - 6;
             CellRect occ = keep[0];
             List<CellRect> pad = new List<CellRect>();
@@ -303,7 +315,7 @@ namespace OpenSeas
             else if (sN >= zLo) T_Ground(p, Span(x0, zLo, x1, sN), p.hi, pad);
             if (zHi - (occ.maxZ + 4) >= 18) { T_Ground(p, Span(x0, occ.maxZ + 4, x1, occ.maxZ + 6), p.hi, pad); T_Town(p, x0, x1, occ.maxZ + 7, zHi, 1, pad); }
             T_Town(p, x0, x1, Mathf.Max(zLo, sN + 1), Mathf.Min(zHi, occ.maxZ + 3), 1, pad);
-            tVillas = false; tWarehouses = false;
+            tVillas = false; tWarehouses = false; tHighStreet = false;
         }
 
         // (round 84) A place that stands in the country, not in bare silt: keep is the place itself, its yards and lanes.

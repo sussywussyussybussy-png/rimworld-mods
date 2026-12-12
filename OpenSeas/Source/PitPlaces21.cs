@@ -120,6 +120,7 @@ namespace OpenSeas
 
             // ---- the street outside (round 71): the toyshop stands in its town, the high street past its windows, the
             // terraces round about
+            tHighStreet = true;                                                                    // (round 135) the toyshop stands on a high street
             T_Around(p, new List<CellRect> { b });
 
             ClearDoors(p);

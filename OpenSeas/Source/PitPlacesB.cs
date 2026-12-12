@@ -390,6 +390,7 @@ namespace OpenSeas
             for (int x = dispensary.minX + 6; x <= dispensary.maxX - 6; x += 6) Most(p, cab, x, dispensary.CenterCell.z - 2, 0.85f);
             for (int z = stock.minZ + 4; z <= stock.maxZ - 4; z += 5) Most(p, cab, stock.maxX - 1, z, 0.7f);
             // (round 83) the chemist's stands in its town: the high street past its window of carboys, the terraces round about
+            tHighStreet = true;                                                                    // (round 135) the chemist's stands on a high street
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
@@ -471,6 +472,7 @@ namespace OpenSeas
             Put(p, F("BentwoodChair"), fit.CenterCell.x - 3, fit.maxZ - 2);
             Put(p, F("ChevalGlass"), fit.maxX - 2, fit.maxZ - 2);
             // (round 85) the tailor's stands in its town: the high street past its window, the terraces round about
+            tHighStreet = true;                                                                    // (round 135) the tailor's stands on a high street
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);

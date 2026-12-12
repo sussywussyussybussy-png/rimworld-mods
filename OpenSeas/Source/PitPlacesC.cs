@@ -319,6 +319,7 @@ namespace OpenSeas
             Put(p, F("WaxPot"), shop.CenterCell.x - 2, shop.maxZ - 4); Put(p, F("WaxPot"), shop.CenterCell.x + 6, shop.maxZ - 4);
             Put(p, F("EyeTray"), cx - 6, b.minZ + 6);                                                               // one left out in the foyer
             // (round 100) the waxworks stands in its town: the street past its doors, the terraces round about
+            tHighStreet = true;                                                                    // (round 135) the waxworks stands on a high street
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             for (int k = -1; k <= 1; k++) Put(p, F("HorrorsCurtain"), hd + k, h);                                   // the curtain over the horrors' door
@@ -433,6 +434,7 @@ namespace OpenSeas
             }
             // (round 101) the pawnshop stands in its town: its own street and the shops across it kept, and round the rest the
             // back lanes and terraces of the streets behind
+            tHighStreet = true;                                                                    // (round 135) the pawnshop stands on a high street
             T_Around(p, new List<CellRect> { b, Span(Mathf.Max(1, b.minX - 14), Mathf.Max(1, b.minZ - 30), Mathf.Min(p.W - 2, b.maxX + 14), b.minZ - 1) });
             ClearDoors(p);
             for (int x = br.minX + 1; x <= br.maxX - 1; x += 2) Most(p, F("BrokersShelf"), x, br.maxZ - 1, 0.95f);
