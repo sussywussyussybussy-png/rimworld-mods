@@ -547,7 +547,7 @@ namespace OpenSeas
                 try { PartyAtTable(guest, guestCell, free); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a party at one table: " + e, 81235002); }
             }
             // every table taken: they queue, as at the counter
-            if (free.Count == 0 && TableSeats().Count > 0 && queue.Count < QueueMost && Rand.Chance(chance * 0.5f))
+            if (free.Count == 0 && TableSeats().Count > 0 && queue.Count < QueueRoom && Rand.Chance(chance * 0.5f))
             {
                 Pawn joiner = BarMap.Of(Map).PickGuest(this, TableSeats()[0]);
                 if (joiner != null && !queue.Contains(joiner))
