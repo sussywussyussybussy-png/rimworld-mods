@@ -104,6 +104,10 @@ namespace OpenSeas
             new Shift("CoralHead", "CoralHeadOpen", 0.7f, false,
                 "Night on the blazing reef, and the coral is feeding: every polyp open, a little crown of tentacles held out into the current, and the reef glowing in specks of green and blue and gold.",
                 "Morning on the reef: the polyps have drawn in, and the coral is only coral again."),
+            // (round 89) the kelp cathedral at night: the sea otters asleep in the aisles, wrapped in fronds (art_kelpnight.py)
+            new Shift("KelpTrunk", "KelpTrunkOtter", 0.25f, false,
+                "Night in the kelp cathedral: the bars of light have gone, and in the aisles the sea otters are asleep on their backs, each wrapped in a frond so that it won't drift, paws over its eyes.",
+                "Morning in the kelp: the light comes down in bars again, and the otters have unwrapped themselves and gone about their business."),
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

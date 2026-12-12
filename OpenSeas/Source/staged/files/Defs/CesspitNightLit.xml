@@ -550,4 +550,18 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 89: the kelp cathedral at night (art_kelpnight.py): a sea otter asleep, wrapped in a frond -->
+  <ThingDef ParentName="OS_PitBigPlantBase">
+    <defName>OS_PitFeature_KelpTrunkOtter</defName>
+    <label>kelp trunk, an otter asleep in it</label>
+    <description>The stem of a giant kelp as thick as a tree trunk, hung with golden floats, and a sea otter asleep on its back against it, wrapped round twice in a frond so that it won't drift off in the night, its paws over its eyes. It is not drowned. It is not anything but asleep. In the morning it will be gone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KelpTrunkOtter</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <plant>
+      <visualSizeRange>1.55~1.85</visualSizeRange>
+    </plant>
+  </ThingDef>
+
 </Defs>
