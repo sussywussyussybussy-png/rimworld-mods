@@ -15,4 +15,23 @@
     </stages>
   </ThoughtDef>
 
+  <!-- The drowned photographer's studio: home in the tray (round 1533). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HomeInTheTray</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>home in the tray</label>
+        <description>A mole in the drowned studio brought up a picture in a developing tray, and it was home, just now, everything going on as usual without me. I didn't know I missed it that much.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>trouble in the tray</label>
+        <description>A mole in the drowned studio brought up a picture of home in a developing tray, just now, and something was wrong there. Then it went dark. I am a very long way down.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

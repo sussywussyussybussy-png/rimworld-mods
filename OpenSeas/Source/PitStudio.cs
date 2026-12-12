@@ -58,6 +58,12 @@
 //    it goes off by itself, and every colonist awake in its room has OS_PitThought_SatForTheCamera (+2), and a photograph
 //    lies beside it (unless CamKeep are there already). From then on nothing hunts in the studio (PitStudio.PackedUp, in
 //    PitHunt). PitLog.studioPacked. ErrorOnce 81224181.
+//  - HOME IN THE TRAY (round 1533). At night a darkroom mole that comes within FixReach of a diver with no photograph for
+//    it to fix, once a dive each (trayShown, and not a diver it fixed one for that dive), goes along a developing tray
+//    with its nose glowing, and the picture that comes up is home, now (the player home map with the most colonists):
+//    hostiles coming in at the edge of the print, smoke over the roofs, a colonist down or not themselves, if any of
+//    that is so (OS_PitThought_HomeInTheTray stage 1, -3, a negative message); otherwise one colonist at home doing
+//    what they are doing, in that weather, or the empty colony waiting (stage 0, +2). ErrorOnce 81237441.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -127,6 +133,7 @@ namespace OpenSeas
             if (def == null) return;
             Flash(map, mem);
             Darkroom(map, mem);
+            Tray(map, mem);
             Sepia(map, mem);
             if (!mem.groupTaken) Group(map, mem);
             Vintage(map, mem);
@@ -238,6 +245,72 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*a red glow*", 4f);
                 Messages.Message("A darkroom mole came up out of the boards of the drowned studio and went over " + p.LabelShort + "'s pack, the star on the end of its nose glowing deep red, like the safelight over a developing tray, and the photograph in their pack grew warm, and when they took it out it was fixed: deeper, sharper, done, and in a heavy dark frame that had not been there before. A portrait for a wall at home." + (log != null ? " (" + log.portraitsFramed + " framed.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- home in the tray (round 1533)
+        static void Tray(Map map, PitMapMemory mem)
+        {
+            if (!PitBiomes.NightNow()) return;
+            List<Pawn> moles = PitLido.Alive(map, CuttleDef);
+            if (moles.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || mem.trayShown.Contains(id) || mem.photoFixed.Contains(id)) continue;
+                Pawn m = null;
+                for (int i = 0; i < moles.Count; i++) if (moles[i].Position.InHorDistOf(p.Position, FixReach)) { m = moles[i]; break; }
+                if (m == null) continue;
+                bool carrying = false;
+                if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == PhotoDef) { carrying = true; break; }
+                if (carrying) continue;     // that one is for the darkroom proper (round 842)
+                Map home = null;
+                int most = -1;
+                foreach (Map h in Find.Maps)
+                {
+                    if (h == map || !h.IsPlayerHome) continue;
+                    int n = h.mapPawns.FreeColonistsSpawnedCount;
+                    if (n > most) { most = n; home = h; }
+                }
+                if (home == null) return;
+                mem.trayShown.Add(id);
+                try { ShowHome(p, m, map, home); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitStudio.Tray: " + e, 81237441); } catch { } }
+            }
+        }
+
+        static void ShowHome(Pawn p, Pawn mole, Map map, Map home)
+        {
+            int hour = GenLocalDate.HourOfDay(home);
+            string when = hour >= 5 && hour < 12 ? "this morning" : hour >= 12 && hour < 18 ? "this afternoon" : hour >= 18 && hour < 22 ? "this evening" : "tonight";
+            WeatherDef w = home.weatherManager != null ? home.weatherManager.curWeather : null;
+            string weather = w == null || w.defName == "Clear" || string.IsNullOrEmpty(w.label) ? "" : ", in the " + w.label;
+            string scene = null;
+            int hostiles = 0;
+            foreach (Pawn a in home.mapPawns.AllPawnsSpawned) if (!a.Dead && !a.Downed && GenHostility.IsActiveThreatToPlayer(a, false)) hostiles++;
+            if (hostiles > 0) scene = "the roofs, the fields, the gate, all as it should be, and at the edge of the print, coming in, " + (hostiles == 1 ? "a figure that should not be there" : hostiles + " figures that should not be there");
+            if (scene == null && home.listerThings.ThingsOfDef(ThingDefOf.Fire).Count > 0) scene = "the roofs, and over one of them, smoke, going straight up, and somebody running";
+            var at = new List<Pawn>(home.mapPawns.FreeColonistsSpawned);
+            at.Shuffle();
+            if (scene == null)
+                foreach (Pawn c in at) if (c.Downed && !c.InBed()) { scene = c.LabelShort + ", lying on the ground where they fell, and nobody with them yet"; break; }
+            if (scene == null)
+                foreach (Pawn c in at) if (c.InMentalState) { scene = c.LabelShort + ", standing in the middle of the colony with a face on them that is not their face at all"; break; }
+            bool trouble = scene != null;
+            if (!trouble)
+            {
+                if (at.Count == 0) scene = "the colony with nobody in it, the doors shut, everything waiting for you to come home";
+                else
+                {
+                    Pawn c = at[0];
+                    string doing = "standing very still, as if they knew";
+                    try { if (c.jobs != null && c.jobs.curDriver != null) { string rep = c.jobs.curDriver.GetReport(); if (!string.IsNullOrEmpty(rep)) doing = rep.TrimEnd('.').ToLower(); } }
+                    catch { }
+                    scene = c.LabelShort + ", " + doing + ", not knowing anyone was looking";
+                }
+            }
+            PitThoughts.Give(p, "OS_PitThought_HomeInTheTray", trouble ? 1 : 0);
+            MoteMaker.ThrowText(mole.DrawPos, map, "*coming up*", 4f);
+            Messages.Message(p.LabelShort + " went past the developing trays of the drowned studio in the dark, and a darkroom mole came up out of the boards beside them and went along the nearest tray with the star on its nose glowing red, and a picture came up in the water, slowly, the way they do. Not a portrait. Home, " + when + weather + ": " + scene + "." + (trouble ? " Then it went on darkening, the way a print does that is left too long in the tray, until there was nothing to see at all." : " Nobody had fixed it, and it went dark again, the way prints do, but they had seen it."), new LookTargets(p), trouble ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- an old photograph (round 843)
