@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 190 of the perfect cesspit: the dig left at the great skeleton on the fossil bed (PitPlacesH.cs, FossilLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlasterJackets</defName>
+    <label>plaster jackets</label>
+    <description>Bones from the great skeleton, dug round on a pedestal of their own stone and wrapped in sacking dipped in plaster so they would come up whole. They were never lifted. A tag is still tied on one in a careful hand, and where another has cracked the brown bone shows through, ribbed and heavy. Taken apart: what is inside, the sacking, and the stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlasterJackets</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChiselRack</defName>
+    <label>diggers' rack</label>
+    <description>A wooden rack the diggers knocked together by the skull, still hung with their pick and spade, a row of fine chisels and two soft brushes, and a mallet dropped in front of it as if someone meant to be back after dinner. Taken apart: the tools, and the wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChiselRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+</Defs>

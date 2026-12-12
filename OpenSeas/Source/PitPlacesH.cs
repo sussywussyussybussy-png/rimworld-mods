@@ -524,9 +524,11 @@ namespace OpenSeas
                     for (int k = 0; k < 3; k++)
                         p.Line(at + dir * u + side * (sg * 6f), at + dir * (u - 5f - k * 1.5f) + side * (sg * (10f + k)), 1f, delegate(IntVec3 c) { if (!p.Middle(c)) { p.Clear(c); p.Floor(c, p.hi); } });
             // and two great coiled shells
+            List<Vector3> shells = new List<Vector3>();
             for (int k = 0; k < 2; k++)
             {
                 Vector3 sc = PlaceSpot(p, 24, 30f);
+                shells.Add(sc);
                 for (float a = 0f; a < 1080f; a += 4f)
                 {
                     float r = 1.2f * Mathf.Pow(1.00215f, a);
@@ -536,6 +538,29 @@ namespace OpenSeas
             }
             Unshut(p);
             p.Rim(4f);
+            // the dig someone left at the great skeleton: bones dug round and jacketed in plaster along its flanks, never
+            // lifted, and the diggers' rack of picks and chisels by the skull; a jacket or two at each coiled shell too
+            ThingDef jacket = F("PlasterJackets"), rack = F("ChiselRack");
+            int jackets = Rand.RangeInclusive(3, 4);
+            for (int t = 0; t < 40 && jackets > 0; t++)
+            {
+                IntVec3 c = (at + dir * Rand.Range(-18f, 14f) + side * (Rand.Bool ? 1f : -1f) * Rand.Range(12f, 16f)).ToIntVec3();
+                if (!G_Room(p, jacket, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, jacket, c.x, c.z); jackets--;
+            }
+            for (int t = 0; t < 30; t++)
+            {
+                IntVec3 c = (head + side * (Rand.Bool ? 1f : -1f) * Rand.Range(7f, 11f) + dir * Rand.Range(-4f, 6f)).ToIntVec3();
+                if (!G_Room(p, rack, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, rack, c.x, c.z); break;
+            }
+            foreach (Vector3 sc in shells)
+                for (int t = 0; t < 20; t++)
+                {
+                    IntVec3 c = (sc + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(10f, 13f)).ToIntVec3();
+                    if (!G_Room(p, jacket, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, jacket, c.x, c.z); break;
+                }
         }
 
         // ---------------------------------------------------------------- the fallen stars
