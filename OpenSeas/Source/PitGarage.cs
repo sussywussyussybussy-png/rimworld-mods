@@ -59,6 +59,11 @@
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.jobsDone at the finale. Saved lists keep them by
 //    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - A loose wheel (round 1537). A spanner kea does not only tighten. One that comes within TightenReach of a hunting
+//    tow-truck leopard, once a dive each kea (loosenedBy), gets at it like a wheel nut and gives it a few turns the
+//    wrong way: OS_PitLooseWheel on the leopard for a while (Moving much less: it drags on one side and turns slowly),
+//    and while the wheel is loose it cannot tow anyone (TowAway: it takes hold, goes round in a slow circle and lets
+//    go, and has its TowCool all the same). ErrorOnce 81237461.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -76,6 +81,7 @@ namespace OpenSeas
         public const int SkidStun = 240, SkidCool = 1500;
         public const string SpannerDef = "Fish_Pit_SpannerCrab", TightDef = "OS_PitTightened";
         public const float TightenReach = 1.9f;
+        public const string LooseDef = "OS_PitLooseWheel";
         public const string TubeDef = "Fish_Pit_InnerTubeJelly", AfloatDef = "OS_PitAfloat";
         public const float FloatReach = 1.9f;
         public const string TowDef = "Fish_Pit_TowTruckShark";
@@ -134,6 +140,7 @@ namespace OpenSeas
             if (fin != null && !fin.garageClosed && Known(fin) >= Ordinary) { LastJob(map, fin); return; }
             OilTrail(map, mem);
             Tighten(map, mem);
+            Loosen(map, mem);
             if (!mem.floatedUp) FloatUp(map, mem);
             TowAway(map, mem);
             if (!mem.charabancSeen) Outing(map, mem);
@@ -343,6 +350,7 @@ namespace OpenSeas
             List<Pawn> trucks = PitLido.Alive(map, TowDef);
             if (trucks.Count == 0) return;
             HediffDef tight = DefDatabase<HediffDef>.GetNamedSilentFail(TightDef);
+            HediffDef loose = DefDatabase<HediffDef>.GetNamedSilentFail(LooseDef);
             int now = Find.TickManager.TicksGame;
             for (int t = 0; t < trucks.Count; t++)
             {
@@ -354,6 +362,12 @@ namespace OpenSeas
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.Downed && !p.Dead && p.Position.InHorDistOf(s.Position, HookReach)) { d = p; break; }
                 if (d == null) continue;
                 mem.towedAt[s.thingIDNumber] = now;
+                if (loose != null && s.health != null && s.health.hediffSet.HasHediff(loose))
+                {
+                    MoteMaker.ThrowText(s.DrawPos, map, "*wobble, wobble*", 4f);
+                    Messages.Message("The tow-truck leopard took " + d.LabelShort + " by their kit where they lay on the concrete of the drowned motor garage and tried to drag them off, and could not: a spanner kea had been at it, and with a wheel loose it only went round in a slow circle on the spot, dragging on one side, and let go again.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
                 if (tight != null && d.health != null && d.health.hediffSet.HasHediff(tight))
                 {
                     MoteMaker.ThrowText(s.DrawPos, map, "*nothing to grab*", 4f);
@@ -416,6 +430,32 @@ namespace OpenSeas
                 MoteMaker.ThrowText(j.DrawPos, map, "*whoomp*", 4f);
                 Messages.Message("An inner-tube moose came across the forecourt of the drowned motor garage to " + p.LabelShort + ", where they lay on the concrete, lowered itself, and slipped its broad hollow-haired back under their arms like a rubber ring at the baths, and floated them up." + (up ? " " + p.LabelShort + " is back on their feet, held up by it. It will not hold them for long: get them to the rope." : " It could not lift them all the way, but it is taking the weight. It will not hold them for long."), new LookTargets(p), up ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
                 return;
+            }
+        }
+
+        // ---------------------------------------------------------------- a loose wheel (round 1537)
+        static void Loosen(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(LooseDef);
+            if (hd == null) return;
+            List<Pawn> trucks = PitLido.Alive(map, TowDef);
+            if (trucks.Count == 0) return;
+            foreach (Pawn k in PitLido.Alive(map, SpannerDef))
+            {
+                if (Hunting(k) || k.Downed || mem.loosenedBy.Contains(k.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < trucks.Count; i++)
+                {
+                    Pawn t = trucks[i];
+                    if (t == k || !Hunting(t) || t.Downed || t.health == null || t.health.hediffSet.HasHediff(hd)) continue;
+                    if (t.Position.InHorDistOf(k.Position, TightenReach)) { s = t; break; }
+                }
+                if (s == null) continue;
+                mem.loosenedBy.Add(k.thingIDNumber);
+                try { s.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.Loosen: " + e, 81237461); } catch { } }
+                MoteMaker.ThrowText(s.DrawPos, map, "*a nut comes loose*", 4f);
+                Messages.Message("A spanner kea in the drowned motor garage got in under the tow-truck leopard as it went by, the way a mechanic gets in under a lorry on the ramp, and gave something a few turns the wrong way with its beak, squeak, squeak, squeak, and hopped off. The leopard is dragging on one side now and turning slowly, like a tow truck with a wheel loose, and it will not be towing anybody until it has worked the nut tight again.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
