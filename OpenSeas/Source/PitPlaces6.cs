@@ -141,6 +141,9 @@ namespace OpenSeas
                 Gap(p, new IntVec3(mx, 0, top), true, 3);
                 var passages = new List<int>();
                 for (int z = top + 9; z <= back - 7; z += 16) passages.Add(z);
+                // (round 201) the top floor's corridor: where the rooms above the last passage ran on more than a room deep
+                // either side, they were one dead block; another passage under the back wall gives them their doors
+                if (passages.Count > 0 && back - 7 - passages[passages.Count - 1] >= 10) passages.Add(back - 7);
                 foreach (int sx in new[] { mx, hotel.minX + 6, hotel.maxX - 6 })
                     for (int z = top + 1; z <= (passages.Count > 0 ? passages[passages.Count - 1] + 1 : back - 2); z++) for (int k = -1; k <= 1; k++) { p.Clear(new IntVec3(sx + k, 0, z)); p.Floor(new IntVec3(sx + k, 0, z), carpet); }
                 foreach (int z in passages)
@@ -176,6 +179,22 @@ namespace OpenSeas
                             }
                             GenSpawn.Spawn(n % 7 == 0 ? dnd : door, c, p.map);
                             if (n % 9 == 4) Put(p, tray, x, z + (side < 0 ? -1 : 1));
+                        }
+                    }
+                // (round 201) the rooms down the outer side of the two side corridors get their numbered doors too
+                if (passages.Count > 0)
+                    foreach (int sx in new[] { hotel.minX + 6, hotel.maxX - 6 })
+                    {
+                        int ox = sx < mx ? sx - 2 : sx + 2;
+                        for (int z = top + 4; z <= passages[passages.Count - 1] - 3; z += 4)
+                        {
+                            bool byPassage = false;
+                            foreach (int pz in passages) if (Mathf.Abs(z - pz) <= 2) byPassage = true;
+                            IntVec3 c = new IntVec3(ox, 0, z);
+                            if (byPassage || !c.InBounds(p.map)) continue;
+                            p.Clear(c);
+                            n++;
+                            GenSpawn.Spawn(n % 7 == 0 ? dnd : door, c, p.map);
                         }
                     }
                 // a linen room at the end of the middle passage either side, with the service stairs
