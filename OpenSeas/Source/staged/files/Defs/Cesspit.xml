@@ -28584,6 +28584,10 @@
     <thingCategories Inherit="False">
       <li>ItemsMisc</li>
     </thingCategories>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitPearledPearlfish" />     <!-- round 1675: it sleeps along with whoever sleeps in its room (PitPearledPearlfishSleep.cs) -->
+    </comps>
   </ThingDef>
 
 
