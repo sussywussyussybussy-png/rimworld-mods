@@ -358,6 +358,8 @@ namespace OpenSeas
             { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "RopeCoils",      new[] { Y("Cloth", 10, 18), Y("Steel", 3, 6), Y("WoodLog", 1, 1) } },
+            { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
+            { "HuntersBlind",   new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

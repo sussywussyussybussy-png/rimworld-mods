@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 193 of the perfect cesspit: the people who tried to catch what uses the leviathan's road (PitPlacesH.cs, LeviathanLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChainedHook</defName>
+    <label>great hook</label>
+    <description>An iron hook as long as a person lying at the foot of the trench wall, its chain run in slack loops to a ring-bolt driven into the stone. It was baited once for whatever uses the road. The bait is gone, the barb is bent outward, and the links nearest the hook are stretched long. Taken apart: a great deal of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChainedHook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HuntersBlind</defName>
+    <label>hunters' blind</label>
+    <description>A low curved screen of great ribs stood upright in the floor and lashed over with stretched hide, built out of sight of the road. A long whaling spear leans on it and a horn hangs from one rib, to call the others when it came. Nobody has sat behind it for a long time. Taken apart: the hide, the lashings, and the spear.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HuntersBlind</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+</Defs>

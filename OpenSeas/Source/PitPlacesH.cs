@@ -748,6 +748,7 @@ namespace OpenSeas
                 }
             }
             ThingDef vert = F("Vertebra"), rib = F("Rib"), scale = F("ShedScale");
+            List<Vector3> skulls = new List<Vector3>();
             // the bones of what it has eaten, either side of the road: backbones, ribs, skulls
             for (int k = 0; k < 10; k++)
             {
@@ -767,6 +768,7 @@ namespace OpenSeas
                 }
                 Vector3 skull = c0 + bd * (len + 3f);
                 p.Ring(skull, 2.6f, 1, 2f, delegate(IntVec3 c) { p.Rock(c); });
+                skulls.Add(skull);
             }
             for (int k = 0; k < 16; k++)
             {
@@ -776,6 +778,28 @@ namespace OpenSeas
             }
             Unshut(p);
             p.Rim(4f);
+            G_Tidy(p, 12);
+            // a skull whose one way in a rib has fallen across is shut: filled, a skull of solid stone
+            foreach (Vector3 sk in skulls)
+            {
+                IntVec3 sc = sk.ToIntVec3();
+                if (p.In(sc) && !p.Solid(sc) && !G_Joined(p, sc, 40)) p.Disc(sk, 2.7f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Rock(c); });
+            }
+            // the people who tried to catch it: great hooks on chains bolted to the stone at the foot of the trench walls,
+            // the bait long gone, and the blinds of rib and hide they waited behind out in the fields either side
+            ThingDef hook = F("ChainedHook"), blind = F("HuntersBlind");
+            int hooks = Rand.RangeInclusive(2, 3), blinds = Rand.RangeInclusive(3, 4);
+            for (int t = 0; t < 80 && (hooks > 0 || blinds > 0); t++)
+            {
+                bool isHook = hooks > 0 && (blinds == 0 || t % 2 == 0);
+                float tt = Rand.Range(-110f, 110f), mid = Mathf.Sin(tt * 0.018f + ph) * 16f - Mathf.Sin(ph) * 16f, sg = Rand.Bool ? 1f : -1f;
+                Vector3 at = p.MidV + dir * tt + side * (mid + sg * (isHook ? Rand.Range(8.5f, 9.5f) : Rand.Range(21f, 28f)));
+                IntVec3 c = at.ToIntVec3();
+                ThingDef d = isHook ? hook : blind;
+                if (c.InHorDistOf(p.mid, p.keep + 8f) || !G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, d, c.x, c.z);
+                if (isHook) hooks--; else blinds--;
+            }
         }
 
         // ---------------------------------------------------------------- the hollow moon
