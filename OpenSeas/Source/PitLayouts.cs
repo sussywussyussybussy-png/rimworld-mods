@@ -866,7 +866,7 @@ namespace OpenSeas
                 case "Wishes": WishingFloor(p); return true;   // the old one; WishesLayout (PitPlaces14.cs) is found first
                 case "Aquarium": Tanks(p, 9, 6, 5, false); return true;
                 case "Lost": Maze(p, 5, true, 0.06f); return true;
-                case "Bath": Bathhouse(p); return true;
+                case "Bath": Bathhouse(p); return true;   // the old one; BathLayout (PitPlaces15.cs) is found first
                 case "Stage": Theatre(p); return true;
                 case "Clock": Wheel(p, 12, 7, true); return true;
                 case "Stars": Observatory(p); return true;
@@ -1647,6 +1647,9 @@ namespace OpenSeas
                         IntVec3 c = new IntVec3(x, 0, z);
                         if (Free(p, c)) GenSpawn.Spawn(seats, c, p.map);
                     }
+                // boxes of popcorn and sweets dropped between the rows
+                for (int k = 0; k < 14; k++) PitLoot.Items(p, "@snack", 1, 3, new IntVec3(Rand.Range(hall.minX + 3, hall.maxX - 2), 0, hall.maxZ - 7 - 2 * Rand.Range(0, Mathf.Max(1, (hall.maxZ - hall.minZ - 14) / 2))));
+                PitLoot.Items(p, "@snack", 4, 8, new IntVec3(cx - 4, 0, hall.minZ + 2)); PitLoot.Items(p, "@snack", 4, 8, new IntVec3(cx - 6, 0, hall.minZ + 2));   // the sweet stall by the doors
             }
 
             // the corridors, and the screening rooms at the edges
@@ -2016,7 +2019,12 @@ namespace OpenSeas
             for (int z = bldg.minZ + 3; z < bldg.maxZ - 2; z += 3)
                 for (int x = split + 3; x < bldg.maxX - 2; x++)
                 {
-                    if ((x - split) % 13 == 0) { if (Chance(0.3f)) p.Slot(new IntVec3(x, 0, z + 1)); continue; }   // the aisles across
+                    if ((x - split) % 13 == 0)                                                                  // the aisles across
+                    {
+                        if (Chance(0.3f)) p.Slot(new IntVec3(x, 0, z + 1));
+                        else if (Chance(0.45f)) PitLoot.Items(p, "@alcohol", 1, 4, new IntVec3(x, 0, z + 1));      // bottles and jars left out
+                        continue;
+                    }
                     Put(p, rack, x, z);
                 }
             for (int k = 0; k < 3; k++) Put(p, dray, Rand.Range(b.minX + 6, b.maxX - 6), Rand.Range(b.minZ + 3, bldg.minZ - 3));

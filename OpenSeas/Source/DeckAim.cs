@@ -120,6 +120,7 @@ namespace OpenSeas
         static void Land_Tick()
         {
             int now = Find.TickManager.TicksGame;
+            DeckBands.Tick(now);
             if (spotDef != null && (kept.Count > 0 || cursorSpot != null || now % 600 == 0)) { try { SpotsTick(now); } catch (Exception e) { Log.ErrorOnce("[Open Seas] aimed spots: " + e.Message, 81223128); } }
             if (aimed.Count == 0) return;
             if (now % 5 != 0) return;

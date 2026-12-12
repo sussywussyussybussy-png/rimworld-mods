@@ -1,0 +1,120 @@
+// WHAT THE PLACES GIVE (the user, 12 Dec: "EVERY LAYER should serve something besides just fish ... the garage should
+// have cars that can be deconstructed for components"). A cesspit feature taken apart (deconstructed) gives what it is
+// made of or what is in it: a car its steel and components, an oil drum its fuel, a churn its milk, a cask its drink.
+// The yields are given here by the feature's short name and added to those defs when the game starts
+// (CompProperties_PitSalvage); "@alcohol", "@cheese" and "@snack" stand for whatever drinks, cheeses and snacks the
+// loaded mods have (PitLoot). Selected, a feature says what it would give. Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using System.Text;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace OpenSeas
+{
+    public class PitYield
+    {
+        public string what; public int min, max;
+        public PitYield(string what, int min, int max) { this.what = what; this.min = min; this.max = max; }
+    }
+
+    public class CompProperties_PitSalvage : CompProperties
+    {
+        public List<PitYield> yields = new List<PitYield>();
+        public CompProperties_PitSalvage() { compClass = typeof(CompPitSalvage); }
+    }
+
+    public class CompPitSalvage : ThingComp
+    {
+        CompProperties_PitSalvage Props { get { return (CompProperties_PitSalvage)props; } }
+
+        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        {
+            base.PostDestroy(mode, previousMap);
+            if (mode != DestroyMode.Deconstruct || previousMap == null) return;
+            try
+            {
+                IntVec3 at = parent.Position;
+                foreach (PitYield y in Props.yields)
+                {
+                    ThingDef d = PitLoot.Resolve(y.what);
+                    int n = Rand.RangeInclusive(y.min, y.max);
+                    if (d == null || n <= 0) continue;
+                    while (n > 0)
+                    {
+                        Thing t = ThingMaker.MakeThing(d, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null);
+                        t.stackCount = Mathf.Min(n, d.stackLimit);
+                        n -= t.stackCount;
+                        GenPlace.TryPlaceThing(t, at, previousMap, ThingPlaceMode.Near);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] salvage from a cesspit feature: " + e.Message, 0x5A17A6E); }
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            StringBuilder s = new StringBuilder();
+            foreach (PitYield y in Props.yields)
+            {
+                string l = PitLoot.Label(y.what);
+                if (l == null) continue;
+                if (s.Length > 0) s.Append(", ");
+                s.Append(l);
+            }
+            return s.Length == 0 ? null : "Taken apart, gives: " + s;
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class PitSalvage
+    {
+        // short feature name -> what it gives
+        static readonly Dictionary<string, PitYield[]> Table = new Dictionary<string, PitYield[]>
+        {
+            // the motor garage, and every car, cab, van and float on the streets
+            { "MotorCar",       new[] { Y("ComponentIndustrial", 1, 3), Y("Steel", 15, 30) } },
+            { "CarOnRamp",      new[] { Y("ComponentIndustrial", 2, 3), Y("Steel", 20, 35) } },
+            { "Taxicab",        new[] { Y("ComponentIndustrial", 1, 2), Y("Steel", 15, 25) } },
+            { "TaxicabLit",     new[] { Y("ComponentIndustrial", 1, 2), Y("Steel", 15, 25) } },
+            { "Ambulance",      new[] { Y("ComponentIndustrial", 2, 3), Y("Steel", 20, 30), Y("MedicineIndustrial", 0, 2) } },
+            { "MilkFloat",      new[] { Y("ComponentIndustrial", 1, 2), Y("Steel", 10, 20), Y("Milk", 4, 10) } },
+            { "OilDrum",        new[] { Y("Chemfuel", 10, 25) } },
+            { "MechanicsBench", new[] { Y("ComponentIndustrial", 0, 1), Y("Steel", 5, 10) } },
+            { "TyreStack",      new[] { Y("Steel", 2, 5) } },
+            // the dairy
+            { "MilkChurn",      new[] { Y("Milk", 8, 16) } },
+            { "ButterChurn",    new[] { Y("Milk", 3, 6) } },
+            { "Separator",      new[] { Y("Milk", 2, 5), Y("Steel", 3, 6) } },
+            { "CheeseShelf",    new[] { Y("@cheese", 4, 10) } },
+            { "SlateShelf",     new[] { Y("Milk", 4, 8) } },
+            { "MilkStand",      new[] { Y("Milk", 6, 12) } },
+            // the brewery
+            { "CaskRack",       new[] { Y("@alcohol", 2, 5), Y("WoodLog", 2, 4) } },
+            { "Copper",         new[] { Y("Steel", 10, 20) } },
+            { "MashTun",        new[] { Y("WoodLog", 6, 12) } },
+            { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
+            // the cinema
+            { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+        };
+
+        static PitYield Y(string what, int min, int max) { return new PitYield(what, min, max); }
+
+        static PitSalvage()
+        {
+            int n = 0;
+            foreach (KeyValuePair<string, PitYield[]> kv in Table)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_" + kv.Key);
+                if (d == null) continue;
+                if (d.comps == null) d.comps = new List<CompProperties>();
+                CompProperties_PitSalvage cp = new CompProperties_PitSalvage();
+                cp.yields.AddRange(kv.Value);
+                d.comps.Add(cp);
+                n++;
+            }
+            Log.Message("[Open Seas] the cesspit's places give what they hold: " + n + " kinds of feature can be taken apart for something.");
+        }
+    }
+}

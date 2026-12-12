@@ -57,6 +57,9 @@ namespace OpenSeas
             for (int x = mx + 14; x <= N.maxX - 2; x += 2) Put(p, F("CheeseShelf"), x, N.maxZ - 1);
             for (int z = N.minZ + 3; z <= N.maxZ - 4; z += 2) Put(p, F("CheeseShelf"), N.maxX - 1, z);
             Put(p, F(PitDairy.PressDef), mx + 17, mz + 24);
+            // what the dairy still holds: milk in the churns' pails on the dairy floor, cheeses on the cheese-room floor
+            for (int k = 0; k < 7; k++) PitLoot.Items(p, "Milk", 6, 14, new IntVec3(Rand.Range(mx - 7, mx + 10), 0, Rand.Range(N.minZ + 2, N.maxZ - 2)));
+            for (int k = 0; k < 5; k++) PitLoot.Items(p, "@cheese", 2, 6, new IntVec3(Rand.Range(mx + 14, N.maxX - 2), 0, Rand.Range(N.minZ + 2, N.maxZ - 3)));
 
             // east: the byre
             CellRect B = Span(mx + 24, mz - 18, mx + 42, mz + 32);

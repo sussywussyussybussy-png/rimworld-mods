@@ -44,6 +44,19 @@ namespace OpenSeas
             try { return (bool)banded.Invoke(null, new object[] { map }); } catch { return false; }
         }
 
+        // The surface band (a deck's floor) and how many bands there are; -1 when not known.
+        public static int Surface(Map map)
+        {
+            if (!IsBanded(map) || surfaceBand == null) return -1;
+            try { return (int)surfaceBand.Invoke(null, new object[] { map }); } catch { return -1; }
+        }
+
+        public static int Count(Map map)
+        {
+            if (!IsBanded(map) || bandCount == null) return -1;
+            try { return (int)bandCount.Invoke(null, new object[] { map }); } catch { return -1; }
+        }
+
         public static int BandOf(Map map, IntVec3 c)
         {
             if (!IsBanded(map) || bandOf == null) return 0;

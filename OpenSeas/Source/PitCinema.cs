@@ -116,6 +116,34 @@ namespace OpenSeas
         public static string Title(int i) { string s = Films[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Plot(int i) { string s = Films[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The reel millipede the reel order needs is on the layer every dive (the user, 12 Dec: "there's still no reel
+        // millipede on the cinema layer"): if none is alive at the first look, two come out from under the seats.
+        static readonly HashSet<int> reelEnsured = new HashSet<int>();
+        static void EnsureReel(Map map, List<Thing> seats)
+        {
+            if (reelEnsured.Contains(map.uniqueID)) return;
+            reelEnsured.Add(map.uniqueID);
+            try
+            {
+                if (PitLido.Alive(map, ReelDef).Count > 0) return;
+                ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(ReelDef);
+                FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+                if (info == null || info.kind == null) return;
+                for (int n = 0, tries = 0; n < 2 && tries < 60; tries++)
+                {
+                    IntVec3 c = seats.RandomElement().Position + GenRadial.RadialPattern[Rand.Range(1, GenRadial.NumCellsInRadius(4f))];
+                    if (!c.InBounds(map) || !c.Standable(map) || c.GetFirstPawn(map) != null) continue;
+                    Pawn r = PawnGenerator.GeneratePawn(info.kind, null);
+                    if (r == null) return;
+                    int grade = FishGrade.RollGrade();
+                    FishGrade.Give(r, grade, FishGrade.RollLook(grade));
+                    GenSpawn.Spawn(r, c, map, Rot4.Random);
+                    n++;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cinema's reel millipede: " + e.Message, 0x5EE1A11); }
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -126,6 +154,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> seats = map.listerThings.ThingsOfDef(def);
             if (seats.Count == 0) return;
+            EnsureReel(map, seats);
             PitLog fin = PitLog.Get;
             if (fin != null && !fin.theEnd && fin.filmsSeen.Count >= Films.Length) { Finale(map, fin); return; }
             Usherettes(map, mem);

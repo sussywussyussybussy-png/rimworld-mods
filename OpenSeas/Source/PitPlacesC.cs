@@ -575,7 +575,11 @@ namespace OpenSeas
             Put(p, F("TyreStack"), office.minX + 1, office.minZ + 2); Put(p, F("OilDrum"), office.minX + 1, office.minZ + 4);
             PadRect(p, Span(mx + G(31), mz + G(59), mx + G(32), mz + G(73)), p.lo);                                            // the inspection pit
             PutBig(p, F("CarOnRamp"), new IntVec3(mx + G(48), 0, mz + G(66)));
-            PutBig(p, F("MotorCar"), new IntVec3(mx + G(57), 0, mz + G(66)));
+            if (!PitLoot.Wreck(p, new IntVec3(mx + G(57), 0, mz + G(66)), Rot4.North)) PutBig(p, F("MotorCar"), new IntVec3(mx + G(57), 0, mz + G(66)));
+            // the stores: oil in cans, spare parts in boxes on the floor of the office
+            PitLoot.Items(p, "Chemfuel", 15, 35, new IntVec3(office.minX + 2, 0, office.minZ + 6));
+            PitLoot.Items(p, "ComponentIndustrial", 1, 3, new IntVec3(office.minX + 3, 0, office.minZ + 2));
+            PitLoot.Items(p, "Steel", 20, 40, new IntVec3(ws.maxX - 3, 0, ws.maxZ - 3));
             for (int x = mx + G(26); x <= mx + G(46); x += 2) Most(p, F("MechanicsBench"), x, ws.maxZ - 1, 0.9f);
             for (int z = mz + G(79); z <= ws.maxZ - 3; z += 3) Most(p, F("MechanicsBench"), ws.maxX - 1, z, 0.9f);
             for (int z = mz + G(68); z <= ws.maxZ - 2; z += 3) Most(p, F("OilDrum"), office.maxX + 1, z, 0.8f);
@@ -591,7 +595,13 @@ namespace OpenSeas
             }
             p.doors.Add(new IntVec3(mx + G(82), 0, yard.minZ)); p.doors.Add(new IntVec3(yard.minX, 0, mz + G(76)));
             for (int z = mz + G(45); z <= mz + G(75); z += 14)
-                for (int x = mx + G(69); x <= mx + G(95); x += 5) if (Chance(0.85f)) PutBig(p, F("MotorCar"), new IntVec3(x, 0, z));
+                for (int x = mx + G(69); x <= mx + G(95); x += 5)
+                    if (Chance(0.85f))
+                    {
+                        // half of them real wrecks (Vanilla Vehicles Expanded's: restored, a working vehicle; or taken apart)
+                        IntVec3 c = new IntVec3(x, 0, z);
+                        if (!(Chance(0.5f) && PitLoot.Wreck(p, c, Rot4.North))) PutBig(p, F("MotorCar"), c);
+                    }
             for (int z = yard.minZ + 3; z <= yard.maxZ - 2; z += 2) Most(p, F("TyreStack"), yard.maxX - 1, z, 0.85f);
             for (int x = yard.minX + 3; x <= yard.minX + 9; x += 2) Most(p, F("OilDrum"), x, yard.maxZ - 1, 0.85f);
             ClearDoors(p);
