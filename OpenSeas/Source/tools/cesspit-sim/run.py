@@ -31,7 +31,7 @@ def consts():
             seg = t[m.end():]
             for line in seg.split('\n'):
                 s = line.strip()
-                if re.match(r'(public |internal )?const ', s) and s.endswith(';'):
+                if re.match(r'(public |internal )?const (string|int|float|bool|double|long) ', s) and s.endswith(';'):
                     names = re.findall(r'(\w+)\s*=', s)
                     if any(re.search(r'\b' + n + r'\s*=', b) for n in names for b in body): continue      # a nested class's const of the same name
                     body.append(s if s.startswith(('public', 'internal')) else 'public ' + s)

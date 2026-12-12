@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassPane</defName>
+    <label>greenhouse pane</label>
+    <description>A pane of the drowned greenhouse, still in its white glazing bars, gone green right through with years of water. Something has written a word in the green on the inside with one finger, and the word has grown over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassPane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeanCanes</defName>
+    <label>bean canes</label>
+    <description>A wigwam of bean canes tied at the top with garden string, and the runner beans have gone on climbing past the top of it into the water, flowering scarlet, with pods hanging that nobody will ever pick.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeanCanes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TomatoVines</defName>
+    <label>tomato vines</label>
+    <description>Tomato plants tied to their canes, grown higher than a diver, heavy with fruit, most of it green and some of it red. They smell, when you brush them, exactly as tomato plants smell in a greenhouse in August.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TomatoVines</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaterButt</defName>
+    <label>water butt</label>
+    <description>A wooden water butt with iron hoops, full to the brim with water that is, somehow, rainwater, soft and cold, with a dented tin dipper floating in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaterButt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wheelbarrow</defName>
+    <label>wheelbarrow</label>
+    <description>A wooden wheelbarrow, half full of good dark soil, with a garden fork laid across it. It was left by the shed to be finished after lunch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wheelbarrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BackdropBalustrade</defName>
+    <label>painted backdrop</label>
+    <description>A painted backdrop on its roller: a stone balustrade and a pale sky, the full moon over it painted a little too large. The canvas has gone soft and wavy with the water and the balustrade seems to sway.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BackdropBalustrade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.4,5.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <size>(5,1)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BackdropGarden</defName>
+    <label>painted backdrop</label>
+    <description>A painted backdrop on its roller: a garden path between clipped trees, roses at its edges, going off to a gate that is not there. Every family in the town once stood in front of it, very still.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BackdropGarden</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.4,5.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <size>(5,1)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BackdropSea</defName>
+    <label>painted backdrop</label>
+    <description>A painted backdrop on its roller: a calm sea and one small sailing boat going away, and a sun low over it. It is the only sea down here that is not the real one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BackdropSea</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.4,5.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <size>(5,1)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VelvetChair</defName>
+    <label>velvet chair</label>
+    <description>A carved gilt chair upholstered in red velvet, its nap worn pale where hundreds of people sat very still for a count of ten. Every camera in the studio is turned on it. It is empty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VelvetChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PhotoFrames</defName>
+    <label>framed photographs</label>
+    <description>Photographs in oval frames and square ones, of people nobody knows, in their best clothes, looking out. A wedding, a baby, a man with a bicycle, a girl with a ribbon. None of them is smiling, and all of them are looking at you.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PhotoFrames</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlashStand</defName>
+    <label>flash stand</label>
+    <description>A tripod holding up a tray of magnesium powder on a rod, the tray black with old flashes. Now and then, somewhere, there is a flash, and a smell of something burnt, and nothing in the tray has changed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlashStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DevelopingTrays</defName>
+    <label>developing trays</label>
+    <description>Three white enamel trays on a bench under the red safelight, a print floating face up in each. The faces are still coming up out of the paper, very slowly, as they have been for years.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DevelopingTrays</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(200,40,30,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RetouchingDesk</defName>
+    <label>retouching desk</label>
+    <description>A sloping glass desk lit from underneath, a glass negative on it and a fine brush beside, a magnifier on a brass stalk. Somebody was taking the lines out of an old woman's face, very gently, one at a time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RetouchingDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(240,236,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RinkRail</defName>
+    <label>rink rail</label>
+    <description>The low rail round the rink, its top worn smooth and pale by hands, the hands of people going round and round holding on, and letting go, and catching hold again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RinkRail</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HangingMirrorball</defName>
+    <label>mirrorball</label>
+    <description>A mirrorball hanging dark from the roof, every little square of mirror gone dull. Now and then one of them catches something, a light that is not there, and throws it round the rink once.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HangingMirrorball</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkateRack</defName>
+    <label>skate rack</label>
+    <description>Wooden pigeonholes behind the skate-hire counter, a pair of old roller skates in each, laces trailing, a number chalked on the side. The wheels of one pair are still turning, slowly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkateRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RinkOrgan</defName>
+    <label>rink organ</label>
+    <description>A band organ against the rink wall, red and gold, its pipes full of sea and its little carved drummers holding their sticks up, waiting for the next waltz. Sometimes it gets as far as the first bar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RinkOrgan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ApothecaryDrawers</defName>
+    <label>apothecary drawers</label>
+    <description>Little wooden drawers to the ceiling, hundreds of them, each with a porcelain label in faded gold: Rad. Rhei, Pulv. Ipecac, Flor. Sulph, and one that only says FOR SORROW. That one is locked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ApothecaryDrawers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CarboyRed</defName>
+    <label>red carboy</label>
+    <description>A great glass carboy of red water in the window, on its turned stand, still throwing its red light across the dark boards of the floor, as it did across the wet street outside, to say: here is the chemist's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CarboyRed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(220,50,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CarboyGreen</defName>
+    <label>green carboy</label>
+    <description>A great glass carboy of green water in the window, on its turned stand, still throwing its green light across the dark boards of the floor. It has not lost any of its colour. Nothing knows what is in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CarboyGreen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(50,200,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CarboyBlue</defName>
+    <label>blue carboy</label>
+    <description>A great glass carboy of blue water in the window, on its turned stand, its blue light lying on the floor like a pool you could step into. People used to walk a long way at night just to see it lit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CarboyBlue</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(60,110,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeighingMachine</defName>
+    <label>weighing machine</label>
+    <description>A brass weighing machine you stand on, a great round dial, and in gold letters YOUR WEIGHT AND YOUR FORTUNE, ONE PENNY. Stand on it and the needle moves, a little, as if you weighed almost nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeighingMachine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JarShelf</defName>
+    <label>shelf of jars</label>
+    <description>Rows of stoppered jars on dark shelves, things in them nobody can name: dried roots, little seeds, a powder the colour of rust, something curled up asleep. The labels have all come off and lie in the bottoms of the jars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JarShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RetortBench</defName>
+    <label>retort bench</label>
+    <description>A bench of glass retorts and flasks on their stands in the back room, tubes running from one to the next, and a spirit lamp still burning blue under one of them. Whatever it is making is nearly done.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RetortBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClothBolts</defName>
+    <label>bolts of cloth</label>
+    <description>Bolts of cloth on deep shelves to the ceiling, serge and tweed and worsted and barathea, every colour gone grey with the water, each with a little card pinned to it: the name, the weight, the price a yard.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClothBolts</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HalfSuitDummy</defName>
+    <label>dummy in a half-finished suit</label>
+    <description>A tailor's dummy standing in a suit that was never finished, one sleeve only pinned on, the tacking still in in white thread. It is cut for somebody broad in the shoulder who stooped a little. They never came for the second fitting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HalfSuitDummy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TapeMeasures</defName>
+    <label>tape measures</label>
+    <description>Tape measures hanging from a row of brass hooks, yellow and white, one of them fallen to the floor in a coil. They sway in the water as if somebody had just taken one down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TapeMeasures</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SewingMachine</defName>
+    <label>sewing machine</label>
+    <description>A black and gold sewing machine on its iron treadle table, a waistcoat half through it under the foot. Now and then it runs for a moment, a few stitches, and stops.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SewingMachine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FittingCurtain</defName>
+    <label>fitting-room curtain</label>
+    <description>The fitting-room curtain, heavy green velvet on brass rings, drawn halfway across. Behind it you can see the edge of a mirror, and in the mirror the edge of somebody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FittingCurtain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThreeWayMirror</defName>
+    <label>three-way mirror</label>
+    <description>Three tall gilt-framed mirrors hinged together and angled in, in the fitting room at the back. Stand in the middle and you see yourself from the front and both sides at once, as nobody ever does.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThreeWayMirror</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BentwoodChair</defName>
+    <label>bentwood chair</label>
+    <description>A customer's chair of steamed beech, its cane seat sagging in the middle, set where people waited to be seen to. It has been waiting so long itself that it creaks when nobody sits down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BentwoodChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RinkTable</defName>
+    <label>rink-side table</label>
+    <description>A little round tin table by the snack bar, two mugs of cocoa gone cold on it and a skate key between them. Whoever they were, they meant to come back after one more go round.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RinkTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenTools</defName>
+    <label>garden tools</label>
+    <description>Spades and forks, a rake and a hoe, each hung on its own nail along a board, their handles worn dark where the hands went. The spade is still clean. Nobody has dug anything since it was put away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenTools</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChevalGlass</defName>
+    <label>cheval glass</label>
+    <description>A tall swing mirror on a mahogany stand, tipped a little back, for seeing yourself whole before you went in to be looked at. It shows the room just as it is, which is worse.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChevalGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CostumeRail</defName>
+    <label>costume rail</label>
+    <description>A rail of things to be photographed in: a sailor suit, a christening gown, a soldier's tunic with gold frogging, a fur tippet. Somebody's whole life could be dressed from it, one picture at a time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CostumeRail</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+</Defs>

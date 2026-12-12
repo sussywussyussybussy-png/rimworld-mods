@@ -436,6 +436,7 @@ namespace OpenSeas
             if (!mem.sunflowersUp)
             {
                 mem.sunflowersUp = true;
+                if (map.listerThings.ThingsOfDef(sd).Count > 0) return;      // already up in their bed (PitLayouts.GreenhouseLayout)
                 int placed = 0;
                 for (int tries = 0; tries < 600 && placed < Sunflowers; tries++)
                 {
@@ -695,6 +696,7 @@ namespace OpenSeas
             if (!mem.shedPlaced)
             {
                 mem.shedPlaced = true;
+                if (map.listerThings.ThingsOfDef(sd).Count > 0) return;      // already at the far end (PitLayouts.GreenhouseLayout)
                 for (int tries = 0; tries < 400; tries++)
                 {
                     IntVec3 c = CellFinder.RandomCell(map);
