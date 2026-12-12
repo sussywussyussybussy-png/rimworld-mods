@@ -799,7 +799,7 @@ What it means for the build:
 - A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true
 - A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish
 - The projector octopus inking a new constellation on the dome if a diver stands with it long enough, named after that diver
-- A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen
+- ~~A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen~~ Done in round 1471.
 - ~~Planetarium shows at set hours: a voice narrates the sky that never was, and every diver seated hears a story~~ Done in round 766.
 - ~~The orrery fish circling a diver instead of the projector if the diver stands still, making them the sun for a while~~ Done in round 768.
 - Spinning the globe at home: a colonist who spins it and stops it with a finger gets a small fortune for the day from the constellation under it
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1471 (12 Dec), dreaming in the tip-up seats
+A diver an usher shows to a tip-up seat, who falls asleep there, now dreams one constellation of the sky that never was that the colony has not yet seen. It counts as seen (PitLog.skySeen, with the "sky that never was" thought), its name rises over the sleeper, the nap message tells it with the count, and if it was the last one the twenty-fifth constellation follows as if they had looked up.
+Files: Source/PitPlanetarium.cs (Dream, called from Seats).
 
 ### Round 1470 (12 Dec), the matinee
 At two in the afternoon, once a dive, the drowned planetarium puts on a short daytime show for its own creatures: the usher pineconefish put their jaw-torches out and sit in the tip-up seats, and the dome shows a constellation faintly. A diver within reach of an usher when it ends is applauded by the whole row ("*clap clap*", OS_PitThought_Matinee, +2 for a day) and a message names them. With nobody among the ushers the matinee plays to the fish alone, quietly.

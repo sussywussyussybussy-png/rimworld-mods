@@ -328,8 +328,29 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + SeatRest);
                 PitThoughts.Give(p, "OS_PitThought_StarNap");
                 MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 3f);
-                Messages.Message("An usher pineconefish in the drowned planetarium blinked the little torch on its jaw at " + p.LabelShort + ", and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                string dream = "";
+                try { dream = Dream(p, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a dream in a tip-up seat: " + e, 81237148); }
+                Messages.Message("An usher pineconefish in the drowned planetarium blinked the little torch on its jaw at " + p.LabelShort + ", and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested." + dream, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // A diver asleep in a tip-up seat dreams one constellation the colony has not seen, and it counts as seen (round 1471).
+        static string Dream(Pawn p, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return "";
+            var unseen = new List<string>();
+            for (int i = 0; i < Constellations.Length; i++)
+                if (!log.skySeen.Contains(Name(Constellations[i]))) unseen.Add(Constellations[i]);
+            if (unseen.Count == 0) return "";
+            string c = unseen.RandomElement();
+            log.skySeen.Add(Name(c));
+            PitThoughts.Give(p, "OS_PitThought_NeverSky");
+            MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
+            try { TwentyFifth(p, map, log); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the twenty-fifth constellation: " + e, 81224152); }
+            return " And asleep they dreamed of stars the dome had never shown anyone: " + Name(c) + ", " + Meaning(c) + ". When they told it, nobody doubted them. The colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + ".";
         }
 
         public static float Globe(Building_SushiBar bar, ref string why)
