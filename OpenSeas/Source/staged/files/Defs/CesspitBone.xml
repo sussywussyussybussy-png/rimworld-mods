@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 184 of the perfect cesspit: the people who came down to catch the bone choir's hum (PitPlacesF.cs, BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HornRecorder</defName>
+    <label>horn recorder</label>
+    <description>A wax-cylinder recorder on three splayed legs, set up on the dais at the head of the choir with its big brass horn turned to the stalls, by someone who wanted to take the hum home. A cylinder is still on the spindle. Whether anything is on it, nobody has been able to say: it plays back as a hiss, and then, very low, something under the hiss. Taken apart: its brass and steel, the clockwork, and the box.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HornRecorder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TuningForks</defName>
+    <label>case of tuning forks</label>
+    <description>An open wooden case lined with red velvet, holding a row of steel tuning forks from big to small, left on the dais by someone trying to find the note the choir hums. Two of them are out of their places, lying beside the case: the two nearest, perhaps. Taken apart: the steel of the forks, which is good, and the silver fittings of the case.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TuningForks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+</Defs>

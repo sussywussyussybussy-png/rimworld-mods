@@ -353,6 +353,20 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            G_Tidy(p, 12);          // (round 184) a pocket or two the rim shuts in against the outcrops: filled
+            // (round 184) the people who came down to catch the hum: a horn recorder on the dais turned to the stalls, and a
+            // case of tuning forks on the other side of it
+            int hand = Chance(0.5f) ? 1 : -1;
+            foreach (int dx in new[] { 14, 12, 16, 10 })
+            {
+                IntVec3 c = new IntVec3(mx + hand * dx, 0, mz + half - 8);
+                if (G_Room(p, F("HornRecorder"), c, 1) && G_Joined(p, c, 60)) { Put(p, F("HornRecorder"), c.x, c.z); break; }
+            }
+            foreach (int dx in new[] { 14, 12, 16, 10 })
+            {
+                IntVec3 c = new IntVec3(mx - hand * dx, 0, mz + half - 7);
+                if (G_Room(p, F("TuningForks"), c, 1) && G_Joined(p, c, 60)) { Put(p, F("TuningForks"), c.x, c.z); break; }
+            }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN
