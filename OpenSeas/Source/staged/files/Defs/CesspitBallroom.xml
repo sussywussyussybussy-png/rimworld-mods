@@ -101,4 +101,18 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
+
+  <!-- Round 96: the ballroom's maze on the south-west lawn (art_mazehedge.py): blocks of clipped yew that run together -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MazeHedge</defName>
+    <label>yew hedge</label>
+    <description>A hedge of yew, clipped flat on top and square at the sides, higher than a diver's head and too thick to see through: one of the walls of a maze. The way in is somewhere. People came out here between dances to get lost on purpose, and the hedge has kept on being clipped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MazeHedge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <blockLight>true</blockLight>
+  </ThingDef>
 </Defs>

@@ -199,11 +199,75 @@ namespace OpenSeas
                 for (int a = 0; a < 360; a += 90) { IntVec3 c = (pondAt + Vector3Utility.FromAngleFlat(a + 45f) * 12f).ToIntVec3(); Put(p, bench, c.x, c.z); }
                 Put(p, F("WillowTree"), Mathf.RoundToInt(pondAt.x) + 12, Mathf.RoundToInt(pondAt.z) + 6);
             }
+            // (round 96) the maze on the south-west lawn: walls of clipped yew round a perfect maze (one way to every
+            // place, no loops), corridors two wide; in the middle a sundial and a bench, the way in on the east, off the drive
+            CellRect maze = new CellRect(0, 0, 0, 0);
+            {
+                int x0 = site.minX + 8, z0 = site.minZ + 8;
+                int n = Mathf.Min(13, Mathf.Min((mx - 22 - x0) / 3, (frontZ - 10 - z0) / 3));
+                if (n % 2 == 0) n--;
+                if (n >= 7)
+                {
+                    maze = new CellRect(x0, z0, 3 * n + 1, 3 * n + 1);
+                    bool clear = true;
+                    foreach (IntVec3 c in maze.ExpandedBy(1)) if (!c.InBounds(p.map) || !Free(p, c) || p.Middle(c)) { clear = false; break; }
+                    if (!clear) maze = new CellRect(0, 0, 0, 0);
+                    else
+                    {
+                        // carve: walls everywhere, then a depth-first walk opening a wall between each cell and the next
+                        bool[,] open = new bool[3 * n + 1, 3 * n + 1];
+                        bool[,] seen = new bool[n, n];
+                        int mid = n / 2;
+                        List<IntVec2> stack = new List<IntVec2> { new IntVec2(mid, mid) };
+                        seen[mid, mid] = true;
+                        IntVec2[] dirs = { new IntVec2(1, 0), new IntVec2(-1, 0), new IntVec2(0, 1), new IntVec2(0, -1) };
+                        while (stack.Count > 0)
+                        {
+                            IntVec2 cur = stack[stack.Count - 1];
+                            for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) open[3 * cur.x + 1 + a, 3 * cur.z + 1 + b] = true;
+                            List<IntVec2> next = new List<IntVec2>();
+                            foreach (IntVec2 dv in dirs)
+                            {
+                                int nx = cur.x + dv.x, nz = cur.z + dv.z;
+                                if (nx >= 0 && nz >= 0 && nx < n && nz < n && !seen[nx, nz]) next.Add(dv);
+                            }
+                            if (next.Count == 0) { stack.RemoveAt(stack.Count - 1); continue; }
+                            IntVec2 go = next.RandomElement();
+                            IntVec2 to = new IntVec2(cur.x + go.x, cur.z + go.z);
+                            // the wall between: two cells of it, on the shared edge
+                            for (int k = 1; k <= 2; k++)
+                            {
+                                if (go.x != 0) open[3 * Mathf.Max(cur.x, to.x), 3 * cur.z + k] = true;
+                                else open[3 * cur.x + k, 3 * Mathf.Max(cur.z, to.z)] = true;
+                            }
+                            seen[to.x, to.z] = true;
+                            stack.Add(to);
+                        }
+                        // the middle: the four cells round the centre opened into a little court
+                        for (int a = 3 * mid - 2; a <= 3 * mid + 5; a++) for (int b = 3 * mid - 2; b <= 3 * mid + 5; b++)
+                            if (a > 0 && b > 0 && a < 3 * n && b < 3 * n) open[a, b] = true;
+                        // the way in: on the east side, the cell row nearest the drive's turning circle
+                        int ez = Mathf.Clamp(n - 2, 1, n - 1);
+                        open[3 * n, 3 * ez + 1] = true; open[3 * n, 3 * ez + 2] = true;
+                        for (int a = 0; a <= 3 * n; a++)
+                            for (int b = 0; b <= 3 * n; b++)
+                            {
+                                IntVec3 c = new IntVec3(x0 + a, 0, z0 + b);
+                                if (open[a, b]) p.Floor(c, marble); else Put(p, F("MazeHedge"), c.x, c.z);
+                            }
+                        IntVec3 sd = new IntVec3(x0 + 3 * mid + 1, 0, z0 + 3 * mid + 1);
+                        Put(p, F("Sundial"), sd.x, sd.z);
+                        Put(p, bench, sd.x - 2, sd.z + 2); Put(p, bench, sd.x + 3, sd.z - 1);
+                        // a gravel path from the way in to the drive
+                        Strip(p, new Vector3(x0 + 3 * n + 0.5f, 0f, z0 + 3 * ez + 2f), new Vector3(mx - 3f, 0f, z0 + 3 * ez + 2f), 2f, marble);
+                    }
+                }
+            }
             // the lawns either side of the drive: a few old limes and clipped specimens, benches under them
             for (int k = 0; k < 14; k++)
             {
                 IntVec3 c = new IntVec3(Rand.Range(site.minX + 6, site.maxX - 6), 0, Rand.Range(site.minZ + 6, frontZ - 6));
-                if (Mathf.Abs(c.x - mx) < 18) continue;
+                if (Mathf.Abs(c.x - mx) < 18 || maze.ExpandedBy(2).Contains(c)) continue;
                 if (Chance(0.6f)) Put(p, lime, c.x, c.z); else { Put(p, topiary, c.x, c.z); Most(p, bench, c.x, c.z - 2, 0.6f); }
             }
             ClearDoors(p);
