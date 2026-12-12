@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AllotmentShed</defName>
+    <label>allotment shed</label>
+    <description>A shed on an allotment, painted the green the council painted everything, a felt roof, a window with a sack for a curtain, inside it a kettle on a primus, a deckchair and a tin of seed potatoes for next year.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AllotmentShed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AllotmentShedLit</defName>
+    <label>allotment shed, lantern lit</label>
+    <description>An allotment shed at night with a lantern lit in its window, the door open a crack and a fancier inside sitting up in the deckchair with his tea, waiting for the birds to come home. They might come in the night. You never know.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AllotmentShedLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ColdFrame</defName>
+    <label>cold frame</label>
+    <description>A low brick cold frame with its glass light propped open on a stick, seedlings in rows inside, lettuces and leeks and somebody's prize onions, pricked out the week before the water came. They have grown on, a little, every year.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ColdFrame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CabbageRow</defName>
+    <label>cabbages</label>
+    <description>A row of cabbages on an allotment, blue-green and heavy, nibbled by slugs, one or two gone to seed and flowering yellow. Nobody will cut them now, and they will not stop growing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CabbageRow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.0</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RhubarbPots</defName>
+    <label>rhubarb</label>
+    <description>Rhubarb under its terracotta forcing pots, the lids on, pink stalks pale and sweet growing in the dark underneath, and one plant left uncovered, its leaves as big as umbrellas.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RhubarbPots</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BasketingTable</defName>
+    <label>basketing table</label>
+    <description>The table in the Homing Society hut where the birds were marked for the race: each ring put on and its number written in the book, the race basket packed, the clocks set and sealed together at the same moment. The last race basket on it is empty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BasketingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+</Defs>
