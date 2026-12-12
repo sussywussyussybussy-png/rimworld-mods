@@ -40,11 +40,19 @@
 //    within TuneReach of one hears it humming the tune the cradles rock to and picks it up without meaning to, for the
 //    rest of the dive (tuneHeard): they rock a cradle in TuneLooks looks, not three, and their lullaby (at a cradle or
 //    on the rocking horse) carries TuneRange cells, not twelve. A message the first time (toldTune). ErrorOnce 81237321.
+//  - THE RATTLE BOXFISH (round 1582, Rattles). The rattle boxfish were only scenery (and a rattle, butchered). Now by
+//    day a rattle boxfish swims over to a diver within RattleCome cells, one in a quiet mental break first, then the
+//    unhappiest, and shakes its pebbles at them under their nose ("*rattle rattle*"), once a dive each diver
+//    (rattledFor). Nobody can stay miserable at a baby's rattle: a quiet break ends, and a diver who was in one or near
+//    one (mood within LowBy of a minor break) is "a rattle when I needed one" (OS_PitThought_RattledAt stage 1, +5);
+//    anyone else is only "rattled at by a boxfish" (stage 0, +2). A message the first time (toldRattle) and whenever
+//    it cheers someone up. ErrorOnce 81237681.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -273,6 +281,8 @@ namespace OpenSeas
             {
                 try { Mobiles(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a nap under a barnacle mobile: " + e, 81224076); }
+                try { Rattles(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattle boxfish: " + e, 81237681); }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CradleDef);
             if (def == null) return;
@@ -595,6 +605,61 @@ namespace OpenSeas
                 mem.toldTune = true;
                 Messages.Message(p.LabelShort + " has come close by a lullaby pipefish in the drowned nursery, upright in the dark between the cradles, and heard it humming, very low, the tune the cradles rock to, and has picked it up without meaning to. With the tune in their head, a cradle will rock for " + p.LabelShort + " sooner, and their lullaby will carry further, for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // the rattle boxfish (round 1582): by day it comes to a diver, the unhappiest first, and rattles at them
+        public const string RattleFishDef = "Fish_Pit_RattleCrab";
+        public const float RattleCome = 9f, RattleReach = 2.2f, LowBy = 0.1f;
+
+        static bool Quiet(Pawn p) { return p.InMentalState && p.MentalStateDef != null && !p.MentalStateDef.IsAggro; }
+
+        static bool Low(Pawn p)
+        {
+            if (p.needs == null || p.needs.mood == null || p.mindState == null || p.mindState.mentalBreaker == null) return false;
+            return p.needs.mood.CurLevel < p.mindState.mentalBreaker.BreakThresholdMinor + LowBy;
+        }
+
+        static void Rattles(Map map, PitMapMemory mem)
+        {
+            List<Pawn> boxes = PitLido.Alive(map, RattleFishDef);
+            if (boxes.Count == 0) return;
+            foreach (Pawn box in boxes)
+            {
+                if (box.stances != null && box.stances.stunner != null && box.stances.stunner.Stunned) continue;
+                Pawn best = null;
+                float bestScore = float.MinValue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || mem.rattledFor.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(box.Position, RattleCome)) continue;
+                    float score = (Quiet(p) ? 200f : Low(p) ? 100f : 0f) - p.Position.DistanceTo(box.Position);
+                    if (score > bestScore) { bestScore = score; best = p; }
+                }
+                if (best == null) continue;
+                if (best.Position.InHorDistOf(box.Position, RattleReach)) { Rattle(box, best, map, mem); continue; }
+                if (box.CurJob != null && box.CurJob.def == JobDefOf.Goto) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(best.Position, map, 1.9f, TraverseParms.For(box), c => c.Standable(map) && c != best.Position, null, out to)) continue;
+                Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                job.locomotionUrgency = LocomotionUrgency.Walk;
+                box.jobs.StartJob(job, JobCondition.InterruptForced);
+                if (Rand.Chance(0.3f)) MoteMaker.ThrowText(box.DrawPos, map, "*rattle?*", 2f);
+            }
+        }
+
+        static void Rattle(Pawn box, Pawn p, Map map, PitMapMemory mem)
+        {
+            mem.rattledFor.Add(p.thingIDNumber);
+            bool broke = Quiet(p);
+            bool needed = broke || Low(p);
+            if (broke && p.MentalState != null) p.MentalState.RecoverFromState();
+            PitThoughts.Give(p, "OS_PitThought_RattledAt", needed ? 1 : 0);
+            MoteMaker.ThrowText(box.DrawPos, map, "*rattle rattle*", 3.5f);
+            MoteMaker.ThrowText(p.DrawPos, map, needed ? "*laughs, despite everything*" : "*laughs*", 3f);
+            if (needed)
+                Messages.Message("A rattle boxfish has swum up under " + p.LabelShort + "'s nose in the drowned nursery, a little pink box with a face, and shaken all its swallowed pebbles at them, very seriously, the way you would for a baby who was crying. " + (broke ? p.LabelShort + " stopped what they were doing, and looked at it, and laughed, and came back to themselves." : p.LabelShort + " has been low all dive, and laughed, despite everything, and feels a good deal better."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            else if (!mem.toldRattle)
+                Messages.Message("A rattle boxfish has come rattling across the drowned nursery's floorboards to " + p.LabelShort + " and shaken its pebbles at them, the way you would for a baby. " + p.LabelShort + " laughed. It goes first to whoever looks unhappiest.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            mem.toldRattle = true;
         }
 
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
