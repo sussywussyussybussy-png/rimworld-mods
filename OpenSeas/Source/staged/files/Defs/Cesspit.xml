@@ -6254,6 +6254,7 @@
         <glowRadius>3</glowRadius>
         <glowColor>(240,230,110,0)</glowColor>
       </li>
+      <li Class="OpenSeas.CompProperties_PitSulphurChimney" />     <!-- round 1649: break off the crystals (PitSulphur.cs) -->
     </comps>
   </ThingDef>
 

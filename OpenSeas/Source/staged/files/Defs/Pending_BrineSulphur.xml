@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- SULPHUR CRYSTALS FROM THE CHIMNEYS (round 1649, PitSulphur.cs): working a sulphur chimney's crust with a knife -->
+  <JobDef>
+    <defName>OS_PitBreakSulphur</defName>
+    <driverClass>OpenSeas.JobDriver_PitBreakSulphur</driverClass>
+    <reportString>breaking crystals off a sulphur chimney.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitSulphurCrystals</defName>
+    <label>sulphur crystals</label>
+    <description>A fist of pale yellow needles broken out of a chimney in the sulphur springs. Held in a warm hand they crackle softly to themselves, and they still smell faintly of struck matches.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSulphurCrystals</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.3</Mass>
+      <Beauty>8</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>
