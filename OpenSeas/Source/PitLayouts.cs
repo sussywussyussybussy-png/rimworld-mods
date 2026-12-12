@@ -2520,7 +2520,7 @@ namespace OpenSeas
         // lines (PitPrinter's presses) with ink slabs and rollers between; to the north the composing room, type cases in
         // rows and the imposing stone with the last edition half set on it; to the south the paper store, bales stacked
         // in rows, and the guillotine by its door. Spilt ink on the floor (Extras).
-        static void PrintworksLayout(PitPlan p)
+        static void PrintworksHall(PitPlan p)          // the old one; PrintworksLayout is in PitPlaces26.cs
         {
             p.NoiseFloor(0.05f);
             CellRect b = Centred(p, Mathf.Min(p.W - 24, 140), Mathf.Min(p.H - 24, 110));

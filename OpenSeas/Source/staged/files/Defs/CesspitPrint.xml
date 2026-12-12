@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 25 of the perfect cesspit: the drowned printing works' newsroom desks and the news-stand, laid by PrintworksLayout
+     (PitPlaces26.cs). Art: tools/cesspit-art/art_print.py. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NewsDesk</defName>
+    <label>reporter's desk</label>
+    <description>A reporter's desk in the drowned newsroom, a black typewriter with a sheet in the roller and a line or two on it, notes on the spike, the green lamp out. By day nobody sits here. Taken apart: a little steel, and now and then a typewriter that still works enough to be worth its parts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NewsDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NewsDeskLit</defName>
+    <label>reporter's desk, lamp lit</label>
+    <description>The reporter's desk at night, its green lamp lit, and the sheet in the typewriter longer than it was, line after line, the keys going down by themselves: a story for the late edition, about something that has not happened yet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NewsDeskLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(200,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NewsStand</defName>
+    <label>news-stand</label>
+    <description>A news-stand outside the drowned printing works, the bill on top shouting LATEST in letters nobody can quite read, the racks still full of the last edition, every copy soaked through and every copy legible.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NewsStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>
