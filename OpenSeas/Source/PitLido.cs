@@ -88,6 +88,18 @@
 //    team of seals in old striped costumes comes up the drowned coast to dive against the colony, and loses: every
 //    colonist everywhere is "champions of the coast" (+6), the diver is handed a gold cup (OS_PitGalaGoldCup,
 //    minified), and a deckchair sit by it counts as a sit by the gala cup.
+//  - THE WINDBREAK (round 1473, Plaice, Building_PitWindbreak). A deckchair plaice butchered that leaves no deckchair
+//    now and then (WindbreakOdds) leaves a rolled windbreak instead: WindbreakPanels panels of striped canvas on poles
+//    (OS_PitWindbreak, minified, rotatable, blocks the wind like a wall does). At home, a colonist sitting outdoors in
+//    any seat within Shelter of a panel is "a sit behind the windbreak" (+2), or, when the wind is up (Windy), "out
+//    of the wind" (+4) instead.
+//  - THE CHANGING HUTS (round 1474, Huts, ChangeBack). Laying each pool also stands a striped changing hut
+//    (OS_PitFeature_ChangingHut) by its near side. A diver who comes within Reach of one, once a dive each
+//    (hutChanged), goes in and comes out in a striped bathing costume (OS_PitBathingCostume, their own from an earlier
+//    dive if they have it in their pack), pulled on over everything as on a beach under a towel: it sits on a layer of
+//    its own (OS_PitCostumeLayer) so it never takes off the diving gear. "changed in a striped hut" (+2). The humbugs
+//    give a diver in costume a point more on each card (to ten). Going up out of the lido (OutBefore) they change back,
+//    and the costume is folded into their pack to keep.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -157,6 +169,8 @@ namespace OpenSeas
             }
             try { Turnstiles(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a turnstile caecilian: " + e, 81224131); }
+            try { Huts(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's changing huts: " + e, 81237182); }
             try { HighChair(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's high chair: " + e, 81237129); }
             try { Pulled(map, boards); }
@@ -217,6 +231,76 @@ namespace OpenSeas
                 if (chair != null && at.InBounds(map) && at.GetEdifice(map) == null && at.Standable(map)) GenSpawn.Spawn(ThingMaker.MakeThing(chair), at, map);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's high chair: " + e, 81237128); }
+            try
+            {
+                ThingDef hut = DefDatabase<ThingDef>.GetNamedSilentFail(HutDef);
+                IntVec3 at = new IntVec3(board.x + 2, 0, board.z - PoolH / 2 - 1);
+                if (hut != null && at.InBounds(map) && at.GetEdifice(map) == null && at.Standable(map)) GenSpawn.Spawn(ThingMaker.MakeThing(hut), at, map);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's changing hut: " + e, 81237181); }
+        }
+
+        // ---------------------------------------------------------------- the changing huts (round 1474)
+        public const string HutDef = "OS_PitFeature_ChangingHut", CostumeDef = "OS_PitBathingCostume";
+        public static bool InCostume(Pawn p)
+        {
+            if (p == null || p.apparel == null) return false;
+            List<Apparel> worn = p.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++) if (worn[i].def.defName == CostumeDef) return true;
+            return false;
+        }
+
+        static void Huts(Map map, PitMapMemory mem)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HutDef), cd = DefDatabase<ThingDef>.GetNamedSilentFail(CostumeDef);
+            if (def == null || cd == null) return;
+            List<Thing> huts = map.listerThings.ThingsOfDef(def);
+            if (huts.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.Drafted || p.apparel == null || mem.hutChanged.Contains(p.thingIDNumber)) continue;
+                Thing hut = null;
+                for (int i = 0; i < huts.Count; i++) if (huts[i].Position.InHorDistOf(p.Position, Reach)) { hut = huts[i]; break; }
+                if (hut == null) continue;
+                mem.hutChanged.Add(p.thingIDNumber);
+                if (InCostume(p) || !p.apparel.CanWearWithoutDroppingAnything(cd)) continue;
+                Apparel costume = null;
+                if (p.inventory != null)
+                {
+                    ThingOwner<Thing> inv = p.inventory.innerContainer;
+                    for (int i = 0; i < inv.Count; i++) if (inv[i].def == cd) { costume = inv[i] as Apparel; break; }
+                    if (costume != null && !inv.Remove(costume)) costume = null;
+                }
+                bool own = costume != null;
+                if (costume == null) costume = ThingMaker.MakeThing(cd) as Apparel;
+                if (costume == null) continue;
+                p.apparel.Wear(costume, false, false);
+                PitThoughts.Give(p, "OS_PitThought_ChangingHut");
+                MoteMaker.ThrowText(hut.DrawPos, map, "*BANG* *bump* *thud*", 3.5f);
+                Messages.Message(p.LabelShort + " went into a striped changing hut beside the pool at the drowned lido and banged the door, and there was a good deal of bumping about and an elbow against the boards, and came out in " + (own ? "their bathing costume from last time, out of their pack" : "a bathing costume that had been hanging on the peg, red and cream stripes to the knee") + ", pulled on over everything the way people change on a beach under a towel.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // going up out of the lido, a diver in costume changes back, and it goes in their pack to keep
+        static void ChangeBack(List<Pawn> party)
+        {
+            var names = new List<string>();
+            for (int i = 0; i < party.Count; i++)
+            {
+                Pawn p = party[i];
+                if (p == null || p.Dead || p.apparel == null) continue;
+                Apparel costume = null;
+                List<Apparel> worn = p.apparel.WornApparel;
+                for (int k = 0; k < worn.Count; k++) if (worn[k].def.defName == CostumeDef) { costume = worn[k]; break; }
+                if (costume == null) continue;
+                p.apparel.Remove(costume);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(costume))
+                {
+                    if (p.MapHeld == null || !GenPlace.TryPlaceThing(costume, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near)) costume.Destroy(DestroyMode.Vanish);
+                }
+                names.Add(p.LabelShort);
+            }
+            if (names.Count > 0) Messages.Message(string.Join(", ", names.ToArray()) + " changed back on the way up out of the drowned lido, hopping on one foot under a towel, and folded " + (names.Count == 1 ? "the striped costume away into their pack" : "the striped costumes away into their packs") + ", damp, for next time.", MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- the high chair (round 1449)
@@ -293,9 +377,11 @@ namespace OpenSeas
             if (judges.Count == 0) return "";
             var cards = new List<string>();
             float sum = 0f;
+            bool style = InCostume(p);
             for (int i = 0; i < 3; i++)
             {
                 float c = Rand.RangeInclusive(10, 20) / 2f;
+                if (style) c = Math.Min(10f, c + 1f);       // a point for the costume (round 1474)
                 sum += c;
                 cards.Add(c.ToString("0.#"));
                 Pawn j = judges[i % judges.Count];
@@ -305,7 +391,7 @@ namespace OpenSeas
             string board = "";
             try { board = Scoreboard(p, mean); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's scoreboard: " + e, 81237143); }
-            return " The costume humbugs by the pool, in their striped costumes, held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + mean.ToString("0.0") + "." + board;
+            return " The costume humbugs by the pool, in their striped costumes, held up their scorecards: " + string.Join(", ", cards.ToArray()) + ". " + mean.ToString("0.0") + "." + (style ? " (A point on every card for the bathing costume.)" : "") + board;
         }
 
         // the scoreboard by the deep end remembers every diver's best, and the lido record (round 1464)
@@ -530,7 +616,10 @@ namespace OpenSeas
         // ---------------------------------------------------------------- out before closing (round 1452)
         public static void OutBefore(Map from, string biome, List<Pawn> party)
         {
-            if (from == null || biome != Key || party == null || !Open(from)) return;
+            if (from == null || biome != Key || party == null) return;
+            try { ChangeBack(party); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] changing back out of a bathing costume: " + e, 81237183); }
+            if (!Open(from)) return;
             var names = new List<string>();
             for (int i = 0; i < party.Count; i++)
             {
@@ -750,6 +839,25 @@ namespace OpenSeas
             Messages.Message(msg, new LookTargets(boards[0]), riders.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // ---------------------------------------------------------------- the windbreak (round 1473)
+        // From PitKeepsakes: a deckchair plaice leaves a deckchair now and then, and failing that, now and then a windbreak.
+        public const string WindbreakDef = "OS_PitWindbreak";
+        public const float WindbreakOdds = 0.3f;
+        public const int WindbreakPanels = 3;
+        public static void Plaice(List<Thing> made)
+        {
+            if (Rand.Chance(ChairOdds))
+            {
+                ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+                if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc)));
+                return;
+            }
+            if (!Rand.Chance(WindbreakOdds)) return;
+            ThingDef wb = DefDatabase<ThingDef>.GetNamedSilentFail(WindbreakDef);
+            if (wb == null || !wb.Minifiable) return;
+            for (int i = 0; i < WindbreakPanels; i++) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(wb)));
+        }
+
         // ---------------------------------------------------------------- lost property (round 748)
         public static void LostProperty(Pawn shark, List<Thing> made)
         {
@@ -846,6 +954,51 @@ namespace OpenSeas
                 if (Rand.Chance(0.1f)) MoteMaker.ThrowText(DrawPos, Map, front ? "*sea air*" : "*aaah*", 2f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a deckchair: " + e, 81224127); }
+        }
+    }
+
+    // A panel of the lido's striped windbreak (round 1473): whoever sits outdoors behind it is out of the wind.
+    public class Building_PitWindbreak : Building
+    {
+        public const float Shelter = 2.5f, Windy = 1f;
+        public const string CalmThought = "OS_PitThought_Windbreak", WindyThought = "OS_PitThought_OutOfWind";
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                Room room = this.GetRoom();
+                if (room != null && !room.PsychologicallyOutdoors) return;
+                bool windy = Map.windManager != null && Map.windManager.WindSpeed >= Windy;
+                IReadOnlyList<Pawn> ours = Map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < ours.Count; i++)
+                {
+                    Pawn p = ours[i];
+                    if (!p.Position.InHorDistOf(Position, Shelter) || !p.Awake() || p.pather == null || p.pather.Moving || !Sitting(p)) continue;
+                    Swap(p, windy ? CalmThought : WindyThought);
+                    PitThoughts.Give(p, windy ? WindyThought : CalmThought);
+                    if (Rand.Chance(0.08f)) MoteMaker.ThrowText(DrawPos, Map, windy ? "*flap flap*" : "*snug*", 2f);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a windbreak: " + e, 81237180); }
+        }
+
+        // the calm sit and the windy one are one or the other, not both
+        static void Swap(Pawn p, string gone)
+        {
+            if (p.needs == null || p.needs.mood == null) return;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(gone);
+            if (t != null) p.needs.mood.thoughts.memories.RemoveMemoriesOfDef(t);
+        }
+
+        static bool Sitting(Pawn p)
+        {
+            List<Thing> here = p.Position.GetThingList(p.Map);
+            for (int i = 0; i < here.Count; i++)
+                if (here[i].def.building != null && here[i].def.building.isSittable) return true;
+            return false;
         }
     }
 

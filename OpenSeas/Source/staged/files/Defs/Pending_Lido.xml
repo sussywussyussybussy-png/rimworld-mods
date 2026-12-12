@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE WINDBREAK from the drowned lido (round 1473, PitLido.cs Plaice, Building_PitWindbreak); not built, only found -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitWindbreak</defName>
+    <label>striped windbreak</label>
+    <description>A panel of seaside windbreak from the drowned lido, canvas in red, cream and blue stripes between two pointed poles. Somebody's initials are inked on one pole. It still has sand in the folds, and the sand is warm.</description>
+    <thingClass>OpenSeas.Building_PitWindbreak</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWindbreak</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <blockWind>true</blockWind>
+    <rotatable>true</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>45</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Windbreak</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sit behind the windbreak</label>
+        <description>I sat behind the striped windbreak a while. There wasn't any wind to speak of. It's the having it up that counts.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OutOfWind</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>out of the wind</label>
+        <description>The wind was up and the windbreak was flapping like a sail, and behind it, sitting down, it was perfectly still and almost warm. A little room made of stripes.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE CHANGING HUTS and the striped bathing costume (round 1474, PitLido.cs Huts, ChangeBack; laid by PitLido.Lay) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChangingHut</defName>
+    <label>changing hut</label>
+    <description>A changing hut on the lido terrace, tall and narrow, painted in stripes, with a pitched roof and a round hole in the gable. The door hangs a crack open. There is a towel over it that nobody has come back for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChangingHut</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- the costume's own layer, between the outer suit and the belt, so it is worn over everything and takes nothing off -->
+  <ApparelLayerDef>
+    <defName>OS_PitCostumeLayer</defName>
+    <label>bathing costume</label>
+    <drawOrder>250</drawOrder>
+  </ApparelLayerDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitBathingCostume</defName>
+    <label>striped bathing costume</label>
+    <description>A one-piece bathing costume from a peg in a changing hut at the drowned lido, red and cream stripes down to the knee, with a navy belt and three white buttons. It is always a little damp, and it fits everyone, more or less.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBathingCostume</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <MarketValue>30</MarketValue>
+      <Mass>0.4</Mass>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitBathingCostume</wornGraphicPath>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OS_PitCostumeLayer</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ChangingHut</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>changed in a striped hut</label>
+        <description>I changed in one of the striped huts at the drowned lido, banging my elbows on the boards, and came out in a bathing costume, stripes to the knee. I felt about nine years old.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
