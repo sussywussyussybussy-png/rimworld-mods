@@ -220,6 +220,11 @@ namespace OpenSeas
                 for (int x = shed.minX + 3; x <= shed.maxX - 3; x += 3) for (int z = shed.minZ + 4; z <= shed.maxZ - 2; z += 4) { float r = Rand.Value; if (r < 0.45f) Put(p, sacks, x, z); else if (r < 0.65f) Put(p, trolley, x, z); }
                 Put(p, counter, shed.maxX - 2, shed.minZ + 3); Put(p, counter, shed.maxX - 3, shed.minZ + 3);
             }
+            // (round 86) the station stands in its town: the tracks, the concourse, its forecourt and cab rank and the
+            // roundhouse kept; the approach road runs on south through the streets of terraces to the edge
+            List<CellRect> stKeep = new List<CellRect> { Span(1, plats[0] - 1, p.W - 2, p.H - 2), con, Span(cx - 30, con.minZ - 24, cx + 30, con.minZ - 1) };
+            if (tt.x > 46f && tt.z > 46f) stKeep.Add(Span(Mathf.RoundToInt(tt.x) - 40, Mathf.RoundToInt(tt.z) - 38, Mathf.RoundToInt(tt.x) + 10, Mathf.RoundToInt(tt.z) + 32));
+            T_Around(p, stKeep, new List<CellRect> { Span(cx - 6, 3, cx + 6, con.minZ - 25) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
@@ -592,6 +597,12 @@ namespace OpenSeas
                     IntVec3 lk = A_At(dc, doorA + 180f, 2.6f); Put(p, console, lk.x, lk.z);
                 }
             }
+            // (round 86) the planetarium stands in its city: the dome, its little domes and the foyer kept, the planet walk
+            // running on south between the streets of terraces
+            int pr = Mathf.CeilToInt(R2) + 1;
+            List<CellRect> plKeep = new List<CellRect> { Span(p.mid.x - pr, p.mid.z - pr, p.mid.x + pr, p.mid.z + pr), foyer, Span(cx - 18, foyer.minZ - 14, cx + 18, foyer.minZ) };
+            if (sides) plKeep.Add(Span(p.mid.x - Mathf.CeilToInt(R2 + 43f), p.mid.z - 15, p.mid.x + Mathf.CeilToInt(R2 + 43f), p.mid.z + 15));
+            T_Around(p, plKeep, new List<CellRect> { Span(cx - 7, 3, cx + 7, foyer.minZ - 15) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

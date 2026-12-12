@@ -518,6 +518,10 @@ namespace OpenSeas
             int gz = p.mid.z - (int)R - 10;
             Put(p, F("TicketBooth"), p.mid.x - 6, gz); Put(p, F("TicketBooth"), p.mid.x + 6, gz);
             Post(p, new IntVec3(p.mid.x - 4, 0, gz + 3)); Post(p, new IntVec3(p.mid.x + 4, 0, gz + 3));
+            // (round 86) the show was pitched on a common among farms: the ring, the vans, the paddock and the tethering line
+            // kept, the way in running on south, and the hedged fields round about (the wagons the sea put down left where
+            // they lie, in the fields)
+            V_Around(p, new List<CellRect> { Span(p.mid.x - 93, gz - 2, p.mid.x + 71, p.mid.z + 61) }, new List<CellRect> { Span(p.mid.x - 2, 4, p.mid.x + 2, gz) });
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

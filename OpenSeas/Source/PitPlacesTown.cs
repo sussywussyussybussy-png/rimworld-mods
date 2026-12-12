@@ -83,7 +83,11 @@ namespace OpenSeas
         // forecourt or square. Every kept piece gets a lane round it (no terrace may back onto a door); the main street runs
         // the width of the map along the front, with the town beyond it; a back lane along the back, the town beyond that;
         // and the blocks either side of the place filled with terraces and their lanes, fronting the main street.
-        static void T_Around(PitPlan p, List<CellRect> keep)
+        static void T_Around(PitPlan p, List<CellRect> keep) { T_Around(p, keep, null); }
+
+        // lanes (round 86) are its roads out to the edge: kept clear, with a lane of their own each side, but not part of
+        // the place's own bounds
+        static void T_Around(PitPlan p, List<CellRect> keep, List<CellRect> lanes)
         {
             if (keep == null || keep.Count == 0) return;
             int x0 = 6, x1 = p.W - 7, zLo = 5, zHi = p.H - 6;
@@ -96,11 +100,12 @@ namespace OpenSeas
                 pad.Add(e);
                 foreach (IntVec3 c in e) if (c.InBounds(p.map) && !p.Middle(c) && !T_Kept(keep, c) && c.GetEdifice(p.map) == null) p.Floor(c, p.hi);
             }
+            if (lanes != null) foreach (CellRect r in lanes) pad.Add(r.ExpandedBy(1));
             int sN = occ.minZ - 4, sS = sN - 8;
             if (sS - 1 - zLo >= 15) { T_Street(p, x0, x1, sS, sN, pad); T_Town(p, x0, x1, sS - 1, zLo, -1, pad); }
             else if (sN >= zLo) T_Ground(p, Span(x0, zLo, x1, sN), p.hi, pad);
             if (zHi - (occ.maxZ + 4) >= 18) { T_Ground(p, Span(x0, occ.maxZ + 4, x1, occ.maxZ + 6), p.hi, pad); T_Town(p, x0, x1, occ.maxZ + 7, zHi, 1, pad); }
-            T_Town(p, x0, x1, sN + 1, occ.maxZ + 3, 1, pad);
+            T_Town(p, x0, x1, Mathf.Max(zLo, sN + 1), Mathf.Min(zHi, occ.maxZ + 3), 1, pad);
         }
 
         // (round 84) A place that stands in the country, not in bare silt: keep is the place itself, its yards and lanes.
