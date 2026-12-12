@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 172 of the perfect cesspit: the gear the trawlers lost on the twilight shelf (PitPlacesG.cs, TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GhostNet</defName>
+    <label>ghost net</label>
+    <description>A tangle of trawl net that tore loose up above and came down onto the slate, green twine gone grey, a few cork floats still on its head rope. It goes on fishing with nobody to haul it: a silver fish is caught in it now, and a crab is picking at the fish. Taken apart: the twine and the floats.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GhostNet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrawlDoor</defName>
+    <label>trawl door</label>
+    <description>One of the two heavy boards that held a trawl's mouth open as it was dragged along the shelf, lying flat where it tore loose: planks bound in iron, the steel shoe along its foot worn bright by the slate, the bracket and a length of chain that went up to the warp. Its partner will be somewhere near, and the net between them. Taken apart: its iron, and its planks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrawlDoor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
+</Defs>

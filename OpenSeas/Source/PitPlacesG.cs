@@ -694,6 +694,33 @@ namespace OpenSeas
                 if (G_Dot(at - p.MidV, down) > 85f) continue;
                 p.Disc(at, Rand.Range(0.7f, 1.2f), delegate(IntVec3 c) { p.Rock(c); });
                 Strip(p, at + shadow * 1.5f, at + shadow * Rand.Range(7f, 11f), 1.2f, abyss);
+                // (round 172) a ghost net snagged on some of them, heaped on their up-current side
+                if (Chance(0.5f))
+                    for (int i = Rand.RangeInclusive(1, 3); i > 0; i--)
+                    {
+                        IntVec3 c = (at - shadow * Rand.Range(2f, 3f) + side * Rand.Range(-1.5f, 1.5f)).ToIntVec3();
+                        Put(p, F("GhostNet"), c.x, c.z);
+                    }
+            }
+            // (round 172) two trawls lost on the shelves: the pair of doors where they tore loose, eight to ten cells apart
+            // across the slope, and the net heaped between them
+            ThingDef door = F("TrawlDoor");
+            int trawls = 0;
+            for (int t = 0; t < 120 && trawls < 2 && door != null; t++)
+            {
+                float u = Chance(0.5f) ? Rand.Range(-p.Reach * 0.9f, steps[0] - 8f) : Rand.Range(steps[1] + 6f, steps[2] - 6f);
+                Vector3 at = p.MidV + down * u + side * Rand.Range(-p.Reach * 0.8f, p.Reach * 0.8f);
+                float gap = Rand.Range(8f, 10f);
+                IntVec3 a1 = (at - side * gap / 2f).ToIntVec3(), a2 = (at + side * gap / 2f).ToIntVec3();
+                if (!G_Room(p, door, a1, 1) || !G_Room(p, door, a2, 1)) continue;
+                PutBig(p, door, a1);
+                PutBig(p, door, a2);
+                for (float f = -gap / 2f + 2.5f; f <= gap / 2f - 2.5f; f += 1.5f)
+                {
+                    IntVec3 c = (at + side * f + down * Rand.Range(-1.5f, 1.5f)).ToIntVec3();
+                    Put(p, F("GhostNet"), c.x, c.z);
+                }
+                trawls++;
             }
             // sponge gardens on the slope
             ThingDef sponge = F("GlassSponge");
