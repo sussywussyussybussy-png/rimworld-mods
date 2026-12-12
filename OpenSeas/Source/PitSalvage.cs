@@ -100,6 +100,8 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 56: the cottages' iron bedstead
+            { "IronBedstead",   new[] { Y("Steel", 3, 6), Y("Cloth", 2, 5) } },
             // round 50: the planet walk
             { "PlanetPlinth",   new[] { Y("BlocksMarble", 4, 8) } },
             { "PlanetSun",      new[] { Y("BlocksMarble", 8, 14), Y("Gold", 1, 4) } },

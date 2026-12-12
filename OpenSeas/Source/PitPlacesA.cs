@@ -317,7 +317,7 @@ namespace OpenSeas
             // (round 33 of the perfect cesspit) the cottage lived in, not just a desk and a sink: the keepers' bunks, the
             // range and the table with its chairs, the barometer by the door; in the yard the vegetable beds, the washing
             // line, the telescope on the wall looking out to sea; a boat at the jetty and another drawn up on the shore
-            Put(p, F("BunkBed"), cot.minX + 2, cot.minZ + 2); Put(p, F("BunkBed"), cot.minX + 5, cot.minZ + 2);
+            PutBig(p, F("IronBedstead"), new IntVec3(cot.minX + 2, 0, cot.minZ + 2)); PutBig(p, F("IronBedstead"), new IntVec3(cot.minX + 5, 0, cot.minZ + 2));   // the keepers' beds (round 56)
             Put(p, F("KitchenRange"), cot.minX + 9, cot.maxZ - 1);
             Put(p, F("KitchenTable"), cot.minX + 7, cot.CenterCell.z); Put(p, F("BentwoodChair"), cot.minX + 6, cot.CenterCell.z); Put(p, F("BentwoodChair"), cot.minX + 8, cot.CenterCell.z);
             Put(p, F("Barometer"), cot.minX + 1, cot.CenterCell.z);

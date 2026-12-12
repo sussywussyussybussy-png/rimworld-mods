@@ -222,4 +222,19 @@
     <fillPercent>0.7</fillPercent>
   </ThingDef>
 
+  <!-- Round 56: an iron bedstead for the cottages, the lighthouse keeper's and the beekeeper's (art_bedstead.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronBedstead</defName>
+    <label>iron bedstead</label>
+    <description>A narrow iron bedstead with brass knobs, made up tight under a patchwork quilt, the sheet turned down and the pillow plumped, as if whoever slept in it had only gone out to see to something and would be back. The quilt is dry.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronBedstead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
 </Defs>
