@@ -90,7 +90,7 @@ namespace OpenSeas
                 }
                 CellRect inner = f.ContractedBy(3);
                 if (inner.Width < 4 || inner.Height < 4) continue;
-                int kind = Rand.Range(0, 6);
+                int kind = Rand.Range(0, 7);
                 if (kind == 4 && Chance(0.35f))                                          // (round 116) the farmhouse, its yard round it
                 {
                     CellRect house = new CellRect(inner.CenterCell.x - 6, inner.CenterCell.z - 4, 13, 9);
@@ -161,6 +161,27 @@ namespace OpenSeas
                     // the hives inside the gate, set back from it
                     IntVec3 h = g + (side == 0 ? IntVec3.North : side == 1 ? IntVec3.South : side == 2 ? IntVec3.East : IntVec3.West) * 2 + (side < 2 ? IntVec3.West * 2 : IntVec3.South * 2);
                     if (R3_Ok(p, m, h)) Most(p, F("BeeHive"), h.x, h.z, 0.7f);
+                }
+                else if (kind == 6)                                                      // (round 143) the market garden: beds and paths
+                {
+                    // beds three wide between paths, across the field or down it; cabbages in most beds, bean canes in one
+                    int beanBed = Rand.Range(0, 4), bed = 0;
+                    int lo2 = across ? inner.minZ : inner.minX, hi2 = across ? inner.maxZ : inner.maxX;
+                    for (int r = lo2; r <= hi2; r += 4, bed++)
+                    {
+                        for (int s = across ? inner.minX : inner.minZ; s <= (across ? inner.maxX : inner.maxZ); s++)
+                        {
+                            IntVec3 path = across ? new IntVec3(s, 0, r) : new IntVec3(r, 0, s);
+                            if (R3_Ok(p, m, path)) p.Floor(path, p.hi);                          // the path
+                            if ((s & 1) == 1) continue;
+                            IntVec3 c = across ? new IntVec3(s, 0, r + 2) : new IntVec3(r + 2, 0, s);
+                            if (r + 2 > hi2 || !R3_Ok(p, m, c)) continue;
+                            if (bed % 4 == beanBed) { if ((s & 3) == 0) Most(p, F("BeanCanes"), c.x, c.z, 0.8f); }
+                            else if ((s & 3) == 2) Most(p, F("CabbageRow"), c.x, c.z, 0.7f);
+                        }
+                    }
+                    IntVec3 wb = g + (side == 0 ? IntVec3.North : side == 1 ? IntVec3.South : side == 2 ? IntVec3.East : IntVec3.West) * 2 + (side < 2 ? IntVec3.East * 2 : IntVec3.North * 2);
+                    if (R3_Ok(p, m, wb)) Put(p, F("WaterButt"), wb.x, wb.z);
                 }
                 else if (kind == 0)                                                      // a hay meadow, the ricks standing in it
                 {
