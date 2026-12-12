@@ -338,11 +338,13 @@ namespace OpenSeas
             { "SaltRakings",    new[] { Y("OS_SeaSalt", 15, 25) } },                          // round 182: the brine lake
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
             { "VotiveOffering", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },              // round 183: the sponge cathedral
+            { "VotiveOfferingLit", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },   // round 206: its night twin
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },
             { "FallenSponge",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "HornRecorder",   new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } },   // round 184: the bone choir
             { "TuningForks",    new[] { Y("Steel", 3, 6), Y("Silver", 4, 10) } },
             { "SalvageWinch",   new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 185: the ship graveyard
+            { "SalvageWinchLit", new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 206: its night twin
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },

@@ -25,4 +25,22 @@
     <pathCost>20</pathCost>
     <fillPercent>0.3</fillPercent>
   </ThingDef>
+  <!-- Round 206: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SalvageWinchLit</defName>
+    <label>salvage winch, a lantern on it</label>
+    <description>The salvage winch at night, a lantern hung on one leg of its A-frame. The great ship's bell hangs green in the light, halfway up, and now and then turns a little on the hook as if someone had touched the line. Taken apart: the spars, the winch, the lantern, and the line.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SalvageWinchLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

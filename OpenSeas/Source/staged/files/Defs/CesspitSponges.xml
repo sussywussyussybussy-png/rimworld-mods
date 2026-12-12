@@ -25,4 +25,24 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 206: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VotiveOfferingLit</defName>
+    <label>votive offering, candles lit</label>
+    <description>The offering on its flat stone at night, with votive candles stood lit among the coins and the carved fish, in front of the sponge that stands in the chapel. The ribbons on the stick move in the light though there is no current. Somebody came to light them. Taken apart: the coins and the ring.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VotiveOfferingLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>15</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

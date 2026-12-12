@@ -175,6 +175,8 @@ namespace OpenSeas
             new Shift("SoundingReel", "SoundingReelLit", 0.6f, false, null, null),           // round 205: a light let down the line
             new Shift("LensGrinder", "LensGrinderLit", 1f, false, null, null),               // round 205: grinding on in the prism caves
             new Shift("ShuckingBench", "ShuckingBenchLit", 1f, false, null, null),           // round 205: opening oysters by lamplight
+            new Shift("VotiveOffering", "VotiveOfferingLit", 0.7f, false, null, null),       // round 206: candles in the sponge chapels
+            new Shift("SalvageWinch", "SalvageWinchLit", 1f, false, null, null),             // round 206: the salvors' night tide
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
