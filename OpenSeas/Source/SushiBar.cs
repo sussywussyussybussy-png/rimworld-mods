@@ -391,6 +391,11 @@
 // apprentice) sit down to them together: each eats one such plate (the soonest to spoil first), is fed by
 // it, and has a small lift for a day; a message says how many were saved from the bin. Plates beyond the
 // staff are left where they are. Nothing happens if nothing would spoil.
+// THE COOK AT THE TABLE (round 1628; TonightsCook; in LastPlates). Whoever cooked most of the plates eaten at the
+// bar that evening (the same count TEA FOR THE COOK keeps) is asked to sit down to the last plates as well, if they
+// are not the host or the apprentice already and are about, awake and not drafted. They eat the next plate that
+// would spoil if one is left after the staff, and take the staff's thought (OS_LastPlates) either way; the
+// message names them as the cook of the night.
 //
 // REMINDER CARDS (OS_ReminderCard, OS_MakeReminderCards; CardName, cardsSent; in Bookings at noon). Printed
 // cards, cut from wood at a crafting spot, six from five logs. A host with Social 8 confirms the evening's
@@ -956,6 +961,12 @@
 // SETTLING UP DAY (Regulars.SettlingDay, SettleNotice, in BarProgress.cs; in Finished at the tip and with the
 // tab). See there: on the last day of a quadrum regulars with a tab come in, clear the whole slate and tip a
 // fifth more.
+//
+// THE CLEAN SLATE DRINK (round 1627; CleanSlateCup, slateCups, saved; Regulars.StoodCup, CleanSlate in
+// BarProgress.cs; in Finished with the tab; OS_Bar_CleanSlateCup). A regular who clears the whole of their slate on
+// settling up day is stood a cup of sake by the host, if a bottle is in reach and they drink: one bottle from the
+// ring, no charge, a good memory (+4, two days), and all next quadrum they come back after two thirds of their usual
+// gap. The tab's inspect line counts the cups so stood.
 //
 // TABS THAT CARRY (carryTabs, on the menu under the tab limit; Regulars.Carried, SetCarried, Interest in
 // BarProgress.cs; in Finished with the tab). With the box ticked a regular settles only what is past half the
@@ -4834,7 +4845,50 @@ namespace OpenSeas
             }
             if (eaten == 0) return;
             lastPlatesEaten += eaten;
-            Messages.Message(who + (eaten == 1 ? " ate" : " sat down together to") + " the last " + (eaten == 1 ? "plate" : "plates") + " at " + Label + " after closing: " + eaten + (eaten == 1 ? " that" : " that") + " would not have kept until opening.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+            string cookWord = "";
+            try
+            {
+                // THE COOK AT THE TABLE (round 1628): the cook of the night is asked to sit down with them
+                Pawn cook = TonightsCook();
+                if (cook != null)
+                {
+                    bool fed = false;
+                    if (going.Count > 0)
+                    {
+                        Thing plate = going[0];
+                        UseNote(plate);
+                        Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+                        if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                        if (cook.needs != null && cook.needs.food != null) cook.needs.food.CurLevel = Mathf.Min(cook.needs.food.MaxLevel, cook.needs.food.CurLevel + 0.5f);
+                        lastPlatesEaten++;
+                        fed = true;
+                    }
+                    if (th != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(th);
+                    cookWord = " " + cook.LabelShort + ", who cooked most of the night's plates, was asked to sit down with them" + (fed ? " and had one too." : ", and was passed a fork.");
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook at the table: " + e, 81237911); }
+            Messages.Message(who + (eaten == 1 ? " ate" : " sat down together to") + " the last " + (eaten == 1 ? "plate" : "plates") + " at " + Label + " after closing: " + eaten + (eaten == 1 ? " that" : " that") + " would not have kept until opening." + cookWord, new LookTargets(this), MessageTypeDefOf.SilentInput, false);
+        }
+
+        // THE COOK AT THE TABLE (round 1628): the colonist whose plates were eaten most at this bar this evening (the
+        // count kept for TEA FOR THE COOK, while it is still the evening's), if they are about and are not already at
+        // the table as host or apprentice. Null otherwise.
+        Pawn TonightsCook()
+        {
+            int oldest = GenLocalDate.HourOfDay(Map) < 4 ? GenDate.DaysPassed - 1 : GenDate.DaysPassed;     // (after midnight, the evening before)
+            if (dayCooks == null || dayCookN == null || dayCooks.Count == 0 || dayCooksOf < oldest) return null;
+            string best = null; int most = 0;
+            for (int i = 0; i < dayCooks.Count && i < dayCookN.Count; i++)
+                if (dayCookN[i] > most) { most = dayCookN[i]; best = dayCooks[i]; }
+            if (best.NullOrEmpty()) return null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == null || p.LabelShort != best) continue;
+                if (p == host || p == apprentice || p.Dead || p.Downed || p.Drafted || !p.Awake() || p.InMentalState) return null;
+                return p;
+            }
+            return null;
         }
         // REMINDER CARDS
         public const string CardName = "OS_ReminderCard";
@@ -4891,6 +4945,7 @@ namespace OpenSeas
         // STANDBY STOOL
         public int stoolDay = -1, stoolSaves;
         public int stoolPours;      // A DRINK WHILE THEY WAIT (round 1559): cups poured on the house to a party on the stool
+        public int slateCups;       // THE CLEAN SLATE DRINK (round 1627): cups stood to regulars who cleared their slates
         // READING THE PARTY
         public int readTold;        // the heldUntil of the hold the host has already read
         public bool PartyRead
@@ -5744,6 +5799,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stoolDay, "stoolDay", -1);
             Scribe_Values.Look(ref stoolSaves, "stoolSaves");
             Scribe_Values.Look(ref stoolPours, "stoolPours");
+            Scribe_Values.Look(ref slateCups, "slateCups");
             Scribe_Values.Look(ref sentBy, "sentBy");
             Scribe_Values.Look(ref sentName, "sentName");
             Scribe_Values.Look(ref sentCount, "sentCount");
@@ -9184,6 +9240,25 @@ namespace OpenSeas
             bool told = host != null && host.Spawned && host.Map == Map && !host.Dead;
             if (told) MoteMaker.ThrowText(host.DrawPos, Map, "Out of sake", new Color(1f, 0.75f, 0.5f), 4f);
             Messages.Message((diner != null ? diner.LabelShort : "A night owl") + " has had the last bottle of sake in reach of " + Label + "." + (told ? " " + host.LabelShort + " is told at once:" : "") + " the late shift is out of sake until more is brought." + (brew ? " The catch board's \"to cook\" list asks for a brew." : ""), new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
+
+        // THE CLEAN SLATE DRINK (round 1627): the host stands a regular who has just cleared their whole slate on
+        // settling up day a cup of sake, if a bottle is in reach and they drink. True if one was poured.
+        bool CleanSlateCup(Pawn diner)
+        {
+            if (diner == null || diner.Dead || NoDrinker(diner) || !diner.RaceProps.Humanlike) return false;
+            Thing cup = Sake();
+            if (cup == null) return false;
+            UseNote(cup);
+            Thing one = cup.stackCount > 1 ? cup.SplitOff(1) : cup;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            Poured(BarDrinks.Sake);
+            slateCups++;
+            Regulars.StoodCup(diner);
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_Bar_CleanSlateCup");
+            if (th != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(th);
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.4f), Map, "A clean slate", new Color(0.85f, 0.95f, 0.75f), 3.5f);
+            return true;
         }
 
         // A DRINK WHILE THEY WAIT (round 1559): a cup on the house for a late party on the standby stool, once
@@ -14514,6 +14589,11 @@ namespace OpenSeas
                         Pay(settled);
                     }
                     if (slateDay) why += ", their slate cleared for settling up day";
+                    if (slateDay && due >= owed)
+                    {
+                        try { if (CleanSlateCup(diner)) why += ", and stood a cup of sake by the host for it"; }       // THE CLEAN SLATE DRINK
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the clean slate drink: " + e, 81237910); }
+                    }
                     if (carryTabs && due < owed) why += ", with " + (owed - due) + " silver left running on their tab";
                 }
                 int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
@@ -15179,7 +15259,7 @@ if (BarProgress.FishOfDay != null)
             if (cat != null) sb.AppendLine("The bar's cat: " + cat.LabelShort + (CatNear ? " (near; one diner in four is charmed)" : " (away)"));
             if (bookings > 0) sb.AppendLine("Booked for this evening (from " + BookHour + "h): " + bookings + (bookings == 1 ? " seat" : " seats") + (bookName.NullOrEmpty() ? "" : ", the " + bookName + " party" + (bookWish > 0 ? ", who asked for " + WishLabel(bookWish) : "")));
             int tabs = Regulars.TabTotal();
-            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? (carryTabs ? " (carrying, a tenth a season)" : "") : " (no new tabs)"));
+            if (runTabs || tabs > 0) sb.AppendLine("Regulars' tabs: " + tabs + " silver owed" + (runTabs ? (carryTabs ? " (carrying, a tenth a season)" : "") : " (no new tabs)") + (slateCups > 0 ? "; " + slateCups + (slateCups == 1 ? " cup" : " cups") + " stood for a clean slate" : ""));
             Pawn plant = Rival.Spotted(this);
             if (plant != null) sb.AppendLine("Something is off about " + plant.LabelShort + ": they are making notes and have not looked at the menu.");
             string regs = Regulars.Names();
