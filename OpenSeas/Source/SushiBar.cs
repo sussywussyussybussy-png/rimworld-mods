@@ -62,7 +62,7 @@
 // the bill. The grand dishes are dressed in the kitchen and take none. One menu switch governs them all.
 //
 // THE QUEUE (queue, queued; Queue in BarTick). When every seat is taken, people who would have sat down wait near
-// the bar instead, up to four of them, and are given the next seats before anybody else. One who has queued for an
+// the bar instead, up to four of them (six with two benches), and are given the next seats before anybody else. One who has queued for an
 // hour gives up (no review, but it is not good for the bar's name: half a point). The first time each day the queue
 // reaches three, word gets about that the place is worth queueing for, and the next party comes sooner.
 //
@@ -2469,6 +2469,12 @@
 // up. If the bar pours tea and has a pot in reach and a host at it, each of them is, once, poured a cup while they
 // wait: a pot is used up for every three cups, they leave a few silver for it, and the wait starts again for them.
 //
+// A LONGER BENCH, A LONGER QUEUE (round 1654; QueueRoom, QueueLongest; BarProgress.SecondBenchNear; in QueueTidy,
+// ToldWait and QueueWaitTold). With two waiting benches within the bar's six cells the queue may be six long, not
+// four: the first three wait at the nearer bench and the rest at the other (with numbered tickets on, only the
+// first two stay at a bench, as before). The wait the host tells somebody joining the line and the wait in the
+// bar's own text are worked out the same way (QueueWaitTold), so the fifth and sixth are told what the pane says.
+//
 // RUSH THE ORDER (the "Rush it" button, beside "Cook to order"; RushOrder). When diners wait for what the stock does
 // not have and the bar has a host who can leave it, the host may be sent to cook it themselves: the dishes are put
 // on the bills exactly as "Cook to order" does, and then the host is given the game's own order to work that table
@@ -2895,7 +2901,7 @@ namespace OpenSeas
         bool ToldWait(Pawn joiner, int now)
         {
             int at = queue.Count - 1;
-            int wait = at < 0 ? 0 : QueueWait(at) + at * 250;      // a sitting for each full bar ahead, and six minutes for each one ahead in the line
+            int wait = at < 0 ? 0 : QueueWaitTold(at);
             if (at < 0 || queue[at] != joiner || !HostAvailable || wait <= 1250) return true;
             int minutes = Mathf.CeilToInt(wait / 41.67f);
             if (Regulars.Is(joiner) || joiner.thingIDNumber % 2 == 0)
@@ -4645,6 +4651,9 @@ namespace OpenSeas
         public List<int> queued = new List<int>();          // when each joined
         public int queueDay = -1;
         public const int QueueMost = 4, QueueFor = 2500;
+        // A LONGER BENCH, A LONGER QUEUE (round 1654): with two waiting benches by the bar the line may be six long
+        public const int QueueLongest = 6;
+        public int QueueRoom { get { return Spawned && BarProgress.SecondBenchNear(this) != null ? QueueLongest : QueueMost; } }
         List<int> greeted = new List<int>();                // ids of regulars met at the door, until their plate (not saved)
         List<int> greetSaw = new List<int>();               // ids of those who watched it from the queue (not saved)
         public bool tickets;                                // NUMBERED TICKETS: those past second in the line may wander
@@ -6267,6 +6276,13 @@ namespace OpenSeas
             Messages.Message("The house has moved: " + Label + " carries on where " + was + " left off, with its name, its host, its reputation and its book.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // TOLD THE WAIT, and the bar's own text (A LONGER BENCH, round 1654): a sitting for each full bar ahead, and six
+        // minutes for each one ahead in the line, so the fifth and sixth on two benches hear the same as the pane says.
+        public int QueueWaitTold(int place)
+        {
+            return place < 0 ? 0 : QueueWait(place) + place * 250;
+        }
+
         // QUEUE NUMBER: about how many ticks the one at this place in the line (0 is first) has still to wait.
         public int QueueWait(int place)
         {
@@ -6773,7 +6789,7 @@ namespace OpenSeas
                 if (h >= openHour || !open || DayOffToday) { earlyStage = 0; return; }
                 earlyStage = 2;
                 bool streak = soldStreak >= 3;                 // SELL-OUT STREAK
-                for (int k = 0; k < (streak ? 5 : 3) && queue.Count < QueueMost; k++)
+                for (int k = 0; k < (streak ? 5 : 3) && queue.Count < QueueRoom; k++)
                 {
                     Pawn early = BarMap.Of(Map).PickGuest(this, SeatCell(0));
                     if (early == null || queue.Contains(early)) break;
@@ -9903,7 +9919,7 @@ namespace OpenSeas
                     if (--missLeft <= 0) { missed = false; chance = (0.3f + reputation / 180f) * HourCrowd; }
                 }
             }
-            if (full && !BanquetOn && queue.Count < QueueMost && Rand.Chance(chance * 0.5f))
+            if (full && !BanquetOn && queue.Count < QueueRoom && Rand.Chance(chance * 0.5f))
             {
                 Pawn joiner = BarMap.Of(Map).PickGuest(this, SeatCell(0));
                 if (joiner != null && !queue.Contains(joiner))
@@ -10136,6 +10152,7 @@ namespace OpenSeas
         {
             while (queued.Count < queue.Count) queued.Add(now);
             Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
+            Thing bench2 = queue.Count > 3 && bench != null ? BarProgress.SecondBenchNear(this) : null;      // A LONGER BENCH (round 1654): the fourth and after wait at the other
             Thing menuStand = queue.Count > 0 ? BarProgress.MenuStand(this) : null;        // READING THE MENU
             if (queue.Count == 0 && menuGoing.Count > 0) menuGoing.Clear();
             if (queue.Count == 0 && queueTea.Count > 0) queueTea.Clear();
@@ -10163,7 +10180,8 @@ namespace OpenSeas
                     MoteMaker.ThrowText(DrawPos, Map, "The place passes on", new Color(0.85f, 0.85f, 0.85f), 3.5f);
                     continue;
                 }
-                if (bench != null && !queueTea.Contains(p.thingIDNumber) && p.Position.InHorDistOf(bench.Position, 2.9f) && HostAvailable && host.CurJobDef == TendDef && Rand.Chance(0.3f))
+                Thing mine = bench2 != null && i >= 3 ? bench2 : bench;
+                if (bench != null && !queueTea.Contains(p.thingIDNumber) && p.Position.InHorDistOf(mine.Position, 2.9f) && HostAvailable && host.CurJobDef == TendDef && Rand.Chance(0.3f))
                 {
                     Thing pot = Tea();
                     if (pot != null)
@@ -10198,7 +10216,7 @@ namespace OpenSeas
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
                     Building_SushiBar over = Sister;        // SISTER BARS
-                    if (over != null && over.open && over.Hours && !over.BanquetOn && over.queue.Count < QueueMost && !over.queue.Contains(p))
+                    if (over != null && over.open && over.Hours && !over.BanquetOn && over.queue.Count < over.QueueRoom && !over.queue.Contains(p))
                     {
                         over.queue.Add(p); over.queued.Add(now);
                         MoteMaker.ThrowText(p.DrawPos, Map, "Sent over to " + over.Label, new Color(0.75f, 0.95f, 0.7f), 3.5f);
@@ -10240,10 +10258,10 @@ namespace OpenSeas
                     if (!p.Position.InHorDistOf(bench.Position, 2.9f)) { MoteMaker.ThrowText(p.DrawPos, Map, "Number up!", new Color(1f, 0.9f, 0.5f), 3.5f); Sound("OS_Bar_HandBell"); }
                 }
                 if (p.CurJobDef == JobDefOf.Goto) continue;
-                if (bench != null ? p.Position.InHorDistOf(bench.Position, 2.9f) : p.Position.InHorDistOf(Position, 6.9f)) continue;
+                if (bench != null ? p.Position.InHorDistOf(mine.Position, 2.9f) : p.Position.InHorDistOf(Position, 6.9f)) continue;
                 IntVec3 near;
                 Map map = Map;
-                if (CellFinder.TryFindRandomCellNear(bench != null ? bench.Position : SeatCell(1), map, bench != null ? 1 : 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out near))
+                if (CellFinder.TryFindRandomCellNear(bench != null ? mine.Position : SeatCell(1), map, bench != null ? 1 : 4, delegate(IntVec3 c) { return c.Standable(map) && !c.Fogged(map) && p.CanReach(c, PathEndMode.OnCell, Danger.Some); }, out near))
                     p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, near), JobCondition.InterruptForced, null, false, true);
             }
         }
@@ -15268,7 +15286,7 @@ namespace OpenSeas
             }
             if (reopenDay == GenDate.DaysPassed) sb.AppendLine(ReopenNow ? "Reopening night: the regulars are here to see the new room." : "Reopening night is this evening, from 17h.");
             if (toldStayed + toldLeft > 0) sb.AppendLine("Told the wait at the door: " + toldStayed + " stayed, " + toldLeft + " went without hard feelings.");
-            if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " waiting for a seat. The last of them has about " + Mathf.CeilToInt(QueueWait(queue.Count - 1) / 41.67f) + " minutes to wait.");
+            if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " of " + QueueRoom + " waiting for a seat" + (QueueRoom > QueueMost ? ", on two benches" : "") + ". The last of them has about " + Mathf.CeilToInt(QueueWaitTold(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
             if (houseCups > 0) sb.AppendLine("The house's own bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip a fifth more).");

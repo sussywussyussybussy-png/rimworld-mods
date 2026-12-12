@@ -1442,6 +1442,24 @@ namespace OpenSeas
             return best;
         }
 
+        // A LONGER BENCH, A LONGER QUEUE (round 1654): the next nearest waiting bench in the same six cells, other
+        // than the nearest (null if there is only the one, or none).
+        public static Thing SecondBenchNear(Building_SushiBar bar)
+        {
+            Thing first = BenchNear(bar);
+            if (first == null) return null;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(first.def);
+            Thing best = null;
+            float bestDist = 9999f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i] == first) continue;
+                float d = all[i].Position.DistanceTo(bar.Position);
+                if (d <= DecorRadius && d < bestDist) { best = all[i]; bestDist = d; }
+            }
+            return best;
+        }
+
         // The ice box (OS_IceBox): fish packed in it go off at half the pace. Every 250 ticks, half of what the warmth
         // of the place put on them in that time is taken off again. A live fish (rot below nothing) is left alone.
         public const float IceFactor = 0.5f;
