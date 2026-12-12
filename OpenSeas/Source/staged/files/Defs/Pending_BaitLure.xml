@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- SOMETHING ON THE LINE (round 1635, PitBait.Fishing): nothing that hunts came for the bait, and something small took the hook -->
+  <ThoughtDef>
+    <defName>OS_PitThought_BaitLineCatch</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>landed one on a bait line</label>
+        <description>I threw the meat out for the hunters and nothing came, and then the line went tight. I brought it in hand over hand in the dark, not knowing what was on the end. It was only a little thing, and alive, and I was absurdly pleased.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

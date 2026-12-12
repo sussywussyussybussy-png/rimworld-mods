@@ -26971,7 +26971,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitBaitLine</defName>
     <label>bait line</label>
-    <description>A steel hook through a lump of raw meat, a lead weight, and a coil of line. Thrown well out into the dark, it gives the things that hunt divers something easier to hunt.</description>
+    <description>A steel hook through a lump of raw meat, a lead weight, and a coil of line. Thrown well out into the dark, it gives the things that hunt divers something easier to hunt. On a quiet night something smaller takes it instead.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitBaitLine</texPath>
       <graphicClass>Graphic_Single</graphicClass>
