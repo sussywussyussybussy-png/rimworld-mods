@@ -345,6 +345,8 @@ namespace OpenSeas
                     Most(p, jars, x, z, 0.85f);
                 }
             for (int z = b.minZ + 16; z <= back - 11; z += 5) { Most(p, F("BentwoodChair"), b.minX + 11, z, 0.6f); Most(p, F("BentwoodChair"), b.maxX - 11, z, 0.6f); }
+            for (int z = b.minZ + 22; z <= back - 13; z += 18)
+                for (int x = b.minX + 24; x <= b.maxX - 24; x += 24) if (!new IntVec3(x, 0, z).InHorDistOf(p.mid, 16f)) Most(p, F("Gasolier"), x, z, 0.9f);   // the gasoliers over the shop (round 35)
             // the back rooms
             CellRect dispensary = Span(b.minX, back, x1, b.maxZ), lab = Span(x1, back, x2, b.maxZ), stock = Span(x2, back, b.maxX, b.maxZ);
             Along(p, drawers, dispensary, 1, 0.9f);
@@ -412,6 +414,9 @@ namespace OpenSeas
                     if (Chance(0.45f)) Put(p, dummy, x + Rand.Range(1, 7), z + 3);
                     if (Chance(0.25f)) Put(p, dummy, x - 2, z + Rand.Range(-1, 3));
                 }
+            // the gasoliers over the cutting room, in the aisles between the tables (round 35, lit at night)
+            for (int z = front + 10; z <= back - 4; z += 14)
+                for (int x = b.minX + 19; x <= b.maxX - 8; x += 28) if (!new IntVec3(x, 0, z).InHorDistOf(p.mid, 15f)) Most(p, F("Gasolier"), x, z, 0.9f);
             // behind: the sewing room, the cloth store, the fitting room
             CellRect sew = Span(b.minX, back, x1, b.maxZ), store = Span(x1, back, x2, b.maxZ), lobby = Span(x2, back, x3, b.maxZ), fit = Span(x3, back, b.maxX, b.maxZ);
             for (int z = sew.minZ + 4; z <= sew.maxZ - 3; z += 4)

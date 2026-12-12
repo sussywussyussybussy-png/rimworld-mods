@@ -131,4 +131,37 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 35: the gasolier, over the shop floors of the tailor's, the chemist's and the garage office (art_gasolier.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Gasolier</defName>
+    <label>gasolier</label>
+    <description>A brass gas chandelier hanging over the shop floor, three tulip shades on curved arms, the glass gone grey. There is still gas in the pipe; you can hear it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Gasolier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GasolierLit</defName>
+    <label>gasolier, lit</label>
+    <description>The gasolier at night, all three mantles lit and hissing softly, white light over the counters for customers who are not coming.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GasolierLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,236,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

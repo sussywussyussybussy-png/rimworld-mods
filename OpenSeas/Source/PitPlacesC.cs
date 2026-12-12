@@ -572,6 +572,7 @@ namespace OpenSeas
                 IntVec3 srDoor = door + inward * sr + across * (half - 1);
                 p.Clear(srDoor); p.doors.Add(srDoor);
                 for (int k = -half + 1; k <= half - 3; k += 2) { IntVec3 c = door + inward * (depth - 2) + across * k; Most(p, F("PaperBales"), c.x, c.z, 0.5f); }
+                { IntVec3 g = door + inward * 3; Most(p, F("Gasolier"), g.x, g.z, 0.85f); }                 // the gasolier inside the door (round 35)
                 if (kind == 3 || kind == 4)
                 {
                     // the barber's chairs before their mirrors, or the tea room's tables, in rows down the shop
@@ -619,7 +620,7 @@ namespace OpenSeas
             CellRect office = Span(ws.minX, ws.minZ, mx + G(22), mz + G(65));
             VWall(p, office.maxX, office.minZ, office.maxZ); HWall(p, office.minX, office.maxX, office.maxZ);
             Gap(p, new IntVec3(mx + G(15), 0, ws.minZ), true, 3); Gap(p, new IntVec3(office.maxX, 0, mz + G(59)), false, 3);
-            Put(p, F("JobBoard"), mx + G(12), office.maxZ - 1); Put(p, F("JobBoard"), mx + G(15), office.maxZ - 1); Put(p, F("LedgerDesk"), mx + G(15), mz + G(60));
+            Put(p, F("JobBoard"), mx + G(12), office.maxZ - 1); Put(p, F("JobBoard"), mx + G(15), office.maxZ - 1); Put(p, F("LedgerDesk"), mx + G(15), mz + G(60)); Put(p, F("Gasolier"), mx + G(13), mz + G(57));
             Put(p, F("TyreStack"), office.minX + 1, office.minZ + 2); Put(p, F("OilDrum"), office.minX + 1, office.minZ + 4);
             PadRect(p, Span(mx + G(31), mz + G(59), mx + G(32), mz + G(73)), p.lo);                                            // the inspection pit
             PutBig(p, F("CarOnRamp"), new IntVec3(mx + G(48), 0, mz + G(66)));
