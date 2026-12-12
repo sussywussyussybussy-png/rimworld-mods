@@ -15,4 +15,60 @@
     </stages>
   </ThoughtDef>
 
+  <!-- round 1490: the school photograph, given the first time the drowned school sits for it (PitSchool.Photograph, Building_PitSchoolPhoto); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSchoolPhoto</defName>
+    <label>school photograph</label>
+    <description>A long photograph in a dark frame: the whole drowned school on benches in rows, fish and a frog and a marabou in a gown, and among them, squinting, people from the colony. Nobody was under the camera's cloth.</description>
+    <thingClass>OpenSeas.Building_PitSchoolPhoto</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSchoolPhoto</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>350</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- round 1490: looking at the school photograph at home (Building_PitSchoolPhoto) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SchoolPhoto</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the school photograph</label>
+        <description>I looked at the school photograph from the drowned school this evening. Rows of fish on benches, a frog cross-legged at the front, and our people in among them, squinting. It looks like any school photograph. That's the strange part.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>in the school photograph</label>
+        <description>I'm in the school photograph from the drowned school, back row, between a pencil fish and a marabou in a gown. I'm squinting. I always squinted in school photographs. Some things you take with you.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>faces in the photograph</label>
+        <description>I looked at the school photograph this evening. One of the faces in the back row isn't with us any more. Still there, though, squinting, between the fish, as if they'd only just been told to keep still.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -189,6 +189,7 @@ namespace OpenSeas
         public List<int> pressed = new List<int>();                             // round 782: divers an ironing lobster has pressed, this dive
         public bool registerCalled;                                             // round 792: the register has been called, this dive
         public bool truantAbsent, truantFound;                                  // round 1489: the truant missed the register, and has been found, this dive
+        public bool photoDay;                                                   // round 1490: the school photograph has been taken, this dive
         public bool bellHung, bellRung;                                         // round 791: the school bell, hung and rung, this dive
         public int detentionUntil;                                              // the tick detention ends
         public Dictionary<int, int> bellNear = new Dictionary<int, int>();    // diver -> looks at the school bell
@@ -1574,6 +1575,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref registerCalled, "osRegisterCalled", false);
             Scribe_Values.Look(ref truantAbsent, "osTruantAbsent", false);
             Scribe_Values.Look(ref truantFound, "osTruantFound", false);
+            Scribe_Values.Look(ref photoDay, "osPhotoDay", false);
             Scribe_Values.Look(ref bellRung, "osBellRung", false);
             Scribe_Values.Look(ref detentionUntil, "osDetentionUntil", 0);
             Scribe_Collections.Look(ref bellNear, "osBellNear", LookMode.Value, LookMode.Value);
