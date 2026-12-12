@@ -86,6 +86,7 @@ namespace OpenSeas
             try { Exclusive.Patch(h, notes); } catch (Exception e) { Log.Error("[Open Seas] Exclusive: " + e); }
             try { NetMelee.Patch(h, notes); } catch (Exception e) { Log.Error("[Open Seas] the hand net: " + e); }
             PitImagine.PatchRenames(h);
+            try { PitMenagerie.PatchBars(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] eel bars in a cell: " + e.Message); }
             try { PitMusic.Patch(h, notes); } catch (Exception e) { Log.Warning("[Open Seas] the cesspit's music: " + e.Message); }
             FishGrade.Patch(h, notes);
             BarProgress.Patch(h, notes);

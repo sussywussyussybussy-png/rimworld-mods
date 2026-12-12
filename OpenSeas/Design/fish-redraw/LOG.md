@@ -1549,3 +1549,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-11, round 345: the night mail (phase 2)
 - A second signal gurnard turned green brings the night mail through the station an hour later: letter, +3 for divers on platforms, a mailbag thrown off. Design round 1458.
 - Files: Source/PitStation.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 346: eel bars (phase 2)
+- Bars eels butcher into eel bars; 4+ in a prisoner's room at home make prison breaks 3x slower to start (Harmony postfix). New art PitEelBar. Design round 1459.
+- Files: Source/PitMenagerie.cs, Source/PitKeepsakes.cs, Source/Main.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py, Textures/OpenSeas/Cesspit/PitEelBar.png, Design/Cesspit.md. Compiled clean.

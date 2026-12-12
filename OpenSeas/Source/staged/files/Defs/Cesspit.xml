@@ -31637,4 +31637,29 @@ Brought down to the upturned aquarium (it comes round again) and used beside one
     </stages>
   </ThoughtDef>
 
+
+  <!-- EEL BARS (round 1459, PitMenagerie.cs Bars_Post; from a bars eel, PitKeepsakes) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitEelBar</defName>
+    <label>eel bar</label>
+    <description>A bars eel from the drowned menagerie, dried stiff and straight and as hard as the cage bars it used to pass itself off as, dark grey with rings of rust down it and one small pale eye at the top that still, now and then, opens. No saw has ever got through one.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitEelBar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>25</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

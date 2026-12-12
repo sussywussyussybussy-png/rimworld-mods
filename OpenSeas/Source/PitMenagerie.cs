@@ -99,6 +99,9 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using HarmonyLib;
+using System.Reflection;
+using System.Text;
 
 namespace OpenSeas
 {
@@ -443,6 +446,40 @@ namespace OpenSeas
         }
 
         public const string EscDef = "Fish_Pit_Escapologist", EelDef = "Fish_Pit_BarsEel";
+
+        // ---------------------------------------------------------------- eel bars (round 1459)
+        // A bars eel butchered dries stiff as iron (OS_PitEelBar, PitKeepsakes). BarsInCell or more of them set down in a
+        // prisoner's room at home make it barred the way the menagerie's cages were: nobody can saw through an eel, so
+        // a prisoner in that room is BarsFactor times slower to start a break (the break's mean time is multiplied).
+        public const string EelBarDef = "OS_PitEelBar";
+        public const int BarsInCell = 4;
+        public const float BarsFactor = 3f;
+
+        public static void PatchBars(Harmony h, List<string> notes)
+        {
+            MethodInfo m = AccessTools.Method(typeof(PrisonBreakUtility), "InitiatePrisonBreakMtbDays");
+            if (m != null) h.Patch(m, null, new HarmonyMethod(typeof(PitMenagerie), "Bars_Post"));
+            else notes.Add("eel bars: the prison-break timing was not found, so eel bars do nothing");
+        }
+
+        static ThingDef eelBar;
+        static void Bars_Post(Pawn pawn, StringBuilder sb, ref float __result)
+        {
+            try
+            {
+                if (__result <= 0f || pawn == null || !pawn.Spawned) return;
+                if (eelBar == null) eelBar = DefDatabase<ThingDef>.GetNamedSilentFail(EelBarDef);
+                if (eelBar == null) return;
+                Room room = pawn.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                int n = 0;
+                foreach (Thing t in room.ContainedThings(eelBar)) n += t.stackCount;
+                if (n < BarsInCell) return;
+                __result *= BarsFactor;
+                if (sb != null) { sb.AppendLine(); sb.Append("  Eel bars: x" + BarsFactor.ToString("0.#")); }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] eel bars in a cell: " + e, 81237139); }
+        }
 
         // THE ESCAPOLOGIST'S JOKE (round 1394). At night, a diver standing in the doorway of a cage that has been opened
         // (within a step), with an escapologist spiny mouse near (PickReach), may be shut in: one chance in ShutOdds a look,
