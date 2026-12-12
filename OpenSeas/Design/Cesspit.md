@@ -1505,7 +1505,7 @@ What it means for the build:
 - - Stop it up: a bung eel that a drayman shark is chasing dives head first into a cask, and the shark noses the cask for a while and forgets the diver it was after.
 - - The spile and the shive: a diver who carries a bung eel's cast-off bung home can stop up a leaking roof tile with it, and that room stays dry in any storm.
 - - Too tight: a diver bunged twice in a dive is stopped up so tight their breath comes short, and they move slower until it eases.
-- - Boiling over: a copper cuttle that a drayman shark noses goes hot all at once, and the shark backs off scalded.
+- ~~- Boiling over: a copper cuttle that a drayman shark noses goes hot all at once, and the shark backs off scalded.~~ Done in round 1615.
 - - A brew on: at night, a copper cuttle settled in the cold copper starts a brew, and a diver who sits up with it till morning finds a fresh cask in the cellar.
 - - A warming pan for home: the brewery's copper warming pan, which, slipped into a bed, keeps whoever sleeps in it warm through the coldest night.
 - - The empties: a drayman shark that has hauled every diver off once in a dive goes and stacks itself by the yard gate like a crate of empties, and hunts no more that night.
@@ -1521,7 +1521,7 @@ What it means for the build:
 - - The milkmaid shark: it hunts the dairy at night, and a diver it catches is left as tired as if they had done the morning milking.
 - - The herd whale: a vast whale mottled black and white like a dairy cow, at whose passing every pail in the dairy is full of milk again.
 - - A cheese for the bar: a cheese unwrapped in the drowned dairy can be brought up and served at the sushi bar as a sweet course, and diners who eat it talk about it for days.
-- - The dairymaid's stool: a three-legged milking stool from the dairy floor that, set by a colony's animal pens, makes milking quicker and the animals calmer.
+- ~~- The dairymaid's stool: a three-legged milking stool from the dairy floor that, set by a colony's animal pens, makes milking quicker and the animals calmer.~~ Done in round 1599.
 - - Butter stamps: each butter cuttle carries the pattern of a different farm's butter stamp, and a diver who collects them all learns the name of every farm the dairy served.
 - - Butter for the bar: a diver who has made butter with the churn crab brings a pat up, and the sushi bar's next fried dish is the better for it.
 - - Turned: a churn crab that a milkmaid shark bumps against turns the shark round and round until it is dizzy and swims off the wrong way.
@@ -1580,7 +1580,7 @@ What it means for the build:
 - - The drowned apiary: telling the bees, the old custom of telling the hives the news, as its hour
 - ~~- A jar of the apiary's honey could sweeten a meal at the sushi bar, as the cathedral salt does~~ Done in round 1526.
 - - The queen shark could be followed by a swarm that scatters when smoked by the smoke jelly
-- - Telling the bees: at the apiary's hour, a diver tells the skeps the colony's news (a recent death, birth or wedding) and the hives answer
+- ~~- Telling the bees: at the apiary's hour, a diver tells the skeps the colony's news (a recent death, birth or wedding) and the hives answer~~ Done in round 1616.
 - - A diver who opens the bees' own jar could put it back for the hungry gap, and be thanked by the whole garden
 - ~~- Honey from the apiary at the sushi bar, a drizzle that turns any plate sweet~~ Done in round 1526.
 - - A bit of drowned comb brought home could be set into a wall, making that room a little more beautiful
@@ -1601,7 +1601,7 @@ What it means for the build:
 - - Honey on a sting, the old cure: opening a jar at the skeps could take the swelling down at once
 - - A diver stung many times in one dive could become immune for the rest of it, like an old beekeeper
 - - Telling the bees at the apiary's hour could send the queen shark back to the hive for the night
-- - Telling the bees real news: name the colony's most recent death, birth or wedding from the game's records
+- ~~- Telling the bees real news: name the colony's most recent death, birth or wedding from the game's records~~ Done in round 1616.
 - - If the bees are not told for several dives running, the skeps could fall silent and the jars harder to find
 - - The finale's gift could be a little skep for home that hums when there is news to tell
 - - The hive whale could leave a trail of drifting comb behind it that divers can gather as a little honey to bring home
@@ -4550,6 +4550,126 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1640 (12 Dec), read sooner
+A host at their post reads a late booked party's held seat the sooner the more socially able they are: at once for the very best, a quarter of the hour in for the good, half the hour in as before for the rest.
+Files: Source/SushiBar.cs (PartyRead, ReadAfter, ReadParty)
+
+### Round 1639 (12 Dec), drinks in the booking alert
+In the last day before a banquet whose magnate asked for a drink with every plate, the booking alert counts the cups in the bar's reach against the plates owed and says so when they fall short. ErrorOnce 81237970.
+Files: Source/SushiBar.cs (CupsInReach, BookingShort), Source/BookingAlert.cs (comment)
+
+### Round 1628 (12 Dec), the cook at the table
+At the last plates after closing, whoever cooked the plates eaten most at the bar that evening is asked to sit down with the host and apprentice, eats with them if there is a plate left, and is named in the after-closing message as the cook of the night. ErrorOnce 81237911.
+Files: Source/SushiBar.cs (TonightsCook, LastPlates)
+
+### Round 1627 (12 Dec), the clean slate drink
+A regular who clears their whole tab on settling up day is stood a cup of sake by the host, if there is a bottle in reach and they drink: OS_Bar_CleanSlateCup (+4), and they come back a little sooner for the next quadrum. ErrorOnce 81237910.
+Files: Source/SushiBar.cs (CleanSlateCup), Source/BarProgress.cs, Defs Pending_SushiBar9.xml
+
+### Round 1626 (12 Dec), the three shells by the bed
+The shelled ones' shells, nautilus, ammonite and orthocone, kept in a colonist's own bedroom are a comfort at night: OS_PitThought_ShellsByBed, more for two kinds and most for all three. Also fixed: a stuffed fish board that was torn down or burnt took its fish with it; now it drops it. ErrorOnce 81237901.
+Files: Source/PitKeepsakes.cs, Source/PitFishMount.cs, Defs Pending_HomeKeepsakes.xml
+
+### Round 1625 (12 Dec), the keeper's fang, told again
+Whoever holds the keeper's fang ends up telling the story again: set down in a dining room, rec room, bedroom or the sushi bar's room, once a day when two or more are gathered, the nearest picks it up and tells the story of the lair again: OS_PitThought_ToldKeeperTale (+3) for the teller, OS_PitThought_HeardKeeperTale (+2) for the rest. ErrorOnce 81237900.
+Files: Source/PitKeeperFang.cs (new), Defs Cesspit.xml (OS_PitKeeperFang), Pending_HomeKeepsakes.xml
+
+### Round 1624 (12 Dec), holding paws
+Sea otters sleep holding paws so as not to drift apart, and now and then, by day, an otter beside two divers standing side by side takes one's hand and puts it in the other's: each thinks a little better of the other (OS_PitThought_OtterPawsWith) and has OS_PitThought_OtterPaws (+3). Also fixed: the otter's pearl gift could stop coming after loading another save.
+Files: Source/PitOtter.cs, Defs Pending_OtterGaribaldi.xml
+
+### Round 1623 (12 Dec), outlasted by a garibaldi
+A garibaldi on the kelp cathedral thumps a diver standing on its patch, and a diver thumped three times in a dive who still has not gone is given up on: it goes back to tending its weed round their feet as though they had grown there ("fine."), and OS_PitThought_GaribaldiGaveUp (+3).
+Files: Source/PitGaribaldi.cs, Defs Pending_OtterGaribaldi.xml
+
+### Round 1622 (12 Dec), a lost diver's statue brought home
+A colonist beside the drowned hall's statue of a diver who never came up can bring them home: the statue comes loose as OS_PitLostStatueHome, to be carried up or sent up the line, and the first time it stands at home the grief for them goes, everyone has OS_PitThought_LostStatueHome (+4), and the hall never raises that statue again. ErrorOnce 81237881-81237883.
+Files: Source/PitLostStatue.cs, Source/CesspitDive.cs, Defs Pending_FossilsStone.xml, PitArt_FossilsStone.py, Textures/OpenSeas/Cesspit/PitLostStatueHome.png
+
+### Round 1621 (12 Dec), a fossil turned over at home
+A loose fossil can be sat with and turned over at home, and the fossil is kept: the colonist learns a little and has OS_PitThought_FossilTurned (+3), and a message says what they noticed this time, twenty-nine ribs and a thirtieth begun, or a thumbprint far too old to be anyone's. ErrorOnce 81237880.
+Files: Source/PitFossils.cs, Defs Cesspit.xml (OS_PitFossil), Pending_FossilsStone.xml
+
+### Round 1620 (12 Dec), the last of the matcha
+When a tea ceremony, a dusting of matcha or a tea pairing uses the last of the matcha in reach, the host tells the guest it was the last of it, and they have OS_Bar_LastOfTheMatcha (+2); a message says there is none left until more is ground. ErrorOnce 81237872.
+Files: Source/SushiBar.cs (LastMatcha), Defs Pending_SushiBar8.xml
+
+### Round 1619 (12 Dec), the owl's corner
+On the late shift a night owl takes the open seat at the far end of the bar from the door, and when a night owl opens their bottle with another eating in the seat beside them, they pour for them: the neighbour pays their half and both have OS_Bar_OwlsSharedABottle (+3). ErrorOnce 81237870-81237871.
+Files: Source/SushiBar.cs (OwlCorner, OwlSharesBottle), Defs Pending_SushiBar8.xml
+
+### Round 1618 (12 Dec), lost in the silt
+Silt clouds only blocked guns; the cesspit's hunters see by their own sight and ignored them. Now a diver or hunter in a cloud of silt is seen from much closer only, a hunter after a diver in a cloud may lose them, and a diver standing on silt has a button to kick up a thick cloud of it, once an hour, which loses every hunter after them from further off (PitSiltKick). ErrorOnce 81237860-81237862.
+Files: Source/PitSiltCloud.cs, Source/PitHunt.cs, Source/CesspitDive.cs, PitArt_SiltBrinicle.py, Textures/OpenSeas/Cesspit/PitSiltKick.png
+
+### Round 1617 (12 Dec), a sting wash in the pack
+A sting wash only worked from a bottle lying on the ground of the same map, and stings only happen on the cesspit's layers, so a bottle carried down in a pack was no use. Now a bottle in the doctor's pack, the patient's, or, with no doctor free, the stung diver's own, washes the sting there and then.
+Files: Source/PitStingWash.cs
+
+### Round 1616 (12 Dec), telling the bees real news
+At ten in the morning, telling the bees now gives them the colony's real news when there is any: a death, and a strip of black is tied to every skep and the hum comes back low; a wedding, and a white favour on every skep; a birth, with the baby named. With nothing new, the old news as before. ErrorOnce 81237851.
+Files: Source/PitApiary.cs
+
+### Round 1615 (12 Dec), boiling over
+At night a hunting drayman lammergeier that noses at a copper snub-nosed monkey finds it goes hot all at once, like a copper boiling over: the bird is scalded, stunned and thrown back, and carries nobody off for a while. ErrorOnce 81237850.
+Files: Source/PitBrewery.cs
+
+### Round 1614 (12 Dec), the caged krakenling grows too
+A live krakenling kept in a cage was a way round its growing into something nobody should keep. Now it is counted from the first time it is seen: after a year it fills its cage and tries the bars at night, and after two the cage does not hold it, and a kraken climbs out beside the bent bars. ErrorOnce 81237841.
+Files: Source/PitKrakenling.cs
+
+### Round 1613 (12 Dec), yeti crabs in a cage farm their arms
+Most yeti crabs come home as live crabs in a sealed pit cage or a fish farm, and those grew nothing. Now a caged yeti crab kept warm grows its crop like a tamed one and combs out a little vent paste beside the cage. ErrorOnce 81237840.
+Files: Source/PitYetiFarm.cs
+
+### Round 1612 (12 Dec), the sea sparkles in a tank
+Live firefly squid, glimmer mayflies and earthshine kept in a glass tank keep their lights, and at night a tank with enough of them twinkles blue; colonists near it have OS_PitThought_TankSparkle (+3). ErrorOnce 81237831-81237832.
+Files: Source/PitSparkle.cs, Defs Pending_PrismCrystal.xml
+
+### Round 1611 (12 Dec), the crystal-water case's fish forget they were caught
+The crystal-water case took only live fish since round 1267, and live fish do not rot, so keeping them longer did nothing. Now the fish in it really have forgotten they were caught: nothing in it eats or fights the others. A colonist near it likes to watch it (OS_PitThought_CrystalCase, +2, or +3 with one of the cesspit's own fish in it), and in the high sun a prism perch in it throws its rainbow spray. ErrorOnce 81237830.
+Files: Source/PitCrystalCase.cs, Source/PitPrism.cs, Source/LivePens.cs, Defs Pending_PrismCrystal.xml
+
+### Round 1610 (12 Dec), alert the day before
+The booking alert now warns about a booked wedding from noon the day before, too few plates for the guests or no centrepiece, quietly, with a night yet to put it right or turn the wedding down; on the day it is urgent as before.
+Files: Source/SushiBar.cs (BookingShort), Source/BookingAlert.cs
+
+### Round 1609 (12 Dec), the glaze asked for
+A diner whose own taste is grilled fish and who is served a miso-glazed plate is a quarter star happier, and the review says something about the glaze catching at the edges. Not at banquets, where the courses are the party's choice. ErrorOnce 81237820.
+Files: Source/SushiBar.cs
+
+### Round 1608 (12 Dec), the gulls find the boil
+When a glass-minnow shoal boils by day, gulls fly in and wheel over it with their shadows on the water, fold their wings and drop into the froth one at a time and climb back, often with a minnow, crying now and then (new art and sounds), and drift off when the boil ends. Colonists watching have OS_PitThought_GullsOnTheBoil (+2), and once a boil a gull may drop a glass minnow on the sand. ErrorOnce 81237813-81237814.
+Files: Source/PitGulls.cs (new), Source/PitBoil.cs, Source/PitHunt.cs, Defs Pending_ShoreSurface.xml, PitArt_ShoreSurface.py, PitShoreAudio.py, Textures/OpenSeas/Cesspit/PitGull.png, PitGullDive.png, PitGullFish.png, Sounds/OpenSeas/Cesspit/GullCry1-4.wav
+
+### Round 1607 (12 Dec), the bubble carp hides behind its bubble
+On the cesspit's own sea by day a bubble carp startled by a colonist a little way off blows a big clear bubble and sits perfectly still inside it, sure it is hidden, until its time is up or anyone comes close, and pop (new art and sounds). The colonist who startled it has OS_PitThought_CarpBubbleHid (+2). ErrorOnce 81237810-81237812.
+Files: Source/PitBubble.cs, Source/PitHunt.cs, Defs Pending_ShoreSurface.xml, PitArt_ShoreSurface.py, PitShoreAudio.py, Textures/OpenSeas/Cesspit/PitCarpBubble.png, Sounds/OpenSeas/Cesspit/CarpBlow1-3.wav, CarpPop1-3.wav
+
+### Round 1606 (12 Dec), the sea hare's tongue
+By day in the salt cathedral the salt sea hares go from pillar to pillar licking them, and a pillar a diver has chipped is licked smooth again, once a dive each, so it can be chipped for another handful of cathedral salt. Colonists who watch have OS_PitThought_SeaHareLicks (+2). ErrorOnce 81237801.
+Files: Source/PitSalt.cs, Source/PitMapMemory.cs, Defs Pending_ThornsSalt.xml
+
+### Round 1605 (12 Dec), a thumb on the stalk
+Every snow anemone sting is remembered now, and on the third a diver learns the trick: a thumb on the stalk first, and the anemone closes on nothing. From then on they are never stung, and a diver stung near one who knows the trick is shown it there and then. OS_PitThought_AnemoneTrick (+3). ErrorOnce 81237800.
+Files: Source/PitThorns.cs, Source/PitLog.cs, Defs Pending_ThornsSalt.xml
+
+### Round 1602 (12 Dec), the fallen laid to rest at home
+The cesspit gives back its dead (round 1117), and now the colony remembers each one it gave back until they lie in a grave or sarcophagus at home. When they do, everyone who thought well of them has OS_PitThought_LaidToRestAtHome (+5), and their grief wears off faster. ErrorOnce 81237781.
+Files: Source/PitStrand.cs, Source/PitBottles.cs, Defs Pending_RoadStrand.xml
+
+### Round 1601 (12 Dec), the petrel's carcass
+By day on the leviathan's road the bone giant petrel goes to the biggest fresh carcass near it and stands over it, wings out, chasing off anything its own size that comes for it, so the scavengers drawn to a big carcass keep coming and keep being driven off. Also fixed: the pilotfish omen could fail to come in a second game loaded in the same session. ErrorOnce 81237780.
+Files: Source/PitRoad.cs
+
+### Round 1600 (12 Dec), lying out by a deckchair plaice
+While the drowned lido is open, a diver who keeps still out of the pools beside a deckchair plaice lies out flat on the terrace by it for a while, once a dive each: a little rest and OS_PitThought_LidoLounge (+2, or +4 in the striped costume from the changing huts). ErrorOnce 81237771-81237772.
+Files: Source/PitLido.cs, Source/PitMapMemory.cs, Defs Pending_DairyLido.xml
+
+### Round 1599 (12 Dec), the dairymaid's milking stool
+The milkmaid assassin bug, butchered, sometimes leaves the drowned dairy's three-legged stool (OS_PitMilkingStool), a seat for home. A colonist milking an animal near it is quicker about it and the beast lets its milk down better, and they have OS_PitThought_MilkingStool (+2). The stool counts its milkings. ErrorOnce 81237770.
+Files: Source/PitDairy.cs, Source/PitKeepsakes.cs, Defs Pending_DairyLido.xml, PitArt_DairyLido.py, Textures/OpenSeas/Cesspit/PitMilkingStool.png
 
 ### Round 1604 (12 Dec), saved by the bell
 Giant water bugs play dead when startled, and the great bell's toll startles them: when a bell ringer tolls at night, every helmet giant water bug near it lies still a while, and a diver it was hunting is saved by the bell (OS_PitThought_SavedByTheBell, +3). ErrorOnce 81237792.

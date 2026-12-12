@@ -34488,4 +34488,472 @@
     </stages>
   </ThoughtDef>
 
+  <!-- from batch 8: DairyLido -->
+
+  <!-- round 1599: the dairymaid's three-legged stool, from under a milkmaid assassin bug (PitDairy.Stool, PitKeepsakes); not built, only found -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMilkingStool</defName>
+    <label>milking stool</label>
+    <description>A three-legged milking stool from the floor of the drowned dairy, the one the milkmaid assassin bug kept to. The seat is worn hollow by a hundred years of dairymaids, and it still smells faintly of warm milk.</description>
+    <thingClass>OpenSeas.Building_PitMilkingStool</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMilkingStool</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>2</Beauty>
+      <Comfort>0.5</Comfort>
+      <Mass>2</Mass>
+      <MarketValue>60</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isSittable>true</isSittable>
+    </building>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitOnTheStool</defName>
+    <label>on the milking stool</label>
+    <description>Milking from the dairymaid's old stool, low down and steady with a cheek against the flank, the way it was always done. The beast stands quiet for it and lets its milk down.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.93, 0.82)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600~600</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <AnimalGatherSpeed>0.5</AnimalGatherSpeed>
+          <AnimalGatherYield>0.15</AnimalGatherYield>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MilkingStool</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>milked from the old stool</label>
+        <description>I took the dairymaid's stool out to the pens and milked from it, cheek against the warm flank, and the beast stood quiet as anything and the milk came down in a rush. Some things are older than any of us.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1600: lying out on the lido's terrace beside a deckchair plaice (PitLido.Lounge); stage 1 in a striped costume -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LidoLounge</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lay out by a plaice</label>
+        <description>I lay down flat on the terrace of the drowned lido next to a plaice that was lying there already, and neither of us moved for a good while. The light came down through the sea like an afternoon in August.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>lay out in my stripes</label>
+        <description>I lay out on the terrace of the drowned lido in a striped costume from the huts, flat as the plaice beside me, the way people did on the last good day of summer. I could have stayed till closing.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: FossilsStone -->
+
+  <!-- TURNED OVER AT HOME (round 1621, PitFossils.cs CompUseEffect_PitFossil): a fossil turned over in the light -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FossilTurned</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>turned a fossil over</label>
+        <description>A shell that was alive before there was anyone to see it, and it has kept perfectly still ever since. My troubles are very new by comparison.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- BROUGHT HOME (round 1622, PitLostStatue.cs): a lost diver's statue from the drowned hall, worked loose and carried up -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLostStatueHome</defName>
+    <label>statue of a lost diver</label>
+    <description>One of the drowned hall's stone divers, with a face you know, brought up into the air and set on a plinth with a small brass plate. It is very heavy and very still, and it seems glad of the light.</description>
+    <thingClass>OpenSeas.Building_PitLostStatue</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLostStatueHome</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <MarketValue>250</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LostStatueHome</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought them home</label>
+        <description>The hall kept them in stone, and we went down and fetched them back. It is only a statue. It is better than nothing, and much better than the hall.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: HomeKeepsakes -->
+
+  <!-- round 1625: the keeper's fang, told again at home (PitKeeperFang.cs, CompPitKeeperFang) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ToldKeeperTale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the story of the keeper</label>
+        <description>I had the fang in my hand and somehow I was telling it again, the lair, the dark, the size of the thing. It gets a little bigger every time. Nobody minds.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HeardKeeperTale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard about the keeper</label>
+        <description>Someone picked up the fang and told us about the keeper of the lair at the bottom of the cesspit. I have heard it before. I listened to the end anyway.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1626: the shelled ones' shells kept in a colonist's own bedroom (ThoughtWorker_PitShellsByBed, PitKeepsakes.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ShellsByBed</defName>
+    <workerClass>OpenSeas.ThoughtWorker_PitShellsByBed</workerClass>
+    <stages>
+      <li>
+        <label>a shell by my bed</label>
+        <description>At night it is quiet enough to hear the shell on the sill. It does not sound like the sea. It sounds like something a long way down, breathing slowly.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>shells by my bed</label>
+        <description>Two shells from the cesspit where I can see them from the pillow, each with its own small sound. I fall asleep listening for which is which.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the three shells by my bed</label>
+        <description>The nautilus, the ammonite and the long orthocone, all three, in a row by my bed. The whole bottom of the cesspit, emptied out and quiet, keeping me company.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: OtterGaribaldi -->
+
+  <!-- OUTLASTED (round 1623, PitGaribaldi.GaveUp): thumped three times on a garibaldi's patch, and still there -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GaribaldiGaveUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>outlasted a garibaldi</label>
+        <description>A small orange fish hit me on the mask three times for standing on its bit of floor. Then it gave up and went back to its weeding round my boots. I think I have been accepted, or at least put up with.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- HOLDING PAWS (round 1624, PitOtter.Paws): a sea otter put two divers' hands together on the pearl beds -->
+  <ThoughtDef>
+    <defName>OS_PitThought_OtterPawsWith</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>held paws on the pearl beds</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_OtterPaws</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held paws, at an otter's say-so</label>
+        <description>An otter took my hand and put it in someone else's, quite firmly, as if we might drift off otherwise. Perhaps we might have. Neither of us let go straight away.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: PrismCrystal -->
+
+  <!-- watching the crystal-water case (round 1611, PitCrystalCase.cs): stage 1 when one of the cesspit's own fish is in it -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CrystalCase</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the crystal-water case</label>
+        <description>The fish in the glass case had stopped minding the glass. They turned and hung and turned again, and for a while I stopped minding whatever it was I had been minding.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>watched a pit fish in the crystal-water case</label>
+        <description>It swam in the little case as if it were still down there in the dark, going about its business. It does not seem to know it was ever brought up. I was almost jealous.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the sea sparkles at home (round 1612, PitSparkle.cs): live firefly squid, glimmer mayflies or earthshine in a tank at night -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TankSparkle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the tank sparkle</label>
+        <description>The lamps were out and the tank was full of little blue lights, coming and going, as if a small piece of the sea had been folded up and brought home. I sat with it until it felt late.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: RoadStrand -->
+
+  <!-- round 1602: one the cesspit gave back (PitStrand.GiveBack) is buried at home (PitStrand.Buried) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LaidToRestAtHome</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>laid to rest at home</label>
+        <description>The cesspit gave one of ours back, and we buried them at home, under the sky. Not down there in the dark with the things that swim. That is something.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: ShoreSurface -->
+
+  <!-- the bubble carp hides behind its bubble (round 1607, PitBubble.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CarpBubbleHid</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the carp hid behind its bubble</label>
+        <description>A little pink fish saw me coming, blew a bubble and sat very still inside it, quite sure I could not see it. I did not have the heart to say.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the bubble carp blowing its bubble, and the bubble bursting (round 1607, PitBubble.cs; Source/AudioGen/cloud/PitShoreAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_CarpBubbleBlow</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpBlow1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpBlow2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpBlow3</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>19</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <distRange><min>8</min><max>35</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Pit_CarpBubblePop</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpPop1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpPop2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CarpPop3</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>19</max></volumeRange>
+        <pitchRange><min>0.9</min><max>1.1</max></pitchRange>
+        <distRange><min>8</min><max>35</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the gulls find the boil (round 1608, PitGulls.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GullsOnTheBoil</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gulls on the boil</label>
+        <description>The gulls found the little fish before we did. They went round and round over the shallows, crying, and dropped into the water one after another like stones, and came up again shaking their heads.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- an ordinary gull's cry over the boil, not the storm gull's (round 1608, PitGulls.cs; Source/AudioGen/cloud/PitShoreAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_GullCry</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry3</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/GullCry4</clipPath></li>
+        </grains>
+        <volumeRange><min>11</min><max>16</max></volumeRange>
+        <pitchRange><min>0.93</min><max>1.07</max></pitchRange>
+        <distRange><min>15</min><max>60</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- from batch 8: SushiBar8 -->
+
+  <!-- THE OWL'S CORNER (round 1619; SushiBar.cs, OwlSharesBottle): two night owls side by side at the far end of
+       the bar, one bottle between them. -->
+  <ThoughtDef>
+    <defName>OS_Bar_OwlsSharedABottle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared a bottle at the far end</label>
+        <description>Somebody else who could not sleep sat down beside me at the far end of the bar. We split a bottle and hardly said a word, and that was the right number of words.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE LAST OF THE MATCHA (round 1620; SushiBar.cs, LastMatcha): the guest who had the last measure in reach,
+       told so by the host. -->
+  <ThoughtDef>
+    <defName>OS_Bar_LastOfTheMatcha</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the last of the matcha</label>
+        <description>The host leaned over and said it quietly: that was the last of the matcha, and it had gone to me. I cannot say why that should please me so much, but it did.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: SushiBar9 -->
+
+  <!-- THE CLEAN SLATE DRINK (round 1627; SushiBar.cs, CleanSlateCup): a regular who cleared the whole slate on
+       settling up day, stood a cup of sake by the host. -->
+  <ThoughtDef>
+    <defName>OS_Bar_CleanSlateCup</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a cup for a clean slate</label>
+        <description>I paid off everything I owed at the bar, and the host rubbed my name off the slate and poured me a cup of sake for it. I had not known how much the chalk weighed.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- from batch 8: ThornsSalt -->
+
+  <!-- THUMB ON THE STALK (round 1605, PitThorns.Learn): stung three times by snow anemones, or shown by a diver who knows -->
+  <ThoughtDef>
+    <defName>OS_PitThought_AnemoneTrick</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>learned the snow anemone's trick</label>
+        <description>A thumb on the stalk first, and the anemone closes on nothing. My hand still remembers every time before I knew it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE SEA HARE'S TONGUE (round 1606, PitSalt.Hares): a salt sea hare licking a pillar, seen by a diver -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaHareLicks</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched a sea hare at the pillars</label>
+        <description>A sea slug the size of a cow, licking a pillar of salt very slowly, as if it had all the time there is. Perhaps it has.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

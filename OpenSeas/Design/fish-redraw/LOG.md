@@ -2117,3 +2117,123 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 487: saved by the bell (phase 2, parallel batch 7)
 - Design round 1604. Giant water bugs play dead when startled, and the great bell's toll startles them: when a bell ringer tolls at night, every helmet giant water bug near it lies still a while, and a diver it was hunting is saved by the bell (OS_PitThought_SavedByTheBell, +3).
 - Files: Source/PitBells.cs, Defs Pending_ClockBells.xml Compiled clean.
+
+## 2026-12-12, round 488: the dairymaid's milking stool (phase 2, parallel batch 8)
+- Design round 1599. The milkmaid assassin bug, butchered, sometimes leaves the drowned dairy's three-legged stool (OS_PitMilkingStool), a seat for home.
+- Files: Source/PitDairy.cs, Source/PitKeepsakes.cs, Defs Pending_DairyLido.xml, PitArt_DairyLido.py, Textures/OpenSeas/Cesspit/PitMilkingStool.png Compiled clean.
+
+## 2026-12-12, round 489: lying out by a deckchair plaice (phase 2, parallel batch 8)
+- Design round 1600. While the drowned lido is open, a diver who keeps still out of the pools beside a deckchair plaice lies out flat on the terrace by it for a while, once a dive each: a little rest and OS_PitThought_LidoLounge (+2, or +4 in the striped costume from the changing huts).
+- Files: Source/PitLido.cs, Source/PitMapMemory.cs, Defs Pending_DairyLido.xml Compiled clean.
+
+## 2026-12-12, round 490: the petrel's carcass (phase 2, parallel batch 8)
+- Design round 1601. By day on the leviathan's road the bone giant petrel goes to the biggest fresh carcass near it and stands over it, wings out, chasing off anything its own size that comes for it, so the scavengers drawn to a big carcass keep coming and keep being driven off.
+- Files: Source/PitRoad.cs Compiled clean.
+
+## 2026-12-12, round 491: the fallen laid to rest at home (phase 2, parallel batch 8)
+- Design round 1602. The cesspit gives back its dead (round 1117), and now the colony remembers each one it gave back until they lie in a grave or sarcophagus at home.
+- Files: Source/PitStrand.cs, Source/PitBottles.cs, Defs Pending_RoadStrand.xml Compiled clean.
+
+## 2026-12-12, round 492: a thumb on the stalk (phase 2, parallel batch 8)
+- Design round 1605. Every snow anemone sting is remembered now, and on the third a diver learns the trick: a thumb on the stalk first, and the anemone closes on nothing.
+- Files: Source/PitThorns.cs, Source/PitLog.cs, Defs Pending_ThornsSalt.xml Compiled clean.
+
+## 2026-12-12, round 493: the sea hare's tongue (phase 2, parallel batch 8)
+- Design round 1606. By day in the salt cathedral the salt sea hares go from pillar to pillar licking them, and a pillar a diver has chipped is licked smooth again, once a dive each, so it can be chipped for another handful of cathedral salt.
+- Files: Source/PitSalt.cs, Source/PitMapMemory.cs, Defs Pending_ThornsSalt.xml Compiled clean.
+
+## 2026-12-12, round 494: the bubble carp hides behind its bubble (phase 2, parallel batch 8)
+- Design round 1607. On the cesspit's own sea by day a bubble carp startled by a colonist a little way off blows a big clear bubble and sits perfectly still inside it, sure it is hidden, until its time is up or anyone comes close, and pop (new art and sounds).
+- Files: Source/PitBubble.cs, Source/PitHunt.cs, Defs Pending_ShoreSurface.xml, PitArt_ShoreSurface.py, PitShoreAudio.py, Textures/OpenSeas/Cesspit/PitCarpBubble.png, Sounds/OpenSeas/Cesspit/CarpBlow1-3.wav, CarpPop1-3.wav Compiled clean.
+
+## 2026-12-12, round 495: the gulls find the boil (phase 2, parallel batch 8)
+- Design round 1608. When a glass-minnow shoal boils by day, gulls fly in and wheel over it with their shadows on the water, fold their wings and drop into the froth one at a time and climb back, often with a minnow, crying now and then (new art and sounds), and drift off when the boil ends.
+- Files: Source/PitGulls.cs (new), Source/PitBoil.cs, Source/PitHunt.cs, Defs Pending_ShoreSurface.xml, PitArt_ShoreSurface.py, PitShoreAudio.py, Textures/OpenSeas/Cesspit/PitGull.png, PitGullDive.png, PitGullFish.png, Sounds/OpenSeas/Cesspit/GullCry1-4.wav Compiled clean.
+
+## 2026-12-12, round 496: the glaze asked for (phase 2, parallel batch 8)
+- Design round 1609. A diner whose own taste is grilled fish and who is served a miso-glazed plate is a quarter star happier, and the review says something about the glaze catching at the edges.
+- Files: Source/SushiBar.cs Compiled clean.
+
+## 2026-12-12, round 497: alert the day before (phase 2, parallel batch 8)
+- Design round 1610. The booking alert now warns about a booked wedding from noon the day before, too few plates for the guests or no centrepiece, quietly, with a night yet to put it right or turn the wedding down; on the day it is urgent as before..
+- Files: Source/SushiBar.cs (BookingShort), Source/BookingAlert.cs Compiled clean.
+
+## 2026-12-12, round 498: the crystal-water case's fish forget they were caught (phase 2, parallel batch 8)
+- Design round 1611. The crystal-water case took only live fish since round 1267, and live fish do not rot, so keeping them longer did nothing.
+- Files: Source/PitCrystalCase.cs, Source/PitPrism.cs, Source/LivePens.cs, Defs Pending_PrismCrystal.xml Compiled clean.
+
+## 2026-12-12, round 499: the sea sparkles in a tank (phase 2, parallel batch 8)
+- Design round 1612. Live firefly squid, glimmer mayflies and earthshine kept in a glass tank keep their lights, and at night a tank with enough of them twinkles blue; colonists near it have OS_PitThought_TankSparkle (+3).
+- Files: Source/PitSparkle.cs, Defs Pending_PrismCrystal.xml Compiled clean.
+
+## 2026-12-12, round 500: yeti crabs in a cage farm their arms (phase 2, parallel batch 8)
+- Design round 1613. Most yeti crabs come home as live crabs in a sealed pit cage or a fish farm, and those grew nothing.
+- Files: Source/PitYetiFarm.cs Compiled clean.
+
+## 2026-12-12, round 501: the caged krakenling grows too (phase 2, parallel batch 8)
+- Design round 1614. A live krakenling kept in a cage was a way round its growing into something nobody should keep.
+- Files: Source/PitKrakenling.cs Compiled clean.
+
+## 2026-12-12, round 502: boiling over (phase 2, parallel batch 8)
+- Design round 1615. At night a hunting drayman lammergeier that noses at a copper snub-nosed monkey finds it goes hot all at once, like a copper boiling over: the bird is scalded, stunned and thrown back, and carries nobody off for a while.
+- Files: Source/PitBrewery.cs Compiled clean.
+
+## 2026-12-12, round 503: telling the bees real news (phase 2, parallel batch 8)
+- Design round 1616. At ten in the morning, telling the bees now gives them the colony's real news when there is any: a death, and a strip of black is tied to every skep and the hum comes back low; a wedding, and a white favour on every skep; a birth, with the baby named.
+- Files: Source/PitApiary.cs Compiled clean.
+
+## 2026-12-12, round 504: a sting wash in the pack (phase 2, parallel batch 8)
+- Design round 1617. A sting wash only worked from a bottle lying on the ground of the same map, and stings only happen on the cesspit's layers, so a bottle carried down in a pack was no use.
+- Files: Source/PitStingWash.cs Compiled clean.
+
+## 2026-12-12, round 505: lost in the silt (phase 2, parallel batch 8)
+- Design round 1618. Silt clouds only blocked guns; the cesspit's hunters see by their own sight and ignored them.
+- Files: Source/PitSiltCloud.cs, Source/PitHunt.cs, Source/CesspitDive.cs, PitArt_SiltBrinicle.py, Textures/OpenSeas/Cesspit/PitSiltKick.png Compiled clean.
+
+## 2026-12-12, round 506: the owl's corner (phase 2, parallel batch 8)
+- Design round 1619. On the late shift a night owl takes the open seat at the far end of the bar from the door, and when a night owl opens their bottle with another eating in the seat beside them, they pour for them: the neighbour pays their half and both have OS_Bar_OwlsSharedABottle (+3).
+- Files: Source/SushiBar.cs (OwlCorner, OwlSharesBottle), Defs Pending_SushiBar8.xml Compiled clean.
+
+## 2026-12-12, round 507: the last of the matcha (phase 2, parallel batch 8)
+- Design round 1620. When a tea ceremony, a dusting of matcha or a tea pairing uses the last of the matcha in reach, the host tells the guest it was the last of it, and they have OS_Bar_LastOfTheMatcha (+2); a message says there is none left until more is ground.
+- Files: Source/SushiBar.cs (LastMatcha), Defs Pending_SushiBar8.xml Compiled clean.
+
+## 2026-12-12, round 508: a fossil turned over at home (phase 2, parallel batch 8)
+- Design round 1621. A loose fossil can be sat with and turned over at home, and the fossil is kept: the colonist learns a little and has OS_PitThought_FossilTurned (+3), and a message says what they noticed this time, twenty-nine ribs and a thirtieth begun, or a thumbprint far too old to be anyone's.
+- Files: Source/PitFossils.cs, Defs Cesspit.xml (OS_PitFossil), Pending_FossilsStone.xml Compiled clean.
+
+## 2026-12-12, round 509: a lost diver's statue brought home (phase 2, parallel batch 8)
+- Design round 1622. A colonist beside the drowned hall's statue of a diver who never came up can bring them home: the statue comes loose as OS_PitLostStatueHome, to be carried up or sent up the line, and the first time it stands at home the grief for them goes, everyone has OS_PitThought_LostStatueHome (+4), and the hall never raises that statue again.
+- Files: Source/PitLostStatue.cs, Source/CesspitDive.cs, Defs Pending_FossilsStone.xml, PitArt_FossilsStone.py, Textures/OpenSeas/Cesspit/PitLostStatueHome.png Compiled clean.
+
+## 2026-12-12, round 510: outlasted by a garibaldi (phase 2, parallel batch 8)
+- Design round 1623. A garibaldi on the kelp cathedral thumps a diver standing on its patch, and a diver thumped three times in a dive who still has not gone is given up on: it goes back to tending its weed round their feet as though they had grown there ("fine."), and OS_PitThought_GaribaldiGaveUp (+3)..
+- Files: Source/PitGaribaldi.cs, Defs Pending_OtterGaribaldi.xml Compiled clean.
+
+## 2026-12-12, round 511: holding paws (phase 2, parallel batch 8)
+- Design round 1624. Sea otters sleep holding paws so as not to drift apart, and now and then, by day, an otter beside two divers standing side by side takes one's hand and puts it in the other's: each thinks a little better of the other (OS_PitThought_OtterPawsWith) and has OS_PitThought_OtterPaws (+3).
+- Files: Source/PitOtter.cs, Defs Pending_OtterGaribaldi.xml Compiled clean.
+
+## 2026-12-12, round 512: the keeper's fang, told again (phase 2, parallel batch 8)
+- Design round 1625. Whoever holds the keeper's fang ends up telling the story again: set down in a dining room, rec room, bedroom or the sushi bar's room, once a day when two or more are gathered, the nearest picks it up and tells the story of the lair again: OS_PitThought_ToldKeeperTale (+3) for the teller, OS_PitThought_HeardKeeperTale (+2) for the rest.
+- Files: Source/PitKeeperFang.cs (new), Defs Cesspit.xml (OS_PitKeeperFang), Pending_HomeKeepsakes.xml Compiled clean.
+
+## 2026-12-12, round 513: the three shells by the bed (phase 2, parallel batch 8)
+- Design round 1626. The shelled ones' shells, nautilus, ammonite and orthocone, kept in a colonist's own bedroom are a comfort at night: OS_PitThought_ShellsByBed, more for two kinds and most for all three.
+- Files: Source/PitKeepsakes.cs, Source/PitFishMount.cs, Defs Pending_HomeKeepsakes.xml Compiled clean.
+
+## 2026-12-12, round 514: the clean slate drink (phase 2, parallel batch 8)
+- Design round 1627. A regular who clears their whole tab on settling up day is stood a cup of sake by the host, if there is a bottle in reach and they drink: OS_Bar_CleanSlateCup (+4), and they come back a little sooner for the next quadrum.
+- Files: Source/SushiBar.cs (CleanSlateCup), Source/BarProgress.cs, Defs Pending_SushiBar9.xml Compiled clean.
+
+## 2026-12-12, round 515: the cook at the table (phase 2, parallel batch 8)
+- Design round 1628. At the last plates after closing, whoever cooked the plates eaten most at the bar that evening is asked to sit down with the host and apprentice, eats with them if there is a plate left, and is named in the after-closing message as the cook of the night.
+- Files: Source/SushiBar.cs (TonightsCook, LastPlates) Compiled clean.
+
+## 2026-12-12, round 516: drinks in the booking alert (phase 2, parallel batch 8)
+- Design round 1639. In the last day before a banquet whose magnate asked for a drink with every plate, the booking alert counts the cups in the bar's reach against the plates owed and says so when they fall short.
+- Files: Source/SushiBar.cs (CupsInReach, BookingShort), Source/BookingAlert.cs (comment) Compiled clean.
+
+## 2026-12-12, round 517: read sooner (phase 2, parallel batch 8)
+- Design round 1640. A host at their post reads a late booked party's held seat the sooner the more socially able they are: at once for the very best, a quarter of the hour in for the good, half the hour in as before for the rest..
+- Files: Source/SushiBar.cs (PartyRead, ReadAfter, ReadParty) Compiled clean.
