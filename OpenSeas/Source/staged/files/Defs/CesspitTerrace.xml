@@ -152,4 +152,16 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RagCart</defName>
+    <label>rag-and-bone cart</label>
+    <description>The rag-and-bone man's handcart, left in a back lane with its shafts down: heaped with rags in every colour, old bones, empty bottles, the brass handbell hung on the shaft. He went round the back doors crying for rags and never came back for the cart. Taken apart: the rags.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RagCart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

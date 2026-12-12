@@ -227,7 +227,14 @@ namespace OpenSeas
                 if (!Room(15)) break;
                 CellRect t1 = Band(z, 15); T_Terrace(p, x0, x1, t1.minZ, t1.maxZ, dir > 0, keep); z += dir * 15;
                 if (!Room(3 + 15)) break;
-                T_Ground(p, Band(z, 3), p.hi, keep); z += dir * 3;                                       // the back lane
+                CellRect lane = Band(z, 3);
+                T_Ground(p, lane, p.hi, keep); z += dir * 3;                                             // the back lane
+                // (round 124) the rag-and-bone man's cart, left at the side of the lane now and then
+                for (int lx = x0 + Rand.Range(8, 30); lx < x1 - 4; lx += Rand.Range(26, 44))
+                {
+                    IntVec3 at = new IntVec3(lx, 0, Rand.Bool ? lane.minZ : lane.maxZ);
+                    if (!T_Kept(keep, at) && Rand.Chance(0.45f)) Put(p, F("RagCart"), at.x, at.z);
+                }
                 CellRect t2 = Band(z, 15); T_Terrace(p, x0, x1, t2.minZ, t2.maxZ, dir < 0, keep); z += dir * 15;
                 if (!Room(9)) break;
                 CellRect s = Band(z, 9); T_Street(p, x0, x1, s.minZ, s.maxZ, keep); z += dir * 9;
