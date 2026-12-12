@@ -6220,7 +6220,7 @@ Once a pit sushi bar stands on the cesspit's beach, every five to eight days (wh
 Files: Source/PitPilgrims.cs (new), Source/SushiBar.cs (the tip in the bill).
 
 ### Round 1226 (11 Dec), the crystal-water case
-A small glass case of the pit's clear water for the beach, beside the pit counter (OS_PitCrystalCase: 20 steel and 10 prism sand, Furniture, beach only, two fish a cell). It takes fish only (narrowed when the game starts, as the fish tank is). Unlike a tank it does not hold a fish still: each rare tick it takes back half of what every fish's rot grew since the last look, so a live fish set in it stays live twice as long, and a dead one keeps twice as long. Its inspect line says so.
+A small glass case of the pit's clear water for the beach, beside the pit counter (OS_PitCrystalCase: 20 steel and 10 prism sand, Furniture, beach only, two fish a cell). It takes fish only (narrowed when the game starts, as the fish tank is). Unlike a tank it does not hold a fish still: each rare tick it takes back half of what every fish's rot grew since the last look, so a live fish set in it stays live twice as long, and a dead one keeps twice as long. Its inspect line says so. (Round 1611: live fish do not rot, so keeping them longer did nothing; now the fish in the case leave one another be, and colonists like to watch it.)
 Files: Source/PitCrystalCase.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/CesspitArt.py (crystalcase), Textures/OpenSeas/Cesspit/PitCrystalCase.png.
 
 ### Round 1225 (11 Dec), the beach planter and sunglass weed
