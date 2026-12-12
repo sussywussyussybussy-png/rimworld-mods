@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1522: the wrecks' tenants, a wreck conger in the hold of a ship graveyard wreck (PitGraveyard.Tenant) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HandInTheHold</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hand in the hold</label>
+        <description>I put my arm into the hold of a wreck, feeling about in the weed, and something in there took hold of it, and held it, and then let go. It did not have to let go.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

@@ -454,6 +454,8 @@ namespace OpenSeas
         public List<int> tallowUsed = new List<int>();                          // round 964: tallow midshipmen that have lit coins on the boards, this dive
         public List<int> ledgerRead = new List<int>();                          // divers a ledger antlion has shown what became of it, this dive
         public List<int> redeemedBy = new List<int>();                          // divers who have redeemed a pledge, this dive
+        public List<int> graveSearched = new List<int>();                       // round 1522: ship graveyard wreck timbers felt into, this dive (PitGraveyard)
+        public int graveFound;                                                  // and how many finds this visit
         public Dictionary<int, int> engineNear = new Dictionary<int, int>();    // round 950: diver -> looks at a fire engine
         public List<int> thankedBy = new List<int>();                           // divers who have thanked a rescue, this dive
         public List<int> hoseUsed = new List<int>();                            // round 953: hose spitting cobras that have turned their hose on a hunter, this dive
@@ -1414,6 +1416,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ticketUsed, "osTicketUsed", LookMode.Value);
             if (ticketUsed == null) ticketUsed = new List<int>();
             Scribe_Values.Look(ref pledgeWhaleSeen, "osPledgeWhaleSeen", false);
+            Scribe_Collections.Look(ref graveSearched, "osGraveSearched", LookMode.Value);
+            if (graveSearched == null) graveSearched = new List<int>();
+            Scribe_Values.Look(ref graveFound, "osGraveFound", 0);
             Scribe_Collections.Look(ref engineNear, "osEngineNear", LookMode.Value, LookMode.Value);
             if (engineNear == null) engineNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref thankedBy, "osThankedBy", LookMode.Value);
