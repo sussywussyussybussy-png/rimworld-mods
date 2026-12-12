@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1491: the drowned toyshop's penny arcade claw machine, beside the fortune machine (PitToyshop.ClawMachine) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClawMachine</defName>
+    <label>claw machine</label>
+    <description>A penny-arcade claw machine, its glass case heaped with tin toys gone green at the seams, and over them a brass claw hanging on its chain. Things come down its chute that were never in the case.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClawMachine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ClawMachine</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won at the claw machine</label>
+        <description>I won something on the claw machine in the drowned toyshop. The claw held. It never holds. And what came down the chute wasn't even in the case.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the claw machine</label>
+        <description>Three goes on the claw machine in the drowned toyshop, and nothing. It had the teddy. It had it by the ear.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- round 1492: a puppet chameleon copying a diver a step behind, until they turn round (PitToyshop.Puppet) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_Puppet</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>caught the puppet</label>
+        <description>I turned round in the drowned toyshop and there was a chameleon right behind me with one foot up, doing exactly what I was doing. It pretended to be a toy. I pretended to believe it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>something a step behind</label>
+        <description>Something walked a step behind me through the drowned toyshop for an hour. I could hear it, in little jerks. I didn't turn round. I don't know why I didn't.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
