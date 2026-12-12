@@ -95,4 +95,27 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 112 of the perfect cesspit: the terraces' back yards. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AshBin</defName>
+    <label>ash bin</label>
+    <description>A galvanised bin by a yard gate, its lid on crooked, heaped over the rim with grey ash and cinders from the kitchen range. The ash is still warm. Nobody has lit the range.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AshBin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_YardPrivy</defName>
+    <label>yard privy</label>
+    <description>The privy at the end of a terrace's back yard, a little brick outhouse under a slate roof, a diamond cut in its plank door, a nail of torn newspaper inside. The door is a little open. From inside, very faintly, somebody whistling.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/YardPrivy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
 </Defs>

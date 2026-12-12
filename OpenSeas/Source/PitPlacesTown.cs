@@ -97,6 +97,9 @@ namespace OpenSeas
                 Most(p, F("Mangle"), X(1), Z(12), 0.45f);
                 Most(p, F("WaterButt"), X(6), Z(d1 - 1), 0.5f);
                 if (Rand.Chance(0.3f)) for (int o = 3; o <= 5; o++) Put(p, F("WashingLine"), X(o), Z(12));
+                // (round 112) the privy at the end of the yard, the ash bin by the gate
+                Most(p, F("YardPrivy"), X(6), Z(12), 0.7f);        // (not by the kitchen door: ClearDoors would take it)
+                Most(p, F("AshBin"), X(4), Z(d1 - 1), 0.6f);
             }
         }
 

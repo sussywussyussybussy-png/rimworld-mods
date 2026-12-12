@@ -100,6 +100,9 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 112: the terraces' back yards
+            { "AshBin",         new[] { Y("Steel", 2, 4) } },
+            { "YardPrivy",      new[] { Y("WoodLog", 2, 4) } },
             // round 109: the terraces' corner shops and pubs
             { "ShopCounter",    new[] { Y("WoodLog", 3, 6), Y("@snack", 0, 2) } },
             { "PubBar",         new[] { Y("WoodLog", 3, 6), Y("@alcohol", 0, 2) } },
