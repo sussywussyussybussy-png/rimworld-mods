@@ -4,7 +4,9 @@
 // the bars. It goes as soon as the stock is made up or the booking has begun. The bars are looked over once
 // every 250 ticks, not every frame.
 // ALERT THE DAY BEFORE (round 1610): a wedding is also warned of from noon the day before; while that is all
-// there is to say (urgent false) the alert sits at Medium priority, and at High as before otherwise. C# 5.
+// there is to say (urgent false) the alert sits at Medium priority, and at High as before otherwise.
+// DRINKS IN THE ALERT (round 1639): a banquet that asked for a drink with every plate is also counted in cups
+// (Building_SushiBar.CupsInReach) against its plates, and named here when the ring is short. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;

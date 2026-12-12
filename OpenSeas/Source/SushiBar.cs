@@ -470,6 +470,11 @@
 // those lines; while they are all the alert has to say it shows at the lowest priority (Medium, no bell), and
 // it goes up to High as it always was once the day comes or anything else is short.
 //
+// DRINKS IN THE ALERT (round 1639; CupsInReach, in BookingShort). A banquet within a day whose magnate asked for a
+// drink with every plate is also short when the ring holds fewer cups than the party has plates owed (plates a
+// course times the courses): tea pots while the bar pours tea, and sake or any other drink the bar pours that the
+// menu has not struck off. The line says how many cups of how many, and notes when the menu pours nothing at all.
+//
 // THE FIRST CHILD (BarWorld.coupleChildMet; ChildYears, childBill; in Finished). Two years (120 days) after
 // their wedding the bar's couple have a child, and bring it. The child is not a pawn: it is told of on the
 // plate of the first of the pair (BarWorld.coupleA) whenever both halves are on the map. It eats a half
@@ -5047,10 +5052,44 @@ namespace OpenSeas
                     if (have < banquetPer) miss.Add("The banquet at " + Label + ": " + have + " of " + banquetPer + " plates for the course of " + Diners.TasteLabel(st));
                 }
                 if (banquetFish != null && ofFish == 0) miss.Add("The banquet at " + Label + ": nothing made of " + banquetFish.label + ", which the magnate asked for");
+                try       // DRINKS IN THE ALERT (round 1639)
+                {
+                    int owed = banquetPer * banquetStyles.Count;
+                    if (banquetDrinks && owed > 0)
+                    {
+                        int cups = CupsInReach();
+                        if (cups < owed) miss.Add("The banquet at " + Label + ": " + cups + " of " + owed + " cups to pour, and the magnate asked for a drink with every plate" + (!pourSake && !pourTea ? " (the menu pours nothing)" : ""));
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] drinks in the booking alert: " + e, 81237970); }
             }
             if (birth && InReach(CakeName) == null) miss.Add(w.birthday.LabelShort + "'s birthday at " + Label + ": no pressed cake in reach to cut");
             if (birth && candleDay != GenDate.DaysPassed && InReach(CandleName) == null) miss.Add(w.birthday.LabelShort + "'s birthday at " + Label + ": no birthday candle in reach");      // CANDLES IN STOCK
             return miss;
+        }
+        // DRINKS IN THE ALERT (round 1639): every cup the bar would pour from its ring as the menu stands. Tea pots
+        // count while the bar pours tea, and any other drink while it pours drink and that kind is not struck off.
+        public int CupsInReach()
+        {
+            if (!Spawned || (!pourSake && !pourTea)) return 0;
+            int cups = 0;
+            Map map = Map;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
+            {
+                if (!c.InBounds(map)) continue;
+                List<Thing> here = c.GetThingList(map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Thing t = here[i];
+                    if (t == null || t.def.category != ThingCategory.Item || t.IsForbidden(Faction.OfPlayer)) continue;
+                    string n = t.def.defName;
+                    bool pot = n == "OS_TeaPot" || Array.IndexOf(VEIntegration.TeaFallbacks, n) >= 0;
+                    if (pot) { if (pourTea) cups += t.stackCount; continue; }
+                    int k = BarDrinks.Kind(t.def);
+                    if (k != BarDrinks.None && pourSake && !DrinkOff(k)) cups += t.stackCount;
+                }
+            }
+            return cups;
         }
         // THE FIRST CHILD
         public const int ChildYears = 120;      // days after the wedding
