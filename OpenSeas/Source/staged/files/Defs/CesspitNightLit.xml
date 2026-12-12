@@ -511,4 +511,23 @@
     </comps>
   </ThingDef>
 
+  <!-- Round 81: the field of bells at night (art_bellnight.py): lamps lit inside some of them -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_UprightBellLit</defName>
+    <label>diving bell, lit inside</label>
+    <description>A brass diving bell standing upright on its rim, its chain going straight up taut into the black, and at night a lamp lit inside it, yellow behind the portholes. At one porthole there is a face, close to the glass, looking out at you. Knock on it and nobody knocks back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/UprightBellLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>
