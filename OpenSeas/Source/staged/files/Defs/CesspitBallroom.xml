@@ -10,6 +10,12 @@
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,215,150,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_CardTable</defName>

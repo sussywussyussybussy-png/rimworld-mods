@@ -99,7 +99,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_AshBin</defName>
     <label>ash bin</label>
-    <description>A galvanised bin by a yard gate, its lid on crooked, heaped over the rim with grey ash and cinders from the kitchen range. The ash is still warm. Nobody has lit the range.</description>
+    <description>A galvanised bin by a yard gate, its lid on crooked, heaped over the rim with grey ash and cinders from the kitchen range. The ash is still warm, though nobody is ever seen to light the range.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/AshBin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
