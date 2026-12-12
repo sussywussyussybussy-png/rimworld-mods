@@ -160,6 +160,12 @@ namespace OpenSeas
                 try { Show(map, Projectors(map)); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the planetarium show: " + e, 81224149); }
             }
+            if (!mem.matinee && GenLocalDate.HourOfDay(map) == MatineeHour)
+            {
+                mem.matinee = true;
+                try { Matinee(map, Projectors(map)); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the planetarium matinee: " + e, 81237147); }
+            }
             if (!mem.moonRose && Whale(map) != null)
             {
                 mem.moonRose = true;
@@ -262,6 +268,39 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, "*round and round*", 3f);
                 Messages.Message(p.LabelShort + " stood still in the drowned planetarium, and the orrery whirligigs, which go round the projector, went round " + p.LabelShort + " instead, " + round + " of them, slowly, each in its own circle, near ones fast and far ones slow, as if " + p.LabelShort + " were the sun, and for a while they were.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the matinee (round 1470)
+        // At two in the afternoon, once a dive, a short show for the day creatures: the usher pineconefish sit in the
+        // seats themselves, and a diver who is in among them (within Reach + 1 of one) when it ends is applauded.
+        public const int MatineeHour = 14;
+        static void Matinee(Map map, List<Thing> projectors)
+        {
+            var ushers = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == UsherDef) ushers.Add(f);
+            }
+            if (ushers.Count == 0) return;
+            string c = Constellations[Rand.Range(0, Constellations.Length)];
+            for (int i = 0; i < projectors.Count; i++) MoteMaker.ThrowText(projectors[i].DrawPos, map, "*matinee*", 4f);
+            var clapped = new List<string>();
+            Pawn first = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                bool among = false;
+                for (int i = 0; i < ushers.Count; i++) if (ushers[i].Position.InHorDistOf(p.Position, Reach + 1f)) { among = true; break; }
+                if (!among) continue;
+                if (first == null) first = p;
+                clapped.Add(p.LabelShort);
+                PitThoughts.Give(p, "OS_PitThought_Matinee");
+                MoteMaker.ThrowText(p.DrawPos, map, "*applause*", 4f);
+            }
+            for (int i = 0; i < ushers.Count; i++) MoteMaker.ThrowText(ushers[i].DrawPos, map, clapped.Count > 0 ? "*clap clap*" : "*click*", 3f);
+            if (clapped.Count == 0) return;
+            Messages.Message("Two o'clock in the drowned planetarium: the matinee. The ushers put their little jaw-torches out and sat down in the tip-up seats themselves, a whole row of pineconefish, and the dome showed " + Name(c) + " in the daytime, faintly, for them. " + string.Join(", ", clapped.ToArray()) + (clapped.Count == 1 ? " was sitting in among them" : " were sitting in among them") + ", and when the stars went out the ushers turned round in their seats and clapped, with their fins, at " + (clapped.Count == 1 ? "them" : "them all") + ", as if they had been the show.", new LookTargets(first), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the tip-up seats (round 762)

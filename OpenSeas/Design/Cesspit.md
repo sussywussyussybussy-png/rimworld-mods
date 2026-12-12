@@ -811,7 +811,7 @@ What it means for the build:
 - The piece of the moon pulling at water: set beside a well or a fishing spot at home, it brings a "tide" that improves fishing nearby
 - ~~Moonlit gardens: plants within its light at night keep growing as if it were day~~ Done in round 1468.
 - ~~The projector octopus, butchered, leaving a projector lens that throws the sky that never was onto a ceiling at home~~ Done in round 767.
-- A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded
+- ~~A matinee at two in the afternoon for the day creatures: the usher crabs fill the seats and a diver who sits among them is applauded~~ Done in round 1470.
 - ~~The voice getting a constellation wrong now and then, and a diver who has seen the real one correcting it (it says thank you)~~ Done in round 1469.
 - ~~The finale: the last show, the 25th constellation, drawn in the shape of the colonist who has looked up most~~ Done in round 769.
 - A colonist who sleeps under the lens enough nights learns a constellation in their dreams, and it counts as seen
@@ -4550,6 +4550,10 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1470 (12 Dec), the matinee
+At two in the afternoon, once a dive, the drowned planetarium puts on a short daytime show for its own creatures: the usher pineconefish put their jaw-torches out and sit in the tip-up seats, and the dome shows a constellation faintly. A diver within reach of an usher when it ends is applauded by the whole row ("*clap clap*", OS_PitThought_Matinee, +2 for a day) and a message names them. With nobody among the ushers the matinee plays to the fish alone, quietly.
+Files: Source/PitPlanetarium.cs (Matinee, MatineeHour), Source/PitMapMemory.cs (matinee), Source/staged/files/Defs/Cesspit.xml.
 
 ### Round 1469 (12 Dec), thank you
 At the drowned planetarium's seven o'clock show, when the constellation is one the colony has seen before, three times in ten the voice names it wrong. A diver who has looked up at the dome before calls out the right name in the dark; the voice stops, crackles, says "...thank you", very quietly, and begins again, right this time. The diver is "put the planetarium right" (+2).

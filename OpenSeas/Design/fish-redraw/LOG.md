@@ -1593,3 +1593,7 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 356: thank you (phase 2)
 - The planetarium show's voice sometimes misnames a seen constellation; a diver who has looked up before corrects it and gets +2. Design round 1469.
 - Files: Source/PitPlanetarium.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
+
+## 2026-12-12, round 357: the planetarium matinee (phase 2)
+- At 14h once a dive the usher pineconefish sit for a daytime show; divers among them are applauded (OS_PitThought_Matinee +2) with a message.
+- Files: Source/PitPlanetarium.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Design/Cesspit.md. Compiled clean.
