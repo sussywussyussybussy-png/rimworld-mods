@@ -376,6 +376,8 @@ namespace OpenSeas
             Put(p, F("RecipeShelf"), cot.maxX - 1, cot.minZ + 3); Put(p, F("RecipeShelf"), cot.maxX - 1, cot.minZ + 6);
             Put(p, F("KneadingTrough"), cot.minX + 24, cot.minZ + 4); Put(p, bench, cot.minX + 18, cot.minZ + 6);
             Put(p, F("Nightstand"), cot.minX + 2, cot.maxZ - 2); Put(p, bench, cot.minX + 4, cot.minZ + 4);
+            Put(p, F("Wardrobe"), cot.minX + 11, cot.maxZ - 2);                                                              // (round 55) the beekeeper's wardrobe
+            Put(p, F("KitchenTable"), cot.minX + 21, cot.minZ + 9); Put(p, F("BentwoodChair"), cot.minX + 20, cot.minZ + 9); Put(p, F("BentwoodChair"), cot.minX + 22, cot.minZ + 9);
             // the honey shed, south-east
             CellRect shed = Span(g.maxX - 24, g.minZ, g.maxX, g.minZ + 16);
             Walls(p, shed, p.hi);

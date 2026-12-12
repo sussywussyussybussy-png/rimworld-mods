@@ -103,6 +103,11 @@ namespace OpenSeas
                                   "Morning in the drowned ballroom: the lamps over the music stands are out, and there are scuff marks in the chalk on the floor that were not there last night." } },
             { "Planetarium", new[] { "Dusk at the drowned planetarium, and the lamps have come on down the planet walk, one by one, from the sun to the last planet, the way they did when there was an evening show.",
                                      "Morning at the drowned planetarium. The lamps along the planet walk are out, and one of the planets is on the other side of the path from where it was." } },
+            // round 55: the mill and the apiary have the bakery's kneading trough in their houses
+            { "Mill",     new[] { "Night at the drowned mill, and in the miller's house the dough has begun to rise in the trough, up and over the lip, as if somebody had set it to prove for the morning's bread. The wheel goes on turning.",
+                                  "Morning at the drowned mill: the dough in the miller's trough has sunk back, and there is flour on the floor in the shape of a footprint." } },
+            { "Apiary",   new[] { "Night at the drowned apiary, and in the beekeeper's cottage the dough has begun to rise in the trough, for bread to go with the honey. Out in the garden the hives are humming, very low.",
+                                  "Morning at the drowned apiary: the dough in the cottage trough has sunk back, and one of the jars of honey on the bench has been opened." } },
             { "Canal",    new[] { "Dusk on the drowned canal: lamplight in the portholes of the narrowboats, a lamp on every stern, supper laid in the cabins.", null } },
         };
 
