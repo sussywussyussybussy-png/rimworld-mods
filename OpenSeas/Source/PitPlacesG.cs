@@ -159,7 +159,50 @@ namespace OpenSeas
                 for (float a = a0; a < a0 + 200f; a += 8f) p.Disc(at + Vector3Utility.FromAngleFlat(a) * r, 0.9f, delegate(IntVec3 c) { p.Rock(c); });
                 p.Slot((at + Vector3Utility.FromAngleFlat(a0 + 100f) * (r - 2f)).ToIntVec3());
             }
+            // (round 164) brain corals: great round boulders of it standing alone on the lagoon sand, each on a halo of
+            // pale sand, a ring of coral heads round some of them
+            ThingDef brain = F("BrainCoral");
+            List<IntVec3> brains = new List<IntVec3>();
+            for (int t = 0; t < 120 && brains.Count < 10 && brain != null; t++)
+            {
+                Vector3 at = PlaceSpot(p, 10, 9f);
+                IntVec3 c = at.ToIntVec3();
+                if (G_Dot(at - p.MidV, outward) > crest - 10f || !G_Room(p, brain, c, 2)) continue;
+                bool near = false;
+                foreach (IntVec3 o in brains) if (o.InHorDistOf(c, 14f)) near = true;
+                if (near) continue;
+                p.Disc(p.V(c) + new Vector3(0.5f, 0f, 0.5f), 3.4f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, p.hi); });
+                PutBig(p, brain, c);
+                brains.Add(c);
+                if (Chance(0.5f)) p.Ring(p.V(c) + new Vector3(0.5f, 0f, 0.5f), 3.6f, 0, 0f, delegate(IntVec3 q) { if (Chance(0.3f)) p.Slot(q); });
+            }
+            // (round 164) a schooner the storm drove over the crest, lying in the lagoon against the reef's back: on its
+            // side of the crest where it fits with room to walk round it, broadside or bows-on to the crest as the
+            // crest lies; a little of what she carried spilt on the sand by the hole in her bilge
+            ThingDef ship = F("ReefSchooner");
+            for (int t = 0; t < 200 && ship != null; t++)
+            {
+                float s = Rand.Range(-p.Reach * 0.9f, p.Reach * 0.9f), u = crest - Rand.Range(7f, 16f);
+                IntVec3 c = (p.MidV + outward * u + along * s).ToIntVec3();
+                if (!G_Room(p, ship, c, 2)) continue;
+                PutBig(p, ship, c);
+                for (int k = 0; k < 3; k++) PitLoot.Items(p, k == 0 ? "Silver" : "Cloth", k == 0 ? 15 : 3, k == 0 ? 40 : 8, new IntVec3(c.x - 1 + k, 0, c.z - 2));
+                break;
+            }
             G_End(p, 4f);
+        }
+
+        // room for d at c (as PutBig places it) and m cells of open floor all round it, off the middle
+        static bool G_Room(PitPlan p, ThingDef d, IntVec3 c, int m)
+        {
+            CellRect r = GenAdj.OccupiedRect(c, Rot4.North, d.size).ExpandedBy(m);
+            for (int x = r.minX; x <= r.maxX; x++)
+                for (int z = r.minZ; z <= r.maxZ; z++)
+                {
+                    IntVec3 q = new IntVec3(x, 0, z);
+                    if (!q.InBounds(p.map) || !p.In(q) || p.Middle(q) || p.Solid(q)) return false;
+                }
+            return true;
         }
 
         // ---------------------------------------------------------------- the kelp cathedral

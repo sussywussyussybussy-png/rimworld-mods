@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 164 of the perfect cesspit: the blazing reef's own things besides its coral heads (PitPlacesG.cs, ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrainCoral</defName>
+    <label>brain coral</label>
+    <description>A great round boulder of brain coral, older than anything built up top, its whole face wound over with grooves that run side by side and turn back on themselves like the folds of a brain. Little fish sleep in the grooves, and a worm puts out its white feathers from the top. Taken apart: blocks of its pale stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrainCoral</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.75</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ReefSchooner</defName>
+    <label>schooner on the reef</label>
+    <description>A two-masted schooner that a storm drove over the crest of the reef and left lying in the lagoon: her foremast broken off and over the side, her mainsail rotting on the deckhouse, a hole stove in her bilge with the ribs showing and the coral already growing into it. The hatch is still battened down. Taken apart: her timbers, her ironwork, her canvas.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ReefSchooner</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6.6,6.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(6,3)</size>
+  </ThingDef>
+</Defs>
