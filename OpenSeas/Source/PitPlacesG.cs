@@ -609,10 +609,14 @@ namespace OpenSeas
                     p.Line(c + d * (len / 2f * e) - side * (hw - 0.5f), c + d * (len / 2f * e) + side * (hw - 0.5f), 3f, delegate(IntVec3 q) { if (Mathf.Abs(G_Dot(p.V(q) - c, side)) < hw - 0.5f) p.Clear(q); });
             }
             // where brinicles touched down: stars of ice
+            // (round 171) and at the middle of each star, what the ice found as it spread, frozen in a round of it
+            ThingDef caught = F("FrozenCatch"), crystals = F("BrineCrystals");
             for (int k = 0; k < 14; k++)
             {
                 Vector3 at = PlaceSpot(p, 8, 14f);
                 for (int i = 0; i < 6; i++) Strip(p, at, at + Vector3Utility.FromAngleFlat(i * 60f + Rand.Range(-15f, 15f)) * Rand.Range(2.5f, 5f), 1f, p.hi);
+                IntVec3 mc = at.ToIntVec3();
+                if (Chance(0.75f)) Put(p, caught, mc.x, mc.z);
             }
             // brine pools ringed with ice
             for (int k = 0; k < 6; k++)
@@ -621,6 +625,15 @@ namespace OpenSeas
                 float r = Rand.Range(3f, 6f);
                 G_Blob(p, at, r + 1.5f, 0.2f, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi); });
                 G_Blob(p, at, r, 0.25f, delegate(IntVec3 c) { if (!p.Solid(c) && !p.Middle(c)) p.Floor(c, brine); });
+                // (round 171) salt crystals grown on the rim where the brine creeps over
+                int grown = Rand.RangeInclusive(3, 6);
+                for (int i = 0; i < 20 && grown > 0; i++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (r + Rand.Range(0.6f, 1.8f))).ToIntVec3();
+                    if (c.GetTerrain(p.map) == brine || !Free(p, c)) continue;
+                    Put(p, crystals, c.x, c.z);
+                    grown--;
+                }
             }
             G_End(p, 4f);
         }

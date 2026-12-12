@@ -313,6 +313,8 @@ namespace OpenSeas
             { "PaneRack",       new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },
             { "SpentHarpoon",   new[] { Y("Steel", 3, 6), Y("Cloth", 1, 3) } },                 // round 170: the whale fall
             { "Ambergris",      new[] { Y("MedicineHerbal", 2, 5), Y("Silver", 10, 25) } },
+            { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
+            { "BrineCrystals",  new[] { Y("OS_SeaSalt", 8, 16) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin
             { "DustSheets",     new[] { Y("Cloth", 3, 7), Y("WoodLog", 2, 4) } },              // round 155: the sheets and what is under them

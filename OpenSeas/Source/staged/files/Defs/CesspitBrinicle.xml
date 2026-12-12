@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 171 of the perfect cesspit: what the brinicles left on the brinicle field (PitPlacesG.cs, BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenCatch</defName>
+    <label>frozen catch</label>
+    <description>Where a brinicle touched the floor and its ice ran out across it: a round of clear blue ice, and frozen in it everything the ice found as it spread, a starfish with its arms out, two urchins, a little fish caught in the middle of turning away. They are perfectly kept. Taken apart: blocks of the ice, good for an ice box.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenCatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrineCrystals</defName>
+    <label>brine crystals</label>
+    <description>A crust of salt grown on the rim of a brine pool, where the heavy brine creeps over the edge and leaves its salt behind: white cubes stepped one into another, each with a hollow stepped face, faintly pink, glistening. Taken apart: the salt, for the kitchen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrineCrystals</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>
