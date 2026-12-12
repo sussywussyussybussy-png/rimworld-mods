@@ -448,6 +448,23 @@ namespace OpenSeas
             for (int x = tent.minX + 3; x <= tent.maxX - 2; x += 2) { Most(p, F("ClawMachine"), x, tent.maxZ - 1, 0.85f); Most(p, F("ClawMachine"), x, tent.minZ + 1, 0.85f); }
             for (int x = tent.minX + 6; x <= tent.maxX - 6; x += 2) Most(p, F("ClawMachine"), x, tent.CenterCell.z, 0.7f);
             Put(p, F("FortuneTeller"), tent.maxX - 1, tent.CenterCell.z);
+            // (round 104) the swing boats in a row north of the carousel, and a showman's engine beside each of the big rides
+            // to drive it and make its light; each only where it fits inside the fence
+            Func<IntVec3, IntVec2, bool> inside = delegate(IntVec3 c, IntVec2 sz)
+            {
+                CellRect r = GenAdj.OccupiedRect(c, Rot4.North, sz).ExpandedBy(2), a = area.ContractedBy(4);
+                return r.minX >= a.minX && r.maxX <= a.maxX && r.minZ >= a.minZ && r.maxZ <= a.maxZ;
+            };
+            ThingDef swing = F("SwingBoats"), engine = F("ShowmansEngine");
+            if (swing != null)
+                for (int x = (int)car.x - 18; x <= (int)car.x + 18; x += 9)
+                {
+                    IntVec3 c = new IntVec3(x, 0, (int)car.z + 25);
+                    if (inside(c, swing.size)) PutBig(p, swing, c);
+                }
+            if (engine != null)
+                foreach (IntVec3 c in new[] { new IntVec3((int)car.x - 26, 0, (int)car.z), new IntVec3(wheel.x + 30, 0, wheel.z + 4), new IntVec3(track.minX + 8, 0, track.maxZ + 8) })
+                    if (inside(c, engine.size)) PutBig(p, engine, c);
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

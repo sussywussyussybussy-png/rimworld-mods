@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 104 of the perfect cesspit: two more of the drowned fairground's rides. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SwingBoats</defName>
+    <label>swing boats</label>
+    <description>Two little boats hung side by side from a striped frame, red and gold, each with its pulling rope, for two to sit facing each other and haul until they flew. They still rock, a little, though nobody is pulling.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SwingBoats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.4,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(4,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShowmansEngine</defName>
+    <label>showman's engine</label>
+    <description>A showman's road engine under its canopy on twisted brass poles, black and maroon, the dynamo on its bracket in front of the chimney. It hauled the rides from town to town and then stood and made their light. The firebox is cold, and the dynamo turns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShowmansEngine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,2)</size>
+  </ThingDef>
+</Defs>
