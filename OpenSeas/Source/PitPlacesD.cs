@@ -164,6 +164,7 @@ namespace OpenSeas
             Fill(p, works.ContractedBy(1), p.hi);
             Gap(p, new IntVec3(cx, 0, works.minZ), true, 7);
             Gap(p, new IntVec3(cx + 40, 0, works.maxZ), true, 3);
+            Gap(p, new IntVec3(works.minX, 0, cz - 18), false, 3); Gap(p, new IntVec3(works.maxX, 0, cz - 18), false, 3);   // the side gates to the lanes
             Strip(p, new Vector3(cx + 0.5f, 0f, works.minZ), new Vector3(cx + 0.5f, 0f, 1f), 5f, p.hi);
             ThingDef kiln = F(PitPottery.KilnDef), saggar = F("SaggarStack"), wheel = F("KickWheel"), wedge = F("WedgingBench"), heap = F("ClayHeap"),
                 rack = F("GreenwareRack"), pots = F("UnfiredPots");
@@ -230,6 +231,13 @@ namespace OpenSeas
                 for (int z = sag.minZ + 2; z <= sag.CenterCell.z; z += 3) Most(p, saggar, x, z, 0.85f);
             for (int x = sag.minX + 4; x <= sag.maxX - 4; x += 5) Most(p, wedge, x, sag.maxZ - 3, 0.8f);
             Put(p, heap, sag.maxX - 2, sag.maxZ - 2);
+            // (round 31 of the perfect cesspit) the yard, which was bare cobbles: the water troughs by the throwing
+            // house, the dray loaded with crates by the gate, ware boards of pots set out in the sun along the ware room,
+            // benches against the drying house where the throwers ate their dinners
+            Put(p, F("WaterTrough"), cx - 22, cz - 1); Put(p, F("WaterTrough"), cx - 22, cz + 9);
+            PutBig(p, F("Dray"), new IntVec3(cx + 12, 0, works.minZ + 8));
+            for (int x = ware.minX + 2; x <= ware.maxX - 2; x += 3) Most(p, rack, x, ware.maxZ + 3, 0.7f);
+            for (int z = cz - 16; z <= cz + 22; z += 6) Most(p, F("Bench"), dry.minX - 1, z, 0.6f);
             // the gate office
             CellRect gate = Span(cx + 5, works.minZ, cx + 13, works.minZ + 8);
             Walls(p, gate, p.main);
