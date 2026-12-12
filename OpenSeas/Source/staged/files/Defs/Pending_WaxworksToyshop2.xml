@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A SPIN OF THE TOP (round 1561, PitToyshop.SpinningTop): a spinning top phalarope spins round a diver who stood
+       still for it, and its whirlpool brings up a winding key (or a penny) from between the boards -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitWindingKey</defName>
+    <label>winding key</label>
+    <description>A little brass key with a wing-shaped bow, the kind that winds a tin toy, brought up from between the boards of the drowned toyshop by a spinning phalarope. Whatever it belonged to has long since run down without it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWindingKey</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_SpinningTop</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a top spun round my feet</label>
+        <description>I kept still in the drowned toyshop, and one of the phalaropes stopped running from me and came spinning across the floor, humming, round and round my feet like a top let go. It left me something from between the boards.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

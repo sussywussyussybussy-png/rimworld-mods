@@ -553,6 +553,8 @@ namespace OpenSeas
         public Dictionary<int, int> ovenNear = new Dictionary<int, int>();    // round 830: diver -> looks at a bread oven
         public List<int> ovenOpened = new List<int>();                          // divers who have opened an oven, this dive
         public Dictionary<int, int> ovenRising = new Dictionary<int, int>();  // round 1495: an opened oven -> its dough comes out at (tick)
+        public Dictionary<int, int> topNear = new Dictionary<int, int>();     // round 1561: diver -> looks at a spinning top phalarope, standing still
+        public List<int> topWatched = new List<int>();                          // divers a spinning top phalarope has spun round, this dive
         public List<int> marbled = new List<int>();                             // round 828: divers who stepped among the marble volvoxes, this dive
         public bool fortunePlaced;                                              // round 827: the fortune machine stood by a wall, this dive
         public Dictionary<int, int> fortuneNear = new Dictionary<int, int>(); // diver -> looks at it
@@ -1039,6 +1041,10 @@ namespace OpenSeas
             if (puppetSince == null) puppetSince = new Dictionary<int, int>();
             Scribe_Collections.Look(ref puppeted, "osPuppeted", LookMode.Value);
             if (puppeted == null) puppeted = new List<int>();
+            Scribe_Collections.Look(ref topNear, "osTopNear", LookMode.Value, LookMode.Value);
+            if (topNear == null) topNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref topWatched, "osTopWatched", LookMode.Value);
+            if (topWatched == null) topWatched = new List<int>();
             Scribe_Collections.Look(ref marbled, "osMarbled", LookMode.Value);
             Scribe_Collections.Look(ref ovenNear, "osOvenNear", LookMode.Value, LookMode.Value);
             if (ovenNear == null) ovenNear = new Dictionary<int, int>();

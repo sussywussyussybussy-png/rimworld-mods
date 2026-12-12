@@ -59,6 +59,14 @@
 //    turns round and faces it (after PuppetGrace, in sight, within PuppetLost) it freezes for PuppetFreeze ticks like
 //    a toy caught moving: OS_PitThought_Puppet stage 0 (+2) and recreation. If they never do, after PuppetTicks it is
 //    lifted off them and walks away: stage 1 (-1). It lets go quietly at daybreak, or if the diver gets away from it.
+//  - A SPIN OF THE TOP (round 1561). The spinning top phalaropes were only scenery, and shy: they spin off out of
+//    reach of anyone who comes near. Now by day a diver who stands still within TopWatch of one, in sight of it, for
+//    TopLooks looks, once a dive each (topWatched), is not run from: it comes spinning out across the boards to them
+//    like a top let go, round their feet three times, and its little whirlpool lifts out of the cracks between the
+//    boards something that fell down there long ago. KeyChance of the time a winding key (OS_PitWindingKey, new art),
+//    otherwise a penny for the arcade (one silver). A diver carrying a winding key who has already wound their toy
+//    this dive can wind one more at a shelf, and the key is used up in it (WindingKey). OS_PitThought_SpinningTop (+2)
+//    and ToyJoy recreation. ErrorOnce 81237580.
 //  - CLOSING TIME (round 829, the finale). Once every one of the Toys has been wound (PitLog.toysWound), the next tick
 //    a diver is on the layer (PitLog.toyshopClosed, once ever) the toymaker comes down the stairs at the back: every
 //    toy in the shop winds down and stops, and the lights in the dolls' house go out, and it is closing time. Every
@@ -182,11 +190,15 @@ namespace OpenSeas
             ClawMachine(map, mem);
             Marbles(map, mem);
             Puppet(map, mem);
+            try { SpinningTop(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitToyshop.SpinningTop: " + e, 81237580); }
             List<Thing> shelves = map.listerThings.ThingsOfDef(def);
             if (shelves.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
-                if (p.Downed || mem.toyWound.Contains(p.thingIDNumber)) continue;
+                if (p.Downed) continue;
+                Thing key = null;
+                if (mem.toyWound.Contains(p.thingIDNumber) && (key = WindingKey(p)) == null) continue;      // one more toy with a winding key (round 1561)
                 Thing s = Near(shelves, p.Position, Reach);
                 if (s == null) { mem.shelfNear.Remove(p.thingIDNumber); continue; }
                 int n;
@@ -194,8 +206,13 @@ namespace OpenSeas
                 mem.shelfNear[p.thingIDNumber] = ++n;
                 if (n < ShelfLooks) { MoteMaker.ThrowText(s.DrawPos, map, "*tick, tick*", 3f); continue; }
                 mem.shelfNear.Remove(p.thingIDNumber);
-                mem.toyWound.Add(p.thingIDNumber);
-                Wind(p, s, map);
+                if (key != null)
+                {
+                    Thing one = key.stackCount > 1 ? key.SplitOff(1) : key;
+                    if (one != null && !one.Destroyed) one.Destroy();
+                }
+                else mem.toyWound.Add(p.thingIDNumber);
+                Wind(p, s, map, key != null);
             }
         }
 
@@ -208,7 +225,7 @@ namespace OpenSeas
             return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Toys.Length);
         }
 
-        static void Wind(Pawn p, Thing shelf, Map map)
+        static void Wind(Pawn p, Thing shelf, Map map, bool keyed)
         {
             int t = Pick();
             PitLog log = PitLog.Get;
@@ -222,7 +239,58 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(coin)) GenPlace.TryPlaceThing(coin, p.PositionHeld, map, ThingPlaceMode.Near);
             }
             MoteMaker.ThrowText(shelf.DrawPos, map, "*whirr*", 4f);
-            Messages.Message(p.LabelShort + " took down " + Toy(t) + " from a shelf in the drowned toyshop and wound it, the key stiff and then easy, and put it down, and it " + Does(t) + "." + (isNew ? " (" + log.toysWound.Count + " of " + Toys.Length + " toys wound.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " took down " + Toy(t) + " from a shelf in the drowned toyshop and wound it" + (keyed ? " with the winding key the spinning top phalarope brought up from between the boards, which fitted, and turned, and stayed in it" : "") + ", the key stiff and then easy, and put it down, and it " + Does(t) + "." + (isNew ? " (" + log.toysWound.Count + " of " + Toys.Length + " toys wound.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a spin of the top (round 1561)
+        public const string TopDef = "Fish_Pit_SpinningTopSnail", WindingKeyDef = "OS_PitWindingKey";
+        public const float TopWatch = 8f, KeyChance = 0.6f;
+        public const int TopLooks = 2;
+
+        static void SpinningTop(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> tops = PitLido.Alive(map, TopDef);
+            if (tops.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || mem.topWatched.Contains(id)) continue;
+                Pawn b = null;
+                if (p.pather == null || !p.pather.Moving)
+                    foreach (Pawn t in tops)
+                        if (t.Position.InHorDistOf(p.Position, TopWatch) && GenSight.LineOfSight(p.Position, t.Position, map)) { b = t; break; }
+                if (b == null) { mem.topNear.Remove(id); continue; }
+                int n;
+                mem.topNear.TryGetValue(id, out n);
+                mem.topNear[id] = ++n;
+                if (n < TopLooks) { MoteMaker.ThrowText(b.DrawPos, map, "*hmmmm*", 3f); continue; }
+                mem.topNear.Remove(id);
+                mem.topWatched.Add(id);
+                Spun(p, b, map);
+            }
+        }
+
+        static void Spun(Pawn p, Pawn bird, Map map)
+        {
+            ThingDef kd = DefDatabase<ThingDef>.GetNamedSilentFail(WindingKeyDef);
+            bool key = kd != null && Rand.Chance(KeyChance);
+            Thing t = ThingMaker.MakeThing(key ? kd : ThingDefOf.Silver);
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(ToyJoy, JoyKindDefOf.Meditative);
+            PitThoughts.Give(p, "OS_PitThought_SpinningTop");
+            MoteMaker.ThrowText(bird.DrawPos, map, "*hmmmmmm*", 4f);
+            MoteMaker.ThrowText(p.DrawPos, map, key ? "*a key*" : "*a penny*", 4f);
+            Messages.Message(p.LabelShort + " stood still so long in the drowned toyshop that a spinning top phalarope stopped keeping away from them, and came spinning out across the boards to them like a top let go, humming, and went round their feet three times, and wobbled, and righted itself, and spun off again. Its little whirlpool had lifted something out of the cracks between the boards, something that fell down there long ago, and left it at their feet: "
+                + (key ? "a winding key, small and brass, the kind that fits a tin toy. With it " + p.LabelShort + " can wind another tin toy after their own." : "a penny, someone's change, green with the water. It will do for the arcade.")
+                + " " + p.LabelShort + " picked it up.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static Thing WindingKey(Pawn p)
+        {
+            if (p.inventory == null) return null;
+            foreach (Thing t in p.inventory.innerContainer) if (t.def.defName == WindingKeyDef) return t;
+            return null;
         }
 
         // ---------------------------------------------------------------- the rocking horse (round 821)
