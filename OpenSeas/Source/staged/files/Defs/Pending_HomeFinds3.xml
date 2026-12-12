@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1675: the pearled pearlfish sleeps in the bedroom (PitPearledPearlfishSleep.cs, CompPitPearledPearlfish) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SleptByPearlfish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept by the pearled pearlfish</label>
+        <description>The pearled pearlfish slept in the room with me, deep and still and shining, the way it sleeps. I slept like that too. Unlike it, I woke up.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
