@@ -103,6 +103,7 @@ namespace OpenSeas
             // round 104: the fair's rides
             { "SwingBoats",     new[] { Y("WoodLog", 4, 8), Y("Steel", 2, 4) } },
             { "ShowmansEngine", new[] { Y("Steel", 20, 40), Y("ComponentIndustrial", 1, 3) } },
+            { "ShowmansEngineLit", new[] { Y("Steel", 20, 40), Y("ComponentIndustrial", 1, 3) } },   // round 105: its night twin
             // round 97: the school's milk
             { "SchoolMilkCrate", new[] { Y("Milk", 2, 5) } },
             // round 96: the ballroom's maze

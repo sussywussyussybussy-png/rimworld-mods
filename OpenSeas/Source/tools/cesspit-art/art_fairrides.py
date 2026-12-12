@@ -80,3 +80,23 @@ d.ellipse((136, 84, 150, 98), fill=GOLD, outline=OUT, width=2)
 d.ellipse((60, 92, 76, 100), fill=(60, 54, 50, 200))                            # a smut of soot on the ground
 im.save(os.path.join(D, 'ShowmansEngine.png'))
 print('ok')
+
+# Round 105: ShowmansEngineLit.png, the engine at night: the firebox open and glowing, sparks over the chimney, the bulbs
+# along its canopy lit and the dynamo's brass shining. Drawn over the day engine.
+from PIL import ImageFilter
+day = Image.open(os.path.join(D, 'ShowmansEngine.png')).convert('RGBA')
+glow = Image.new('RGBA', day.size, (0, 0, 0, 0))
+g = ImageDraw.Draw(glow)
+for x in range(23, 176, 14): g.ellipse((x - 5, 8, x + 9, 22), fill=(255, 210, 120, 150))
+g.ellipse((126, 46, 158, 74), fill=(255, 150, 60, 170))
+g.ellipse((76, 28, 110, 58), fill=(255, 230, 160, 90))
+glow = glow.filter(ImageFilter.GaussianBlur(4))
+out = Image.alpha_composite(day, glow)
+o = ImageDraw.Draw(out)
+for x in range(20, 176, 14): o.rectangle((x + 1, 12, x + 5, 16), fill=(255, 244, 196, 255))   # the bulbs lit
+o.rectangle((136, 56, 148, 66), fill=(255, 176, 70, 255), outline=OUT)                          # the firebox door open
+o.rectangle((139, 59, 145, 63), fill=(255, 236, 150, 255))
+o.ellipse((86, 38, 100, 50), fill=(250, 220, 140, 255), outline=OUT)                            # the dynamo running
+for (x, y) in ((50, 12), (56, 6), (46, 4), (60, 14), (52, 0)): o.rectangle((x, y, x + 1, y + 1), fill=(255, 200, 110, 255))   # sparks
+out.save(os.path.join(D, 'ShowmansEngineLit.png'))
+print('lit ok')

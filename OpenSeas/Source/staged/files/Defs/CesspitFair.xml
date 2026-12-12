@@ -25,4 +25,22 @@
     <fillPercent>0.8</fillPercent>
     <size>(3,2)</size>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShowmansEngineLit</defName>
+    <label>showman's engine, running</label>
+    <description>The showman's engine at night, the firebox door open and glowing, sparks going up over the chimney, the dynamo humming and every bulb along its canopy lit. There is no coal in the bunker. It is making the fair's light all the same.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShowmansEngineLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,196,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

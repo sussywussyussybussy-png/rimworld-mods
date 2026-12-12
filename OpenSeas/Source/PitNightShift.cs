@@ -38,6 +38,7 @@ namespace OpenSeas
         {
             new Shift("BigWheel", "BigWheelLit", 1f, true, "Dusk at the drowned fairground, and the lights are coming on: the bulbs round the big wheel, the strings along the stalls, the lamps in the showmen's wagons. The wheel has begun to turn. There is nobody to work it.", null),
             new Shift("PrizeStall", "PrizeStallLit", 1f, true, null, null),
+            new Shift("ShowmansEngine", "ShowmansEngineLit", 1f, true, null, null),          // round 105: the fair's engines run at night
             new Shift("ShowmansWagon", "ShowmansWagonLit", 1f, true, null, null),
             new Shift("LanternPane", "LanternPaneLit", 1f, false, "Dusk, and the drowned lighthouse has lit its lamp. The tanks are dry and the keeper is long gone. The beam goes round over the water anyway.", null),
             new Shift("TeaShutter", "TeaShutterOpen", 1f, false, "Dusk at the drowned station: the tea room's shutter has gone up with a rattle, the urn is on, the cups are set out on their saucers. Open for the last train.", null),
