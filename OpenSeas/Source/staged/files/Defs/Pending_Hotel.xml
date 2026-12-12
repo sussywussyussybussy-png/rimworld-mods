@@ -18,4 +18,22 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- round 1503: closed for the season, the front desk after check-out (PitHotel.Closed) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ClosedForTheSeason</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>closed for the season</label>
+        <description>The drowned hotel is closed for the season. There is a card on the desk where the bell was, and in the guest book, beside my name, somebody has written that I checked out. That's all right, then.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>they checked out too</label>
+        <description>Their name was in the drowned hotel's guest book, in their own handwriting, and beside it, at last, somebody had written that they checked out. They were only staying. They got to go.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

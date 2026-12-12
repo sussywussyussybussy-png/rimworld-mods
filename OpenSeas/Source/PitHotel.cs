@@ -68,6 +68,13 @@
 //    saying the time it is at home. Recreation (KeyholeJoy, Meditative) and OS_PitThought_ThroughTheKeyhole: stage 0
 //    (+2); stage 1 (-1) for the three rooms that look back (Uncanny). Once a day each (while the thought lasts); the
 //    key is kept. ErrorOnce 81237290.
+//  - CLOSED FOR THE SEASON (round 1503). After check-out the bell is at home, so the desks cannot be rung: before this a
+//    diver could still ring twice at night and set the cassowary hunting, in a hotel where nothing hunts any more. Now a
+//    diver who stops at a desk after check-out, once a dive each (bellRungFor and rangTwice, so no ring, key or
+//    complaint), finds a card, CLOSED FOR THE SEASON, and the guest book open: beside every name, theirs too, in the
+//    same hand, "checked out". If the colony has lost someone (PitStage.Mourned), their name is there further up, in
+//    their own hand, and beside it now, at last, "checked out" as well: OS_PitThought_ClosedForTheSeason stage 1 (+4);
+//    else stage 0 (+1).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -167,6 +174,7 @@ namespace OpenSeas
             LostLuggage(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
+            bool closed = fin != null && fin.hotelCheckedOut;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.rangTwice.Contains(p.thingIDNumber)) continue;
@@ -182,8 +190,9 @@ namespace OpenSeas
                 int n;
                 mem.deskNear.TryGetValue(p.thingIDNumber, out n);
                 mem.deskNear[p.thingIDNumber] = ++n;
-                if (n < DeskLooks) { MoteMaker.ThrowText(d.DrawPos, map, "*ding?*", 3f); continue; }
+                if (n < DeskLooks) { MoteMaker.ThrowText(d.DrawPos, map, closed ? "*no bell*" : "*ding?*", 3f); continue; }
                 mem.deskNear.Remove(p.thingIDNumber);
+                if (closed) { mem.bellRungFor.Add(p.thingIDNumber); mem.rangTwice.Add(p.thingIDNumber); Closed(p, d, map); continue; }   // round 1503
                 if (rung) { mem.rangTwice.Add(p.thingIDNumber); Complain(p, d, map); continue; }
                 mem.bellRungFor.Add(p.thingIDNumber);
                 Ring(p, d, map);
@@ -239,6 +248,24 @@ namespace OpenSeas
             log.guestBook.Add(p.LabelShort + "|" + room);
             PitThoughts.Give(p, "OS_PitThought_GuestBook", dead ? 1 : 0);
             Messages.Message("The guest book lay open on the desk. " + p.LabelShort + " was already in it, in a hand not their own, in fresh ink: " + p.LabelShort + ", " + room + ". " + (above == null ? "The line above was blank, and every line above that." : "On the line above: " + above + ".") + (dead ? " So that is where they went. It looks a nice hotel." : "") + " (" + log.guestBook.Count + " guests signed in.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- closed for the season (round 1503)
+        static void Closed(Pawn p, Thing desk, Map map)
+        {
+            PitLog log = PitLog.Get;
+            int guests = log != null ? log.guestBook.Count : 0;
+            string room = null;
+            if (log != null)
+                for (int i = log.guestBook.Count - 1; i >= 0 && room == null; i--)
+                {
+                    string g = log.guestBook[i];
+                    if (g.StartsWith(p.LabelShort + "|")) room = g.Substring(p.LabelShort.Length + 1);
+                }
+            Pawn gone = PitStage.Mourned(p);
+            PitThoughts.Give(p, "OS_PitThought_ClosedForTheSeason", gone != null ? 1 : 0);
+            MoteMaker.ThrowText(desk.DrawPos, map, "*closed*", 4f);
+            Messages.Message(p.LabelShort + " came to the front desk of the drowned grand hotel and put out a hand for the bell, and the bell was not there: it is at home now, ringing up dinner. In its place stood a little card, CLOSED FOR THE SEASON, and the guest book lay open beside it. " + (guests > 0 ? "Beside every name in it, all " + guests + ", someone had written in the same patient hand: checked out" + (room != null ? ", and beside " + p.LabelShort + "'s own, " + room + ", checked out" : "") + "." : "Every page was blank but the last, which said: checked out.") + (gone != null ? " Further up, on a page they had not seen before, was " + gone.LabelShort + "'s name, in " + gone.LabelShort + "'s own hand, and beside it now, at last: checked out. So they could leave after all." : " The hotel was very quiet, the way a hotel is out of season."), new LookTargets(p), gone != null ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- ringing twice (round 854)
