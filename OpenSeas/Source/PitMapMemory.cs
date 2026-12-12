@@ -205,6 +205,8 @@ namespace OpenSeas
         public Dictionary<int, int> maskFooled = new Dictionary<int, int>();  // round 773: hunter -> tick a masked diver fooled it
         public Dictionary<int, int> machineNear = new Dictionary<int, int>(); // round 780: diver -> looks at a washing machine
         public List<int> machinesOpened = new List<int>();                      // washing machines opened, this dive
+        public Dictionary<int, int> spinWatchNear = new Dictionary<int, int>(); // round 1592: diver -> looks watching a spin dolphin go round
+        public List<int> spinWatched = new List<int>();                         // divers who have watched the wash go round, this dive
         public int spinHour = -1;                                               // round 783: the hour of the last spin cycle
         public List<int> pressed = new List<int>();                             // round 782: divers an ironing lobster has pressed, this dive
         public bool registerCalled;                                             // round 792: the register has been called, this dive
@@ -1036,6 +1038,10 @@ namespace OpenSeas
             if (machineNear == null) machineNear = new Dictionary<int, int>();
             Scribe_Collections.Look(ref machinesOpened, "osMachinesOpened", LookMode.Value);
             if (machinesOpened == null) machinesOpened = new List<int>();
+            Scribe_Collections.Look(ref spinWatchNear, "osSpinWatchNear", LookMode.Value, LookMode.Value);
+            if (spinWatchNear == null) spinWatchNear = new Dictionary<int, int>();
+            Scribe_Collections.Look(ref spinWatched, "osSpinWatched", LookMode.Value);
+            if (spinWatched == null) spinWatched = new List<int>();
             Scribe_Values.Look(ref sealWoken, "osSealWoken", false);
             Scribe_Values.Look(ref towelTaken, "osTowelTaken", false);
             Scribe_Values.Look(ref question, "osQuestion", -1);

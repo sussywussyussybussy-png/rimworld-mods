@@ -55,6 +55,12 @@
 //    check) someone else awake takes a pair out of the drawer and brings it to them, at most once in ComfortDays days:
 //    they put the socks on and the break passes. They have "a pair when I was low" (+3) and think the better of the
 //    giver ("gave me socks", OS_PitThought_GiftSocks), and the giver has "gave a pair of socks" (+2).
+//  - THE WASH GOING ROUND (round 1592). At night a diver who stands still (not walking) within Reach of a washing
+//    machine calls a spin dolphin over (one within CallReach swims to the machine and into its drum), and once one is
+//    going round in it (within DrumReach of the machine) WatchLooks looks, they have watched the wash go round, once a
+//    dive each (spinWatched): the most restful thing in the cesspit, rest +WatchRest and recreation +WatchJoy, and the
+//    dizziness of a tumble (OS_PitTumbled) passes, the room going round letting the drum do it instead. They have
+//    "watched the wash go round" (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -85,6 +91,9 @@ namespace OpenSeas
         public const string TumbleDef = "Fish_Pit_TumbleShark", TumbledDef = "OS_PitTumbled";
         public const float TumbleReach = 1.5f;
         public const int TumbleFrom = 5, TumbleTo = 9, TumbleStun = 120;
+        public const string DolphinDef = "Fish_Pit_SpinSquid";
+        public const float DrumReach = 2f, CallReach = 8f, WatchRest = 0.15f, WatchJoy = 0.2f;
+        public const int WatchLooks = 3;
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -121,6 +130,8 @@ namespace OpenSeas
             List<Thing> machines = map.listerThings.ThingsOfDef(def);
             if (machines.Count == 0) return;
             Spin(map, mem, machines);
+            try { Watch(map, mem, machines); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] watching the wash go round: " + e, 81237735); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -339,6 +350,70 @@ namespace OpenSeas
             }
             foreach (Thing m in machines) MoteMaker.ThrowText(m.DrawPos, map, "*RRRRRRR*", 3f);
             Messages.Message("Every machine in the drowned launderette has gone into its spin cycle at once, and the whole floor is shaking" + (divers + fish > 0 ? ": " + (divers > 0 ? divers + " diver" + (divers == 1 ? "" : "s") : "") + (divers > 0 && fish > 0 ? " and " : "") + (fish > 0 ? fish + " of the launderette's creatures" : "") + " near the machines are thrown off their feet." : "."), new LookTargets(machines[0]), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the wash going round (round 1592)
+        static void Watch(Map map, PitMapMemory mem, List<Thing> machines)
+        {
+            if (!PitBiomes.NightNow()) { mem.spinWatchNear.Clear(); return; }
+            List<Pawn> dolphins = PitLido.Alive(map, DolphinDef);
+            if (dolphins.Count == 0) { mem.spinWatchNear.Clear(); return; }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.spinWatched.Contains(p.thingIDNumber)) continue;
+                Thing m = null;
+                if (p.pather == null || !p.pather.Moving)
+                    for (int i = 0; i < machines.Count; i++) if (machines[i].Position.InHorDistOf(p.Position, Reach)) { m = machines[i]; break; }
+                if (m == null) { mem.spinWatchNear.Remove(p.thingIDNumber); continue; }
+                Pawn d = null;
+                for (int i = 0; i < dolphins.Count; i++) if (dolphins[i].Position.InHorDistOf(m.Position, DrumReach)) { d = dolphins[i]; break; }
+                if (d == null)
+                {
+                    mem.spinWatchNear.Remove(p.thingIDNumber);
+                    Call(dolphins, m, map);
+                    continue;
+                }
+                int n;
+                mem.spinWatchNear.TryGetValue(p.thingIDNumber, out n);
+                mem.spinWatchNear[p.thingIDNumber] = ++n;
+                if (n < WatchLooks) { MoteMaker.ThrowText(m.DrawPos, map, n == 1 ? "*round*" : "*and round*", 2f); continue; }
+                mem.spinWatchNear.Remove(p.thingIDNumber);
+                mem.spinWatched.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += WatchRest;
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(WatchJoy, JoyKindDefOf.Meditative);
+                bool dizzy = false;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TumbledDef);
+                if (hd != null && p.health != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                    if (h != null) { p.health.RemoveHediff(h); dizzy = true; }
+                }
+                PitThoughts.Give(p, "OS_PitThought_WatchedWash");
+                MoteMaker.ThrowText(m.DrawPos, map, "*round and round*", 3f);
+                Messages.Message(p.LabelShort + " has stood a while at a washing machine in the drowned launderette in the night, watching a spin dolphin go round and round in the drum behind the round glass, grey and blue, a little light inside, slosh, turn, slosh, and has thought about nothing at all, for the first time in a long time" + (dizzy ? ", and the room, which had not stopped going round since the tumble sea snake, has stopped, as if the drum were doing it for them now" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // the nearest spin dolphin not already in a drum swims over and in
+        static void Call(List<Pawn> dolphins, Thing m, Map map)
+        {
+            Pawn best = null;
+            float far = CallReach * CallReach;
+            for (int i = 0; i < dolphins.Count; i++)
+            {
+                Pawn d = dolphins[i];
+                if (d.jobs == null || d.InMentalState) continue;
+                if (d.CurJob != null && d.CurJob.def == JobDefOf.Goto && d.CurJob.targetA.Cell.InHorDistOf(m.Position, DrumReach)) return;
+                float dd = (d.Position - m.Position).LengthHorizontalSquared;
+                if (dd < far) { far = dd; best = d; }
+            }
+            if (best == null) return;
+            IntVec3 to = CellFinder.RandomClosewalkCellNear(m.Position, map, 1);
+            if (!to.IsValid || !to.InHorDistOf(m.Position, DrumReach) || !best.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            best.jobs.StartJob(job, JobCondition.InterruptForced);
+            MoteMaker.ThrowText(best.DrawPos, map, "*click click*", 2f);
         }
 
         // ---------------------------------------------------------------- pressed (round 782)

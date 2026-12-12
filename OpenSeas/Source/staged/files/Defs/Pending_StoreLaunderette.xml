@@ -15,4 +15,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Round 1592: watched a spin dolphin go round in a washing machine's drum at night (PitLaunderette.Watch) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WatchedWash</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the wash go round</label>
+        <description>I stood at a drowned washing machine in the night and watched a little dolphin go round and round in the drum. I did not think about anything at all. I would like to do that again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
