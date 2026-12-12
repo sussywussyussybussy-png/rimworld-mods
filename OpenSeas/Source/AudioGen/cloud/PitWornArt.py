@@ -439,7 +439,64 @@ def glass_helmet(facing):
         d.line([HX, HY - HR + 4, HX, HY - 2], fill=(160, 116, 50, 255), width=3)
     im.save(OUT + 'PitGlassHelmet_%s.png' % facing)
 
-HELMETS = {'helmet': pit_helmet, 'glasshelmet': glass_helmet}
+def umbrella_hat(facing):
+    # round 1326: an old black umbrella from the lost property office, its handle cut short and strapped on, worn as a
+    # hat: a wide scalloped canopy above the head, ribs and a ferrule on top, a brown strap round the brow, and the
+    # brown paper tag still tied to one rib. Full colour, no tint.
+    im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    O = tuple(OUTLINE.astype(int)) + (255,)
+    cx = HX - 6 if facing == 'east' else HX
+    top, rim, half = 18, 64, 104
+    # the strap round the head (drawn first, the canopy hangs over its top)
+    if facing == 'east':
+        d.line([(HX - 44, HY - 16), (HX + 48, HY - 2)], fill=(92, 60, 34, 255), width=9)
+        d.line([(HX - 44, HY - 16), (HX + 48, HY - 2)], fill=(132, 92, 54, 255), width=4)
+        d.rounded_rectangle([HX - 52, HY - 24, HX - 34, HY - 6], radius=3, fill=(200, 170, 80, 255), outline=O, width=2)   # the buckle
+    else:
+        d.line([(HX - 60, HY - 22), (HX + 60, HY - 22)], fill=(92, 60, 34, 255), width=10)
+        d.line([(HX - 60, HY - 24), (HX + 60, HY - 24)], fill=(132, 92, 54, 255), width=4)
+        if facing == 'north': d.rounded_rectangle([HX - 9, HY - 31, HX + 9, HY - 13], radius=3, fill=(200, 170, 80, 255), outline=O, width=2)
+    d.line([(cx, rim - 4), (cx, HY - 30)], fill=(60, 44, 30, 255), width=7)                          # the cut-down handle
+    # the canopy: a low dome with a scalloped hem
+    pts = []
+    for k in range(0, 41):
+        t = k / 40.0
+        x = cx - half + 2 * half * t
+        y = rim - (rim - top) * math.sin(math.pi * t) ** 0.6
+        pts.append((x, y))
+    hem = []
+    n = 8
+    for k in range(n, 0, -1):
+        x0 = cx - half + 2 * half * k / n; x1 = cx - half + 2 * half * (k - 1) / n
+        for j in range(1, 7):
+            u = j / 6.0
+            hem.append((x0 + (x1 - x0) * u, rim + 9 * math.sin(math.pi * u)))
+    d.polygon(pts + hem, fill=(44, 46, 56, 255))
+    # light from the upper left: the left panels lighter
+    for k in range(n):
+        x0 = cx - half + 2 * half * k / n; x1 = cx - half + 2 * half * (k + 1) / n
+        shade = int(30 * (1 - k / float(n - 1)))
+        panel = [(x0, rim), (x1, rim), (cx + (x1 - cx) * 0.08, top + 4), (cx + (x0 - cx) * 0.08, top + 4)]
+        d.polygon(panel, fill=(44 + shade, 46 + shade, 58 + shade, 255))
+    d.polygon(pts + hem, outline=O)
+    d.line(pts, fill=O, width=4)
+    for k in range(1, n):                                                                              # the ribs
+        x = cx - half + 2 * half * k / n
+        d.line([(cx, top + 2), (x, rim + 4)], fill=(22, 24, 30, 255), width=2)
+    for k in range(n + 1):                                                                             # rib tips
+        x = cx - half + 2 * half * k / n
+        d.ellipse([x - 3, rim + 1, x + 3, rim + 7], fill=(190, 190, 196, 255), outline=O, width=1)
+    d.line([(cx - half * 0.55, rim - 20), (cx - half * 0.2, top + 8)], fill=(110, 112, 128, 255), width=3)   # shine
+    d.line([(cx, top + 2), (cx, top - 12)], fill=(190, 190, 196, 255), width=5)                       # the ferrule
+    d.line([(cx, top + 2), (cx, top - 12)], fill=O, width=1)
+    # the brown paper tag, on a string from a rib tip
+    tx = cx + half * (0.75 if facing != 'north' else -0.75)
+    d.line([(tx, rim + 6), (tx + 4, rim + 26)], fill=(200, 190, 170, 255), width=2)
+    d.polygon([(tx - 6, rim + 26), (tx + 14, rim + 24), (tx + 16, rim + 50), (tx - 4, rim + 52)], fill=(196, 160, 106, 255), outline=O)
+    d.ellipse([tx + 1, rim + 28, tx + 7, rim + 34], fill=(120, 96, 60, 255))
+    im.save(OUT + 'PitUmbrellaHat_%s.png' % facing)
+
+HELMETS = {'helmet': pit_helmet, 'glasshelmet': glass_helmet, 'umbrellahat': umbrella_hat}
 SUITS = {'garden': garden, 'deep': deep, 'abyss': abyss, 'heated': heated, 'cooled': cooled}
 
 def sheet(names, path):

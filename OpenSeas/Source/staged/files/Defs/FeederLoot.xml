@@ -7,9 +7,7 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>OS_Hammerfall</defName>
     <label>Hammerfall</label>
-    <description>The arm that tore off the Feeder's hammer, lashed to a haft of its own bone. It is longer than the one who carries it is tall three times over, and it should not be possible to lift. It is.
-
-Every blow lands like a falling wall. Whoever bears it can leap a long way and come down hammer first (on water the sea is thrown out in every direction and will not touch the bearer; on land the ground itself ripples outward), sweep everything in front of them away in one great swing, or whirl with it, faster and faster, until nothing near is left standing.</description>
+    <description>The arm that tore off the Feeder's hammer, lashed to a haft of its own bone. It is three times longer than the one who carries it is tall, and it should not be possible to lift. It is.</description>
     <techLevel>Medieval</techLevel>
     <graphicData>
       <texPath>OpenSeas/Items/Hammerfall</texPath>
@@ -110,7 +108,7 @@ Every blow lands like a falling wall. Whoever bears it can leap a long way and c
   <ThingDef ParentName="ResourceBase">
     <defName>OS_FeederAmpullae</defName>
     <label>feeder ampullae</label>
-    <description>A strip of the Feeder's brow, set with the jelly-filled pits it hunted by. They still twitch toward anything with a heartbeat. Pressed against the skull they take root on their own, and whoever carries them feels the living world the way it did: every muscle that tenses nearby, a moment before it moves.</description>
+    <description>A strip of the Feeder's brow, set with the jelly-filled pits it hunted by. They still twitch toward anything with a heartbeat, a moment before it moves.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/Ampullae</texPath>
@@ -181,7 +179,7 @@ Every blow lands like a falling wall. Whoever bears it can leap a long way and c
   <ThingDef ParentName="BaseWeapon">
     <defName>OS_GulletStone</defName>
     <label>gullet stone</label>
-    <description>One of the stones the Feeder carried in its gut to grind what it swallowed, worn round and slick, with a tooth and a few bones bedded in it. It is far heavier than it looks until it leaves the hand: then it flies like a sling bullet and comes down like a boulder, and it is always back, wet, by the time the arm is ready again.</description>
+    <description>One of the stones the Feeder carried in its gut to grind what it swallowed, worn round and slick, with a tooth and a few bones bedded in it. It is far heavier than it looks, and it always seems to come back wet.</description>
     <techLevel>Neolithic</techLevel>
     <graphicData>
       <texPath>OpenSeas/Items/GulletStone</texPath>
@@ -262,9 +260,7 @@ Every blow lands like a falling wall. Whoever bears it can leap a long way and c
   <ThingDef ParentName="ResourceBase">
     <defName>OS_FeederHide</defName>
     <label>feeder hide</label>
-    <description>A slab of the Feeder's plated hide, still supple, still warm on the inside. It is not armour and cannot be cut into armour. It is worn once: laid over the shoulders it closes of its own accord and never opens again.
-
-Whoever wears it becomes a small Feeder: plated from brow to tail, the head spread into a hammer, eyes where no eyes were. Blades and bullets mostly fail on them, they strike with the weight of something far larger, the waves pass them by, and they are hungry all the time.</description>
+    <description>A slab of the Feeder's plated hide, still supple and still warm on the inside. Laid over the shoulders it closes of its own accord and never opens again, and those who have worn it are hungry all the time.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/FeederHide</texPath>
@@ -379,7 +375,7 @@ Whoever wears it becomes a small Feeder: plated from brow to tail, the head spre
   <ThingDef ParentName="ResourceBase">
     <defName>OS_FeederSecondHeart</defName>
     <label>feeder's second heart</label>
-    <description>The Feeder had two hearts. This is the small one, the one that kept beating when the great one was struck: a fist of black muscle ringed with cartilage, still closing and opening in the hand. Laid against an open chest it finds its own place and its own vessels. Whoever carries it bleeds little, mends in days what should take a season, and does not tire.</description>
+    <description>The Feeder had two hearts. This is the small one, the one that kept beating when the great one was struck: a fist of black muscle ringed with cartilage, still closing and opening in the hand.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/SecondHeart</texPath>

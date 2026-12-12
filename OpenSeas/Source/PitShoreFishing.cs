@@ -7,6 +7,7 @@
 // the shoal boils, PitBoil); anything from below comes up alone. Pit fish, and things that are not fish, are left as
 // they are. Called first thing in FisherEye.Catches_Post, while the fisher is still remembered, so the new fish are
 // graded by their skill too. ErrorOnce 81224394. Not tested in the game. C# 5.
+// Round 1659: a full catch too while the shallows' fish rise to the rain (PitRainRise.Rising).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -56,7 +57,7 @@ namespace OpenSeas
                 ThingDef pit = Pick();
                 if (pit == null) continue;
                 Thing n = ThingMaker.MakeThing(pit);
-                int count = CesspitFish.LayerOf(pit) != 0 ? 1 : PitBoil.Boiling(who.Map) ? t.stackCount : t.stackCount / 2;
+                int count = CesspitFish.LayerOf(pit) != 0 ? 1 : PitBoil.Boiling(who.Map) || PitRainRise.Rising(who.Map) ? t.stackCount : t.stackCount / 2;     // round 1659: and in the rain
                 n.stackCount = Math.Max(1, Math.Min(pit.stackLimit, count));
                 got[i] = n;
                 if (!t.Destroyed) t.Destroy(DestroyMode.Vanish);

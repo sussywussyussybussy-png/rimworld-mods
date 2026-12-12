@@ -94,7 +94,7 @@
   <ThingDef ParentName="LeatherBase">
     <defName>OS_HerringSilver</defName>
     <label>herring-silver</label>
-    <description>Skin from the King of Herrings: no scales, only a film of pure silver that comes off on the fingers and never runs out. Oarfish shed the ends of their tails and do not miss them. Made up into clothing it is a mirror: heat and fire slide off it, it is warm in the cold and cool in the sun, and nobody can look away from whoever wears it. It turns a blade poorly and a club not at all.</description>
+    <description>Skin from the King of Herrings: no scales, only a film of pure silver that comes off on the fingers and never runs out. Oarfish shed the ends of their tails and do not miss them.</description>
     <graphicData>
       <texPath>OpenSeas/Items/HerringSilver</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -126,7 +126,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>OS_KingsCrest</defName>
     <label>King's crest</label>
-    <description>The crest of the King of Herrings: a dozen red rays as long as a person, bound at the root, that still lift and stream as if there were a current. Worn at the belt it trails behind whoever has it, and strangers find that they are listening before they have decided to: this was a messenger's, and what a messenger says is heard.\n\nWhoever wears it bargains, persuades and recruits far better than they should. The one it was cut from carries no word for anyone any more.</description>
+    <description>The crest of the King of Herrings: a dozen red rays as long as a person, bound at the root, that still lift and stream as if there were a current. It was a messenger's, and the one it was cut from carries no word for anyone any more.</description>
     <techLevel>Neolithic</techLevel>
     <graphicData>
       <texPath>OpenSeas/Items/KingsCrest</texPath>
@@ -175,7 +175,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_KingsSeal</defName>
     <label>King's seal</label>
-    <description>A disc of hard red wax the size of a plate, pressed with a mark nobody can read twice the same way. The King of Herrings was carrying three: messages already written, not yet delivered.\n\nBreak one and it is delivered. Whoever it was addressed to grants what the King would have asked for you: for five days no great threat is sent against the colony, and the Driller keeps away. There is nobody left to write another.</description>
+    <description>A disc of hard red wax the size of a plate, pressed with a mark nobody can read twice the same way. The King of Herrings was carrying three, messages written and not yet delivered, and there is nobody left to write another.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/KingsSeal</texPath>

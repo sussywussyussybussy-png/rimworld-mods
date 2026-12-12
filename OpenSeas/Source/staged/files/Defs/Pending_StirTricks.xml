@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- THE CLOCKWORK SNAIL TICKS (round 1655, PitTricks.cs; Source/AudioGen/cloud/PitStirTricksAudio.py): heard by a
+       diver near it, slow and even; faster in its last hour; and the spring running out when it stops. -->
+  <SoundDef>
+    <defName>OS_Pit_SnailTick</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/SnailTick1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/SnailTick2</clipPath></li>
+        </grains>
+        <volumeRange><min>16</min><max>20</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+        <distRange><min>4</min><max>22</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Pit_SnailHurry</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/SnailHurry1</clipPath></li>
+        </grains>
+        <volumeRange><min>18</min><max>22</max></volumeRange>
+        <pitchRange><min>0.97</min><max>1.06</max></pitchRange>
+        <distRange><min>4</min><max>26</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OS_Pit_SnailStop</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/SnailStop1</clipPath></li>
+        </grains>
+        <volumeRange><min>22</min><max>26</max></volumeRange>
+        <pitchRange><min>0.98</min><max>1.02</max></pitchRange>
+        <distRange><min>6</min><max>40</max></distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- THE SNOW CRAB MARCH, HEARD AND WATCHED (round 1656, PitMarch.cs; Source/AudioGen/cloud/PitStirTricksAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_CrabMarch</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CrabMarch1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/CrabMarch2</clipPath></li>
+        </grains>
+        <volumeRange><min>14</min><max>19</max></volumeRange>
+        <pitchRange><min>0.92</min><max>1.08</max></pitchRange>
+        <distRange><min>4</min><max>24</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CrabMarch</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the snow crabs march</label>
+        <description>Thousands of pale crabs went past me in the dark, all the same way, all in step, as if someone had called them. Not one of them looked at me. I don't know where they were going, but they did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

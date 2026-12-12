@@ -221,7 +221,7 @@ namespace OpenSeas
         {
             string n = d.defName;
             if (n == "OS_Sake") return Sake;
-            if (n == "Beer") return Beer;
+            if (n == "Beer" || n == PitBrewery.BestDef) return Beer;        // round 1527: the drowned best pours as beer
             if (!n.StartsWith("VBE_")) return None;
             if (d.category != ThingCategory.Item || d.ingestible == null) return None;
             string l = n.ToLowerInvariant();
@@ -327,6 +327,7 @@ namespace OpenSeas
         public static string Said(Thing t)
         {
             if (t == null) return "";
+            if (t.def.defName == PitBrewery.BestDef) return "with a mug of the drowned best, rolled up out of a brewery cellar below the cesspit, and the story of how it came up";        // round 1527
             int k = Kind(t.def);
             QualityCategory q;
             string qs = t.TryGetQuality(out q) && q != QualityCategory.Normal ? q.GetLabel() + " " : "";

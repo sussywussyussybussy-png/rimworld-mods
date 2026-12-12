@@ -53,6 +53,18 @@
 //    and whenever there is a fire in the home area it rings by itself, the alarm, no more often than every AlarmGap
 //    ticks. From then on nothing hunts in the fire station (PitFireStation.Closed, in PitHunt).
 //    PitLog.fireStationClosed. ErrorOnce 81224241.
+//  - Also (round 1517): The last call-out, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.rescuesThanked at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - THE STATION STOVE (round 1523). At the start of a dive a cold iron stove (OS_PitFeature_StationStove, new art)
+//    stands in the watch room, an open cell near one of the engines (stovePlaced), a kettle on top. While a diver is
+//    within StoveCall of it and it is cold, the nearest ember binturong within StoveFetch that is not hunting pads over
+//    to it, and when one gets within StoveLight it crawls into the firebox and curls up, and the stove is lit for
+//    StoveTicks (stoveLitUntil). While it burns, every diver within StoveWarm is warm (StoveWarmth off any hypothermia
+//    and StoveComfort comfort each look), and each of them, once a dive (stoveTea), has the kettle come to the boil
+//    and makes the last tea of the watch from the caddy on the shelf: StoveJoy recreation and OS_PitThought_WatchTea
+//    (+3). ErrorOnce 81237391, 81237392.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -83,6 +95,9 @@ namespace OpenSeas
         public const string HelmetJellyDef = "Fish_Pit_HelmetJelly", HelmetedDef = "OS_PitHelmeted", BucketDef = "Fish_Pit_BucketSnail";
         public const float HelmetReach = 1.5f, BucketReach = 4f;
         public const int BucketDivers = 2;
+        public const string StoveDef = "OS_PitFeature_StationStove";
+        public const float StoveCall = 4f, StoveFetch = 40f, StoveLight = 2f, StoveWarm = 5f, StoveWarmth = 0.1f, StoveComfort = 0.05f, StoveJoy = 0.12f;
+        public const int StoveTicks = 5000;
 
         // "who was rescued|by whom, and how": sixteen rescues in the day book that nobody was ever thanked for.
         public static readonly string[] Rescues =
@@ -108,6 +123,16 @@ namespace OpenSeas
         public static string Who(int i) { string s = Rescues[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string How(int i) { string s = Rescues[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last call-out (the last of Rescues) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Rescues.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.rescuesThanked.Contains(Who(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -115,7 +140,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.fireStationClosed && fin.rescuesThanked.Count >= Rescues.Length) { LastRescue(map, fin); return; }
+            if (fin != null && !fin.fireStationClosed && Known(fin) >= Ordinary) { LastRescue(map, fin); return; }
             if (!mem.engineWhaleSeen) EngineWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(EngineDef);
             if (def == null) return;
@@ -128,6 +153,8 @@ namespace OpenSeas
             Hydrants(map, mem);
             Helmets(map, mem);
             Buckets(map, mem);
+            try { Stove(map, mem, engines); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Stove: " + e, 81237391); } catch { } }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.thankedBy.Contains(p.thingIDNumber)) continue;
@@ -148,8 +175,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Rescues.Length; i++) if (log == null || !log.rescuesThanked.Contains(Who(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Rescues.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.rescuesThanked.Contains(Who(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Thank(Pawn p, Thing engine, Map map)
@@ -161,7 +188,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ThankJoy;
             PitThoughts.Give(p, "OS_PitThought_Thanked");
             MoteMaker.ThrowText(engine.DrawPos, map, "*thank you*", 5f);
-            Messages.Message(p.LabelShort + " found the day book of the drowned fire station open on the running board of an engine, and read an entry in it, in a hurried hand: " + Who(i) + ", " + How(i) + ". Nobody ever thanked them for it. " + p.LabelShort + " said thank you, out loud, to the empty station." + (isNew ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found the day book of the drowned fire station open on the running board of an engine, and read an entry in it, in a hurried hand: " + Who(i) + ", " + How(i) + ". Nobody ever thanked them for it. " + p.LabelShort + " said thank you, out loud, to the empty station." + (isNew ? " (" + Known(log) + " of " + Ordinary + " rescues.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- down the pole (round 951)
@@ -367,6 +394,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.fireStationClosed = true;
+            if (!log.rescuesThanked.Contains(Who(Rescues.Length - 1))) log.rescuesThanked.Add(Who(Rescues.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -423,7 +451,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Thanked");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the engine stegosaurus*", 6f);
-                Messages.Message("The engine stegosaurus went out through the drowned fire station as an engine goes out to a call, red and brass, its plates up like an engine's ladder and a bell going somewhere among them, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.rescuesThanked.Count + " of " + Rescues.Length + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The engine stegosaurus went out through the drowned fire station as an engine goes out to a call, red and brass, its plates up like an engine's ladder and a bell going somewhere among them, and the pages of the day book came loose and rode out in its wake, and everyone down there caught one and read a rescue on it, and said thank you. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " rescues.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -463,6 +491,82 @@ namespace OpenSeas
                 foreach (Pawn p in line) { PitThoughts.Give(p, "OS_PitThought_BucketChain"); names.Add(p.LabelShort); }
                 MoteMaker.ThrowText(s.DrawPos, map, "*hand to hand*", 4f);
                 Messages.Message(names.ToCommaList(true) + " stood in a line in the drowned fire station and passed a bucket quokka along it, hand to hand, smiling all the way down the line, the way the watch passed the buckets down to a fire, and none of them could have said why, but each of them felt part of something.", new LookTargets(line[0]), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- the station stove (round 1523)
+        static void Stove(Map map, PitMapMemory mem, List<Thing> engines)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(StoveDef);
+            if (sd == null) return;
+            if (!mem.stovePlaced)
+            {
+                mem.stovePlaced = true;
+                Thing eng = engines.RandomElement();
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(eng.Position, map, 10, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null && !x.InHorDistOf(eng.Position, 3f), out c)
+                    && !CellFinder.TryFindRandomCell(map, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null, out c)) return;
+                GenSpawn.Spawn(sd, c, map);
+                return;
+            }
+            List<Thing> stoves = map.listerThings.ThingsOfDef(sd);
+            if (stoves.Count == 0) return;
+            Thing stove = stoves[0];
+            int now = Find.TickManager.TicksGame;
+            if (now >= mem.stoveLitUntil)
+            {
+                bool wanted = false;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(stove.Position, StoveCall)) { wanted = true; break; }
+                if (!wanted) return;
+                Pawn best = null;
+                float bd = StoveFetch * StoveFetch;
+                foreach (Pawn b in PitLido.Alive(map, EmberDef))
+                {
+                    if (Hunting(b)) continue;
+                    float dd = b.Position.DistanceToSquared(stove.Position);
+                    if (dd < bd) { bd = dd; best = b; }
+                }
+                if (best == null) return;
+                if (!best.Position.InHorDistOf(stove.Position, StoveLight))
+                {
+                    if (best.jobs == null || (best.CurJob != null && best.CurJob.def == JobDefOf.Goto)) return;
+                    Pawn ember = best;
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomCellNear(stove.Position, map, 1, x => x.Standable(map) && x != stove.Position && ember.CanReach(x, PathEndMode.OnCell, Danger.Deadly), out to)) return;
+                    Job go = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    go.locomotionUrgency = LocomotionUrgency.Jog;
+                    best.jobs.StartJob(go, JobCondition.InterruptForced);
+                    MoteMaker.ThrowText(best.DrawPos, map, "*pad pad pad*", 3f);
+                    return;
+                }
+                mem.stoveLitUntil = now + StoveTicks;
+                if (best.jobs != null)
+                {
+                    Job wait = JobMaker.MakeJob(JobDefOf.Wait);
+                    wait.expiryInterval = StoveTicks;
+                    best.jobs.StartJob(wait, JobCondition.InterruptForced);
+                }
+                MoteMaker.ThrowText(stove.DrawPos, map, "*the stove is lit*", 5f);
+                Messages.Message("An ember binturong in the drowned fire station padded over to the cold iron stove in the watch room, where somebody was standing, opened the little door with its nose, crawled into the firebox and curled up there, glowing, and the stove was lit, and ticked, and began to get warm, as if the watch had come in off a call and wanted their tea.", new LookTargets(stove), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            FleckMaker.ThrowFireGlow(stove.DrawPos, map, 1f);
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(stove.Position, StoveWarm)) continue;
+                try
+                {
+                    Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) { cold.Severity -= StoveWarmth; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                    if (p.needs != null && p.needs.comfort != null) p.needs.comfort.CurLevel += StoveComfort;
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitFireStation.Stove warmth: " + e, 81237392); } catch { } }
+                if (mem.stoveTea.Contains(p.thingIDNumber)) continue;
+                mem.stoveTea.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += StoveJoy;
+                PitThoughts.Give(p, "OS_PitThought_WatchTea");
+                MoteMaker.ThrowText(p.DrawPos, map, "*tea*", 3f);
+                Messages.Message("The kettle on the station stove came to the boil, and " + p.LabelShort + " found the caddy on the shelf with the last of the watch's tea still in it, dry after everything, and a mug off the hooks with somebody's name on it, and made a cup, and drank it by the stove. The last tea of the watch.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -568,7 +672,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*ding*", 4f);
                 if (there.Count > 0) Messages.Message("The little brass fire bell from the drowned fire station rang the roll call this morning, once, as it does, and " + string.Join(", ", there.ToArray()) + " answered to their names, and the watch is on.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little brass fire bell: " + e, 81224241); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little brass fire bell: " + e, 81237011); } catch { } }
         }
 
         public override string GetInspectString()

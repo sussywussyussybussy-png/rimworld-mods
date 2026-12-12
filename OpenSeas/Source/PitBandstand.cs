@@ -53,11 +53,27 @@
 //    (Building_PitHomeBandstand, new art): every evening at Building_PitHomeBandstand.PlayHour it plays a tune, and
 //    everyone awake in its room gets EveningJoy recreation and OS_PitThought_EveningTune (+2). From then on nothing
 //    hunts in the park (PitBandstand.Closed, in PitHunt). PitLog.bandstandClosed. ErrorOnce 81224215.
+//  - DECKCHAIRS, TWOPENCE (round 1494). By day a diver who stands about DeckLooks looks among the folding chairs round
+//    a bandstand (within ChairReach of it, but not at its steps), once a dive each (deckchairFor; deckNear counts), is
+//    hired a deckchair by the attendant, whom nobody sees: one is unfolded behind them, they sit down in it facing the
+//    bandstand for SitTicks (a Wait job, not if drafted) and get DeckRest rest, OS_PitThought_Deckchair (+2), and a
+//    ticket torn off his roll, OS_PitDeckchairTicket (new art), to take home. If the colony has not heard "Deckchairs,
+//    Twopence" (DeckTune), he whistles it as he goes, and the colony learns it (PitLog.tunesHeard). ErrorOnce 81237251.
+//    Also (round 1494): the band can no longer play The Last Tune before the end. Requests, sheet music and the
+//    euphonium pick only from the other fifteen (Pick), the finale comes when those fifteen are heard (Known, Playable),
+//    and The Last Tune goes into PitLog.tunesHeard at the finale, as the letter always said.
+//  - HUMMED OFF THE PAGE (round 1546). The sheet-music butterfly's page (round 914) had nothing to do at home. Now a
+//    page of it set down at home (CompPitSheetMusic) is read: now and then a colonist awake within HumReach of it
+//    picks it up, once a day each, and hums the tune off it, one of the tunes the colony has heard
+//    (PitLog.tunesHeard), and gets HumJoy recreation and OS_PitThought_HummedTune (+1). If the little bandstand from
+//    the finale (Building_PitHomeBandstand) is in the same room, it plays along, very small, and the thought is
+//    stage 1 (+2). ErrorOnce 81237501.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -84,6 +100,9 @@ namespace OpenSeas
         public const float PlaqueReach = 1.5f, PlaqueRest = 0.2f;
         public const int PlaqueFond = 20;
         public const string HomeDef = "OS_PitHomeBandstand";
+        public const float ChairReach = 7f, DeckRest = 0.2f;
+        public const int DeckLooks = 3, SitTicks = 600;
+        public const string TicketDef = "OS_PitDeckchairTicket", DeckTune = "Deckchairs, Twopence";
         static readonly string[] Strangers = { "Albert Pringle", "Doris May Harker", "Mr and Mrs Fenwick", "Little Tom", "Edith, who fed the ducks", "The 3rd Borough Silver Band" };
 
         // "the tune|what it is": sixteen tunes the band on the drowned bandstand plays.
@@ -109,6 +128,16 @@ namespace OpenSeas
         public static string Tune(int i) { string s = Tunes[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string What(int i) { string s = Tunes[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The Last Tune (the last of Tunes) is only played at the end; the band plays the other fifteen (round 1494).
+        public static int Playable { get { return Tunes.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Playable; i++) if (log.tunesHeard.Contains(Tune(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -116,7 +145,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.bandstandClosed && fin.tunesHeard.Count >= Tunes.Length) { LastTune(map, fin); return; }
+            if (fin != null && !fin.bandstandClosed && Known(fin) >= Playable) { LastTune(map, fin); return; }
             Crash(map, mem);
             InTime(map, mem);
             Oompah(map, mem);
@@ -129,6 +158,7 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> stands = map.listerThings.ThingsOfDef(def);
             if (stands.Count == 0) return;
+            Deckchairs(map, mem, stands);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.requestedBy.Contains(p.thingIDNumber)) continue;
@@ -153,6 +183,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.bandstandClosed = true;
+            if (!log.tunesHeard.Contains(Tune(Tunes.Length - 1))) log.tunesHeard.Add(Tune(Tunes.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -174,7 +205,7 @@ namespace OpenSeas
             foreach (Pawn p in there) names.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the last tune*", 6f);
-            Find.LetterStack.ReceiveLetter("The last tune", col + " has heard every tune the band on the drowned bandstand knew now, all sixteen of them, from The Esplanade March to Evening Hymn, played by nobody to a park full of folding chairs.\n\nAll but one. And the park knew. When " + string.Join(", ", names.ToArray()) + " came down, every music stand on every bandstand turned over its page at once, with a sound like a flock of birds getting up, and somebody, nobody, tapped a baton twice, and the band played the last tune: the one it had been rehearsing all that summer for the end of the season, and never got to play, because the water came.\n\nIt went all the way through, this time, to the end. The cornet geese stood in a row on the steps. The sheet-music butterflies sat still on the stands. The cymbal cicadas waited for their one crash, and got it right. The tuba lion lay on the grass with its paws folded and kept the oom-pah going very softly, and did not hunt anyone. And at the end there was applause, from the folding chairs, from nobody, for a long time.\n\nWhen it was over the bandstands went quiet, all but one, a little one, no bigger than a music box, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it plays a tune.\n\nThe park is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last tune", col + " has heard every tune the band on the drowned bandstand knew now, all fifteen of them, from The Esplanade March to Evening Hymn, played by nobody to a park full of folding chairs.\n\nAll but one. And the park knew. When " + string.Join(", ", names.ToArray()) + " came down, every music stand on every bandstand turned over its page at once, with a sound like a flock of birds getting up, and somebody, nobody, tapped a baton twice, and the band played the last tune: the one it had been rehearsing all that summer for the end of the season, and never got to play, because the water came.\n\nIt went all the way through, this time, to the end. The cornet geese stood in a row on the steps. The sheet-music butterflies sat still on the stands. The cymbal cicadas waited for their one crash, and got it right. The tuba lion lay on the grass with its paws folded and kept the oom-pah going very softly, and did not hunt anyone. And at the end there was applause, from the folding chairs, from nobody, for a long time.\n\nWhen it was over the bandstands went quiet, all but one, a little one, no bigger than a music box, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, every evening, it plays a tune.\n\nThe park is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -191,8 +222,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Tunes.Length; i++) if (log == null || !log.tunesHeard.Contains(Tune(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Tunes.Length);
+            for (int i = 0; i < Playable; i++) if (log == null || !log.tunesHeard.Contains(Tune(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Playable);
         }
 
         static void Play(Pawn p, Thing stand, Map map)
@@ -210,7 +241,7 @@ namespace OpenSeas
                 heard++;
             }
             MoteMaker.ThrowText(stand.DrawPos, map, "*" + Tune(i) + "*", 5f);
-            Messages.Message(p.LabelShort + " stood at the steps of the drowned bandstand and waited, as if they had asked for something, and after a while the sheet music on the stands turned over by itself, and somebody, nobody, tapped a baton twice on a music stand, and the band struck up " + Tune(i) + ", " + What(i) + ". There was nobody on the bandstand, and " + (heard == 1 ? "only " + p.LabelShort + " to hear it" : "everyone in the park heard it") + "." + (isNew ? " (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood at the steps of the drowned bandstand and waited, as if they had asked for something, and after a while the sheet music on the stands turned over by itself, and somebody, nobody, tapped a baton twice on a music stand, and the band struck up " + Tune(i) + ", " + What(i) + ". There was nobody on the bandstand, and " + (heard == 1 ? "only " + p.LabelShort + " to hear it" : "everyone in the park heard it") + "." + (isNew ? " (" + Known(log) + " of " + Playable + " tunes.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the crash (round 911)
@@ -323,7 +354,7 @@ namespace OpenSeas
                     if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
                 }
                 MoteMaker.ThrowText(j.DrawPos, map, "*a page*", 4f);
-                Messages.Message("A sheet-music butterfly floated down onto " + p.LabelShort + " in the drowned park and settled on them for a moment, like a page blown off a music stand, and flew off again; and it left behind it a real page, damp and a little foxed, the part for second cornet of " + Tune(k) + ", " + What(k) + ". " + (isNew ? "Nobody in the colony had heard it before; now somebody can hum it. (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "The colony knows that one already, but it is nice to have it written down."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A sheet-music butterfly floated down onto " + p.LabelShort + " in the drowned park and settled on them for a moment, like a page blown off a music stand, and flew off again; and it left behind it a real page, damp and a little foxed, the part for second cornet of " + Tune(k) + ", " + What(k) + ". " + (isNew ? "Nobody in the colony had heard it before; now somebody can hum it. (" + Known(log) + " of " + Playable + " tunes.)" : "The colony knows that one already, but it is nice to have it written down."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -426,7 +457,7 @@ namespace OpenSeas
                     if (log != null && !log.tunesHeard.Contains(Tune(i))) { log.tunesHeard.Add(Tune(i)); learned.Add(Tune(i)); }
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a long low note*", 6f);
-                Messages.Message("The euphonium parasaurolophus came round the drowned bandstand, very slowly, and sang through its crest, in a voice so low and warm and silver that everyone in the park sat down where they were to listen, on the grass, on the steps, on the folding chairs" + (ended > 0 ? ", and " + (ended == 1 ? "the one thing that was hunting lay down too" : "the " + ended + " things that were hunting lay down too") : "") + ". " + (learned.Count > 0 ? "There were tunes in it the colony had never heard: " + string.Join(", ", learned.ToArray()) + ". (" + log.tunesHeard.Count + " of " + Tunes.Length + " tunes.)" : "Nobody could have said what it was; only that they knew it."), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The euphonium parasaurolophus came round the drowned bandstand, very slowly, and sang through its crest, in a voice so low and warm and silver that everyone in the park sat down where they were to listen, on the grass, on the steps, on the folding chairs" + (ended > 0 ? ", and " + (ended == 1 ? "the one thing that was hunting lay down too" : "the " + ended + " things that were hunting lay down too") : "") + ". " + (learned.Count > 0 ? "There were tunes in it the colony had never heard: " + string.Join(", ", learned.ToArray()) + ". (" + Known(log) + " of " + Playable + " tunes.)" : "Nobody could have said what it was; only that they knew it."), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -467,12 +498,114 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- deckchairs, twopence (round 1494)
+        static void Deckchairs(Map map, PitMapMemory mem, List<Thing> stands)
+        {
+            if (PitBiomes.NightNow()) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int id = p.thingIDNumber;
+                if (p.Downed || mem.deckchairFor.Contains(id)) continue;
+                Thing t = Near(stands, p.Position, ChairReach);
+                if (t == null || p.Position.InHorDistOf(t.Position, Reach)) { mem.deckNear.Remove(id); continue; }
+                if (p.pather != null && p.pather.MovingNow) continue;
+                int n;
+                mem.deckNear.TryGetValue(id, out n);
+                mem.deckNear[id] = ++n;
+                if (n < DeckLooks) continue;
+                mem.deckNear.Remove(id);
+                mem.deckchairFor.Add(id);
+                Deckchair(p, t, map);
+                return;
+            }
+        }
+
+        static void Deckchair(Pawn p, Thing stand, Map map)
+        {
+            PitLog log = PitLog.Get;
+            bool tune = log != null && !log.tunesHeard.Contains(DeckTune);
+            if (tune) log.tunesHeard.Add(DeckTune);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(TicketDef);
+            if (td != null)
+            {
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+            }
+            if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += DeckRest;
+            PitThoughts.Give(p, "OS_PitThought_HiredDeckchair");
+            if (!p.Drafted)
+            {
+                try
+                {
+                    Job job = JobMaker.MakeJob(JobDefOf.Wait);
+                    job.expiryInterval = SitTicks;
+                    job.overrideFacing = Rot4.FromAngleFlat((stand.Position.ToVector3() - p.Position.ToVector3()).AngleFlat());
+                    p.jobs.StartJob(job, JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBandstand.Deckchair: " + e, 81237251); } catch { } }
+            }
+            MoteMaker.ThrowText(p.DrawPos, map, tune ? "*" + DeckTune + "*" : "*twopence*", 4f);
+            Messages.Message(p.LabelShort + " stood about among the folding chairs of the drowned park long enough to be taken for a customer, and somebody, nobody, unfolded a deckchair behind them with a clack and a creak, and they sat down in it, facing the bandstand, because what else do you do. A ticket was torn off a roll, twopence, and tucked into their hand, damp, and the attendant went off along the rows " + (tune ? "whistling a comic song with a part for the audience, Deckchairs, Twopence, which nobody in the colony had heard before; now somebody can hum it. (" + Known(log) + " of " + Playable + " tunes.)" : "whistling, and did not come back for the chair."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
         }
     }
+
+    // HUMMED OFF THE PAGE (round 1546): a page of drowned sheet music at home. Now and then a colonist awake within HumReach
+    // hums the tune off it, once a day each: HumJoy recreation and OS_PitThought_HummedTune, stage 1 if the little
+    // bandstand is in the same room and plays along.
+    public class CompPitSheetMusic : ThingComp
+    {
+        public const float HumReach = 2f, HumJoy = 0.05f, HumChance = 0.3f;
+        int day = -1;
+        List<int> hummed = new List<int>();
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref day, "osSheetHumDay", -1);
+            Scribe_Collections.Look(ref hummed, "osSheetHummed", LookMode.Value);
+            if (hummed == null) hummed = new List<int>();
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                if (!parent.Spawned || !Rand.Chance(HumChance)) return;
+                Map map = parent.Map;
+                CesspitDive cd = CesspitDive.Get;
+                if (cd != null && cd.layer == map) return;      // at home, not down a layer
+                int today = GenLocalDate.DayOfYear(map) + 60 * GenLocalDate.Year(map);
+                if (today != day) { day = today; hummed.Clear(); }
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (!p.Awake() || p.Downed || hummed.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(parent.Position, HumReach)) continue;
+                    hummed.Add(p.thingIDNumber);
+                    PitLog log = PitLog.Get;
+                    string tune = log != null && log.tunesHeard.Count > 0 ? log.tunesHeard.RandomElement() : null;
+                    bool along = false;
+                    Room room = parent.GetRoom();
+                    if (room != null && !room.PsychologicallyOutdoors)
+                        foreach (Building_PitHomeBandstand b in map.listerBuildings.AllBuildingsColonistOfClass<Building_PitHomeBandstand>())
+                            if (b.GetRoom() == room) { along = true; break; }
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += HumJoy;
+                    PitThoughts.Give(p, "OS_PitThought_HummedTune", along ? 1 : 0);
+                    MoteMaker.ThrowText(p.DrawPos, map, tune != null ? "*hums " + tune + "*" : "*hums*", 3f);
+                    if (along) MoteMaker.ThrowText(parent.DrawPos, map, "*the little bandstand plays along*", 3f);
+                    return;
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the drowned sheet music: " + e, 81237501); } catch { } }
+        }
+    }
+
+    public class CompProperties_PitSheetMusic : CompProperties { public CompProperties_PitSheetMusic() { compClass = typeof(CompPitSheetMusic); } }
 
     // A little bandstand from the drowned park, at home (round 919): every evening at PlayHour it plays one of the
     // band's tunes, and everyone awake in its room listens.
@@ -513,7 +646,7 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The little bandstand from the drowned park played " + PitBandstand.Tune(i) + " this evening, very small and very clear, as it does every evening, and " + string.Join(", ", there.ToArray()) + (there.Count == 1 ? " stopped what they were doing to listen." : " stopped what they were doing to listen."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little bandstand: " + e, 81224215); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little bandstand: " + e, 81237007); } catch { } }
         }
 
         public override string GetInspectString()

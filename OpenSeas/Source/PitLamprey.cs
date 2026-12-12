@@ -6,7 +6,14 @@
 //  - the diver is out of the cesspit's water: in the air it lets go by itself; or
 //  - a teammate beside them cuts it off (round 1252): a colonist next to a diver with a lamprey on has the button
 //    "Cut the lamprey off <name>" (CutButton, from CesspitDive's colonist buttons), no medicine needed.
-// A diver can carry only one. Not tested in the game. C# 5.
+// A diver can carry only one.
+// A PIE FIT FOR A KING (round 1629): a pitch lamprey that comes off a diver, cut off or let go in the air (it now
+// drops at their feet there too, Hediff_PitLamprey), bakes at a stove into a lamprey pie (OS_PitLampreyPie,
+// OS_PitCook_LampreyPie: one lamprey and ten vegetables), the dish once sent to kings. Whoever eats one feels like one
+// (OS_PitThought_LampreyPie, +4, three days); whoever eats a second while the first is still on their mind has a
+// surfeit of lampreys (IngestionOutcomeDoer_PitLampreyPie): food poisoning, as a king had once. ErrorOnce 81237920.
+// THE LAMPREY'S RING (round 1665): however it comes off, it leaves a ring of tooth marks (PitScars.LampreyRing).
+// Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -113,6 +120,13 @@ namespace OpenSeas
             PitLamprey.Cut(pawn, null);
         }
 
+        // however it comes off, it leaves its ring (round 1665, PitScars.LampreyRing)
+        public override void PostRemoved()
+        {
+            base.PostRemoved();
+            PitScars.LampreyRing(pawn);
+        }
+
         public override void PostTick()
         {
             base.PostTick();
@@ -120,11 +134,45 @@ namespace OpenSeas
             CesspitDive d = CesspitDive.Get;
             if (d == null || d.layer == null || pawn.MapHeld != d.layer)
             {
-                Messages.Message("Out of the water, the pitch lamprey lets go of " + pawn.LabelShort + ".", new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, false);
+                bool dropped = false;
+                try
+                {
+                    // it lets go and drops at their feet, dead: brought up, for the pie (round 1629)
+                    ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(PitLamprey.Lamprey);
+                    if (fish != null && pawn.Spawned && pawn.Map != null)
+                        dropped = GenPlace.TryPlaceThing(ThingMaker.MakeThing(fish), pawn.Position, pawn.Map, ThingPlaceMode.Near);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a lamprey letting go in the air: " + e, 81237920); }
+                Messages.Message(dropped ? "Out of the water, the pitch lamprey lets go of " + pawn.LabelShort + " and drops dead at their feet."
+                    : "Out of the water, the pitch lamprey lets go of " + pawn.LabelShort + ".", new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, false);
                 pawn.health.RemoveHediff(this);
                 return;
             }
             HealthUtility.AdjustSeverity(pawn, HediffDefOf.BloodLoss, Drain);
+        }
+    }
+
+    // A SURFEIT OF LAMPREYS (round 1629): the lamprey pie's outcome. The first is a feast; a second while the first is
+    // still on the eater's mind is food poisoning.
+    public class IngestionOutcomeDoer_PitLampreyPie : IngestionOutcomeDoer
+    {
+        public const string Thought = "OS_PitThought_LampreyPie";
+
+        protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
+        {
+            if (pawn == null || pawn.Dead || pawn.needs == null || pawn.needs.mood == null) return;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(Thought);
+            if (t == null) return;
+            if (pawn.needs.mood.thoughts.memories.GetFirstMemoryOfDef(t) == null) { pawn.needs.mood.thoughts.memories.TryGainMemory(t); return; }
+            try
+            {
+                if (pawn.health.hediffSet.HasHediff(HediffDefOf.FoodPoisoning)) return;
+                pawn.health.AddHediff(HediffDefOf.FoodPoisoning);
+                if (pawn.Faction == Faction.OfPlayer)
+                    Messages.Message(pawn.LabelShort + " has had lamprey pie twice in three days, and has a surfeit of lampreys. A king died of exactly this once.",
+                        new LookTargets(pawn), MessageTypeDefOf.NegativeHealthEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a surfeit of lampreys: " + e, 81237921); }
         }
     }
 }

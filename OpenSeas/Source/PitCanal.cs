@@ -67,6 +67,16 @@
 //    sounds by itself for the lock opening, and whoever is awake in its room has OS_PitThought_LockHorn, +3 for the
 //    lock's crew and +2 for the rest). Then the lock is closed (PitLog.canalClosed; Closed, a hush in PitHunt).
 //    ErrorOnce 81224367.
+//  - Also (round 1517): The boat in the chamber, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.boatsThrough at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - Washed up at the gates (round 1535). A diver the paddle shoebill drags under for the WashUpAfter-th time in a
+//    dive (dragCount, by diver) is torn out of its bill by the rush of the sluice and carried the length of the
+//    chamber, and washed up against the nearest lock gate (to a free cell within Reach of it), once a dive each
+//    (washedUpBy). Being there counts as standing at the gates: if they are on their feet and have not let a boat
+//    through yet this dive, they take the windlass down and do (LetThrough, the log, WorkJoy and
+//    OS_PitThought_LetThrough). Either way they are out of the shoebill's reach for now. ErrorOnce 81237451.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -93,6 +103,7 @@ namespace OpenSeas
         public const float DragReach = 2.5f;
         public const int DragCool = 3000;
         public const int OpenHour = 9;
+        public const int WashUpAfter = 3;
         public const string HomeDef = "OS_PitHomeLockHorn";
         public const float OpenReach = 6f, OpenJoy = 0.2f;
 
@@ -119,6 +130,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The boat in the chamber (the last of Boats) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Boats.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.boatsThrough.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -126,7 +147,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.canalClosed && fin.boatsThrough.Count >= Boats.Length) { LastBoat(map, fin); return; }
+            if (fin != null && !fin.canalClosed && Known(fin) >= Ordinary) { LastBoat(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Windlass(map, mem); }
@@ -281,6 +302,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.canalClosed = true;
+            if (!log.boatsThrough.Contains(Whose(Boats.Length - 1))) log.boatsThrough.Add(Whose(Boats.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -354,7 +376,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*carried off up the cut*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*every gate on the flight swings open*", 6f);
-                Messages.Message("The painted iguanodon came up the flight of the drowned canal lock, vast and deep green and cream, dotted all over with painted roses like the cabin doors of the boats, and as it passed every gate on the flight swung open at once and the water in every pound rose, slow and green and full of light. Everyone down there worked a boat through on the rising water: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + (off > 0 ? " And the paddle shoebill was carried off up the cut on the rising water, and has stopped hunting." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The painted iguanodon came up the flight of the drowned canal lock, vast and deep green and cream, dotted all over with painted roses like the cabin doors of the boats, and as it passed every gate on the flight swung open at once and the water in every pound rose, slow and green and full of light. Everyone down there worked a boat through on the rising water: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " boats.)" : "") + (off > 0 ? " And the paddle shoebill was carried off up the cut on the rising water, and has stopped hunting." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -392,7 +414,7 @@ namespace OpenSeas
             }
             Thing at = Near(gates, hands[0].Position, OpenReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*a horn, up the flight*", 5f);
-            Messages.Message("Nine in the morning in the drowned canal lock, and somewhere up the flight the lock-keeper's horn sounded for the lock opening, long and low, the way it did every morning, and " + names.ToCommaList(true) + " worked the first boat of the day through together, all hands on the beams: " + Whose(i) + ", with " + ForWhat(i) + ", signed out in the ledger at last." + (isNew ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : "") + " Anyone still choking from the sluice got their breath back on the beam. And when the boat was through they wound the paddles shut for the day" + (off > 0 ? ", and the paddle shoebill, with no rush to drag anyone into, folded its neck and stood on the bottom of the chamber and has stopped hunting." : "."), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Nine in the morning in the drowned canal lock, and somewhere up the flight the lock-keeper's horn sounded for the lock opening, long and low, the way it did every morning, and " + names.ToCommaList(true) + " worked the first boat of the day through together, all hands on the beams: " + Whose(i) + ", with " + ForWhat(i) + ", signed out in the ledger at last." + (isNew ? " (" + Known(log) + " of " + Ordinary + " boats.)" : "") + " Anyone still choking from the sluice got their breath back on the beam. And when the boat was through they wound the paddles shut for the day" + (off > 0 ? ", and the paddle shoebill, with no rush to drag anyone into, folded its neck and stood on the bottom of the chamber and has stopped hunting." : "."), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- dragged under (round 1106)
@@ -430,20 +452,63 @@ namespace OpenSeas
                 Hediff old = d.health.hediffSet.GetFirstHediffOfDef(dragged);
                 if (old != null) d.health.RemoveHediff(old);
                 d.health.AddHediff(dragged);
+                int times;
+                mem.dragCount.TryGetValue(d.thingIDNumber, out times);
+                mem.dragCount[d.thingIDNumber] = ++times;
+                if (times >= WashUpAfter && !mem.washedUpBy.Contains(d.thingIDNumber))
+                {
+                    bool washed = false;
+                    try { washed = WashUp(d, map, mem, times); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitCanal.WashUp: " + e, 81237451); } catch { } }
+                    if (washed) continue;
+                }
                 MoteMaker.ThrowText(d.DrawPos, map, "*dragged under*", 4f);
                 Messages.Message("The paddle shoebill lunged out of the dark of the drowned canal lock and took " + d.LabelShort + " by the ankle in its great bill and dragged them down into the rush of the sluice, round and over in the cold green roar of an opened paddle, before it let them go. They came up choking and bruised and hardly able to stand. (A diver braced by a sluice dipper's shower that dive would have kicked free.)", new LookTargets(d), MessageTypeDefOf.NegativeEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- washed up at the gates (round 1535)
+        static bool WashUp(Pawn d, Map map, PitMapMemory mem, int times)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GateDef);
+            if (def == null) return false;
+            List<Thing> gates = map.listerThings.ThingsOfDef(def);
+            if (gates.Count == 0) return false;
+            Thing gate = null; float best = float.MaxValue;
+            for (int i = 0; i < gates.Count; i++)
+            {
+                float dd = gates[i].Position.DistanceToSquared(d.Position);
+                if (dd < best) { best = dd; gate = gates[i]; }
+            }
+            IntVec3 to;
+            if (!CellFinder.TryFindRandomCellNear(gate.Position, map, 2, x => x.Standable(map) && x.GetFirstPawn(map) == null && x.InHorDistOf(gate.Position, Reach), out to)) return false;
+            mem.washedUpBy.Add(d.thingIDNumber);
+            d.Position = to;
+            d.Notify_Teleported(true, true);
+            MoteMaker.ThrowText(d.DrawPos, map, "*washed up at the gates*", 4f);
+            string lead = "The paddle shoebill dragged " + d.LabelShort + " down into the rush of the sluice for the " + (times == 3 ? "third" : Find.ActiveLanguageWorker.OrdinalNumber(times)) + " time this dive, and this time the rush took them clean out of its bill and carried them the whole length of the chamber, round and over in the cold green roar, and washed them up against the lock gates, choking, with the windlass hanging on its hook in front of their face.";
+            if (!d.Downed && !mem.boatThroughBy.Contains(d.thingIDNumber))
+            {
+                mem.gateNear.Remove(d.thingIDNumber);
+                mem.boatThroughBy.Add(d.thingIDNumber);
+                LetThrough(d, gate, map, lead + " Since they were there,");
+                return true;
+            }
+            Messages.Message(lead + (d.Downed ? " They lay there by the gates a long while, too knocked about to work a boat, but out of the shoebill's reach." : " They had let a boat through already this dive, so they only sat against the gate a while getting their breath back, out of the shoebill's reach."), new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+            return true;
         }
 
         static int Pick()
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Boats.Length; i++) if (log == null || !log.boatsThrough.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Boats.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.boatsThrough.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
-        static void LetThrough(Pawn p, Thing gate, Map map)
+        static void LetThrough(Pawn p, Thing gate, Map map) { LetThrough(p, gate, map, null); }
+
+        static void LetThrough(Pawn p, Thing gate, Map map, string lead)
         {
             int i = Pick();
             PitLog log = PitLog.Get;
@@ -453,7 +518,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += WorkJoy;
             PitThoughts.Give(p, "OS_PitThought_LetThrough");
             MoteMaker.ThrowText(gate.DrawPos, map, "*the gates swing open*", 5f);
-            Messages.Message(p.LabelShort + " found " + Whose(i) + " in the lock-keeper's ledger at the drowned canal lock, entered and never signed out: " + ForWhat(i) + ". Still waiting in the pound above the top gate. " + p.LabelShort + " took the windlass down off its hook and worked her through at last: shut the gates behind her, wound the paddles up until the water roared, let the chamber fill, leaned on the beam until the gate gave, and watched her go on up the cut, slow and low in the water, and signed her out in the ledger. Through at last." + (first ? " And as the first boat went through, every gate on the flight swung open at once, slow and heavy, as if the whole canal were moving again." : "") + (isNew ? " (" + log.boatsThrough.Count + " of " + Boats.Length + " boats.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message((lead != null ? lead + " " + p.LabelShort : p.LabelShort) + " found " + Whose(i) + " in the lock-keeper's ledger at the drowned canal lock, entered and never signed out: " + ForWhat(i) + ". Still waiting in the pound above the top gate. " + p.LabelShort + " took the windlass down off its hook and worked her through at last: shut the gates behind her, wound the paddles up until the water roared, let the chamber fill, leaned on the beam until the gate gave, and watched her go on up the cut, slow and low in the water, and signed her out in the ledger. Through at last." + (first ? " And as the first boat went through, every gate on the flight swung open at once, slow and heavy, as if the whole canal were moving again." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " boats.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -496,7 +561,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LockHorn", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the lock-keeper's horn: " + e, 81224367); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the lock-keeper's horn: " + e, 81237042); } catch { } }
         }
 
         public override string GetInspectString()

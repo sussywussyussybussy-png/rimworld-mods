@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- the black maw's milk teeth, pushed out when it closes; the tooth fairy comes for them (round 1646, PitMaw.cs) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitMawMilkTooth</defName>
+    <label>maw milk tooth</label>
+    <description>One of the black maw's milk teeth, pushed out of the floor when the new ones came up behind it. It is as long as a forearm, a little loose at the root, and still warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMawMilkTooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>35</MarketValue>
+      <Mass>2.5</Mass>
+      <Beauty>4</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>

@@ -58,6 +58,12 @@
 //    morning at DoorHour, the hour the smithy door opened, everyone awake in its room has OS_PitThought_Horseshoe, +3 for
 //    the smithy's crew and +2 for the rest). Then the smithy is closed (PitLog.smithyClosed; Closed, a hush in PitHunt).
 //    ErrorOnce 81224318.
+//  - Pull the nails (round 1518). By night a shod diver (OS_PitHotShod) who comes within PullReach of a tongs dobsonfly
+//    has the shoe drawn off: it takes hold of the shoe with its crossed jaws the way the smith's pincers drew an old
+//    shoe, nail by nail, and the clanking stops (the hediff goes, so the Shod sight multiplier goes with it).
+//    OS_PitThought_NailsPulled (+2). Any number of times, as often as the snakes shoe them; the first of a dive has a
+//    message (nailsShown), the rest only a mote. Until now a shoe put on at night stayed on until it worked loose or
+//    the half-day came at noon. ErrorOnce 81237370.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -86,6 +92,7 @@ namespace OpenSeas
         public const string ShodDef = "OS_PitHotShod";
         public const float ShoeReach = 1.5f, ShodSight = 1.6f;
         public const int ShoeCool = 2500;
+        public const float PullReach = 1.9f;
         public const int ClosingHour = 12;
         public const float ClosingReach = 6f, ClosingJoy = 0.25f;
 
@@ -112,6 +119,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Slates[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string What(int i) { string s = Slates[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last slate (the last of Slates) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Slates.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.slatesDone.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -119,7 +136,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.smithyClosed && fin.slatesDone.Count >= Slates.Length) { LastJob(map, fin); return; }
+            if (fin != null && !fin.smithyClosed && Known(fin) >= Ordinary) { LastJob(map, fin); return; }
             if (!mem.shireSeen)
             {
                 try { Shire(map, mem); }
@@ -129,16 +146,18 @@ namespace OpenSeas
             if (PitBiomes.NightNow())
             {
                 try { Quench(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Quench: " + e, 81224314); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Quench: " + e, 81237027); } catch { } }
                 try { Shoe(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Shoe: " + e, 81224315); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Shoe: " + e, 81237028); } catch { } }
                 try { Tongs(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81224313); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Tongs: " + e, 81237026); } catch { } }
+                try { PullNails(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.PullNails: " + e, 81237370); } catch { } }
             }
             if (!PitBiomes.NightNow())
             {
                 try { Ring(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Ring: " + e, 81224311); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Ring: " + e, 81237024); } catch { } }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(AnvilDef);
             if (def == null) return;
@@ -239,7 +258,7 @@ namespace OpenSeas
             Hediff h = d.health.hediffSet.GetFirstHediffOfDef(hd);
             if (h == null) return false;
             try { d.health.RemoveHediff(h); }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Lucky: " + e, 81224310); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Lucky: " + e, 81237023); } catch { } }
             MoteMaker.ThrowText(d.DrawPos, map, "*lucky*", 4f);
             Messages.Message("The " + f.LabelNoCount + " turned to go after " + d.LabelShort + ", and something caught its eye the other way, and it went off after that instead. " + d.LabelShort + "'s luck from the horseshoe gecko has run out now, but it held when it mattered.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             return true;
@@ -249,8 +268,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Slates.Length; i++) if (log == null || !log.slatesDone.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Slates.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.slatesDone.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Smith(Pawn p, Thing anvil, Map map)
@@ -265,7 +284,7 @@ namespace OpenSeas
             MoteMaker.ThrowText(anvil.DrawPos, map, "*ting, ting, ting*", 5f);
             Messages.Message(p.LabelShort + " took a slate off the nail by the forge of the drowned smithy, a job chalked up and never done: " + Whose(i) + ", " + What(i) + ". " + p.LabelShort + " took a hammer down off the wall and did it, there on the anvil, ting, ting, ting, and the iron came up red under the hammer with no fire in the forge at all, and when it was done they wiped the slate. Done at last." + (first ? " And after the last stroke the anvil rang on by itself, a long clear note, all through the smithy and out of the door." : "") + (isNew ? " (" + log.slatesDone.Count + " of " + Slates.Length + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             try { Bellows(p, anvil, map); }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Bellows: " + e, 81224312); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitSmithy.Bellows: " + e, 81237025); } catch { } }
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
@@ -278,6 +297,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.smithyClosed = true;
+            if (!log.slatesDone.Contains(Whose(Slates.Length - 1))) log.slatesDone.Add(Whose(Slates.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -303,7 +323,7 @@ namespace OpenSeas
             }
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*one last ring*", 6f);
-            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 1) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier rattlesnake lay coiled on the cold forge with its rattle still, and did not hunt anyone. The tongs dobsonflies lay still on the rack among the tongs. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The last job", col + " has done every job chalked on the slates by the forge of the drowned smithy now, from " + Whose(0) + "'s to " + Whose(Slates.Length - 2) + "'s, and wiped every slate clean, and every one of them has rung on the anvil, ting, ting, ting.\n\nAll but one: the last slate, chalked up on the night the water came, with no name on it at all. When " + names.ToCommaList(true) + " came down, it had been done. Somebody, nobody, had lit the forge in the night and done the job, and wiped the slate, and left the work on the anvil still warm: a horseshoe, new and black, with " + col + " punched round it in little letters between the nail holes.\n\nThe farrier rattlesnake lay coiled on the cold forge with its rattle still, and did not hunt anyone. The tongs dobsonflies lay still on the rack among the tongs. And the anvil rang on by itself, one last long note, out of the door and up through the water, and the smithy went quiet for good, and " + by.LabelShort + " picked up the shoe.\n\nAt home, hung over a door the right way up so the luck does not run out, it catches the light every morning at the hour the smithy opened.\n\nThe smithy is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -453,7 +473,7 @@ namespace OpenSeas
                 if (!mem.shoeShown)
                 {
                     mem.shoeShown = true;
-                    Messages.Message("A farrier rattlesnake caught up with " + p.LabelShort + " in the drowned smithy and struck like a farrier's hammer on a nail, and when it let go there was a shoe on them, red-hot iron nailed on the way the smith shod a horse. It will clank with every step until it works loose, and every farrier rattlesnake on the layer can hear it. (A diver quenched cold by a quench desman will not take a shoe.)", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+                    Messages.Message("A farrier rattlesnake caught up with " + p.LabelShort + " in the drowned smithy and struck like a farrier's hammer on a nail, and when it let go there was a shoe on them, red-hot iron nailed on the way the smith shod a horse. It will clank with every step until it works loose, and every farrier rattlesnake on the layer can hear it. (A diver quenched cold by a quench desman will not take a shoe, and a tongs dobsonfly will draw one off.)", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
                 }
             }
         }
@@ -496,6 +516,30 @@ namespace OpenSeas
                     mem.tongsShown = true;
                     Messages.Message("A farrier rattlesnake went for " + guarded.LabelShort + " across the drowned smithy, and a tongs dobsonfly lying along the tool rack took hold of it with its great crossed jaws, the way the smith's tongs take hold of a shoe out of the fire, and held it there, thrashing, while the iron cooled. The tongs dobsonflies will do that, at night, to any farrier rattlesnake that comes near them hunting.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
                 }
+            }
+        }
+
+        // ---------------------------------------------------------------- pull the nails (round 1518)
+        static void PullNails(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(ShodDef);
+            if (hd == null) return;
+            List<Pawn> eels = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || p.health == null) continue;
+                Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                if (h == null) continue;
+                if (eels == null) { eels = PitLido.Alive(map, TongsDef); if (eels.Count == 0) return; }
+                Pawn e = null;
+                for (int k = 0; k < eels.Count; k++) if (!eels[k].Downed && eels[k].Position.InHorDistOf(p.Position, PullReach)) { e = eels[k]; break; }
+                if (e == null) continue;
+                p.health.RemoveHediff(h);
+                PitThoughts.Give(p, "OS_PitThought_NailsPulled");
+                MoteMaker.ThrowText(p.DrawPos, map, "*the nails come out*", 4f);
+                if (mem.nailsShown) continue;
+                mem.nailsShown = true;
+                Messages.Message("A tongs dobsonfly crept down off the tool rack of the drowned smithy to " + p.LabelShort + "'s foot and took hold of the hot shoe the farrier rattlesnake had nailed there, with its great crossed jaws, the way the smith drew an old shoe with the pincers, one nail at a time, and the shoe came away and dropped on the cobbles and went cold. " + p.LabelShort + " has stopped clanking. The tongs dobsonflies will do that, at night, for anyone who comes to them shod.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -566,7 +610,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Horseshoe", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the smithy's horseshoe: " + e, 81224318); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the smithy's horseshoe: " + e, 81237029); } catch { } }
         }
 
         public override string GetInspectString()

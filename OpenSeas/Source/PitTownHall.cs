@@ -54,6 +54,14 @@
 //    (Building_PitHomeTownClock: at NoonHour every day it strikes twelve, and every awake colonist in its room has
 //    OS_PitThought_Noon, +3 for those whose names are in the register and +2 for the rest). Then the town hall is
 //    closed (PitLog.townHallClosed; Closed, a hush in PitHunt). ErrorOnce 81224276.
+//  - Points of order (round 1521). Once a dive (pointOfOrder), after a motion to adjourn the hunt has fallen and none
+//    has been carried, when a standing diver comes within MinutesReach of a minute secretary bird while something is
+//    hunting on the layer and at least one hunter is further than PresentReach from the bird, the bird raises a point
+//    of order: members not present in the chamber may not vote. The vote is taken again at once: the ayes as before
+//    (every standing diver, and ballot wild dogs within VoteCount of the bird), the noes only the hunters present. If
+//    the ayes have it every hunter on the layer is adjourned (voteCast; pointOfOrder 2) and the diver has
+//    OS_PitThought_PointOfOrder (+2); if not, the point is noted (pointOfOrder 1). The minutes record it either way.
+//    Points of order go before the minutes in the tick, so a bird can raise one and then read it back. ErrorOnce 81237380.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -83,6 +91,7 @@ namespace OpenSeas
         public const float SignJoy = 0.1f;
         public const string HomeDef = "OS_PitHomeTownClock";
         public const float PartyJoy = 0.2f, PartyFood = 0.15f;
+        public const float PresentReach = 15f;
 
         // "what the notice was|who it was for": sixteen notices never read out.
         public static readonly string[] Notices =
@@ -108,6 +117,16 @@ namespace OpenSeas
         public static string What(int i) { string s = Notices[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhom(int i) { string s = Notices[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last notice (the last of Notices) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Notices.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.noticesRead.Contains(What(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -115,7 +134,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.townHallClosed && fin.noticesRead.Count >= Notices.Length) { Freedom(map, fin); return; }
+            if (fin != null && !fin.townHallClosed && Known(fin) >= Ordinary) { Freedom(map, fin); return; }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BoardDef);
             if (def == null) return;
             List<Thing> boards = map.listerThings.ThingsOfDef(def);
@@ -123,6 +142,7 @@ namespace OpenSeas
             if (!mem.voteCast) CouncilVotes(map, mem);
             Stamps(map, mem);
             if (!mem.ribbonCut) Ribbon(map, mem);
+            if (mem.pointOfOrder == 0 && !mem.voteCast && mem.voteAt > 0) PointOfOrder(map, mem);
             if (!mem.minutesRead) Minutes(map, mem);
             if (!mem.buntingParty && GenLocalDate.HourOfDay(map) == PartyHour) Fete(map, mem);
             if (!mem.chainSeen) ChainWhale(map, mem);
@@ -152,6 +172,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.townHallClosed = true;
+            if (!log.noticesRead.Contains(What(Notices.Length - 1))) log.noticesRead.Add(What(Notices.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -175,7 +196,7 @@ namespace OpenSeas
             foreach (Pawn p in there) if (!freemen.Contains(p.LabelShort)) freemen.Add(p.LabelShort);
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             MoteMaker.ThrowText(by.DrawPos, map, "*the freedom of the town*", 6f);
-            Find.LetterStack.ReceiveLetter("The freedom of the town", col + " has read out every notice on the noticeboards of the drowned town hall now, from the jumble sale to the meeting about the sea wall, every one of them pinned up and never read, and every one of them heard at last.\n\nAll but the last, the one put up on the night the water came, whose paper was gone and only its drawing pins left. When " + names.ToCommaList(true) + " came down, it was back on the board, in fresh ink, and it said: the freedom of the town is hereby given to the following, and their names were all on it. " + freemen.ToCommaList(true) + ".\n\nThe town clock struck, all the way to twelve. The bunting bee-eaters lined up along the lines across the square, though it was not two o'clock. The stamp peccaries stamped every hand APPROVED, twice. The mayor mandrill bowed its bright face and kept it bowed, and sat down on the steps of the hall like an old man on a warm day, and did not hunt anyone. And up the stairs in the tower, the little clock that stood on the clockmaker's bench beside the great one, the one he set the town by, was off its bench, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, at noon every day, it strikes twelve.\n\nThe town hall is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
+            Find.LetterStack.ReceiveLetter("The freedom of the town", col + " has read out every notice on the noticeboards of the drowned town hall now, from the new swimming baths to the meeting about the sea wall, every one of them pinned up and never read, and every one of them heard at last.\n\nAll but the last, the one put up on the night the water came, whose paper was gone and only its drawing pins left. When " + names.ToCommaList(true) + " came down, it was back on the board, in fresh ink, and it said: the freedom of the town is hereby given to the following, and their names were all on it. " + freemen.ToCommaList(true) + ".\n\nThe town clock struck, all the way to twelve. The bunting bee-eaters lined up along the lines across the square, though it was not two o'clock. The stamp peccaries stamped every hand APPROVED, twice. The mayor mandrill bowed its bright face and kept it bowed, and sat down on the steps of the hall like an old man on a warm day, and did not hunt anyone. And up the stairs in the tower, the little clock that stood on the clockmaker's bench beside the great one, the one he set the town by, was off its bench, which somebody, nobody, put into " + by.LabelShort + "'s hands.\n\nAt home, at noon every day, it strikes twelve.\n\nThe town hall is closed. Nothing in it will hunt anyone again.", LetterDefOf.PositiveEvent, new LookTargets(by));
         }
 
         public static bool Closed(Map map)
@@ -243,7 +264,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(m.DrawPos, map, "*bows*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*clink... clink...*", 6f);
-                Messages.Message("The chain-of-office deinotherium went over the drowned town hall, slow and grand, its great gold chain of office swinging round its shoulders, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : "") + (hats > 0 ? " And the mayor mandrill, seeing the chain go over, bowed its bright face as a mayor doffs a hat, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The chain-of-office deinotherium went over the drowned town hall, slow and grand, its great gold chain of office swinging round its shoulders, link by link, and every notice in the porch came loose from its drawing pins and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " notices.)" : "") + (hats > 0 ? " And the mayor mandrill, seeing the chain go over, bowed its bright face as a mayor doffs a hat, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -322,8 +343,13 @@ namespace OpenSeas
             List<string> items = new List<string>();
             if (mem.postedBy.Count == 1) items.Add("one notice in the porch was read out at last");
             else if (mem.postedBy.Count > 1) items.Add(mem.postedBy.Count + " notices in the porch were read out at last");
-            if (mem.voteCast) items.Add("the motion to adjourn the hunt was carried");
-            else if (mem.voteAt > 0) items.Add("a motion to adjourn the hunt was put, and fell");
+            if (mem.pointOfOrder == 2) items.Add("a motion to adjourn the hunt fell, and on a point of order, that members not present may not vote, it was put again and carried");
+            else
+            {
+                if (mem.voteCast) items.Add("the motion to adjourn the hunt was carried");
+                else if (mem.voteAt > 0) items.Add("a motion to adjourn the hunt was put, and fell");
+                if (mem.pointOfOrder == 1) items.Add("a point of order was raised, and noted");
+            }
             if (mem.stampedBy.Count == 1) items.Add("one visitor was stamped APPROVED");
             else if (mem.stampedBy.Count > 1) items.Add(mem.stampedBy.Count + " visitors were stamped APPROVED");
             if (mem.ribbonCut) items.Add("a ribbon was cut, to applause");
@@ -349,6 +375,49 @@ namespace OpenSeas
             string list = "";
             for (int i = 0; i < items.Count; i++) list += "\n - " + items[i] + ";";
             Messages.Message("A minute secretary bird at the end of the table in the council chamber of the drowned town hall turned to " + by.LabelShort + ", took a quill from behind its head, and read back the minutes of the meeting so far:" + list + "\nand there being no other business, the record was signed. " + (stage == 1 ? "A good meeting." : "A short meeting."), new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- points of order (round 1521)
+        static void PointOfOrder(Map map, PitMapMemory mem)
+        {
+            List<Pawn> clerks = PitLido.Alive(map, MinutesDef);
+            if (clerks.Count == 0) return;
+            Pawn by = null, clerk = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                for (int i = 0; i < clerks.Count; i++) if (clerks[i].Position.InHorDistOf(p.Position, MinutesReach)) { clerk = clerks[i]; break; }
+                if (clerk != null) { by = p; break; }
+            }
+            if (by == null) return;
+            var hunters = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+            if (hunters.Count == 0) return;
+            int noes = 0, absent = 0;
+            foreach (Pawn h in hunters) if (h.Position.InHorDistOf(clerk.Position, PresentReach)) noes++; else absent++;
+            if (absent == 0) return;
+            int ayes = 0;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) ayes++;
+            foreach (Pawn s in PitLido.Alive(map, BallotDef)) if (s.Position.InHorDistOf(clerk.Position, VoteCount)) ayes++;
+            MoteMaker.ThrowText(clerk.DrawPos, map, "*point of order*", 5f);
+            string opening = "A minute secretary bird in the council chamber of the drowned town hall stood up very tall on its long legs as " + by.LabelShort + " came in, and raised a point of order on the motion that fell: the noes had been counted with members not present in the chamber, and members not present may not vote. The chair could not argue with that. The vote was taken again at once: ayes " + ayes + ", noes " + noes + ", and " + (absent == 1 ? "one member" : absent + " members") + " not present. ";
+            if (ayes <= noes)
+            {
+                mem.pointOfOrder = 1;
+                Messages.Message(opening + "The noes still have it. The motion falls again, and the point is noted in the minutes.", new LookTargets(clerk), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            mem.pointOfOrder = 2;
+            mem.voteCast = true;
+            int adjourned = 0;
+            foreach (Pawn h in hunters)
+            {
+                try { if (h.MentalState != null) { h.MentalState.RecoverFromState(); adjourned++; } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitTownHall.PointOfOrder: " + e, 81237380); } catch { } }
+            }
+            PitThoughts.Give(by, "OS_PitThought_PointOfOrder");
+            MoteMaker.ThrowText(by.DrawPos, map, "*carried*", 4f);
+            Messages.Message(opening + "The ayes have it. The hunt is adjourned: " + (adjourned == 1 ? "the one thing that was hunting" : "the " + adjourned + " things that were hunting") + " left off, present or not, and the secretary bird wrote it all down.", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the ribbon (round 1003)
@@ -470,8 +539,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Notices.Length; i++) if (log == null || !log.noticesRead.Contains(What(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Notices.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.noticesRead.Contains(What(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void ReadOut(Pawn p, Thing board, Map map)
@@ -484,7 +553,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += NoticeJoy;
             PitThoughts.Give(p, "OS_PitThought_NoticeRead");
             MoteMaker.ThrowText(board.DrawPos, map, "*hear ye*", 5f);
-            Messages.Message(p.LabelShort + " opened the glass front of a noticeboard in the porch of the drowned town hall and took down a notice that was pinned up and never read out: " + What(i) + ", for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, loud and clear, into the empty porch, the way notices were read out on the steps." + (first ? " And up the stairs, in the tower, the town clock that stopped on the night the water came struck once, as if somebody had been waiting a long time for that." : "") + (isNew ? " (" + log.noticesRead.Count + " of " + Notices.Length + " notices.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " opened the glass front of a noticeboard in the porch of the drowned town hall and took down a notice that was pinned up and never read out: " + What(i) + ", for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, loud and clear, into the empty porch, the way notices were read out on the steps." + (first ? " And up the stairs, in the tower, the town clock that stopped on the night the water came struck once, as if somebody had been waiting a long time for that." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " notices.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -528,7 +597,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Noon", freeman ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the town hall's clock: " + e, 81224276); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the town hall's clock: " + e, 81237016); } catch { } }
         }
 
         public override string GetInspectString()

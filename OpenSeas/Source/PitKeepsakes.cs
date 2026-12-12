@@ -18,6 +18,13 @@
 // Round 1188: the shelled ones' shells, whole: the pearl nautilus, the amber ammonite and the orthocone (a trophy).
 // Round 1191: the lava newt's hide (OS_PitNewtHide, PitNewtHide.cs).
 // Round 1192: the reef prowler's teeth (OS_PitProwlerTooth, PitToothNecklace.cs).
+// Round 1294: the chorister's singing bones (OS_PitSingingBone), which build the stage's bone xylophone.
+// Round 1433: the tail-lamp glowworm's lamp (OS_PitTailLamp, CompPitTailLamp in PitStation.cs).
+// Round 1599: the milkmaid assassin bug's milking stool (OS_PitMilkingStool, Building_PitMilkingStool in PitDairy.cs).
+// Round 1626: the three shells at home (ThoughtWorker_PitShellsByBed, below): kept in a colonist's own bedroom, the
+// nautilus, ammonite and orthocone shells are a comfort at night (OS_PitThought_ShellsByBed): one kind +1, two +2,
+// all three +4.
+// Round 1641: the megalodon's tooth at home (PitMegalodonTooth.cs): by a butcher's block, butchering goes 20% quicker.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -42,6 +49,8 @@ namespace OpenSeas
                 case "Fish_Pit_LavaNewt": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitNewtHide.HideDef), 1); break;
                 // round 1192: the reef prowler's teeth, for a necklace (PitToothNecklace)
                 case "Fish_Pit_ReefProwler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitToothNecklace.ToothDef), Rand.RangeInclusive(2, 4)); break;
+                case "Fish_Pit_Chorister": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitSingingBone"), Rand.RangeInclusive(2, 3)); break;      // round 1294: its hollow bones, for the bone xylophone (BarStage.xml)
+                case "Fish_Pit_ChoirmasterAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitChoirBaton"), 1); break;      // round 1286: its bone baton
                 case "Fish_Pit_InkSquid": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitInk"), Rand.RangeInclusive(3, 6)); break;      // round 1239: its ink sac
                 case "Fish_Pit_Quillfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitInk"), Rand.RangeInclusive(1, 2)); break;     // and the black in its nib
                 case "Fish_Pit_BasketShrimp": if (Rand.Chance(0.5f)) Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitShrimpSponge.Def), 1); break;     // round 1266: the sponge the pair lived in
@@ -59,7 +68,7 @@ namespace OpenSeas
                 case "Fish_Pit_BarnacleShark": OldHarpoon(made); break;
                 case "Fish_Pit_WishingStar": Wish(butcher); break;
                 // round 619: the coins in the penny shark's stomach, some with nothing on them yet (a penny gharial since redesign 79)
-                case "Fish_Pit_PennyShark": Add(made, ThingDefOf.Silver, 15); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 2); break;
+                case "Fish_Pit_PennyShark": Add(made, ThingDefOf.Silver, 15); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 2); PitWishes.Swallowed(butcher); break;     // round 1305: perhaps the colony's own wish
                 case "Fish_Pit_PennyTurtle": Add(made, ThingDefOf.Silver, 60); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitWishes.Coin), 3); break;
                 // round 642: the soapfish's lather and the loofah star's skin, dried: bath salts
                 case "Fish_Pit_Soapfish": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SaltsDef), 3); break;
@@ -82,9 +91,11 @@ namespace OpenSeas
                 // round 693: the postmaster's pouch, which makes a post box
                 // round 704: the calliope iguana's nose-pipe, which still plays one note
                 // round 713: old jumbo's whiskers, bound into a broom
-                case "Fish_Pit_DeckchairCrab": if (Rand.Chance(PitLido.ChairOdds)) { ThingDef dc = DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.ChairDef); if (dc != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(dc))); } break;
+                case "Fish_Pit_DeckchairCrab": PitLido.Plaice(made); break;     // a deckchair, or a windbreak (round 1485)
                 case "Fish_Pit_Lifeguard": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.WhistleDef), 1); break;
                 case "Fish_Pit_DrainShark": PitLido.LostProperty(body, made); break;
+                case "Fish_Pit_TurnstileEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLido.CoinBoxDef), 1); break;     // round 1463
+                case "Fish_Pit_MilkmaidShark": PitDairy.Stool(made); break;     // round 1599: the dairymaid's three-legged stool
                 case "Fish_Pit_FloorwalkerShark": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStore.BadgeDef), 1); break;
                 case "Fish_Pit_GrottoSeal": PitStore.Sack(body, made); break;
                 case "Fish_Pit_ProjectorOctopus": if (Rand.Chance(PitPlanetarium.LensOdds)) { ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(PitPlanetarium.LensDef); if (ld != null) made.Add(MinifyUtility.MakeMinified(ThingMaker.MakeThing(ld))); } break;
@@ -98,6 +109,9 @@ namespace OpenSeas
                 case "Fish_Pit_WreckerAngler": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LureDef), 1); break;
                 case "Fish_Pit_LensJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.LensDef), 1); break;
                 case "Fish_Pit_CoalEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.CoalDef), 1); break;
+                case "Fish_Pit_TailLampSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.TailLampDef), 1); break;     // round 1433
+                case "Fish_Pit_Escapologist": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.InkDef), 1); break;       // round 1460
+                case "Fish_Pit_BarsEel": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.EelBarDef), 1); break;          // round 1459
                 case "Fish_Pit_NightMail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitPost.BagDef), 1); Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStation.SeasonDef), 1); break;
                 case "Fish_Pit_SeaElephant": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitMenagerie.BroomDef), 1); break;
                 case "Fish_Pit_CalliopeWhale": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitFair.PipeDef), 1); Add(made, ThingDefOf.Gold, 3); break;
@@ -111,6 +125,10 @@ namespace OpenSeas
                 case "Fish_Pit_Grandfather": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.WatchDef), 1); Add(made, ThingDefOf.Gold, 4); break;
                 // round 658: the footlight snail's shell, still glowing: two make a footlight at home (a firefly's lantern since redesign 81)
                 case "Fish_Pit_FootlightSnail": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitStage.ShellDef), 1); break;
+                case "Fish_Pit_MirrorCarp": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitHandMirror"), 1); break;     // round 1345: its plates, polished, a hand mirror
+                case "Fish_Pit_MobileJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitBarnacleMobile"), 1); break;     // round 1330: its driftwood, for over a bed
+                case "Fish_Pit_BogeyShark": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitBogeyTooth"), Rand.RangeInclusive(2, 3)); break;     // round 1324: its teeth, for under a pillow
+                case "Fish_Pit_GhostLightJelly": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitGhostBulb"), 1); break;     // round 1315: the bulb it carried
                 // round 627: the key the turnkey crab carries (a turnkey dimetrodon since redesign 80, the key in its jaws)
                 case "Fish_Pit_Turnkey": Add(made, DefDatabase<ThingDef>.GetNamedSilentFail(PitAquarium.KeyDef), 1); break;
                 // round 586: not rare, but they leave something too
@@ -155,6 +173,37 @@ namespace OpenSeas
             if (d != null && butcher.mindState.inspirationHandler.TryStartInspiration(d, butcher.LabelShort + " cut up the wishing tanuki, and made a wish without meaning to."))
                 return;
             Messages.Message(butcher.LabelShort + " cut up the wishing tanuki and made a wish; nothing came of it, this time.", butcher, MessageTypeDefOf.NeutralEvent, false);
+        }
+    }
+
+    // round 1626: the shelled ones' shells kept by the bed, in a colonist's own room. Held to the ear the nautilus
+    // sounds like the pearl beds at night; the three together are the whole bottom of the cesspit in a row, emptied.
+    public class ThoughtWorker_PitShellsByBed : ThoughtWorker
+    {
+        static readonly string[] Shells = { "OS_PitNautilusShell", "OS_PitAmmoniteShell", "OS_PitOrthoconeShell" };
+        static ThingDef[] defs;
+
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || p.ownership == null || !p.RaceProps.Humanlike) return ThoughtState.Inactive;
+            Building_Bed bed = p.ownership.OwnedBed;
+            if (bed == null || !bed.Spawned || bed.Map != p.MapHeld) return ThoughtState.Inactive;
+            Room room = p.ownership.OwnedRoom;
+            if (room == null || room.PsychologicallyOutdoors) return ThoughtState.Inactive;
+            if (defs == null)
+            {
+                defs = new ThingDef[Shells.Length];
+                for (int i = 0; i < Shells.Length; i++) defs[i] = DefDatabase<ThingDef>.GetNamedSilentFail(Shells[i]);
+            }
+            int kinds = 0;
+            for (int i = 0; i < defs.Length; i++)
+            {
+                if (defs[i] == null) continue;
+                List<Thing> all = bed.Map.listerThings.ThingsOfDef(defs[i]);
+                for (int j = 0; j < all.Count; j++)
+                    if (all[j].Spawned && all[j].GetRoom() == room) { kinds++; break; }
+            }
+            return kinds <= 0 ? ThoughtState.Inactive : ThoughtState.ActiveAtStage(Math.Min(kinds, 3) - 1);
         }
     }
 }

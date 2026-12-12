@@ -53,7 +53,7 @@ namespace OpenSeas
                 IntVec3 at = CesspitWhirl.SpotIn(surface);
                 if (!at.IsValid) continue;
                 try { CesspitDiving.Move(left[i], surface, at); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] an animal coming up: " + e, 81224489); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] an animal coming up: " + e, 81237057); }
             }
         }
     }

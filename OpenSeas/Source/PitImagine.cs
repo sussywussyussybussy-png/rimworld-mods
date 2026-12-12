@@ -188,8 +188,31 @@ namespace OpenSeas
         // creature, as if Bank had imagined it, without Bank and without waiting. The creature is one the colony has seen
         // (the Pit Log), one of those imagined least; failing that, any creature of the cesspit.
         // (round 634: from, what the card was and where it was found, for cards found elsewhere than the drowned kitchen)
+        // A DISH THAT DOES NOT EXIST (round 1376). One card in six, while Bank is waiting out the five days, is for a dish
+        // nobody can make: a creature drawn on it that has never been seen and a method that cannot be done. Bank reads
+        // it, is upset by it (OS_PitThought_ImpossibleRecipe), and goes straight back to the fish to make up for it: the
+        // next imagining is free (readyAt is now). Returns a pit fish so the callers treat the card as read.
+        public const string ImpossibleThought = "OS_PitThought_ImpossibleRecipe";
+        ThingDef Impossible(Pawn by)
+        {
+            if (bank == null || bank.Dead || bank.Destroyed || Find.TickManager.TicksGame >= readyAt || !Rand.Chance(1f / 6f)) return null;
+            ThingDef any = null;
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                if (CesspitFish.IsPitFish(d)) { any = d; break; }
+            if (any == null) return null;
+            readyAt = Find.TickManager.TicksGame;
+            PitThoughts.Give(bank, ImpossibleThought);
+            Find.LetterStack.ReceiveLetter("A recipe for nothing",
+                (by != null ? by.LabelShort : "Someone") + " brought Bank an old recipe card. It is in the same faded brown ink as the others, but the creature drawn on it is nothing the cesspit has ever shown anyone, and the method says to fold it twice through itself and serve it before it was caught.\n\n"
+                + "Bank read it three times and put it face down on the counter and did not speak for an hour. Then Bank went straight back to the fish, as if to prove something.\n\nBank can imagine again now, without waiting.",
+                LetterDefOf.NeutralEvent, new LookTargets(bank));
+            return any;
+        }
+
         public ThingDef FromCard(Pawn by, string from = null)
         {
+            ThingDef nothing = Impossible(by);
+            if (nothing != null) return nothing;
             PitLog log = PitLog.Get;
             var pool = new List<ThingDef>();
             int least = 3;
@@ -363,6 +386,8 @@ namespace OpenSeas
         static readonly string[] Plants = { "bell kelp", "glass kelp", "snow anemone", "smoke fern", "ink moss", "choir lily", "mirror pearl", "deep lantern" };
 
         public static string BillLabel(int tier) { return tier == 1 ? "cook an imagined dish (first)" : tier == 2 ? "cook an imagined dish (second)" : "cook an imagined dish (best)"; }
+
+        public static ThingDef FishOfDish(ThingDef dish) { ThingDef f; return dish != null && fishOf.TryGetValue(dish, out f) ? f : null; }
 
         public static ThingDef DishOf(ThingDef fish, int tier)
         {

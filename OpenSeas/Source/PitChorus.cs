@@ -6,6 +6,8 @@
 // THE CHORISTERS' HUM (round 1127). The tall white choristers of the bone choir hum, one low note together. A diver
 // with a chorister within fifteen cells hears it, and how it feels turns with how long they have been on the layer
 // (CesspitDive.OnLayer): eerie at first (-3), then nothing for it (0) after an hour, then soothing (+4) after three.
+// Round 1555: the chorister that has lost its note (PitChoir.LostNote) does not hum, and once a diver has given it
+// back, the hum is soothing (+4) to every diver who hears it for the rest of the dive, however new to the layer.
 // ErrorOnce 81224383. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
@@ -66,11 +68,13 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
-                if (f != null && !f.Dead && f.Spawned && f.Fish != null && f.Fish.defName == Chorister) singers.Add(f);
+                if (f != null && !f.Dead && f.Spawned && f.Fish != null && f.Fish.defName == Chorister && !PitChoir.StillLost(f)) singers.Add(f);
             }
             if (singers.Count == 0) return;
             ThoughtDef def = DefDatabase<ThoughtDef>.GetNamedSilentFail(Hum);
             if (def == null) return;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            bool fuller = mem != null && mem.lostNoteFound;     // round 1555: the lost note given back
             for (int i = 0; i < ours.Count; i++)
             {
                 Pawn p = ours[i];
@@ -79,7 +83,7 @@ namespace OpenSeas
                 for (int j = 0; j < singers.Count && !hears; j++) if (singers[j].Position.InHorDistOf(p.Position, HumRange)) hears = true;
                 if (!hears) continue;
                 int on = d.OnLayer(p);
-                Set(p, def, on >= Soothed ? 2 : on >= UsedTo ? 1 : 0);
+                Set(p, def, fuller || on >= Soothed ? 2 : on >= UsedTo ? 1 : 0);
                 if (Rand.Chance(0.1f)) MoteMaker.ThrowText(p.DrawPos, map, "mmmmm", new Color(0.9f, 0.9f, 0.85f), 2f);
             }
         }

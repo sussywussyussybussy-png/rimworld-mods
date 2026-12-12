@@ -6,7 +6,16 @@
 //  - Now and then (one look in sixty) the timbers nearest a diver groan as something moves the water ("*groan*").
 //  - Round 1183: one find in six, while any are left, is a wreck's logbook instead: a letter with two pages from a boat
 //    that went down the cesspit, seven in all, always in the same order (PitLog.wreckLogs, saved).
-// Per layer map, not saved. ErrorOnce 81224418. Not tested in the game. C# 5.
+//  - THE WRECKS' TENANTS (round 1522). The wrecks are lived in. A diver who feels into a timber with a wreck conger
+//    within CongerReach of it has found the conger's hold instead: it takes their arm, as its description always said it
+//    took divers who look inside, and holds them (stunned CongerHold ticks) before it lets go; nothing found, the timber
+//    spent, and "a hand in the hold" (OS_PitThought_HandInTheHold, -3). A timber with a goliath grouper within
+//    GrouperReach is that grouper's wreck, one to a wreck: it booms at the visitor out of the hold ("*BOOM*"), and
+//    because nobody has ever dared to feel about in a grouper's wreck the find is twice as big.
+//    Round 1522 also moved what has been searched and how many finds a visit into PitMapMemory (graveSearched,
+//    graveFound), saved with the layer: they were static, never cleared, so a load reset the cap of four and a second
+//    game in one sitting could find a layer it thought it had already emptied. ErrorOnce 81237390.
+// ErrorOnce 81224418 (from PitHunt). Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -19,8 +28,9 @@ namespace OpenSeas
         public const string Place = "Graveyard", Timber = "OS_PitFeature_Wreck";
         public const float Chance = 1f / 20f, GroanChance = 1f / 60f, Near = 1.5f;
         public const int MaxPerVisit = 4;
-        static readonly HashSet<int> searched = new HashSet<int>();               // timber thing ids
-        static readonly Dictionary<int, int> found = new Dictionary<int, int>();   // layer map id -> finds this visit
+        public const string CongerDef = "Fish_Pit_WreckConger", GrouperDef = "Fish_Pit_GoliathGrouper";
+        public const float CongerReach = 6f, GrouperReach = 3f;
+        public const int CongerHold = 150;
         static readonly Color Weed = new Color(0.78f, 0.84f, 0.7f);
 
         public static void Tick(Map map)
@@ -34,8 +44,9 @@ namespace OpenSeas
             ThingDef timberDef = DefDatabase<ThingDef>.GetNamedSilentFail(Timber);
             if (timberDef == null) return;
             List<Thing> timbers = map.listerThings.ThingsOfDef(timberDef);
-            int n;
-            found.TryGetValue(map.uniqueID, out n);
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return;
+            int n = mem.graveFound;
             for (int i = 0; i < ours.Count; i++)
             {
                 Pawn p = ours[i];
@@ -46,10 +57,11 @@ namespace OpenSeas
                     if (!p.Position.InHorDistOf(t.Position, Near)) continue;
                     if (Rand.Chance(GroanChance))
                         MoteMaker.ThrowText(t.DrawPos, map, "*groan*", new Color(0.7f, 0.66f, 0.58f), 2.5f);
-                    if (n >= MaxPerVisit || searched.Contains(t.thingIDNumber) || !Rand.Chance(Chance)) break;
-                    searched.Add(t.thingIDNumber);
-                    found[map.uniqueID] = ++n;
-                    Salvage(p, t, map);
+                    if (n >= MaxPerVisit || mem.graveSearched.Contains(t.thingIDNumber) || !Rand.Chance(Chance)) break;
+                    mem.graveSearched.Add(t.thingIDNumber);
+                    mem.graveFound = ++n;
+                    if (Tenant(p, t, map)) break;
+                    Salvage(p, t, map, false);
                     break;
                 }
             }
@@ -81,7 +93,50 @@ namespace OpenSeas
             return true;
         }
 
-        static void Salvage(Pawn p, Thing timber, Map map)
+        // round 1522: the wrecks' tenants. A wreck conger close by means the hold is its own (it takes the diver's arm and
+        // holds them, and nothing is found); a goliath grouper close by means it is that grouper's wreck, and it booms,
+        // and the find is twice as big. True if the conger had it (no salvage).
+        static Pawn Closest(Map map, string def, IntVec3 at, float r)
+        {
+            Pawn best = null;
+            float bd = r * r;
+            foreach (Pawn f in PitLido.Alive(map, def))
+            {
+                float d = f.Position.DistanceToSquared(at);
+                if (d <= bd) { bd = d; best = f; }
+            }
+            return best;
+        }
+
+        static bool Tenant(Pawn p, Thing timber, Map map)
+        {
+            try
+            {
+                Pawn eel = Closest(map, CongerDef, timber.Position, CongerReach);
+                if (eel != null)
+                {
+                    if (p.stances != null) p.stances.stunner.StunFor(CongerHold, eel, false, false);
+                    PitThoughts.Give(p, "OS_PitThought_HandInTheHold");
+                    MoteMaker.ThrowText(timber.DrawPos, map, "*it has hold*", new Color(0.62f, 0.66f, 0.7f), 3.5f);
+                    Messages.Message(p.LabelShort + " felt into the hold of a wreck in the ship graveyard, up to the shoulder in the weed, and something in there that was not weed took hold of their arm, and held it, quite still, for a long moment, before it let go. A wreck conger. It lives in that one. There was nothing else in the hold.",
+                        new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                    return true;
+                }
+                Pawn grouper = Closest(map, GrouperDef, timber.Position, GrouperReach);
+                if (grouper != null)
+                {
+                    MoteMaker.ThrowText(grouper.DrawPos, map, "*BOOM*", new Color(0.72f, 0.6f, 0.42f), 4f);
+                    Messages.Message("A goliath grouper boomed out of the hold of its wreck at " + p.LabelShort + ", a sound like a door slammed under the floor, one to a wreck and this one its own. Nobody has ever dared to feel about in a grouper's wreck, so " + p.LabelShort + " did.",
+                        new LookTargets(grouper), MessageTypeDefOf.NeutralEvent, false);
+                    Salvage(p, timber, map, true);
+                    return true;
+                }
+            }
+            catch (System.Exception e) { try { Log.ErrorOnce("[Open Seas] PitGraveyard.Tenant: " + e, 81237390); } catch { } }
+            return false;
+        }
+
+        static void Salvage(Pawn p, Thing timber, Map map, bool grouper)
         {
             if (Logbook(p, timber, map)) return;
             string what, def;
@@ -95,10 +150,11 @@ namespace OpenSeas
             ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(def);
             if (td == null) return;
             Thing loot = ThingMaker.MakeThing(td);
+            if (grouper) count *= 2;
             loot.stackCount = Mathf.Min(count, td.stackLimit);
             GenPlace.TryPlaceThing(loot, p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(timber.DrawPos, map, "*found*", Weed, 2.5f);
-            Messages.Message(p.LabelShort + " has felt about in the weed of a wreck in the ship graveyard and come out with " + what + ".",
+            Messages.Message(p.LabelShort + " has felt about in the weed of a wreck in the ship graveyard and come out with " + what + (grouper ? ", and twice as much of it as anyone finds in a wreck nobody guards" : "") + ".",
                 new LookTargets(loot), MessageTypeDefOf.PositiveEvent, false);
         }
     }

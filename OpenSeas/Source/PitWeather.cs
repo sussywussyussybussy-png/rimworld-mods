@@ -53,6 +53,15 @@
 //    reads SET FAIR (OS_PitThought_SetFair, +2); and every FairDays days, if the weather at home is anything but clear,
 //    the needle rises and it clears. From then on nothing hunts in the weather station (PitWeather.Closed, in PitHunt).
 //    PitLog.weatherClosed. ErrorOnce 81224269.
+//  - Also (round 1517): The last forecast, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.forecastsRead at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - A SHOWER (round 1539). Once a dive (cloudShowered), a cloud alpaca with a diver in its mist (within MistReach) and
+//    something hunting within ShowerReach of it rains: a small soft shower out of its breath, there and nowhere else.
+//    Every diver under it (within ShowerReach) is refreshed, ShowerRest rest and OS_PitThought_CloudShower (+2); and
+//    everything hunting under it loses the scent in the wet (RecoverFromState) and cannot start on anyone again for
+//    ShowerHold ticks (rainedOffUntil; RainedOff, a per-hunter skip in PitHunt). ErrorOnce 81237471.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -75,6 +84,8 @@ namespace OpenSeas
         public const int SockRun = 12;
         public const string CloudDef = "Fish_Pit_CloudCuttle";
         public const float MistReach = 3f, MistSight = 0.5f;
+        public const float ShowerReach = 6f, ShowerRest = 0.2f;
+        public const int ShowerHold = 1500;
         public static readonly int[] ShippingHours = { 5, 17 };
         public const float ShipJoy = 0.08f;
         public const string IsobarDef = "Fish_Pit_IsobarEel";
@@ -119,6 +130,16 @@ namespace OpenSeas
         public static string ForWhom(int i) { string s = Forecasts[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Said(int i) { string s = Forecasts[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last forecast (the last of Forecasts) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Forecasts.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.forecastsRead.Contains(ForWhom(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -126,7 +147,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.weatherClosed && fin.forecastsRead.Count >= Forecasts.Length) { LastForecast(map, fin); return; }
+            if (fin != null && !fin.weatherClosed && Known(fin) >= Ordinary) { LastForecast(map, fin); return; }
             if (!mem.rainbowSeen) RainbowWhale(map, mem);
             if (!mem.barometerFell && PitBiomes.NightNow()) GlassFalling(map, mem);
             ShippingForecast(map, mem);
@@ -137,6 +158,7 @@ namespace OpenSeas
             Windsock(map, mem);
             if (GenLocalDate.HourOfDay(map) == GustHour) Gust(map, mem, screens);
             Cloud(map, mem);
+            if (!mem.cloudShowered) Shower(map, mem);
             if (!mem.chartDrawn && mem.readOutBy.Count > 0) Chart(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -159,8 +181,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Forecasts.Length; i++) if (log == null || !log.forecastsRead.Contains(ForWhom(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Forecasts.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.forecastsRead.Contains(ForWhom(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static int ReadOut(Pawn p, Thing screen, Map map)
@@ -172,7 +194,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ReadJoy;
             PitThoughts.Give(p, "OS_PitThought_ReadOut");
             MoteMaker.ThrowText(screen.DrawPos, map, "*and now the forecast*", 5f);
-            Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found a page from the forecast book tucked behind the louvres of an instrument screen in the drowned weather station, written out and never read out: the forecast for " + ForWhom(i) + ". " + p.LabelShort + " read it out at last, into the dark water, clearly, the way the forecasts used to be read: " + Said(i) + ". And the wind vane on the roof swung round, as if somewhere the weather had heard." + (isNew ? " (" + Known(log) + " of " + Ordinary + " forecasts.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             return i;
         }
 
@@ -184,6 +206,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.weatherClosed = true;
+            if (!log.forecastsRead.Contains(ForWhom(Forecasts.Length - 1))) log.forecastsRead.Add(ForWhom(Forecasts.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -299,7 +322,7 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.RainbowWhale: " + e, 81224267); } catch { } }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a rainbow*", 6f);
-                Messages.Message("The rainbow megatherium reared up once over the drowned weather station on its hind legs and its tail, its shaggy back curving over like a rainbow, pale and faintly coloured like a rainbow after rain, and with one slow sweep of its great claws every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.forecastsRead.Count + " of " + Forecasts.Length + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The rainbow megatherium reared up once over the drowned weather station on its hind legs and its tail, its shaggy back curving over like a rainbow, pale and faintly coloured like a rainbow after rain, and with one slow sweep of its great claws every page of the forecast book came loose and drifted down in its wake, and everyone down there caught one and read it out. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " forecasts.)" : "") + (cleared ? " And up at home, after it, as they say it always does, it cleared." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -358,6 +381,60 @@ namespace OpenSeas
                 MoteMaker.ThrowText(c.DrawPos, map, "*sea-fret*", 4f);
                 Messages.Message("A cloud alpaca wandered past " + p.LabelShort + " in the drowned weather station, humming, its breath puffing out white, and left a fine low mist all round them like a sea-fret coming in off the water. While " + p.LabelShort + " keeps close to it, nothing hunting can see much of them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- a shower (round 1539)
+        static void Shower(Map map, PitMapMemory mem)
+        {
+            List<Pawn> alpacas = PitLido.Alive(map, CloudDef);
+            if (alpacas.Count == 0) return;
+            List<Pawn> hunters = null;
+            foreach (Pawn c in alpacas)
+            {
+                if (Hunting(c)) continue;
+                Pawn under = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed && p.Position.InHorDistOf(c.Position, MistReach)) { under = p; break; }
+                if (under == null) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a) && !a.Downed && a.MentalState != null) hunters.Add(a);
+                    if (hunters.Count == 0) return;
+                }
+                var caught = new List<Pawn>();
+                foreach (Pawn a in hunters) if (a.Spawned && Hunting(a) && a.Position.InHorDistOf(c.Position, ShowerReach)) caught.Add(a);
+                if (caught.Count == 0) continue;
+                mem.cloudShowered = true;
+                int until = Find.TickManager.TicksGame + ShowerHold;
+                foreach (Pawn a in caught)
+                {
+                    mem.rainedOffUntil[a.thingIDNumber] = until;
+                    try { if (a.MentalState != null) a.MentalState.RecoverFromState(); }
+                    catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitWeather.Shower: " + e, 81237471); } catch { } }
+                    MoteMaker.ThrowText(a.DrawPos, map, "*lost the scent*", 4f);
+                }
+                var names = new List<string>();
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || !p.Position.InHorDistOf(c.Position, ShowerReach)) continue;
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += ShowerRest;
+                    PitThoughts.Give(p, "OS_PitThought_CloudShower");
+                    names.Add(p.LabelShort);
+                }
+                MoteMaker.ThrowText(c.DrawPos, map, "*pitter-patter*", 5f);
+                Messages.Message("The cloud alpaca by " + under.LabelShort + " in the drowned weather station hummed, and its breath went up white and gathered over it, and then it rained: a small soft shower under the sea, there and nowhere else, pattering on the boards. " + names.ToCommaList(true) + " stood in it with their faces up and came out of it rested, and " + (caught.Count == 1 ? "the " + caught[0].LabelShort + " that was hunting" : "the " + caught.Count + " things that were hunting") + " lost the scent in the wet, and went round and round in it.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        public static bool RainedOff(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.rainedOffUntil.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         public static float InTheMist(Pawn d, Pawn f, Map map)
@@ -504,7 +581,7 @@ namespace OpenSeas
                 if (there.Count == 0) return;
                 MoteMaker.ThrowText(DrawPos, Map, "*tap, tap: set fair*", 4f);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the station's barometer: " + e, 81224269); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the station's barometer: " + e, 81237015); } catch { } }
         }
 
         public override string GetInspectString()

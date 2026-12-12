@@ -28,6 +28,9 @@
 // at that bar served a show (a salt crust cracked, a live cut, a glowing plate, the light-eater's dark one) applauds:
 // a quarter star more, and the bar's host takes a bow (+3, at most once an hour). Kept in ReviewerWorld (encoreBar,
 // encoreUntil).
+// A COLUMN ABOUT THE CESSPIT (Column, from Judge to Verdict by columnCreature). A reviewer who wrote ahead for a rare
+// one of the cesspit, was served it and gave four stars or more prints a second piece about the hole on the beach it
+// came out of; one or two readers come to the pit bar as diver-tourists (PitPilgrims.Column). Not for the drowned one.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -76,6 +79,7 @@ namespace OpenSeas
         public bool stormSpared;            // THE DROWNED REVIEWER: the next storm is turned aside
         public int encoreBar = -1, encoreUntil;     // THE ENCORE's curtain calls (round 622)
         public int lastBow;
+        public int encoreCalls;                     // A STANDING OVATION: curtain calls in this encore (round 1311)
 
         public ReviewerWorld(World world) : base(world) { }
 
@@ -89,6 +93,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stormSpared, "stormSpared");
             Scribe_Values.Look(ref encoreBar, "encoreBar", -1);
             Scribe_Values.Look(ref encoreUntil, "encoreUntil");
+            Scribe_Values.Look(ref encoreCalls, "encoreCalls");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (list == null) list = new List<Reviewer>();
@@ -525,11 +530,21 @@ namespace OpenSeas
         {
             Reviewer r = Of(diner);
             if (r == null) return 0f;
+            columnCreature = null;
             r.repBefore = bar.reputation;
             float s = -PresetOf(r).harsh;
             if (r.wants != null)
             {
-                if (def == r.wants) { s += 0.5f; why += ", the " + r.wants.label + " they had written ahead for"; }
+                if (def == r.wants)
+                {
+                    s += 0.5f; why += ", the " + r.wants.label + " they had written ahead for";
+                    try       // A COLUMN ABOUT THE CESSPIT: the rare one they asked for, and got
+                    {
+                        ThingDef c = PitFeast.CreatureOf(def);
+                        columnCreature = c != null && PitBiomes.IsRare(c.defName) ? c : null;
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a column about the cesspit, the dish: " + e, 81237150); }
+                }
                 else { s -= 1.5f; why += ", though they had written ahead for the " + r.wants.label; }
             }
             Room room = null;
@@ -633,10 +648,63 @@ namespace OpenSeas
                 PitThoughts.Give(bar.host, "OS_PitThought_TookABow");
                 MoteMaker.ThrowText(bar.host.DrawPos, bar.host.Map, "takes a bow", new Color(1f, 0.85f, 0.5f), 3f);
             }
+            w.encoreCalls++;
+            if (w.encoreCalls == Ovation) Ovation_(bar);
             return 0.25f;
         }
 
+        // A STANDING OVATION (round 1311): the third curtain call of one encore and The Limelight sends someone back to
+        // see it for themselves, and prints a second review: the bar's reputation rises again (+4), and the bar's host
+        // is glad of it (+6).
+        public const int Ovation = 3;
+        public const float OvationRep = 4f;
+
+        static void Ovation_(Building_SushiBar bar)
+        {
+            try
+            {
+                bar.reputation = Mathf.Min(100f, bar.reputation + OvationRep);
+                string[] lines =
+                {
+                    "We went back. We had to. A third curtain call, and the whole room on its feet, and the cook in the doorway not knowing where to look.",
+                    "One review was not enough. The second night was better than the first, and the first was the best dinner of the year.",
+                    "A standing ovation, at a sushi bar, for a plate. Our critic has asked to be sent again. We have said no; somebody else's turn.",
+                };
+                Find.LetterStack.ReceiveLetter("The Limelight: a second review",
+                    "Three curtain calls in one encore at " + bar.Label + ", and word got back to The Limelight. They have printed a second review, which they never do:\n\n\"" + lines.RandomElement() + "\"\n\nReputation +" + OvationRep.ToString("0") + ", now " + bar.reputation.ToString("0") + ".",
+                    LetterDefOf.PositiveEvent, new LookTargets(bar));
+                if (bar.host != null && bar.host.Spawned) PitThoughts.Give(bar.host, "OS_PitThought_StandingOvation");
+            }
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] a standing ovation: " + e, 81224524); }
+        }
+
         static ThingDef encoreDef;          // what the impresario was served, from Judge to Verdict (not saved)
+
+        // A COLUMN ABOUT THE CESSPIT. A reviewer who wrote ahead for a rare one of the cesspit, was served
+        // it, and gave four stars or more writes a second piece for their paper: not about the bar but about the hole on
+        // the beach it came up out of. One or two of their readers pack a diving helmet and come to the pit bar on the
+        // cesspit's beach to see it for themselves (PitPilgrims.Column: diver-tourists, who come within a day or so and
+        // tip 40% of their plate, and the pit bar's host is glad to be asked: OS_PitThought_ToldTheTourists). The drowned
+        // reviewer's paper is the tide's own and has no readers to send.
+        public const float ColumnStars = 4f;
+        static ThingDef columnCreature;     // the rare one they asked for and were served, from Judge to Verdict (not saved)
+
+        static string Column(Reviewer r, Preset s, float stars)
+        {
+            if (columnCreature == null || stars < ColumnStars || r.preset == DrownedPreset) return "";
+            string c = columnCreature.label;
+            string[] lines =
+            {
+                "I have eaten " + Find.ActiveLanguageWorker.WithIndefiniteArticle(c) + ". There are perhaps a dozen people alive who can say so, and all of them looked down that hole first.",
+                "Go to the beach. Look down. Then sit at the counter and eat what came up. You will not sleep well, but you will not mind.",
+                "Somewhere under that counter the water keeps going. I asked how far. Nobody would tell me, and I do not think anybody knows.",
+                "The " + c + " came up out of the dark at the bottom of a hole on a beach. I ate it with a little soy. I have thought of nothing else since.",
+            };
+            int n = Rand.RangeInclusive(1, 2);
+            PitPilgrims.Column(s.paper, n);
+            return "\n\n" + s.paper + " has printed a second piece by " + Name(r) + ", a column not about the bar but about the cesspit itself, the hole on the beach the " + c + " came up out of:\n\n\"" + lines.RandomElement() + "\"\n\n"
+                + (n == 1 ? "One of its readers has" : "Two of its readers have") + " packed a diving helmet and will come to the pit bar on the cesspit's beach to see it for themselves.";
+        }
 
         // Their verdict, as a letter. False if this was not one of the reviewers (the ordinary critic's letters then).
         public static bool Verdict(Building_SushiBar bar, Pawn p, float stars, string dish, out bool plaque)
@@ -669,12 +737,16 @@ namespace OpenSeas
                 bar.talkUntil = now + Day * 3;
                 bar.talkBig = true;
                 bar.nextDiners = Math.Min(bar.nextDiners, now + Day / 6);
-                w.encoreBar = bar.thingIDNumber; w.encoreUntil = now + Day;
+                w.encoreBar = bar.thingIDNumber; w.encoreUntil = now + Day; w.encoreCalls = 0;
                 encore = "\n\nEncore! The Limelight has booked a second night: a large party of its readers is coming within a few hours, and they will want the " + encoreDef.label + ". Have one in the stock, and give them a show.";
             }
             encoreDef = null;
+            string column = "";
+            try { column = Column(r, s, stars); }      // A COLUMN ABOUT THE CESSPIT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a column about the cesspit: " + e, 81237151); }
+            columnCreature = null;
             Find.LetterStack.ReceiveLetter(s.paper + ": " + bar.Label,
-                Name(r) + ", " + s.title + ", gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + " in " + s.paper + ".\n\n" + quote + "\n\n" + change + encore,
+                Name(r) + ", " + s.title + ", gave " + bar.Label + " " + stars.ToString("0.#") + " stars for the " + dish + " in " + s.paper + ".\n\n" + quote + "\n\n" + change + encore + column,
                 stars >= 4f ? LetterDefOf.PositiveEvent : stars >= 3f ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent, new LookTargets(bar));
             return true;
         }

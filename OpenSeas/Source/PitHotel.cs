@@ -61,6 +61,25 @@
 //    dinner is served beside it, a fine meal (a lavish one every BellLavishEvery'th), unless BellKeep meals are there
 //    already, and everyone awake in its room has OS_PitThought_DinnerIsServed (+2). From then on nothing hunts in the
 //    hotel (PitHotel.CheckedOut, in PitHunt). PitLog.hotelCheckedOut. ErrorOnce 81224186.
+//  - THROUGH THE KEYHOLE, AT HOME (round 1502). A room key from the hotel can be used at home (CompUseEffect_PitRoomKey):
+//    a colonist sits down and puts their eye to the keyhole on the fob, as they wished they could again, and sees one of
+//    the rooms the colony holds the key to (PitLog.roomKeys), a little later than when it was first seen (HomeRooms, the
+//    same order as Rooms): the bath gone cold, the letter finished with their own name on the envelope, the clocks all
+//    saying the time it is at home. Recreation (KeyholeJoy, Meditative) and OS_PitThought_ThroughTheKeyhole: stage 0
+//    (+2); stage 1 (-1) for the three rooms that look back (Uncanny). Once a day each (while the thought lasts); the
+//    key is kept. ErrorOnce 81237290.
+//  - CLOSED FOR THE SEASON (round 1503). After check-out the bell is at home, so the desks cannot be rung: before this a
+//    diver could still ring twice at night and set the cassowary hunting, in a hotel where nothing hunts any more. Now a
+//    diver who stops at a desk after check-out, once a dive each (bellRungFor and rangTwice, so no ring, key or
+//    complaint), finds a card, CLOSED FOR THE SEASON, and the guest book open: beside every name, theirs too, in the
+//    same hand, "checked out". If the colony has lost someone (PitStage.Mourned), their name is there further up, in
+//    their own hand, and beside it now, at last, "checked out" as well: OS_PitThought_ClosedForTheSeason stage 1 (+4);
+//    else stage 0 (+1).
+//  - A GOOD NIGHT'S SLEEP (round 1566). A diver the chambermaid magpie has turned down (round 852) who then sleeps on
+//    the layer, any time that dive, sleeps as if in a made bed: SleepBonus more rest every hotel tick (about half as
+//    much again as sleeping on the floor), and while they sleep the do-not-disturb sign stays up, however long ago it
+//    was hung (PitHotel.NotDisturbed), so the cassowary leaves them be. When they wake, once a dive each (sleptAsGuest,
+//    sleptWell): OS_PitThought_SleptLikeAGuest (+3). ErrorOnce 81237601.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -82,6 +101,7 @@ namespace OpenSeas
         public const string MaidDef = "Fish_Pit_ChambermaidCuttle", SharkDef = "Fish_Pit_DoNotDisturbShark", ChocDef = "OS_PitPillowChocolate";
         public const float MaidReach = 2f;
         public const int MaidTicks = 2500;
+        public const float SleepBonus = 0.005f;
         public const string WalkerDef = "Fish_Pit_SleepwalkerSquid";
         public const float WalkReach = 2f, WakeRest = 0.3f;
         public const int WalkMin = 12, WalkMax = 25;
@@ -118,6 +138,27 @@ namespace OpenSeas
             "Room 112|a library of guest books, every one signed by the same hand, and the last signature is fresh",
             "the Penthouse|the whole of the night sky, through a roof of glass, and the stars of a sky that never was going slowly round",
         };
+        // The same rooms through the keyhole at home, a little later (round 1502); {0} is whoever is looking.
+        public static readonly string[] HomeRooms =
+        {
+            "the bed slept in now, the sheets thrown back, the little shell gone from the pillow, and the window still open on that other sea",
+            "the bath gone cold, the towel folded on the rail, and the wet footprints coming back from the door now, and stopping at the bath",
+            "the letter finished, folded and sealed, propped against the inkwell, and the name on the envelope is {0}",
+            "the bare room, and the eye on the other side of the keyhole, very close, and it blinks, slowly, as if it knows {0}",
+            "the candles blown out, the cake cut, and one paper hat gone from its chair, as if somebody came after all",
+            "one hook empty among the costumes, and the light round the mirror on, and the chair in front of it still turning",
+            "the petals swept into a heap, the champagne finished, and the two glasses side by side on the sill, rinsed",
+            "the cradle still and the mobile stopped, and the lullaby finished, so that whoever it was for is asleep at last",
+            "every clock going now, and every one saying the same time, which is the time it is at home",
+            "the card game played out, the chairs pushed in, and one hand left face up on the table, and it is a winning hand",
+            "the colony's own dining room, and {0} at the table in it, from behind, eating; and then the chair is empty, and the dinner still warm",
+            "the surface from below, bright and rippling, and the boat going over again, the other way, towards home",
+            "the wardrobe shut now, and the sea inside it going on quietly behind the door, the way a sea does at night",
+            "the chair facing the wall, and someone in it, and this time it has turned a little, towards the door",
+            "the library of guest books, and the last signature in the last book is fresh, and it is {0}'s own",
+            "the night sky through the glass roof, and the stars going slowly round, and they are the stars over the colony tonight",
+        };
+        public static readonly int[] Uncanny = { 3, 10, 13 };   // Room 13, Room 77, Room 101: the ones that look back
         public static string Room(int i) { string s = Rooms[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Inside(int i) { string s = Rooms[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
@@ -133,12 +174,14 @@ namespace OpenSeas
             if (def == null) return;
             Service(map, mem);
             Turndown(map, mem);
+            SleepWell(map, mem);
             Sleepwalk(map, mem);
             Doorman(map, mem);
             Honeymoon(map, mem);
             LostLuggage(map, mem);
             List<Thing> desks = map.listerThings.ThingsOfDef(def);
             if (desks.Count == 0) return;
+            bool closed = fin != null && fin.hotelCheckedOut;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.rangTwice.Contains(p.thingIDNumber)) continue;
@@ -154,8 +197,9 @@ namespace OpenSeas
                 int n;
                 mem.deskNear.TryGetValue(p.thingIDNumber, out n);
                 mem.deskNear[p.thingIDNumber] = ++n;
-                if (n < DeskLooks) { MoteMaker.ThrowText(d.DrawPos, map, "*ding?*", 3f); continue; }
+                if (n < DeskLooks) { MoteMaker.ThrowText(d.DrawPos, map, closed ? "*no bell*" : "*ding?*", 3f); continue; }
                 mem.deskNear.Remove(p.thingIDNumber);
+                if (closed) { mem.bellRungFor.Add(p.thingIDNumber); mem.rangTwice.Add(p.thingIDNumber); Closed(p, d, map); continue; }   // round 1503
                 if (rung) { mem.rangTwice.Add(p.thingIDNumber); Complain(p, d, map); continue; }
                 mem.bellRungFor.Add(p.thingIDNumber);
                 Ring(p, d, map);
@@ -211,6 +255,24 @@ namespace OpenSeas
             log.guestBook.Add(p.LabelShort + "|" + room);
             PitThoughts.Give(p, "OS_PitThought_GuestBook", dead ? 1 : 0);
             Messages.Message("The guest book lay open on the desk. " + p.LabelShort + " was already in it, in a hand not their own, in fresh ink: " + p.LabelShort + ", " + room + ". " + (above == null ? "The line above was blank, and every line above that." : "On the line above: " + above + ".") + (dead ? " So that is where they went. It looks a nice hotel." : "") + " (" + log.guestBook.Count + " guests signed in.)", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- closed for the season (round 1503)
+        static void Closed(Pawn p, Thing desk, Map map)
+        {
+            PitLog log = PitLog.Get;
+            int guests = log != null ? log.guestBook.Count : 0;
+            string room = null;
+            if (log != null)
+                for (int i = log.guestBook.Count - 1; i >= 0 && room == null; i--)
+                {
+                    string g = log.guestBook[i];
+                    if (g.StartsWith(p.LabelShort + "|")) room = g.Substring(p.LabelShort.Length + 1);
+                }
+            Pawn gone = PitStage.Mourned(p);
+            PitThoughts.Give(p, "OS_PitThought_ClosedForTheSeason", gone != null ? 1 : 0);
+            MoteMaker.ThrowText(desk.DrawPos, map, "*closed*", 4f);
+            Messages.Message(p.LabelShort + " came to the front desk of the drowned grand hotel and put out a hand for the bell, and the bell was not there: it is at home now, ringing up dinner. In its place stood a little card, CLOSED FOR THE SEASON, and the guest book lay open beside it. " + (guests > 0 ? "Beside every name in it, all " + guests + ", someone had written in the same patient hand: checked out" + (room != null ? ", and beside " + p.LabelShort + "'s own, " + room + ", checked out" : "") + "." : "Every page was blank but the last, which said: checked out.") + (gone != null ? " Further up, on a page they had not seen before, was " + gone.LabelShort + "'s name, in " + gone.LabelShort + "'s own hand, and beside it now, at last: checked out. So they could leave after all." : " The hotel was very quiet, the way a hotel is out of season."), new LookTargets(p), gone != null ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ---------------------------------------------------------------- ringing twice (round 854)
@@ -498,6 +560,35 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- a good night's sleep (round 1566)
+        // A diver the chambermaid has turned down who then sleeps on the layer sleeps as if in a made bed: SleepBonus
+        // more rest every hotel tick, and the sign stays up while they sleep (NotDisturbed). When they wake, once a dive.
+        static void SleepWell(Map map, PitMapMemory mem)
+        {
+            if (mem.turnedDown.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!mem.turnedDown.Contains(p.thingIDNumber) || mem.sleptWell.Contains(p.thingIDNumber)) continue;
+                bool asleep = !p.Downed && !p.Awake();
+                if (asleep)
+                {
+                    if (!mem.sleptAsGuest.Contains(p.thingIDNumber)) mem.sleptAsGuest.Add(p.thingIDNumber);
+                    if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + SleepBonus);
+                    if (Rand.Chance(0.05f)) MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 2f);
+                    continue;
+                }
+                if (!mem.sleptAsGuest.Contains(p.thingIDNumber) || p.Downed) continue;
+                mem.sleptWell.Add(p.thingIDNumber);
+                try
+                {
+                    PitThoughts.Give(p, "OS_PitThought_SleptLikeAGuest");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*good morning*", 4f);
+                    Messages.Message(p.LabelShort + " woke on the carpet of the drowned grand hotel as if in a made bed, the corner folded back, the do-not-disturb sign still hanging on them and nothing disturbed. Somebody had been in while they slept and left the curtains just open, though there are no curtains, and no window. They have not slept so well in years.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitHotel.SleepWell: " + e, 81237601); }
+            }
+        }
+
         // ---------------------------------------------------------------- sleepwalkers (round 853)
         static void Sleepwalk(Map map, PitMapMemory mem)
         {
@@ -568,8 +659,10 @@ namespace OpenSeas
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem == null) return false;
+            if (mem.turnedDown.Contains(d.thingIDNumber) && !d.Downed && !d.Awake()) return true;   // turned down and asleep: the sign stays up (round 1566)
             int until;
-            return mem != null && mem.dndHung.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
+            return mem.dndHung.TryGetValue(d.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // a hunter the doorman sent round the revolving door: it has forgotten what it was doing
@@ -642,6 +735,49 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             string mine = "Room keys from the drowned hotel: " + (log != null ? log.roomKeys.Count : 0) + " of " + PitHotel.Rooms.Length + "\nGuests in the guest book: " + (log != null ? log.guestBook.Count : 0) + "\nDinners served: " + meals;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A room key from the drowned hotel, at home (round 1502): put an eye to the keyhole on the fob and look again.
+    public class CompUseEffect_PitRoomKey : CompUseEffect
+    {
+        public const string ThoughtName = "OS_PitThought_ThroughTheKeyhole";
+        public const float KeyholeJoy = 0.15f;
+
+        static bool LookedToday(Pawn p)
+        {
+            ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ThoughtName);
+            return th != null && p.needs != null && p.needs.mood != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (LookedToday(p)) return "Has looked through the keyhole already today. The room will keep.";
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                // one of the rooms the colony holds the key to; any room if the log has none
+                PitLog log = PitLog.Get;
+                var held = new List<int>();
+                for (int i = 0; i < PitHotel.Rooms.Length; i++) if (log != null && log.roomKeys.Contains(PitHotel.Room(i))) held.Add(i);
+                int r = held.Count > 0 ? held.RandomElement() : Rand.Range(0, PitHotel.Rooms.Length);
+                bool uncanny = Array.IndexOf(PitHotel.Uncanny, r) >= 0;
+                string seen = r < PitHotel.HomeRooms.Length ? string.Format(PitHotel.HomeRooms[r], usedBy.LabelShort) : PitHotel.Inside(r);
+                if (usedBy.needs != null && usedBy.needs.joy != null)
+                {
+                    JoyKindDef kind = DefDatabase<JoyKindDef>.GetNamedSilentFail("Meditative");
+                    usedBy.needs.joy.GainJoy(KeyholeJoy, kind != null ? kind : JoyKindDefOf.Social);
+                }
+                PitThoughts.Give(usedBy, ThoughtName, uncanny ? 1 : 0);
+                if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, uncanny ? "*looks away*" : "*peeks*", 4f);
+                Messages.Message(usedBy.LabelShort + " sat down with a room key from the drowned grand hotel and put their eye to the keyhole on the brass fob, which is not how keys work, and looked into " + PitHotel.Room(r) + " again. It was a little later there than last time: " + seen + "." + (uncanny ? " They put the key down for a while after that." : " They watched it for a long time, quite happily."), new LookTargets(usedBy), uncanny ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] a hotel room key at home: " + e, 81237290); } catch { } }
         }
     }
 }

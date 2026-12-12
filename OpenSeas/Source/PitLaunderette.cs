@@ -45,11 +45,28 @@
 //  - A PAIR FOR YOU (round 785). Every GiftDays days, of a morning, someone in the sock drawer's room takes out a pair
 //    and gives it to another colonist: the one given them thinks the better of the giver ("gave me socks", an opinion
 //    memory, OS_PitThought_GiftSocks), and the giver is pleased with themselves ("gave a pair of socks", +2).
+//  - TUMBLED (round 1487). A hunting tumble sea snake that gets within TumbleReach of a standing diver does not bite:
+//    it throws its coils round them and tumbles over and over with them across the floor, like a load in a dryer, and
+//    lets go TumbleFrom to TumbleTo cells away, somewhere they can still walk back from (Landing). They are stunned
+//    TumbleStun ticks, "tumbled" (-3), and dizzy and sick for an hour or so (OS_PitTumbled: slower, a little dazed,
+//    and liable to be sick); a dizzy diver is not tumbled again until it wears off. The snake stays where it was.
+//  - A PAIR WHEN YOU'RE LOW (round 1488). When a colonist on the sock drawer's map is in a minor break (sad wandering,
+//    a food binge, hiding in their room and the like: any break the game counts as minor), now and then (ComfortOdds a
+//    check) someone else awake takes a pair out of the drawer and brings it to them, at most once in ComfortDays days:
+//    they put the socks on and the break passes. They have "a pair when I was low" (+3) and think the better of the
+//    giver ("gave me socks", OS_PitThought_GiftSocks), and the giver has "gave a pair of socks" (+2).
+//  - THE WASH GOING ROUND (round 1592). At night a diver who stands still (not walking) within Reach of a washing
+//    machine calls a spin dolphin over (one within CallReach swims to the machine and into its drum), and once one is
+//    going round in it (within DrumReach of the machine) WatchLooks looks, they have watched the wash go round, once a
+//    dive each (spinWatched): the most restful thing in the cesspit, rest +WatchRest and recreation +WatchJoy, and the
+//    dizziness of a tumble (OS_PitTumbled) passes, the room going round letting the drum do it instead. They have
+//    "watched the wash go round" (+3).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -71,6 +88,12 @@ namespace OpenSeas
         public const int SpinEvery = 3, SpinStun = 180;
         public const float SpinReach = 2.5f;
         public const string DrawerDef = "OS_PitSockDrawer";
+        public const string TumbleDef = "Fish_Pit_TumbleShark", TumbledDef = "OS_PitTumbled";
+        public const float TumbleReach = 1.5f;
+        public const int TumbleFrom = 5, TumbleTo = 9, TumbleStun = 120;
+        public const string DolphinDef = "Fish_Pit_SpinSquid";
+        public const float DrumReach = 2f, CallReach = 8f, WatchRest = 0.15f, WatchJoy = 0.2f;
+        public const int WatchLooks = 3;
 
         // The socks of the drowned launderette. Every one of them has a pair, somewhere in some machine.
         public static readonly string[] Socks =
@@ -101,11 +124,14 @@ namespace OpenSeas
             if (mem == null) return;
             Seal(map, mem);
             Press(map, mem);
+            Tumble(map);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MachineDef);
             if (def == null) return;
             List<Thing> machines = map.listerThings.ThingsOfDef(def);
             if (machines.Count == 0) return;
             Spin(map, mem, machines);
+            try { Watch(map, mem, machines); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] watching the wash go round: " + e, 81237735); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -144,6 +170,34 @@ namespace OpenSeas
             {
                 PitThoughts.Give(p, "OS_PitThought_OddSock");
                 Messages.Message(p.LabelShort + " has opened a washing machine in the drowned launderette, still going round, and inside was one sock: " + sock + ". Only the one. The colony keeps it, with the other odd socks (" + odd + "), in case the other turns up.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // THE BATHHOUSE LOST-AND-FOUND (round 1359): by the drowned bathhouse's boiler room door there is a wicker basket,
+        // LOST PROPERTY, with one sock in it, whatever came off in the pools and went down the drains. The first time a
+        // diver warms at the furnace each dive they look in it. If the colony is keeping odd socks, half the time it is
+        // the other one of one of them (a pair at last); otherwise one of Socks, like a machine's.
+        public static void LostAndFound(Pawn p, Thing at, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            string sock = log.socksOdd.Count > 0 && Rand.Chance(0.5f) ? log.socksOdd[Rand.Range(0, log.socksOdd.Count)] : Socks[Rand.Range(0, Socks.Length)];
+            bool pair = log.socksOdd.Contains(sock);
+            if (pair) { log.socksOdd.Remove(sock); log.socksPaired.Add(sock); }
+            else log.socksOdd.Add(sock);
+            MoteMaker.ThrowText(at.DrawPos, map, pair ? "*a pair!*" : "*lost property*", 3f);
+            string found = p.LabelShort + " has looked in the wicker basket by the bathhouse's boiler room door, LOST PROPERTY on a tin label, and in it, steaming a little from the furnace, was one sock: " + sock + ".";
+            if (pair)
+            {
+                PitThoughts.Give(p, "OS_PitThought_PairAtLast");
+                if (!log.sockDrawer) Drawer(p, map, log);
+                AllPairedCheck(log, p, map, null);
+                Messages.Message(found + " It came off in a pool, somewhere, years ago, and the colony found the other one in the launderette. A pair at last. (" + log.socksPaired.Count + " pairs; " + log.socksOdd.Count + " odd socks still waiting.)", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            else
+            {
+                PitThoughts.Give(p, "OS_PitThought_OddSock");
+                Messages.Message(found + " The colony keeps it, with its other odd socks (" + log.socksOdd.Count + "), in case the other one turns up in the launderette.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
             }
         }
 
@@ -298,6 +352,70 @@ namespace OpenSeas
             Messages.Message("Every machine in the drowned launderette has gone into its spin cycle at once, and the whole floor is shaking" + (divers + fish > 0 ? ": " + (divers > 0 ? divers + " diver" + (divers == 1 ? "" : "s") : "") + (divers > 0 && fish > 0 ? " and " : "") + (fish > 0 ? fish + " of the launderette's creatures" : "") + " near the machines are thrown off their feet." : "."), new LookTargets(machines[0]), MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // ---------------------------------------------------------------- the wash going round (round 1592)
+        static void Watch(Map map, PitMapMemory mem, List<Thing> machines)
+        {
+            if (!PitBiomes.NightNow()) { mem.spinWatchNear.Clear(); return; }
+            List<Pawn> dolphins = PitLido.Alive(map, DolphinDef);
+            if (dolphins.Count == 0) { mem.spinWatchNear.Clear(); return; }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.spinWatched.Contains(p.thingIDNumber)) continue;
+                Thing m = null;
+                if (p.pather == null || !p.pather.Moving)
+                    for (int i = 0; i < machines.Count; i++) if (machines[i].Position.InHorDistOf(p.Position, Reach)) { m = machines[i]; break; }
+                if (m == null) { mem.spinWatchNear.Remove(p.thingIDNumber); continue; }
+                Pawn d = null;
+                for (int i = 0; i < dolphins.Count; i++) if (dolphins[i].Position.InHorDistOf(m.Position, DrumReach)) { d = dolphins[i]; break; }
+                if (d == null)
+                {
+                    mem.spinWatchNear.Remove(p.thingIDNumber);
+                    Call(dolphins, m, map);
+                    continue;
+                }
+                int n;
+                mem.spinWatchNear.TryGetValue(p.thingIDNumber, out n);
+                mem.spinWatchNear[p.thingIDNumber] = ++n;
+                if (n < WatchLooks) { MoteMaker.ThrowText(m.DrawPos, map, n == 1 ? "*round*" : "*and round*", 2f); continue; }
+                mem.spinWatchNear.Remove(p.thingIDNumber);
+                mem.spinWatched.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += WatchRest;
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(WatchJoy, JoyKindDefOf.Meditative);
+                bool dizzy = false;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TumbledDef);
+                if (hd != null && p.health != null)
+                {
+                    Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                    if (h != null) { p.health.RemoveHediff(h); dizzy = true; }
+                }
+                PitThoughts.Give(p, "OS_PitThought_WatchedWash");
+                MoteMaker.ThrowText(m.DrawPos, map, "*round and round*", 3f);
+                Messages.Message(p.LabelShort + " has stood a while at a washing machine in the drowned launderette in the night, watching a spin dolphin go round and round in the drum behind the round glass, grey and blue, a little light inside, slosh, turn, slosh, and has thought about nothing at all, for the first time in a long time" + (dizzy ? ", and the room, which had not stopped going round since the tumble sea snake, has stopped, as if the drum were doing it for them now" : "") + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // the nearest spin dolphin not already in a drum swims over and in
+        static void Call(List<Pawn> dolphins, Thing m, Map map)
+        {
+            Pawn best = null;
+            float far = CallReach * CallReach;
+            for (int i = 0; i < dolphins.Count; i++)
+            {
+                Pawn d = dolphins[i];
+                if (d.jobs == null || d.InMentalState) continue;
+                if (d.CurJob != null && d.CurJob.def == JobDefOf.Goto && d.CurJob.targetA.Cell.InHorDistOf(m.Position, DrumReach)) return;
+                float dd = (d.Position - m.Position).LengthHorizontalSquared;
+                if (dd < far) { far = dd; best = d; }
+            }
+            if (best == null) return;
+            IntVec3 to = CellFinder.RandomClosewalkCellNear(m.Position, map, 1);
+            if (!to.IsValid || !to.InHorDistOf(m.Position, DrumReach) || !best.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            best.jobs.StartJob(job, JobCondition.InterruptForced);
+            MoteMaker.ThrowText(best.DrawPos, map, "*click click*", 2f);
+        }
+
         // ---------------------------------------------------------------- pressed (round 782)
         static void Press(Map map, PitMapMemory mem)
         {
@@ -324,6 +442,52 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos, map, burnt ? "*tssss* ow" : "*tssss*", 3f);
                 Messages.Message("An ironing lobster has walked over " + p.LabelShort + " in the drowned launderette, warm as a hot iron, and pressed them flat, and everything they have on is crisp and neat" + (mended > 0 ? " and mended where it was worn" : "") + (burnt ? ". It was a little too hot." : "."), new LookTargets(p), burnt ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- tumbled (round 1487)
+        static void Tumble(Map map)
+        {
+            List<Pawn> snakes = PitLido.Alive(map, TumbleDef);
+            if (snakes.Count == 0) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(TumbledDef);
+            if (hd == null) return;
+            foreach (Pawn snake in snakes)
+            {
+                if (!snake.InMentalState || snake.Faction == Faction.OfPlayer) continue;
+                Pawn p = null;
+                foreach (Pawn c in map.mapPawns.FreeColonistsSpawned)
+                    if (!c.Dead && !c.Downed && c.health != null && !c.health.hediffSet.HasHediff(hd) && c.Position.InHorDistOf(snake.Position, TumbleReach)) { p = c; break; }
+                if (p == null) continue;
+                IntVec3 to;
+                if (!Landing(p, map, out to)) continue;
+                try { p.Position = to; p.Notify_Teleported(true, true); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitLaunderette.Tumble: " + e, 81237220); continue; }
+                p.health.AddHediff(hd);
+                if (p.stances != null) p.stances.stunner.StunFor(TumbleStun, snake, false, false);
+                PitThoughts.Give(p, "OS_PitThought_Tumbled");
+                MoteMaker.ThrowText(snake.DrawPos, map, "*whump whump whump*", 3f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*urgh*", 3f);
+                Messages.Message("A tumble sea snake has thrown its coils round " + p.LabelShort + " in the drowned launderette and rolled over and over with them across the lino, the way a load goes round in a dryer, and let go of them " + (int)Math.Round(p.Position.DistanceTo(snake.Position)) + " cells away. They are dizzy and sick, and the room will not stop going round. It is still hunting.", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // where a tumbled diver comes to a stop: a standing cell TumbleFrom to TumbleTo cells off, empty, that they can
+        // walk back from
+        static bool Landing(Pawn p, Map map, out IntVec3 to)
+        {
+            IntVec3 from = p.Position;
+            for (int i = 0; i < 12; i++)
+            {
+                float a = Rand.Range(0f, 360f) * (float)Math.PI / 180f, d = Rand.Range((float)TumbleFrom, (float)TumbleTo);
+                IntVec3 aim = new IntVec3(from.x + (int)Math.Round(Math.Cos(a) * d), 0, from.z + (int)Math.Round(Math.Sin(a) * d)).ClampInsideMap(map);
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(aim, map, 1, x => x != from && x.Standable(map) && !x.Fogged(map) && x.GetFirstPawn(map) == null && map.reachability.CanReach(from, x, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors)), out c)) continue;
+                if (c.InHorDistOf(from, TumbleFrom - 1)) continue;
+                to = c;
+                return true;
+            }
+            to = IntVec3.Invalid;
+            return false;
         }
 
         // ---------------------------------------------------------------- the dryer bear (round 781; a seal until redesign 1)
@@ -391,12 +555,16 @@ namespace OpenSeas
         public const int ColdFrom = 6, ColdTo = 9, PairsPerStep = 4;
         public const float Freezing = 0f;
         public const int GiftDays = 4, GiftFrom = 7, GiftTo = 10;
-        int lastGift = -1;
+        public const int ComfortDays = 1;
+        public const float ComfortOdds = 0.1f;
+        int lastGift = -1, lastComfort = -1;
+        static HashSet<MentalStateDef> minor;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastGift, "osSockGiftDay", -1);
+            Scribe_Values.Look(ref lastComfort, "osSockComfortDay", -1);
         }
 
         public override void TickRare()
@@ -409,6 +577,7 @@ namespace OpenSeas
                 if (log == null || log.socksPaired.Count == 0) return;
                 int hour = GenLocalDate.HourOfDay(Map);
                 Gift(log, hour);
+                Comfort(log);
                 if (hour < ColdFrom || hour > ColdTo || Map.mapTemperature.OutdoorTemp >= Freezing) return;
                 Room room = this.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors) return;
@@ -441,6 +610,44 @@ namespace OpenSeas
             string pair = log.socksPaired[Rand.Range(0, log.socksPaired.Count)];
             MoteMaker.ThrowText(DrawPos, Map, "*a pair for you*", 3f);
             Messages.Message(giver.LabelShort + " has taken a pair of socks out of the sock drawer (" + pair + ", and its other one, found dives apart in the drowned launderette) and given them to " + to.LabelShort + ".", new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a pair when you're low (round 1488)
+        void Comfort(PitLog log)
+        {
+            int day = GenDate.DaysPassed;
+            if (lastComfort >= 0 && day - lastComfort < ComfortDays) return;
+            Pawn low = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (!p.Dead && p.MentalState != null && Minor(p.MentalState.def)) { low = p; break; }
+            if (low == null || !Rand.Chance(ComfortOdds)) return;
+            var givers = new List<Pawn>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p != low && p.Awake() && !p.Downed && !p.InMentalState) givers.Add(p);
+            if (givers.Count == 0) return;
+            Pawn giver = givers.RandomElement();
+            string state = low.MentalState.def.label;
+            try { low.MentalState.RecoverFromState(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sock drawer's comfort: " + e, 81237221); return; }
+            lastComfort = day;
+            PitThoughts.Give(low, "OS_PitThought_SocksWhenLow");
+            ThoughtDef gd = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_PitThought_GiftSocks");
+            if (gd != null && low.needs != null && low.needs.mood != null) low.needs.mood.thoughts.memories.TryGainMemory(gd, giver);
+            PitThoughts.Give(giver, "OS_PitThought_GaveSocks");
+            string pair = log.socksPaired[Rand.Range(0, log.socksPaired.Count)];
+            MoteMaker.ThrowText(low.DrawPos, Map, "*socks*", 3f);
+            Messages.Message(giver.LabelShort + " has seen how low " + low.LabelShort + " is" + (string.IsNullOrEmpty(state) ? "" : " (" + state + ")") + ", and gone to the sock drawer and taken out a pair (" + pair + ", and its other one) and put them in " + low.LabelShort + "'s hands without a word. " + low.LabelShort + " sat down and put them on, and it has passed.", new LookTargets(low), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static bool Minor(MentalStateDef def)
+        {
+            if (minor == null)
+            {
+                minor = new HashSet<MentalStateDef>();
+                foreach (MentalBreakDef b in DefDatabase<MentalBreakDef>.AllDefs)
+                    if (b.intensity == MentalBreakIntensity.Minor && b.mentalState != null) minor.Add(b.mentalState);
+            }
+            return def != null && minor.Contains(def);
         }
 
         public override string GetInspectString()

@@ -18,4 +18,4 @@ for f in "$REF"/nc/ref/net10.0/*.dll; do R="$R -r:$f"; done
 for a in Assembly-CSharp UnityStubs Waylith; do [ -f "$REF/rw/ref/net10.0/$a.dll" ] && R="$R -r:$REF/rw/ref/net10.0/$a.dll"; done
 cd "$(dirname "$0")"
 mcs -nostdlib -noconfig -langversion:5 -target:library -nowarn:1701,1702,0618,0414,0169,0649,0219,0108,0114,0162,0168,0067,0472 \
-    -out:"$REF/OpenSeas-check.dll" $R -r:"$REF/h/lib/net8.0/0Harmony.dll" *.cs 2>&1 | grep -v "warning CS"
+    -out:"${OUT:-$REF/OpenSeas-check.dll}" $R -r:"$REF/h/lib/net8.0/0Harmony.dll" *.cs 2>&1 | grep -v "warning CS"

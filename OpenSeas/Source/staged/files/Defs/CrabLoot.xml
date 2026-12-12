@@ -113,7 +113,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>OS_CrabCastanets</defName>
     <label>Beachcomber's castanets</label>
-    <description>Two halves of a scallop the size of dinner plates, on a tarred cord: the Beachcomber kept time with them. Clicked in his rhythm on a shore by the sea, they call him up out of the water to dance with whoever called. If he is dead, or not speaking to you, his crablings come without him. Worn at the belt.</description>
+    <description>Two halves of a scallop the size of dinner plates, on a tarred cord. The Beachcomber kept time with them when he danced on the shore, and something in the water still listens for the rhythm.</description>
     <techLevel>Neolithic</techLevel>
     <graphicData>
       <texPath>OpenSeas/Crab/Castanets</texPath>
@@ -162,9 +162,7 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>OS_CrabPincer</defName>
     <label>Beachcomber's pincer</label>
-    <description>The Beachcomber's cutting claw, the slim left one, bound to a haft with its hinge still working. It closes on a pull of the cord, as fast as it ever did, and what it closes on comes apart. Quick for its size, and it goes through armour the way it went through anchor cable.
-
-Whoever holds it can also clamp someone and hurl them several tiles, snap it shut hard enough to fire a jet of water (or air) thirteen tiles down a line, knocking back everyone in it, or sweep it round to cut everyone close by.</description>
+    <description>The Beachcomber's cutting claw, the slim left one, bound to a haft with its hinge still working. It closes on a pull of the cord as fast as it ever did, and it once went through anchor cable.</description>
     <techLevel>Neolithic</techLevel>
     <graphicData>
       <texPath>OpenSeas/Crab/Pincer</texPath>
@@ -274,7 +272,7 @@ Whoever holds it can also clamp someone and hurl them several tiles, snap it shu
   <ThingDef ParentName="ResourceBase">
     <defName>OS_CrabStatolith</defName>
     <label>Beachcomber's statolith</label>
-    <description>The stone of balance from behind the Beachcomber's eyes, still in its sac, trailing nerves. It is how something that size walked sideways across a heaving seabed without ever once falling over. Set against the bone behind the ear it finds its own way in, and whoever carries it always knows exactly which way is down.</description>
+    <description>The stone of balance from behind the Beachcomber's eyes, still in its sac, trailing nerves. It is how something that size walked sideways across a heaving seabed without ever once falling over.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Crab/Statolith</texPath>

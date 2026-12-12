@@ -66,6 +66,7 @@ namespace OpenSeas
                 int depth = CesspitLayers.DepthOf(___map);
                 if (depth < 1) return;
                 __result.glow = Glow(depth);
+                if (PitStars.Blazing(___map)) { __result.glow = 1f; __result.colors.sky = new Color(1f, 0.95f, 0.8f); return; }      // the floor blazes (PitStars.cs, round 1383)
                 Color deep = new Color(0.22f, 0.42f, 0.55f);
                 float k = Mathf.Clamp01(0.25f + 0.08f * depth);
                 __result.colors.sky = Color.Lerp(__result.colors.sky, deep, k);

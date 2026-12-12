@@ -12,6 +12,7 @@
 //    A diver who walks into it is looked into: held still a few seconds, and then, once a diver, one of four things:
 //    they understand something (a good deal of experience in a skill they care about, or any), they come out marked
 //    (PitHardened), it weeps for them (three sea pearls in their hands), or it is kind (+8, "the eye looked into me").
+// A lid crab killed on it makes it weep tearfish (Weeps, round 1288).
 // After it, the Pit Log lists the open eye with the strata. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -56,6 +57,44 @@ namespace OpenSeas
                 + "It is an eye. The floor is the eye: wet and warm and ringed brown and gold, with lashes standing out of it as tall as a diver, and in the middle a darkness that goes down further than the cesspit does. It is open, and it is looking at the divers. Now and then it blinks.\n\n"
                 + "Its tears are pearls, and some are lying in the middle of it. Nobody will come here again.",
                 LetterDefOf.NeutralEvent);
+        }
+
+        // IT WEEPS (round 1288): a lid crab killed on the open eye (from FishPawn.Kill) makes the eye weep where it lay:
+        // five to eight tearfish well up out of the floor round the body in a flood, among puddles of tears, while there
+        // are fewer than 24 on the layer. ErrorOnce 81224504.
+        public const string LidCrab = "Fish_Pit_LidCrab", Tearfish = "Fish_Pit_Tearfish";
+        public const int FloodCap = 24;
+
+        public static void Weeps(FishPawn dead)
+        {
+            if (dead == null || !dead.Spawned || dead.Fish == null || dead.Fish.defName != LidCrab) return;
+            Map map = dead.Map;
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.layer != map || d.biome != Key) return;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            int have = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == Tearfish) have++;
+            }
+            if (have >= FloodCap) return;
+            int n = Math.Min(Rand.RangeInclusive(5, 8), FloodCap - have), came = 0;
+            Map m = map;
+            Pawn first = null;
+            for (int i = 0; i < n; i++)
+            {
+                Pawn t = PitTricks.Make(Tearfish);
+                IntVec3 c;
+                if (t == null || !CellFinder.TryFindRandomCellNear(dead.Position, m, 4, delegate(IntVec3 x) { return x.Standable(m) && x.GetFirstPawn(m) == null; }, out c)) continue;
+                GenSpawn.Spawn(t, c, m, Rot4.Random);
+                FilthMaker.TryMakeFilth(c, m, ThingDefOf.Filth_Slime, 1);
+                came++;
+                if (first == null) first = t;
+            }
+            if (came == 0) return;
+            Messages.Message("The lid crab is dead, and where it lay the eye is weeping: " + came + " tearfish have welled up out of the floor in a flood of tears.",
+                new LookTargets(first), MessageTypeDefOf.NeutralEvent, false);
         }
 
         public static void Tick(Map map)

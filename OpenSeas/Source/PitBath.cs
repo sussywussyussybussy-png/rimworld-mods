@@ -55,6 +55,9 @@
 //    spring, the old way of paying: the pipes knock their thanks, the spring runs hot for a day (PitLog.springHotUntil,
 //    as if the furnace below had been stoked), and its next burp is generous (springTipped: more coins, a token back
 //    for certain, salts for certain, and a much better chance of a ring).
+//  - THE LOOFAH STAR'S SCRUB (round 1585, Loofahs). By day a loofah star comes over to a diver who keeps still and,
+//    after a few looks, scrubs them all over, once a dive each: +3, it counts as a bath, and it scrubs off a verruca
+//    from the drowned lido's tiles, which no doctor can touch.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -86,7 +89,41 @@ namespace OpenSeas
         }
 
         // for PitHunt.Watch: nothing hunts while she is here
-        public static bool Order(Map map) { return Matron(map) != null; }
+        public static bool Order(Map map) { return Matron(map) != null || Favoured(map); }
+
+        // THE MATRON'S FAVOUR (round 1360): a diver who comes up to the bath matron (within 3) with a bathhouse token in
+        // their pocket tips her one, once a dive, the old way. She takes it in her whiskers and harrumphs, and for a day her
+        // order holds in the bathhouse even when she is not in it: nothing hunts there (PitMapMemory.favourUntil). The
+        // diver is "in the matron's favour" (+3).
+        public const int FavourTicks = 60000;
+
+        public static bool Favoured(Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (map == null || cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && Find.TickManager.TicksGame < mem.favourUntil;
+        }
+
+        static void Tip(Map map, FishPawn matron, PitMapMemory mem)
+        {
+            if (Find.TickManager.TicksGame < mem.favourUntil) return;
+            ThingDef token = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef);
+            if (token == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.inventory == null || !p.Position.InHorDistOf(matron.Position, 3f)) continue;
+                Thing t = null;
+                foreach (Thing x in p.inventory.innerContainer) if (x.def == token) { t = x; break; }
+                if (t == null) continue;
+                t.SplitOff(1).Destroy(DestroyMode.Vanish);
+                mem.favourUntil = Find.TickManager.TicksGame + FavourTicks;
+                MoteMaker.ThrowText(matron.DrawPos, map, "*harrumph*", 3.5f);
+                PitThoughts.Give(p, "OS_PitThought_MatronFavour");
+                Messages.Message(p.LabelShort + " has tipped the bath matron a gold token, the old way, and she has taken it in her whiskers, and looked at it, and at them, and harrumphed. For a day the bathhouse keeps her order even when she is not in it: nothing will hunt here.", new LookTargets(matron), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
 
         public static void Tick(Map map)
         {
@@ -95,13 +132,23 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             FishPawn matron = Matron(map);
-            if (matron != null) Behave(map, matron, mem);
+            if (matron != null)
+            {
+                try { Tip(map, matron, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] tipping the matron: " + e, 81224559); }
+            }
+            if (matron != null || Find.TickManager.TicksGame < mem.favourUntil) Behave(map, matron, mem);
+            try { Pedlar(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the token pedlar: " + e, 81237064); }
             try { Furnace(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse furnace: " + e, 81224038); }
+            try { Loofahs(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the loofah stars: " + e, 81237700); }
             ThingDef poolDef = DefDatabase<ThingDef>.GetNamedSilentFail(Pool);
             if (poolDef == null) return;
             List<Thing> pools = map.listerThings.ThingsOfDef(poolDef);
             bool night = PitBiomes.NightNow();
+            Thing priv = PrivatePool(pools);
             IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int j = 0; j < ours.Count; j++)
             {
@@ -114,6 +161,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel flatworm: " + e, 81224035); }
                     continue;
                 }
+                try { Bobbing(p, pool, map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a bottle down the spring: " + e, 81237086); }
                 if (night)
                 {
                     try { Plug(p, pool, map, mem); }
@@ -127,8 +176,19 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                bool privately = false;
+                if (pool == priv)
+                {
+                    bool open = false;
+                    try { open = Private(p, pool, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the private pool: " + e, 81224557); }
+                    if (!open) continue;       // roped off
+                    privately = true;
+                    Soak(p);                   // the private pool's water is the best in the house
+                }
                 Soak(p);
                 soaked[p.thingIDNumber] = Find.TickManager.TicksGame;
+                Bathed(p);
                 try { Fetch(p, map); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the towel flatworm: " + e, 81224035); }
                 if (matron != null && matron.Position.InHorDistOf(p.Position, 8f) && GenSight.LineOfSight(matron.Position, p.Position, map))
@@ -137,13 +197,171 @@ namespace OpenSeas
                     PitLog log = PitLog.Get;
                     if (log != null && !log.scrubbed.Contains(p.thingIDNumber)) log.scrubbed.Add(p.thingIDNumber);     // she remembers them (round 648)
                 }
-                else PitThoughts.Give(p, "OS_PitThought_HotBath");
+                else PitThoughts.Give(p, privately ? "OS_PitThought_PrivatePool" : "OS_PitThought_HotBath");
                 if (!mem.toldBath)
                 {
                     mem.toldBath = true;
                     Messages.Message(p.LabelShort + " has found the water in the bathhouse's pool hot, really hot, steaming even at this depth, and is soaking in it. Wounds close faster in it, and it is the best they have felt in a long time.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
+        }
+
+        // THE PRIVATE POOL (round 1358): one pool in the bathhouse (the first, when there are two or more) is roped off
+        // with a red velvet rope, and beside it a little brass slot, the old price on an enamel plate: PrivateFee tokens. A
+        // diver with that many bathhouse tokens in their pockets who comes to it by day pays them in, one by one, clink, and
+        // the rope comes down for the rest of the dive (PitMapMemory.privateOpen). Its water heals twice as fast as the
+        // others and soaking in it is "the private pool" (+6) instead of the plain hot bath. Until it is paid, nobody soaks.
+        public const int PrivateFee = 5;
+
+        // THE TOKEN PEDLAR (round 1379). Once a dive, now and then, a diver carrying the bathhouse's gold tokens is
+        // stopped by a pedlar from further down: an old hermit crab with a whole shop on its back instead of a shell,
+        // drawers and hooks and a striped awning, that takes nothing but bathhouse tokens. Bath salts (two tokens),
+        // a cake of the matron's own soap (three), or a rummage in the bottom drawer for something somebody lost (four).
+        // One purchase each time it comes; it is gone once the diver has chosen.
+        public const float PedlarChance = 0.03f;
+
+        static int Tokens(Pawn p, ThingDef token)
+        {
+            int have = 0;
+            if (token != null && p.inventory != null)
+                foreach (Thing t in p.inventory.innerContainer) if (t.def == token) have += t.stackCount;
+            return have;
+        }
+
+        static void Pay(Pawn p, ThingDef token, int owed)
+        {
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = inv.Count - 1; i >= 0 && owed > 0; i--)
+            {
+                if (inv[i].def != token) continue;
+                int n = Math.Min(owed, inv[i].stackCount);
+                inv[i].SplitOff(n).Destroy(DestroyMode.Vanish);
+                owed -= n;
+            }
+        }
+
+        static void Pedlar(Map map, PitMapMemory mem)
+        {
+            if (mem.pedlarCame || !Rand.Chance(PedlarChance)) return;
+            ThingDef token = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef);
+            if (token == null) return;
+            Pawn diver = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                if (!p.Downed && !p.InMentalState && Tokens(p, token) >= 2) { diver = p; break; }
+            if (diver == null) return;
+            mem.pedlarCame = true;
+            int have = Tokens(diver, token);
+            MoteMaker.ThrowText(diver.DrawPos, map, "*a little bell rings*", 3.5f);
+            DiaNode root = new DiaNode("Something has come clicking up the bathhouse steps behind " + diver.LabelShort + ": an old hermit crab the size of a wheelbarrow, that has given up shells and wears a shop instead, a tall cabinet of little drawers with a striped awning gone grey, hooks all round it hung with sponges and brushes and loofahs, and a small brass bell on top.\n\nIt has heard the tokens. It will take nothing else: not silver, not fish, not a smile. " + diver.LabelShort + " has " + have + ".");
+            AddWare(root, diver, token, have, 2, "Bath salts, a paper twist of them (2 tokens)", SaltsDef, 3, "It opens a drawer low down, all its legs busy, and hands up a paper twist of bath salts, warm and smelling of the hot pools.");
+            AddWare(root, diver, token, have, 3, "A cake of the matron's own soap (3 tokens)", SoapDef, 1, "It looks both ways before it opens the drawer, and passes it over quickly: a pale cake of the matron's own soap, stamped with her initial. Nobody is to know where it came from.");
+            AddWare(root, diver, token, have, 4, "A rummage in the bottom drawer (4 tokens)", null, 1, "The bottom drawer is the size of the crab, and full of things the bathhouse's drains brought up over the years. It feels about in it with one long claw for a while, and brings out ");
+            DiaOption no = new DiaOption("Nothing today");
+            no.link = new DiaNode("It waits a little, in case, then rings its bell once, offended, and goes clicking back down the steps into the dark.");
+            no.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(no);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The token pedlar"));
+        }
+
+        static void AddWare(DiaNode root, Pawn diver, ThingDef token, int have, int price, string label, string def, int count, string after)
+        {
+            DiaOption o = new DiaOption(label);
+            if (have < price) { o.Disable("not enough tokens"); root.options.Add(o); return; }
+            Thing made = null;
+            if (def != null)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(def);
+                if (d == null) return;
+                made = ThingMaker.MakeThing(d);
+                made.stackCount = Math.Min(count, d.stackLimit);
+            }
+            else made = PitLost.Gift();
+            if (made == null) return;
+            o.action = delegate
+            {
+                try
+                {
+                    if (!diver.Spawned) return;
+                    Pay(diver, token, price);
+                    if (diver.inventory == null || !diver.inventory.innerContainer.TryAdd(made)) GenPlace.TryPlaceThing(made, diver.Position, diver.Map, ThingPlaceMode.Near);
+                    MoteMaker.ThrowText(diver.DrawPos, diver.Map, "*clink*", 3f);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] buying from the token pedlar: " + e, 81237065); }
+            };
+            o.link = new DiaNode(def == null ? after + made.LabelNoCount + ", a little damp, which it seems to think is a bargain." : after);
+            o.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(o);
+        }
+
+        static Thing PrivatePool(List<Thing> pools)
+        {
+            if (pools.Count < 2) return null;
+            Thing first = pools[0];
+            for (int i = 1; i < pools.Count; i++) if (pools[i].thingIDNumber < first.thingIDNumber) first = pools[i];
+            return first;
+        }
+
+        static bool Private(Pawn p, Thing pool, Map map, PitMapMemory mem)
+        {
+            if (mem.privateOpen) return true;
+            ThingDef token = DefDatabase<ThingDef>.GetNamedSilentFail(TokenDef);
+            int have = 0;
+            if (token != null && p.inventory != null)
+                foreach (Thing t in p.inventory.innerContainer) if (t.def == token) have += t.stackCount;
+            if (token == null || have < PrivateFee)
+            {
+                if (!mem.toldPrivate)
+                {
+                    mem.toldPrivate = true;
+                    Messages.Message("One pool in the drowned bathhouse is roped off, a red velvet rope gone black with the wet, and beside it there is a little brass slot and an enamel plate: PRIVATE POOL, " + PrivateFee + " TOKENS. " + p.LabelShort + " has " + (have == 0 ? "none" : have.ToString()) + ". The bathhouse's gold tokens come up out of the drains.", new LookTargets(pool), MessageTypeDefOf.NeutralEvent, false);
+                }
+                return false;
+            }
+            int owed = PrivateFee;
+            ThingOwner<Thing> inv = p.inventory.innerContainer;
+            for (int i = inv.Count - 1; i >= 0 && owed > 0; i--)
+            {
+                if (inv[i].def != token) continue;
+                int n = Math.Min(owed, inv[i].stackCount);
+                inv[i].SplitOff(n).Destroy(DestroyMode.Vanish);
+                owed -= n;
+            }
+            mem.privateOpen = true;
+            MoteMaker.ThrowText(pool.DrawPos, map, "*clink clink clink clink clink*", 3.5f);
+            FleckMaker.WaterSplash(pool.DrawPos, map, 2f, 4f);
+            Messages.Message(p.LabelShort + " has paid " + PrivateFee + " gold tokens into the little brass slot by the roped-off pool, one by one, clink, and the velvet rope has dropped by itself into the water. The private pool: deeper, hotter, the tiles gold and green, and the water in it the best in the house.", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        // A BOTTLE DOWN THE SPRING (round 1407). At home, a bottle of drink set down beside the hot spring can be poured
+        // down its crack (Building_PitHotSpring's gizmo; PitLog.springBottles keeps what went down, up to MaxBottles).
+        // On the next bathhouse dive, the first diver to reach a pool sees them come bobbing up out of the pipes, still
+        // cold, and they lie at the pool's edge for whoever wants them (once a dive, mem.bottleBobbed).
+        public const int MaxBottles = 6;
+
+        public static bool IsBottle(Thing t)
+        {
+            return t != null && t.def.ingestible != null && t.def.IsDrug && ((t.def.ingestible.foodType & FoodTypeFlags.Liquor) != 0 || t.def.defName == "Beer");
+        }
+
+        static void Bobbing(Pawn p, Thing pool, Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (mem.bottleBobbed || log == null || log.springBottles.Count == 0) return;
+            mem.bottleBobbed = true;
+            var names = new List<string>();
+            foreach (string n in log.springBottles)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(n);
+                if (def == null) continue;
+                Thing t = ThingMaker.MakeThing(def);
+                GenPlace.TryPlaceThing(t, pool.Position, map, ThingPlaceMode.Near);
+                names.Add(t.LabelNoCount);
+            }
+            log.springBottles.Clear();
+            if (names.Count == 0) return;
+            MoteMaker.ThrowText(pool.DrawPos, map, "*bloop*", 3f);
+            Messages.Message("Something has come bobbing up out of the pipes into the pool beside " + p.LabelShort + ", neck first: " + GenText.ToCommaList(names, true) + ", poured down the hot spring at home and come all this way, and still cold. Somebody up there was thinking of the next diver.", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
         }
 
         public const string SaltsDef = "OS_PitBathSalts";
@@ -174,6 +392,16 @@ namespace OpenSeas
             return 0f;
         }
 
+        public const string SoapDef = "OS_PitMatronSoap";
+
+        // a hot bath had, anywhere (round 1328: the matron keeps count)
+        public static void Bathed(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null || !p.IsColonist) return;
+            log.bathedLast[p.thingIDNumber] = Find.TickManager.TicksGame;
+        }
+
         public const string TowelDef = "Fish_Pit_TowelRay";
         static readonly Dictionary<int, int> soaked = new Dictionary<int, int>();       // diver -> tick last soaked (not saved)
 
@@ -190,6 +418,42 @@ namespace OpenSeas
                 if (dist <= bd) { bd = dist; best = f; }
             }
             return best;
+        }
+
+        // A TOWEL RAY BROUGHT HOME (round 1325): a tame towel ray at the sushi bar (alive, the colony's own, within the
+        // bar's reach) or one in a tank by it. Every diner gets a warm towel before the meal: "a warm towel" over them,
+        // +2 for a few hours, and +0.15 star in the review. The live one goes over to the diner first.
+        public const string TowelBarThought = "OS_PitThought_TowelAtTheBar";
+        public static float TowelAtBar(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || !bar.Spawned || diner == null) return 0f;
+            Map map = bar.Map;
+            FishPawn ray = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.InMentalState || f.Fish == null || f.Fish.defName != TowelDef) continue;
+                if (f.Faction != Faction.OfPlayer || !f.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                ray = f; break;
+            }
+            bool inTank = false;
+            if (ray == null)
+            {
+                List<ThingDef> kinds = BarProgress.TankFish(bar);
+                for (int i = 0; i < kinds.Count; i++) if (kinds[i] != null && kinds[i].defName == TowelDef) { inTank = true; break; }
+            }
+            if (ray == null && !inTank) return 0f;
+            if (ray != null && (ray.CurJob == null || ray.CurJob.def != JobDefOf.Goto) && diner.Spawned && diner.Map == map && !ray.Position.InHorDistOf(diner.Position, 2f))
+            {
+                IntVec3 to;
+                if (CellFinder.TryFindRandomReachableNearbyCell(diner.Position, map, 1.9f, TraverseParms.For(ray), c => c.Standable(map), null, out to))
+                    ray.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobTag.Misc);
+            }
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, diner.Map, "a warm towel", new UnityEngine.Color(0.95f, 0.92f, 0.85f));
+            PitThoughts.Give(diner, TowelBarThought);
+            why += ray != null ? ", and the towel ray brought a warm towel first" : ", with a warm towel from the ray in the tank";
+            return 0.15f;
         }
 
         // a soaking diver: a towel flatworm comes over and waits
@@ -254,6 +518,12 @@ namespace OpenSeas
                 Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
                 if (cold != null) { cold.Severity -= 0.05f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
                 PitThoughts.Give(p, "OS_PitThought_Furnace");
+                if (!mem.basketLooked)
+                {
+                    mem.basketLooked = true;
+                    try { PitLaunderette.LostAndFound(p, fur, map); }      // the lost-and-found basket by the boiler room door (round 1359)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the bathhouse lost-and-found: " + e, 81224558); }
+                }
             }
             if (mem.baked >= Bakes) return;
             foreach (IntVec3 c in GenRadial.RadialCellsAround(fur.Position, 2f, true))
@@ -325,6 +595,71 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has pulled a plug sea squirt out of a cold pool's plughole, and the pool has drained, gurgling, into somewhere far below. On the tiles at the bottom: " + string.Join(", ", found.ToArray()) + ".", new LookTargets(pool), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE LOOFAH STAR'S SCRUB (round 1585, Loofahs). By day a loofah star (Fish_Pit_LoofahCrab) comes over to a diver
+        // who has stood still in one place a look (within LoofahCall) and settles at their feet, and once they have kept
+        // still StillLooks looks with one within LoofahReach, it scrubs them all over, once a dive each (mem.loofahed):
+        // "scrubbed by a loofah star" (OS_PitThought_LoofahScrubbed, +3), and it counts as a bath for the matron's count.
+        // It has no patience with a verruca: one picked up off the drowned lido's tiles (OS_PitVerruca, which no doctor
+        // can touch) is scrubbed clean away, the second cure after the chlorine goby's.
+        public const string LoofahDef = "Fish_Pit_LoofahCrab", VerrucaDef = "OS_PitVerruca";
+        public const float LoofahCall = 10f, LoofahReach = 1.9f;
+        public const int StillLooks = 3;
+        static readonly Dictionary<int, IntVec3> stillAt = new Dictionary<int, IntVec3>();     // diver -> where they stood last look (not saved)
+        static readonly Dictionary<int, int> stillFor = new Dictionary<int, int>();            // diver -> looks stood there
+
+        static void Loofahs(Map map, PitMapMemory mem)
+        {
+            if (PitBiomes.NightNow()) return;
+            List<Pawn> stars = PitLido.Alive(map, LoofahDef);
+            if (stars.Count == 0) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                int id = p.thingIDNumber;
+                if (p.Downed || mem.loofahed.Contains(id)) continue;
+                IntVec3 was;
+                int looks = stillAt.TryGetValue(id, out was) && was == p.Position && stillFor.ContainsKey(id) ? stillFor[id] + 1 : 0;
+                stillAt[id] = p.Position;
+                stillFor[id] = looks;
+                if (looks == 0) continue;
+                Pawn star = null, near = null;
+                float bd = LoofahCall * LoofahCall;
+                for (int i = 0; i < stars.Count; i++)
+                {
+                    Pawn f = stars[i];
+                    if (f.InMentalState) continue;
+                    float dd = (f.Position - p.Position).LengthHorizontalSquared;
+                    if (dd <= LoofahReach * LoofahReach) { star = f; break; }
+                    if (dd <= bd) { bd = dd; near = f; }
+                }
+                if (star == null)
+                {
+                    // it comes gliding over to settle at their feet
+                    if (near == null || (near.CurJob != null && near.CurJob.def == JobDefOf.Goto)) continue;
+                    IntVec3 to;
+                    if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 1.5f, TraverseParms.For(near), c => c.Standable(map) && c != p.Position, null, out to)) continue;
+                    Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                    job.locomotionUrgency = LocomotionUrgency.Walk;
+                    near.jobs.StartJob(job, JobCondition.InterruptForced);
+                    continue;
+                }
+                if (looks < StillLooks) { MoteMaker.ThrowText(star.DrawPos, map, "*scrub*", 2.5f); continue; }
+                mem.loofahed.Add(id);
+                bool verruca = false;
+                HediffDef vd = DefDatabase<HediffDef>.GetNamedSilentFail(VerrucaDef);
+                if (vd != null && p.health != null)
+                {
+                    Hediff h;
+                    while ((h = p.health.hediffSet.GetFirstHediffOfDef(vd)) != null) { p.health.RemoveHediff(h); verruca = true; }
+                }
+                Bathed(p);
+                PitThoughts.Give(p, "OS_PitThought_LoofahScrubbed");
+                MoteMaker.ThrowText(p.DrawPos, map, "*scrub, scrub, scrub*", 3.5f);
+                Messages.Message(p.LabelShort + " has stood still long enough on the drowned bathhouse's tiles for a loofah star to glide over and start on them: behind the ears, the backs of the knees, between the toes, slowly and very thoroughly, the way somebody's grandmother used to." + (verruca ? " It found the verruca from the lido's tiles, and stayed on it, and went at it, and when it had finished the verruca was gone." : " They come up pink and new."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // anything hunting gives it up while she is here
         static void Behave(Map map, FishPawn matron, PitMapMemory mem)
         {
@@ -338,7 +673,7 @@ namespace OpenSeas
                 f.mindState.mentalStateHandler.CurState.RecoverFromState();
                 n++;
             }
-            if (n > 0 && !mem.toldMatron)
+            if (n > 0 && matron != null && !mem.toldMatron)
             {
                 mem.toldMatron = true;
                 Messages.Message("The bath matron has heaved herself into the bathhouse, and looked round, slowly, with her whiskers forward, and everything that was hunting has stopped, and gone quiet, and is behaving. Nothing hunts in her bathhouse while she is in it.", new LookTargets(matron), MessageTypeDefOf.PositiveEvent, false);
@@ -379,7 +714,21 @@ namespace OpenSeas
             if (usedBy.needs.joy != null) usedBy.needs.joy.GainJoy(0.4f, JoyKindDefOf.Meditative);
             if (usedBy.needs.rest != null) usedBy.needs.rest.CurLevel = Math.Min(1f, usedBy.needs.rest.CurLevel + 0.1f);
             PitThoughts.Give(usedBy, "OS_PitThought_SaltBath");
+            PitBath.Bathed(usedBy);
             MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "a long soak", 3f);
+        }
+    }
+
+    // the matron's bar of soap: a wash with it (round 1328)
+    public class CompUseEffect_PitMatronSoap : CompUseEffect
+    {
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            if (usedBy == null) return;
+            PitThoughts.Give(usedBy, "OS_PitThought_MatronSoap");
+            PitBath.Bathed(usedBy);
+            if (usedBy.Spawned) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.Map, "scrub scrub", 3f);
         }
     }
 
@@ -394,6 +743,39 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref lastBurp, "osLastBurp", -1);
             Scribe_Values.Look(ref lastMatron, "osLastMatron", -1);
+            Scribe_Values.Look(ref lastEel, "osLastSteamEel", -1);
+            Scribe_Values.Look(ref lastSoap, "osLastMatronSoap", -1);
+        }
+
+        // THE STEAM EEL (round 1314): once a night or so, late, a steam eel from the drowned bathhouse comes up the pipe
+        // and puts its head out of the spring, all white breath and pale eyes, looks round the beach, hisses, and goes
+        // back down. Anybody in the spring, and anybody awake within ten steps who sees it, is glad of the visit (+3).
+        int lastEel = -1;
+        public const float EelChance = 1f / 40f;
+
+        void SteamEel()
+        {
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h >= 4 && h < 21) return;
+            int night = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map) - (h < 4 ? 1 : 0);
+            if (night == lastEel || !Rand.Chance(EelChance)) return;
+            lastEel = night;
+            for (int k = 0; k < 4; k++) FleckMaker.ThrowSmoke(DrawPos + new UnityEngine.Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.6f, 0.6f)), Map, 1.4f);
+            FleckMaker.WaterSplash(DrawPos, Map, 1.5f, 2f);
+            MoteMaker.ThrowText(DrawPos, Map, "*hsssss*", new UnityEngine.Color(0.85f, 0.9f, 0.95f), 3f);
+            int saw = 0;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Dead || !p.Awake() || !p.Position.InHorDistOf(Position, 10f) || !GenSight.LineOfSight(p.Position, Position, Map)) continue;
+                PitThoughts.Give(p, "OS_PitThought_SteamEel");
+                saw++;
+            }
+            PitLog log = PitLog.Get;
+            if (saw > 0 && log != null && !log.steamEel)
+            {
+                log.steamEel = true;
+                Messages.Message("A long pale head has come up out of the hot spring in a cloud of its own steam: a steam eel, all the way up the pipe from the drowned bathhouse. It looked round the beach with its pale eyes, hissed at the night, and went back down. It will come up again, some nights.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         // somebody, somewhere below, has stoked the bathhouse furnace
@@ -409,6 +791,50 @@ namespace OpenSeas
                 if (mem != null && now < mem.hotUntil) return true;
             }
             return false;
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer) yield break;
+            Thing bottle = Bottle();
+            PitLog log = PitLog.Get;
+            var pour = new Command_Action();
+            pour.defaultLabel = "Pour a bottle down";
+            pour.defaultDesc = "Pour a bottle of drink set down beside the spring down the crack, into the drowned bathhouse's pipes, for the next diver to find.";
+            pour.icon = ContentFinder<UnityEngine.Texture2D>.Get("OpenSeas/Cesspit/PitHotSpring", false) ?? BaseContent.BadTex;
+            pour.action = delegate { Pour(); };
+            if (bottle == null) pour.Disable("No bottle of drink beside the spring.");
+            else if (log == null || log.springBottles.Count >= PitBath.MaxBottles) pour.Disable("The pipes are full of bottles already.");
+            yield return pour;
+        }
+
+        Thing Bottle()
+        {
+            if (!Spawned) return null;
+            foreach (IntVec3 c in this.OccupiedRect().ExpandedBy(1))
+            {
+                if (!c.InBounds(Map)) continue;
+                List<Thing> here = c.GetThingList(Map);
+                for (int i = 0; i < here.Count; i++) if (PitBath.IsBottle(here[i]) && !here[i].IsForbidden(Faction.OfPlayer)) return here[i];
+            }
+            return null;
+        }
+
+        void Pour()
+        {
+            try
+            {
+                Thing bottle = Bottle();
+                PitLog log = PitLog.Get;
+                if (bottle == null || log == null) return;
+                log.springBottles.Add(bottle.def.defName);
+                string what = bottle.LabelNoCount;
+                if (bottle.stackCount > 1) bottle.SplitOff(1).Destroy(DestroyMode.Vanish); else bottle.Destroy(DestroyMode.Vanish);
+                MoteMaker.ThrowText(DrawPos, Map, "*glug glug glug*", 3f);
+                Messages.Message("Down the crack in the hot spring goes a " + what + ", glug, glug, and a long way below the pipes knock once, as if to say thank you.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] pouring a bottle down the spring: " + e, 81237087); }
         }
 
         public override string GetInspectString()
@@ -438,14 +864,54 @@ namespace OpenSeas
                     Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
                     if (cold != null) { cold.Severity -= 0.1f; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
                     if (!Matron(p)) PitThoughts.Give(p, "OS_PitThought_HotSpring");
+                    PitBath.Bathed(p);
                     if (Rand.Chance(0.2f)) MoteMaker.ThrowText(p.DrawPos, Map, hot ? "ahh, hot" : "ahh", 2f);
                 }
                 Burp();
+                SteamEel();
+                try { Soap(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the matron's soap: " + e, 81237059); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hot spring: " + e, 81224040); }
         }
 
         int lastMatron = -1;
+
+        // THE MATRON'S SOAP (round 1328): once the bath matron has come up the pipe, she keeps an eye on the colony. A
+        // colonist who has not had a hot bath (the beach spring, a bathhouse pool, a salt soak) for fifteen days, asleep
+        // in their own bed between one and four in the morning, wakes to a bar of her soap beside it, and wet whiskery
+        // footprints of no animal anybody keeps. One a night; she gives them another fortnight after.
+        public const int SoapDays = 15;
+        int lastSoap = -1;
+
+        void Soap()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || !log.matronUp) return;
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h < 1 || h >= 4) return;
+            int day = GenLocalDate.DayOfYear(Map) + 60 * GenLocalDate.Year(Map);
+            if (day == lastSoap) return;
+            ThingDef soap = DefDatabase<ThingDef>.GetNamedSilentFail(PitBath.SoapDef);
+            if (soap == null) return;
+            int now = Find.TickManager.TicksGame;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                int last;
+                if (!log.bathedLast.TryGetValue(p.thingIDNumber, out last)) { log.bathedLast[p.thingIDNumber] = now; continue; }
+                if (now - last < SoapDays * GenDate.TicksPerDay) continue;
+                Building_Bed bed = p.CurrentBed();
+                if (bed == null || p.Awake() || !bed.OwnersForReading.Contains(p)) continue;
+                lastSoap = day;
+                log.bathedLast[p.thingIDNumber] = now;
+                Thing bar = ThingMaker.MakeThing(soap);
+                if (!GenPlace.TryPlaceThing(bar, bed.Position, Map, ThingPlaceMode.Near)) return;
+                ThingDef wet = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Water");
+                if (wet != null) FilthMaker.TryMakeFilth(bar.Position, Map, wet, 2);
+                Messages.Message("In the night somebody came up the pipe from the drowned bathhouse and left a bar of soap by " + p.LabelShort + "'s bed, with a wet whiskery footprint beside it. It has been a fortnight since " + p.LabelShort + " had a bath, and the bath matron has noticed.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+        }
 
         // the bath matron comes up the drain for someone she has scrubbed before (round 648)
         bool Matron(Pawn p)

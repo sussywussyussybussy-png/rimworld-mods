@@ -57,10 +57,20 @@
 //    them, minified, as OS_PitHomeCheeseDome (Building_PitHomeCheeseDome: every day at LunchHour, whoever is awake in
 //    its room lifts the dome and cuts a sliver and has OS_PitThought_CheeseDome, +3 for the dairy's crew and +2 for the
 //    rest). Then the dairy is closed (PitLog.dairyClosed; Closed, a hush in PitHunt). ErrorOnce 81224337.
+//  - Also (round 1517): The cheese in the press, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.cheesesUnwrapped at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - THE MILKING STOOL (round 1599, Stool). The milkmaid assassin bug keeps to the dairy's three-legged stool, and
+//    butchered (PitKeepsakes), StoolOdds, it leaves it: OS_PitMilkingStool, minified, a low seat at home
+//    (Building_PitMilkingStool). A colonist milking an animal within StoolReach of it is on the stool: OS_PitOnTheStool
+//    for a little while (AnimalGatherSpeed +0.5, AnimalGatherYield +0.15: quicker, and a calm beast lets its milk
+//    down), OS_PitThought_MilkingStool (+2) once a milking, and the stool counts its milkings. ErrorOnce 81237770.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -85,6 +95,8 @@ namespace OpenSeas
         public const int MilkCool = 3000;
         public const int MilkingHour = 5;
         public const float MilkingReach = 6f, MilkingFood = 0.25f, MilkingRest = 0.15f;
+        public const string StoolDef = "OS_PitMilkingStool", OnStoolDef = "OS_PitOnTheStool";
+        public const float StoolOdds = 0.5f, StoolReach = 7.9f;
 
         // "whose it was|what it was for"
         public static readonly string[] Cheeses = {
@@ -109,6 +121,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Cheeses[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Cheeses[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The cheese in the press (the last of Cheeses) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Cheeses.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.cheesesUnwrapped.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -116,7 +138,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.dairyClosed && fin.cheesesUnwrapped.Count >= Cheeses.Length) { LastCheese(map, fin); return; }
+            if (fin != null && !fin.dairyClosed && Known(fin) >= Ordinary) { LastCheese(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Churn(map, mem); }
@@ -333,6 +355,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.dairyClosed = true;
+            if (!log.cheesesUnwrapped.Contains(Whose(Cheeses.Length - 1))) log.cheesesUnwrapped.Add(Whose(Cheeses.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -400,7 +423,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*stands with the herd*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the herd comes in*", 6f);
-                Messages.Message("The herd aurochs came slowly up to the door of the drowned dairy, vast and creamy-white and patched black like the best cow in the herd, its great horns curving forward, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The herd aurochs came slowly up to the door of the drowned dairy, vast and creamy-white and patched black like the best cow in the herd, its great horns curving forward, the way the herd comes in of its own accord at milking time, and as it came every cheese on the slate shelves loosened in its cloth. Everyone down there took one down and unwrapped it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug left off hunting and stood with the herd, the way a milkmaid will." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -439,7 +462,7 @@ namespace OpenSeas
             }
             Thing at = Near(presses, hands[0].Position, MilkingReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the milking hour*", 5f);
-            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Five o'clock in the morning in the drowned dairy, and it is the milking hour: the pails rattle on their hooks, the separator handle turns by itself, and the cool slate shelves fill with pans. " + names.ToCommaList(true) + (hands.Count == 1 ? " was" : " were") + " given a cup of milk still warm from the pail, the way the dairymaid gave one to whoever was up early enough, and a cheese came down off the shelf by the press for the occasion: " + Whose(i) + "'s, made for " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " cheeses.)" : "") + (off > 0 ? " And the milkmaid assassin bug went off to the milking, as a milkmaid must, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static bool Hunting(Pawn f) { return f != null && !f.Dead && f.Spawned && f.Faction == null && f.MentalStateDef == MentalStateDefOf.ManhunterPermanent; }
@@ -448,8 +471,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Cheeses.Length; i++) if (log == null || !log.cheesesUnwrapped.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Cheeses.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.cheesesUnwrapped.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Unwrap(Pawn p, Thing press, Map map)
@@ -462,13 +485,76 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += UnwrapJoy;
             PitThoughts.Give(p, "OS_PitThought_Unwrapped");
             MoteMaker.ThrowText(press.DrawPos, map, "*ripe to the rind*", 5f);
-            Messages.Message(p.LabelShort + " took a cheese down off the slate shelf by the press in the drowned dairy, wrapped in its cloth, and read the paper label: " + Whose(i) + ", for " + ForWhat(i) + ". Made for them and never fetched. " + p.LabelShort + " unwrapped it, and it was perfect, ripe right through to the rind, the best the dairy ever made, and they cut a sliver off for whoever it was meant for, and ate it. Fetched at last." + (first ? " And as the first cheese was unwrapped, every pan of milk on the cool slate shelves turned to cream at once, thick and yellow, as if it had stood the night." : "") + (isNew ? " (" + log.cheesesUnwrapped.Count + " of " + Cheeses.Length + " cheeses.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " took a cheese down off the slate shelf by the press in the drowned dairy, wrapped in its cloth, and read the paper label: " + Whose(i) + ", for " + ForWhat(i) + ". Made for them and never fetched. " + p.LabelShort + " unwrapped it, and it was perfect, ripe right through to the rind, the best the dairy ever made, and they cut a sliver off for whoever it was meant for, and ate it. Fetched at last." + (first ? " And as the first cheese was unwrapped, every pan of milk on the cool slate shelves turned to cream at once, thick and yellow, as if it had stood the night." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " cheeses.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+
+        // ---------------------------------------------------------------- the milking stool (round 1599)
+        // butchered, the milkmaid assassin bug now and then leaves the stool it kept to (from PitKeepsakes)
+        public static void Stool(List<Thing> made)
+        {
+            if (!Rand.Chance(StoolOdds)) return;
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(StoolDef);
+            if (td == null) return;
+            Thing t = ThingMaker.MakeThing(td, td.MadeFromStuff ? GenStuff.DefaultStuffFor(td) : null);
+            made.Add(td.Minifiable ? MinifyUtility.MakeMinified(t) : t);
+        }
+    }
+
+    // the dairymaid's three-legged stool, from under a milkmaid assassin bug (round 1599); not built, only found. A
+    // colonist milking an animal within StoolReach of it milks from it: quicker, and the beast stands calm and lets
+    // its milk down (OS_PitOnTheStool), and is "milked from the old stool" once a milking.
+    public class Building_PitMilkingStool : Building
+    {
+        int milkings;
+        readonly List<int> seen = new List<int>();
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref milkings, "osMilkingStoolMilkings", 0);
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned) return;
+                HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(PitDairy.OnStoolDef);
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    Job job = p.CurJob;
+                    if (job == null || job.def != JobDefOf.Milk || p.health == null) continue;
+                    if (!p.Position.InHorDistOf(Position, PitDairy.StoolReach)) continue;
+                    if (hd != null)
+                    {
+                        Hediff old = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                        if (old != null) p.health.RemoveHediff(old);
+                        p.health.AddHediff(hd);
+                    }
+                    if (seen.Contains(job.loadID)) continue;
+                    seen.Add(job.loadID);
+                    if (seen.Count > 20) seen.RemoveAt(0);
+                    milkings++;
+                    PitThoughts.Give(p, "OS_PitThought_MilkingStool");
+                    Pawn beast = job.targetA.Thing as Pawn;
+                    MoteMaker.ThrowText(beast != null && beast.Spawned ? beast.DrawPos : p.DrawPos, Map, "*steady, steady*", 3f);
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's milking stool: " + e, 81237770); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Milkings from it: " + milkings;
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 
@@ -506,7 +592,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_CheeseDome", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's cheese dome: " + e, 81224337); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the dairy's cheese dome: " + e, 81237039); } catch { } }
         }
 
         public override string GetInspectString()

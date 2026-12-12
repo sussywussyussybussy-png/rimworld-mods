@@ -64,6 +64,8 @@
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -134,10 +136,49 @@ namespace OpenSeas
 
         static string Tag() { return "Lost " + Where.RandomElement() + " by " + Owners.RandomElement() + ", " + Rand.RangeInclusive(3, 400) + " years ago. Unclaimed."; }
 
+        // ---------------------------------------------------------------- a lost umbrella, worn as a hat (round 1326)
+        // One find in eight off the shelves (or from the walrus) is an old black umbrella with its handle cut short and a
+        // strap on it (OS_PitLostUmbrella, headgear). Whoever wears it is never "soaking wet" from the rain: the memory
+        // is refused when it is gained (a prefix on MemoryThoughtHandler.TryGainMemory / TryGainMemoryFast).
+        public const string UmbrellaDef = "OS_PitLostUmbrella";
+        public const float UmbrellaOdds = 0.125f;
+        static ThingDef umbrellaDef;
+
+        public static void Patch(Harmony h, List<string> notes)
+        {
+            try
+            {
+                MethodInfo fast = AccessTools.Method(typeof(MemoryThoughtHandler), "TryGainMemoryFast", new Type[] { typeof(ThoughtDef), typeof(Precept) });
+                if (fast != null) h.Patch(fast, new HarmonyMethod(typeof(PitLost), "Wet_Pre"));
+                MethodInfo gain = AccessTools.Method(typeof(MemoryThoughtHandler), "TryGainMemory", new Type[] { typeof(ThoughtDef), typeof(Pawn), typeof(Precept) });
+                if (gain != null) h.Patch(gain, new HarmonyMethod(typeof(PitLost), "Wet_Pre"));
+                if (fast == null && gain == null) notes.Add("the lost umbrella: the memory methods were not found, so it does not keep the rain off");
+            }
+            catch (Exception e) { notes.Add("the lost umbrella: NOT made: " + e.Message); }
+        }
+
+        static bool Wet_Pre(MemoryThoughtHandler __instance, ThoughtDef __0)
+        {
+            try
+            {
+                if (__0 == null || __0 != ThoughtDefOf.SoakingWet || __instance == null) return true;
+                Pawn p = __instance.pawn;
+                if (p == null || p.apparel == null) return true;
+                if (umbrellaDef == null) umbrellaDef = DefDatabase<ThingDef>.GetNamedSilentFail(UmbrellaDef);
+                if (umbrellaDef == null) return true;
+                List<Apparel> worn = p.apparel.WornApparel;
+                for (int i = 0; i < worn.Count; i++) if (worn[i].def == umbrellaDef) return false;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lost umbrella: " + e, 81224531); }
+            return true;
+        }
+
         // something off the shelves (round 636: shared with the walrus)
-        static Thing Gift()
+        internal static Thing Gift()
         {
             Thing t = null;
+            ThingDef brolly = DefDatabase<ThingDef>.GetNamedSilentFail(UmbrellaDef);      // round 1326: an old umbrella, sometimes
+            if (brolly != null && Rand.Chance(UmbrellaOdds)) return ThingMaker.MakeThing(brolly);
             float r = Rand.Value;
             if (r < 0.2f) { t = ThingMaker.MakeThing(ThingDefOf.Silver); t.stackCount = Rand.RangeInclusive(20, 60); }
             else if (r < 0.35f) { t = ThingMaker.MakeThing(ThingDefOf.MedicineIndustrial); t.stackCount = Rand.RangeInclusive(1, 2); }
@@ -302,8 +343,15 @@ namespace OpenSeas
                     CompLostThing cl = t.TryGetComp<CompLostThing>();
                     if (cl == null || cl.dead < 0 || !t.Spawned) continue;
                     Building_Grave grave = GraveOf(t, map, cl.dead);
-                    if (grave == null) continue;
+                    if (grave == null)
+                    {
+                        try { Kept(t, cl, map); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a lost thing kept by a friend: " + e, 81224525); }
+                        continue;
+                    }
                     Pawn dead = grave.Corpse.InnerPawn;
+                    try { Flowers(t, cl, grave, dead, map); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] fresh flowers on the grave: " + e, 81224532); }
                     foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                     {
                         if (!p.Awake() || p.Dead || !p.Position.InHorDistOf(grave.Position, 6f) || !GenSight.LineOfSight(p.Position, grave.Position, map)) continue;
@@ -316,6 +364,54 @@ namespace OpenSeas
                         Soften(p, dead);
                         Messages.Message(p.LabelShort + " has stopped by " + dead.LabelShort + "'s grave and seen " + dead.LabelShort + "'s " + (cl.what ?? "lost thing") + " lying on it, called for at last, and stood a while. It is a little easier now.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
+                }
+            }
+        }
+
+        // FRESH FLOWERS ON THE GRAVE (round 1327): the day a dead colonist's lost thing is first lying on their grave is
+        // remembered (CompLostThing.graveDay/graveYear). Every year after, on that day, in the morning, there are fresh
+        // flowers on the grave that nobody put there: a posy of white sea-pinks, still wet, with sand on the stems
+        // (OS_PitGraveFlowers), and a message. Nobody in the colony has been down to the beach.
+        public const string FlowersDef = "OS_PitGraveFlowers";
+        static void Flowers(Thing t, CompLostThing cl, Building_Grave grave, Pawn dead, Map map)
+        {
+            int day = GenLocalDate.DayOfYear(map), year = GenLocalDate.Year(map);
+            if (cl.graveDay < 0) { cl.graveDay = day; cl.graveYear = year; cl.flowersYear = year; return; }
+            if (day != cl.graveDay || year <= cl.flowersYear || GenLocalDate.HourOfDay(map) < 6) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FlowersDef);
+            if (def == null) return;
+            cl.flowersYear = year;
+            Thing posy = ThingMaker.MakeThing(def);
+            if (!GenPlace.TryPlaceThing(posy, grave.Position, map, ThingPlaceMode.Near)) return;
+            Messages.Message("There are fresh flowers on " + dead.LabelShort + "'s grave this morning, by their " + (cl.what ?? "lost thing") + ": white sea-pinks, still wet, with sand on the stems. It is a year to the day since it was laid there. Nobody in the colony put them there.", new LookTargets(posy), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // KEPT BY A FRIEND (round 1312): a dead colonist's lost thing, set down in the bedroom of somebody who was fond of
+        // them (the room's bed is theirs, and they thought well of the dead, opinion 20 or more): they keep it. The first
+        // time they are home with it, their grief eases as it does at the grave (Soften), and they are glad to have it
+        // (+4 for five days). Once a colonist; kept in the same list as those comforted at the grave.
+        static void Kept(Thing t, CompLostThing cl, Map map)
+        {
+            Room room = t.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return;
+            Pawn dead = null;
+            foreach (Pawn x in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead) if (x.thingIDNumber == cl.dead) { dead = x; break; }
+            if (dead == null) return;
+            foreach (Building_Bed bed in room.ContainedBeds)
+            {
+                List<Pawn> owners = bed.OwnersForReading;
+                for (int i = 0; i < owners.Count; i++)
+                {
+                    Pawn p = owners[i];
+                    if (p == null || p.Dead || !p.Spawned || p.Map != map || cl.comforted.Contains(p.thingIDNumber)) continue;
+                    if (p.GetRoom() != room) continue;
+                    int op = 0;
+                    try { if (p.relations != null) op = p.relations.OpinionOf(dead); } catch { }
+                    if (op < 20) continue;
+                    cl.comforted.Add(p.thingIDNumber);
+                    Soften(p, dead);
+                    PitThoughts.Give(p, "OS_PitThought_KeptTheirThing");
+                    Messages.Message(p.LabelShort + " has found " + dead.LabelShort + "'s " + (cl.what ?? "lost thing") + " in their room, and has kept it, on the shelf by the bed. It is a little easier now.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
         }
@@ -349,13 +445,20 @@ namespace OpenSeas
 
         public const string StubDef = "OS_PitTicketStub";
 
+        // the LOST & FOUND sign (round 1313) is made of a stub and a curator's label, and keeps the coat check running too
+        public const string SignDef = "OS_PitLostFoundSign";
+
         static bool Stub(Building_SushiBar bar)
         {
             if (bar == null || !bar.Spawned) return false;
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(StubDef);
-            if (def == null) return false;
-            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
-            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            string[] defs = { StubDef, SignDef };
+            for (int k = 0; k < defs.Length; k++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defs[k]);
+                if (def == null) continue;
+                List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            }
             return false;
         }
 
@@ -658,12 +761,16 @@ namespace OpenSeas
         public string who, what, when;
         public int dead = -1;                                       // a dead colonist's, claimed with a ticket (round 633)
         public List<int> comforted = new List<int>();               // who has been comforted by it on the grave
+        public int graveDay = -1, graveYear = -1, flowersYear = -1;  // the day it was first on the grave, and the last year of flowers (round 1327)
 
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref dead, "osLostDead", -1);
             Scribe_Collections.Look(ref comforted, "osLostComforted", LookMode.Value);
             if (comforted == null) comforted = new List<int>();
+            Scribe_Values.Look(ref graveDay, "osLostGraveDay", -1);
+            Scribe_Values.Look(ref graveYear, "osLostGraveYear", -1);
+            Scribe_Values.Look(ref flowersYear, "osLostFlowersYear", -1);
             Scribe_Values.Look(ref who, "osLostWho");
             Scribe_Values.Look(ref what, "osLostWhat");
             Scribe_Values.Look(ref when, "osLostWhen");

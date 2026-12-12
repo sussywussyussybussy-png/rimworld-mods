@@ -60,6 +60,18 @@
 //    in its room is looked in on (OS_PitThought_LookedInOn, +2), and anyone hurt among them sleeps a little better
 //    (LampRest). From then on nothing hunts in the hospital (PitHospital.Closed, in PitHunt). PitLog.hospitalClosed.
 //    ErrorOnce 81224263.
+//  - Also (round 1517): The last patient admitted, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.patientsDischarged at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - LOST PROPERTY (round 1531). The bedpan spoonbill had nothing to do but sweep; now it sweeps something out. By day a
+//    diver within SweepReach of one, once a dive each (sweptBy), watches it sweep its enamel bill under the nearest bed
+//    and bring out something a patient left behind (LeftBehind, one for each patient but the last; whose it is, Pick,
+//    one the colony has not discharged yet if any), and the chart says which bed it belongs to: a far one, LostFar or
+//    more away if there is one (propertyBed, propertyWhat; a mote over that bed). A diver who carries it there (within
+//    Reach) puts it back on the locker and finds a thank-you note under the water jug, signed, and DISCHARGED, WELL under
+//    it: the patient counts as discharged (PitLog.patientsDischarged), ThankJoy recreation and OS_PitThought_ThankYouNote
+//    (+3). ErrorOnce 81237431.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -90,6 +102,28 @@ namespace OpenSeas
         public const float StarchReach = 3f, StarchDanger = 10f;
         public const string HomeDef = "OS_PitHomeNightLamp";
         public const float VisitJoy = 0.15f;
+        public const string SpoonbillDef = "Fish_Pit_BedpanCrab";
+        public const float SweepReach = 2f, LostFar = 12f, ThankJoy = 0.1f;
+        // What each patient (but the last) left under the bed, in the order of Patients (round 1531).
+        public static readonly string[] LeftBehind =
+        {
+            "a catapult with a knot in the elastic",
+            "a pair of spectacles on a chain",
+            "a knitted bootee, very small",
+            "the key to the churchyard gate",
+            "a tobacco tin with a fishhook in it",
+            "a blue hair ribbon",
+            "a bundle of letters in children's writing, tied with string",
+            "a cap badge, polished",
+            "a tin soldier, one of a pair",
+            "a horseshoe nail bent into a ring",
+            "a paper bag of humbugs, all stuck together",
+            "a hymn book with a pressed primrose in it",
+            "one boot",
+            "a clockwork mouse that still goes",
+            "a button, not the one she swallowed, another one"
+        };
+        public static string Left(int i) { return i >= 0 && i < LeftBehind.Length ? LeftBehind[i] : "a handkerchief with an initial on it"; }
         public static readonly string[] Visitors =
         {
             "an old man in a bowler hat, who talked about the weather and held their hand",
@@ -126,6 +160,16 @@ namespace OpenSeas
         public static string Who(int i) { string s = Patients[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string InFor(int i) { string s = Patients[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last patient (the last of Patients) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Patients.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.patientsDischarged.Contains(Who(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -133,7 +177,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.hospitalClosed && fin.patientsDischarged.Count >= Patients.Length) { LastPatient(map, fin); return; }
+            if (fin != null && !fin.hospitalClosed && Known(fin) >= Ordinary) { LastPatient(map, fin); return; }
             if (!mem.linenSeen) LinenWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(BedDef);
             if (def == null) return;
@@ -145,6 +189,8 @@ namespace OpenSeas
             PutUnder(map, mem);
             if (PitBiomes.NightNow()) NightRound(map, mem, beds);
             if (GenLocalDate.HourOfDay(map) == VisitHour) VisitingHours(map, mem, beds);
+            if (!PitBiomes.NightNow()) Sweep(map, mem, beds);
+            ReturnProperty(map, mem, beds);
             if (mem.offDutyAt < 0) ReadTheChart(map, mem, beds);
             else if (!mem.offDutyDone) GoesOff(map, mem);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -167,8 +213,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Patients.Length; i++) if (log == null || !log.patientsDischarged.Contains(Who(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Patients.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.patientsDischarged.Contains(Who(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Discharge(Pawn p, Thing bed, Map map)
@@ -180,7 +226,69 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += DischargeJoy;
             PitThoughts.Give(p, "OS_PitThought_Discharged");
             MoteMaker.ThrowText(bed.DrawPos, map, "*DISCHARGED, WELL*", 5f);
-            Messages.Message(p.LabelShort + " sat a while by a bed in the drowned cottage hospital and read the chart at its foot: " + Who(i) + ", in for " + InFor(i) + ", and a line of temperatures coming down, and down, that stopped on the night the water came. Under it, where the doctor never got to, " + p.LabelShort + " wrote DISCHARGED, WELL, and the sheets went flat, as a bed does when somebody gets up out of it to go home." + (isNew ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " sat a while by a bed in the drowned cottage hospital and read the chart at its foot: " + Who(i) + ", in for " + InFor(i) + ", and a line of temperatures coming down, and down, that stopped on the night the water came. Under it, where the doctor never got to, " + p.LabelShort + " wrote DISCHARGED, WELL, and the sheets went flat, as a bed does when somebody gets up out of it to go home." + (isNew ? " (" + Known(log) + " of " + Ordinary + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- lost property (round 1531)
+        static void Sweep(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            if (beds.Count < 2) return;
+            List<Pawn> birds = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.sweptBy.Contains(p.thingIDNumber)) continue;
+                if (birds == null) { birds = PitLido.Alive(map, SpoonbillDef); if (birds.Count == 0) return; }
+                Pawn b = null;
+                for (int i = 0; i < birds.Count; i++) if (birds[i].Position.InHorDistOf(p.Position, SweepReach)) { b = birds[i]; break; }
+                if (b == null) continue;
+                var far = new List<Thing>();
+                Thing farthest = null;
+                float fd = -1f;
+                foreach (Thing t in beds)
+                {
+                    float d = t.Position.DistanceTo(p.Position);
+                    if (d >= LostFar) far.Add(t);
+                    if (d > fd) { fd = d; farthest = t; }
+                }
+                Thing bed = far.Count > 0 ? far.RandomElement() : farthest;
+                if (bed == null || fd <= Reach) continue;
+                int k = Pick();
+                mem.sweptBy.Add(p.thingIDNumber);
+                mem.propertyBed[p.thingIDNumber] = bed.thingIDNumber;
+                mem.propertyWhat[p.thingIDNumber] = k;
+                MoteMaker.ThrowText(b.DrawPos, map, "*sweep, sweep*", 4f);
+                MoteMaker.ThrowText(bed.DrawPos, map, "*this bed*", 6f);
+                Messages.Message("A bedpan spoonbill came down the ward of the drowned cottage hospital sweeping its white enamel bill from side to side under the beds, as a nurse sweeps, and swept out from under the nearest one " + Left(k) + ", and left it at " + p.LabelShort + "'s feet and walked on. It belonged, said a label tied to it in the rounder hand, to " + Who(k) + ", in a bed down the far end, and it ought to go back on their locker.", new LookTargets(new TargetInfo[] { p, bed }), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        static void ReturnProperty(Map map, PitMapMemory mem, List<Thing> beds)
+        {
+            if (mem.propertyBed.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                int bedId;
+                if (p.Downed || !mem.propertyBed.TryGetValue(p.thingIDNumber, out bedId)) continue;
+                Thing bed = null;
+                foreach (Thing t in beds) if (t.thingIDNumber == bedId) { bed = t; break; }
+                if (bed == null || !bed.Position.InHorDistOf(p.Position, Reach)) continue;
+                int k;
+                if (!mem.propertyWhat.TryGetValue(p.thingIDNumber, out k)) k = -1;
+                mem.propertyBed.Remove(p.thingIDNumber);
+                mem.propertyWhat.Remove(p.thingIDNumber);
+                try
+                {
+                    PitLog log = PitLog.Get;
+                    bool isNew = k >= 0 && k < Ordinary && log != null && !log.patientsDischarged.Contains(Who(k));
+                    if (isNew) log.patientsDischarged.Add(Who(k));
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += ThankJoy;
+                    PitThoughts.Give(p, "OS_PitThought_ThankYouNote");
+                    MoteMaker.ThrowText(bed.DrawPos, map, "*thank you*", 5f);
+                    string who = k >= 0 && k < Ordinary ? Who(k) : "the patient";
+                    Messages.Message(p.LabelShort + " put " + Left(k) + " back on the locker by the bed at the far end of the drowned cottage hospital's ward, where it belonged, and under the water jug there was a note, folded twice, that had not been there before: Thank you so much for bringing it back, I had looked everywhere. And signed, " + who + "; and under that, in the doctor's hand, DISCHARGED, WELL." + (isNew ? " (" + Known(log) + " of " + Ordinary + " patients.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitHospital.ReturnProperty: " + e, 81237431); } catch { } }
+            }
         }
 
         // ---------------------------------------------------------------- screens (round 981)
@@ -221,6 +329,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.hospitalClosed = true;
+            if (!log.patientsDischarged.Contains(Who(Patients.Length - 1))) log.patientsDischarged.Add(Who(Patients.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -316,7 +425,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Discharged");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*fresh sheets*", 6f);
-                Messages.Message("The linen chalicothere went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.patientsDischarged.Count + " of " + Patients.Length + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The linen chalicothere went down the wards of the drowned cottage hospital so slowly that it seemed not to move at all, white as a starched sheet, and every bed it passed was made up fresh behind it, the sheets turned down with hospital corners, and every chart at every foot turned over to a clean page; and everyone down there read one and signed it off. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " patients.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -552,7 +661,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*looking in*", 4f);
                 Messages.Message("The night sister's lamp from the drowned cottage hospital went round at eleven, as it does, and looked in on " + string.Join(", ", there.ToArray()) + ", asleep.", new LookTargets(this), MessageTypeDefOf.SilentInput, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the night sister's lamp: " + e, 81224263); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the night sister's lamp: " + e, 81237014); } catch { } }
         }
 
         public override string GetInspectString()

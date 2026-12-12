@@ -239,6 +239,8 @@ namespace OpenSeas
         public string rock = "Limestone", spireRock;
         public float wall = 3.5f;
         public int boulders = 7, spires = 0, vents = 0;
+        public string caughtRock;           // round 1553: a spire with something caught in it (PitCaughtGlass), this many a layer
+        public int caught;
         public string plant;                // the layer's own plant (round 530), grown in patches, ready to harvest
         public int plantPatches = 9;
         // the seasonal biomes' own features (round 532)
@@ -275,7 +277,7 @@ namespace OpenSeas
             // the layers are as big as the surface now (the user, 9 Dec): what was counted for 100 x 100 grows with it
             float grow = Mathf.Clamp(w * h / 10000f, 1f, 4f);
             // each place's own shape (PitLayouts); the old floor of noise for anything without one
-            PitPlan plan = new PitPlan { map = map, mid = mid, W = w, H = h, main = main, hi = hi, lo = lo, rock = wallRock };
+            PitPlan plan = new PitPlan { map = map, mid = mid, W = w, H = h, main = main, hi = hi, lo = lo, rock = wallRock, spire = spireRock.NullOrEmpty() ? null : spire };
             plan.pool = poolFloor.NullOrEmpty() ? null : T(poolFloor, null);
             plan.stuff = DefDatabase<ThingDef>.GetNamedSilentFail("Blocks" + (wallRock == null ? "Granite" : wallRock.defName)) ?? DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
             string key = LayoutKey(map);
@@ -293,6 +295,13 @@ namespace OpenSeas
                 }
                 for (int k = 0; k < boulders * grow; k++) Blob(map, wallRock, Rand.Range(1.2f, 3.2f), 0.85f, mid);
                 for (int k = 0; k < spires * grow; k++) Blob(map, spire, Rand.Range(0.5f, 1.5f), 1f, mid);
+            }
+            // round 1553: something caught in a few of the spires (the glass forest; PitCaughtGlass)
+            ThingDef caughtDef = caughtRock.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(caughtRock);
+            if (caughtDef != null && spire != null && caught > 0)
+            {
+                try { PitCaughtGlass.Place(map, spire, caughtDef, caught); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] something caught in the glass spires: " + e, 81237540); }
             }
             for (int k = 0; k < vents; k++)
             {
@@ -523,6 +532,7 @@ namespace OpenSeas
         public string biome;                        // which biome the layer is (PitBiomes), chosen when it was made
         public bool rare, rareCome;                 // this layer has its place's rare visitor (PitBiomes.Rares); and it has come
         public bool calfKilled;
+        public bool promised;                       // an empty pickle jar was opened: the next layer made with a rare visitor has it (PitKitchen, round 1300)
         public bool phoenix;                        // the phoenix fish burned to ash: the next lava gardens has one (round 588)                     // the leviathan calf was killed: its mother waits on the leviathan's road (round 585)
         public List<string> seen = new List<string>();      // the biomes the colony has been in
         Dictionary<Pawn, int> ready = new Dictionary<Pawn, int>();
@@ -543,6 +553,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rareCome, "osPitRareCome", false);
             Scribe_Values.Look(ref calfKilled, "osPitCalfKilled", false);
             Scribe_Values.Look(ref phoenix, "osPitPhoenix", false);
+            Scribe_Values.Look(ref promised, "osPitPromised", false);
             Scribe_Collections.Look(ref seen, "osPitSeen", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && seen == null) seen = new List<string>();
             if (Scribe.mode == LoadSaveMode.Saving) ready.RemoveAll(delegate(KeyValuePair<Pawn, int> kv) { return kv.Key == null || kv.Key.Destroyed; });
@@ -715,6 +726,12 @@ namespace OpenSeas
         {
             PitBiomes.Reroll();
             PitBiomes.Forced = PitEye.Answers(depth) ? PitEye.Key : null;        // the open eye (round 601)
+            PitLog fl = PitLog.Get;                                                 // the layer seen down a telescope (PitStars, round 1388)
+            if (fl != null)
+            {
+                if (PitBiomes.Forced == null && fl.foreseenDepth == depth && PitBiomes.Named(fl.foreseenKey) != null) PitBiomes.Forced = fl.foreseenKey;
+                fl.foreseenKey = null; fl.foreseenDepth = -1;
+            }
             int season = PitBiomes.SeasonNow();
             // OUT OF SEASON (round 1132): about one layer in twenty is the place it would be in another season
             PitBiome odd = null;
@@ -731,6 +748,7 @@ namespace OpenSeas
             // the phoenix fish always rises again (round 588)
             CesspitDive dv = CesspitDive.Get;
             if (b != null && b.key == "Lava" && dv != null && dv.phoenix) { rare = true; dv.phoenix = false; }
+            if (dv != null && dv.promised && PitBiomes.RareOf(b) != null) { rare = true; dv.promised = false; }      // the empty jar's promise (round 1300)
             MapGeneratorDef gen = (b == null ? null : b.Generator) ?? CesspitLayers.Generator(depth);
             if (gen == null) { Log.Error("[Open Seas] the cesspit: there is no layer " + depth + " (OS_CesspitLayer" + depth + ")."); return null; }
             Map m;
@@ -749,11 +767,15 @@ namespace OpenSeas
         }
 
         // ---- the orders
-        static void Dive(List<Pawn> pawns)
+        static void Dive(List<Pawn> pawns) { Dive(pawns, 1); }
+
+        // start: the layer the party arrives in; 1 but for riding the walrus (round 1320), which takes them to 3
+        static void Dive(List<Pawn> pawns, int start)
         {
             CesspitDive d = CesspitDive.Get;
             Map surface = Surface();
             if (d == null || surface == null) return;
+            if (start > 1 && d.Layer != null) start = 1;
             Action go = delegate
             {
                 foreach (Pawn p in pawns)
@@ -768,7 +790,7 @@ namespace OpenSeas
                     }
                     catch (Exception e) { Log.Error("[Open Seas] diving the cesspit: " + e); }
                 }
-                if (d.deepest < 1) d.deepest = 1;
+                if (d.deepest < d.depth) d.deepest = d.depth;
                 if (!d.toldFirst)
                 {
                     d.toldFirst = true;
@@ -785,11 +807,11 @@ namespace OpenSeas
                 try
                 {
                     string biome; bool rare;
-                    Map m = Make(1, surface, out biome, out rare);
+                    Map m = Make(start, surface, out biome, out rare);
                     if (m == null) { Messages.Message("The cesspit's first layer could not be made (see the log).", MessageTypeDefOf.RejectInput, false); return; }
-                    d.layer = m; d.depth = 1; d.biome = biome; d.rare = rare; d.rareCome = false;
+                    d.layer = m; d.depth = start; d.biome = biome; d.rare = rare; d.rareCome = false;
                     go();
-                    d.Entered(1, pawns);
+                    d.Entered(start, pawns);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down: " + e); }
             }, "Going down into the cesspit", false, null);
@@ -814,6 +836,8 @@ namespace OpenSeas
                     try { PitBigHaul.Check(p, hands); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan-sized catch: " + e, 81224495); }
                     PitBends.Ascent(p, d.depth, d.OnLayer(p));
+                    try { PitSalt.Ascending(p, from); }                // the look-back pillar (round 1402)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] not looking back: " + e, 81237082); }
                     try
                     {
                         IntVec3 at = CesspitWhirl.SpotIn(surface);         // up out of the whirlpool
@@ -834,6 +858,7 @@ namespace OpenSeas
             var party = new List<Pawn>();
             IReadOnlyList<Pawn> all = from.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < all.Count; i++) if (all[i].Faction == Faction.OfPlayer && !all[i].Dead) party.Add(all[i]);
+            string leftBiome = d.biome;
             LongEventHandler.QueueLongEvent(delegate
             {
                 try
@@ -858,7 +883,11 @@ namespace OpenSeas
                     if (Find.CurrentMap == from) Current.Game.CurrentMap = m;
                     try { PitLost.Left(from); }        // what is left on a layer goes to the lost property office (round 639)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] left on a layer: " + e, 81224032); }
+                    try { PitLido.OutBefore(from, leftBiome, party); }      // out of the lido before the bell (round 1452)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] out before closing: " + e, 81237133); }
                     PocketMapUtility.DestroyPocketMap(from);
+                    try { PitPost.Stairs(party); }       // "mind the stairs" (PitPost.cs, round 1331)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] minding the stairs: " + e, 81224536); }
                     if (!d.Entered(up, party)) Messages.Message("Up to " + CesspitLayers.Label(up) + ". The layer below is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, coming up a layer: " + e); }
@@ -937,6 +966,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit diver title: " + e, 81224443); }
                     try { CesspitFish.Followed(m, drifters); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] following the drifter: " + e, 81224387); }
+                    try { PitPost.Stairs(party); }       // "mind the stairs" (PitPost.cs, round 1331)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] minding the stairs: " + e, 81224536); }
                     if (!d.Entered(down, party)) Messages.Message("Down to " + CesspitLayers.Label(down) + ". The layer above is gone.", MessageTypeDefOf.NeutralEvent, false);
                 }
                 catch (Exception e) { Log.Error("[Open Seas] the cesspit, going down the hole: " + e); }
@@ -1068,6 +1099,8 @@ namespace OpenSeas
                     }
                 };
                 c.defaultDesc += "\n\n" + PartyStatus(p.Map, d.depth);
+                try { string bends = PitBends.SurfaceNote(p.Map, d.depth); if (bends != null) c.defaultDesc += "\n\n" + bends; }      // who would get the bends (round 1667)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the bends on the Surface button: " + e, 81238110); }
                 if (wait > 0) c.Disable(p.LabelShort + " is still getting their breath: " + Mathf.CeilToInt(wait / 60f) + "s.");
                 else if (party)
                     foreach (Pawn o in d.layer.mapPawns.FreeColonistsSpawned)
@@ -1123,6 +1156,37 @@ namespace OpenSeas
             foreach (Gizmo g in Mine(__instance)) yield return g;
         }
 
+        // RIDING THE WALRUS DOWN (round 1320): with the unclaimed walrus claimed and living in the beach's crystal water
+        // (PitLog.whale, round 636), a party in the whirlpool can hold on to it and be taken straight down to layer 3,
+        // past the first two, once the colony has been that deep before. Once every three days: it is not young.
+        public const int RideLayer = 3, RideRest = 180000;
+
+        static Command RideButton(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            CesspitDive d = CesspitDive.Get;
+            if (log == null || !log.whale || d == null || p.Faction != Faction.OfPlayer || !p.Spawned || p.Map != Surface() || !InCrystal(p)) return null;
+            if (d.deepest < RideLayer) return null;
+            var ride = new Command_Action
+            {
+                defaultLabel = "Ride the walrus down",
+                defaultDesc = "Hold on to the claimed walrus and let it take the party straight down to " + CesspitLayers.Label(RideLayer) + ", past the first two layers. Every selected colonist in the whirlpool goes. The way back up is one layer at a time, as ever.\n\n" + CesspitBody.Status(p, RideLayer),
+                icon = Icon(true),
+                action = delegate
+                {
+                    if (!FirstPress()) return;
+                    log.walrusRode = Find.TickManager.TicksGame;
+                    List<Pawn> who = Chosen(p, InCrystal);
+                    Messages.Message("The walrus has let the party take hold of its tusks and harness, and gone down the cesspit like a stone, bellowing bubbles, past " + CesspitLayers.Name(1) + " and " + CesspitLayers.Name(2) + " without stopping.", MessageTypeDefOf.PositiveEvent, false);
+                    Dive(who, RideLayer);
+                }
+            };
+            int wait = log.walrusRode < 0 ? 0 : log.walrusRode + RideRest - Find.TickManager.TicksGame;
+            if (d.Layer != null) ride.Disable("The party is already down in " + CesspitLayers.Label(d.depth) + ".");
+            else if (wait > 0) ride.Disable("The walrus is resting; it will take the party down again in " + wait.ToStringTicksToPeriod() + ".");
+            return ride;
+        }
+
         static List<Gizmo> Mine(Pawn __instance)
         {
             var mine = new List<Gizmo>();
@@ -1132,6 +1196,14 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's dive button: " + e, 81223947); }
             if (c != null) mine.Add(c);
             if (extra != null) mine.Add(extra);
+            Command walrus = null;
+            try { walrus = RideButton(__instance); }       // riding the claimed walrus down (round 1320)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ride-the-walrus button: " + e, 81224528); }
+            if (walrus != null) mine.Add(walrus);
+            Command gaze = null;
+            try { gaze = PitMirror.Button(__instance); }     // look into the mirror floor (PitMirror.cs, round 1556)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the look-into-the-mirror-floor button: " + e, 81237553); }
+            if (gaze != null) mine.Add(gaze);
             Command fl = null;
             try { fl = PitFlares.Button(__instance); }       // a flare in the pack (PitFlares.cs, round 1189)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the flare button: " + e, 81224430); }
@@ -1168,6 +1240,10 @@ namespace OpenSeas
             try { lift = PitStoneCarp.Button(__instance); }  // lift the stone carp while it is a statue (PitStoneCarp.cs, round 1253)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lift-the-stone-carp button: " + e, 81224474); }
             if (lift != null) mine.Add(lift);
+            Command bring = null;
+            try { bring = PitLostStatue.Button(__instance); }  // bring a lost diver's statue home (PitLostStatue.cs, round 1622)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bring-them-home button: " + e, 81237881); }
+            if (bring != null) mine.Add(bring);
             Command sift = null;
             try { sift = PitBoneMound.Button(__instance); }  // sift the sextons' bone mound (PitBoneMound.cs, round 1254)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sift-the-mound button: " + e, 81224478); }
@@ -1176,10 +1252,18 @@ namespace OpenSeas
             try { escort = PitEscort.Button(__instance); }   // swim with the leatherback (PitEscort.cs, round 1255)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the swim-with-the-leatherback button: " + e, 81224479); }
             if (escort != null) mine.Add(escort);
+            Command stroke = null;
+            try { stroke = PitVelvetRay.Button(__instance); }  // stroke the velvet ray (PitVelvetRay.cs, round 1552)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stroke-the-velvet-ray button: " + e, 81237533); }
+            if (stroke != null) mine.Add(stroke);
             Command wash = null;
             try { wash = PitStingWash.Button(__instance); }  // vinegar for a jelly sting (PitStingWash.cs, round 1264)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the wash-the-sting button: " + e, 81224487); }
             if (wash != null) mine.Add(wash);
+            Command silt = null;
+            try { silt = PitSiltCloud.Button(__instance); }  // kick up the silt (PitSiltCloud.cs, round 1618)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the kick-up-the-silt button: " + e, 81237860); }
+            if (silt != null) mine.Add(silt);
             Command sponge = null;
             try { sponge = PitShrimpSponge.Button(__instance); }  // the basket shrimp's sponge, a gift (PitShrimpSponge.cs, round 1266)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the give-the-sponge button: " + e, 81224488); }

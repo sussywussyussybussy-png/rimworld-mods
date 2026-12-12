@@ -45,7 +45,18 @@
 //  - ALREADY TAGGED (round 634). A diver who woke up tagged in the lost property office (the night porter's brown paper
 //    tag round the ankle, PitLost) is, as far as the curator ibis is concerned, already catalogued: it labels them as soon
 //    as it comes near, without the long look.
-// What it remembers is kept with the layer (PitMapMemory.fedDay, labelled). Not tested in the game. C# 5.
+//  - THE DOCENT'S TOUR (round 1513, Tour). By day, a diver who keeps within three cells of a docent (the solemn slate-blue
+//    fish that leads the shoals from tank to tank; calm, on its feet) for four looks (about a quarter of a minute) is
+//    taken round: a letter gives the labels on the three tanks nearest the docent (the old exhibits: THE LAMPLIGHTER,
+//    feeds on lamp oil and patience, and so on), and the docent and the diver walk to the last of them. Guides finish at
+//    the best bit: it shows them the cracks in the glass, and for the rest of the dive that diver's breath comes back
+//    twice as fast at the dry tanks (Air x2, PitMapMemory.toured). "shown round the tanks" (OS_PitThought_DocentsTour,
+//    +3, two days). Once a dive. ErrorOnce 81237341.
+//  - THE SNORER (round 1584, Snoring, Snores). At night the snorer grouper sleeps on the floor and snores. The turnkey
+//    hunts by listening at the glass for breathing, and a diver keeping still beside a sleeping snorer (SnoreCover)
+//    cannot be heard over it: the turnkey does not turn on them, and one already hunting that comes near them loses
+//    them ("hid in the snoring", +2; a message once a dive, PitMapMemory.toldSnore).
+// What it remembers is kept with the layer (PitMapMemory.fedDay, labelled, toured). Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -73,11 +84,73 @@ namespace OpenSeas
             return false;
         }
 
-        // for PitHunt.Watch: this hunter will not turn on this diver (everything but the turnkey crab)
+        // for PitHunt.Watch: this hunter will not turn on this diver (everything but the turnkey, at a tank; the turnkey, beside a snorer at night)
         public static bool Refuge(Pawn d, FishPawn hunter, Map map)
         {
-            if (hunter == null || hunter.Fish == null || hunter.Fish.defName == Turnkey) return false;
+            if (hunter == null || hunter.Fish == null) return false;
+            if (hunter.Fish.defName == Turnkey) return Snoring(d, map);        // the turnkey listens; the snorer drowns them out (round 1584)
             return Sheltered(d, map);
+        }
+
+        // ---------------------------------------------------------------- the snorer (round 1584)
+        // At night the snorer grouper sleeps on the aquarium floor and snores, and the snoring fills the aisles. The turnkey
+        // dimetrodon, which a tank does not stop, goes round at night listening at the glass for anybody breathing; a diver
+        // keeping still beside a sleeping snorer (within SnoreCover) cannot be heard over it. The turnkey does not turn on them
+        // (Refuge, for PitHunt.Watch), and one already hunting that comes within Calm of them loses them and goes off
+        // (Snores). "hid in the snoring" (OS_PitThought_HidInSnoring, +2), a message once a dive (PitMapMemory.toldSnore),
+        // and the snorers snore ("*hrrrnk*") now and then. ErrorOnce 81237692.
+        public const string SnorerDef = "Fish_Pit_Snorer", SnoreThought = "OS_PitThought_HidInSnoring";
+        public const float SnoreCover = 2.5f, SnoreMote = 0.2f;
+
+        static FishPawn SnorerNear(Map map, IntVec3 at)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Fish == null || f.Fish.defName != SnorerDef || f.InMentalState) continue;
+                if (f.Position.InHorDistOf(at, SnoreCover)) return f;
+            }
+            return null;
+        }
+
+        // a diver beside a sleeping snorer, at night, on the aquarium
+        public static bool Snoring(Pawn d, Map map)
+        {
+            CesspitDive cd = CesspitDive.Get;
+            if (d == null || map == null || cd == null || cd.layer != map || cd.biome != Key || !PitBiomes.NightNow()) return false;
+            return SnorerNear(map, d.Position) != null;
+        }
+
+        static void Snores(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn s = all[i] as FishPawn;
+                if (s != null && !s.Dead && !s.Downed && s.Fish != null && s.Fish.defName == SnorerDef && Rand.Chance(SnoreMote))
+                    MoteMaker.ThrowText(s.DrawPos, map, Rand.Bool ? "*hrrrnk*" : "*hrrr... phew*", 2.5f);
+            }
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn d = ours[j];
+                FishPawn snorer = SnorerNear(map, d.Position);
+                if (snorer == null) continue;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    FishPawn f = all[i] as FishPawn;
+                    if (f == null || !f.Spawned || f.Dead || f.Fish == null || f.Fish.defName != Turnkey || !f.Position.InHorDistOf(d.Position, Calm)) continue;
+                    if (f.MentalStateDef != MentalStateDefOf.Manhunter && f.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
+                    f.mindState.mentalStateHandler.CurState.RecoverFromState();
+                    PitThoughts.Give(d, SnoreThought);
+                    MoteMaker.ThrowText(f.DrawPos, map, "*listens*", 3f);
+                    if (!mem.toldSnore)
+                    {
+                        mem.toldSnore = true;
+                        Messages.Message("The turnkey dimetrodon came down the aisle in the dark, slowly, listening at the glass for breathing, the key in its jaws. " + d.LabelShort + " kept very still beside the snorer, which did not wake, and it snored, and the turnkey stood a long time listening to it, and went on past.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
         }
 
         static void Calming(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
@@ -94,6 +167,7 @@ namespace OpenSeas
                     if (f.MentalStateDef != MentalStateDefOf.Manhunter && f.MentalStateDef != MentalStateDefOf.ManhunterPermanent) continue;
                     if (f.Fish.defName == Turnkey)
                     {
+                        if (Snoring(d, map)) continue;        // the snoring hides them from it (round 1584, Snores)
                         if (!mem.toldKey)
                         {
                             mem.toldKey = true;
@@ -297,20 +371,34 @@ namespace OpenSeas
         }
 
         // a curator's label in reach of a sushi bar: diners read it (round 625)
-        public static float Plaque(Building_SushiBar bar, ref string why)
+        // A WALL OF LABELS (round 1309): three or more curator's labels for different people in reach of one bar, and
+        // the bar itself is labelled in the curator's hand ("Sushi bar, land-dwelling, still in use"): the whole room is
+        // an exhibit. Half a star instead of a quarter, and the diner is glad to have been part of it (+3 for a day).
+        public const int Wall = 3;
+
+        public static float Plaque(Building_SushiBar bar, Pawn diner, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
             if (def == null) return 0f;
             List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            var whose = new List<string>();
             for (int i = 0; i < all.Count; i++)
             {
                 if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
                 CompCuratorLabel cl = all[i].TryGetComp<CompCuratorLabel>();
-                why += ", under the curator's label for " + (cl != null && !cl.who.NullOrEmpty() ? cl.who : "somebody") + ", which every diner reads";
+                string who = cl != null && !cl.who.NullOrEmpty() ? cl.who : "somebody";
+                if (!whose.Contains(who)) whose.Add(who);
+            }
+            if (whose.Count == 0) return 0f;
+            if (whose.Count < Wall)
+            {
+                why += ", under the curator's label for " + whose[0] + ", which every diner reads";
                 return 0.25f;
             }
-            return 0f;
+            why += ", in a room that is itself an exhibit: the curator's labels for " + whose[0] + ", " + whose[1] + " and " + (whose.Count > 3 ? "others" : whose[2]) + " along the wall, and one on the bar in the same hand, \"Sushi bar, land-dwelling, still in use\"";
+            if (diner != null) PitThoughts.Give(diner, "OS_PitThought_WallOfLabels");
+            return 0.5f;
         }
         static readonly Dictionary<int, int> inspecting = new Dictionary<int, int>();      // diver -> looks the curator has had (not saved)
         public const float Look = 12f, Air = 0.04f;
@@ -329,7 +417,17 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] behind the aquarium's glass: " + e, 81224016); }
             try { Inspect(map, ours, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the curator's inspection: " + e, 81224014); }
+            if (night)
+            {
+                try { Snores(map, ours, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the snorer's snoring: " + e, 81237692); }
+            }
             if (!night) Visit(map, ours, mem);
+            if (!night && mem.toured < 0)
+            {
+                try { Tour(map, ours, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the docent's tour: " + e, 81237341); }
+            }
             ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(Tank);
             if (tankDef != null)
             {
@@ -338,7 +436,7 @@ namespace OpenSeas
                     for (int i = 0; i < tanks.Count; i++)
                         if (tanks[i].Position.InHorDistOf(ours[j].Position, 1.9f))
                         {
-                            if (CesspitBody.Gulp(ours[j], Air) && !mem.toldTank)
+                            if (CesspitBody.Gulp(ours[j], ours[j].thingIDNumber == mem.toured ? Air * 2f : Air) && !mem.toldTank)
                             {
                                 mem.toldTank = true;
                                 Messages.Message(ours[j].LabelShort + " has found a crack in one of the dry tanks' glass, and air coming through it, fresh. Standing against a tank, a diver can breathe.", new LookTargets(ours[j]), MessageTypeDefOf.PositiveEvent, false);
@@ -373,6 +471,7 @@ namespace OpenSeas
                 if (f != null && f.Spawned && !f.Dead && f.Fish != null && f.Fish.defName == Curator) { ray = f; break; }
             }
             if (ray == null) { inspecting.Clear(); return; }
+            if (Known(map, ours, mem, ray)) return;
             for (int j = 0; j < ours.Count; j++)
             {
                 Pawn p = ours[j];
@@ -401,6 +500,50 @@ namespace OpenSeas
             }
         }
 
+        // THE CURATOR KNOWS THEM (round 1310): the last exhibit, back down on the upturned aquarium, does not need the
+        // long look. As soon as the curator ray comes within six steps of them it knows them, and gives them back their
+        // old label (green with age, as it was), and every fish on the layer that does not hunt comes to the glass to
+        // look: the star of the collection, home. They are the labelled diver for the rest of the dive. +6 for them.
+        static bool Known(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem, FishPawn ray)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.exhibit < 0) return false;
+            Pawn p = null;
+            for (int j = 0; j < ours.Count; j++) if (ours[j].thingIDNumber == log.exhibit) { p = ours[j]; break; }
+            if (p == null || p.Downed || !p.Position.InHorDistOf(ray.Position, 6f)) return false;
+            inspecting.Clear();
+            mem.labelled = p.thingIDNumber;
+            PitThoughts.Give(p, "OS_PitThought_CuratorKnows");
+            ThingDef plaqueDef = DefDatabase<ThingDef>.GetNamedSilentFail(Label);
+            if (plaqueDef != null)
+            {
+                Thing plaque = ThingMaker.MakeThing(plaqueDef);
+                CompCuratorLabel cl = plaque.TryGetComp<CompCuratorLabel>();
+                if (cl != null) { cl.who = p.LabelShort; cl.kind = Kind(p); cl.feeds = "what it was given, through the glass, at noon"; }
+                GenPlace.TryPlaceThing(plaque, p.Position, map, ThingPlaceMode.Near);
+            }
+            int came = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f == null || f == ray || !f.Spawned || f.Dead || f.Downed || f.Faction != null || f.InMentalState || f.Fish == null) continue;
+                if (PitCreatures.Sight(f.Fish.defName, false) > 0f) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 4, TraverseParms.For(f), c => c.Standable(map) && c != p.Position, null, out to)) continue;
+                Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                job.locomotionUrgency = LocomotionUrgency.Walk;
+                f.jobs.StartJob(job, JobCondition.InterruptForced);
+                came++;
+            }
+            Find.LetterStack.ReceiveLetter("The curator knows them",
+                "The curator ibis turned its head, saw " + p.LabelShort + ", and stopped dead. It did not need to look twice. It came straight over, as fast as it ever moves, and when it went on there was a label on " + p.LabelShort + "'s suit again, the old one, the brass gone green exactly as it was:\n\n"
+                + "    " + p.LabelShort.ToUpper() + "\n    " + Kind(p) + "\n    THE LAST EXHIBIT\n    Returned.\n\n"
+                + (came > 0 ? "All over the aquarium the fish have left whatever they were doing and are coming, " + came + " of them, to look at " + p.LabelShort + ": the star of the collection, home for a visit." : "There are no fish here to come and look, but " + p.LabelShort + " stands very still anyway, out of habit."),
+                LetterDefOf.PositiveEvent, new LookTargets(p));
+            return true;
+        }
+
         // woke up tagged in the lost property office (round 634)
         static bool Tagged(Pawn p)
         {
@@ -427,6 +570,71 @@ namespace OpenSeas
             if (cannibal != null && p.story != null && p.story.traits != null && p.story.traits.HasTrait(cannibal)) return "best not asked";
             if (p.skills != null && p.skills.GetSkill(SkillDefOf.Cooking).Level >= 10) return "what it cooks, which is very good";
             return "fish, mostly, which is rude";
+        }
+
+        // ---------------------------------------------------------------- the docent's tour (round 1513)
+        public const string Docent = "Fish_Pit_Docent", TourThought = "OS_PitThought_DocentsTour";
+        public const int TourLooks = 4, Stops = 3;
+        static readonly Dictionary<int, int> following = new Dictionary<int, int>();       // diver -> looks beside a docent (not saved)
+
+        static void Tour(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)
+        {
+            FishPawn docent = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                FishPawn f = all[i] as FishPawn;
+                if (f != null && f.Spawned && !f.Dead && !f.Downed && f.Faction == null && !f.InMentalState && f.Fish != null && f.Fish.defName == Docent) { docent = f; break; }
+            }
+            if (docent == null) { following.Clear(); return; }
+            ThingDef tankDef = DefDatabase<ThingDef>.GetNamedSilentFail(Tank);
+            if (tankDef == null) return;
+            for (int j = 0; j < ours.Count; j++)
+            {
+                Pawn p = ours[j];
+                if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(docent.Position, 3f)) { following.Remove(p.thingIDNumber); continue; }
+                int n;
+                following.TryGetValue(p.thingIDNumber, out n);
+                n++;
+                if (n < TourLooks) { following[p.thingIDNumber] = n; MoteMaker.ThrowText(docent.DrawPos, map, "*this way*", 2.5f); continue; }
+                following.Clear();
+                // the tanks nearest the docent, in order
+                var tanks = new List<Thing>(map.listerThings.ThingsOfDef(tankDef));
+                if (tanks.Count == 0) return;
+                IntVec3 from = docent.Position;
+                tanks.Sort((a, b) => (a.Position - from).LengthHorizontalSquared.CompareTo((b.Position - from).LengthHorizontalSquared));
+                int stops = Math.Min(Stops, tanks.Count);
+                var who = new List<string>(Former);
+                var feeds = new List<string>(FormerFeeds);
+                var labels = new System.Text.StringBuilder();
+                for (int k = 0; k < stops; k++)
+                {
+                    string w = who.RandomElement(); who.Remove(w);
+                    string fd = feeds.RandomElement(); feeds.Remove(fd);
+                    labels.Append("    " + w + ". Feeds on: " + fd + ".\n");
+                }
+                Thing last = tanks[stops - 1];
+                mem.toured = p.thingIDNumber;
+                PitThoughts.Give(p, TourThought);
+                Walk(docent, last.Position, map);
+                if (!p.Drafted) Walk(p, last.Position, map);
+                MoteMaker.ThrowText(docent.DrawPos, map, "*and on your left*", 4f);
+                Find.LetterStack.ReceiveLetter("The docent's tour",
+                    "The docent, the solemn slate-blue fish that leads the shoals from tank to tank, has looked at " + p.LabelShort + " long enough to decide they are a party, and has taken them round. At each tank it stopped and turned to the glass and waited, the way a guide waits for the back of the group, and " + p.LabelShort + " read the labels:\n\n"
+                    + labels.ToString() + "\n"
+                    + "It finished, as guides do, at the best bit: a tank whose glass is cracked in a dozen places, too fine to see unless you are shown. It showed " + p.LabelShort + " every one. For the rest of the dive, " + p.LabelShort + " breathes twice as easily against the dry tanks.",
+                    LetterDefOf.PositiveEvent, new LookTargets(p));
+                return;
+            }
+        }
+
+        static void Walk(Pawn who, IntVec3 near, Map map)
+        {
+            IntVec3 to;
+            if (!CellFinder.TryFindRandomReachableNearbyCell(near, map, 2, TraverseParms.For(who), c => c.Standable(map), null, out to)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            who.jobs.StartJob(job, JobCondition.InterruptForced);
         }
 
         static void Visit(Map map, IReadOnlyList<Pawn> ours, PitMapMemory mem)

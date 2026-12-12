@@ -6,7 +6,11 @@
 //    (the rare visitor; was the evening ray, redesign 86) is there, blowing its bubble nests, the bubbles come down twice as thick.
 //  - THE MOON BELOW. At night a diver who keeps near a moon-gazer (within 3 cells) for long enough (about an hour all
 //    told) looks down with it into the dark, and sees a moon there: "saw the moon below" (+5 for a day), once a dive.
-// What they remember is kept with the layer (PitMapMemory). Not tested in the game. C# 5.
+//  - THE BUBBLE NEST (round 1590). The evening gourami gulps air at the floor and blows it back out as foaming rafts of
+//    bubbles. A diver of the colony who comes within NestRange of it gets their head into one, once a dive: a deep
+//    breath (up to NestAir of the air they have used comes back, less if they have used less), "*bloop*" and a golden
+//    puff, a message, and "breathed a bubble nest" (+4, a day).
+// What they remember is kept with the layer (PitMapMemory). ErrorOnce 81237721. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -20,6 +24,7 @@ namespace OpenSeas
         public const string Key = "Underside", Gazer = "Fish_Pit_MoonGazer", Ray = "Fish_Pit_EveningRay";
         public const float Bubble = 0.03f, BubbleChance = 1f / 12f, GazeRange = 3f;
         public const int GazeSteps = 10;
+        public const float NestRange = 3f, NestAir = 0.3f;      // round 1590
 
         public static void Tick(Map map)
         {
@@ -29,16 +34,41 @@ namespace OpenSeas
             if (mem == null) return;
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
             bool ray = false;
+            Pawn gourami = null;
             var gazers = new List<Pawn>();
             for (int i = 0; i < all.Count; i++)
             {
                 FishPawn f = all[i] as FishPawn;
                 if (f == null || f.Dead || !f.Spawned || f.Fish == null) continue;
-                if (f.Fish.defName == Ray) ray = true;
+                if (f.Fish.defName == Ray) { ray = true; if (!f.Downed && !f.InMentalState) gourami = f; }
                 else if (f.Fish.defName == Gazer) gazers.Add(f);
             }
             Bubbles(map, all, ray ? BubbleChance * 2f : BubbleChance, mem);
             if (PitBiomes.NightNow() && gazers.Count > 0) Gaze(map, gazers, mem);
+            if (gourami != null)
+            {
+                try { Nest(map, gourami, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitUnderside.Nest: " + e, 81237721); }
+            }
+        }
+
+        // the evening gourami's bubble nest (round 1590)
+        static void Nest(Map map, Pawn gourami, PitMapMemory mem)
+        {
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn p = ours[i];
+                if (p.Dead || p.Downed || mem.nested.Contains(p.thingIDNumber) || !gourami.Position.InHorDistOf(p.Position, NestRange)) continue;
+                mem.nested.Add(p.thingIDNumber);
+                float a = NestAir;
+                while (a >= Bubble && !CesspitBody.Gulp(p, a)) a *= 0.5f;
+                bool breathed = a >= Bubble;
+                for (int k = 0; k < 4; k++) FleckMaker.ThrowAirPuffUp(p.DrawPos + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.3f, 0.5f)), map);
+                MoteMaker.ThrowText(p.DrawPos, map, "*bloop*", new Color(1f, 0.72f, 0.35f), 3f);
+                PitThoughts.Give(p, "OS_PitThought_BubbleNest");
+                Messages.Message("The evening gourami has blown a raft of bubbles over " + p.LabelShort + ", foaming and gold in the light from below, and " + p.LabelShort + " has put their head into it" + (breathed ? " and breathed deep. That is a good deal of their air back." : ". They did not need the air, but it smelled of evening."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
         }
 
         static void Bubbles(Map map, IReadOnlyList<Pawn> all, float chance, PitMapMemory mem)

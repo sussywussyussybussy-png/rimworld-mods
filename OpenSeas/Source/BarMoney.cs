@@ -14,7 +14,7 @@
 // days are kept.
 //
 // WAGES (wage, set in the ledger; MoneyTick from BarTick, PayWages; WageStaff). Off (0) unless the player sets it.
-// While the bar is open in its hours, each of the staff (WageStaff: host, apprentice, musician) who is awake on
+// While the bar is open in its hours, each of the staff (WageStaff: host, apprentice, musicians, waiter) who is awake on
 // the map is counted as working that day, and their hours are counted by band. When the bar shuts and the last
 // diner is gone, each who worked is paid the day's wage, once a day: from loose silver by the till first, then
 // the strongbox. The coin goes to the foot of their bed. Paid staff are glad (OS_BarWagePaid); if the silver
@@ -413,6 +413,7 @@ namespace OpenSeas
             var list = new List<Pawn>();
             Pawn[] roles = { host, apprentice, musician, waiter };      // the waiter (BarTables.cs) is staff too
             for (int i = 0; i < roles.Length; i++) if (roles[i] != null && !list.Contains(roles[i])) list.Add(roles[i]);
+            if (band != null) for (int i = 0; i < band.Count; i++) if (band[i] != null && !list.Contains(band[i])) list.Add(band[i]);      // THE MUSIC STAGE's band (BarStage.cs, round 1293)
             return list;
         }
 

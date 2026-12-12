@@ -53,6 +53,16 @@
 //    its room gets OS_PitThought_LockedUp (+2); and every GiftDays days somebody, nobody, comes back for something, and
 //    leaves the money on the hook: GiftMin to GiftMax silver beside it. From then on nothing hunts in the pawnshop
 //    (PitPawnshop.Closed, in PitHunt). PitLog.pawnshopClosed. ErrorOnce 81224248.
+//  - Also (round 1517): The broker's own keys, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.pledgesRedeemed at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - THE NIGHT BELL (round 1538). At the end of the counter hangs the bell-pull for after-hours pledges. At night, once a
+//    dive (pawnBellRung), when the broker skua is hunting and a diver at the counter (within Reach) has a friend out on
+//    the boards within BellDanger of it, the one at the counter pulls the bell, and the skua, like the broker in his
+//    nightshirt, leaves off the hunt and comes to the counter to see who it is, and waits there BellHold ticks for the
+//    business (pawnBellUntil; AfterHours, a per-hunter skip in PitHunt). When it takes up the hunt again, whoever pulled
+//    the bell is behind the grille. OS_PitThought_PawnshopNightBell (+3) for the one who pulled it. ErrorOnce 81237470.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -83,6 +93,8 @@ namespace OpenSeas
         public const string SnailDef = "Fish_Pit_LedgerSnail";
         public const float SnailReach = 1.5f, LedgerJoy = 0.1f;
         public const float CheapBelow = 400f, DearAbove = 2500f, CheapSight = 0.3f, DearSight = 1.5f;
+        public const float BellDanger = 12f;
+        public const int BellHold = 2500;
 
         // "what was pawned|by whom, and why": sixteen pledges on the shelves that nobody ever came back for.
         public static readonly string[] Pledges =
@@ -129,6 +141,16 @@ namespace OpenSeas
         public static string What(int i) { string s = Pledges[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Why(int i) { string s = Pledges[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The broker's own keys (the last of Pledges) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Pledges.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.pledgesRedeemed.Contains(What(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -136,7 +158,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.pawnshopClosed && fin.pledgesRedeemed.Count >= Pledges.Length) { LastPledge(map, fin); return; }
+            if (fin != null && !fin.pawnshopClosed && Known(fin) >= Ordinary) { LastPledge(map, fin); return; }
             if (!mem.pledgeWhaleSeen) PledgeWhale(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CounterDef);
             if (def == null) return;
@@ -147,6 +169,7 @@ namespace OpenSeas
             CandleEnds(map, mem);
             if (!mem.juggleSeen) ThreeBalls(map, mem);
             InPawn(map, mem, counters);
+            if (!mem.pawnBellRung && PitBiomes.NightNow()) NightBell(map, mem, counters);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.redeemedBy.Contains(p.thingIDNumber)) continue;
@@ -169,8 +192,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Pledges.Length; i++) if (log == null || !log.pledgesRedeemed.Contains(What(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Pledges.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.pledgesRedeemed.Contains(What(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Redeem(Pawn p, Thing counter, Map map)
@@ -184,7 +207,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += RedeemJoy;
             PitThoughts.Give(p, "OS_PitThought_Redeemed");
             MoteMaker.ThrowText(counter.DrawPos, map, "*redeemed*", 5f);
-            Messages.Message(p.LabelShort + " stood at the counter of the drowned pawnshop and found a pledge in the broker's ledger that was never redeemed: " + What(i) + ", " + Why(i) + ". " + p.LabelShort + " took it down from the shelf and held it a while, and wrote REDEEMED across the ticket, and put it back for whoever pawned it, in case they come." + (isNew ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood at the counter of the drowned pawnshop and found a pledge in the broker's ledger that was never redeemed: " + What(i) + ", " + Why(i) + ". " + p.LabelShort + " took it down from the shelf and held it a while, and wrote REDEEMED across the ticket, and put it back for whoever pawned it, in case they come." + (isNew ? " (" + Known(log) + " of " + Ordinary + " pledges.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the grille (round 961)
@@ -246,6 +269,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.pawnshopClosed = true;
+            if (!log.pledgesRedeemed.Contains(What(Pledges.Length - 1))) log.pledgesRedeemed.Add(What(Pledges.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -302,7 +326,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Redeemed");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the pledge brachiosaurus*", 6f);
-                Messages.Message("The pledge brachiosaurus went slowly along the shelves of the drowned pawnshop as if it were counting them, its small head going along the top shelves, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.pledgesRedeemed.Count + " of " + Pledges.Length + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The pledge brachiosaurus went slowly along the shelves of the drowned pawnshop as if it were counting them, its small head going along the top shelves, ledger-green and spotted with gold, and the pledge tickets came loose from their strings and drifted down in its wake like leaves, and everyone down there caught one and redeemed the thing it had been tied to. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " pledges.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -346,6 +370,50 @@ namespace OpenSeas
                 MoteMaker.ThrowText(h.DrawPos, map, "*PLEDGED*", 5f);
                 Messages.Message("A ticket tick in the drowned pawnshop got under what was hunting " + d.LabelShort + " and tucked itself there, as a ticket is tied on under the string of a pledge, and the thing was in pawn: it left off the hunt and went, ticketed, to wait at the counter, as pledges wait to be redeemed.", new LookTargets(h), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // ---------------------------------------------------------------- the night bell (round 1538)
+        static void NightBell(Map map, PitMapMemory mem, List<Thing> counters)
+        {
+            foreach (Pawn s in PitLido.Alive(map, SharkDef))
+            {
+                if (!Hunting(s) || s.Downed || s.MentalState == null) continue;
+                Pawn puller = null, chased = null;
+                Thing at = null;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed) continue;
+                    Thing t = Near(counters, p.Position, Reach);
+                    if (t != null) { if (puller == null) { puller = p; at = t; } }
+                    else if (chased == null && p.Position.InHorDistOf(s.Position, BellDanger)) chased = p;
+                }
+                if (puller == null || chased == null) continue;
+                mem.pawnBellRung = true;
+                mem.pawnBellUntil[s.thingIDNumber] = Find.TickManager.TicksGame + BellHold;
+                try
+                {
+                    s.MentalState.RecoverFromState();
+                    IntVec3 go;
+                    if (s.jobs != null && CellFinder.TryFindRandomCellNear(at.Position, map, 3, x => x.Standable(map) && !at.OccupiedRect().Contains(x), out go))
+                        s.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, go), JobCondition.InterruptForced);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPawnshop.NightBell: " + e, 81237470); } catch { } }
+                PitThoughts.Give(puller, "OS_PitThought_PawnshopNightBell");
+                MoteMaker.ThrowText(at.DrawPos, map, "*ting-a-ling*", 5f);
+                MoteMaker.ThrowText(s.DrawPos, map, "*coming, coming*", 4f);
+                Messages.Message("The broker skua was after " + chased.LabelShort + " in the drowned pawnshop when " + puller.LabelShort + " pulled the bell at the end of the counter, the one for after-hours pledges, and somewhere in the back of the shop it rang and rang. The skua left off at once, the way the broker must have come down in his nightshirt, grumbling, and went to the counter to see who it was, and it will wait there a while for the business.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
+        public static bool AfterHours(Pawn f, Map map)
+        {
+            if (f == null || map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            int until;
+            return mem != null && mem.pawnBellUntil.TryGetValue(f.thingIDNumber, out until) && Find.TickManager.TicksGame < until;
         }
 
         // ---------------------------------------------------------------- the three balls (round 966)
@@ -515,7 +583,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*click*", 4f);
                 if (there.Count > 0) Messages.Message("The broker's keys from the drowned pawnshop locked up for the night, as they do, click, and " + string.Join(", ", there.ToArray()) + " heard them, and felt that everything was where it should be.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the broker's keys: " + e, 81224248); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the broker's keys: " + e, 81237012); } catch { } }
         }
 
         public override string GetInspectString()

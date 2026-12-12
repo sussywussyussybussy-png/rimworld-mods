@@ -37,6 +37,11 @@
 //  - THE WHOLE DROWNED SKY (round 679, Whole). Charting the twelfth: every telescope swings up, the dome opens on
 //    lights far above, a letter; every colonist everywhere "the drowned sky is mapped" (+4, five days); and the great
 //    star chart (OS_PitGreatStarChart), all twelve on one sheet, which the bar's planetarium counts as all twelve.
+//  - THE WEATHER COMING (round 1431, Forecast). At home, the astronomer's eye (loose, or in a star lamp) within EyeReach
+//    of the lighthouse keeper's telescope makes the telescope see further than the sky: at ForeHour every evening, if
+//    no forecast is pending, it shows tomorrow's weather coming over the edge of the world (a message, picked by the
+//    biome's own odds from what the season allows, PitLog.foreWeather/foreMap), and at DueHour next morning that is the
+//    weather (TransitionTo). The weather comes when it was said it would; it does not stay any longer than it likes.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -67,10 +72,18 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> scopes = map.listerThings.ThingsOfDef(def);
             if (scopes.Count == 0) return;
+            try { Dome(map); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] through the dome: " + e, 81237074); }
+            try { Conjunction(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the orrery conjunction: " + e, 81237073); }
+            try { Blaze(map, mem, scopes); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the floor blazing: " + e, 81237068); }
+            bool blazing = Find.TickManager.TicksGame < mem.blazeUntil;
+            PitLog log = PitLog.Get;
             bool night = PitBiomes.NightNow();
             FishPawn astro = Astronomer(map);
-            bool lit = night || astro != null;
-            int looks = astro != null ? AstroLooks : Looks;
+            bool lit = night || astro != null || blazing;
+            int looks = blazing ? 1 : astro != null ? AstroLooks : Looks;
             if (night && Full(map) && looks > 1) looks--;           // round 677: the moon abalones glow full
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -90,6 +103,11 @@ namespace OpenSeas
                 }
                 else if (!lit)
                 {
+                    if (!mem.lookedBelow)
+                    {
+                        try { Below(p, map, mem); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the layer below, down a telescope: " + e, 81237071); }
+                    }
                     if (!mem.toldStars)
                     {
                         mem.toldStars = true;
@@ -108,14 +126,24 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                // A STUDIED EYE (round 1384): a colonist who has studied a star chart at home knows how the floor is read,
+                // and finds a constellation in two looks instead of four (no help when it is already quicker).
+                int need = looks;
+                bool studied = log != null && log.chartStudied.Contains(p.thingIDNumber);
+                if (studied && need > StudiedLooks) need = StudiedLooks;
                 int n;
                 mem.gazing.TryGetValue(p.thingIDNumber, out n);
                 mem.gazing[p.thingIDNumber] = ++n;
-                if (n < looks) { MoteMaker.ThrowText(p.DrawPos, map, "*looks down*", 2f); continue; }
+                if (n < need) { MoteMaker.ThrowText(p.DrawPos, map, studied && need < looks ? "*knows where to look*" : "*looks down*", 2f); continue; }
                 mem.gazing.Remove(p.thingIDNumber);
                 mem.charting.Add(p.thingIDNumber);
                 if (dark) { Shadow(p, map); continue; }
                 if (astro != null) Helped(p, astro, map, mem, night);
+                if (astro != null && !mem.sawHome && scope == Biggest(scopes))
+                {
+                    try { FromBelow(p, astro, map, mem); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the colony from below: " + e, 81237070); }
+                }
                 Chart(p, scope, map);
             }
         }
@@ -154,9 +182,33 @@ namespace OpenSeas
         public const string CometDef = "Fish_Pit_CometEel";
         public const float CometSight = 14f, CometChance = 0.25f, CometTrue = 0.67f;
 
+        // THE COMET FORETOLD (round 1387). The great star chart, all twelve constellations on one sheet, is read the way the
+        // floor is read, and the colony can work out from it which night the next comet flying fish will cross the drowned
+        // observatory (PitLog.cometDay, a few days off, rolled again once it has passed). Its inspect pane says which.
+        // On that night the first diver who sees one go by always makes their wish, and it always comes true.
+        public static int CometDay()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return -1;
+            if (log.cometDay < GenDate.DaysPassed) log.cometDay = GenDate.DaysPassed + Rand.RangeInclusive(2, 7);
+            return log.cometDay;
+        }
+
+        static bool Foretold()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.cometDay != GenDate.DaysPassed) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(GreatChartDef);
+            if (def == null) return false;
+            foreach (Map m in Find.Maps)
+                if (m.IsPlayerHome && m.listerThings.ThingsOfDef(def).Count > 0) return true;
+            return false;
+        }
+
         static void Comet(Map map, PitMapMemory mem)
         {
-            if (mem.cometWished || !PitBiomes.NightNow() || !Rand.Chance(CometChance)) return;
+            bool foretold = Foretold();
+            if (mem.cometWished || !PitBiomes.NightNow() || (!foretold && !Rand.Chance(CometChance))) return;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
@@ -165,13 +217,13 @@ namespace OpenSeas
                 {
                     if (p.Downed || !p.Awake() || !p.Position.InHorDistOf(f.Position, CometSight) || !GenSight.LineOfSight(p.Position, f.Position, map)) continue;
                     mem.cometWished = true;
-                    Wish(p, f);
+                    Wish(p, f, foretold);
                     return;
                 }
             }
         }
 
-        static void Wish(Pawn p, FishPawn comet)
+        static void Wish(Pawn p, FishPawn comet, bool foretold)
         {
             Map home = CesspitDiving.Surface();
             if (home == null) home = Find.AnyPlayerHomeMap;
@@ -180,18 +232,50 @@ namespace OpenSeas
             MoteMaker.ThrowText(comet.DrawPos, comet.Map, "*whoosh*", 3f);
             MoteMaker.ThrowText(p.DrawPos, p.Map, "*makes a wish*", 3f);
             string head = "A comet flying fish went by over the floor of the drowned observatory, white and fast, skimming, its long blue-banded fins spread and its wake streaming out behind it like a tail, and " + p.LabelShort + " shut their eyes and made a wish on it: " + PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))] + ".\n\n";
-            if (home == null || !Rand.Chance(CometTrue))
+            if (foretold) head += "It was the night the great star chart at home said it would be. A wish on a foretold comet does not go astray.\n\n";
+            if (home == null || (!foretold && !Rand.Chance(CometTrue)))
             {
+                PitWishes.Write(p, PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))], "on a comet flying fish in the drowned observatory", kind, false);     // the wish book (round 1631)
                 Find.LetterStack.ReceiveLetter("A wish on a comet", head + "It was only a flying fish. But it was a very fine one, and " + p.LabelShort + " is glad to have seen it.", LetterDefOf.NeutralEvent, new LookTargets(p));
                 return;
             }
+            PitWishes.Write(p, PitWishes.KindWords[Math.Max(0, Math.Min(kind, 3))], "on a comet flying fish in the drowned observatory", kind, true);     // the wish book (round 1631)
             Find.LetterStack.ReceiveLetter("A wish on a comet", head + PitWishes.Come(home, kind), LetterDefOf.PositiveEvent, new LookTargets(p));
+            PitLog log = PitLog.Get;
+            if (log != null && !log.cometThanks.Contains(p.thingIDNumber)) log.cometThanks.Add(p.thingIDNumber);     // owes the wishing floor a coin (round 1385)
         }
 
         // DINING UNDER THE DROWNED STARS (round 675), from the sushi bar's review: a star lamp in the bar's room at night
         // (+0.15, +0.25 once all twelve show), and star charts set out within the bar's reach, three or more different
         // constellations (+0.1, a little more for each beyond three, up to +0.25). Both together, a "planetarium" line.
         public static float Dining(Building_SushiBar bar, ref string why)
+        {
+            float s = Sky(bar, ref why);
+            try { s += MoonViewing(bar, ref why); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] moon-viewing sushi: " + e, 81224529); }
+            return s;
+        }
+
+        // MOON-VIEWING SUSHI (round 1323): a moon shell set out within the bar's reach, on the three nights it is full,
+        // and the diners linger over their plates to look at it: +0.25. Waxing or waning, it is only a shell.
+        public static float MoonViewing(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned || !Full(bar.Map)) return 0f;
+            int h = GenLocalDate.HourOfDay(bar.Map);
+            if (h >= 6 && h < 18) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(MoonShellDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (!all[i].Spawned || !all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                why += ", moon-viewing: a full moon shell set out on the counter, and nobody in any hurry to finish";
+                return 0.25f;
+            }
+            return 0f;
+        }
+
+        static float Sky(Building_SushiBar bar, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
             float stars = 0f;
@@ -260,6 +344,118 @@ namespace OpenSeas
                 if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == EclipseDef && f.Position.InHorDistOf(scope.Position, EclipseRange)) return true;
             }
             return false;
+        }
+
+        // THE FLOOR BLAZES (round 1383). Kill an eclipse sea lion mid-eclipse, within EclipseRange of a telescope, and
+        // every light it was covering comes on at once, and every other light in the floor with it, brighter than they
+        // have ever been: for an hour the whole layer is lit as if by day (PitLight takes Blazing), and a constellation
+        // can be charted at a glance, one look, at any hour. Once a dive (blazed, blazeUntil).
+        public const int BlazeTicks = 2500, StudiedLooks = 2;
+        static Map blazeMap;
+        static int blazeEnds;
+
+        // THE CONJUNCTION (round 1390). Twice a season (the fourth and eleventh days of each quadrum), at noon, the orrery
+        // brittle stars' planets come into line, every one of them, a row of little brass worlds across the floor, and the
+        // lights under them answer: for an hour the floor is at its brightest, by day, as when it blazes (Blazing; one
+        // look to chart). Needs two or more orrery brittle stars alive on the layer. Once a dive (conjoined).
+        public const string OrreryDef = "Fish_Pit_OrreryCrab";
+
+        // THROUGH THE DOME (round 1391). After the whole drowned sky is charted, the dome over the observatory stays open a
+        // crack, on whatever is up there, and once a season (PitLog.domeSeason) something comes down through it while
+        // divers are on the layer, turning over slowly in the water, and settles on the floor among the lights: a lump of
+        // a fallen star, still warm (plasteel, uranium or gold, as a meteorite has), something somebody up there lost
+        // (as on the lost property office's shelves), or a real falling star, a comet flying fish, come down to see.
+        static readonly string[] Ores = { "Plasteel", "Uranium", "Gold" };
+
+        static void Dome(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || Charted() < Constellations.Length) return;
+            int season = GenDate.Year(Find.TickManager.TicksAbs, 0f) * 4 + (int)GenLocalDate.Season(map);
+            if (log.domeSeason == season || !Rand.Chance(0.02f)) return;
+            List<Pawn> ours = new List<Pawn>(map.mapPawns.FreeColonistsSpawned);
+            if (ours.Count == 0) return;
+            Pawn near = ours.RandomElement();
+            IntVec3 c = CellFinder.StandableCellNear(near.Position, map, 8f);
+            if (!c.IsValid) return;
+            log.domeSeason = season;
+            string what;
+            Thing left = null;
+            int roll = Rand.Range(0, 3);
+            if (roll == 0)
+            {
+                ThingDef ore = DefDatabase<ThingDef>.GetNamedSilentFail(Ores.RandomElement());
+                if (ore == null) return;
+                left = ThingMaker.MakeThing(ore);
+                left.stackCount = Math.Min(ore.stackLimit, ore == ThingDefOf.Gold ? Rand.RangeInclusive(10, 25) : Rand.RangeInclusive(8, 15));
+                what = "a lump of a fallen star, black and pitted and still warm to the touch, with " + left.def.label + " in it";
+            }
+            else if (roll == 1)
+            {
+                left = PitLost.Gift();
+                if (left == null) return;
+                what = left.LabelNoCount + ", that somebody, somewhere up there, must have dropped";
+            }
+            else
+            {
+                FishPawn f = PitMenagerie.Spawn(CometDef, map, c);
+                if (f == null) return;
+                what = "a comet flying fish, white and blue-banded, that came down through the crack like a real falling star and has gone off over the floor as if it had always been there";
+                MoteMaker.ThrowText(f.DrawPos, map, "*a falling star*", 4f);
+                Messages.Message("Through the crack the dome of the drowned observatory has stayed open since the whole sky was charted, something has come down, turning over slowly in the water: " + what + ".", new LookTargets(f), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (!GenPlace.TryPlaceThing(left, c, map, ThingPlaceMode.Near)) return;
+            MoteMaker.ThrowText(left.DrawPos, map, "*something comes down*", 4f);
+            Messages.Message("Through the crack the dome of the drowned observatory has stayed open since the whole sky was charted, something has come down, turning over slowly in the water, and settled on the floor among the lights: " + what + ".", new LookTargets(left), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static void Conjunction(Map map, PitMapMemory mem)
+        {
+            if (mem.conjoined || GenLocalDate.HourOfDay(map) != 12) return;
+            int d = GenLocalDate.DayOfQuadrum(map);
+            if (d != 3 && d != 10) return;          // the 4th and 11th days (DayOfQuadrum counts from 0)
+            var orreries = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == OrreryDef) orreries.Add(f);
+            }
+            if (orreries.Count < 2) return;
+            mem.conjoined = true;
+            int now = Find.TickManager.TicksGame;
+            if (mem.blazeUntil < now + BlazeTicks) mem.blazeUntil = now + BlazeTicks;
+            blazeMap = map;
+            blazeEnds = mem.blazeUntil;
+            for (int i = 0; i < orreries.Count; i++) MoteMaker.ThrowText(orreries[i].DrawPos, map, "*in line*", 3f);
+            Messages.Message("Noon, and every orrery brittle star in the drowned observatory has stopped where it is, arms up, and turned its little brass planets until they are all in one line across the floor: a conjunction. The lights under them answer, all at once. For an hour the floor is at its brightest, by day, and a constellation can be charted at a glance.", new LookTargets(orreries[0]), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static bool Blazing(Map map) { return map != null && map == blazeMap && Find.TickManager.TicksGame < blazeEnds; }
+
+        static void Blaze(Map map, PitMapMemory mem, List<Thing> scopes)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now < mem.blazeUntil) { blazeMap = map; blazeEnds = mem.blazeUntil; return; }      // after a load
+            if (mem.blazed) return;
+            List<Thing> dead = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = 0; i < dead.Count; i++)
+            {
+                Corpse c = dead[i] as Corpse;
+                FishPawn f = c == null ? null : c.InnerPawn as FishPawn;
+                if (f == null || f.Fish == null || f.Fish.defName != EclipseDef || c.Age > 600) continue;
+                Thing scope = null;
+                for (int j = 0; j < scopes.Count; j++) if (scopes[j].Position.InHorDistOf(c.Position, EclipseRange)) { scope = scopes[j]; break; }
+                if (scope == null) continue;
+                mem.blazed = true;
+                mem.blazeUntil = now + BlazeTicks;
+                blazeMap = map;
+                blazeEnds = mem.blazeUntil;
+                for (int j = 0; j < scopes.Count; j++) MoteMaker.ThrowText(scopes[j].DrawPos, map, "*blaze*", 3f);
+                MoteMaker.ThrowText(c.DrawPos, map, "*every light comes on*", 5f);
+                Messages.Message("The eclipse sea lion is dead in the middle of its eclipse, and every light in the drowned observatory's floor that it was covering has come on at once, and all the others with them, brighter than they have ever been. For an hour the whole layer is lit as if by day, and every constellation in the floor can be read at a glance.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         public static bool Known(string name) { PitLog log = PitLog.Get; return log != null && log.charted.Contains(name); }
@@ -367,6 +563,63 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("The astronomer points", "While " + p.LabelShort + " had their eye to a telescope in the drowned observatory, the astronomer came: a vast old grey narwhal, mottled pale like a night sky and glowing faintly all over" + (night ? "" : ", bright enough to light the floor in the middle of the day") + ". It laid its long spiralled tusk over " + p.LabelShort + "'s shoulder, very gently, and pointed down the telescope, at a shape in the lights.\n\nWhile the astronomer is on the layer, its light shows the floor by day as well as by night, and it helps: a constellation takes two looks to chart instead of four.", LetterDefOf.PositiveEvent, new LookTargets(p));
         }
 
+        // THE LAYER BELOW (round 1388). By day the floor's lights are too faint to chart, but the first diver of a dive to
+        // put their eye to a telescope by day sees past them, through the floor as if it were glass, to the next layer
+        // down, and what is on it: a stratum, picked now and held (PitLog.foreseenKey/foreseenDepth), so that when the
+        // party goes down the hole, that is the place they find (CesspitDive.Make; the open eye still wins).
+        static void Below(Pawn p, Map map, PitMapMemory mem)
+        {
+            mem.lookedBelow = true;
+            PitLog log = PitLog.Get;
+            CesspitDive cd = CesspitDive.Get;
+            if (log == null || cd == null) return;
+            var pick = new List<PitBiome>();
+            foreach (PitBiome b in PitBiomes.Strata()) if (b.key != Key) pick.Add(b);
+            if (pick.Count == 0) return;
+            PitBiome next = pick.RandomElement();
+            log.foreseenKey = next.key;
+            log.foreseenDepth = cd.depth + 1;
+            var seen = new List<string>();
+            for (int i = 0; i < next.day.Length && seen.Count < 3; i++)
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(next.day[i]);
+                if (d != null) seen.Add(Find.ActiveLanguageWorker.WithIndefiniteArticle(d.label));
+            }
+            MoteMaker.ThrowText(p.DrawPos, map, "*looks further down*", 3f);
+            Find.LetterStack.ReceiveLetter("Down the telescope", p.LabelShort + " has put their eye to one of the drowned observatory's telescopes by day. The lights in the floor are too faint to make anything of, but past them, through the floor as if it were glass, there is another place, further down: " + next.name + "." + (seen.Count > 0 ? " Small and clear, as if it were just under their hand: " + GenText.ToCommaList(seen, true) + "." : "") + "\n\nThat is what is under this layer. When the party goes down the hole, that is where they will come out.", LetterDefOf.NeutralEvent, new LookTargets(p));
+        }
+
+        // THE COLONY FROM BELOW (round 1386). The biggest telescope in the observatory (the first one there) is the
+        // astronomer's own. Once a dive, when a diver charts at it with the astronomer helping, the astronomer swings the
+        // great brass tube round, up instead of down, and lets them look: through all the layers of crystal water, far
+        // above, the colony, from underneath, the way the floor's lights must see it. A letter says what they saw at home
+        // just then (who was there and what they were doing, the weather), and the diver is moved by it (+4, three days).
+        static Thing Biggest(List<Thing> scopes)
+        {
+            Thing first = null;
+            for (int i = 0; i < scopes.Count; i++) if (first == null || scopes[i].thingIDNumber < first.thingIDNumber) first = scopes[i];
+            return first;
+        }
+
+        static void FromBelow(Pawn p, FishPawn astro, Map map, PitMapMemory mem)
+        {
+            Map home = Find.AnyPlayerHomeMap;
+            if (home == null || home == map) return;
+            mem.sawHome = true;
+            var seen = new List<string>();
+            foreach (Pawn x in home.mapPawns.FreeColonistsSpawned)
+            {
+                if (seen.Count >= 4) break;
+                string doing = !x.Awake() ? "asleep" : x.Downed ? "lying hurt" : x.CurJobDef != null && !x.CurJobDef.label.NullOrEmpty() ? x.CurJobDef.label : "standing about";
+                seen.Add(x.LabelShort + " " + doing);
+            }
+            string weather = home.weatherManager != null && home.weatherManager.curWeather != null ? home.weatherManager.curWeather.label : "weather";
+            string people = seen.Count == 0 ? "Nobody was about: the colony was empty and still, waiting for them to come home." : "Small and far and upside down, there they were: " + GenText.ToCommaList(seen, true) + ".";
+            MoteMaker.ThrowText(astro.DrawPos, map, "*turns the telescope up*", 4f);
+            PitThoughts.Give(p, "OS_PitThought_SawHomeFromBelow");
+            Find.LetterStack.ReceiveLetter("The colony from below", "The astronomer has taken the biggest telescope in the drowned observatory in its tusk, the great brass one that is its own, and swung it round, slowly, so that it points up instead of down, and let " + p.LabelShort + " look.\n\nUp through all the layers of crystal water, very far above, the colony, from underneath, the way the lights in the floor must see it: the " + weather + " over it, the roofs from below like the hulls of boats. " + people + "\n\nThe astronomer let them look as long as they liked.", LetterDefOf.PositiveEvent, new LookTargets(p));
+        }
+
         static void Chart(Pawn p, Thing scope, Map map)
         {
             if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, 2000f, true);
@@ -388,6 +641,75 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] star chart: " + e, 81224062); }
             try { if (Charted() == Constellations.Length) Whole(p, map); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the whole drowned sky: " + e, 81224069); }
+        }
+
+        public const int ForeHour = 18, DueHour = 6;
+        public const float EyeReach = 3f;
+
+        // hourly (PitBottles): the keeper's telescope with the astronomer's eye by it shows tomorrow's weather (round 1431)
+        public static void Forecast()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            if (!log.foreWeather.NullOrEmpty())         // a forecast for a map that is gone is forgotten
+            {
+                bool there = false;
+                foreach (Map m in Find.Maps) if (m.uniqueID == log.foreMap) there = true;
+                if (!there) { log.foreWeather = null; log.foreMap = -1; }
+            }
+            foreach (Map map in Find.Maps)
+            {
+                if (!map.IsPlayerHome) continue;
+                int h = GenLocalDate.HourOfDay(map);
+                if (h == DueHour && log.foreMap == map.uniqueID && !log.foreWeather.NullOrEmpty())
+                {
+                    WeatherDef due = DefDatabase<WeatherDef>.GetNamedSilentFail(log.foreWeather);
+                    log.foreWeather = null; log.foreMap = -1;
+                    if (due == null) continue;
+                    if (map.weatherManager.curWeather != due) map.weatherManager.TransitionTo(due);
+                    Messages.Message("The weather the keeper's telescope saw coming last night has come, " + due.label + ", on the hour, as it said.", MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
+                if (h != ForeHour || !log.foreWeather.NullOrEmpty()) continue;
+                Thing scope = Scope(map);
+                if (scope == null) continue;
+                WeatherDef next = Pick(map);
+                if (next == null) continue;
+                log.foreWeather = next.defName; log.foreMap = map.uniqueID;
+                MoteMaker.ThrowText(scope.DrawPos, map, "*tomorrow: " + next.label + "*", 5f);
+                Messages.Message("Through the keeper's telescope, with the astronomer's eye set by it, you can see further than the sky goes: tomorrow, coming up over the edge of the world in the dusk, small and plain. It will be " + next.label + " by morning.", new LookTargets(scope), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        static Thing Scope(Map map)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(PitLighthouse.TelescopeDef);
+            if (sd == null) return null;
+            List<Thing> scopes = map.listerThings.ThingsOfDef(sd);
+            string[] eyes = { EyeDef, LampDef };
+            for (int i = 0; i < scopes.Count; i++)
+            {
+                if (!scopes[i].Spawned) continue;
+                for (int e = 0; e < eyes.Length; e++)
+                {
+                    ThingDef ed = DefDatabase<ThingDef>.GetNamedSilentFail(eyes[e]);
+                    if (ed == null) continue;
+                    List<Thing> all = map.listerThings.ThingsOfDef(ed);
+                    for (int k = 0; k < all.Count; k++) if (all[k].Spawned && all[k].Position.InHorDistOf(scopes[i].Position, EyeReach)) return scopes[i];
+                }
+            }
+            return null;
+        }
+
+        static WeatherDef Pick(Map map)
+        {
+            if (map.Biome == null || map.Biome.baseWeatherCommonalities == null) return null;
+            float temp = map.mapTemperature.OutdoorTemp;
+            var ok = new List<WeatherCommonalityRecord>();
+            foreach (WeatherCommonalityRecord r in map.Biome.baseWeatherCommonalities)
+                if (r != null && r.weather != null && r.commonality > 0f && r.weather.temperatureRange.Includes(temp)) ok.Add(r);
+            if (ok.Count == 0) return null;
+            return ok.RandomElementByWeight(delegate (WeatherCommonalityRecord r) { return r.commonality; }).weather;
         }
 
         // round 671: the diver draws the constellation out, and the chart comes home in their hands
@@ -464,6 +786,20 @@ namespace OpenSeas
         }
     }
 
+    // the great star chart foretells the comet (round 1387)
+    public class CompPitGreatChart : ThingComp
+    {
+        public override string CompInspectStringExtra()
+        {
+            int day = PitStars.CometDay();
+            if (day < 0) return null;
+            int to = day - GenDate.DaysPassed;
+            return "Read by the lights, the next comet flying fish crosses the drowned observatory " + (to <= 0 ? "tonight." : to == 1 ? "tomorrow night." : "in " + to + " nights.");
+        }
+    }
+
+    public class CompProperties_PitGreatChart : CompProperties { public CompProperties_PitGreatChart() { compClass = typeof(CompPitGreatChart); } }
+
     // a moon abalone's shell, waxing and waning with the drowned moon (round 677)
     public class CompPitMoonShell : ThingComp
     {
@@ -497,6 +833,8 @@ namespace OpenSeas
             {
                 CompPitStarChart c = parent.TryGetComp<CompPitStarChart>();
                 if (c != null) c.readers.Add(usedBy.thingIDNumber);
+                PitLog log = PitLog.Get;
+                if (log != null && !log.chartStudied.Contains(usedBy.thingIDNumber)) log.chartStudied.Add(usedBy.thingIDNumber);      // round 1384
                 string name = c != null && !c.constellation.NullOrEmpty() ? c.constellation : "a constellation";
                 if (usedBy.skills != null) usedBy.skills.Learn(SkillDefOf.Intellectual, PitStars.ReadXp, true);
                 PitThoughts.Give(usedBy, "OS_PitThought_ReadStarChart");
@@ -504,6 +842,34 @@ namespace OpenSeas
                 Messages.Message(usedBy.LabelShort + " has studied a star chart of " + name + ", drawn from the lights in the floor of the drowned observatory, and could find it now with their eyes shut.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading a star chart: " + e, 81224063); }
+        }
+    }
+
+    // A PLANETARIUM IN THE BEDROOM (round 1322): star charts of all twelve constellations (or the great chart) in the
+    // room where a colonist has their bed, and they sleep under the drowned sky: +4, for as long as it is so.
+    public class ThoughtWorker_PitPlanetarium : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || p.ownership == null) return ThoughtState.Inactive;
+            Building_Bed bed = p.ownership.OwnedBed;
+            if (bed == null || !bed.Spawned) return ThoughtState.Inactive;
+            Room room = bed.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return ThoughtState.Inactive;
+            return Whole(room) ? ThoughtState.ActiveDefault : ThoughtState.Inactive;
+        }
+
+        public static bool Whole(Room room)
+        {
+            var seen = new HashSet<string>();
+            foreach (Thing t in room.ContainedAndAdjacentThings)
+            {
+                if (t.def.defName == PitStars.GreatChartDef) return true;
+                if (t.def.defName != PitStars.ChartDef) continue;
+                CompPitStarChart c = t.TryGetComp<CompPitStarChart>();
+                if (c != null && !c.constellation.NullOrEmpty() && Array.IndexOf(PitStars.Constellations, c.constellation) >= 0) seen.Add(c.constellation);
+            }
+            return seen.Count >= PitStars.Constellations.Length;
         }
     }
 }

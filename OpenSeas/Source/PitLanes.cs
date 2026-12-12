@@ -52,6 +52,18 @@
 //    are awake in its room, they play a game of skittles, PlayJoy recreation each, and OS_PitThought_Skittles (+2), or +3
 //    for whoever beats the house record, which it keeps. From then on nothing hunts in the bowling alley
 //    (PitLanes.Closed, in PitHunt). PitLog.lanesClosed. ErrorOnce 81224255.
+//  - Also (round 1517): The last game of the night the water came, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.gamesFinished at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - THE SEVEN-TEN SPLIT (round 1536). Two tenpin cranes standing (not knocked down) SplitMin to SplitMax apart are the
+//    seven-ten split, the one nobody makes. A diver who is between them (in the middle of the line from one to the
+//    other, within SplitLane of it, and not within SplitClear of either), once a dive each diver (splitBy), has made
+//    the impossible spare: SplitJoy recreation, OS_PitThought_SevenTen (+3), and they are lucky for the rest of the
+//    dive: the strike Cape buffalo goes on past them even when they stand still (RollPastThem). ErrorOnce 81237460.
+//    Also: the score numbats' ColonyScore now counts every stratum built since the bowling alley (the hospital to the
+//    canal, the tailor, chemist, barber and bandstand lists), and ten for each of those finished; ScoreGood and
+//    ScoreGreat raised to match.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -76,13 +88,14 @@ namespace OpenSeas
         public const float ReturnReach = 1.5f, ReturnBlood = 0.3f, ReturnRest = 0.25f;
         public const string ScoreDef = "Fish_Pit_ScoreCuttle";
         public const float ScoreReach = 2f;
-        public const int ScoreGood = 60, ScoreGreat = 150;
+        public const int ScoreGood = 100, ScoreGreat = 300;
         public const string ShoeDef = "Fish_Pit_ShoeJelly", ShodDef = "OS_PitShod";
         public const float ShoeReach = 1.5f, ShodSight = 0.6f;
         public const string StrikeSharkDef = "Fish_Pit_StrikeShark";
         public const float RollReach = 2.5f;
         public const int RollPast = 8, RollStun = 240, RollCool = 1200;
         public const float SetReach = 2f, SetGather = 6f, SetJoy = 0.1f;
+        public const float SplitMin = 4f, SplitMax = 9f, SplitLane = 1.5f, SplitClear = 1.5f, SplitJoy = 0.12f;
         public const string HomeDef = "OS_PitHomeSkittles";
 
         // "whose game|what they needed in the last frame": sixteen games the water stopped.
@@ -109,6 +122,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Games[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Needed(int i) { string s = Games[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last game (the last of Games) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Games.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.gamesFinished.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -116,7 +139,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.lanesClosed && fin.gamesFinished.Count >= Games.Length) { LastGame(map, fin); return; }
+            if (fin != null && !fin.lanesClosed && Known(fin) >= Ordinary) { LastGame(map, fin); return; }
             if (!mem.perfectSeen) PerfectGame(map, mem);
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(LaneDef);
             if (def == null) return;
@@ -125,6 +148,7 @@ namespace OpenSeas
             Gutters(map, mem, lanes);
             Strikes(map, mem);
             SetUp(map, mem);
+            Split(map, mem);
             BallReturn(map, mem);
             Scoreboard(map, mem);
             Shoes(map, mem);
@@ -149,8 +173,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Games.Length; i++) if (log == null || !log.gamesFinished.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Games.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.gamesFinished.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Bowl(Pawn p, Thing lane, Map map)
@@ -162,7 +186,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FrameJoy;
             PitThoughts.Give(p, "OS_PitThought_LastFrame");
             MoteMaker.ThrowText(lane.DrawPos, map, "*CRASH*", 5f);
-            Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found a ball on the approach of a lane in the drowned bowling alley, and over the lane a game chalked on the scoreboard, all but the last frame: " + Whose(i) + ", who needed " + Needed(i) + ". " + p.LabelShort + " bowled it for them, the frame the water stopped, slow and heavy down the drowned boards, and the pins went down, and the score chalked itself in." + (isNew ? " (" + Known(log) + " of " + Ordinary + " games.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the last game (round 979)
@@ -173,6 +197,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.lanesClosed = true;
+            if (!log.gamesFinished.Contains(Whose(Games.Length - 1))) log.gamesFinished.Add(Whose(Games.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -228,7 +253,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LastFrame");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a perfect game*", 6f);
-                Messages.Message("The perfect-game uintatherium went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.gamesFinished.Count + " of " + Games.Length + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The perfect-game uintatherium went the whole length of the drowned bowling alley in one long, straight, perfect roll, maple-pale and spotted red, and at the end of every lane every pin went down at once, and every scoreboard chalked up a strike in its last frame, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " games.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -336,6 +361,51 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the seven-ten split (round 1536)
+        static void Split(Map map, PitMapMemory mem)
+        {
+            List<Pawn> pins = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.splitBy.Contains(p.thingIDNumber)) continue;
+                if (pins == null)
+                {
+                    pins = new List<Pawn>();
+                    foreach (Pawn c in PitLido.Alive(map, PinDef)) if (!Hunting(c) && !mem.pinsDown.Contains(c.thingIDNumber)) pins.Add(c);
+                    if (pins.Count < 2) return;
+                }
+                Pawn a = null, b = null;
+                for (int i = 0; i < pins.Count && a == null; i++)
+                    for (int j = i + 1; j < pins.Count; j++)
+                        if (Between(p.Position, pins[i].Position, pins[j].Position)) { a = pins[i]; b = pins[j]; break; }
+                if (a == null) continue;
+                mem.splitBy.Add(p.thingIDNumber);
+                try
+                {
+                    if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += SplitJoy;
+                    PitThoughts.Give(p, "OS_PitThought_SevenTen");
+                    MoteMaker.ThrowText(p.DrawPos, map, "*the seven-ten*", 5f);
+                }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.Split: " + e, 81237460); } catch { } }
+                int apart = (int)Math.Round(a.Position.DistanceTo(b.Position));
+                Messages.Message(p.LabelShort + " went between two tenpin cranes standing " + apart + " cells apart in the drowned bowling alley, one at each far corner like the seven and the ten pin left after a bad first ball, and brushed neither, and up on the nearest scoreboard the chalk moved by itself and drew a spare, a little slash in the corner of the frame. The seven-ten split, the spare that nobody makes. " + p.LabelShort + " has made it, and is lucky for the rest of the dive: even the strike Cape buffalo will miss them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // Whether at is in the middle of the line from a to b (a split SplitMin to SplitMax wide), near the line, and clear of both pins.
+        static bool Between(IntVec3 at, IntVec3 a, IntVec3 b)
+        {
+            float abx = b.x - a.x, abz = b.z - a.z;
+            float len2 = abx * abx + abz * abz;
+            if (len2 < SplitMin * SplitMin || len2 > SplitMax * SplitMax) return false;
+            if (at.InHorDistOf(a, SplitClear) || at.InHorDistOf(b, SplitClear)) return false;
+            float apx = at.x - a.x, apz = at.z - a.z;
+            float t = (apx * abx + apz * abz) / len2;
+            if (t < 0.25f || t > 0.75f) return false;
+            float px = apx - t * abx, pz = apz - t * abz;
+            return px * px + pz * pz <= SplitLane * SplitLane;
+        }
+
         // ---------------------------------------------------------------- the ball return (round 973)
         static void BallReturn(Map map, PitMapMemory mem)
         {
@@ -369,12 +439,19 @@ namespace OpenSeas
             if (l == null) return 0;
             int s = l.gamesFinished.Count + l.pledgesRedeemed.Count + l.rescuesThanked.Count + l.figuresNamed.Count + l.headlinesPrinted.Count
                 + l.callsPut.Count + l.skatesHired.Count + l.flavoursTasted.Count + l.socksPaired.Count + l.roomKeys.Count;
-            if (l.pawnshopClosed) s += 10;
-            if (l.fireStationClosed) s += 10;
-            if (l.waxworksClosed) s += 10;
-            if (l.printworksClosed) s += 10;
-            if (l.exchangeClosed) s += 10;
-            if (l.bandstandClosed) s += 10;
+            // Round 1536: and everything built since the bowling alley, which the board had never been told about.
+            s += l.tunesHeard.Count + l.suitsMeasured.Count + l.remediesGiven.Count + l.stylesCut.Count + l.patientsDischarged.Count
+                + l.forecastsRead.Count + l.noticesRead.Count + l.jobsDone.Count + l.boatsLaunched.Count + l.sacksGround.Count
+                + l.potsFired.Count + l.slatesDone.Count + l.casksTapped.Count + l.cheesesUnwrapped.Count + l.coilsLaidOut.Count
+                + l.jarsOpened.Count + l.boatsThrough.Count + l.birdsHome.Count;
+            bool[] closed =
+            {
+                l.pawnshopClosed, l.fireStationClosed, l.waxworksClosed, l.printworksClosed, l.exchangeClosed, l.bandstandClosed,
+                l.tailorClosed, l.chemistClosed, l.barberClosed, l.parlourClosed, l.rinkClosed, l.lanesClosed, l.hospitalClosed,
+                l.weatherClosed, l.townHallClosed, l.garageClosed, l.boatyardClosed, l.millClosed, l.potteryClosed, l.smithyClosed,
+                l.breweryClosed, l.dairyClosed, l.ropewalkClosed, l.apiaryClosed, l.canalClosed
+            };
+            for (int i = 0; i < closed.Length; i++) if (closed[i]) s += 10;
             return s;
         }
 
@@ -432,7 +509,7 @@ namespace OpenSeas
                 if (mem.rolledAt.TryGetValue(s.thingIDNumber, out last) && now - last < RollCool) continue;
                 Pawn d = null;
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
-                    if (!p.Downed && p.pather != null && p.pather.Moving && p.Position.InHorDistOf(s.Position, RollReach)) { d = p; break; }
+                    if (!p.Downed && p.pather != null && (p.pather.Moving || mem.splitBy.Contains(p.thingIDNumber)) && p.Position.InHorDistOf(s.Position, RollReach)) { d = p; break; }
                 if (d == null) continue;
                 IntVec3 dir = d.Position - s.Position;
                 float len = dir.LengthHorizontal;
@@ -453,7 +530,8 @@ namespace OpenSeas
                 }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitLanes.RollPastThem: " + e, 81224254); } catch { } }
                 MoteMaker.ThrowText(d.DrawPos, map, "*whoosh*", 4f);
-                Messages.Message("The strike Cape buffalo came at " + d.LabelShort + " the way a ball comes down a lane, straight and heavy and all at once, and " + d.LabelShort + ", who was on the move, stepped aside, and it went straight on past them and into whatever was there, CRASH, and lay among it, stunned. A ball cannot turn. (A diver who stands still is a pin.)", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+                bool lucky = !d.pather.Moving;
+                Messages.Message("The strike Cape buffalo came at " + d.LabelShort + " the way a ball comes down a lane, straight and heavy and all at once, and " + (lucky ? d.LabelShort + " did not even move, and it missed them anyway, the way a ball misses the one pin left standing after a split, and went" : d.LabelShort + ", who was on the move, stepped aside, and it went") + " straight on past them and into whatever was there, CRASH, and lay among it, stunned. A ball cannot turn." + (lucky ? " (Whoever makes the seven-ten is lucky all dive.)" : " (A diver who stands still is a pin.)"), new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -526,7 +604,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, topScore >= Pins * 3 ? "*all nine, three times*" : "*clatter*", 4f);
                 Messages.Message("After supper " + players.Count + " of them set up the skittles from the drowned bowling alley and played a game: " + string.Join(", ", scores.ToArray()) + ". " + (record ? top.LabelShort + " set a new house record, " + topScore + ", and it was chalked on the board." : "The house record stands: " + best + ", " + bestBy + "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the alley's skittles: " + e, 81224255); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the alley's skittles: " + e, 81237013); } catch { } }
         }
 
         public override string GetInspectString()

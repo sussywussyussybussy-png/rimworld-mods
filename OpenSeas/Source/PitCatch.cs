@@ -192,7 +192,7 @@ namespace OpenSeas
 
         public override void GameComponentTick()
         {
-            if (Find.TickManager.TicksGame % 250 == 41) try { PitSub.Tick(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler below: " + e, 81224325); }
+            if (Find.TickManager.TicksGame % 250 == 41) try { PitSub.Tick(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler below: " + e, 81237035); }
             if (fish.Count == 0 || Find.TickManager.TicksGame % 20 != 0) return;
             try
             {
@@ -215,7 +215,7 @@ namespace OpenSeas
                     f.Notify_Teleported(false, true);
                 }
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lassoed fish following: " + e, 81224321); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lassoed fish following: " + e, 81237031); }
         }
 
         static IntVec3 Behind(Pawn by, Map map)
@@ -584,7 +584,7 @@ namespace OpenSeas
                 e = src.GetEnumerator();
                 while (e.MoveNext()) if (e.Current != null) got.Add(e.Current);
             }
-            catch (Exception ex) { Log.ErrorOnce("[Open Seas] the sub-hauler's own buttons failed (shown without them): " + ex.Message, 81224326); }
+            catch (Exception ex) { Log.ErrorOnce("[Open Seas] the sub-hauler's own buttons failed (shown without them): " + ex.Message, 81237036); }
             finally { try { if (e != null) e.Dispose(); } catch (Exception) { } }
             return got;
         }
@@ -595,7 +595,7 @@ namespace OpenSeas
             else foreach (Gizmo g in Guarded(__result)) yield return g;      // a sub-hauler: its own buttons failing must not take the interface down
             List<Gizmo> mine = new List<Gizmo>();
             try { foreach (Gizmo g in Buttons(__instance)) mine.Add(g); Command s = PitStrikeButton.For(__instance); if (s != null) mine.Add(s); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler's buttons: " + e, 81224324); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the sub-hauler's buttons: " + e, 81237034); }
             for (int i = 0; i < mine.Count; i++) yield return mine[i];
         }
 
@@ -757,7 +757,7 @@ namespace OpenSeas
                     }
                     catch (Exception) { }
                     try { s.got = Collect(s); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the submarine strike: " + e, 81224322); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the submarine strike: " + e, 81237032); }
                     string what = s.got == 0 ? "found nothing down in the marked water" : "took " + s.got + " fish alive";
                     Messages.Message("The sub-hauler " + what + ".", new TargetInfo(s.at, map), s.got > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
                 }

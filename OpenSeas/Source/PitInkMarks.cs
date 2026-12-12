@@ -22,7 +22,7 @@ namespace OpenSeas
             "Letters not sent. Letters sent and not opened. Lists of things to buy, long after there was anyone to buy them.",
             "We file them by the hand that wrote them, and by how much it shook.",
             "Nothing is lent. Nothing is overdue. The sea brings them down and we put them away.",
-            "The lice keep the margins clean. The quillfish keep the spines straight. The archivist knows where everything is, and will not say.",
+            "The roaches keep the margins clean. The quillfish keep the spines straight. The archivist knows where everything is, and will not say.",
             "We write at night, when the light is out, so that nobody reads over our arms.",
             "What we write is the index. It is very long, and it is not finished, and it is not meant to be.",
             "Under D, for divers: a short entry, and growing. Every one who comes down has a line in it, and most of them have two.",

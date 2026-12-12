@@ -43,11 +43,32 @@
 //    and the voice names it after them (PitLog.skyName). A letter; every colonist is "a constellation of our own" (+5),
 //    and that colonist is "I am in the sky" (+10). The celestial globe shows it from then on, and a sushi bar by it
 //    gets NamedStars more.
+//  - THANK YOU (round 1469, Show). When the show's constellation is one the colony has seen before, WrongOdds the voice
+//    names it wrong, and a diver who has looked up at the dome before calls out the right name: it stops, crackles,
+//    says "...thank you", and starts again. The diver is "put the planetarium right" (+2).
+//  - MOONLIT GARDENS (round 1468, Resting_Post). At home, plants within MoonGarden of a piece of the moon set down do
+//    not rest at night: they go on growing by its light as if it were day.
+//  - THE METEOR SHOWER (round 1477, Shower). Once a season (PitLog.showerSeason, a quadrum), the first night hour
+//    (ShowerFrom to ShowerTo) a dive is in the planetarium, the dome fills with meteor arrow worms: ShowerWorms of them
+//    shoot in across it (spawned, they stay), and every diver makes a wish at once (Wish: an inspiration if one is to be
+//    had) and is "a night of shooting stars" (+4, three days). A letter. It counts as their wish for the dive.
+//  - SPINNING THE GLOBE (round 1478, Fortune). At home, the celestial globe has "Spin the globe": a colonist chosen goes
+//    and spins it and stops it with a finger (JobDriver_PitSpinGlobe), once a day each (Building_PitNeverGlobe.spunDay).
+//    Under the finger is one of the twenty-four (or, once named, the twenty-fifth, one chance in twenty-five): if the
+//    colony has seen it, it is gold and gives its fortune for the day (Fortunes: good +3, fair +1, poor -1); if not,
+//    it is blank, "an unwritten fortune" (+1); the twenty-fifth, the colony's own, +4. OS_PitThought_GlobeFortune.
+//  - DREAMS UNDER THE LENS (round 1593, LensDream). A projector lens at home counts the nights each colonist sleeps in
+//    its room (Building_PitProjectorLens.nights, once a night each, between ten at night and six in the morning); after
+//    LensNights they dream one of the constellations the colony has not seen, and it counts as seen ("dreamed a
+//    constellation", +2), or, with all seen, an old one (+1). The lens's inspect line shows the nights. ErrorOnce 81237740-1.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using HarmonyLib;
+using Verse.AI;
+using System.Reflection;
 
 namespace OpenSeas
 {
@@ -77,6 +98,33 @@ namespace OpenSeas
         public const int UsherLooks = 2;
         public const float SeatRest = 0.35f, DomeStars = 0.1f;
         public const string GlobeDef = "OS_PitNeverGlobe", BlackoutDef = "Fish_Pit_BlackoutShark", MoonPieceDef = "OS_PitMoonPiece";
+
+        // ---------------------------------------------------------------- moonlit gardens (round 1468)
+        // Plants within MoonGarden of a piece of the moon do not rest at night: they keep growing by its light.
+        public const float MoonGarden = 5f, WrongOdds = 0.3f;
+
+        public static void PatchMoon(Harmony h, List<string> notes)
+        {
+            MethodInfo m = AccessTools.PropertyGetter(typeof(Plant), "Resting");
+            if (m != null) h.Patch(m, null, new HarmonyMethod(typeof(PitPlanetarium), "Resting_Post"));
+            else notes.Add("moonlit gardens: plants' night rest was not found, so a piece of the moon does not keep them growing");
+        }
+
+        static ThingDef moonDef;
+        static void Resting_Post(Plant __instance, ref bool __result)
+        {
+            if (!__result) return;
+            try
+            {
+                if (__instance == null || !__instance.Spawned) return;
+                if (moonDef == null) moonDef = DefDatabase<ThingDef>.GetNamedSilentFail(MoonPieceDef);
+                if (moonDef == null) return;
+                List<Thing> moons = __instance.Map.listerThings.ThingsOfDef(moonDef);
+                for (int i = 0; i < moons.Count; i++)
+                    if (moons[i].Spawned && moons[i].Position.InHorDistOf(__instance.Position, MoonGarden)) { __result = false; return; }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a moonlit garden: " + e, 81237146); }
+        }
         public const int GlobeAt = 6;
         public const float GlobeStarEach = 0.01f, GlobeStarMax = 0.2f;
 
@@ -112,6 +160,77 @@ namespace OpenSeas
         public static string Name(string c) { int i = c.IndexOf('|'); return i < 0 ? c : c.Substring(0, i); }
         public static string Meaning(string c) { int i = c.IndexOf('|'); return i < 0 ? "" : c.Substring(i + 1); }
 
+        // ---------------------------------------------------------------- spinning the globe (round 1478)
+        // A fortune for the day for each constellation, in the same order: g good, f fair, p poor.
+        static readonly string[] Fortunes =
+        {
+            "g|someone is coming home; put the kettle on, and a second cup out",
+            "p|something lost a long time ago is still going down; let it",
+            "f|things will be stirred round today, slowly, and come out much the same",
+            "f|you will nearly meet someone; tomorrow, perhaps",
+            "f|you will find something that belongs to someone else; give it back",
+            "p|one thing today will be off on its own, and it may be you",
+            "p|do not go down any further than you have to",
+            "p|the best of it will get away; the rest is still good to eat",
+            "f|a place will be kept for you, whether you come or not",
+            "f|keep your voice down today, and all will be well",
+            "f|you will go the wrong way at least once, and it will be the more interesting way",
+            "f|you will be looked at today, and kept safe, and not let out",
+            "g|the morning will be poured out for you, and there will be plenty",
+            "p|something will be left halfway; it is not your fault",
+            "g|keep your arms out and you will not go under",
+            "f|there is a door you have not opened; not today",
+            "p|something meant to be there will not be; the ring round it is still pretty",
+            "p|you will go down for something and come up with nothing, and go down again tomorrow",
+            "g|someone is waiting for you, and does not mind how long",
+            "g|today is lucky, which nobody believes, which does not stop it",
+            "g|keep one steady thing, and let the rest go round",
+            "f|you will be a different shape by evening, and nobody will mind",
+            "f|half of something is behind you now",
+            "p|everybody knows whose it is; sit in it a while, it will not mind",
+        };
+        public const string FortuneThought = "OS_PitThought_GlobeFortune", SpinJob = "OS_PitSpinGlobe";
+        public const int SpinTicks = 150;
+
+        // The colonist has spun the globe and stopped it with a finger.
+        public static void Fortune(Pawn p, Building_PitNeverGlobe globe)
+        {
+            if (p == null || globe == null || !globe.Spawned) return;
+            int today = GenDate.DaysPassed;
+            if (globe.SpunToday(p)) return;
+            globe.spunDay[p.thingIDNumber] = today;
+            PitLog log = PitLog.Get;
+            bool named = log != null && log.skyNamed && !string.IsNullOrEmpty(log.skyName);
+            int r = Rand.Range(0, Constellations.Length + (named ? 1 : 0));
+            int stage; string text;
+            if (r >= Constellations.Length)
+            {
+                stage = 4;
+                text = p.LabelShort + " spun the celestial globe and stopped it with a finger, and under the finger was " + log.skyName + ", the twenty-fifth, the one that is one of us, in gold. Its fortune for today, as far as anyone can read it: you are in the sky, all of you, and that will do.";
+            }
+            else
+            {
+                string c = Constellations[r];
+                bool gold = log != null && log.skySeen.Contains(Name(c));
+                if (!gold)
+                {
+                    stage = 3;
+                    text = p.LabelShort + " spun the celestial globe and stopped it with a finger, and under the finger there was only blank blue, where a constellation the colony has not seen yet is waiting to be drawn in. No fortune today, then: nothing written, and so nothing decided.";
+                }
+                else
+                {
+                    string f = r < Fortunes.Length ? Fortunes[r] : "f|much the same as yesterday";
+                    stage = f[0] == 'g' ? 0 : f[0] == 'p' ? 2 : 1;
+                    text = p.LabelShort + " spun the celestial globe and stopped it with a finger, and under the finger was " + Name(c) + ", in gold. Its fortune for today: " + Meaning(f) + ".";
+                }
+            }
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(FortuneThought);
+            if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.RemoveMemoriesOfDef(t);
+            PitThoughts.Give(p, FortuneThought, stage);
+            MoteMaker.ThrowText(globe.DrawPos, globe.Map, stage == 3 ? "*blank*" : stage == 4 ? "*you*" : "*tick*", 3f);
+            Messages.Message(text, new LookTargets(p), stage == 2 ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -126,6 +245,14 @@ namespace OpenSeas
                 try { Show(map, Projectors(map)); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the planetarium show: " + e, 81224149); }
             }
+            if (!mem.matinee && GenLocalDate.HourOfDay(map) == MatineeHour)
+            {
+                mem.matinee = true;
+                try { Matinee(map, Projectors(map)); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the planetarium matinee: " + e, 81237147); }
+            }
+            try { Shower(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the meteor shower: " + e, 81237160); }
             if (!mem.moonRose && Whale(map) != null)
             {
                 mem.moonRose = true;
@@ -230,6 +357,39 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the matinee (round 1470)
+        // At two in the afternoon, once a dive, a short show for the day creatures: the usher pineconefish sit in the
+        // seats themselves, and a diver who is in among them (within Reach + 1 of one) when it ends is applauded.
+        public const int MatineeHour = 14;
+        static void Matinee(Map map, List<Thing> projectors)
+        {
+            var ushers = new List<Pawn>();
+            foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = a as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == UsherDef) ushers.Add(f);
+            }
+            if (ushers.Count == 0) return;
+            string c = Constellations[Rand.Range(0, Constellations.Length)];
+            for (int i = 0; i < projectors.Count; i++) MoteMaker.ThrowText(projectors[i].DrawPos, map, "*matinee*", 4f);
+            var clapped = new List<string>();
+            Pawn first = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                bool among = false;
+                for (int i = 0; i < ushers.Count; i++) if (ushers[i].Position.InHorDistOf(p.Position, Reach + 1f)) { among = true; break; }
+                if (!among) continue;
+                if (first == null) first = p;
+                clapped.Add(p.LabelShort);
+                PitThoughts.Give(p, "OS_PitThought_Matinee");
+                MoteMaker.ThrowText(p.DrawPos, map, "*applause*", 4f);
+            }
+            for (int i = 0; i < ushers.Count; i++) MoteMaker.ThrowText(ushers[i].DrawPos, map, clapped.Count > 0 ? "*clap clap*" : "*click*", 3f);
+            if (clapped.Count == 0) return;
+            Messages.Message("Two o'clock in the drowned planetarium: the matinee. The ushers put their little jaw-torches out and sat down in the tip-up seats themselves, a whole row of pineconefish, and the dome showed " + Name(c) + " in the daytime, faintly, for them. " + string.Join(", ", clapped.ToArray()) + (clapped.Count == 1 ? " was sitting in among them" : " were sitting in among them") + ", and when the stars went out the ushers turned round in their seats and clapped, with their fins, at " + (clapped.Count == 1 ? "them" : "them all") + ", as if they had been the show.", new LookTargets(first), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // ---------------------------------------------------------------- the tip-up seats (round 762)
         static void Seats(Map map, PitMapMemory mem)
         {
@@ -255,8 +415,29 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + SeatRest);
                 PitThoughts.Give(p, "OS_PitThought_StarNap");
                 MoteMaker.ThrowText(p.DrawPos, map, "*zzz*", 3f);
-                Messages.Message("An usher pineconefish in the drowned planetarium blinked the little torch on its jaw at " + p.LabelShort + ", and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                string dream = "";
+                try { dream = Dream(p, map); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a dream in a tip-up seat: " + e, 81237148); }
+                Messages.Message("An usher pineconefish in the drowned planetarium blinked the little torch on its jaw at " + p.LabelShort + ", and showed them along a row to a seat, very particular about which one, and they sat, and it tipped back, and they looked up at the stars of a sky that never was going slowly round, and they fell asleep. They woke up rested." + dream, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // A diver asleep in a tip-up seat dreams one constellation the colony has not seen, and it counts as seen (round 1471).
+        static string Dream(Pawn p, Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return "";
+            var unseen = new List<string>();
+            for (int i = 0; i < Constellations.Length; i++)
+                if (!log.skySeen.Contains(Name(Constellations[i]))) unseen.Add(Constellations[i]);
+            if (unseen.Count == 0) return "";
+            string c = unseen.RandomElement();
+            log.skySeen.Add(Name(c));
+            PitThoughts.Give(p, "OS_PitThought_NeverSky");
+            MoteMaker.ThrowText(p.DrawPos, map, "*" + Name(c) + "*", 4f);
+            try { TwentyFifth(p, map, log); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the twenty-fifth constellation: " + e, 81224152); }
+            return " And asleep they dreamed of stars the dome had never shown anyone: " + Name(c) + ", " + Meaning(c) + ". When they told it, nobody doubted them. The colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + ".";
         }
 
         public static float Globe(Building_SushiBar bar, ref string why)
@@ -311,14 +492,65 @@ namespace OpenSeas
                 mem.wished.Add(p.thingIDNumber);
                 MoteMaker.ThrowText(eel.DrawPos, map, "*whoosh*", 3f);
                 PitThoughts.Give(p, "OS_PitThought_WishedOnStar");
-                bool came = false;
-                if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
-                {
-                    InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
-                    if (d != null) came = p.mindState.inspirationHandler.TryStartInspiration(d, p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
-                }
+                bool came = Wish(p, p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, and made a wish, quickly, before it was gone.");
                 if (!came) Messages.Message(p.LabelShort + " saw a meteor arrow worm shoot across the dome of the drowned planetarium, white and fast, from one side to the other, and made a wish before it was gone. Nothing has happened yet. It might still.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        // A wish on a shooting star: an inspiration, if one is to be had. True if it came.
+        static bool Wish(Pawn p, string reason)
+        {
+            bool came = false;
+            if (p.mindState != null && p.mindState.inspirationHandler != null && !p.mindState.inspirationHandler.Inspired)
+            {
+                InspirationDef d = p.mindState.inspirationHandler.GetRandomAvailableInspirationDef();
+                came = d != null && p.mindState.inspirationHandler.TryStartInspiration(d, reason);
+            }
+            PitWishes.Write(p, null, "on a shooting star under the dome of the drowned planetarium, not out loud", -1, came);     // the wish book (round 1631)
+            return came;
+        }
+
+        // ---------------------------------------------------------------- the meteor shower (round 1477)
+        // Once a season, on the first night hour of a dive in the planetarium, the dome fills with meteor arrow worms and
+        // every diver wishes at once.
+        public const int ShowerFrom = 22, ShowerTo = 4, ShowerWorms = 6;
+        public const float ShowerSpread = 12f;
+        static void Shower(Map map, PitMapMemory mem)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            int season = GenDate.DaysPassed / GenDate.DaysPerQuadrum;
+            if (log.showerSeason == season) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < ShowerFrom && h >= ShowerTo) return;
+            var divers = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (!p.Downed) divers.Add(p);
+            if (divers.Count == 0) return;
+            log.showerSeason = season;
+            int came = 0;
+            for (int i = 0; i < ShowerWorms; i++)
+            {
+                Pawn by = divers[i % divers.Count];
+                IntVec3 at = CellFinder.RandomClosewalkCellNear(by.Position, map, (int)ShowerSpread);
+                FishPawn w = PitMenagerie.Spawn(MeteorDef, map, at);
+                if (w == null) continue;
+                came++;
+                MoteMaker.ThrowText(w.DrawPos, map, "*whoosh*", 3f);
+            }
+            var names = new List<string>();
+            var lucky = new List<string>();
+            foreach (Pawn p in divers)
+            {
+                if (!mem.wished.Contains(p.thingIDNumber)) mem.wished.Add(p.thingIDNumber);
+                PitThoughts.Give(p, "OS_PitThought_MeteorShower");
+                names.Add(p.LabelShort);
+                if (Wish(p, p.LabelShort + " was under the dome of the drowned planetarium on the night of the meteor shower, and made a wish with everyone else.")) lucky.Add(p.LabelShort);
+                MoteMaker.ThrowText(p.DrawPos, map, "*a wish*", 4f);
+            }
+            string who = names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+            string luck = lucky.Count == 0 ? "Nothing has come of any of the wishes yet. There is no hurry; they keep."
+                : string.Join(", ", lucky.ToArray()) + (lucky.Count == 1 ? " has already felt something come of theirs." : " have already felt something come of theirs.") + " The rest are still waiting, which is allowed.";
+            Find.LetterStack.ReceiveLetter("A meteor shower", "Late in the night, under the dome of the drowned planetarium, the first meteor arrow worm went over, white and fast, one side to the other. Then another. Then " + (came > 2 ? "the whole dome was full of them" : "more") + ", glass-clear with their white streaks, the trails crossing and fading, as if the sky that never was had saved them up all season for tonight.\n\n" + who + (names.Count == 1 ? " stood and wished" : " all stood and wished") + ", not out loud, and nobody asked anyone else what for. That is the rule.\n\n" + luck + (came > 0 ? "\n\nSome of the worms have stayed, going round and round the dome." : ""), LetterDefOf.PositiveEvent, new LookTargets(divers[0]));
         }
 
         // ---------------------------------------------------------------- the show (round 766)
@@ -354,6 +586,23 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the twenty-fifth constellation: " + e, 81224152); }
             }
             string ending = Endings[Rand.Range(0, Endings.Length)];
+            // the voice gets it wrong now and then, and a diver who has looked up before puts it right (round 1469)
+            Pawn fixer = null;
+            if (!fresh && log != null && Rand.Chance(WrongOdds))
+                foreach (Pawn d in map.mapPawns.FreeColonistsSpawned)
+                {
+                    int looked;
+                    if (!d.Downed && log.skyLooks.TryGetValue(d.thingIDNumber, out looked) && looked > 0) { fixer = d; break; }
+                }
+            if (fixer != null)
+            {
+                string wrong = c;
+                for (int k = 0; k < 10 && wrong == c; k++) wrong = Constellations[Rand.Range(0, Constellations.Length)];
+                PitThoughts.Give(fixer, "OS_PitThought_CorrectedSky");
+                MoteMaker.ThrowText(fixer.DrawPos, map, "*that's " + Name(c) + "*", 4f);
+                Messages.Message("Seven o'clock in the drowned planetarium: the show. The projectors dimmed and the voice came down out of the dome: \"This is " + Name(wrong) + "...\" and the stars it drew were not " + Name(wrong) + " at all. " + fixer.LabelShort + ", who has looked up at that dome before, called out into the dark: \"No, that's " + Name(c) + ".\" The voice stopped. There was a long crackle. And then, quite quietly: \"...Thank you.\" And it began again, right this time: \"" + Meaning(c).CapitalizeFirst() + ", " + ending + ".\"", new LookTargets(fixer), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             Messages.Message("Seven o'clock in the drowned planetarium: the show. The projectors dimmed, the dome went dark, and a voice came down out of it, warm and slow, like a recording played a great many times: \"This is " + Name(c) + ". " + Meaning(c).CapitalizeFirst() + ", " + ending + ".\" And the stars of it were drawn across the dome, one by one, and joined up." + (watched.Count > 0 ? " " + string.Join(", ", watched.ToArray()) + (watched.Count == 1 ? " watched it from a tip-up seat." : " watched it from the tip-up seats.") : "") + (fresh && log != null ? " The colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + "." : ""), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -391,6 +640,36 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- dreams under the lens (round 1593)
+        // A colonist who has slept LensNights nights in a room with a projector lens dreams, the last of them, one of the
+        // constellations the colony has not seen, and it counts as seen. With all twenty-four seen, they dream one they
+        // know, or the twenty-fifth. The celestial globe and the twenty-fifth wait for the next look up at the dome.
+        public const int LensNights = 5;
+        public const string LensDreamThought = "OS_PitThought_LensDream";
+
+        public static void LensDream(Pawn p, Building lens)
+        {
+            if (p == null || lens == null || !lens.Spawned) return;
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            var unseen = new List<string>();
+            for (int i = 0; i < Constellations.Length; i++)
+                if (!log.skySeen.Contains(Name(Constellations[i]))) unseen.Add(Constellations[i]);
+            if (unseen.Count == 0)
+            {
+                string known = log.skyNamed && !string.IsNullOrEmpty(log.skyName) && Rand.Chance(0.3f) ? log.skyName : Name(Constellations[Rand.Range(0, Constellations.Length)]);
+                PitThoughts.Give(p, LensDreamThought, 1);
+                MoteMaker.ThrowText(lens.DrawPos, lens.Map, "*" + known + "*", 3f);
+                Messages.Message(p.LabelShort + " has slept five nights now under the projector lens, and last night dreamed of " + known + ", going slowly over. Nothing new: the colony has seen every star in that sky. It was like dreaming of an old street, and they woke up pleased with it.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            string c = unseen.RandomElement();
+            log.skySeen.Add(Name(c));
+            PitThoughts.Give(p, LensDreamThought, 0);
+            MoteMaker.ThrowText(lens.DrawPos, lens.Map, "*" + Name(c) + "*", 4f);
+            Messages.Message(p.LabelShort + " has slept five nights now under the projector lens, with the sky that never was going round on the ceiling, and last night, asleep, they saw a constellation it had never thrown up there: " + Name(c) + ", " + Meaning(c) + ". They knew its name before they woke. It counts: the colony has seen " + log.skySeen.Count + " of the " + Constellations.Length + ".", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
@@ -401,6 +680,55 @@ namespace OpenSeas
     // The celestial globe of the sky that never was (round 763): shows the constellations the colony has seen.
     public class Building_PitNeverGlobe : Building
     {
+        public Dictionary<int, int> spunDay = new Dictionary<int, int>();   // colonist -> the day they last spun it (round 1478)
+
+        public bool SpunToday(Pawn p)
+        {
+            int d;
+            return p != null && spunDay.TryGetValue(p.thingIDNumber, out d) && d == GenDate.DaysPassed;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref spunDay, "osGlobeSpunDay", LookMode.Value, LookMode.Value);
+            if (spunDay == null) spunDay = new Dictionary<int, int>();
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos()) yield return g;
+            if (Faction != Faction.OfPlayer || !Spawned) yield break;
+            Command_Action spin = new Command_Action();
+            spin.defaultLabel = "Spin the globe";
+            spin.defaultDesc = "Choose a colonist to spin the celestial globe and stop it with a finger, for a fortune for the day from whatever constellation is under it. Once a day each.";
+            spin.icon = def.uiIcon != null ? def.uiIcon : BaseContent.BadTex;
+            spin.action = delegate
+            {
+                try
+                {
+                    var opts = new List<FloatMenuOption>();
+                    JobDef jd = DefDatabase<JobDef>.GetNamedSilentFail(PitPlanetarium.SpinJob);
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        Pawn who = p;
+                        if (who.Downed || jd == null) continue;
+                        if (SpunToday(who)) { opts.Add(new FloatMenuOption(who.LabelShort + " (has had today's fortune)", null)); continue; }
+                        if (!who.CanReach(this, PathEndMode.Touch, Danger.Deadly)) { opts.Add(new FloatMenuOption(who.LabelShort + " (cannot reach it)", null)); continue; }
+                        opts.Add(new FloatMenuOption(who.LabelShort, delegate
+                        {
+                            Job j = JobMaker.MakeJob(jd, this);
+                            who.jobs.TryTakeOrderedJob(j, JobTag.Misc);
+                        }));
+                    }
+                    if (opts.Count == 0) opts.Add(new FloatMenuOption("Nobody here can spin it", null));
+                    Find.WindowStack.Add(new FloatMenu(opts));
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] spinning the celestial globe: " + e, 81237161); }
+            };
+            yield return spin;
+        }
+
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
@@ -414,8 +742,31 @@ namespace OpenSeas
     }
 
     // A projector lens from the drowned planetarium (round 767): the sky that never was on the ceiling of a room.
+    // Round 1593: every night a colonist sleeps under it is counted for them (nights, once a night each, lastNight), and
+    // after PitPlanetarium.LensNights of them they dream one of the constellations the colony has not seen (LensDream).
     public class Building_PitProjectorLens : Building
     {
+        public Dictionary<int, int> nights = new Dictionary<int, int>();      // colonist -> nights slept under it since the last dream
+        public Dictionary<int, int> lastNight = new Dictionary<int, int>();   // colonist -> the night last counted
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref nights, "osLensNights", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref lastNight, "osLensLastNight", LookMode.Value, LookMode.Value);
+            if (nights == null) nights = new Dictionary<int, int>();
+            if (lastNight == null) lastNight = new Dictionary<int, int>();
+        }
+
+        // The night it is, as a number: an hour after midnight still belongs to the evening before.
+        int NightNow()
+        {
+            int h = GenLocalDate.HourOfDay(Map);
+            if (h >= 6 && h < 22) return -1;
+            int day = GenLocalDate.Year(Map) * 60 + GenLocalDate.DayOfYear(Map);
+            return h < 12 ? day - 1 : day;
+        }
+
         public override void TickRare()
         {
             base.TickRare();
@@ -424,13 +775,82 @@ namespace OpenSeas
                 if (!Spawned) return;
                 Room room = this.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors) return;
+                int night = NightNow();
                 foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
                 {
                     if (p.Awake() || p.GetRoom() != room) continue;
                     PitThoughts.Give(p, "OS_PitThought_CeilingStars");
+                    if (night < 0) continue;
+                    int id = p.thingIDNumber, last;
+                    if (lastNight.TryGetValue(id, out last) && last == night) continue;
+                    lastNight[id] = night;
+                    int n;
+                    nights.TryGetValue(id, out n);
+                    n++;
+                    if (n < PitPlanetarium.LensNights) { nights[id] = n; continue; }
+                    nights[id] = 0;
+                    try { PitPlanetarium.LensDream(p, this); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a dream under the projector lens: " + e, 81237740); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a projector lens: " + e, 81224150); }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            var under = new List<string>();
+            try
+            {
+                if (Spawned)
+                {
+                    Room room = this.GetRoom();
+                    foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        int n;
+                        if (!nights.TryGetValue(p.thingIDNumber, out n) && (room == null || p.GetRoom() != room)) continue;
+                        under.Add(p.LabelShort + " " + n + " of " + PitPlanetarium.LensNights);
+                    }
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a projector lens's inspect line: " + e, 81237741); }
+            if (under.Count == 0) return b;
+            string mine = "Nights asleep under it: " + string.Join(", ", under.ToArray());
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // Spinning the celestial globe for a fortune (round 1478).
+    public class JobDriver_PitSpinGlobe : JobDriver
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+            Toil spin = ToilMaker.MakeToil("SpinGlobe");
+            spin.defaultCompleteMode = ToilCompleteMode.Delay;
+            spin.defaultDuration = PitPlanetarium.SpinTicks;
+            spin.tickAction = delegate
+            {
+                pawn.rotationTracker.FaceTarget(job.targetA);
+                if (pawn.IsHashIntervalTick(50) && job.targetA.Thing != null) MoteMaker.ThrowText(job.targetA.Thing.DrawPos, pawn.Map, "*whirr*", 1.5f);
+            };
+            spin.handlingFacing = true;
+            spin.WithProgressBarToilDelay(TargetIndex.A);
+            yield return spin;
+            Toil stop = ToilMaker.MakeToil("StopGlobe");
+            stop.defaultCompleteMode = ToilCompleteMode.Instant;
+            stop.initAction = delegate
+            {
+                try { PitPlanetarium.Fortune(pawn, job.targetA.Thing as Building_PitNeverGlobe); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a fortune from the celestial globe: " + e, 81237162); }
+            };
+            yield return stop;
         }
     }
 }

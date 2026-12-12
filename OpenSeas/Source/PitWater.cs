@@ -236,7 +236,7 @@ namespace OpenSeas
         {
             if (Find.CurrentMap != map || !IsLayer()) return;
             try { Frame(); }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the water over the layers: " + e, 81224201); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the water over the layers: " + e, 81237004); }
         }
 
         void Frame()

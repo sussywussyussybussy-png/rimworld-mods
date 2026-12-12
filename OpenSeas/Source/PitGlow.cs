@@ -94,7 +94,7 @@ namespace OpenSeas
         public static void Light(ThingDef dish, ThingDef fish)
         {
             if (dish != null && fish != null && fish.defName == LightEater)
-                dish.description = (dish.description ?? "") + "\n\nIt drinks the light around it, the way the slug did: a plate of it in the bar's reach puts out a supper lit by glowing dishes. Whoever eats it sees in the dark for a day.";
+                dish.description = (dish.description ?? "") + "\n\nIt drinks the light around it, the way the aye-aye does: a plate of it in the bar's reach puts out a supper lit by glowing dishes. Whoever eats it sees in the dark for a day.";
             ColorInt c;
             if (dish == null || fish == null || !Lights.TryGetValue(fish.defName, out c)) return;
             if (dish.comps == null) dish.comps = new List<CompProperties>();
@@ -199,6 +199,73 @@ namespace OpenSeas
         }
 
         static void Glow_Post(Thing __0, ref bool __result) { if (__result && SeesInDark(__0 as Pawn)) __result = false; }
-        static void Dark_Post(Pawn __0, ref ThoughtState __result) { if (__result.Active && SeesInDark(__0)) __result = ThoughtState.Inactive; }
+        static void Dark_Post(Pawn __0, ref ThoughtState __result) { if (__result.Active && (SeesInDark(__0) || BogeyTooth(__0))) __result = ThoughtState.Inactive; }
+
+        // round 1324: a bogey shark's tooth in the room (under the pillow, on the sill): whoever is in there is not
+        // afraid of the dark, because the thing that lived in the dark is dead and here is its tooth to prove it
+        public const string BogeyToothDef = "OS_PitBogeyTooth";
+        static ThingDef toothDef;
+        static bool BogeyTooth(Pawn p)
+        {
+            if (p == null || p.Map == null) return false;
+            if (toothDef == null) toothDef = DefDatabase<ThingDef>.GetNamedSilentFail(BogeyToothDef);
+            if (toothDef == null) return false;
+            List<Thing> teeth = p.Map.listerThings.ThingsOfDef(toothDef);
+            if (teeth.Count == 0) return false;
+            Room room = p.GetRoom();
+            if (room == null || room.PsychologicallyOutdoors) return false;
+            for (int i = 0; i < teeth.Count; i++)
+                if (teeth[i].Spawned && teeth[i].GetRoom() == room) return true;
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------ squinting by day (round 1304)
+    // With the light-eater's eyes, the full surface sun is too much: out under the open sky in bright daylight they
+    // squint (OS_PitSquinting, sight -25% for a few seconds at a time, renewed while they stay in it, -3), and back down
+    // in the cesspit they are glad of the dark (+3, ThoughtWorker_DarkBelow).
+    public class HediffComp_Squint : HediffComp
+    {
+        public const string Squinting = "OS_PitSquinting";
+        public const float Bright = 0.7f;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            Pawn p = Pawn;
+            if (p == null || !p.Spawned || !p.IsHashIntervalTick(250) || !p.Awake()) return;
+            try
+            {
+                Map map = p.Map;
+                if (CesspitLayers.DepthOf(map) >= 1 || p.Position.Roofed(map)) return;
+                if (map.glowGrid.GroundGlowAt(p.Position, false, false) < Bright) return;
+                HediffDef sq = DefDatabase<HediffDef>.GetNamedSilentFail(Squinting);
+                if (sq == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(sq);
+                if (had == null) p.health.AddHediff(sq);
+                else
+                {
+                    HediffComp_Disappears gone = had.TryGetComp<HediffComp_Disappears>();
+                    if (gone != null) gone.ticksToDisappear = 500;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] squinting by day: " + e, 81224520); }
+        }
+    }
+
+    public class HediffCompProperties_Squint : HediffCompProperties
+    {
+        public HediffCompProperties_Squint() { compClass = typeof(HediffComp_Squint); }
+    }
+
+    public class ThoughtWorker_DarkBelow : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            if (p == null || !p.Spawned || p.health == null) return ThoughtState.Inactive;
+            HediffDef eyes = DefDatabase<HediffDef>.GetNamedSilentFail(PitGlow.Eaten);
+            if (eyes == null || !p.health.hediffSet.HasHediff(eyes)) return ThoughtState.Inactive;
+            return CesspitLayers.DepthOf(p.Map) >= 1 ? ThoughtState.ActiveDefault : ThoughtState.Inactive;
+        }
     }
 }

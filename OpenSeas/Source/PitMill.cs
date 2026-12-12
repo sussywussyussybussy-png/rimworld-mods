@@ -60,6 +60,15 @@
 //    the stones had stopped for dinner, and every awake colonist in its room has OS_PitThought_HarvestHome, +3 for
 //    the mill's crew and +2 for the rest). Then the mill is closed (PitLog.millClosed; Closed, a hush in PitHunt).
 //    ErrorOnce 81224299.
+//  - Also (round 1517): The last sack, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.sacksGround at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - Sweepings (round 1525, Sweep). Whenever a diver grinds a sack at the millstones (Grind: the sack at the stones, and
+//    the second the harvest mouse turns for them), they sweep what is left in the trough into a twist of brown paper and
+//    take it home: OS_PitMillSweepings. At home a cook bakes a twist into a loaf at a stove or campfire
+//    (OS_PitBake_MillLoaf), OS_PitMillLoaf, a simple meal with a little recreation, and whoever eats it has
+//    OS_PitThought_MillLoaf (+3). The watermill had nothing to bring home before the last sack. ErrorOnce 81237402.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -113,6 +122,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Sacks[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Sacks[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last sack (the last of Sacks) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Sacks.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.sacksGround.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -120,7 +139,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.millClosed && fin.sacksGround.Count >= Sacks.Length) { LastSack(map, fin); return; }
+            if (fin != null && !fin.millClosed && Known(fin) >= Ordinary) { LastSack(map, fin); return; }
             Chaff(map, mem);
             Race(map, mem);
             Trickle(map, mem);
@@ -200,6 +219,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.millClosed = true;
+            if (!log.sacksGround.Contains(Whose(Sacks.Length - 1))) log.sacksGround.Add(Whose(Sacks.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -256,7 +276,7 @@ namespace OpenSeas
                 if (isNew) log.sacksGround.Add(Whose(k));
                 PitThoughts.Give(p, "OS_PitThought_Collected");
                 MoteMaker.ThrowText(c.DrawPos, map, "*COLLECTED*", 4f);
-                Messages.Message(p.LabelShort + " bent to lift what they took for a sack against the wall of the drowned watermill, and it was a sack aardvark, curled up asleep, and stuck fast to its bristles was an old paper tag: " + Whose(k) + ", for " + ForWhat(k) + ", and across it in the miller's hand, COLLECTED. Fetched home after all, long ago, and only the tag left behind." + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : " The colony knew that one already."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " bent to lift what they took for a sack against the wall of the drowned watermill, and it was a sack aardvark, curled up asleep, and stuck fast to its bristles was an old paper tag: " + Whose(k) + ", for " + ForWhat(k) + ", and across it in the miller's hand, COLLECTED. Fetched home after all, long ago, and only the tag left behind." + (isNew ? " (" + Known(log) + " of " + Ordinary + " sacks.)" : " The colony knew that one already."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -290,7 +310,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*shuts its mouth*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the wheel turns*", 6f);
-                Messages.Message("The waterwheel arsinoitherium came rolling past the drowned watermill, over and over, vast and dark as wet oak, its two great horns going round like paddles, and the dry wheel caught from it and began to turn, faster and faster, as if the river had come back, and the whole mill ran: the stones, the hoist, the shaking hopper. Everyone down there tipped a sack in while it lasted. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : "") + (shut > 0 ? " And the sluice wels catfish shut its mouth like a gate coming down, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The waterwheel arsinoitherium came rolling past the drowned watermill, over and over, vast and dark as wet oak, its two great horns going round like paddles, and the dry wheel caught from it and began to turn, faster and faster, as if the river had come back, and the whole mill ran: the stones, the hoist, the shaking hopper. Everyone down there tipped a sack in while it lasted. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " sacks.)" : "") + (shut > 0 ? " And the sluice wels catfish shut its mouth like a gate coming down, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -421,8 +441,24 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Sacks.Length; i++) if (log == null || !log.sacksGround.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Sacks.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.sacksGround.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
+        }
+
+        // ---------------------------------------------------------------- sweepings (round 1525)
+        public const string SweepingsDef = "OS_PitMillSweepings";
+
+        static bool Sweep(Pawn p, Map map)
+        {
+            try
+            {
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(SweepingsDef);
+                if (td == null) return false;
+                Thing t = ThingMaker.MakeThing(td);
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
+                return true;
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitMill.Sweep: " + e, 81237402); } catch { } return false; }
         }
 
         static void Grind(Pawn p, Thing stones, Map map, string before)
@@ -434,8 +470,9 @@ namespace OpenSeas
             if (isNew) log.sacksGround.Add(Whose(i));
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += GrindJoy;
             PitThoughts.Give(p, "OS_PitThought_Ground");
+            bool swept = Sweep(p, map);
             MoteMaker.ThrowText(stones.DrawPos, map, "*the stones turn*", 5f);
-            Messages.Message((before ?? "") + p.LabelShort + " read the tag on a sack against the wall of the drowned watermill, brought in to be ground and never collected: " + Whose(i) + ", for " + ForWhat(i) + ". " + p.LabelShort + " tipped it into the hopper, and the stones turned for them, slow and heavy, and the meal came down warm into the trough below, ground at last." + (first ? " And outside, the dry wheel turned over once, all the way round, with a sound like water going over it." : "") + (isNew ? " (" + log.sacksGround.Count + " of " + Sacks.Length + " sacks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message((before ?? "") + p.LabelShort + " read the tag on a sack against the wall of the drowned watermill, brought in to be ground and never collected: " + Whose(i) + ", for " + ForWhat(i) + ". " + p.LabelShort + " tipped it into the hopper, and the stones turned for them, slow and heavy, and the meal came down warm into the trough below, ground at last." + (swept ? " There was a little left in the corner of the trough when the sack was bagged, so " + p.LabelShort + " swept it into a twist of brown paper, the way the miller's boy used to, to take home." : "") + (first ? " And outside, the dry wheel turned over once, all the way round, with a sound like water going over it." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " sacks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -478,7 +515,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_HarvestHome", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the mill's corn dolly: " + e, 81224299); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the mill's corn dolly: " + e, 81237019); } catch { } }
         }
 
         public override string GetInspectString()

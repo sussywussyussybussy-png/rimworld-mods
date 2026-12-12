@@ -55,6 +55,15 @@
 //    lights come on, and every awake colonist in its room has OS_PitThought_Forecourt, +3 for those who passed the
 //    annual test, PitLog.testsPassed, and +2 for the rest). Then the garage is closed (PitLog.garageClosed; Closed, a
 //    hush in PitHunt). ErrorOnce 81224283.
+//  - Also (round 1517): The car brought in on the night the water came, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.jobsDone at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - A loose wheel (round 1537). A spanner kea does not only tighten. One that comes within TightenReach of a hunting
+//    tow-truck leopard, once a dive each kea (loosenedBy), gets at it like a wheel nut and gives it a few turns the
+//    wrong way: OS_PitLooseWheel on the leopard for a while (Moving much less: it drags on one side and turns slowly),
+//    and while the wheel is loose it cannot tow anyone (TowAway: it takes hold, goes round in a slow circle and lets
+//    go, and has its TowCool all the same). ErrorOnce 81237461.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -72,6 +81,7 @@ namespace OpenSeas
         public const int SkidStun = 240, SkidCool = 1500;
         public const string SpannerDef = "Fish_Pit_SpannerCrab", TightDef = "OS_PitTightened";
         public const float TightenReach = 1.9f;
+        public const string LooseDef = "OS_PitLooseWheel";
         public const string TubeDef = "Fish_Pit_InnerTubeJelly", AfloatDef = "OS_PitAfloat";
         public const float FloatReach = 1.9f;
         public const string TowDef = "Fish_Pit_TowTruckShark";
@@ -110,6 +120,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Jobs[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Needed(int i) { string s = Jobs[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The car brought in on the night the water came (the last of Jobs) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Jobs.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.jobsDone.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -117,9 +137,10 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.garageClosed && fin.jobsDone.Count >= Jobs.Length) { LastJob(map, fin); return; }
+            if (fin != null && !fin.garageClosed && Known(fin) >= Ordinary) { LastJob(map, fin); return; }
             OilTrail(map, mem);
             Tighten(map, mem);
+            Loosen(map, mem);
             if (!mem.floatedUp) FloatUp(map, mem);
             TowAway(map, mem);
             if (!mem.charabancSeen) Outing(map, mem);
@@ -153,6 +174,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.garageClosed = true;
+            if (!log.jobsDone.Contains(Whose(Jobs.Length - 1))) log.jobsDone.Add(Whose(Jobs.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -246,7 +268,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*left behind*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*parp parp*", 6f);
-                Messages.Message("The charabanc paraceratherium pulled up on the forecourt of the drowned motor garage, long and slow and tall and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : "") + (left > 0 ? " And the tow-truck leopard, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The charabanc paraceratherium pulled up on the forecourt of the drowned motor garage, long and slow and tall and cream and green, like the motor coach on the morning of the works outing with everybody's sandwiches packed, and every job card on the board came loose and drifted down, and everyone down there caught one and saw to it before they set off. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " jobs.)" : "") + (left > 0 ? " And the tow-truck leopard, which was never asked on the outing, was left behind at the garage, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -328,6 +350,7 @@ namespace OpenSeas
             List<Pawn> trucks = PitLido.Alive(map, TowDef);
             if (trucks.Count == 0) return;
             HediffDef tight = DefDatabase<HediffDef>.GetNamedSilentFail(TightDef);
+            HediffDef loose = DefDatabase<HediffDef>.GetNamedSilentFail(LooseDef);
             int now = Find.TickManager.TicksGame;
             for (int t = 0; t < trucks.Count; t++)
             {
@@ -339,6 +362,12 @@ namespace OpenSeas
                 foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) if (p.Downed && !p.Dead && p.Position.InHorDistOf(s.Position, HookReach)) { d = p; break; }
                 if (d == null) continue;
                 mem.towedAt[s.thingIDNumber] = now;
+                if (loose != null && s.health != null && s.health.hediffSet.HasHediff(loose))
+                {
+                    MoteMaker.ThrowText(s.DrawPos, map, "*wobble, wobble*", 4f);
+                    Messages.Message("The tow-truck leopard took " + d.LabelShort + " by their kit where they lay on the concrete of the drowned motor garage and tried to drag them off, and could not: a spanner kea had been at it, and with a wheel loose it only went round in a slow circle on the spot, dragging on one side, and let go again.", new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+                    continue;
+                }
                 if (tight != null && d.health != null && d.health.hediffSet.HasHediff(tight))
                 {
                     MoteMaker.ThrowText(s.DrawPos, map, "*nothing to grab*", 4f);
@@ -404,6 +433,32 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- a loose wheel (round 1537)
+        static void Loosen(Map map, PitMapMemory mem)
+        {
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(LooseDef);
+            if (hd == null) return;
+            List<Pawn> trucks = PitLido.Alive(map, TowDef);
+            if (trucks.Count == 0) return;
+            foreach (Pawn k in PitLido.Alive(map, SpannerDef))
+            {
+                if (Hunting(k) || k.Downed || mem.loosenedBy.Contains(k.thingIDNumber)) continue;
+                Pawn s = null;
+                for (int i = 0; i < trucks.Count; i++)
+                {
+                    Pawn t = trucks[i];
+                    if (t == k || !Hunting(t) || t.Downed || t.health == null || t.health.hediffSet.HasHediff(hd)) continue;
+                    if (t.Position.InHorDistOf(k.Position, TightenReach)) { s = t; break; }
+                }
+                if (s == null) continue;
+                mem.loosenedBy.Add(k.thingIDNumber);
+                try { s.health.AddHediff(hd); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitGarage.Loosen: " + e, 81237461); } catch { } }
+                MoteMaker.ThrowText(s.DrawPos, map, "*a nut comes loose*", 4f);
+                Messages.Message("A spanner kea in the drowned motor garage got in under the tow-truck leopard as it went by, the way a mechanic gets in under a lorry on the ramp, and gave something a few turns the wrong way with its beak, squeak, squeak, squeak, and hopped off. The leopard is dragging on one side now and turning slowly, like a tow truck with a wheel loose, and it will not be towing anybody until it has worked the nut tight again.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // ---------------------------------------------------------------- tightened up (round 1012)
         static void Tighten(Map map, PitMapMemory mem)
         {
@@ -458,8 +513,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Jobs.Length; i++) if (log == null || !log.jobsDone.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Jobs.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.jobsDone.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void DoJob(Pawn p, Thing pump, Map map)
@@ -472,7 +527,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += JobJoy;
             PitThoughts.Give(p, "OS_PitThought_JobDone");
             MoteMaker.ThrowText(pump.DrawPos, map, "*clank, clank*", 5f);
-            Messages.Message(p.LabelShort + " found a job card, soft as cloth, in the little brass holder on a petrol pump on the forecourt of the drowned motor garage, for a car booked in and never collected: " + Whose(i) + ", which needed " + Needed(i) + ". " + p.LabelShort + " found the tools still laid out on the bench, and did the job at last, and signed the card, and hung it back up: DONE." + (first ? " And out in the workshop, the car up on the ramp, that nobody had touched since the night the water came, started at the first turn and sounded its horn once, as if to say thank you." : "") + (isNew ? " (" + log.jobsDone.Count + " of " + Jobs.Length + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " found a job card, soft as cloth, in the little brass holder on a petrol pump on the forecourt of the drowned motor garage, for a car booked in and never collected: " + Whose(i) + ", which needed " + Needed(i) + ". " + p.LabelShort + " found the tools still laid out on the bench, and did the job at last, and signed the card, and hung it back up: DONE." + (first ? " And out in the workshop, the car up on the ramp, that nobody had touched since the night the water came, started at the first turn and sounded its horn once, as if to say thank you." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " jobs.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -516,7 +571,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Forecourt", passed ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the garage's pump globe: " + e, 81224283); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the garage's pump globe: " + e, 81237017); } catch { } }
         }
 
         public override string GetInspectString()

@@ -58,6 +58,17 @@
 //    as OS_PitHomeHandprintJug (Building_PitHomeHandprintJug: every morning at WarmHour it is warm as if fresh from the
 //    kiln, and every awake colonist in its room has OS_PitThought_WarmJug, +3 for those whose handprint is on it and +2
 //    for the rest). Then the pottery is closed (PitLog.potteryClosed; Closed, a hush in PitHunt). ErrorOnce 81224308.
+//  - Also (round 1517): The last pot, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.potsFired at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - A pot of their own (round 1524, Throw). A diver who has fired a pot this dive (firedBy), is still centred from a
+//    throwing genet (OS_PitCentred, round 1044) and is still at the kiln (within Reach), once ever each (by name,
+//    PitLog.potsThrown), sits down at the little kick wheel in the corner and throws a pot of their own, lopsided, and the
+//    cold kiln fires it while they watch. OS_PitThought_ThrewPot (+3), and they bring it home, minified, as
+//    OS_PitThumbPot (Building_PitThumbPot, which keeps its maker's name): once a day, when its maker is awake in the
+//    same room, OS_PitThought_MyThumbPot (+2). Centred had been only a work speed; this is what it is for down there.
+//    ErrorOnce 81237400 (the throw) and 81237401 (the pot at home).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -110,6 +121,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Pots[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Pots[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The last pot (the last of Pots) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Pots.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.potsFired.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -117,7 +138,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.potteryClosed && fin.potsFired.Count >= Pots.Length) { LastFiring(map, fin); return; }
+            if (fin != null && !fin.potteryClosed && Known(fin) >= Ordinary) { LastFiring(map, fin); return; }
             if (!PitBiomes.NightNow()) { Glaze(map, mem); Handprint(map); }
             Cake(map, mem);
             Centre(map, mem);
@@ -129,6 +150,8 @@ namespace OpenSeas
             List<Thing> kilns = map.listerThings.ThingsOfDef(def);
             if (kilns.Count == 0) return;
             if (!mem.nightFiring && GenLocalDate.HourOfDay(map) == FiringHour) NightFiring(map, mem, kilns);
+            try { Throw(map, mem, kilns); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Throw: " + e, 81237400); } catch { } }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed || mem.firedBy.Contains(p.thingIDNumber)) continue;
@@ -144,6 +167,34 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- a pot of their own (round 1524)
+        public const string ThumbPotDef = "OS_PitThumbPot";
+
+        static void Throw(Map map, PitMapMemory mem, List<Thing> kilns)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(CentredDef);
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(ThumbPotDef);
+            if (hd == null || td == null) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || !mem.firedBy.Contains(p.thingIDNumber) || log.potsThrown.Contains(p.LabelShort)) continue;
+                if (!p.health.hediffSet.HasHediff(hd)) continue;
+                Thing k = Near(kilns, p.Position, Reach);
+                if (k == null) continue;
+                log.potsThrown.Add(p.LabelShort);
+                Thing t = ThingMaker.MakeThing(td);
+                Building_PitThumbPot pot = t as Building_PitThumbPot;
+                if (pot != null) pot.maker = p.LabelShort;
+                Thing mini = td.Minifiable ? MinifyUtility.MakeMinified(t) : t;
+                if (p.inventory == null || !p.inventory.innerContainer.TryAdd(mini)) GenPlace.TryPlaceThing(mini, p.PositionHeld, map, ThingPlaceMode.Near);
+                PitThoughts.Give(p, "OS_PitThought_ThrewPot");
+                MoteMaker.ThrowText(k.DrawPos, map, "*a pot of their own*", 5f);
+                Messages.Message(p.LabelShort + " had set a pot in the bottle kiln of the drowned pottery and was still true and still from the throwing genet, and their hands wanted something to do, so they sat down at the little kick wheel in the corner, the one the potter's daughter learned on, and threw a pot of their own. It leans to one side and the rim is not quite round. The cold kiln fired it for them while they watched, and it rang when they tapped it, and they are taking it home.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // ---------------------------------------------------------------- the last firing (round 1049, the finale)
         static void LastFiring(Map map, PitLog log)
         {
@@ -152,6 +203,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.potteryClosed = true;
+            if (!log.potsFired.Contains(Whose(Pots.Length - 1))) log.potsFired.Add(Whose(Pots.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -219,7 +271,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*cools*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*a kiln at full fire*", 6f);
-                Messages.Message("The bottle-kiln gigantopithecus came through the drowned pottery, vast and brick-red and round-shouldered as a kiln, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (cooled > 0 ? " And the kiln clouded leopard cooled, grey as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The bottle-kiln gigantopithecus came through the drowned pottery, vast and brick-red and round-shouldered as a kiln, glowing from inside like a kiln at full fire seen through the dark, and as it passed every pot on the shelves glowed with it, red and then orange and then white, and went dark again. Everyone down there took one down, and it rang like a bell. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " pots.)" : "") + (cooled > 0 ? " And the kiln clouded leopard cooled, grey as a cold kiln, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -253,7 +305,7 @@ namespace OpenSeas
             }
             Thing at = Near(kilns, guests[0].Position, FiringReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the kiln is lit*", 5f);
-            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : "") + (lay > 0 ? " And the kiln clouded leopard came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Ten o'clock at night in the drowned pottery, and the bottle kiln lit itself for a firing, and " + names.ToCommaList(true) + (guests.Count == 1 ? " sat up with it" : " sat up with it together") + ", the way the potters did, feeding it and watching the colours in the spy-hole go from red to orange to white, and telling each other stories. In the morning, one more pot was fired: " + Whose(i) + ", " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " pots.)" : "") + (lay > 0 ? " And the kiln clouded leopard came and lay along the warm bricks like a cat by a stove, and did not hunt anyone." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the kiln's breath (round 1046)
@@ -356,7 +408,7 @@ namespace OpenSeas
                 for (int i = 0; i < jellies.Count; i++) if (jellies[i].Position.InHorDistOf(f.Position, SlipReach)) { near = true; break; }
                 if (!near) continue;
                 try { f.health.AddHediff(hd); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Cake: " + e, 81224302); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Cake: " + e, 81237021); } catch { } }
                 MoteMaker.ThrowText(f.DrawPos, map, "*caked in slip*", 3f);
                 if (!mem.slipCaked && PitHunt.FishName(f) == "Fish_Pit_KilnShark")
                 {
@@ -410,7 +462,7 @@ namespace OpenSeas
                 if (c == null) continue;
                 mem.glazedBy.Add(p.thingIDNumber);
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Glaze: " + e, 81224301); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPottery.Glaze: " + e, 81237020); } catch { } }
                 MoteMaker.ThrowText(p.DrawPos, map, "*glazed*", 4f);
                 Messages.Message(p.LabelShort + " walked through the trail of shed scales a glaze silverfish had left across the brick floor of the drowned pottery, hard and shining and blue-green, and came out the other side glazed all over, thin as an eggshell, like a pot out of the kiln. For a good while the heat and the cold will not get in.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -420,8 +472,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Pots.Length; i++) if (log == null || !log.potsFired.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Pots.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.potsFired.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Fire(Pawn p, Thing kiln, Map map)
@@ -434,13 +486,63 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += FireJoy;
             PitThoughts.Give(p, "OS_PitThought_Fired");
             MoteMaker.ThrowText(kiln.DrawPos, map, "*the kiln glows*", 5f);
-            Messages.Message(p.LabelShort + " took a pot down from the shelves of the drowned pottery, made to order and never fired, and turned it over to read the name scratched into its foot: " + Whose(i) + ", " + ForWhat(i) + ". " + p.LabelShort + " set it in the bottle kiln and shut the door on it, and the kiln glowed for them, red and then orange and then white, without a stick of fuel, and when it cooled the pot rang like a bell when they tapped it. Fired at last." + (first ? " And out of the top of the cold kiln, once, came a ring of smoke, as if somebody had lit it after all." : "") + (isNew ? " (" + log.potsFired.Count + " of " + Pots.Length + " pots.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " took a pot down from the shelves of the drowned pottery, made to order and never fired, and turned it over to read the name scratched into its foot: " + Whose(i) + ", " + ForWhat(i) + ". " + p.LabelShort + " set it in the bottle kiln and shut the door on it, and the kiln glowed for them, red and then orange and then white, without a stick of fuel, and when it cooled the pot rang like a bell when they tapped it. Fired at last." + (first ? " And out of the top of the cold kiln, once, came a ring of smoke, as if somebody had lit it after all." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " pots.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // ---------------------------------------------------------------- a pot of their own, at home (round 1524)
+    public class Building_PitThumbPot : Building
+    {
+        public string maker;
+        int lastDay = -1, looked;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref maker, "osThumbPotMaker", null);
+            Scribe_Values.Look(ref lastDay, "osThumbPotDay", -1);
+            Scribe_Values.Look(ref looked, "osThumbPotLooked", 0);
+        }
+
+        public override string LabelNoCount
+        {
+            get { return string.IsNullOrEmpty(maker) ? base.LabelNoCount : maker + "'s " + base.LabelNoCount; }
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try
+            {
+                if (!Spawned || string.IsNullOrEmpty(maker)) return;
+                int day = GenDate.DaysPassed;
+                if (day == lastDay) return;
+                Room room = this.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.LabelShort != maker || !p.Awake() || p.GetRoom() != room) continue;
+                    lastDay = day;
+                    looked++;
+                    PitThoughts.Give(p, "OS_PitThought_MyThumbPot");
+                    MoteMaker.ThrowText(DrawPos, Map, "*lopsided, and theirs*", 3f);
+                    return;
+                }
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's thumb pot: " + e, 81237401); } catch { } }
+        }
+
+        public override string GetInspectString()
+        {
+            string b = base.GetInspectString();
+            string mine = "Thrown by " + (string.IsNullOrEmpty(maker) ? "somebody" : maker) + " on the little wheel in the drowned pottery." + (looked > 0 ? "\nDays they have stopped to look at it: " + looked : "");
+            return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }
 
@@ -478,7 +580,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_WarmJug", hand ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's handprint jug: " + e, 81224308); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the pottery's handprint jug: " + e, 81237022); } catch { } }
         }
 
         public override string GetInspectString()

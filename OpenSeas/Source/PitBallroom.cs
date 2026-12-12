@@ -50,12 +50,31 @@
 //    every colonist is "the last waltz" (+6, those on the dive more), and the band's gramophone comes up with the
 //    divers (OS_PitGramophone, Building_PitGramophone): at home, of an evening (EveningFrom to EveningTo), it plays a
 //    dance off the colony's card, and everyone awake in its room has some recreation (GramophoneJoy) and moves a little.
+//  - THE LITTLE GOLD CHAIRS (round 1479). At the start of a dive ChairRows rows of up to ChairsInRow little gold chairs
+//    (OS_PitFeature_GoldChair, standable) are set out along the ballroom's walls (chairsSet). A diver on or beside one
+//    when the band strikes up a new number has sat that number out (satOut); after SitOut numbers they are a
+//    wallflower ("a wallflower", OS_PitThought_Wallflower stage 0, -2), and once a dive (wallflowerCame) the wallflower
+//    tapir comes across the floor, from wherever it is or in from the dark, and sits down beside them (whaleSitBy):
+//    "sat out with the wallflower" (stage 1, +4), and of course it is right there to be asked.
+//  - FIND THE BAND (round 1480). A diver at a gilt mirror, once they have had their reflection, feels behind its frame
+//    (mirrorsTried). The band is always behind the last mirror anyone tries: it swings open like a door and the band
+//    shuffles out with its music stands (OS_PitFeature_DrownedBand, bandFound). A diver who stands by it BandLooks looks
+//    asks for a number, once a dive (numberAsked): a dance not yet on the colony's card if there is one (it goes on
+//    the card, and can bring on the last waltz), and then slow ones for RequestTicks (requestUntil), when the hunters
+//    sway and do not hunt (Slow). "asked the band for a number" (OS_PitThought_AskedTheBand, +5).
+//  - A MASKED BALL AT HOME (round 1581). The masquerade masks had no use at home. Now masks set out where a party is
+//    (anywhere in a gathering's area, on the floor or a shelf) are worn: one guest to each mask, in a fixed order
+//    (CompPitMaskedBall, a rare tick on the mask), and each of them has "a masked ball" (OS_PitThought_MaskedBall, +5)
+//    and a little more recreation (BallJoy) while the party lasts, and now and then says "who is that?". A message
+//    once a party (lordSeen). ErrorOnce 81237680.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
+using Verse.AI.Group;
 
 namespace OpenSeas
 {
@@ -80,6 +99,11 @@ namespace OpenSeas
         public const string HomeChandelierDef = "OS_PitHomeChandelier";
         public const float DinnerStars = 0.04f, DancePerStep = 0.004f;
         public const string GramophoneDef = "OS_PitGramophone";
+        public const string ChairDef = "OS_PitFeature_GoldChair";
+        public const int ChairRows = 3, ChairsInRow = 3, SitOut = 3;
+        public const float ChairReach = 1.5f, SitBeside = 2.5f;
+        public const string BandDef = "OS_PitFeature_DrownedBand";
+        public const int BandLooks = 2, RequestTicks = 5000;
 
         // The dances of the drowned ballroom: a name, and how it goes.
         public static readonly string[] Dances =
@@ -130,6 +154,8 @@ namespace OpenSeas
             Midnight(map, mem, chandeliers);
             Wallflower(map, mem);
             Mirrors(map, mem);
+            try { TheBand(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] asking the band for a number: " + e, 81237202); }
+            try { Chairs(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the little gold chairs: " + e, 81237200); }
             if (chandeliers.Count == 0) return;
             var ready = new List<Pawn>();
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -160,13 +186,8 @@ namespace OpenSeas
             mem.danced.Add(p.thingIDNumber);
             if (with != null) { mem.danceNear.Remove(with.thingIDNumber); mem.danced.Add(with.thingIDNumber); }
             PitLog log = PitLog.Get;
-            var fresh = new List<string>();
-            for (int i = 0; i < Dances.Length; i++)
-                if (log == null || !log.danceCard.Contains(Name(Dances[i]))) fresh.Add(Dances[i]);
-            string d = fresh.Count > 0 ? fresh.RandomElement() : Dances[Rand.Range(0, Dances.Length)];
-            bool isNew = log != null && !log.danceCard.Contains(Name(d));
-            if (isNew) log.danceCard.Add(Name(d));
-            if (isNew && log.danceCard.Count >= Dances.Length && !log.lastWaltz) LastWaltz(p, map, log);
+            bool isNew;
+            string d = CardDance(p, map, out isNew);
             string partner;
             Pawn shark = with != null && PitBiomes.NightNow() ? Shark(map) : null;
             if (shark != null)
@@ -220,6 +241,21 @@ namespace OpenSeas
             Messages.Message(who + " under the chandeliers of the drowned ballroom, and the band, wherever it is, played " + Name(d) + ": " + How(d) + "." + (isNew ? " The colony's dance card has " + n + " of the ballroom's " + Dances.Length + " dances on it." : " It is on the colony's dance card already."), new LookTargets(p), isNew ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
+        // One of the ballroom's dances, one not yet on the colony's dance card if there is one; a new one goes on the card,
+        // and the last of them brings on the last waltz.
+        static string CardDance(Pawn by, Map map, out bool isNew)
+        {
+            PitLog log = PitLog.Get;
+            var fresh = new List<string>();
+            for (int i = 0; i < Dances.Length; i++)
+                if (log == null || !log.danceCard.Contains(Name(Dances[i]))) fresh.Add(Dances[i]);
+            string d = fresh.Count > 0 ? fresh.RandomElement() : Dances[Rand.Range(0, Dances.Length)];
+            isNew = log != null && !log.danceCard.Contains(Name(d));
+            if (isNew) log.danceCard.Add(Name(d));
+            if (isNew && log.danceCard.Count >= Dances.Length && !log.lastWaltz) LastWaltz(by, map, log);
+            return d;
+        }
+
         // ---------------------------------------------------------------- the band (round 772)
         static string[] TunesNow()
         {
@@ -236,6 +272,12 @@ namespace OpenSeas
             string t = tunes[hour % tunes.Length];
             bool slow = t.StartsWith("S|");
             string name = t.Substring(2);
+            try { SatOut(map, mem); } catch (Exception e) { Log.ErrorOnce("[Open Seas] sitting a number out: " + e, 81237201); }
+            if (Find.TickManager.TicksGame < mem.requestUntil)
+            {
+                foreach (Thing c in chandeliers) MoteMaker.ThrowText(c.DrawPos, map, "*by request*", 3f);
+                return;
+            }
             foreach (Thing c in chandeliers) MoteMaker.ThrowText(c.DrawPos, map, slow ? "*slow number*" : "*fast number!*", 3f);
             if (!slow) Messages.Message("The band in the drowned ballroom has struck up " + name + ", a fast number, and the hunters are moving again. They keep still for the slow ones.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
             else if (map.mapPawns.FreeColonistsSpawnedCount > 0) Messages.Message("The band in the drowned ballroom plays " + name + ". A slow number: the hunters sway where they are, and do not hunt.", new LookTargets(chandeliers[0]), MessageTypeDefOf.NeutralEvent, false);
@@ -247,6 +289,8 @@ namespace OpenSeas
             if (map == null) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            if (mem != null && Find.TickManager.TicksGame < mem.requestUntil) return true;     // a slow one, by request
             string[] tunes = TunesNow();
             return tunes[GenLocalDate.HourOfDay(map) % tunes.Length].StartsWith("S|");
         }
@@ -311,16 +355,72 @@ namespace OpenSeas
             if (mirrors.Count == 0) return;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
-                if (p.Downed || mem.giltLooked.Contains(p.thingIDNumber)) continue;
+                if (p.Downed) continue;
                 Thing m = Near(mirrors, p.Position, 1.5f);
                 if (m == null) { mem.mirrorNear.Remove(p.thingIDNumber); continue; }
+                bool looked = mem.giltLooked.Contains(p.thingIDNumber);
+                bool tried = mem.bandFound || mem.mirrorsTried.Contains(m.thingIDNumber);
+                if (looked && tried) continue;
                 int n;
                 mem.mirrorNear.TryGetValue(p.thingIDNumber, out n);
                 mem.mirrorNear[p.thingIDNumber] = ++n;
-                if (n < MirrorLooks) { MoteMaker.ThrowText(m.DrawPos, map, "*a shape behind you*", 2f); continue; }
+                if (n < MirrorLooks) { MoteMaker.ThrowText(m.DrawPos, map, looked ? "*feels behind the frame*" : "*a shape behind you*", 2f); continue; }
                 mem.mirrorNear.Remove(p.thingIDNumber);
-                mem.giltLooked.Add(p.thingIDNumber);
-                Reflect(p, m, map);
+                if (!looked) { mem.giltLooked.Add(p.thingIDNumber); Reflect(p, m, map); }
+                else if (!tried) Behind(p, m, mirrors, map, mem);
+            }
+        }
+
+        // ---------------------------------------------------------------- find the band (12 Dec)
+        // The band is always behind the last mirror anyone tries.
+        static void Behind(Pawn p, Thing mirror, List<Thing> mirrors, Map map, PitMapMemory mem)
+        {
+            mem.mirrorsTried.Add(mirror.thingIDNumber);
+            int left = 0;
+            for (int i = 0; i < mirrors.Count; i++) if (!mem.mirrorsTried.Contains(mirrors[i].thingIDNumber)) left++;
+            if (left > 0)
+            {
+                MoteMaker.ThrowText(mirror.DrawPos, map, left == 1 ? "*only wall; one left*" : "*only wall*", 3f);
+                return;
+            }
+            mem.bandFound = true;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BandDef);
+            Thing band = null;
+            IntVec3 at;
+            if (bd != null && CellFinder.TryFindRandomCellNear(mirror.Position, map, 2, c => c.Standable(map) && c.GetEdifice(map) == null && c.GetFirstPawn(map) == null && c.GetFirstItem(map) == null, out at))
+                band = GenSpawn.Spawn(bd, at, map);
+            MoteMaker.ThrowText(mirror.DrawPos, map, "*creak*", 4f);
+            if (band != null) MoteMaker.ThrowText(band.DrawPos, map, "*a long note*", 4f);
+            Messages.Message(p.LabelShort + " felt behind the frame of the last gilt mirror in the drowned ballroom, the only one nobody had tried, and it swung open like a door. Behind it, in a little alcove no bigger than a cupboard, was the band: three little silver sardines with a double bass, a cornet and a drum with a gilt rim, playing, as they have been all along. They blinked at the light, and shuffled out onto the floor with their music stands." + (band != null ? " A diver who goes to them might ask for a number." : ""), band != null ? new LookTargets(band) : new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static void TheBand(Map map, PitMapMemory mem)
+        {
+            if (!mem.bandFound || mem.numberAsked) return;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BandDef);
+            if (bd == null) return;
+            List<Thing> bands = map.listerThings.ThingsOfDef(bd);
+            if (bands.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing band = Near(bands, p.Position, Reach);
+                if (band == null) { mem.bandNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.bandNear.TryGetValue(p.thingIDNumber, out n);
+                mem.bandNear[p.thingIDNumber] = ++n;
+                if (n < BandLooks) { MoteMaker.ThrowText(band.DrawPos, map, "*tuning up*", 2f); continue; }
+                mem.bandNear.Clear();
+                mem.numberAsked = true;
+                mem.requestUntil = Find.TickManager.TicksGame + RequestTicks;
+                bool isNew;
+                string d = CardDance(p, map, out isNew);
+                PitLog log = PitLog.Get;
+                int k = log != null ? log.danceCard.Count : 0;
+                PitThoughts.Give(p, "OS_PitThought_AskedTheBand");
+                MoteMaker.ThrowText(band.DrawPos, map, "*" + Name(d) + ", by request*", 4f);
+                Messages.Message(p.LabelShort + " has gone up to the band in the drowned ballroom and asked for a number, " + Name(d) + ": " + How(d) + ". The sardine on the drum counted them in. After it, because they were asked so nicely, the band played slow ones, one after another, and every hunter on the floor stopped where it was and swayed." + (isNew ? " The colony's dance card has " + k + " of the ballroom's " + Dances.Length + " dances on it." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
             }
         }
 
@@ -359,6 +459,120 @@ namespace OpenSeas
             PitThoughts.Give(p, "OS_PitThought_MirrorDance", stage);
             MoteMaker.ThrowText(mirror.DrawPos, map, "*two in the glass*", 4f);
             Messages.Message(text, new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ---------------------------------------------------------------- the little gold chairs (12 Dec)
+        static void Chairs(Map map, PitMapMemory mem)
+        {
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+            if (cd == null) return;
+            if (!mem.chairsSet)
+            {
+                mem.chairsSet = true;
+                int rows = 0;
+                for (int tries = 0; tries < 400 && rows < ChairRows; tries++)
+                {
+                    IntVec3 c = CellFinder.RandomCell(map);
+                    if (!ChairCell(c, map)) continue;
+                    IntVec3 step = Rand.Bool ? IntVec3.East : IntVec3.North;
+                    GenSpawn.Spawn(cd, c, map);
+                    for (int k = 1; k < ChairsInRow; k++)
+                    {
+                        IntVec3 n = c + step * (k * 2);
+                        if (!ChairCell(n, map)) break;
+                        GenSpawn.Spawn(cd, n, map);
+                    }
+                    rows++;
+                }
+                return;
+            }
+            if (mem.whaleSitBy == 0) return;
+            Pawn p = null;
+            foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) if (c.thingIDNumber == mem.whaleSitBy) p = c;
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            if (p == null || p.Downed || whales.Count == 0 || Near(map.listerThings.ThingsOfDef(cd), p.Position, ChairReach) == null) { mem.whaleSitBy = 0; return; }
+            Pawn whale = whales[0];
+            if (whale.Position.InHorDistOf(p.Position, SitBeside))
+            {
+                if (mem.whaleSat) return;
+                mem.whaleSat = true;
+                if (whale.pather != null) whale.pather.StopDead();
+                Job wait = JobMaker.MakeJob(JobDefOf.Wait);
+                wait.expiryInterval = 2500;
+                whale.jobs.StartJob(wait, JobCondition.InterruptForced);
+                PitThoughts.Give(p, "OS_PitThought_Wallflower", 1);
+                MoteMaker.ThrowText(whale.DrawPos, map, "*sits down, not too close*", 4f);
+                Messages.Message("The wallflower tapir has sat down beside " + p.LabelShort + " on the little gold chairs, not too close, and is looking at the dancers, and so is " + p.LabelShort + ". Neither of them says anything. Neither of them needs to.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (whale.CurJob != null && whale.CurJob.def == JobDefOf.Goto) return;
+            IntVec3 to;
+            if (!CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 2f, TraverseParms.For(whale), c => c.Standable(map) && c != p.Position, null, out to)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Walk;
+            whale.jobs.StartJob(job, JobCondition.InterruptForced);
+        }
+
+        static bool ChairCell(IntVec3 c, Map map)
+        {
+            return c.InBounds(map) && c.Standable(map) && !c.Fogged(map) && c.GetEdifice(map) == null && c.GetFirstItem(map) == null && c.GetFirstPawn(map) == null && ByWall(c, map);
+        }
+
+        // The band has struck up a new number: every diver on the little gold chairs has sat that one out.
+        static void SatOut(Map map, PitMapMemory mem)
+        {
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(ChairDef);
+            if (cd == null) return;
+            List<Thing> chairs = map.listerThings.ThingsOfDef(cd);
+            if (chairs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed) continue;
+                Thing ch = Near(chairs, p.Position, ChairReach);
+                if (ch == null) continue;
+                int n;
+                mem.satOut.TryGetValue(p.thingIDNumber, out n);
+                mem.satOut[p.thingIDNumber] = ++n;
+                if (n < SitOut) { MoteMaker.ThrowText(p.DrawPos, map, n == 1 ? "*sits this one out*" : "*and this one*", 2.5f); continue; }
+                if (n > SitOut || mem.wallflowerCame) continue;
+                mem.wallflowerCame = true;
+                Wallflowered(p, map, mem);
+            }
+        }
+
+        static void Wallflowered(Pawn p, Map map, PitMapMemory mem)
+        {
+            PitThoughts.Give(p, "OS_PitThought_Wallflower", 0);
+            MoteMaker.ThrowText(p.DrawPos, map, "*a wallflower*", 4f);
+            List<Pawn> whales = PitLido.Alive(map, WhaleDef);
+            Pawn whale = whales.Count > 0 ? whales[0] : null;
+            bool came = false;
+            if (whale == null)
+            {
+                ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(WhaleDef);
+                FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+                IntVec3 at;
+                if (info != null && info.kind != null && CellFinder.TryFindRandomReachableNearbyCell(p.Position, map, 22f, TraverseParms.For(TraverseMode.PassDoors), c => c.Standable(map) && !c.Fogged(map) && !c.InHorDistOf(p.Position, 10f), null, out at))
+                {
+                    Pawn pawn = PawnGenerator.GeneratePawn(info.kind, null);
+                    if (pawn != null)
+                    {
+                        int grade = FishGrade.RollGrade();
+                        FishGrade.Give(pawn, grade, FishGrade.RollLook(grade));
+                        GenSpawn.Spawn(pawn, at, map, Rot4.Random);
+                        whale = pawn;
+                        came = true;
+                    }
+                }
+            }
+            if (whale == null)
+            {
+                Messages.Message(p.LabelShort + " has sat out three dances on the little gold chairs by the wall of the drowned ballroom, and nobody has asked them, not even a sardine. They are a wallflower. Somewhere in the dark the band plays on.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            mem.whaleSitBy = p.thingIDNumber;
+            mem.whaleSat = false;
+            Messages.Message(p.LabelShort + " has sat out three dances on the little gold chairs by the wall of the drowned ballroom, and nobody has asked them. They are a wallflower. " + (came ? "Out of the dark at the far end of the floor a vast lilac-grey tapir has come, very shyly, the wallflower tapir, and is making its way along the wall towards them." : "The wallflower tapir has seen, and is making its way along the wall towards them, very shyly."), new LookTargets(whale), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- the wallflower (round 776)
@@ -527,6 +741,65 @@ namespace OpenSeas
         }
     }
 
+
+    // A masked ball at home (round 1581): masquerade masks set out at a party are worn, one guest to a mask, and the guests
+    // in them have "a masked ball" and a little more fun. Each mask ticks for itself; the masks and the guests are put in
+    // the same fixed order (by id) so that no guest wears two.
+    public class CompPitMaskedBall : ThingComp
+    {
+        public const float BallJoy = 0.01f;
+        int lordSeen = -1;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref lordSeen, "osMaskedBallLord", -1);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                Thing t = parent;
+                if (!t.Spawned || t.Map.lordManager == null) return;
+                Map map = t.Map;
+                List<Lord> lords = map.lordManager.lords;
+                for (int i = 0; i < lords.Count; i++)
+                {
+                    LordJob_Joinable_Gathering g = lords[i].LordJob as LordJob_Joinable_Gathering;
+                    if (g == null) continue;
+                    IntVec3 spot = g.Spot;
+                    if (!spot.IsValid || !GatheringsUtility.InGatheringArea(t.Position, spot, map)) continue;
+                    var masks = new List<Thing>();
+                    foreach (Thing m in map.listerThings.ThingsOfDef(t.def))
+                        if (m.Spawned && GatheringsUtility.InGatheringArea(m.Position, spot, map)) masks.Add(m);
+                    masks.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
+                    var guests = new List<Pawn>();
+                    foreach (Pawn p in lords[i].ownedPawns)
+                        if (p.Spawned && !p.Dead && p.RaceProps.Humanlike && p.Awake() && GatheringsUtility.InGatheringArea(p.Position, spot, map)) guests.Add(p);
+                    guests.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
+                    int idx = masks.IndexOf(t);
+                    if (idx < 0 || idx >= guests.Count) return;
+                    Pawn guest = guests[idx];
+                    PitThoughts.Give(guest, "OS_PitThought_MaskedBall");
+                    if (guest.needs != null && guest.needs.joy != null) guest.needs.joy.GainJoy(BallJoy, JoyKindDefOf.Social);
+                    if (Rand.Chance(0.15f)) MoteMaker.ThrowText(guest.DrawPos, map, "*who is that?*", 3f);
+                    if (idx == 0 && lordSeen != lords[i].loadID)
+                    {
+                        lordSeen = lords[i].loadID;
+                        Messages.Message("There are masquerade masks from the drowned ballroom set out at the party, and " + guest.LabelShort + (masks.Count > 1 ? " and some of the others have" : " has") + " put them on. Nobody is quite sure who anybody is, and people who see each other every day are dancing as if they had only just been introduced.", new LookTargets(guest), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    return;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a masked ball at home: " + e, 81237680); }
+        }
+
+        public override string CompInspectStringExtra() { return "Set out at a party, one of the guests will wear it."; }
+    }
+
+    public class CompProperties_PitMaskedBall : CompProperties { public CompProperties_PitMaskedBall() { compClass = typeof(CompPitMaskedBall); } }
 
     // The band's gramophone, from the last waltz (round 779): of an evening it plays a dance off the colony's card.
     public class Building_PitGramophone : Building

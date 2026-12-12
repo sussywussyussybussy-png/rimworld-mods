@@ -28,6 +28,9 @@
 //    hourglass at home (OS_PitHourglass, Misc, once the cesspit is known), brass-framed, taller than a colonist. Its
 //    command turns it over: the last hour unhappens for every colonist on the map (wounds under an hour old gone), and
 //    then the sand must run through, fifteen days, before it can be turned again (Building_PitHourglass.turned).
+//    DURING A RAID (round 1408, Raiders): the hour unhappens for the raiders too. Every hostile on the map that came
+//    with a raid (has a Lord) loses its own wounds under an hour old, and has forgotten where it was going: it stands
+//    about for Forget ticks (stunned), looking round, before it remembers.
 //  - UNDER THE PENDULUM (round 665, Pendulum). By day, a diver who stands within two and a half steps of a pendulum sea lily
 //    as it swings, three looks running, is mesmerised: they sleep on their feet for what feels like a second, and
 //    wake fully rested ("slept under the pendulum", +3), and a message says they lost an hour somewhere. Once a dive
@@ -43,6 +46,9 @@
 //    is being done ("!ookcuc"). At eight looks the night runs back to before anything noticed the divers: every creature
 //    on the layer that was hunting forgets it was, and goes about its business (its hunt given up), and the winding
 //    forward is lost too (wound back to nothing). Twice a dive (unwinds). A message.
+//  - THE EVENING AGAIN (round 1603, EveningAgain). The second winding back of a dive goes past dusk: for two hours it is
+//    the evening before on the layer (PitMapMemory.eveningUntil; CesspitFish.For gives the day roster), the night's life
+//    has not come up yet (it vanishes), the clock winds forward again, and the divers have "the evening again" (+3).
 //  - THE MUSIC BOX (round 668, Building_PitMusicBox). A cog limpet, butchered, leaves two brass cogs (OS_PitCog,
 //    PitKeepsakes). Six cogs, a tick firefly timer and some wood build a music box at home (OS_PitMusicBox, Joy, once the
 //    cesspit is known). Its command winds it: it plays for a day (it says how long is left), and every colonist awake
@@ -106,7 +112,9 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grandfather: " + e, 81224055); }
             try { Pendulum(map, mem); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] under the pendulum: " + e, 81224058); }
-            bool night = PitBiomes.NightNow();
+            bool night = PitBiomes.NightNow() && !Evening(map);
+            try { EveningEnds(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the evening again: " + e, 81237790); }
             if (!night && mem.strikes >= MaxStrikes) return;
             if (night && mem.unwinds >= MaxUnwinds) return;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SpringDef);
@@ -156,7 +164,68 @@ namespace OpenSeas
                 calmed++;
             }
             MoteMaker.ThrowText(winder.DrawPos, map, "*the night runs back*", 4f);
+            if (mem.unwinds >= MaxUnwinds)
+            {
+                try { if (EveningAgain(map, mem, winder)) return; }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the evening again: " + e, 81237791); }
+            }
             Messages.Message(winder.LabelShort + " has wound the drowned clockworks backwards, against the ratchet, and the night has run back to before anything noticed the divers. " + (calmed == 0 ? "Nothing was hunting them; now nothing remembers they came." : calmed + (calmed == 1 ? " thing that was hunting has" : " things that were hunting have") + " forgotten all about it.") + " The clock's winding is gone too." + (mem.unwinds >= MaxUnwinds ? " It will not wind back again this dive." : ""), new LookTargets(winder), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE EVENING AGAIN (round 1603). The second winding back of a dive (the last the ratchet allows) runs so far back
+        // that it goes past dusk: on the clockworks layer it is the evening before again, for EveningHours hours
+        // (PitMapMemory.eveningUntil). The night's life was never here yet: every creature of the night roster that is not
+        // downed, kept or the rare visitor goes (vanishes), and the layer's roster is the day's again (CesspitFish.For asks
+        // Evening), so the day's life comes back in its own time, the clock winds forward again and may strike, and the
+        // pendulum swings. The divers have "the evening again" (+3). When the hours are up, night comes down again,
+        // and a message says so. Once a dive at most (it needs both unwindings).
+        public const int EveningHours = 2;
+
+        public static bool Evening(Map map)
+        {
+            if (map == null) return false;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return false;
+            PitMapMemory mem = PitMapMemory.Of(map);
+            return mem != null && mem.eveningUntil > Find.TickManager.TicksGame;
+        }
+
+        static bool EveningAgain(Map map, PitMapMemory mem, Pawn winder)
+        {
+            PitBiome b = PitBiomes.Named(Key);
+            string[] dark = PitBiomes.Roster(b, true), light = PitBiomes.Roster(b, false);
+            if (dark == null) return false;
+            mem.eveningUntil = Find.TickManager.TicksGame + EveningHours * Hour;
+            string rare = PitBiomes.RareNow(map);
+            int gone = 0;
+            var all = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
+            foreach (Pawn x in all)
+            {
+                FishPawn f = x as FishPawn;
+                if (f == null || f.Dead || f.Downed || f.Faction != null || f.Fish == null) continue;
+                string n = f.Fish.defName;
+                if (n == rare || n == GrandfatherDef || Array.IndexOf(dark, n) < 0 || (light != null && Array.IndexOf(light, n) >= 0)) continue;
+                if (map.designationManager.DesignationOn(f, DesignationDefOf.Hunt) != null) continue;
+                if (gone < 5) MoteMaker.ThrowText(f.DrawPos, map, "*not yet*", 2.5f);
+                f.Destroy(DestroyMode.Vanish);
+                gone++;
+            }
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_EveningAgain");
+            Find.LetterStack.ReceiveLetter("The evening again",
+                winder.LabelShort + " has gone on winding the drowned clockworks backwards, against the ratchet, further than anyone should, and the night has run all the way back past dusk. It is the evening before again down here: the water has a little of the day's last light in it, the hands overhead stand at a quarter to eight, and "
+                + (gone == 0 ? "nothing of the night had come up yet anyway." : gone + (gone == 1 ? " creature of the night has" : " creatures of the night have") + " simply not come up yet.")
+                + " The day's life will be about again soon, and the clock can be wound forward.\n\nIt will not last. In about " + EveningHours + " hours the night will come down again, the way it did the first time.",
+                LetterDefOf.PositiveEvent, new LookTargets(winder));
+            return true;
+        }
+
+        static void EveningEnds(Map map, PitMapMemory mem)
+        {
+            if (mem.eveningUntil <= 0 || mem.eveningUntil > Find.TickManager.TicksGame) return;
+            mem.eveningUntil = 0;
+            if (!PitBiomes.NightNow() || map.mapPawns.FreeColonistsSpawnedCount == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) { MoteMaker.ThrowText(p.DrawPos, map, "*dusk*", 2.5f); break; }
+            Messages.Message("The borrowed evening in the drowned clockworks is over: the hands overhead have come round to eight again, the last of the light has gone out of the water, and the night's life is coming up for the second time. Some of it hunts.", MessageTypeDefOf.NeutralEvent, false);
         }
 
         // the clock strikes, and while it strikes nothing else moves
@@ -175,6 +244,7 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(p, "OS_PitThought_TimeStopped");
             MoteMaker.ThrowText(winder.DrawPos, map, "BONG", 5f);
             string left = mem.strikes >= MaxStrikes ? " The spring is wound as tight as it will go now; it will take no more this dive." : "";
+            if (mem.strikes >= MaxStrikes && Follows(map)) left += " Somewhere in the works the grandfather has lifted his old head and is looking at the divers, as if he had been waiting a long time for somebody to do that properly.";
             if (mem.strikes == 1)
                 Find.LetterStack.ReceiveLetter("The clock strikes", "The drowned clockworks have been wound enough, and the clock has struck, once, a sound so deep the divers felt it in their teeth rather than heard it. And while it strikes, time has stopped: every creature on the layer, " + held + " of them, the hunters too, is hanging still in the water where it was, mid-swim, mouths open, and the bubbles are standing still. Only the divers can move.\n\nIt will last about an hour. Wind it again and it will strike again." + left, LetterDefOf.PositiveEvent, new LookTargets(winder));
             else
@@ -182,6 +252,62 @@ namespace OpenSeas
         }
 
         public const string GrandfatherDef = "Fish_Pit_Grandfather";
+
+        // THE GRANDFATHER COMES UP (round 1382). A party that winds the clock all the way, to its third strike in one dive,
+        // while the grandfather is alive on the layer, has done what nobody has done for him in years. He follows them up:
+        // once the dive is over he comes up out of the cesspit and settles in the shallows at the edge of the beach, for
+        // good (PitLog.grandfatherComing, then grandfatherHome; he does not slip away with the surface's day and night,
+        // PitStage.Stays). On every hour, he ticks. Once a game.
+        static bool Follows(Map map)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.grandfatherComing || log.grandfatherHome) return false;
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == GrandfatherDef) { log.grandfatherComing = true; return true; }
+            }
+            return false;
+        }
+
+        public static void GrandfatherUp()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null) return;
+            Map m = CesspitDiving.Surface();
+            if (m == null) return;
+            if (log.grandfatherHome)
+            {
+                foreach (Pawn x in m.mapPawns.AllPawnsSpawned)
+                {
+                    FishPawn f = x as FishPawn;
+                    if (f != null && !f.Dead && f.Fish != null && f.Fish.defName == GrandfatherDef) { MoteMaker.ThrowText(f.DrawPos, m, GenLocalDate.HourOfDay(m) == 12 ? "*BONG*" : "*tick*", 2.5f); break; }
+                }
+                return;
+            }
+            if (!log.grandfatherComing) return;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd != null && cd.Layer != null) return;         // not while the party is still down there
+            IntVec3 c;
+            if (!CellFinder.TryFindRandomCell(m, delegate(IntVec3 x) { return x.Standable(m) && CesspitFish.IsCrystal(x, m) && x.GetTerrain(m).defName == Cesspit.WaterDef && Shore(x, m); }, out c)
+                && !CellFinder.TryFindRandomCell(m, delegate(IntVec3 x) { return x.Standable(m) && CesspitFish.IsCrystal(x, m); }, out c)) return;
+            FishPawn g = PitMenagerie.Spawn(GrandfatherDef, m, c);
+            if (g == null) return;
+            log.grandfatherComing = false;
+            log.grandfatherHome = true;
+            FleckMaker.WaterSplash(g.DrawPos, m, 3f, 6f);
+            Find.LetterStack.ReceiveLetter("The grandfather came up", "Something very old and very slow has come up out of the cesspit and waded to the edge of the beach: the grandfather, the great turtle of the drowned clockworks, his shell of dark varnished wood seamed in gold like the face of a clock.\n\nThe colony wound his clock all the way, three strikes, the way it was meant to be wound, and he has followed them up to see who did it. He has settled in the shallows where he can see the colony's lights, and he does not seem to mean to go back. On every hour, if you stand near, you can hear him tick.", LetterDefOf.PositiveEvent, new LookTargets(g));
+        }
+
+        static bool Shore(IntVec3 c, Map m)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                IntVec3 n = c + GenAdj.CardinalDirections[i];
+                if (n.InBounds(m) && !CesspitFish.IsCrystal(n, m)) return true;
+            }
+            return false;
+        }
 
         // the grandfather sets a stopped watch going, or gives his own to whoever wound his clock (round 662)
         static void Grandfather(Map map, PitMapMemory mem)
@@ -223,7 +349,7 @@ namespace OpenSeas
         // by day the pendulum sea lily swings and a diver under it is mesmerised; at night the ratchet mantis clicks (round 665)
         static void Pendulum(Map map, PitMapMemory mem)
         {
-            bool night = PitBiomes.NightNow();
+            bool night = PitBiomes.NightNow() && !Evening(map);
             var rays = new List<FishPawn>();
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
@@ -249,14 +375,54 @@ namespace OpenSeas
                 if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel = 1f;
                 PitThoughts.Give(p, "OS_PitThought_Pendulum");
                 MoteMaker.ThrowText(p.DrawPos, map, "*wakes with a start*", 3f);
+                PitLog pl = PitLog.Get;
+                if (pl != null)
+                {
+                    pl.mesmerTally.Add(p.thingIDNumber);
+                    if (Mesmerised(p) == Clockwork)
+                        Messages.Message(p.LabelShort + " has been mesmerised by the pendulum " + Clockwork + " times now, and something of the drowned clockworks has stayed in them: they have started keeping its time. At home they will wake on the stroke of six, every morning, like clockwork.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                }
                 Messages.Message(p.LabelShort + " has been standing under a pendulum sea lily, watching it swing, side to side, side to side, and has slept on their feet for what felt like a second. They are wide awake and fully rested. They are not sure where the hour went.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // KEEPING THE CLOCKWORKS' TIME (round 1389). A colonist mesmerised by the pendulum Clockwork times (over any
+        // number of dives; PitLog.mesmerTally) keeps the drowned clock's time ever after: at home, at six every morning on
+        // the stroke, if they are asleep and rested enough (half or more), they wake, all at once, "*tick*", and are
+        // pleased with it ("up like clockwork", +2 for the day). From PitBottles, hourly.
+        public const int Clockwork = 3;
+
+        public static int Mesmerised(Pawn p)
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || p == null) return 0;
+            int n = 0;
+            for (int i = 0; i < log.mesmerTally.Count; i++) if (log.mesmerTally[i] == p.thingIDNumber) n++;
+            return n;
+        }
+
+        public static void Stroke()
+        {
+            PitLog log = PitLog.Get;
+            if (log == null || log.mesmerTally.Count < Clockwork) return;
+            foreach (Map m in Find.Maps)
+            {
+                if (!m.IsPlayerHome || GenLocalDate.HourOfDay(m) != 6) continue;
+                foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.Downed || p.needs == null || p.needs.rest == null || p.needs.rest.CurLevel < 0.5f) continue;
+                    if (Mesmerised(p) < Clockwork) continue;
+                    RestUtility.WakeUp(p);
+                    MoteMaker.ThrowText(p.DrawPos, m, "*tick*", 3f);
+                    PitThoughts.Give(p, "OS_PitThought_Clockwork");
+                }
             }
         }
 
         // on the hour at night, the cuckoo toadfish
         static void Cuckoos(Map map, PitMapMemory mem)
         {
-            if (!PitBiomes.NightNow()) return;
+            if (!PitBiomes.NightNow() || Evening(map)) return;
             int hour = GenLocalDate.HourOfDay(map);
             if (hour == mem.cuckooHour) return;
             mem.cuckooHour = hour;
@@ -353,7 +519,7 @@ namespace OpenSeas
             var turn = new Command_Action
             {
                 defaultLabel = "Turn the hourglass",
-                defaultDesc = "Turn the great hourglass over: the last hour unhappens for every colonist here, and every wound less than an hour old is gone. Then the sand must run through for fifteen days.",
+                defaultDesc = "Turn the great hourglass over: the last hour unhappens for every colonist here, and every wound less than an hour old is gone. In a raid, the raiders forget where they were going for an hour (and their fresh wounds go too). Then the sand must run through for fifteen days.",
                 icon = icon,
                 action = Turn
             };
@@ -377,9 +543,39 @@ namespace OpenSeas
                     if (n > 0) { wounds += n; people++; }
                 }
                 MoteMaker.ThrowText(DrawPos, Map, "*the hour unhappens*", 4f);
+                int raiders = 0;
+                try { raiders = Raiders(); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the great hourglass in a raid: " + e, 81237088); }
+                if (raiders > 0)
+                    Find.LetterStack.ReceiveLetter("The hour unhappens for them too",
+                        "The great hourglass has been turned over in the middle of a raid, and the last hour has unhappened for everybody, raiders and all. Their own fresh wounds are gone with ours. But " + raiders + (raiders == 1 ? " of them has" : " of them have") + " forgotten where they were going, and why, and stand about looking round at the colony as if they have never seen it before. It will come back to them in an hour or so.",
+                        LetterDefOf.PositiveEvent, new LookTargets(this));
                 Messages.Message("The great hourglass has been turned over, and the last hour has unhappened: " + (wounds == 0 ? "nobody had been hurt in it, but the clocks all say an hour earlier for a moment" : wounds + (wounds == 1 ? " wound" : " wounds") + " on " + people + (people == 1 ? " colonist" : " colonists") + " simply not there any more") + ". The sand will take fifteen days to run through.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the great hourglass: " + e, 81224057); }
+        }
+
+        public const int Forget = 2500;
+
+        int Raiders()
+        {
+            int n = 0;
+            var all = new List<Pawn>(Map.mapPawns.AllPawnsSpawned);
+            foreach (Pawn p in all)
+            {
+                if (p.Dead || p.Faction == null || !p.HostileTo(Faction.OfPlayer) || Verse.AI.Group.LordUtility.GetLord(p) == null) continue;
+                if (p.health != null && p.health.hediffSet != null)
+                {
+                    var hurt = new List<Hediff_Injury>();
+                    p.health.hediffSet.GetHediffs<Hediff_Injury>(ref hurt);
+                    for (int i = 0; i < hurt.Count; i++) if (hurt[i].ageTicks < PitClock.Hour) p.health.RemoveHediff(hurt[i]);
+                }
+                if (p.Downed || p.stances == null || p.stances.stunner == null) continue;
+                p.stances.stunner.StunFor(Forget, null, false, false, false);
+                if (n < 6) MoteMaker.ThrowText(p.DrawPos, Map, "*where was I going?*", 3f);
+                n++;
+            }
+            return n;
         }
     }
 
@@ -388,12 +584,49 @@ namespace OpenSeas
     {
         public const int Plays = 60000;
         int until = -1;
+        bool cogsCame;          // THE COGFISH COME UP (round 1318): once a winding
         static Texture2D icon;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref until, "osPlaysUntil", -1);
+            Scribe_Values.Look(ref cogsCame, "osCogsCame", false);
+        }
+
+        // THE COGFISH COME UP (round 1318): a music box left playing within twelve steps of the crystal water on the
+        // cesspit's beach is heard all the way down in the drowned clockworks. Once a winding, some hours in, the
+        // cogfish come up the cesspit to it: the crystal water by the box splashes and clicks, they turn round and round
+        // in time to the tune, and they leave a few brass cogs on the sand when they go. Everyone awake within twelve
+        // steps who sees it is delighted (+4 for a day).
+        public const float CogReach = 12f;
+
+        void Cogfish()
+        {
+            if (cogsCame || Map != CesspitDiving.Surface() || until - Find.TickManager.TicksGame > Plays - 7500 || !Rand.Chance(0.05f)) return;
+            IntVec3 water = IntVec3.Invalid;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, CogReach, true))
+                if (c.InBounds(Map) && CesspitFish.IsCrystal(c, Map)) { water = c; break; }
+            if (!water.IsValid) return;
+            cogsCame = true;
+            for (int k = 0; k < 3; k++) FleckMaker.WaterSplash(water.ToVector3Shifted() + new Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f)), Map, 1.5f, 2f);
+            MoteMaker.ThrowText(water.ToVector3Shifted(), Map, "*click, click, click*", new Color(0.95f, 0.8f, 0.4f), 4f);
+            ThingDef cog = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitCog");
+            int left = Rand.RangeInclusive(1, 3);
+            if (cog != null)
+            {
+                Thing t = ThingMaker.MakeThing(cog);
+                t.stackCount = left;
+                GenPlace.TryPlaceThing(t, water, Map, ThingPlaceMode.Near, null, c => !CesspitFish.IsCrystal(c, Map));
+            }
+            int saw = 0;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!p.Awake() || !p.Position.InHorDistOf(water, CogReach) || !GenSight.LineOfSight(p.Position, water, Map)) continue;
+                PitThoughts.Give(p, "OS_PitThought_CogfishDanced");
+                saw++;
+            }
+            Messages.Message("The music box has been heard all the way down in the drowned clockworks: a school of cogfish has come up the cesspit to it, and is turning round and round in the crystal water in time to the tune, clicking. When they went down again they left " + (left == 1 ? "a brass cog" : left + " brass cogs") + " on the sand." + (saw > 0 ? "" : " Nobody was there to see it."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         bool Playing { get { return Find.TickManager.TicksGame < until; } }
@@ -421,7 +654,7 @@ namespace OpenSeas
                 defaultLabel = "Wind the music box",
                 defaultDesc = "Wind the music box. It plays for a day, and everyone awake nearby hears it.",
                 icon = icon,
-                action = delegate { until = Find.TickManager.TicksGame + Plays; MoteMaker.ThrowText(DrawPos, Map, "*wound*", 2.5f); }
+                action = delegate { until = Find.TickManager.TicksGame + Plays; cogsCame = false; MoteMaker.ThrowText(DrawPos, Map, "*wound*", 2.5f); }
             };
         }
 
@@ -435,6 +668,7 @@ namespace OpenSeas
                 if (Rand.Chance(0.15f)) MoteMaker.ThrowText(DrawPos, Map, diva ? "*the diva's song*" : "*plink, plink*", 2f);
                 foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
                     if (p.Awake() && p.Position.InHorDistOf(Position, 7f)) PitThoughts.Give(p, diva ? "OS_PitThought_HeardDiva" : "OS_PitThought_MusicBox");
+                Cogfish();
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the music box: " + e, 81224060); }
         }
@@ -452,9 +686,28 @@ namespace OpenSeas
             return hurt;
         }
 
+        // BLIGHT UNHAPPENS TOO (round 1319): poured out over a field, the sand takes back the blight on every plant within
+        // a few steps of where it lies, as if it had never come (and the blight's spread with it). With wounds as well,
+        // both unhappen.
+        public const float BlightReach = 4.9f;
+
+        List<Plant> Blighted(Pawn p)
+        {
+            var found = new List<Plant>();
+            Map m = parent.MapHeld;
+            if (m == null) return found;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(parent.PositionHeld, BlightReach, true))
+            {
+                if (!c.InBounds(m)) continue;
+                Plant pl = c.GetPlant(m);
+                if (pl != null && pl.Blighted) found.Add(pl);
+            }
+            return found;
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn p)
         {
-            if (Fresh(p).Count == 0) return "No wounds less than an hour old.";
+            if (Fresh(p).Count == 0 && Blighted(p).Count == 0) return "No wounds less than an hour old, and no blight close by.";
             return true;
         }
 
@@ -463,12 +716,62 @@ namespace OpenSeas
             base.DoEffect(usedBy);
             try
             {
+                List<Plant> blighted = Blighted(usedBy);
+                for (int i = 0; i < blighted.Count; i++)
+                {
+                    Blight b = blighted[i].Blight;
+                    if (b != null && !b.Destroyed) b.Destroy(DestroyMode.Vanish);
+                }
+                if (blighted.Count > 0)
+                {
+                    if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*the blight unhappens*", 3.5f);
+                    Messages.Message(usedBy.LabelShort + " has poured out a pinch of hourglass sand over the field, and the blight has unhappened: " + (blighted.Count == 1 ? "a plant" : blighted.Count + " plants") + " close by " + (blighted.Count == 1 ? "is" : "are") + " green again, as if it had never come.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+                }
                 List<Hediff_Injury> fresh = Fresh(usedBy);
+                if (fresh.Count == 0) return;
                 for (int i = 0; i < fresh.Count; i++) usedBy.health.RemoveHediff(fresh[i]);
                 if (usedBy.MapHeld != null) MoteMaker.ThrowText(usedBy.DrawPos, usedBy.MapHeld, "*the hour unhappens*", 3.5f);
                 Messages.Message(usedBy.LabelShort + " has poured out a pinch of hourglass sand, and the last hour has unhappened for them: " + (fresh.Count == 1 ? "a wound" : fresh.Count + " wounds") + " less than an hour old " + (fresh.Count == 1 ? "is" : "are") + " simply not there any more.", new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] hourglass sand: " + e, 81224056); }
+        }
+    }
+
+    // A TICK TIMER BY THE STOVE (round 1321): a tick crab timer set down within three steps of the stove a cook is
+    // working at keeps them in time, click by click, and they cook a little faster (cooking speed x1.1).
+    public class StatPart_PitTickTimer : StatPart
+    {
+        public const float Factor = 1.1f, Reach = 3.9f;
+
+        static bool Timed(StatRequest req)
+        {
+            Pawn p = req.HasThing ? req.Thing as Pawn : null;
+            if (p == null || !p.Spawned || p.CurJob == null || p.CurJob.def != JobDefOf.DoBill) return false;
+            Thing at = p.CurJob.targetA.Thing;
+            if (at == null || !at.Spawned || at.Map != p.Map) return false;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitClock.TimerDef);
+            if (def == null) return false;
+            List<Thing> all = p.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++) if (all[i].Spawned && all[i].Position.InHorDistOf(at.Position, Reach)) return true;
+            return false;
+        }
+
+        public override void TransformValue(StatRequest req, ref float val) { if (Timed(req)) val *= Factor; }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            return Timed(req) ? "A tick crab timer by the stove: x" + Factor.ToStringPercent() : null;
+        }
+
+        public static void Add()
+        {
+            StatDef stat = DefDatabase<StatDef>.GetNamedSilentFail("CookSpeed");
+            if (stat == null) return;
+            if (stat.parts == null) stat.parts = new List<StatPart>();
+            for (int i = 0; i < stat.parts.Count; i++) if (stat.parts[i] is StatPart_PitTickTimer) return;
+            var p = new StatPart_PitTickTimer();
+            p.parentStat = stat;
+            stat.parts.Add(p);
         }
     }
 }

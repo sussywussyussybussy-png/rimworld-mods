@@ -161,7 +161,7 @@ namespace OpenSeas
                     Graphics.DrawMesh(MeshPool.plane10, mx, m[i], 0);
                 }
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's whirlpool: " + e, 81224101); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cesspit's whirlpool: " + e, 81237000); }
         }
 
         public override void MapComponentTick()

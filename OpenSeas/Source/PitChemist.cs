@@ -49,6 +49,18 @@
 //    its coloured light across its room, and everyone awake there stands in a colour, as at dusk in the shop
 //    (OS_PitThought_CarboyLight; red recreation, green rest, blue a calm). From then on nothing hunts in the shop
 //    (PitChemist.Closed, in PitHunt). PitLog.chemistClosed. ErrorOnce 81224202.
+//  - Also (round 1516): The Last Prescription can no longer come across the counter at the bell, or out of the right
+//    drawer, before the end. The bell and the anteater pick only from the ordinary remedies (Pick, Dispensable), of
+//    which there are sixteen again, as the letter always said (Syrup of Squills and Sea Air was added before it); the
+//    finale comes when those sixteen are given (Known), and The Last Prescription goes into PitLog.remediesGiven at
+//    the finale. Saved lists keep the remedies by name, so an old save that already had The Last Prescription from the
+//    bell simply needs the ordinary ones it is missing.
+//  - AS REQUIRED (round 1530). The little blue bottles (OS_PitRemedy) were a food nobody would eat but the starving; now
+//    a colonist at home can take one ("Take the remedy, as required", CompUseEffect_PitRemedy). The label is one of the
+//    remedies the colony has been given (Label). If they have a hangover or food poisoning (Ailments), it turns out to
+//    be for exactly that after all, whatever the label says, and it goes; otherwise it is for something they have never
+//    had, and they still have not had it, so it must be working. OS_PitThought_TookRemedy (+2, or +4 when it cured
+//    something). ErrorOnce 81237430.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -112,10 +124,21 @@ namespace OpenSeas
             "Balm of Being Missed|for when nobody has written",
             "The Cure for Hiccups|which is the only one anybody has ever asked for, and it works",
             "Smelling Salts of the Deep|for fainting at the sight of the sea",
+            "Syrup of Squills and Sea Air|for missing somewhere you have never been",
             "The Last Prescription|written out for somebody who never came to collect it",
         };
         public static string Remedy(int i) { string s = Remedies[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string For(int i) { string s = Remedies[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
+
+        // The Last Prescription (the last of Remedies) is only handed over at the end; the bell gives the other sixteen (round 1516).
+        public static int Dispensable { get { return Remedies.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Dispensable; i++) if (log.remediesGiven.Contains(Remedy(i))) n++;
+            return n;
+        }
 
         public static void Tick(Map map)
         {
@@ -124,7 +147,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.chemistClosed && fin.remediesGiven.Count >= Remedies.Length) { LastPrescription(map, fin); return; }
+            if (fin != null && !fin.chemistClosed && Known(fin) >= Dispensable) { LastPrescription(map, fin); return; }
             Leech(map, mem);
             GroundDown(map, mem);
             ClearHead(map, mem);
@@ -160,6 +183,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.chemistClosed = true;
+            if (!log.remediesGiven.Contains(Remedy(Remedies.Length - 1))) log.remediesGiven.Add(Remedy(Remedies.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -292,7 +316,7 @@ namespace OpenSeas
                     given.Add(Remedy(i) + " for " + p.LabelShort);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the right drawer*", 6f);
-                Messages.Message("The apothecary anteater came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its small pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer with its long nose, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The apothecary anteater came along the wall of little drawers in the drowned chemist's shop, slowly, reading the porcelain labels one by one with its small pale eye, the way it has been doing since the shop went under; and stopped; and nosed open the right drawer with its long nose, and another, and another: " + string.Join("; ", given.ToArray()) + "." + (fresh > 0 && log != null ? " (" + Known(log) + " of " + Dispensable + " remedies.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -441,8 +465,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Remedies.Length; i++) if (log == null || !log.remediesGiven.Contains(Remedy(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Remedies.Length);
+            for (int i = 0; i < Dispensable; i++) if (log == null || !log.remediesGiven.Contains(Remedy(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Dispensable);
         }
 
         static void Dispense(Pawn p, Thing counter, Map map)
@@ -459,13 +483,57 @@ namespace OpenSeas
             }
             PitThoughts.Give(p, "OS_PitThought_Dispensed");
             MoteMaker.ThrowText(counter.DrawPos, map, "*" + Remedy(i) + "*", 4f);
-            Messages.Message(p.LabelShort + " rang the bell on the counter of the drowned chemist's shop, ting, and after a while one of the little drawers behind the counter slid open by itself, and then another, and the pestle went round in the mortar, and a little blue bottle came across the counter with a label tied round its neck in faded copperplate: " + Remedy(i) + ", " + For(i) + ". To be taken as required." + (isNew ? " (" + log.remediesGiven.Count + " of " + Remedies.Length + " remedies.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " rang the bell on the counter of the drowned chemist's shop, ting, and after a while one of the little drawers behind the counter slid open by itself, and then another, and the pestle went round in the mortar, and a little blue bottle came across the counter with a label tied round its neck in faded copperplate: " + Remedy(i) + ", " + For(i) + ". To be taken as required." + (isNew ? " (" + Known(log) + " of " + Dispensable + " remedies.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
         {
             for (int i = 0; i < things.Count; i++) if (things[i].Position.InHorDistOf(at, r)) return things[i];
             return null;
+        }
+    }
+
+    // A drowned remedy taken at home, as required (round 1530).
+    public class CompUseEffect_PitRemedy : CompUseEffect
+    {
+        // What the remedy turns out to be for after all, if the colonist has it.
+        static readonly string[] Ailments = { "Hangover", "FoodPoisoning" };
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            try
+            {
+                Map map = usedBy.MapHeld;
+                int i = Label();
+                Hediff cured = null;
+                if (usedBy.health != null && usedBy.health.hediffSet != null)
+                {
+                    foreach (Hediff h in usedBy.health.hediffSet.hediffs)
+                    {
+                        if (h == null || h.def == null || Array.IndexOf(Ailments, h.def.defName) < 0) continue;
+                        cured = h;
+                        break;
+                    }
+                }
+                string what = cured != null ? cured.LabelBase : null;
+                if (cured != null) usedBy.health.RemoveHediff(cured);
+                if (parent.stackCount > 1) parent.SplitOff(1).Destroy(DestroyMode.Vanish); else parent.Destroy(DestroyMode.Vanish);
+                PitThoughts.Give(usedBy, "OS_PitThought_TookRemedy", cured != null ? 1 : 0);
+                if (map != null) MoteMaker.ThrowText(usedBy.DrawPos, map, "*as required*", 3.5f);
+                string label = PitChemist.Remedy(i) + ", " + PitChemist.For(i);
+                Messages.Message(usedBy.LabelShort + " took one of the little blue bottles from the drowned chemist's shop, as required. The label said " + label + "." + (what != null ? " It turned out to be for " + what + " after all, whatever the label said, and the " + what + " went, quietly, as if it had been asked to leave." : " They have never had that, and they still have not had it, so it must be working."), new LookTargets(usedBy), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] taking a drowned remedy: " + e, 81237430); } catch { } }
+        }
+
+        // One of the ordinary remedies the colony has been given, if any; else any ordinary one.
+        static int Label()
+        {
+            PitLog log = PitLog.Get;
+            var had = new List<int>();
+            for (int i = 0; i < PitChemist.Dispensable; i++) if (log != null && log.remediesGiven.Contains(PitChemist.Remedy(i))) had.Add(i);
+            return had.Count > 0 ? had.RandomElement() : Rand.Range(0, PitChemist.Dispensable);
         }
     }
 
@@ -508,14 +576,14 @@ namespace OpenSeas
                 }
                 if (there.Count > 0) Messages.Message("The carboy from the drowned chemist's shop caught the last of the light, as it does every evening, and threw it across the room in long bars of colour: " + string.Join(", ", there.ToArray()) + ".", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the chemist's carboy: " + e, 81224202); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the chemist's carboy: " + e, 81237005); } catch { } }
         }
 
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
             PitLog log = PitLog.Get;
-            string mine = "Remedies from the drowned chemist's shop: " + (log != null ? log.remediesGiven.Count : 0) + " of " + PitChemist.Remedies.Length + "\nEvenings it has glowed: " + evenings;
+            string mine = "Remedies from the drowned chemist's shop: " + PitChemist.Known(log) + " of " + PitChemist.Dispensable + "\nEvenings it has glowed: " + evenings;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }

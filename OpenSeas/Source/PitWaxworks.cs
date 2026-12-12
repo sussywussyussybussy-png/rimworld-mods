@@ -59,6 +59,29 @@
 //    everyone awake in its room gets OS_PitThought_WaxLikeness (+2), or, if the one it is of has died, its second
 //    stage (+4), for having their likeness still. From then on nothing hunts in the waxworks (PitWaxworks.Closed, in
 //    PitHunt). PitLog.waxworksClosed. ErrorOnce 81224232.
+//  - WARM WAX (round 1508). The drip mealybugs were only scenery. Now by day a diver who comes within DripReach of a
+//    cluster of them, once a dive each diver (dripBy), holds out their cold hands, and the mealybugs let fall drops of
+//    warm wax over them, slowly, until both hands are gloved in it: OS_PitThought_WarmWaxHands (+2, half a day), and
+//    the cold eased (Hypothermia less by Thaw). The drops that missed have set on the carpet into a little wax flower,
+//    which the diver picks (OS_PitWaxFlower, new art; a curio that never wilts). ErrorOnce 81237320.
+//  - A CANDLE TO CARRY (round 1547). The wick candlefish are day life, and slip away at dusk, just as the curtain
+//    Tasmanian devil comes out: "keep near the wick candlefish" was no help after dark. Now by day a diver who comes
+//    within WickReach of one, once a dive each diver (wickBy), cups their hands and it lets itself be lifted, and keeps
+//    by their shoulder for the rest of the dive (wickWith, diver -> candlefish): whenever it is more than WickKeep
+//    behind it swims back to them, by day and by night, and since nothing slips away with a diver near, it stays after
+//    dusk; Candlelit then keeps the curtain devil off that diver all night. It is lost if they get WickLost away from
+//    it, or it dies. OS_PitThought_CandleCarried (+2). ErrorOnce 81237510.
+//  - HOLDING A POSE (round 1562). Standing stock still fooled everything but the curtain Tasmanian devil, which knows
+//    every figure in the place. But a diver with an artist's eye (Artistic PoseSkill or more) who has stood still
+//    among the figures for StillTicks is not only standing still: they are holding a pose, chin up, one hand just so,
+//    and the first time the curtain devil sees them so (PitWaxworks.Still, now also for it), it stops, and looks, and
+//    goes by, taking them for a figure it had somehow missed; and while they hold the pose it does not start after
+//    them (poseHeld). Once a dive each: when they move the pose is broken (poseSpent), and the devil is not fooled by
+//    them twice. OS_PitThought_HeldAPose (+3) and PoseXp Artistic. Soft wax still gives everyone away. ErrorOnce 81237581.
+//  - Also (round 1517): The Last Figure, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.figuresNamed at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -116,6 +139,16 @@ namespace OpenSeas
         public static string Name(int i) { string s = Figures[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string Card(int i) { string s = Figures[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The Last Figure (the last of Figures) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Figures.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.figuresNamed.Contains(Name(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -123,11 +156,18 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.waxworksClosed && fin.figuresNamed.Count >= Figures.Length) { LastFigure(map, fin); return; }
+            if (fin != null && !fin.waxworksClosed && Known(fin) >= Ordinary) { LastFigure(map, fin); return; }
             if (PitBiomes.NightNow()) { Likeness(map, mem); Mould(map, mem); }
             if (!mem.curtainWarned) CurtainWarn(map, mem);
             if (!mem.effigySeen) Effigy(map, mem);
             if (!mem.softDone && GenLocalDate.HourOfDay(map) == SoftHour) SoftWax(map, mem);
+            if (!PitBiomes.NightNow())
+            {
+                try { Drip(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Drip: " + e, 81237320); }
+            }
+            try { Carry(map, mem); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Carry: " + e, 81237510); }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FigureDef);
             if (def == null) return;
             List<Thing> figures = map.listerThings.ThingsOfDef(def);
@@ -157,6 +197,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.waxworksClosed = true;
+            if (!log.figuresNamed.Contains(Name(Figures.Length - 1))) log.figuresNamed.Add(Name(Figures.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -197,8 +238,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Figures.Length; i++) if (log == null || !log.figuresNamed.Contains(Name(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Figures.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.figuresNamed.Contains(Name(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void NameFigure(Pawn p, Thing figure, Map map)
@@ -210,7 +251,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += NameJoy;
             PitThoughts.Give(p, "OS_PitThought_Named");
             MoteMaker.ThrowText(figure.DrawPos, map, "*" + Name(i) + "*", 5f);
-            Messages.Message(p.LabelShort + " stood a while in front of a wax figure in the drowned waxworks, its face gone soft and running, and stooped to read the faded card at its feet, and made it out at last: " + Name(i) + ", " + Card(i) + ". Somebody remembers them now." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " stood a while in front of a wax figure in the drowned waxworks, its face gone soft and running, and stooped to read the faded card at its feet, and made it out at last: " + Name(i) + ", " + Card(i) + ". Somebody remembers them now." + (isNew ? " (" + Known(log) + " of " + Ordinary + " figures.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- a likeness (round 942)
@@ -281,7 +322,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Named");
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the effigy*", 6f);
-                Messages.Message("The effigy moa went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The effigy moa went by along the gallery of the drowned waxworks, so slowly and so still that it might have been made, and as it passed, every wax figure turned its head to watch it go, and the faded cards at their feet came up clear in its pale light, and everyone down there read one. " + string.Join("; ", read.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " figures.)" : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -306,7 +347,7 @@ namespace OpenSeas
                 if (isNew) log.figuresNamed.Add(Name(i));
                 PitThoughts.Give(d, "OS_PitThought_Named");
                 MoteMaker.ThrowText(fig.DrawPos, map, "*" + Name(i) + "*", 5f);
-                Messages.Message(d.LabelShort + " picked up a seal hyrax in the drowned waxworks, warm, with foot pads as soft as sealing wax just melted, and pressed its foot to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + log.figuresNamed.Count + " of " + Figures.Length + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(d.LabelShort + " picked up a seal hyrax in the drowned waxworks, warm, with foot pads as soft as sealing wax just melted, and pressed its foot to the faded card at the feet of a wax figure, as you would seal a letter; and when they lifted it the card had come up clear: " + Name(i) + ", " + Card(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " figures.)" : ""), new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -357,6 +398,98 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- warm wax (round 1508)
+        public const string DripDef = "Fish_Pit_DripJelly", FlowerDef = "OS_PitWaxFlower";
+        public const float DripReach = 2f, Thaw = 0.15f;
+
+        static void Drip(Map map, PitMapMemory mem)
+        {
+            List<Pawn> bugs = PitLido.Alive(map, DripDef);
+            if (bugs.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.dripBy.Contains(p.thingIDNumber)) continue;
+                Pawn b = null;
+                for (int i = 0; i < bugs.Count; i++) if (bugs[i].Position.InHorDistOf(p.Position, DripReach)) { b = bugs[i]; break; }
+                if (b == null) continue;
+                mem.dripBy.Add(p.thingIDNumber);
+                bool thawed = false;
+                if (p.health != null)
+                {
+                    Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                    if (cold != null) { cold.Severity -= Thaw; thawed = true; if (cold.Severity <= 0.001f) p.health.RemoveHediff(cold); }
+                }
+                PitThoughts.Give(p, "OS_PitThought_WarmWaxHands");
+                ThingDef fd = DefDatabase<ThingDef>.GetNamedSilentFail(FlowerDef);
+                if (fd != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(fd), p.Position, map, ThingPlaceMode.Near);
+                MoteMaker.ThrowText(b.DrawPos, map, "*warm wax*", 3f);
+                Messages.Message(p.LabelShort + " held out their cold hands under a cluster of drip mealybugs in the drowned waxworks, and the mealybugs let fall drops of warm wax over them, slowly, one after another, until both hands were gloved in it and warm right through" + (thawed ? ", and the worst of the cold went out of them" : "") + ". When it set they peeled it off whole. The drops that missed had set on the carpet into little white flowers" + (fd != null ? ", and " + p.LabelShort + " picked one." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- a candle to carry (round 1547)
+        public const float WickReach = 1.5f, WickKeep = 2.5f, WickLost = 20f;
+
+        static void Carry(Map map, PitMapMemory mem)
+        {
+            List<Pawn> fish = PitLido.Alive(map, CrabDef);
+            if (mem.wickWith.Count > 0)
+            {
+                var done = new List<int>();
+                foreach (KeyValuePair<int, int> kv in mem.wickWith)
+                {
+                    Pawn p = null, c = null;
+                    foreach (Pawn d in map.mapPawns.FreeColonistsSpawned) if (d.thingIDNumber == kv.Key) { p = d; break; }
+                    foreach (Pawn f in fish) if (f.thingIDNumber == kv.Value) { c = f; break; }
+                    if (p == null || c == null) { done.Add(kv.Key); continue; }
+                    if (!c.Position.InHorDistOf(p.Position, WickLost))
+                    {
+                        done.Add(kv.Key);
+                        MoteMaker.ThrowText(c.DrawPos, map, "*a little light, going*", 3f);
+                        Messages.Message(p.LabelShort + " went on too far and too fast through the drowned waxworks for the wick candlefish that was keeping by them, and it has lost them, and its little flame has gone off on its own among the figures.", new LookTargets(c), MessageTypeDefOf.NeutralEvent, false);
+                        continue;
+                    }
+                    Keep(p, c, map);
+                }
+                foreach (int k in done) mem.wickWith.Remove(k);
+            }
+            if (PitBiomes.NightNow() || fish.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.wickBy.Contains(p.thingIDNumber)) continue;
+                Pawn c = null;
+                foreach (Pawn f in fish)
+                {
+                    if (mem.wickWith.ContainsValue(f.thingIDNumber) || !f.Position.InHorDistOf(p.Position, WickReach)) continue;
+                    c = f; break;
+                }
+                if (c == null) continue;
+                mem.wickBy.Add(p.thingIDNumber);
+                mem.wickWith[p.thingIDNumber] = c.thingIDNumber;
+                PitThoughts.Give(p, "OS_PitThought_CandleCarried");
+                MoteMaker.ThrowText(c.DrawPos, map, "*a little light*", 4f);
+                Messages.Message(p.LabelShort + " cupped their hands in the drowned waxworks, and a wick candlefish swam into them and let itself be lifted, its little flame no bigger than a fingernail, and did not swim off again when they opened them. It keeps by " + p.LabelShort + "'s shoulder now, and will for the rest of the dive, after dark as well; and the curtain Tasmanian devil, which cannot abide a light, will not start after anyone it keeps by.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Keep(p, c, map);
+            }
+        }
+
+        // The candlefish swims back to its diver's shoulder whenever it falls more than WickKeep behind.
+        static void Keep(Pawn p, Pawn c, Map map)
+        {
+            if (c.jobs == null || c.Position.InHorDistOf(p.Position, WickKeep))
+            {
+                if (Rand.Chance(0.04f)) MoteMaker.ThrowText(c.DrawPos, map, "*flicker*", 2f);
+                return;
+            }
+            IntVec3 to = CellFinder.RandomClosewalkCellNear(p.Position, map, 1);
+            if (!to.IsValid || to == c.Position) return;
+            if (c.CurJob != null && c.CurJob.def == JobDefOf.Goto && c.CurJob.targetA.Cell.InHorDistOf(p.Position, WickKeep)) return;
+            if (!c.CanReach(to, PathEndMode.OnCell, Danger.Deadly)) return;
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+            job.locomotionUrgency = LocomotionUrgency.Jog;
+            c.jobs.StartJob(job, JobCondition.InterruptForced);
+        }
+
         // ---------------------------------------------------------------- soft wax (round 944)
         static void SoftWax(Map map, PitMapMemory mem)
         {
@@ -385,7 +518,7 @@ namespace OpenSeas
             {
                 if (!Hunting(s)) continue;
                 mem.curtainWarned = true;
-                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain Tasmanian devil has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick candlefish, whose little flames glow warm, like candles just lit. Keep near the wick candlefish.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
+                Messages.Message("The curtain of the chamber of horrors in the drowned waxworks has moved, and the curtain Tasmanian devil has come out from behind it, hunting. It lives in the dark back there and cannot abide a light: it will not go after anyone near a wick candlefish, whose little flames glow warm, like candles just lit. Keep near the wick candlefish, or have one by you: one lifted by day keeps by its diver after dark.", new LookTargets(s), MessageTypeDefOf.ThreatSmall, false);
                 return;
             }
         }
@@ -407,29 +540,69 @@ namespace OpenSeas
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 bool still = !p.Downed && (p.pather == null || !p.pather.Moving) && Near(figures, p.Position, StillReach) != null;
-                if (!still) { mem.stillSince.Remove(p.thingIDNumber); continue; }
+                if (!still)
+                {
+                    mem.stillSince.Remove(p.thingIDNumber);
+                    if (mem.poseHeld.Remove(p.thingIDNumber))                   // the pose is broken (round 1562)
+                    {
+                        mem.poseSpent.Add(p.thingIDNumber);
+                        MoteMaker.ThrowText(p.DrawPos, map, "*breathes out*", 3f);
+                    }
+                    continue;
+                }
                 int since;
                 if (!mem.stillSince.TryGetValue(p.thingIDNumber, out since)) { mem.stillSince[p.thingIDNumber] = now; continue; }
                 if (now - since >= StillTicks && !mem.stillTold.Contains(p.thingIDNumber))
                 {
                     mem.stillTold.Add(p.thingIDNumber);
                     MoteMaker.ThrowText(p.DrawPos, map, "*stock still*", 4f);
-                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain Tasmanian devil, which knows every figure in the place.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " has stood stock still among the wax figures of the drowned waxworks long enough to be taken for one of them. While they keep still, nothing hunting down here will know them from the rest: nothing but the curtain Tasmanian devil, which knows every figure in the place." + (Artist(p) && !mem.poseSpent.Contains(p.thingIDNumber) ? " But " + p.LabelShort + " has an artist's eye, and is not just standing still: they are holding a pose, chin up, one hand just so, as good as any figure in the gallery. That might fool even the curtain devil, once." : ""), new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
             }
         }
 
-        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain Tasmanian devil.
+        // True while a diver has stood still among the figures for StillTicks, against anything but the curtain Tasmanian
+        // devil; against the devil too while an artist holds a pose, the first time it sees them so in a dive (round 1562).
         public static bool Still(Pawn d, Pawn f, Map map)
         {
-            if (d == null || f == null || map == null || PitHunt.FishName(f) == SharkDef) return false;
+            if (d == null || f == null || map == null) return false;
             CesspitDive cd = CesspitDive.Get;
             if (cd == null || cd.layer != map || cd.biome != Key) return false;
             if (d.pather != null && d.pather.Moving) return false;
             PitMapMemory mem = PitMapMemory.Of(map);
-            if (mem != null && Find.TickManager.TicksGame < mem.softUntil) return false;
+            if (mem == null || Find.TickManager.TicksGame < mem.softUntil) return false;
             int since;
-            return mem != null && mem.stillSince.TryGetValue(d.thingIDNumber, out since) && Find.TickManager.TicksGame - since >= StillTicks;
+            if (!mem.stillSince.TryGetValue(d.thingIDNumber, out since) || Find.TickManager.TicksGame - since < StillTicks) return false;
+            if (PitHunt.FishName(f) != SharkDef) return true;
+            return Posed(d, f, map, mem);
+        }
+
+        // ---------------------------------------------------------------- holding a pose (round 1562)
+        public const int PoseSkill = 8;
+        public const float PoseXp = 400f;
+
+        static bool Artist(Pawn p)
+        {
+            if (p.skills == null) return false;
+            SkillRecord art = p.skills.GetSkill(SkillDefOf.Artistic);
+            return art != null && !art.TotallyDisabled && art.Level >= PoseSkill;
+        }
+
+        static bool Posed(Pawn d, Pawn f, Map map, PitMapMemory mem)
+        {
+            int id = d.thingIDNumber;
+            if (mem.poseHeld.Contains(id)) return true;
+            if (mem.poseSpent.Contains(id) || !Artist(d)) return false;
+            mem.poseHeld.Add(id);
+            try
+            {
+                d.skills.Learn(SkillDefOf.Artistic, PoseXp);
+                PitThoughts.Give(d, "OS_PitThought_HeldAPose");
+                MoteMaker.ThrowText(f.DrawPos, map, "*sniff... sniff*", 4f);
+                Messages.Message("The curtain Tasmanian devil came along the gallery of the drowned waxworks the way it does, looking at every figure for the new one, and stopped in front of " + d.LabelShort + ", who was holding a pose at the end of a row, chin up, one hand just so, not breathing. It looked for a long time. It sniffed at the card. And it went by, as if it had found a figure it had somehow missed all these years, and was a little ashamed. While " + d.LabelShort + " holds the pose it will not start after them; but it will not be fooled by them twice.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] PitWaxworks.Posed: " + e, 81237581); }
+            return true;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -499,7 +672,7 @@ namespace OpenSeas
                 MoteMaker.ThrowText(DrawPos, Map, "*" + who + "*", 4f);
                 if (there.Count > 0) Messages.Message(alive ? "The little wax " + who + " from the drowned waxworks kept watch over the room this evening, as it does, and " + string.Join(", ", there.ToArray()) + " said goodnight to it." : "The little wax " + who + " from the drowned waxworks kept watch over the room this evening, as it does, and " + string.Join(", ", there.ToArray()) + " stopped in front of it, and remembered " + who + ", and were glad to have their likeness still.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little wax figure: " + e, 81224232); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little wax figure: " + e, 81237010); } catch { } }
         }
 
         public override string GetInspectString()

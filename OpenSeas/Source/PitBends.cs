@@ -5,7 +5,13 @@
 // THE DECOMPRESSION CHAMBER (round 1119): a bed built only on the cesspit's beach (OS_PitDecompressionChamber). The bends
 // are tendable, so a diver who has them lies down to be seen to; lying in the chamber, they come out of it many times
 // quicker (Building_PitChamber, every rare tick). Not tested in the game. C# 5.
+// KNOWING WHEN IT IS SAFE (round 1667). On layer 3 or deeper the Surface button now says who would get the bends if the
+// party came up now, and how much longer lets the pressure out (SurfaceNote; or that everyone has lingered long
+// enough). And the moment a diver has been on such a layer two minutes, their ears pop ("ears pop", a mote, from
+// PitHunt's 250-tick list, Tick), so the safe moment can be seen as well as read. ErrorOnce 81238110-81238111.
+using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace OpenSeas
@@ -28,10 +34,47 @@ namespace OpenSeas
                 h = HediffMaker.MakeHediff(def, p);
                 h.Severity = add;
                 p.health.AddHediff(h);
-                Messages.Message(p.LabelShort + " came up from " + CesspitLayers.Label(fromDepth) + " too quickly and has the bends. Lingering a while on each layer on the way up lets the pressure out slowly.",
+                Messages.Message(p.LabelShort + " came up from " + CesspitLayers.Label(fromDepth) + " too quickly and has the bends. Two minutes on each layer on the way up lets the pressure out slowly; the ears pop when it has.",
                     new LookTargets(p), MessageTypeDefOf.NegativeHealthEvent, false);
             }
             else h.Severity += add;
+        }
+
+        // Who would come up with the bends if the party surfaced now, for the Surface button (round 1667); null above layer 3.
+        public static string SurfaceNote(Map map, int depth)
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (map == null || d == null || depth < 3) return null;
+            var bent = new List<string>();
+            int longest = 0;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p.Dead || p.Faction != Faction.OfPlayer || p.RaceProps == null || !p.RaceProps.Humanlike) continue;
+                int on = d.OnLayer(p);
+                if (on >= Linger) continue;
+                bent.Add(p.LabelShort);
+                longest = Mathf.Max(longest, Linger - on);
+            }
+            if (bent.Count == 0) return "Everyone has lingered here long enough to come up without the bends.";
+            return "Coming up now from " + CesspitLayers.Label(depth) + ", " + bent.ToCommaList(true) + " would get the bends. Another "
+                + Mathf.CeilToInt(longest / 60f) + "s here lets the pressure out.";
+        }
+
+        // Two minutes on layer 3 or deeper: the diver's ears pop, and the climb from here is safe (round 1667).
+        public static void Tick(Map map)
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (map == null || d == null || d.Layer != map || d.depth < 3) return;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn p = ours[i];
+                if (p.Dead || p.RaceProps == null || !p.RaceProps.Humanlike) continue;
+                int on = d.OnLayer(p);
+                if (on >= Linger && on < Linger + 250) MoteMaker.ThrowText(p.DrawPos, map, "ears pop", new Color(0.75f, 0.9f, 1f), 2.5f);
+            }
         }
     }
 

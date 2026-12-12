@@ -16,8 +16,9 @@
 // is"). This board lists no legendary corpse; the trophy board (TrophyBoard.cs) takes only legendary fish, and is now
 // scored the same way (FishMounts.Score, with its rarity at 7), raised in beauty and value by the same StatPart,
 // admired at +6, and draws its fish's own picture on it (BarMap.DrawTrophies, SushiBar.cs).
-// The old stuffed coelacanth is no longer built; those already standing are kept. ErrorOnce 81224486. Not tested in
-// the game. C# 5.
+// The old stuffed coelacanth is no longer built; those already standing are kept. ErrorOnce 81224486.
+// Round 1626: a board deconstructed or destroyed drops its fish first (DeSpawn); before, the corpse went with it.
+// Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -129,6 +130,15 @@ namespace OpenSeas
             score = -1f;
         }
 
+        // round 1626: a board deconstructed, burnt or broken lets its fish fall rather than taking it into nowhere
+        // (uninstalled and carried, the fish stays on the board, inside the packed thing)
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            try { if (mode != DestroyMode.Vanish && mode != DestroyMode.WillReplace && Spawned && Mounted) TakeDown(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] taking a fish off a board as it comes down: " + e, 81237901); }
+            base.DeSpawn(mode);
+        }
+
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo g in base.GetGizmos()) yield return g;
@@ -221,7 +231,7 @@ namespace OpenSeas
                     p.needs.mood.thoughts.memories.TryGainMemory(m);
                 }
             }
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] admiring a mounted fish: " + e, 81224486); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] admiring a mounted fish: " + e, 81237052); }
         }
 
         // a fish kind's own side-on picture
@@ -313,7 +323,7 @@ namespace OpenSeas
                 Building_FishMount b = boards[i] as Building_FishMount;
                 if (b == null || !b.Spawned || !view.Contains(b.Position) || b.Position.Fogged(map)) continue;
                 try { Draw(b, y); }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing a mounted fish: " + e, 81224486); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing a mounted fish: " + e, 81237053); }
             }
         }
 

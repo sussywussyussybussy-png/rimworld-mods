@@ -54,6 +54,21 @@
 //    ToastHour, the hour of the beanfeast, everyone awake in its room raises a toast and has OS_PitThought_Toast, +3
 //    for the brewery's crew and +2 for the rest). Then the brewery is closed (PitLog.breweryClosed; Closed, a hush in
 //    PitHunt). ErrorOnce 81224327.
+//  - The drowned best (round 1527). The firkin a cask bowerbird rolls up (round 1061) is the brewery's own best bitter,
+//    not the colony's beer: RollBeer bottles of OS_PitDrownedBest, made Excellent (BestQuality; plain Beer if the def
+//    is missing). At the sushi bar it is poured as beer (BarDrinks.Classify in Integration.cs): its worth is twice a
+//    beer's, so diners pay more for it, the review tells the story of where it came up from (BarDrinks.Said), and its
+//    quality lifts the review as any good pour does. ErrorOnce 81237412 (the quality).
+//  - Boiling over (round 1615). By night a hunting, unstunned drayman lammergeier that comes within ScaldReach of a
+//    copper snub-nosed monkey, and is not resting from a haul (haulAt, HaulCool), noses at it, and the monkey goes hot
+//    all at once, the way a copper boils over: the bird is scalded (ScaldBurn burn), stunned ScaldStun ticks and backs
+//    off ScaldBack cells from the monkey, and its haul cooldown starts again (haulAt), so it carries nobody off for a
+//    while. Checked before Haul, so a lammergeier near a monkey is scalded rather than hauling. Gives the monkey a night
+//    behaviour of its own against the hunter. ErrorOnce 81237850.
+//  - Also (round 1517): The cask with no name, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.casksTapped at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -70,6 +85,8 @@ namespace OpenSeas
         public const string RollDef = "Fish_Pit_CaskCrab";
         public const float RollReach = 1.9f;
         public const int RollBeer = 3;
+        public const string BestDef = "OS_PitDrownedBest";
+        public const QualityCategory BestQuality = QualityCategory.Excellent;
         public const string FrothDef = "Fish_Pit_FrothJelly", CheerDef = "OS_PitGoodCheer";
         public const float FrothReach = 1.9f;
         public const string MaltDef = "Fish_Pit_MaltSnail";
@@ -82,6 +99,8 @@ namespace OpenSeas
         public const float HaulReach = 1.5f;
         public const int HaulCool = 3000, HaulDist = 7;
         public const int FeastHour = 19;
+        public const float ScaldReach = 2.5f, ScaldBurn = 4f;
+        public const int ScaldStun = 600, ScaldBack = 4;
         public const float FeastReach = 6f, FeastFood = 0.3f, FeastJoy = 0.3f;
 
         // "whose it was|what it was for"
@@ -107,6 +126,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Casks[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Casks[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The cask with no name (the last of Casks) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Casks.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.casksTapped.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -114,7 +143,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.breweryClosed && fin.casksTapped.Count >= Casks.Length) { LastCask(map, fin); return; }
+            if (fin != null && !fin.breweryClosed && Known(fin) >= Ordinary) { LastCask(map, fin); return; }
             if (!mem.vatSeen)
             {
                 try { VatWhale(map, mem); }
@@ -125,13 +154,15 @@ namespace OpenSeas
                 try { Bung(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Bung: " + e, 81224322); } catch { } }
                 try { Boil(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81224323); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Boil: " + e, 81237033); } catch { } }
+                try { Scald(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Scald: " + e, 81237850); } catch { } }
                 Haul(map, mem);
             }
             if (!PitBiomes.NightNow())
             {
                 try { Roll(map, mem); }
-                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81224320); } catch { } }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll: " + e, 81237030); } catch { } }
                 Malt(map, mem);
                 try { Froth(map, mem); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Froth: " + e, 81224321); } catch { } }
@@ -163,7 +194,8 @@ namespace OpenSeas
         // ---------------------------------------------------------------- rolled up (round 1061)
         static void Roll(Map map, PitMapMemory mem)
         {
-            ThingDef beer = DefDatabase<ThingDef>.GetNamedSilentFail("Beer");
+            ThingDef beer = DefDatabase<ThingDef>.GetNamedSilentFail(BestDef);
+            if (beer == null) beer = DefDatabase<ThingDef>.GetNamedSilentFail("Beer");
             if (beer == null) return;
             List<Pawn> crabs = null;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -176,9 +208,11 @@ namespace OpenSeas
                 mem.rolledBy.Add(p.thingIDNumber);
                 Thing t = ThingMaker.MakeThing(beer);
                 t.stackCount = RollBeer;
+                try { CompQuality cq = t.TryGetComp<CompQuality>(); if (cq != null) cq.SetQuality(BestQuality, ArtGenerationContext.Outsider); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Roll, the drowned best: " + e, 81237412); } catch { } }
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
                 MoteMaker.ThrowText(c.DrawPos, map, "*rumble, rumble*", 4f);
-                Messages.Message("A cask bowerbird came hopping across the cellar floor of the drowned brewery, rolling something along with its beak the way it rolls treasures to its bower, and rolled it up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound. " + p.LabelShort + " is bringing it up (" + RollBeer + " " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A cask bowerbird came hopping across the cellar floor of the drowned brewery, rolling something along with its beak the way it rolls treasures to its bower, and rolled it up to " + p.LabelShort + "'s feet with it: a little firkin, never broached, the bung still tight and the beer in it sound" + (beer.defName == BestDef ? ", the brewery's own best bitter, laid down before the water came" : "") + ". " + p.LabelShort + " is bringing it up (" + RollBeer + " bottles of " + beer.label + ").", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -190,6 +224,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.breweryClosed = true;
+            if (!log.casksTapped.Contains(Whose(Casks.Length - 1))) log.casksTapped.Add(Whose(Casks.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -257,7 +292,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*stands and stares*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*vast and round as the great vat*", 6f);
-                Messages.Message("The vat glyptodon came through the vat house of the drowned brewery, its domed shell vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier sat and stared after it and forgot what it was carrying." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The vat glyptodon came through the vat house of the drowned brewery, its domed shell vast and round and dark as the great vat itself, speckled like old oak, and as it passed every cask in the cellar answered it, every tap running at once, and the whole brewery smelled of malt. Everyone down there drew a tankard and drank: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier sat and stared after it and forgot what it was carrying." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -290,7 +325,7 @@ namespace OpenSeas
             }
             Thing at = Near(casks, guests[0].Position, FeastReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*the beanfeast*", 5f);
-            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("Seven o'clock in the drowned brewery, and it is the beanfeast, the supper the brewer stood his men once a year: trestles out in the yard, a white cloth, a ham, and a cask on the end of every table. " + names.ToCommaList(true) + (guests.Count == 1 ? " sat down to it" : " sat down to it together") + ", and somebody tapped " + Whose(i) + "'s cask, laid down for " + ForWhat(i) + ", since they would never come for it now, and everyone drank to them." + (isNew ? " (" + Known(log) + " of " + Ordinary + " casks.)" : "") + (off > 0 ? " And the drayman lammergeier had the evening off, like the draymen always did, and lay in the yard by the empty dray." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---------------------------------------------------------------- hauled off (round 1066, the drayman lammergeier's danger)
@@ -341,6 +376,44 @@ namespace OpenSeas
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBrewery.Haul: " + e, 81224324); } catch { } continue; }
                 MoteMaker.ThrowText(d.DrawPos, map, "*hauled off*", 5f);
                 Messages.Message("The drayman lammergeier took hold of " + d.LabelShort + " in the drowned brewery the way a drayman takes hold of a barrel, and swung them up and carried them off across the yard, away from everyone, the way the empties go out to the dray. Get to them. (A diver who has tapped a cask today is a full cask, and too heavy for it.)", new LookTargets(d), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        // ---------------------------------------------------------------- boiling over (round 1615)
+        static void Scald(Map map, PitMapMemory mem)
+        {
+            List<Pawn> birds = PitLido.Alive(map, DraymanDef);
+            if (birds.Count == 0) return;
+            List<Pawn> monkeys = PitLido.Alive(map, CopperDef);
+            if (monkeys.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            for (int k = 0; k < birds.Count; k++)
+            {
+                Pawn s = birds[k];
+                if (!Hunting(s) || s.Downed) continue;
+                if (s.stances != null && s.stances.stunner != null && s.stances.stunner.Stunned) continue;
+                int at;
+                if (mem.haulAt.TryGetValue(s.thingIDNumber, out at) && now - at < HaulCool) continue;
+                Pawn m = null;
+                for (int i = 0; i < monkeys.Count; i++)
+                    if (!monkeys[i].Downed && monkeys[i].Position.InHorDistOf(s.Position, ScaldReach)) { m = monkeys[i]; break; }
+                if (m == null) continue;
+                mem.haulAt[s.thingIDNumber] = now;
+                UnityEngine.Vector3 v = s.Position != m.Position ? (s.Position - m.Position).ToVector3() : new UnityEngine.Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f));
+                if (v.sqrMagnitude < 0.01f) v = new UnityEngine.Vector3(1f, 0f, 0f);
+                v.Normalize();
+                IntVec3 aim = (s.Position.ToVector3Shifted() + v * ScaldBack).ToIntVec3().ClampInsideMap(map);
+                IntVec3 to;
+                if (CellFinder.TryFindRandomCellNear(aim, map, 1, x => x.Standable(map) && x.GetFirstPawn(map) == null, out to))
+                {
+                    s.Position = to;
+                    s.Notify_Teleported(true, true);
+                }
+                if (s.stances != null && s.stances.stunner != null) s.stances.stunner.StunFor(ScaldStun, null, false, false);
+                s.TakeDamage(new DamageInfo(DamageDefOf.Burn, ScaldBurn));
+                MoteMaker.ThrowText(m.DrawPos, map, "*boiling over*", 4f);
+                if (!s.Dead) MoteMaker.ThrowText(s.DrawPos, map, "*scalded*", 4f);
+                Messages.Message("The drayman lammergeier came down in the yard of the drowned brewery and put its bearded face to a copper snub-nosed monkey, the way a drayman leans over the copper to see if the brew is on, and the monkey went hot all at once, hot as a copper boiling over, and the lammergeier flapped back off it, scalded" + (s.Dead ? ", and did not get up again." : ", and sat a while shaking its beard, and will carry nobody off for a time."), new LookTargets(s.Dead ? (Thing)m : s), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
@@ -433,8 +506,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Casks.Length; i++) if (log == null || !log.casksTapped.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Casks.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.casksTapped.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Tap(Pawn p, Thing cask, Map map)
@@ -447,7 +520,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += TapJoy;
             PitThoughts.Give(p, "OS_PitThought_Tapped");
             MoteMaker.ThrowText(cask.DrawPos, map, "*tap, tap, and the spile out*", 5f);
-            Messages.Message(p.LabelShort + " wiped the silt off the head of a cask in the cellar of the drowned brewery and read the chalk on it: " + Whose(i) + ", for " + ForWhat(i) + ". Laid down for the occasion and never tapped. " + p.LabelShort + " took the mallet down off its hook and knocked the tap in, the way the cellarman did, and drew off a little into a pewter tankard from the shelf, and drank to it. Tapped at last." + (first ? " And as the first cask was broached the smell of malt came up through the whole brewery, warm and sweet, and somewhere above, the cold copper ticked, as if it were warming for a brew." : "") + (isNew ? " (" + log.casksTapped.Count + " of " + Casks.Length + " casks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " wiped the silt off the head of a cask in the cellar of the drowned brewery and read the chalk on it: " + Whose(i) + ", for " + ForWhat(i) + ". Laid down for the occasion and never tapped. " + p.LabelShort + " took the mallet down off its hook and knocked the tap in, the way the cellarman did, and drew off a little into a pewter tankard from the shelf, and drank to it. Tapped at last." + (first ? " And as the first cask was broached the smell of malt came up through the whole brewery, warm and sweet, and somewhere above, the cold copper ticked, as if it were warming for a brew." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " casks.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -491,7 +564,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_Toast", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the brewery's tankard: " + e, 81224327); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the brewery's tankard: " + e, 81237037); } catch { } }
         }
 
         public override string GetInspectString()

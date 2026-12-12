@@ -61,6 +61,11 @@
 //    somebody at home, and everyone awake in its room reads it (OS_PitThought_MorningPaper, +2; +2 more for the one the
 //    headline is about). From then on nothing hunts in the works (PitPrinter.Closed, in PitHunt).
 //    PitLog.printworksClosed. ErrorOnce 81224226.
+//  - HOLD THE FRONT PAGE (round 1541, Hold). While a diver is down on the layer, somebody, nobody, calls HOLD THE FRONT
+//    PAGE, and every press holds with its bar half pulled until they are back on their feet (frontPageHeld): every
+//    hunt within HoldReach of them ends, and nothing starts a hunt within HoldReach of them, on them or on whoever comes
+//    to carry them (PitPrinter.FrontPage, in PitHunt's seen). When they are up again the presses start, and they have
+//    "held the front page for me" (OS_PitThought_FrontPageHeld, +3). Not after the last edition. ErrorOnce 81237481.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -141,6 +146,11 @@ namespace OpenSeas
             if (PitBiomes.NightNow() && Rand.Chance(0.05f)) Clank(map);
             if (!PitBiomes.NightNow()) Galley(map, mem);
             else Proof(map, mem);
+            if (fin == null || !fin.printworksClosed)
+            {
+                try { Hold(map, mem); }
+                catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitPrinter.Hold: " + e, 81237481); } catch { } }
+            }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PressDef);
             if (def == null) return;
             List<Thing> presses = map.listerThings.ThingsOfDef(def);
@@ -418,6 +428,68 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- hold the front page (round 1541)
+        public const float HoldReach = 10f;
+        public const string HeldDef = "OS_PitThought_FrontPageHeld";
+
+        static void Hold(Map map, PitMapMemory mem)
+        {
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = mem.frontPageHeld.Count - 1; i >= 0; i--)
+            {
+                Pawn back = null;
+                for (int j = 0; j < ours.Count; j++) if (ours[j].thingIDNumber == mem.frontPageHeld[i]) { back = ours[j]; break; }
+                if (back != null && back.Downed) continue;
+                mem.frontPageHeld.RemoveAt(i);
+                if (back == null) continue;
+                PitThoughts.Give(back, HeldDef);
+                MoteMaker.ThrowText(back.DrawPos, map, "*clank... clank... clank*", 4f);
+                Messages.Message(back.LabelShort + " is back on their feet in the drowned printing works, and the presses start again, one after another down the long room, clank, clank, as if somebody had said all right, run it.", new LookTargets(back), MessageTypeDefOf.NeutralEvent, false);
+            }
+            List<Pawn> hunters = null;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn d = ours[i];
+                if (!d.Downed) continue;
+                if (hunters == null)
+                {
+                    hunters = new List<Pawn>();
+                    foreach (Pawn a in map.mapPawns.AllPawnsSpawned) if (Hunting(a)) hunters.Add(a);
+                }
+                int stopped = 0;
+                foreach (Pawn a in hunters)
+                {
+                    if (!a.InMentalState || !a.Position.InHorDistOf(d.Position, HoldReach)) continue;
+                    a.MentalState.RecoverFromState();
+                    stopped++;
+                }
+                if (mem.frontPageHeld.Contains(d.thingIDNumber)) continue;
+                mem.frontPageHeld.Add(d.thingIDNumber);
+                MoteMaker.ThrowText(d.DrawPos, map, "*HOLD THE FRONT PAGE*", 6f);
+                Messages.Message(d.LabelShort + " is down in the drowned printing works, and somebody, nobody, called HOLD THE FRONT PAGE down the length of it, and every press held with its bar half pulled, the way they used to for news that was still coming in. Until " + d.LabelShort + " is back on their feet, nothing will hunt anyone near them." + (stopped > 0 ? " " + (stopped == 1 ? "The one thing that was hunting near them stopped where it was." : "The " + stopped + " things that were hunting near them stopped where they were.") : ""), new LookTargets(d), MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        // For PitHunt: 0 while a diver is down on the printing works layer for a hunter within HoldReach of them, or for
+        // a diver within HoldReach of them (whoever has come to carry them), or for the downed diver themself; else 1.
+        public static float FrontPage(Pawn d, Pawn f, Map map)
+        {
+            if (d == null || f == null || map == null) return 1f;
+            CesspitDive cd = CesspitDive.Get;
+            if (cd == null || cd.layer != map || cd.biome != Key) return 1f;
+            PitLog log = PitLog.Get;
+            if (log != null && log.printworksClosed) return 1f;
+            if (d.Downed) return 0f;
+            IReadOnlyList<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn h = ours[i];
+                if (!h.Downed) continue;
+                if (h.Position.InHorDistOf(d.Position, HoldReach) || h.Position.InHorDistOf(f.Position, HoldReach)) return 0f;
+            }
+            return 1f;
+        }
+
         // ---------------------------------------------------------------- stop press (round 937)
         static void StopPress(Map map, PitMapMemory mem)
         {
@@ -508,7 +580,7 @@ namespace OpenSeas
                 string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
                 Messages.Message("The little hand press from the drowned printing works printed the morning paper, as it does: one sheet of " + col + "'s own news, and the headline was " + headline + "." + (there.Count > 0 ? " " + string.Join(", ", there.ToArray()) + " read it over breakfast." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little hand press: " + e, 81224226); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the little hand press: " + e, 81237009); } catch { } }
         }
 
         public override string GetInspectString()

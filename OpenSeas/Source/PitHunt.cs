@@ -104,8 +104,12 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] silt clouds: " + e, 81224426); }
             try { PitSeaFire.Tick(map); }       // sea fire in the shallows (PitSeaFire.cs, round 1175)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sea fire: " + e, 81224425); }
+            try { PitRibbons.Tick(map); }       // the crystal ribbons dance in the evening (PitRibbons.cs, Surface round 1)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ribbons' dance: " + e, 81237210); }
             try { PitSpriteRise.Tick(map); }    // the weed sprites go up at dusk (PitSpriteRise.cs, round 1174)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the weed sprites: " + e, 81224424); }
+            try { PitVelvetRay.Tick(map); }     // the velvet rays lie under the silt (PitVelvetRay.cs, round 1552)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the velvet rays: " + e, 81237532); }
             try { PitEscort.Tick(map); }        // the leatherback escorted (PitEscort.cs, round 1255)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leatherback escort: " + e, 81224480); }
             try { PitStoneCarp.Tick(map); }     // the stone carp left lying wakes (PitStoneCarp.cs, round 1253)
@@ -144,6 +148,18 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the brine pools: " + e, 81224411); }
             try { PitPrism.Tick(map); }        // rainbows in the shallows (PitPrism.cs, round 1157)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] rainbows in the shallows: " + e, 81224409); }
+            try { PitBubble.Tick(map); }       // the bubble carp hides behind its bubble (PitBubble.cs, round 1607)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the bubble carp hiding: " + e, 81237812); }
+            try { PitGulls.Tick(map); }        // the gulls find the boil (PitGulls.cs, round 1608)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the gulls over the boil: " + e, 81237814); }
+            try { PitShallowsStorm.Tick(map); }        // lightning in the shallows (PitShallowsStorm.cs, round 1637)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] lightning in the shallows: " + e, 81237960); }
+            try { PitStranded.Tick(map); }        // fish thrown up on the sand (PitStranded.cs, round 1638)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] fish thrown up on the sand: " + e, 81237961); }
+            try { PitRainRise.Tick(map); }        // the fish rise to the rain (PitRainRise.cs, round 1659)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fish rising to the rain: " + e, 81238070); }
+            try { PitRainbow.Tick(map); }        // a rainbow into the cesspit after the rain (PitRainbow.cs, round 1660)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rainbow after the rain: " + e, 81238071); }
             try { PitBoil.Tick(map); }        // the shoal boils, on the surface (PitBoil.cs, round 1156)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shoal boiling: " + e, 81224408); }
             try { PitLiveLight.Tick(map); }        // lights that swim (PitLiveLight.cs, round 1155; the surface's sunsuckers, 1158)
@@ -160,6 +176,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the black maw closing: " + e, 81224399); }
             try { PitTarPools.Tick(map); }        // tar pools hold on (PitTarPools.cs, round 1143)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tar pools: " + e, 81224398); }
+            try { PitBasilosaurus.Tick(map); }        // the basilosaurus takes what is stuck in the tar (PitBasilosaurus.cs, round 1597)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the basilosaurus at the tar: " + e, 81237760); }
             try { PitLightEater.Tick(map); }        // the light-eaters darken the garden (PitLightEater.cs, round 1140)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the light-eaters: " + e, 81224396); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
@@ -172,20 +190,34 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hole breathing: " + e, 81224390); }
             try { PitLure.Tick(map); }        // the lamp-jaw's lure (PitLure.cs, round 1133)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lamp-jaw's lure: " + e, 81224389); }
+            try { PitLightsOut.Tick(map); }        // the lumenfish put their lights out for the sixgill (PitLightsOut.cs, round 1554)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lumenfish going dark: " + e, 81237543); }
             try { PitCrown.Tick(map); }        // the crownfish looks (PitCrown.cs, round 1126)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crownfish's look: " + e, 81224384); }
+            try { PitBends.Tick(map); }        // the diver's ears pop: safe to climb (PitBends.cs, round 1667)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ears popping: " + e, 81238111); }
             try { PitChorus.Tick(map); PitChorus.HumTick(map); }        // the bellfish chorus (PitChorus.cs, round 1125)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bellfish chorus: " + e, 81224383); }
+            try { PitCaughtGlass.Tick(map); }        // something caught in the glass forest's spires (PitCaughtGlass.cs, round 1553)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] something seen in the glass: " + e, 81237542); }
             try { PitThorns.Tick(map); }        // the plants that bite back (PitThorns.cs, round 1123)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the plants that bite back: " + e, 81224381); }
             try { PitSealPup.Tick(map); }        // a harp seal pup on the ice (PitSealPup.cs, round 1268)
-            catch (Exception e) { Log.ErrorOnce("[Open Seas] the harp seal pup: " + e, 81224489); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the harp seal pup: " + e, 81237056); }
             try { PitInkMarks.Tick(map); }        // the ink squids' marks (PitInkMarks.cs, round 1272)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ink squids' marks: " + e, 81224492); }
             try { PitSmallFall.Tick(map); }        // a whale fall in small (PitSmallFall.cs, round 1273)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a whale fall in small: " + e, 81224493); }
             try { PitWhaleFallTurn.Tick(map); }        // the whale fall turns (PitWhaleFallTurn.cs, round 1276)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the whale fall turning: " + e, 81224494); }
+            try { PitGhostWhale.Tick(map); }        // the ghost whale circles, and finds what it lost (PitGhostWhale.cs, round 1598)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ghost whale: " + e, 81237761); }
+            try { PitCookiecutter.Tick(map); }        // cookiecutter marks (PitCookiecutter.cs, round 1281)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] cookiecutter marks: " + e, 81237058); }
+            try { PitFallUp.Tick(map); }        // what falls up (PitFallUp.cs, round 1283)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] what falls up: " + e, 81224500); }
+            try { PitKeelShelter.Tick(map); }        // under the keels (PitKeelShelter.cs, round 1285)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] under the keels: " + e, 81224502); }
             try { PitLostStatue.Tick(map); }        // a statue of one of the colony's own (PitLostStatue.cs, round 1262)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the statue of a lost diver: " + e, 81224485); }
             try { PitTidy.Tick(map); }
@@ -380,6 +412,7 @@ namespace OpenSeas
             if (PitDairy.Closed(map)) return;        // the drowned dairy after the last cheese (round 1079)
             if (PitRopewalk.Closed(map)) return;     // the drowned ropewalk after the last coil (round 1089)
             if (PitApiary.Closed(map)) return;       // the drowned apiary after the last jar (round 1099)
+            if (PitLoft.Closed(map)) return;         // the drowned pigeon loft after every bird is home (round 1544)
             if (PitCanal.Closed(map)) return;        // the drowned canal lock after the last boat (round 1109)
             if (PitHospital.Closed(map)) return;     // the drowned cottage hospital after the last patient (round 989)
             if (PitLanes.Closed(map)) return;        // the drowned bowling alley after the last game (round 979)
@@ -418,6 +451,7 @@ namespace OpenSeas
                 if (sight > 0f && PitWeather.StormComing(f, map)) sight *= PitWeather.FallSight;  // the glass is falling: the squall is still out at sea (round 992)
                 if (sight <= 0f) continue;
                 if (PitFlares.Keeps(f, map)) continue;
+                if (PitBasilosaurus.Feeding(f)) continue;  // busy with what it took from the tar (round 1597)
                 if (PitBait.Drawn(f, map)) continue;       // gone after a bait line (round 1194)     // a burning flare keeps the smaller hunters off (round 1189)
                 for (int j = 0; j < ours.Count; j++)
                 {
@@ -430,38 +464,50 @@ namespace OpenSeas
                     if (PitPrinter.Inked(d, map)) seen *= PitPrinter.InkSight;                            // black with printer's ink in black water (round 932)
                     if (PitPrinter.Clanked(d, map)) seen *= PitPrinter.ClankSight;                        // lost in the clanking of the press gibbons (round 933)
                     seen *= PitPrinter.OnTheLine(d, f, map);                                              // the guillotine falcon hunts only in straight lines (round 936)
+                    seen *= PitPrinter.FrontPage(d, f, map);                                              // the presses hold the front page for a downed diver (round 1541)
                     seen *= PitPawnshop.Priced(d, f, map);                                                // the broker skua prices what it hunts (round 962)
                     seen *= PitLanes.Shod(d, f, map);                                                     // quiet in hired shoes on the lanes (round 975)
                     seen *= PitHospital.Screened(d, f, map);                                              // screens drawn round a hurt diver at a ward bed (round 981)
                     seen *= PitWeather.InTheMist(d, f, map);                                              // in a cloud alpaca's sea-fret (round 994)
+                    seen *= PitSiltCloud.Silted(d, f, map);                                               // in a cloud of kicked-up silt (round 1618)
                     seen *= PitGarage.Goggles(d, f, map);                                                 // a goggle tree frog flashes its eyes at the hunters, at night (round 1015)
                     seen *= PitPottery.Caked(d, f, map);                                                  // slip caked over its eyes by a slip archerfish (round 1043)
                     seen *= PitSmithy.Quenched(d, f, map);                                                // a diver quenched cold by a quench desman (round 1055)
                     seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier rattlesnake, clanking (round 1056)
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in the chimney swifts' cloud (round 1092)
                     seen *= PitDiverLamp.Seen(d, night);                                                  // a lit lamp in the dark is seen from further (round 1193)
+                    seen *= PitBlindMaw.Felt(d, f, map);                                                  // the blind maw feels for a diver's push, eyeless (round 1564)
+                    seen *= PitBasilosaurus.Struggling(d, f, map);                                        // a diver stuck in tar is felt from further off (round 1597)
+                    seen *= PitWishes.Still(d, f, map);                                                   // the penny shark hunts by the jingle of pockets (round 1307)
+                    seen *= PitFair.Owed(d, f);                                                           // the barker cormorant comes for winnings (round 1343)
+                    seen *= PitStage.Painted(d, f);                                                       // the understudy knows its own colours (round 1353)
                     if (seen <= 0f) continue;
                     if (!d.Position.InHorDistOf(f.Position, seen) || !GenSight.LineOfSight(f.Position, d.Position, map)) continue;
                     if (night && PitGlow.Unseen(d, f, map)) continue;      // the light-eater's eyes (round 617)
                     if (PitAquarium.Refuge(d, f, map)) continue;            // behind the aquarium's glass (round 626)
+                    if (PitKeelShelter.Under(d, f, map)) continue;          // under a keel in the upside-down sea (round 1285)
                     if (PitToothNecklace.Warded(d, f, map)) continue;       // the prowler's teeth worn on the reef (round 1192)
                     if (PitStation.Ticketed(d, f, map)) continue;           // a platform ticket for the guard swordfish (round 721)
                     if (PitLighthouse.TrueLight(d, f, map)) continue;       // the wrecker's false light (round 733)
                     if (PitLido.Guarded(d, f, map)) continue;               // the lifeguard, and the lifeguard's whistle (round 741)
                     if (PitStore.AmongCoats(d, f, map)) continue;           // standing still among the fur coats (round 753)
                     if (PitStore.Staff(d, f, map)) continue;                // the floorwalker's badge (round 755)
+                    if (PitStore.InTheLift(d, f, map)) continue;            // shut in the stuck lift's bell, between floors (round 1591)
                     if (PitPlanetarium.Moonlit(f, map)) continue;           // the crater puffer is the moon (round 764)
                     if (PitBallroom.Partnered(d, f, map)) continue;         // the cutting-in frigatebird has danced with them (round 771)
                     if (PitBallroom.Masked(d, f, map)) continue;            // a masquerade mask: not known the first time (round 773)
                     if (PitSchool.SeenAcross(d, f, map)) continue;          // the lollipop elephant sees them across (round 793)
                     if (PitSchool.Pupil(f, map)) continue;                  // a hunter that learned its lesson in detention (round 795)
                     if (PitSchool.Interviewing(f, map)) continue;           // the headmaster at parents' evening (round 796)
+                    if (PitSchool.Cave(d, f, map)) continue;                // a prefect caddisfly keeps cave for a diver (round 1572)
                     if (PitGreenhouse.ByTheShed(d, map)) continue;          // the lamp in the gardener's shed (round 801)
+                    if (PitGreenhouse.Pruned(d, f, map)) continue;          // the thorn shrike prunes a diver once, and lets them be (round 1573)
                     if (PitCinema.Seated(d, map)) continue;                 // shown to a seat by the usherette (round 811)
                     if (PitCinema.InTheirSeat(d, f, map)) continue;         // the late show tarpon lets the seated watch (round 814)
                     if (PitToyshop.Cracking(f, map)) continue;              // the nutcracker hyena is busy with a nut (round 825)
                     if (PitToyshop.Escorted(d, map)) continue;              // an escort of tin soldier ants (round 826)
                     if (PitBakery.Lifted(d, map)) continue;                 // lifted out of reach by a dough camel (round 837)
+                    if (PitBakery.Rolling(f, map)) continue;                // the rolling pin rhinoceros is busy rolling out bread (round 1576)
                     if (PitStudio.InNegative(d, f, map)) continue;          // a negative of themselves, a gap in the dark (round 847)
                     if (PitHotel.NotDisturbed(d, f, map)) continue;         // a do-not-disturb sign from the chambermaid (round 852)
                     if (PitHotel.Spun(f, map)) continue;                    // sent round the revolving door by the doorman (round 855)
@@ -478,8 +524,10 @@ namespace OpenSeas
                     if (PitWaxworks.Still(d, f, map)) continue;             // taken for a wax figure (round 941)
                     if (PitWaxworks.Candlelit(d, f, map)) continue;         // the curtain devil will not come near a wick candlefish's glow (round 943)
                     if (PitFireStation.UpTheLadder(d, map)) continue;       // up an engine's ladder, out of reach (round 955)
+                    if (PitPawnshop.AfterHours(f, map)) continue;           // the broker skua waits at the counter after the night bell (round 1538)
                     if (PitHospital.LooksIn(d, map)) continue;              // a patient in a bed, and the night sister about (round 982)
                     if (PitHospital.OffDuty(f, map)) continue;              // the night sister is off duty, and the divers know the hour (round 984)
+                    if (PitWeather.RainedOff(f, map)) continue;             // lost the scent in a cloud alpaca's shower (round 1539)
                     if (PitTownHall.Approved(d, f, map)) continue;          // stamped APPROVED: the mayor mandrill respects the town's own stamp (round 1002)
                     if (PitBoatyard.SealedBehind(d, f, map)) continue;      // caulking termites have caulked the way behind them, against hunters further off (round 1027)
                     if (PitMill.InTheChaff(f, map)) continue;               // a chaff quelea flock went up round it and it lost them (round 1031)
@@ -832,6 +880,7 @@ namespace OpenSeas
                 FishPawn q = prey[i];
                 if (q == h || q.def == h.def) continue;
                 if (diet != null) { if (q.Fish == null || Array.IndexOf(diet, q.Fish.defName, 1) < 0) continue; }
+                if (PitLightsOut.Dark(q)) continue;         // round 1554: a lumenfish with its lights out cannot be found
                 else if (q.BodySize > most) continue;
                 float dist = (q.Position - h.Position).LengthHorizontalSquared;
                 if (dist >= bestDist || !h.CanReach(q, PathEndMode.Touch, Danger.Deadly)) continue;

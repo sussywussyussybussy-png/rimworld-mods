@@ -8,7 +8,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OS_CareyRemains</defName>
     <label>Mother Carey's body</label>
-    <description>Mother Carey, where she came down: a gull the size of a ship, folded up on the ground with her head turned over. Someone can take her apart: her flight feathers, her down, her talons, the stones from her gizzard, her wishbone, her meat and her skin. The best of her flesh comes away as sashimi. She will not rot, and the sea will not move her.</description>
+    <description>Mother Carey, where she came down: a gull the size of a ship, folded up on the ground with her head turned over. She does not rot, and the sea will not move her.</description>
     <thingClass>OpenSeas.CareyRemains</thingClass>
     <graphicData>
       <texPath>OpenSeas/Leviathan/Blank</texPath>
@@ -56,9 +56,7 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>OS_RocPinion</defName>
     <label>roc pinion</label>
-    <description>One of Mother Carey's primaries: a flight feather taller than a person, slate grey with a black tip, its shaft as thick as a wrist and harder than oak. Swung, it is a long club with a point. Held up into the wind, it still remembers what it was for.
-
-Whoever holds it can beat a gust of wind that throws people back and puts out fires, let it carry them up and over walls and water for eighteen tiles, or shake seven of its quills loose and throw them.</description>
+    <description>One of Mother Carey's primaries: a flight feather taller than a person, slate grey with a black tip, its shaft as thick as a wrist and harder than oak. Held up into the wind, it still remembers what it was for.</description>
     <techLevel>Neolithic</techLevel>
     <graphicData>
       <texPath>OpenSeas/Items/RocPinion</texPath>
@@ -150,7 +148,7 @@ Wherever they walk, walls with open sky over them are no obstacle: the holder go
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>OS_CareyMantle</defName>
     <label>Mother Carey's mantle</label>
-    <description>A long cloak of Mother Carey's down, faced with her small slate feathers so that rain runs off it the way it ran off her. Cold hardly reaches the wearer and rain does not wet them. Thrown or dropped - by her, by the Beachcomber, by the Devil Whale - they spread it and come down in a glide instead of a fall. Whoever wears it carries themselves like a queen of the sea: it is fit for the highest of royal titles, and people listen to them.</description>
+    <description>A long cloak of Mother Carey's down, faced with her small slate feathers so that rain runs off it the way it ran off her. Whoever wears it carries themselves like a queen of the sea.</description>
     <possessionCount>1</possessionCount>
     <generateAllowChance>0</generateAllowChance>
     <techLevel>Neolithic</techLevel>
@@ -474,7 +472,7 @@ Wherever they walk, walls with open sky over them are no obstacle: the holder go
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PetrelBottle</defName>
     <label>petrel in a bottle</label>
-    <description>A storm petrel that would not leave Mother Carey when she died, in a big green glass bottle with the cork pierced for air. It eats what it is given, watches the sky, and knows what the weather will do a day before it does it - kept on a home map, the weather keeps to what it says. It does not like you.</description>
+    <description>A storm petrel that would not leave Mother Carey when she died, in a big green bottle with the cork pierced for air. It eats what it is given, watches the sky, and knows the weather a day before it comes. It does not like anyone.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Items/PetrelBottle</texPath>

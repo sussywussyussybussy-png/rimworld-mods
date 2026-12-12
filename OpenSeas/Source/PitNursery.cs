@@ -36,11 +36,23 @@
 //    have been rocked in one dive, by lullaby or by fry: every cradle stops, the painted ceiling sails away, a letter,
 //    every colonist "the drowned nursery sleeps" (+3, three days), and a painted wooden boat (OS_PitToyBoat): sailed
 //    along the floor at home once a day, everyone awake within ten cells gains recreation.
+//  - THE PIPEFISH'S TUNE (round 1509, Tune). The lullaby pipefish were only scenery. Now at night a diver who comes
+//    within TuneReach of one hears it humming the tune the cradles rock to and picks it up without meaning to, for the
+//    rest of the dive (tuneHeard): they rock a cradle in TuneLooks looks, not three, and their lullaby (at a cradle or
+//    on the rocking horse) carries TuneRange cells, not twelve. A message the first time (toldTune). ErrorOnce 81237321.
+//  - THE RATTLE BOXFISH (round 1582, Rattles). The rattle boxfish were only scenery (and a rattle, butchered). Now by
+//    day a rattle boxfish swims over to a diver within RattleCome cells, one in a quiet mental break first, then the
+//    unhappiest, and shakes its pebbles at them under their nose ("*rattle rattle*"), once a dive each diver
+//    (rattledFor). Nobody can stay miserable at a baby's rattle: a quiet break ends, and a diver who was in one or near
+//    one (mood within LowBy of a minor break) is "a rattle when I needed one" (OS_PitThought_RattledAt stage 1, +5);
+//    anyone else is only "rattled at by a boxfish" (stage 0, +2). A message the first time (toldRattle) and whenever
+//    it cheers someone up. ErrorOnce 81237681.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OpenSeas
 {
@@ -66,6 +78,44 @@ namespace OpenSeas
     }
 
     public class CompProperties_PitBlanket : CompProperties { public CompProperties_PitBlanket() { compClass = typeof(CompPitBlanket); } }
+
+    // A BARNACLE MOBILE AT HOME (round 1330): a butchered barnacle mobile leaves its driftwood bar (OS_PitBarnacleMobile,
+    // PitKeepsakes), the barnacles closed up and still. Set down by a bed (within a step and a half, indoors), at night it
+    // turns, slowly, on its own, and whoever is asleep in that bed rests faster (a little each rare tick, a fifth of a
+    // night's sleep over a night), so they wake rested and early; "a mobile over the bed" (+2).
+    public class CompPitMobile : ThingComp
+    {
+        public const float Reach = 1.5f, Rest = 0.002f;
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            try
+            {
+                Thing t = parent;
+                if (!t.Spawned || !PitBiomes.NightNow()) return;
+                Room room = t.GetRoom();
+                if (room == null || room.PsychologicallyOutdoors) return;
+                bool turned = false;
+                foreach (Pawn p in t.Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.needs == null || p.needs.rest == null) continue;
+                    Building_Bed bed = p.CurrentBed();
+                    if (bed == null || bed.GetRoom() != room) continue;
+                    bool near = false;
+                    foreach (IntVec3 c in bed.OccupiedRect()) if (c.InHorDistOf(t.Position, Reach)) { near = true; break; }
+                    if (!near) continue;
+                    p.needs.rest.CurLevel = Math.Min(1f, p.needs.rest.CurLevel + Rest);
+                    PitThoughts.Give(p, "OS_PitThought_MobileOverBed");
+                    turned = true;
+                }
+                if (turned && Rand.Chance(0.1f)) MoteMaker.ThrowText(t.DrawPos, t.Map, "*turns*", 2f);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a barnacle mobile at home: " + e, 81237061); }
+        }
+    }
+
+    public class CompProperties_PitMobile : CompProperties { public CompProperties_PitMobile() { compClass = typeof(CompPitMobile); } }
 
     // the nursemaid's whiskers, bound into a little brush (round 683): drawn through the air at home it hums her tune,
     // and every animal within Calm cells that is manhunting stops, and goes back to being an animal; colony animals
@@ -231,6 +281,8 @@ namespace OpenSeas
             {
                 try { Mobiles(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a nap under a barnacle mobile: " + e, 81224076); }
+                try { Rattles(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattle boxfish: " + e, 81237681); }
             }
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(CradleDef);
             if (def == null) return;
@@ -243,8 +295,11 @@ namespace OpenSeas
             {
                 try { Nightlights(map, mem); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the bogey frogfish and the light: " + e, 81224074); }
+                try { Tune(map, mem); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the lullaby pipefish's tune: " + e, 81237321); }
             }
-            int looks = maid != null ? 1 : Looks;
+            try { Horse(map, mem, cradles, night); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the nursery's rocking horse: " + e, 81237060); }
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
                 if (p.Downed) continue;
@@ -275,13 +330,14 @@ namespace OpenSeas
                     }
                     continue;
                 }
+                int looks = maid != null ? 1 : (mem.tuneHeard.Contains(p.thingIDNumber) ? TuneLooks : Looks);
                 int n;
                 mem.rocking.TryGetValue(p.thingIDNumber, out n);
                 mem.rocking[p.thingIDNumber] = ++n;
                 if (n < looks) { MoteMaker.ThrowText(cradle.DrawPos, map, "*rock, rock*", 2f); continue; }
                 mem.rocking.Remove(p.thingIDNumber);
                 mem.rocked.Add(cradle.thingIDNumber);
-                Lullaby(p, cradle, map);
+                Lullaby(p, cradle, map, mem);
             }
             PitLog log = PitLog.Get;
             if (log != null && !log.nurseryAsleep && mem.rocked.Count >= Math.Min(cradles.Count, AllCradles))
@@ -458,6 +514,55 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, and the cloud of cradle lancelets over it came down into it, all " + n + " of them, and settled on the faded blanket, and went to sleep. " + p.LabelShort + " has lifted the whole sleeping catch out at once: " + (n * 2) + " cradle lancelets.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE NURSERY'S ROCKING HORSE (round 1329): at the start of a dive a rocking horse (the toyshop's, OS_PitFeature_
+        // RockingHorse) stands among the cradles (PitMapMemory horsePlaced, horseNear and horseRidden: the nursery is its
+        // own layer, so the toyshop's fields serve). Once a dive a diver who stays at it HorseLooks looks climbs on: by day
+        // it only rocks them, and the cradles creak along (recreation, the toyshop's "rode the rocking horse" +4); at
+        // night every cradle in the nursery rocks with it, all at once: each counts as rocked (and so towards the nursery
+        // sleeping), and the lullaby comes out of the rider, and everything within earshot of them sleeps.
+        public const int HorseLooks = 3;
+
+        static void Horse(Map map, PitMapMemory mem, List<Thing> cradles, bool night)
+        {
+            ThingDef hd = DefDatabase<ThingDef>.GetNamedSilentFail(PitToyshop.HorseDef);
+            if (hd == null) return;
+            if (!mem.horsePlaced)
+            {
+                mem.horsePlaced = true;
+                Thing by = cradles.RandomElement();
+                IntVec3 c;
+                if (CellFinder.TryFindRandomCellNear(by.Position, map, 5, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null, out c))
+                    GenSpawn.Spawn(hd, c, map);
+                return;
+            }
+            if (mem.horseRidden.Count > 0) return;
+            List<Thing> horses = map.listerThings.ThingsOfDef(hd);
+            if (horses.Count == 0) return;
+            Thing horse = horses[0];
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || !p.Position.InHorDistOf(horse.Position, Reach)) { mem.horseNear.Remove(p.thingIDNumber); continue; }
+                int n;
+                mem.horseNear.TryGetValue(p.thingIDNumber, out n);
+                mem.horseNear[p.thingIDNumber] = ++n;
+                if (n < HorseLooks) { MoteMaker.ThrowText(horse.DrawPos, map, "*creak*", 2f); continue; }
+                mem.horseNear.Clear();
+                mem.horseRidden.Add(p.thingIDNumber);
+                if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.2f, JoyKindDefOf.Meditative);
+                PitThoughts.Give(p, "OS_PitThought_RockingHorse");
+                MoteMaker.ThrowText(horse.DrawPos, map, "*giddy-up*", 4f);
+                int rocked = 0;
+                for (int i = 0; i < cradles.Count; i++)
+                {
+                    MoteMaker.ThrowText(cradles[i].DrawPos, map, night ? "*rock, rock*" : "*creak*", 3f);
+                    if (night && !mem.rocked.Contains(cradles[i].thingIDNumber)) { mem.rocked.Add(cradles[i].thingIDNumber); rocked++; }
+                }
+                if (night) { Lullaby(p, horse, map, mem); return; }
+                Messages.Message(p.LabelShort + " has climbed up onto the rocking horse among the drowned nursery's cradles, far too big for it, and rocked, and every cradle in the room creaked along with it, a little, the way they do by day. At night, they say, they would all rock.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+        }
+
         // THE NURSERY SLEEPS (round 689): once, when twelve cradles (or all there are) have been rocked in one dive, the
         // whole nursery goes still: every cradle stops, the pipefish stop humming, and the painted ducks and boats on the
         // ceiling come loose and sail away up into the dark. A letter; every colonist "the drowned nursery sleeps" (+3,
@@ -476,6 +581,87 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter("The nursery sleeps", "Every cradle in the drowned nursery has been rocked, and now they have all stopped, at once, and the lullaby pipefish have stopped humming, and there is no sound at all down there.\n\nThen the painted ducks and boats on the ceiling came loose, one by one, and sailed away up into the dark, very slowly, the ducks in a line, the boats after them, until the ceiling was bare board.\n\nIn the last cradle, under the blanket, there was something after all: a little painted wooden boat, to bring home." + (by != null ? " " + by.LabelShort + " has it." : ""), LetterDefOf.PositiveEvent, by != null ? new LookTargets(by) : LookTargets.Invalid);
         }
 
+        // THE PIPEFISH'S TUNE (round 1509): at night a diver who comes within TuneReach of a lullaby pipefish hears it
+        // humming, very low, the tune the cradles rock to, and picks it up without meaning to, for the rest of the dive
+        // (tuneHeard): a cradle rocks for them in TuneLooks looks, not Looks, and their lullaby carries TuneRange cells.
+        public const string PipefishDef = "Fish_Pit_LullabyEel";
+        public const float TuneReach = 4f, TuneRange = 18f;
+        public const int TuneLooks = 2;
+
+        static void Tune(Map map, PitMapMemory mem)
+        {
+            List<Pawn> pipes = PitLido.Alive(map, PipefishDef);
+            if (pipes.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || mem.tuneHeard.Contains(p.thingIDNumber)) continue;
+                Pawn f = null;
+                for (int i = 0; i < pipes.Count; i++) if (pipes[i].Position.InHorDistOf(p.Position, TuneReach)) { f = pipes[i]; break; }
+                if (f == null) continue;
+                mem.tuneHeard.Add(p.thingIDNumber);
+                MoteMaker.ThrowText(f.DrawPos, map, "*hmm, hmm-hmm*", 2.5f);
+                MoteMaker.ThrowText(p.DrawPos, map, "*hums along*", 3f);
+                if (mem.toldTune) continue;
+                mem.toldTune = true;
+                Messages.Message(p.LabelShort + " has come close by a lullaby pipefish in the drowned nursery, upright in the dark between the cradles, and heard it humming, very low, the tune the cradles rock to, and has picked it up without meaning to. With the tune in their head, a cradle will rock for " + p.LabelShort + " sooner, and their lullaby will carry further, for the rest of the dive.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        // the rattle boxfish (round 1582): by day it comes to a diver, the unhappiest first, and rattles at them
+        public const string RattleFishDef = "Fish_Pit_RattleCrab";
+        public const float RattleCome = 9f, RattleReach = 2.2f, LowBy = 0.1f;
+
+        static bool Quiet(Pawn p) { return p.InMentalState && p.MentalStateDef != null && !p.MentalStateDef.IsAggro; }
+
+        static bool Low(Pawn p)
+        {
+            if (p.needs == null || p.needs.mood == null || p.mindState == null || p.mindState.mentalBreaker == null) return false;
+            return p.needs.mood.CurLevel < p.mindState.mentalBreaker.BreakThresholdMinor + LowBy;
+        }
+
+        static void Rattles(Map map, PitMapMemory mem)
+        {
+            List<Pawn> boxes = PitLido.Alive(map, RattleFishDef);
+            if (boxes.Count == 0) return;
+            foreach (Pawn box in boxes)
+            {
+                if (box.stances != null && box.stances.stunner != null && box.stances.stunner.Stunned) continue;
+                Pawn best = null;
+                float bestScore = float.MinValue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Dead || mem.rattledFor.Contains(p.thingIDNumber) || !p.Position.InHorDistOf(box.Position, RattleCome)) continue;
+                    float score = (Quiet(p) ? 200f : Low(p) ? 100f : 0f) - p.Position.DistanceTo(box.Position);
+                    if (score > bestScore) { bestScore = score; best = p; }
+                }
+                if (best == null) continue;
+                if (best.Position.InHorDistOf(box.Position, RattleReach)) { Rattle(box, best, map, mem); continue; }
+                if (box.CurJob != null && box.CurJob.def == JobDefOf.Goto) continue;
+                IntVec3 to;
+                if (!CellFinder.TryFindRandomReachableNearbyCell(best.Position, map, 1.9f, TraverseParms.For(box), c => c.Standable(map) && c != best.Position, null, out to)) continue;
+                Job job = JobMaker.MakeJob(JobDefOf.Goto, to);
+                job.locomotionUrgency = LocomotionUrgency.Walk;
+                box.jobs.StartJob(job, JobCondition.InterruptForced);
+                if (Rand.Chance(0.3f)) MoteMaker.ThrowText(box.DrawPos, map, "*rattle?*", 2f);
+            }
+        }
+
+        static void Rattle(Pawn box, Pawn p, Map map, PitMapMemory mem)
+        {
+            mem.rattledFor.Add(p.thingIDNumber);
+            bool broke = Quiet(p);
+            bool needed = broke || Low(p);
+            if (broke && p.MentalState != null) p.MentalState.RecoverFromState();
+            PitThoughts.Give(p, "OS_PitThought_RattledAt", needed ? 1 : 0);
+            MoteMaker.ThrowText(box.DrawPos, map, "*rattle rattle*", 3.5f);
+            MoteMaker.ThrowText(p.DrawPos, map, needed ? "*laughs, despite everything*" : "*laughs*", 3f);
+            if (needed)
+                Messages.Message("A rattle boxfish has swum up under " + p.LabelShort + "'s nose in the drowned nursery, a little pink box with a face, and shaken all its swallowed pebbles at them, very seriously, the way you would for a baby who was crying. " + (broke ? p.LabelShort + " stopped what they were doing, and looked at it, and laughed, and came back to themselves." : p.LabelShort + " has been low all dive, and laughed, despite everything, and feels a good deal better."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            else if (!mem.toldRattle)
+                Messages.Message("A rattle boxfish has come rattling across the drowned nursery's floorboards to " + p.LabelShort + " and shaken its pebbles at them, the way you would for a baby. " + p.LabelShort + " laughed. It goes first to whoever looks unhappiest.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            mem.toldRattle = true;
+        }
+
         // a drowned blanket (round 681): by day, now and then, a diver by a cradle lifts its blanket out, once a dive
         public const string BlanketDef = "OS_PitDrownedBlanket";
         public const float BlanketChance = 0.25f;
@@ -489,20 +675,27 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " has lifted the faded blanket out of one of the drowned nursery's cradles. It is soft, still, after everything, and warm, which it should not be. The cradle stopped rocking.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        static void Lullaby(Pawn p, Thing cradle, Map map)
+        static void Lullaby(Pawn p, Thing cradle, Map map, PitMapMemory mem)
         {
             int slept = 0; bool bogey = false;
+            bool tune = mem != null && mem.tuneHeard.Contains(p.thingIDNumber);
+            float range = tune ? TuneRange : LullabyRange;
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = x as FishPawn;
-                if (f == null || f.Dead || f.stances == null || f.stances.stunner == null || !f.Position.InHorDistOf(cradle.Position, LullabyRange)) continue;
+                if (f == null || f.Dead || f.stances == null || f.stances.stunner == null || !f.Position.InHorDistOf(cradle.Position, range)) continue;
                 f.stances.stunner.StunFor(Asleep, null, false, false, false);
                 if (f.Fish != null && f.Fish.defName == "Fish_Pit_BogeyShark") bogey = true;
                 slept++;
             }
             PitThoughts.Give(p, "OS_PitThought_Lullaby");
             MoteMaker.ThrowText(p.DrawPos, map, "*hush now*", 4f);
-            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            if (cradle.def.defName != CradleDef)        // the rocking horse (round 1329)
+            {
+                Messages.Message(p.LabelShort + " has climbed up onto the rocking horse in the drowned nursery and rocked, and every cradle in the room rocked with it, all at once, creaking together like a ship, and " + p.LabelShort + " found themselves singing the lullaby. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour." + (tune ? " They had the pipefish's tune exactly, and it carried a long way." : "")), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            Messages.Message(p.LabelShort + " has rocked a cradle in the drowned nursery, slowly, a long while, and found themselves singing, very low, a lullaby they did not know they knew. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour." + (tune ? " They had the pipefish's tune exactly, and it carried a long way." : "")), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 }

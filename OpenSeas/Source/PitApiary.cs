@@ -63,6 +63,21 @@
 //    (Building_PitHomeLittleSkep: every morning at TellHour, ten o'clock, it hums, and whoever is awake in its room
 //    tells it the news and has OS_PitThought_LittleSkep, +3 for the apiary's crew and +2 for the rest). Then the
 //    apiary is closed (PitLog.apiaryClosed; Closed, a hush in PitHunt). ErrorOnce 81224357.
+//  - Honey at the bar (round 1526). A diver who opens a jar at the skeps brings up what is left in it: HoneyTake
+//    of lime honey (OS_PitLimeHoney) into their inventory, or at their feet. Kept in a sushi bar's stock ring (not
+//    forbidden), it goes over the plates a drizzle at a time, one a plate: HoneyStars on the review, which names whose
+//    jar it came out of (PitLog.jarsOpened). PitApiary.Drizzle, from Building_SushiBar.Finished beside the drowned
+//    bakery's bread. ErrorOnce 81237410 (bringing it up) and 81237411 (at the bar).
+//  - Real news (round 1616). Telling the bees (round 1097) now tells them the colony's real news when there is any:
+//    the most recent, within NewsWindow, of a colonist's death (a memory one of the living keeps of a dead colonist,
+//    KnowColonistDied, PawnWithGoodOpinionDied and the rest whose defName holds "Died"), a wedding (TaleDefOf.Marriage)
+//    or a birth (TaleDefOf.GaveBirth), from the game's own records (RealNews). Each is told the old way: for a death a
+//    strip of black is tied to every skep and the hum comes back low; for a wedding a white favour and a crumb of the
+//    cake; for a birth the baby's name. With nothing new to tell, the old News stand in. ErrorOnce 81237851.
+//  - Also (round 1517): The jar on the extractor, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.jarsOpened at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -92,6 +107,10 @@ namespace OpenSeas
         public const int TellHour = 10;
         public const string HomeDef = "OS_PitHomeLittleSkep";
         public const float TellReach = 6f, TellJoy = 0.2f;
+        public const string HoneyDef = "OS_PitLimeHoney";
+        public const int HoneyTake = 3;
+        public const float HoneyStars = 0.25f;
+        public const int NewsWindow = 900000;   // fifteen days: older news the bees have heard already
         static readonly string[] News = { "that the harvest is in", "that there is a new face at the table", "that we came through the winter", "who has been walking out with whom", "that the roof is mended at last", "that nobody has been lost this season", "that the dog had puppies", "that we have been down here before, and will come again" };
 
         // "whose it was|what it was put by for"
@@ -117,6 +136,16 @@ namespace OpenSeas
         public static string Whose(int i) { string s = Jars[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhat(int i) { string s = Jars[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The jar on the extractor (the last of Jars) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Jars.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.jarsOpened.Contains(Whose(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -124,7 +153,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.apiaryClosed && fin.jarsOpened.Count >= Jars.Length) { LastJar(map, fin); return; }
+            if (fin != null && !fin.apiaryClosed && Known(fin) >= Ordinary) { LastJar(map, fin); return; }
             if (!PitBiomes.NightNow())
             {
                 try { Comb(map, mem); }
@@ -336,7 +365,75 @@ namespace OpenSeas
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             Thing at = Near(skeps, tellers[0].Position, TellReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*telling the bees*", 5f);
-            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            int kind = 0;
+            string news = null;
+            try { news = RealNews(out kind); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.RealNews: " + e, 81237851); } catch { } news = null; }
+            string told;
+            if (news == null) told = "They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back.";
+            else if (kind == 1) told = "They told them " + news + ", and tied a strip of black to every skep, as you must when there is a death, or the bees will go after the one who is gone; and every skep in the garden hummed back, low.";
+            else if (kind == 2) told = "They told them " + news + ", and tied a white favour on every skep and left a crumb of the cake on each bench, as you do for a wedding, so the bees will not feel left out; and every skep in the garden hummed back, glad.";
+            else told = "They told them " + news + ", so the bees will know the new one and not sting them when they are grown; and every skep in the garden hummed back.";
+            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. " + told + " Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- real news (round 1616)
+        // The colony's latest news from the game's own records, within NewsWindow, or null: kind 1 a death, 2 a wedding, 3 a birth.
+        static string RealNews(out int kind)
+        {
+            kind = 0;
+            string news = null;
+            int bestAgo = NewsWindow + 1;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                if (c.needs == null || c.needs.mood == null || c.needs.mood.thoughts == null) continue;
+                List<Thought_Memory> mems = c.needs.mood.thoughts.memories.Memories;
+                for (int i = 0; i < mems.Count; i++)
+                {
+                    Thought_Memory m = mems[i];
+                    Pawn o = m.otherPawn;
+                    if (o == null || !o.Dead || o.RaceProps == null || !o.RaceProps.Humanlike || o.Faction != Faction.OfPlayer) continue;
+                    if (m.def == null || m.def.defName.IndexOf("Died") < 0 || m.age >= bestAgo) continue;
+                    bestAgo = m.age; kind = 1;
+                    news = "that " + o.LabelShort + " has died";
+                }
+            }
+            if (Find.TaleManager != null)
+            {
+                List<Tale> tales = Find.TaleManager.AllTalesListForReading;
+                for (int i = 0; i < tales.Count; i++)
+                {
+                    Tale t = tales[i];
+                    if (t == null || t.def == null || t.AgeTicks >= bestAgo) continue;
+                    bool wed = t.def == TaleDefOf.Marriage, born = t.def == TaleDefOf.GaveBirth;
+                    if (!wed && !born) continue;
+                    string a = null, b = null;
+                    Tale_DoublePawn d = t as Tale_DoublePawn;
+                    Tale_SinglePawn one = t as Tale_SinglePawn;
+                    if (d != null) { a = Called(d.firstPawnData); b = Called(d.secondPawnData); }
+                    else if (one != null) a = Called(one.pawnData);
+                    if (a == null) continue;
+                    if (!Ours(d != null ? d.firstPawnData : one != null ? one.pawnData : null)) continue;
+                    bestAgo = t.AgeTicks;
+                    if (wed) { kind = 2; news = b != null ? "that " + a + " and " + b + " are married" : "that " + a + " is married"; }
+                    else { kind = 3; news = b != null ? "that " + a + " has had a baby, and its name is " + b : "that " + a + " has had a baby"; }
+                }
+            }
+            return news;
+        }
+
+        static string Called(TaleData_Pawn d)
+        {
+            if (d == null) return null;
+            if (d.pawn != null) return d.pawn.LabelShort;
+            return d.name != null ? d.name.ToStringShort : null;
+        }
+
+        static bool Ours(TaleData_Pawn d)
+        {
+            if (d == null) return false;
+            if (d.pawn != null) return d.pawn.Faction == Faction.OfPlayer && d.pawn.RaceProps != null && d.pawn.RaceProps.Humanlike;
+            return d.faction == Faction.OfPlayer && d.kind != null && d.kind.RaceProps != null && d.kind.RaceProps.Humanlike;
         }
 
         // ---------------------------------------------------------------- stung all over (round 1096, the queen honey buzzard's danger)
@@ -426,7 +523,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*back to the hive*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*the whole hive, humming*", 6f);
-                Messages.Message("The hive mammoth came over the wall of the drowned apiary, vast and woolly and straw-gold and banded like a skep, and as it stood under the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The hive mammoth came over the wall of the drowned apiary, vast and woolly and straw-gold and banded like a skep, and as it stood under the lime trees it hummed, low and warm, like every hive in the world at once, and every skep on the bench hummed back. Everyone down there took a jar of honey down and opened it at last: " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard turned and went back to the hive." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -439,6 +536,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.apiaryClosed = true;
+            if (!log.jarsOpened.Contains(Whose(Jars.Length - 1))) log.jarsOpened.Add(Whose(Jars.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -480,8 +578,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Jars.Length; i++) if (log == null || !log.jarsOpened.Contains(Whose(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Jars.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.jarsOpened.Contains(Whose(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Open(Pawn p, Thing skep, Map map)
@@ -494,7 +592,46 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += OpenJoy;
             PitThoughts.Give(p, "OS_PitThought_JarOpened");
             MoteMaker.ThrowText(skep.DrawPos, map, "*lime flowers*", 5f);
-            Messages.Message(p.LabelShort + " took a jar of honey down off the bench by the skeps in the drowned apiary, its cloth cap still tied on with string, and read the label: " + Whose(i) + ", for " + ForWhat(i) + ". Put by for them and never fetched. " + p.LabelShort + " untied the string and opened it at last, and it was clear and golden right through, and smelled of the lime trees in flower, and they had a spoonful for whoever it was meant for. Fetched at last." + (first ? " And as the first jar was opened, every skep in the walled garden hummed at once, low and warm, as if the bees were home." : "") + (isNew ? " (" + log.jarsOpened.Count + " of " + Jars.Length + " jars.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            bool brought = false;
+            try { brought = BringHoney(p, map); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.BringHoney: " + e, 81237410); } catch { } }
+            Messages.Message(p.LabelShort + " took a jar of honey down off the bench by the skeps in the drowned apiary, its cloth cap still tied on with string, and read the label: " + Whose(i) + ", for " + ForWhat(i) + ". Put by for them and never fetched. " + p.LabelShort + " untied the string and opened it at last, and it was clear and golden right through, and smelled of the lime trees in flower, and they had a spoonful for whoever it was meant for. Fetched at last." + (brought ? " What was left in the jar, " + p.LabelShort + " is bringing up." : "") + (first ? " And as the first jar was opened, every skep in the walled garden hummed at once, low and warm, as if the bees were home." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " jars.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- honey at the bar (round 1526)
+        static bool BringHoney(Pawn p, Map map)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HoneyDef);
+            if (def == null) return false;
+            Thing t = ThingMaker.MakeThing(def);
+            t.stackCount = HoneyTake;
+            if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
+            return true;
+        }
+
+        // A drizzle of lime honey over the plate, from a jar kept in the bar's stock ring; one a plate.
+        public static float Drizzle(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(HoneyDef);
+            if (def == null) return 0f;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) continue;
+                if (t.stackCount > 1) t.SplitOff(1).Destroy(DestroyMode.Vanish); else t.Destroy(DestroyMode.Vanish);
+                string whose = null;
+                PitLog log = PitLog.Get;
+                if (log != null && log.jarsOpened.Count > 0)
+                {
+                    whose = log.jarsOpened[Rand.Range(0, log.jarsOpened.Count)];
+                    if (whose == Whose(Jars.Length - 1)) whose = null;
+                }
+                why += ", with a drizzle of lime honey over it from the drowned apiary" + (whose != null ? ", out of the jar put by for " + whose : "") + ", which turned it sweet";
+                return HoneyStars;
+            }
+            return 0f;
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -537,7 +674,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_LittleSkep", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the apiary's little skep: " + e, 81224357); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the apiary's little skep: " + e, 81237041); } catch { } }
         }
 
         public override string GetInspectString()

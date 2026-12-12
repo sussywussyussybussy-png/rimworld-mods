@@ -9,6 +9,9 @@
 // one look in three each, until six of them hang round it: a little drifting cloud about the diver. The first time
 // on a layer a message says so. From PitHunt's 250-tick list,
 // ErrorOnce 81224435 and 81224436. Not tested in the game. C# 5.
+// Round 1636: the lights and the lamps put out belong to one game. Loading another (or the same save again) used to
+// keep the old game's lights in the list, so the loaded map's own leftover light was never swept and went on glowing
+// where the diver had stood.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -32,7 +35,7 @@ namespace OpenSeas
             return false;
         }
 
-        public static bool Lit(Pawn p) { return Has(p) && !dark.Contains(p.thingIDNumber); }
+        public static bool Lit(Pawn p) { if (!Has(p)) return false; Fresh(); return !dark.Contains(p.thingIDNumber); }
 
         // PitHunt: at night a lit lamp is seen from further off
         public static float Seen(Pawn d, bool night)
@@ -43,6 +46,12 @@ namespace OpenSeas
         public const float MothReach = 12f, MothSize = 0.5f;
         public const int MothCloud = 6;
         static readonly HashSet<int> toldMoths = new HashSet<int>();      // layer maps where the cloud has been told
+        static Game game;                                                 // round 1636: the game these belong to
+
+        static void Fresh()
+        {
+            if (Current.Game != game) { game = Current.Game; byMap.Clear(); dark.Clear(); toldMoths.Clear(); }
+        }
 
         static bool Moth(FishPawn f)
         {
@@ -88,6 +97,7 @@ namespace OpenSeas
         {
             if (p == null || !p.Spawned || !p.IsColonistPlayerControlled || !Has(p)) return null;
             if (CesspitLayers.DepthOf(p.Map) < 1) return null;
+            Fresh();
             bool on = !dark.Contains(p.thingIDNumber);
             return new Command_Action
             {
@@ -109,6 +119,7 @@ namespace OpenSeas
             if (map == null || CesspitLayers.DepthOf(map) < 1) return;
             ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail(LightDef);
             if (ld == null) return;
+            Fresh();
             Dictionary<int, Thing> lights;
             if (!byMap.TryGetValue(map.uniqueID, out lights))
             {

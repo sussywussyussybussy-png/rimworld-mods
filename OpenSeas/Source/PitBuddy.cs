@@ -52,7 +52,7 @@ namespace OpenSeas
                 action = delegate
                 {
                     try { Share(p, o); }
-                    catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing air: " + e, 81224441); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] sharing air: " + e, 81237047); }
                 }
             };
             if (p.Downed) c.Disable(p.LabelShort + " cannot reach " + o.LabelShort + ".");

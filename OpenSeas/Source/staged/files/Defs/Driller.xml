@@ -62,7 +62,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_DrillerSaw</defName>
     <label>Driller's saw</label>
-    <description>The saw of the Driller, cut off at the root: a flat blade of grey bone longer than two people, with a channel round its edge that the teeth ran in. Most of the teeth are still in it. It is no use as it is: nobody could lift it by the blade.\n\nA smith with enough Beachcomber chitin for a grip and a housing, and some components to drive the teeth, could make it into something a person can carry.</description>
+    <description>The saw of the Driller, cut off at the root: a flat blade of grey bone longer than two people, with most of its teeth still in the channel round its edge. Nobody could lift it by the blade.</description>
     <graphicData>
       <texPath>OpenSeas/Items/DrillerSaw</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -115,7 +115,7 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>OS_Ripsaw</defName>
     <label>ripsaw</label>
-    <description>The Driller's saw with a grip and a housing of Beachcomber chitin and a motor to run the teeth round it. It is as long as its bearer is tall and it never quite stops moving.\n\nIn the hand it cuts like nothing else. Its bearer also has one order, Bore: choose a direction, and they go that way behind the running saw for eight cells, cutting a way two cells wide. Rock in the way is mined as a miner would mine it, ore and all. Walls and anything else solid take a blow that breaks most things; the run ends at the first thing that does not break. Enemies in the way are sawn open and bleed for it. Nothing can hurt the bearer while the saw is running, and it can be run again the moment it stops.</description>
+    <description>The Driller's saw, given a grip and a housing of Beachcomber chitin and a motor to run the teeth round it. It is as long as its bearer is tall, and it never quite stops moving.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
       <texPath>OpenSeas/Items/Ripsaw</texPath>

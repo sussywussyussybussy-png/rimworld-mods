@@ -53,6 +53,18 @@
 //    (Building_PitHomeShipInBottle: at TideHour every morning she rocks on the tide in her bottle, and every awake
 //    colonist in its room has OS_PitThought_HighWater, +3 for the crew of the last launch and +2 for the rest). Then
 //    the boatyard is closed (PitLog.boatyardClosed; Closed, a hush in PitHunt). ErrorOnce 81224292.
+//  - Also (round 1517): The boat in the frames, the last of the list, is the finale's own and can no longer come up
+//    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
+//    those are all done (Known), and the last one goes into PitLog.boatsLaunched at the finale. Saved lists keep them by
+//    name, so an old save that already had the last one simply needs the ordinary ones it is missing.
+//  - The steam box (round 1534). At the start of a dive the shed's steam box (OS_PitFeature_SteamBox, new art) stands
+//    an open cell or two off one of the slipways (steamBoxPlaced): a long plank box on trestles with a copper boiler
+//    under one end, and it is still steaming, though the fire under it went out on the night the water came. A diver
+//    who comes within SteamReach of it, once a dive each (steamedBy), stands in its steam the way the planks were
+//    stood in it to be bent for a frame, and every stiff joint in them eases: OS_PitSteamEased for a good while (pain
+//    felt x0.6). A diver with a stiff back or stiff joints already (StiffDefs: a bad back, arthritis, frailty) comes
+//    out of it bent as easily as a plank for a frame: the hediff's second stage (also Moving +0.08, Manipulation +0.05).
+//    ErrorOnce 81237450.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -82,6 +94,10 @@ namespace OpenSeas
         public const string HomeDef = "OS_PitHomeShipInBottle";
         public const float KeelReach = 2.5f;
         public const float PartyReach = 6f, PartyJoy = 0.2f;
+        public const string SteamBoxDef = "OS_PitFeature_SteamBox", SteamedDef = "OS_PitSteamEased";
+        public const float SteamReach = 2f;
+        public static readonly string[] StiffDefs = { "BadBack", "Arthritis", "Frail" };
+        static readonly string[] StiffWords = { "their bad back", "the arthritis in their knuckles", "their old bones" };
 
         // "the boat's name|who it was built for": sixteen boats named and never launched.
         public static readonly string[] Boats =
@@ -107,6 +123,16 @@ namespace OpenSeas
         public static string Name(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? s : s.Substring(0, k); }
         public static string ForWhom(int i) { string s = Boats[i]; int k = s.IndexOf('|'); return k < 0 ? "" : s.Substring(k + 1); }
 
+        // The boat in the frames (the last of Boats) only comes at the end; everything else picks from the others (round 1517).
+        public static int Ordinary { get { return Boats.Length - 1; } }
+        public static int Known(PitLog log)
+        {
+            if (log == null) return 0;
+            int n = 0;
+            for (int i = 0; i < Ordinary; i++) if (log.boatsLaunched.Contains(Name(i))) n++;
+            return n;
+        }
+
         public static void Tick(Map map)
         {
             CesspitDive cd = CesspitDive.Get;
@@ -114,7 +140,7 @@ namespace OpenSeas
             PitMapMemory mem = PitMapMemory.Of(map);
             if (mem == null) return;
             PitLog fin = PitLog.Get;
-            if (fin != null && !fin.boatyardClosed && fin.boatsLaunched.Count >= Boats.Length) { LastLaunch(map, fin); return; }
+            if (fin != null && !fin.boatyardClosed && Known(fin) >= Ordinary) { LastLaunch(map, fin); return; }
             UnderSail(map, mem);
             if (!mem.figureheadSeen) Figurehead(map, mem);
             Caulk(map, mem);
@@ -126,6 +152,8 @@ namespace OpenSeas
             if (def == null) return;
             List<Thing> slips = map.listerThings.ThingsOfDef(def);
             if (slips.Count == 0) return;
+            try { SteamBox(map, mem, slips); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.SteamBox: " + e, 81237450); } catch { } }
             if (!mem.launchParty && GenLocalDate.HourOfDay(map) == PartyHour) LaunchParty(map, mem, slips);
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
             {
@@ -142,6 +170,46 @@ namespace OpenSeas
             }
         }
 
+        // ---------------------------------------------------------------- the steam box (round 1534)
+        static void SteamBox(Map map, PitMapMemory mem, List<Thing> slips)
+        {
+            ThingDef sd = DefDatabase<ThingDef>.GetNamedSilentFail(SteamBoxDef);
+            if (sd == null) return;
+            if (!mem.steamBoxPlaced)
+            {
+                mem.steamBoxPlaced = true;
+                Thing slip = slips.RandomElement();
+                IntVec3 c;
+                if (!CellFinder.TryFindRandomCellNear(slip.Position, map, 8, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null && !x.InHorDistOf(slip.Position, Reach + 1f), out c)
+                    && !CellFinder.TryFindRandomCell(map, x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null, out c)) return;
+                GenSpawn.Spawn(sd, c, map);
+                return;
+            }
+            HediffDef hd = DefDatabase<HediffDef>.GetNamedSilentFail(SteamedDef);
+            if (hd == null) return;
+            List<Thing> boxes = map.listerThings.ThingsOfDef(sd);
+            if (boxes.Count == 0) return;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.Downed || p.health == null || mem.steamedBy.Contains(p.thingIDNumber)) continue;
+                Thing box = Near(boxes, p.Position, SteamReach);
+                if (box == null) continue;
+                mem.steamedBy.Add(p.thingIDNumber);
+                string stiff = null;
+                foreach (Hediff h in p.health.hediffSet.hediffs)
+                {
+                    int k = Array.IndexOf(StiffDefs, h.def.defName);
+                    if (k >= 0) { stiff = StiffWords[k]; break; }
+                }
+                Hediff old = p.health.hediffSet.GetFirstHediffOfDef(hd);
+                if (old != null) p.health.RemoveHediff(old);
+                Hediff eased = p.health.AddHediff(hd);
+                if (stiff != null && eased != null) eased.Severity = 1f;
+                MoteMaker.ThrowText(box.DrawPos, map, "*hssss*", 4f);
+                Messages.Message("The steam box in the shed of the drowned boatyard was still steaming, though the fire under its boiler went out on the night the water came, and " + p.LabelShort + " stood in the warm white breath of it the way the planks were stood in it to be bent for a frame, until every stiff joint in them gave." + (stiff != null ? " Even " + stiff + " gave: they came out of it bent as easily as a plank for a frame, and will move and work the easier for it a good while." : " For a good while they will feel their knocks less."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
         // ---------------------------------------------------------------- the last launch (round 1029, the finale)
         static void LastLaunch(Map map, PitLog log)
         {
@@ -150,6 +218,7 @@ namespace OpenSeas
             if (there.Count == 0) return;
             Pawn by = there[0];
             log.boatyardClosed = true;
+            if (!log.boatsLaunched.Contains(Name(Boats.Length - 1))) log.boatsLaunched.Add(Name(Boats.Length - 1));
             foreach (Pawn a in map.mapPawns.AllPawnsSpawned)
             {
                 FishPawn f = a as FishPawn;
@@ -270,7 +339,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(s.DrawPos, map, "*folds its claws*", 4f);
                 }
                 MoteMaker.ThrowText(w.DrawPos, map, "*down the slip*", 6f);
-                Messages.Message("The figurehead thylacoleo came down the slipway of the drowned boatyard, vast and navy and flecked with gilt like a carved lion off a ship's bow, slow, then quicker, and away into the dark, as if it were being launched, and in its wake every name board in the shed came loose and drifted down, and everyone down there caught one and launched her. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : "") + (laid > 0 ? " And the adze wolverine watched it go, and folded its claws, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("The figurehead thylacoleo came down the slipway of the drowned boatyard, vast and navy and flecked with gilt like a carved lion off a ship's bow, slow, then quicker, and away into the dark, as if it were being launched, and in its wake every name board in the shed came loose and drifted down, and everyone down there caught one and launched her. " + string.Join("; ", done.ToArray()) + "." + (log != null ? " (" + Known(log) + " of " + Ordinary + " boats.)" : "") + (laid > 0 ? " And the adze wolverine watched it go, and folded its claws, and forgot all about the hunt." : ""), new LookTargets(w), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -299,7 +368,7 @@ namespace OpenSeas
                 }
                 Pawn by = guests.RandomElement();
                 MoteMaker.ThrowText(slip.DrawPos, map, "*smash*", 5f);
-                Messages.Message("High water at the drowned boatyard, eleven o'clock, and " + names.ToCommaList(true) + " were at the slip for it, so they held a launching party. They knocked out the chocks together, and " + by.LabelShort + " broke a bottle over her bow and said: I name this boat " + Name(i) + ", and may God bless her and all who sail in her. And down the slip she went, built for " + ForWhom(i) + ", with everybody cheering." + (isNew ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : ""), new LookTargets(slip), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("High water at the drowned boatyard, eleven o'clock, and " + names.ToCommaList(true) + " were at the slip for it, so they held a launching party. They knocked out the chocks together, and " + by.LabelShort + " broke a bottle over her bow and said: I name this boat " + Name(i) + ", and may God bless her and all who sail in her. And down the slip she went, built for " + ForWhom(i) + ", with everybody cheering." + (isNew ? " (" + Known(log) + " of " + Ordinary + " boats.)" : ""), new LookTargets(slip), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }
@@ -428,8 +497,8 @@ namespace OpenSeas
         {
             PitLog log = PitLog.Get;
             var fresh = new List<int>();
-            for (int i = 0; i < Boats.Length; i++) if (log == null || !log.boatsLaunched.Contains(Name(i))) fresh.Add(i);
-            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Boats.Length);
+            for (int i = 0; i < Ordinary; i++) if (log == null || !log.boatsLaunched.Contains(Name(i))) fresh.Add(i);
+            return fresh.Count > 0 ? fresh.RandomElement() : Rand.Range(0, Ordinary);
         }
 
         static void Launch(Pawn p, Thing slip, Map map)
@@ -442,7 +511,7 @@ namespace OpenSeas
             if (p.needs != null && p.needs.joy != null) p.needs.joy.CurLevel += LaunchJoy;
             PitThoughts.Give(p, "OS_PitThought_Launched");
             MoteMaker.ThrowText(slip.DrawPos, map, "*down the slip she goes*", 5f);
-            Messages.Message(p.LabelShort + " read a name off the board on the shed wall of the drowned boatyard, painted on a boat that was built and never launched: " + Name(i) + ", built for " + ForWhom(i) + ". " + p.LabelShort + " knocked out the chocks, said her name out loud the way it is done, and she went down the slipway, slow, then quicker, and away into the dark, launched at last." + (first ? " And in the shed, the half-built boat standing in her frames creaked all along her ribs and moved an inch toward the slip, as if she had been waiting her turn." : "") + (isNew ? " (" + log.boatsLaunched.Count + " of " + Boats.Length + " boats.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " read a name off the board on the shed wall of the drowned boatyard, painted on a boat that was built and never launched: " + Name(i) + ", built for " + ForWhom(i) + ". " + p.LabelShort + " knocked out the chocks, said her name out loud the way it is done, and she went down the slipway, slow, then quicker, and away into the dark, launched at last." + (first ? " And in the shed, the half-built boat standing in her frames creaked all along her ribs and moved an inch toward the slip, as if she had been waiting her turn." : "") + (isNew ? " (" + Known(log) + " of " + Ordinary + " boats.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Thing Near(List<Thing> things, IntVec3 at, float r)
@@ -486,7 +555,7 @@ namespace OpenSeas
                     PitThoughts.Give(p, "OS_PitThought_HighWater", crew ? 1 : 0);
                 }
             }
-            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the boatyard's ship in a bottle: " + e, 81224292); } catch { } }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] the boatyard's ship in a bottle: " + e, 81237018); } catch { } }
         }
 
         public override string GetInspectString()
