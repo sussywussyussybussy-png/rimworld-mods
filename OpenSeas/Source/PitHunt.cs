@@ -454,6 +454,7 @@ namespace OpenSeas
                     seen *= PitSmithy.Shod(d, f, map);                                                    // a diver shod by a farrier rattlesnake, clanking (round 1056)
                     seen *= PitApiary.Smoked(d, f, map);                                                  // a diver wreathed in the chimney swifts' cloud (round 1092)
                     seen *= PitDiverLamp.Seen(d, night);                                                  // a lit lamp in the dark is seen from further (round 1193)
+                    seen *= PitBlindMaw.Felt(d, f, map);                                                  // the blind maw feels for a diver's push, eyeless (round 1564)
                     seen *= PitWishes.Still(d, f, map);                                                   // the penny shark hunts by the jingle of pockets (round 1307)
                     seen *= PitFair.Owed(d, f);                                                           // the barker cormorant comes for winnings (round 1343)
                     seen *= PitStage.Painted(d, f);                                                       // the understudy knows its own colours (round 1353)
