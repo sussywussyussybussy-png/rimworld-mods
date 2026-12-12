@@ -48,11 +48,11 @@
 //    says "...thank you", and starts again. The diver is "put the planetarium right" (+2).
 //  - MOONLIT GARDENS (round 1468, Resting_Post). At home, plants within MoonGarden of a piece of the moon set down do
 //    not rest at night: they go on growing by its light as if it were day.
-//  - THE METEOR SHOWER (round 1473, Shower). Once a season (PitLog.showerSeason, a quadrum), the first night hour
+//  - THE METEOR SHOWER (round 1477, Shower). Once a season (PitLog.showerSeason, a quadrum), the first night hour
 //    (ShowerFrom to ShowerTo) a dive is in the planetarium, the dome fills with meteor arrow worms: ShowerWorms of them
 //    shoot in across it (spawned, they stay), and every diver makes a wish at once (Wish: an inspiration if one is to be
 //    had) and is "a night of shooting stars" (+4, three days). A letter. It counts as their wish for the dive.
-//  - SPINNING THE GLOBE (round 1474, Fortune). At home, the celestial globe has "Spin the globe": a colonist chosen goes
+//  - SPINNING THE GLOBE (round 1478, Fortune). At home, the celestial globe has "Spin the globe": a colonist chosen goes
 //    and spins it and stops it with a finger (JobDriver_PitSpinGlobe), once a day each (Building_PitNeverGlobe.spunDay).
 //    Under the finger is one of the twenty-four (or, once named, the twenty-fifth, one chance in twenty-five): if the
 //    colony has seen it, it is gold and gives its fortune for the day (Fortunes: good +3, fair +1, poor -1); if not,
@@ -156,7 +156,7 @@ namespace OpenSeas
         public static string Name(string c) { int i = c.IndexOf('|'); return i < 0 ? c : c.Substring(0, i); }
         public static string Meaning(string c) { int i = c.IndexOf('|'); return i < 0 ? "" : c.Substring(i + 1); }
 
-        // ---------------------------------------------------------------- spinning the globe (round 1474)
+        // ---------------------------------------------------------------- spinning the globe (round 1478)
         // A fortune for the day for each constellation, in the same order: g good, f fair, p poor.
         static readonly string[] Fortunes =
         {
@@ -501,7 +501,7 @@ namespace OpenSeas
             return d != null && p.mindState.inspirationHandler.TryStartInspiration(d, reason);
         }
 
-        // ---------------------------------------------------------------- the meteor shower (round 1473)
+        // ---------------------------------------------------------------- the meteor shower (round 1477)
         // Once a season, on the first night hour of a dive in the planetarium, the dome fills with meteor arrow worms and
         // every diver wishes at once.
         public const int ShowerFrom = 22, ShowerTo = 4, ShowerWorms = 6;
@@ -641,7 +641,7 @@ namespace OpenSeas
     // The celestial globe of the sky that never was (round 763): shows the constellations the colony has seen.
     public class Building_PitNeverGlobe : Building
     {
-        public Dictionary<int, int> spunDay = new Dictionary<int, int>();   // colonist -> the day they last spun it (round 1474)
+        public Dictionary<int, int> spunDay = new Dictionary<int, int>();   // colonist -> the day they last spun it (round 1478)
 
         public bool SpunToday(Pawn p)
         {
@@ -723,7 +723,7 @@ namespace OpenSeas
         }
     }
 
-    // Spinning the celestial globe for a fortune (round 1474).
+    // Spinning the celestial globe for a fortune (round 1478).
     public class JobDriver_PitSpinGlobe : JobDriver
     {
         public override bool TryMakePreToilReservations(bool errorOnFailed)

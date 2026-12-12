@@ -6389,7 +6389,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     small comes true at the bar (the fish they love turns up in the catch, a friend visits, the rain stops).
 **The candle stub.** The blown-out candle is kept: a stub on the shelf behind the bar, one per birthday, and a
     regular who sees their own stub there when they sit down smiles about it.
-**A pearl in the soup.** Now and then a diner served the house dish finds a sea pearl in it: a cry over their
+~~**A pearl in the soup.**~~ Done in round 1476. Now and then a diner served the house dish finds a sea pearl in it: a cry over their
     head, they keep it, and their review is a full star better; their tab is not touched.
 **Fish from away on the menu.** A dish made from a fish that does not swim in these waters is chalked up as
     "from away": diners who have never seen it pay half again and talk about it, but a regular who likes the

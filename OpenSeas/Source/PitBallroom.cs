@@ -50,13 +50,13 @@
 //    every colonist is "the last waltz" (+6, those on the dive more), and the band's gramophone comes up with the
 //    divers (OS_PitGramophone, Building_PitGramophone): at home, of an evening (EveningFrom to EveningTo), it plays a
 //    dance off the colony's card, and everyone awake in its room has some recreation (GramophoneJoy) and moves a little.
-//  - THE LITTLE GOLD CHAIRS (12 Dec). At the start of a dive ChairRows rows of up to ChairsInRow little gold chairs
+//  - THE LITTLE GOLD CHAIRS (round 1479). At the start of a dive ChairRows rows of up to ChairsInRow little gold chairs
 //    (OS_PitFeature_GoldChair, standable) are set out along the ballroom's walls (chairsSet). A diver on or beside one
 //    when the band strikes up a new number has sat that number out (satOut); after SitOut numbers they are a
 //    wallflower ("a wallflower", OS_PitThought_Wallflower stage 0, -2), and once a dive (wallflowerCame) the wallflower
 //    tapir comes across the floor, from wherever it is or in from the dark, and sits down beside them (whaleSitBy):
 //    "sat out with the wallflower" (stage 1, +4), and of course it is right there to be asked.
-//  - FIND THE BAND (12 Dec). A diver at a gilt mirror, once they have had their reflection, feels behind its frame
+//  - FIND THE BAND (round 1480). A diver at a gilt mirror, once they have had their reflection, feels behind its frame
 //    (mirrorsTried). The band is always behind the last mirror anyone tries: it swings open like a door and the band
 //    shuffles out with its music stands (OS_PitFeature_DrownedBand, bandFound). A diver who stands by it BandLooks looks
 //    asks for a number, once a dive (numberAsked): a dance not yet on the colony's card if there is one (it goes on

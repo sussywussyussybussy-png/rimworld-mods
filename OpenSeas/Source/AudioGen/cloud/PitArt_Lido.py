@@ -61,7 +61,7 @@ def _windbreak_side():
 
 
 def windbreak():
-    # round 1473: the lido's striped windbreak, one panel a cell, rotatable (Graphic_Multi)
+    # round 1485: the lido's striped windbreak, one panel a cell, rotatable (Graphic_Multi)
     _windbreak_face(False).save(OUT + 'PitWindbreak_south.png')
     _windbreak_face(True).save(OUT + 'PitWindbreak_north.png')
     _windbreak_side().save(OUT + 'PitWindbreak_east.png')
@@ -114,7 +114,7 @@ def _costume_worn(body, d):
 
 
 def costume():
-    # round 1474: the striped bathing costume from the lido's changing huts, as worn (five bodies, three facings,
+    # round 1486: the striped bathing costume from the lido's changing huts, as worn (five bodies, three facings,
     # in its own colours, not tinted), and its icon: the costume laid out flat, a one-piece to the knee
     import PitWornArt as W
     for b in W.BODIES:
@@ -175,7 +175,7 @@ def _hut(rnd, col):
 
 
 def changinghut():
-    # round 1474: the lido's striped changing hut, a feature (Graphic_Random, three of them)
+    # round 1486: the lido's striped changing hut, a feature (Graphic_Random, three of them)
     folder = OUT + 'Features/ChangingHut/'
     os.makedirs(folder, exist_ok=True)
     for v in range(3):

@@ -4,7 +4,7 @@
 // first time each night each one has "the sea lit up under my feet" (+2 for a day). The first night a colonist is there
 // to see it gets a message. Not saved (the night is worked out from the date). ErrorOnce 81224425. Not tested in the
 // game. C# 5.
-// THE FISH WRITE IN LIGHT (Surface round 2). The sea fire only ever lit up round the colonists' feet, once every 250
+// THE FISH WRITE IN LIGHT (round 1484). The sea fire only ever lit up round the colonists' feet, once every 250
 // ticks, in a white flash. Now everything that moves through the crystal water on a sea-fire night stirs it: every
 // TrailEvery ticks (the map component PitSeaFireTrail, on screen only), each colonist, fish and animal swimming or wading
 // there leaves a blue glow where it is, sized to it, so the shallows' fish draw moving lines of light in the dark, a
@@ -117,7 +117,7 @@ namespace OpenSeas
         }
     }
 
-    // the sea fire's trail, on screen, every PitSeaFire.TrailEvery ticks (Surface round 2)
+    // the sea fire's trail, on screen, every PitSeaFire.TrailEvery ticks (round 1484)
     public class PitSeaFireTrail : MapComponent
     {
         public PitSeaFireTrail(Map map) : base(map) { }

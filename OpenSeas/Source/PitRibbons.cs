@@ -1,4 +1,4 @@
-// THE RIBBONS DANCE (Surface round 1). The crystal ribbon was the one fish of the crystal shallows with nothing of its
+// THE RIBBONS DANCE (round 1483). The crystal ribbon was the one fish of the crystal shallows with nothing of its
 // own but shyness (PitWays: Shy). Now, on the cesspit's own sea, in the last of the light (from 18 to 20 o'clock), on
 // one evening in two with no rain, the map's crystal ribbons come together in the clear water off the beach (rising
 // from deeper water if there are fewer than three; at most Most) and go round and round one another in a slow ring:

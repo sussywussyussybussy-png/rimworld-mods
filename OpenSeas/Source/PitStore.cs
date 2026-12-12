@@ -57,11 +57,11 @@
 //  - THE LUCKY NUMBER (round 1467, Building_PitTill.Lucky). Once a season (a quarter of the days it rings, at most one
 //    a season), the till rings up a number that is exactly a colonist's age: it is their lucky day, "the till rang up
 //    my age" (+4).
-//  - THE LOYALTY CARD (Store round 1). A diver who rides an escalator with no loyalty card on them is handed one at
+//  - THE LOYALTY CARD (round 1473). A diver who rides an escalator with no loyalty card on them is handed one at
 //    the bottom (OS_PitLoyaltyCard, CompPitLoyalty), and every escalator ride stamps the card they carry, LoyaltyFull
 //    stamps to a card. A diver carrying a full card who takes the lift to the top floor hands it in at the gift counter
 //    in the roof restaurant (Redeem) and is given a store gift (Gifts), and is "a full loyalty card" (+3).
-//  - THE HATBOX TOWER (Store round 2). By day (DayFrom to DayTo) a diver who keeps beside a hatbox lamp shell (within
+//  - THE HATBOX TOWER (round 1474). By day (DayFrom to DayTo) a diver who keeps beside a hatbox lamp shell (within
 //    Reach) TowerLooks looks climbs the tower the shells have stacked themselves into, once a dive for the whole layer
 //    (mem.towerSeen): the fog on the layer clears, the message says how many floorwalker crocodiles and escalators they
 //    saw from the top (and the grotto reindeer, if it is there), and they are "up the hatbox tower" (+2).
@@ -242,7 +242,7 @@ namespace OpenSeas
             }
         }
 
-        // ---------------------------------------------------------------- the hatbox tower (Store round 2)
+        // ---------------------------------------------------------------- the hatbox tower (round 1474)
         static void Tower(Map map, PitMapMemory mem, int escalators)
         {
             if (mem.towerSeen) return;
@@ -376,7 +376,7 @@ namespace OpenSeas
             Messages.Message("The lift-operator spider in the drowned department store took " + p.LabelShort + " into its bell of air, silver, as big as a lift car, and drew a brass gate of silk across, CLANG, and said in its voice like bubbles, \"Going up,\" and up they went, the only way up there is in the store, and the gate opened, and it said: \"" + called + ".\"" + (tea ? " There were tables out under the dark water, white cloths floating, and a pot of tea, still hot, and a plate of little cakes. Nobody else was there. " + p.LabelShort + " had tea." : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // ---------------------------------------------------------------- the loyalty card (Store round 1)
+        // ---------------------------------------------------------------- the loyalty card (round 1473)
         static CompPitLoyalty CardOn(Pawn p, bool fullOnly)
         {
             if (p == null || p.inventory == null) return null;
@@ -643,7 +643,7 @@ namespace OpenSeas
         }
     }
 
-    // The drowned department store's loyalty card (Store round 1): its stamps, LoyaltyFull to a card.
+    // The drowned department store's loyalty card (round 1473): its stamps, LoyaltyFull to a card.
     public class CompPitLoyalty : ThingComp
     {
         public int stamps;

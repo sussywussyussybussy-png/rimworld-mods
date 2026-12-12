@@ -160,7 +160,7 @@ namespace OpenSeas
         public List<int> turnstiled = new List<int>();
         public List<int> chairSat = new List<int>();
         public List<int> poolFeet = new List<int>();
-        public List<int> hutChanged = new List<int>();                        // round 1474: changed in a striped hut
+        public List<int> hutChanged = new List<int>();                        // round 1486: changed in a striped hut
         public bool wavesOn;
         public Dictionary<int, int> sealNear = new Dictionary<int, int>();     // round 752: diver -> looks beside the grotto reindeer
         public List<int> presented = new List<int>();

@@ -88,12 +88,12 @@
 //    team of seals in old striped costumes comes up the drowned coast to dive against the colony, and loses: every
 //    colonist everywhere is "champions of the coast" (+6), the diver is handed a gold cup (OS_PitGalaGoldCup,
 //    minified), and a deckchair sit by it counts as a sit by the gala cup.
-//  - THE WINDBREAK (round 1473, Plaice, Building_PitWindbreak). A deckchair plaice butchered that leaves no deckchair
+//  - THE WINDBREAK (round 1485, Plaice, Building_PitWindbreak). A deckchair plaice butchered that leaves no deckchair
 //    now and then (WindbreakOdds) leaves a rolled windbreak instead: WindbreakPanels panels of striped canvas on poles
 //    (OS_PitWindbreak, minified, rotatable, blocks the wind like a wall does). At home, a colonist sitting outdoors in
 //    any seat within Shelter of a panel is "a sit behind the windbreak" (+2), or, when the wind is up (Windy), "out
 //    of the wind" (+4) instead.
-//  - THE CHANGING HUTS (round 1474, Huts, ChangeBack). Laying each pool also stands a striped changing hut
+//  - THE CHANGING HUTS (round 1486, Huts, ChangeBack). Laying each pool also stands a striped changing hut
 //    (OS_PitFeature_ChangingHut) by its near side. A diver who comes within Reach of one, once a dive each
 //    (hutChanged), goes in and comes out in a striped bathing costume (OS_PitBathingCostume, their own from an earlier
 //    dive if they have it in their pack), pulled on over everything as on a beach under a towel: it sits on a layer of
@@ -240,7 +240,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lido's changing hut: " + e, 81237181); }
         }
 
-        // ---------------------------------------------------------------- the changing huts (round 1474)
+        // ---------------------------------------------------------------- the changing huts (round 1486)
         public const string HutDef = "OS_PitFeature_ChangingHut", CostumeDef = "OS_PitBathingCostume";
         public static bool InCostume(Pawn p)
         {
@@ -381,7 +381,7 @@ namespace OpenSeas
             for (int i = 0; i < 3; i++)
             {
                 float c = Rand.RangeInclusive(10, 20) / 2f;
-                if (style) c = Math.Min(10f, c + 1f);       // a point for the costume (round 1474)
+                if (style) c = Math.Min(10f, c + 1f);       // a point for the costume (round 1486)
                 sum += c;
                 cards.Add(c.ToString("0.#"));
                 Pawn j = judges[i % judges.Count];
@@ -839,7 +839,7 @@ namespace OpenSeas
             Messages.Message(msg, new LookTargets(boards[0]), riders.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
         }
 
-        // ---------------------------------------------------------------- the windbreak (round 1473)
+        // ---------------------------------------------------------------- the windbreak (round 1485)
         // From PitKeepsakes: a deckchair plaice leaves a deckchair now and then, and failing that, now and then a windbreak.
         public const string WindbreakDef = "OS_PitWindbreak";
         public const float WindbreakOdds = 0.3f;
@@ -957,7 +957,7 @@ namespace OpenSeas
         }
     }
 
-    // A panel of the lido's striped windbreak (round 1473): whoever sits outdoors behind it is out of the wind.
+    // A panel of the lido's striped windbreak (round 1485): whoever sits outdoors behind it is out of the wind.
     public class Building_PitWindbreak : Building
     {
         public const float Shelter = 2.5f, Windy = 1f;

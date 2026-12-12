@@ -399,7 +399,7 @@ What it means for the build:
 - ~~A grown hatchling could keep a trace of the orchard (a yolk scar) that shows in the Pit Log.~~ Done in round 1280.
 - More strata: a drowned nursery of toys, a salt cathedral, or a sea upside down where the floor is a surface.
 - ~~Bank's streak gift: at five in a row Bank names a creature after the colonist who brought most of them in (in the Pit Log only).~~ Done in round 1270.
-- A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.
+- ~~A reviewer who ate a rare dish they asked for could write a column about the cesspit itself, bringing a diver-tourist or two.~~ Done in round 1475.
 - ~~Upside-down sea: a diver's dropped item falls up and away into the dark, gone (or turns up on the next layer down).~~ Done in round 1283.
 - ~~Upside-down sea: the boats' keels could be climbed under for shelter from the keel sharks, or have something living in them.~~ Done in round 1285.
 - ~~Pit eggs from the orchard could make an orchard omelette at the bar, a dish that hatches on the plate if left too long.~~ Done in round 1419.
@@ -723,7 +723,7 @@ What it means for the build:
 - Round 725 ideas: ever-coal fed into a home stove or campfire keeps it lit with no fuel; three ever-coals in one room and it is as warm as a waiting room, with a "cosy as a station waiting room" thought; the tail-lamp snail's red shell as a lamp that warns: it glows brighter when raiders are on the map. (Round 1433: the tail lamp that warns is built.)
 - Round 726 ideas: a signal ray left at green and a second ray turned too makes two trains in one dive, the second one the night mail; signal rays brought home as a living signal by a door, green when the door is safe and red when raiders are near; the whistle fish blown at the right moment makes the train wait an extra hour on the platform with its doors open. (Round 1456: the whistle fish holding the train is built.) (Round 1458: the second signal and the night mail are built.)
 - Round 727 ideas: a name and address on a trunk's label, and returning it to the post office for a reward; a trunk that, opened, has a drowned cat in it, alive and cross, the station cat; the luggage heap at the siding grows each dive and one day there's a trunk with the colony's own name on it. (Round 1457: the trunk's label and returning it to the post office is built.)
-- Round 728 ideas: the station cat sits by the ever-coal if there is one; the cat knows when the train will come and goes to wait by the colony's front door at that hour on dive days; the cat fights rats the way station cats did, with a little bonus against vermin animals; the cat's name read off a board in the station a later dive, PLATFORM 9 CAT, ON TIME. (Round 1435: the cat by the ever-coal and the cat against rats are built.)
+- Round 728 ideas: the station cat sits by the ever-coal if there is one; the cat knows when the train will come and goes to wait by the colony's front door at that hour on dive days; the cat fights rats the way station cats did, with a little bonus against vermin animals; the cat's name read off a board in the station a later dive, PLATFORM 9 CAT, ON TIME. (Round 1435: the cat by the ever-coal and the cat against rats are built.) (Round 1482: the cat at the front door and the PLATFORM 9 board are built.)
 - Round 729 ideas: the unnamed circle at the end of the line on the map, which one day has a name, and that name is the colony's; the map near the sushi bar lets diners plan trips (a review hook); the line map unlocks a "ninth station" on a later dive, a lone platform with one bench in the dark, where the man with his hat over his face is waiting. (Round 1436: the named circle and the map by the sushi bar are built.)
 - Round 730 ideas for the drowned lighthouse (731-739): the lamp's lens, a lens jelly brought home and kept, that throws rainbows on a room's walls (beauty); the foghorn cod's low note at home as an alarm when raiders come; the wrecker angler's false light, a keepsake lamp that draws animals in; the keeper's logbook at the bottom of a stair, entries in the keeper's hand, one per dive, and the last page is today; the lightkeeper alive at dusk, who leads a diver up (down) to trim the wick, and the lamp burns brighter all dive; a fog that comes in on the layer, and the foghorn cods' lowing is the only way to tell where the stairs are; the lighthouse at home, a little lamp built by the cesspit that keeps divers from being lost.
 - Round 731 ideas: the log's remarks react to the colony (a raid at home that day, "Saw fires on the shore"); after fifty entries the keeper writes a page to the colony by name; a page torn out, found on a later dive at the bottom of a different stair, with something about the lightkeeper on it; the log read aloud at the sushi bar as a review hook, the diners hushed. (Round 1437: fires on the shore and the log read aloud at the bar are built.)
@@ -731,13 +731,13 @@ What it means for the build:
 - Round 733 ideas: a false light set at the edge of the colony at night draws wild animals to it, a hunter's bait; the false light and the lens glass together, the lure behind the lens, make a little lighthouse lamp at home that throws a beam round the colony at night and keeps raiders from sneaking; a diver lured by the false light without having seen the lamp walks a few steps toward it before they shake it off. (Round 1442: the false light as a hunter's bait is built.)
 - Round 734 ideas: the lightkeeper butchered gives the keeper's scissors, and with them at home a colonist can trim any lamp for a brighter light; a diver who has trimmed the wick three dives running is made assistant keeper, a title that shows in their name; the lightkeeper killed, and the keeper's log has no entry for the next dive, and then entries in a different, shakier hand. (Round 1440: the assistant keeper is built, as a standing in the log rather than a name change.)
 - Round 735 ideas: a foghorn cod brought home alive in the aquarium lows when raiders are coming, a few hours early; a diver lost in the fog who wanders out of it somewhere else on the layer, with a mood; the lamp's beam in fog, a great white bar going round through it, that dazzles twice as long; fog-bottled, a jar of the lighthouse's fog that, opened at home, hides the colony from a raid for an hour. (Round 1439: lost in the fog and the bottled fog are built.)
-- Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one. (Round 1441: the home lamp's wick, trimmed by one who trimmed the real one, is built, as a bonus rather than a chore.)
+- Round 736 ideas: two lighthouse lamps at opposite ends of the colony, and the beams cross, and anything caught where they cross is dazzled twice as long; a lighthouse lamp by the sea's edge brings a lost trader ship in on a foggy night; the home lamp needs its wick trimmed once a season by a colonist who has trimmed the real one. (Round 1441: the home lamp's wick, trimmed by one who trimmed the real one, is built, as a bonus rather than a chore.) (Round 1481: the crossing beams and the lost trader ship are built.)
 - Round 737 ideas: wick-lights set in a row at home along a path light it for colonists at night with a small "lit path" mood; five wick-lights at a dining table make a candlelit dinner (a sushi bar or meal mood); a wick octopus kept in the aquarium goes round lighting the other tanks. (Round 1438: the candlelit dinner is built, and wick-lights glow at home.) (Round 1453: the lit path is built.)
 - Round 738 ideas: at a round number of steps (150, 200) something new is at the bottom, a second lamp room below the first; a colonist who counts and gets a different number from the keeper's log, and the log corrects itself; the steps counted at home, a stair built down into the cesspit that is one step longer every season. (Round 1455: the miscount the log corrects is built.)
 - Round 739 ideas: the telescope used by a colonist at night shows something out to sea, a ship, a storm, a whale, a day early (a forecast); after the keeper is relieved, the next dive to the lighthouse has a new keeper in the log, writing in a colonist's hand; the drowned lido at 740: a diving board over nothing, a tiled pool of clearer water inside the sea, and a lifeguard's chair with something in it. (Round 1443: the log in a colonist's hand after the relief is built.)
 - Round 740 ideas for the drowned lido (741-749): the lifeguard alive, who blows a whistle and every hunter on the layer leaves the pool alone; the café on the terrace, opening at eleven, ices; the drain shark coming out of the deep end at closing time (a bell at 18:00), so the pools empty; a bathing hut that changes a diver's clothes into a striped costume (cosmetic) and keeps their pack dry; a deckchair brought home, a comfortable seat with a seaside mood; a gala, every board dived off in one dive, the finale.
 - Round 741 ideas: the whistle blown at home calls every colonist out of the water (out of a swimming area, if Open Seas has one) at once; the lifeguard's chair as a feature, and a diver who sits in it watches the whole pool and sees what's coming (hunters marked); a drowning diver at the lido pulled out by the lifeguard, alive, once. (Round 1447: the whistle at home is built.) (Round 1448: the drowning diver pulled out is built.) (Round 1449: the lifeguard's chair as a feature is built; all three are done.)
-- Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area. (Round 1444: the seafront and the deckchair that folds are built.)
+- Round 742 ideas: four deckchairs in a row facing the sea (or the cesspit) make a seafront, a joy spot; a deckchair that collapses on whoever sits in it now and then (a funny bad moment, and the chair is fine); a striped windbreak from the lido as a wall-like building that keeps the wind off a sitting area. (Round 1444: the seafront and the deckchair that folds are built.) (Round 1485: the striped windbreak is built.)
 - Round 743 ideas: opening time at eight, the turnstile eels let divers through a turnstile in a click and the first in gets a "first in the pool" mood; a diver who leaves before the bell gets an "out before closing" small mood; after closing, the pools' air goes stale and stops refilling breath until morning. (Round 1445: first in the pool is built.) (Round 1446: the stale air after closing is built.) (Round 1452: out before closing is built; the turnstile opening was already in round 746, so all three are done.)
 - Round 744 ideas: a freezer from the café brought home that keeps food frozen with no power, very slowly melting; an ice-cream van that comes to the colony once a season playing its tune (a trader with only ices and pit things); the café's menu board, chalked, with a special that changes each dive, and a diver who orders it gets something odd. (Round 1450: the café's menu special is built.) (Round 1451: the café freezer is built.)
 - ~~Turnstile eels that count divers through and refuse a second turn without a ticket from the station~~ Done in round 746.
@@ -750,7 +750,7 @@ What it means for the build:
 - Changing-hut hermit crabs living in the striped huts, swapping their shells for a diver's hat
 - ~~A high-diving championship scoreboard that remembers each colonist's best dive across all dives~~ Done in round 1464.
 - A lilo crab that a diver can float on across a pool of air, drifting with the waves
-- Changing huts that swap a diver's outfit for a striped bathing costume (and back at the surface)
+- ~~Changing huts that swap a diver's outfit for a striped bathing costume (and back at the surface)~~ Done in round 1486.
 - ~~A lost-property box in the attendant's hut holding one thing from every earlier stratum~~ Done in round 748 (the drain snakehead holds it).
 - ~~The diving gala finale: judges' cards held up by costume mullets, scored for every board dived off~~ Done in round 749.
 - A lost-property clerk crab that swaps any keepsake handed in for a different one from the lost-property list
@@ -776,13 +776,13 @@ What it means for the build:
 - A window-dresser octopus that rearranges whatever a diver leaves on the floor into a display, which then sells for more
 - ~~The floors below the bargain basement having stranger bins each floor down: odd gloves, then lids without jars, then returns brought back by the sea~~ Done in round 757.
 - ~~A closing-down sale on the last round of the store: everything on every floor free, for one dive~~ Done in round 759.
-- A loyalty card stamped every ride, full at ten, swapped for a store gift at the top
+- ~~A loyalty card stamped every ride, full at ten, swapped for a store gift at the top~~ Done in round 1473.
 - A diver wearing the badge being asked for help by the price-tag squids and hatbox snails, and finding things for them (small finds)
 - After the grotto seal is killed, the grotto stays empty for a season and the presents stop
 - A "staff room" behind a door in the store where badge-carriers can rest and recover air
 - A milliner's octopus on the hat floor that trims a hat a diver is wearing, raising its quality one step
 - A hat stand at home that holds every cesspit hat the colony finds and is beautiful by how many
-- Hatbox snails stacking themselves into towers by day, and a diver who climbs one sees the whole store floor
+- ~~Hatbox snails stacking themselves into towers by day, and a diver who climbs one sees the whole store floor~~ Done in round 1474.
 - ~~The store's finale: a closing-down sale, the last dive where every floor's bin is full, and the store's great clock stops~~ Done in round 759.
 - A customer-complaints desk on the deep floors where a diver can hand in a bad item for a random better one
 - Escalator eels that sometimes run a diver up instead of down, the only time it happens
@@ -797,12 +797,12 @@ What it means for the build:
 - A star chart of the sky that never was, drawn at home from the constellations seen, a wall hanging that grows more beautiful with each one
 - ~~The crater whale alive: while it hangs under the dome, the layer is lit as if by a full moon, and the blackout shark will not come~~ Done in round 764.
 - A wish book at home where every wish made in the cesspit is written down, and some of them, months later, come true
-- A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish
+- ~~A meteor shower night: once a season the planetarium fills with meteor eels and every diver gets a wish~~ Done in round 1477.
 - The projector octopus inking a new constellation on the dome if a diver stands with it long enough, named after that diver
 - ~~A diver who naps in the tip-up seat dreams one constellation they have not seen, and it counts as seen~~ Done in round 1471.
 - ~~Planetarium shows at set hours: a voice narrates the sky that never was, and every diver seated hears a story~~ Done in round 766.
 - ~~The orrery fish circling a diver instead of the projector if the diver stands still, making them the sun for a while~~ Done in round 768.
-- Spinning the globe at home: a colonist who spins it and stops it with a finger gets a small fortune for the day from the constellation under it
+- ~~Spinning the globe at home: a colonist who spins it and stops it with a finger gets a small fortune for the day from the constellation under it~~ Done in round 1478.
 - ~~The finale at all 24 seen: the projector shows a 25th constellation, new, in the shape of one of the colonists, and the dome names it~~ Done in round 769.
 - ~~The crater whale alive giving the layer moonlight, and the blackout shark staying away while it hangs there~~ Done in round 764.
 - ~~The crater whale butchered leaving a piece of the moon, a pale stone that glows softly at home and makes night work easier nearby~~ Done in round 765.
@@ -827,8 +827,8 @@ What it means for the build:
 - For the ballroom: masquerade masks from masquerade cuttles, and a masked diver is not known to the hunters
 - For the ballroom: the last waltz, when all sixteen dances are on the card
 - For the ballroom: a gilt mirror that shows a diver dancing with someone who is not there, and who it is
-- For the ballroom: little gold chairs along the wall; a diver who sits out three dances is a wallflower, and the wallflower whale comes to sit beside them
-- For the ballroom: find the band; it is behind the last mirror, and a diver who finds it can ask for a number
+- ~~For the ballroom: little gold chairs along the wall; a diver who sits out three dances is a wallflower, and the wallflower whale comes to sit beside them~~ Done in round 1479.
+- ~~For the ballroom: find the band; it is behind the last mirror, and a diver who finds it can ask for a number~~ Done in round 1480.
 - For the ballroom: a conductor's baton from the band, and a colony band at home that plays a slow number for a raid
 - For the ballroom: a masked ball at home; colonists holding masks at a party have a better time
 - For the ballroom: the unmasking at midnight, when every masquerade cuttle shows what is under its bands
@@ -4550,6 +4550,62 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 ### Round 1133 (11 Dec), the lamp-jaw's lure
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
+
+### Round 1486 (12 Dec), changing huts and the striped costume
+Each pool at the drowned lido now has a striped changing hut beside it (OS_PitFeature_ChangingHut). A diver who comes by one, once a dive, bangs about inside and comes out in a striped bathing costume (OS_PitBathingCostume, on a layer of its own over the pit suit; OS_PitThought_ChangingHut, +2), which earns a point more from the judges. Going up out of the lido the costumes come off and are folded into their packs to keep. Also fixed: two ThoughtDefs were both named OS_PitThought_Encore; the menagerie parade's is now OS_PitThought_ParadeEncore.
+Files: Source/PitLido.cs (Huts, ChangeBack, InCostume), Source/PitMapMemory.cs (hutChanged), Source/PitMenagerie.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Lido.py, Textures/OpenSeas/Cesspit/PitBathingCostume.png, Worn/, Features/ChangingHut/.
+
+### Round 1485 (12 Dec), the striped windbreak
+A deckchair plaice butchered that leaves no deckchair may leave a rolled striped windbreak instead: three panels (OS_PitWindbreak) that block the wind like a wall. A colonist sitting outdoors behind one gets a sit behind the windbreak (+2), or out of the wind (+4) on a windy day.
+Files: Source/PitLido.cs (Plaice, Building_PitWindbreak), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Lido.py, Textures/OpenSeas/Cesspit/PitWindbreak_*.png.
+
+### Round 1484 (12 Dec), the fish write in light
+On sea-fire nights everything moving through the crystal water leaves a blue glow sized to its body, fish and animals as well as colonists, so a shoal bolting from a wader lights up all at once; a colonist who watches three or more fish from the sand is glad of it (OS_PitThought_SeaFireFish, +2). The evening before, the glass minnows' dusk boil lasts two hours and froths blue after dark.
+Files: Source/PitSeaFire.cs (PitSeaFireTrail), Source/PitBoil.cs, Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1483 (12 Dec), the crystal ribbons dance
+On the cesspit's own sea, on dry evenings, the crystal ribbons gather in the crystal water and swim round each other in a slow ring with pale gold glints and a glassy shimmer (OS_Pit_RibbonShimmer). A colonist who watches from within sight is glad of it (OS_PitThought_RibbonDance, +3); one who walks up too close breaks up the dance for the evening.
+Files: Source/PitRibbons.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitSurfaceAudio.py, Sounds/OpenSeas/Cesspit/RibbonShimmer1-3.wav.
+
+### Round 1482 (12 Dec), the cat at the front door, PLATFORM 9
+On a station dive, in the hour before the train, the station cat at home goes and sits just inside the colony's front door for a couple of hours, and a message gives the train's hour. Once ever, after that, the first departures board read starts with PLATFORM 9, the cat's name, ON TIME; there is no platform 9 (OS_PitThought_CatBoard, +2).
+Files: Source/PitStation.cs (Door, FrontDoor, CatBoard), Source/PitMapMemory.cs (catWaited), Source/PitLog.cs (catBoard), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1481 (12 Dec), crossing beams and a lost trader
+At home a hostile caught in one lighthouse lamp's sweep while standing in another lamp's reach is caught where the beams cross and dazzled twice as long. On a foggy night a lamp near the sea may, once a season, bring in a trader lost in the fog: a caravan comes ashore below the lamp, after a ship's bell that stopped ringing.
+Files: Source/PitLighthouse.cs (Building_PitLighthouseLamp: Cross, Ship, shipAt).
+
+### Round 1480 (12 Dec), the band behind the last mirror
+A diver who has had their reflection in a gilt mirror can feel behind its frame; the band is always behind the last mirror tried, which swings open, and the band (OS_PitFeature_DrownedBand, three sardines with a double bass, a cornet and a drum) comes out onto the floor. Once a dive a diver who stands by it asks for a number: a dance not yet on the colony's card, then slow numbers for a while, when the hunters sway and do not hunt (OS_PitThought_AskedTheBand, +5).
+Files: Source/PitBallroom.cs (CardDance), Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Ballroom.py, Textures/OpenSeas/Cesspit/Features/DrownedBand/.
+
+### Round 1479 (12 Dec), the little gold chairs
+Rows of little gold chairs (OS_PitFeature_GoldChair) now stand along the drowned ballroom's walls. A diver on or beside one when the band starts three new numbers is a wallflower (OS_PitThought_Wallflower, -2), and once a dive the wallflower tapir walks over and sits down beside them (+4), close enough to be asked to dance.
+Files: Source/PitBallroom.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Ballroom.py, Textures/OpenSeas/Cesspit/Features/GoldChair/.
+
+### Round 1478 (12 Dec), spinning the globe
+The celestial globe of the sky that never was has a Spin the globe gizmo: a chosen colonist goes, spins it and stops it with a finger, once a day each (JobDriver_PitSpinGlobe). A constellation the colony has seen is gold and gives its fortune for the day from 24 fortunes, good, fair or poor; an unseen one is an unwritten fortune; the twenty-fifth, once named, is the best of all (OS_PitThought_GlobeFortune, five stages).
+Files: Source/PitPlanetarium.cs (Fortune, Building_PitNeverGlobe gizmo, JobDriver_PitSpinGlobe), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1477 (12 Dec), the meteor shower
+Once a season the first night hour a dive spends in the drowned planetarium becomes a meteor shower: six meteor arrow worms fly in across the dome, every diver makes a wish at once (an inspiration where one is free) and has a night of shooting stars (OS_PitThought_MeteorShower, +4, three days), and a letter names who wished. The single-worm wish and the shower share one Wish() helper.
+Files: Source/PitPlanetarium.cs (Shower, Wish), Source/PitLog.cs (showerSeason), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1476 (12 Dec), a pearl in the dish of the house
+A diner served the bar's dish of the house now and then finds a sea pearl in it (4%, or 16% when the fish is an oyster, clam, mussel or pearl creature): a cry over their head, a message, the pearl goes home in their pack and the review is a star better. The bar keeps count of pearls found on its inspect pane. Never at a banquet or to a rival.
+Files: Source/SushiBar.cs (PearlInSoup, pearlsFound).
+
+### Round 1475 (12 Dec), a column about the cesspit
+A reviewer who wrote ahead for a rare cesspit creature's dish, was served it and gave four stars or more also prints a column about the cesspit itself, in their review letter. One or two of the paper's readers then come as diver-tourists in pit helmets, through the pit pilgrims (a new kind, Reader), to the pit bar on the cesspit's beach; each tips well, and the host is glad to have told them (OS_PitThought_ToldTheTourists, +3).
+Files: Source/Reviewers.cs (Column), Source/PitPilgrims.cs (Reader, Column), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1474 (12 Dec), up the hatbox tower
+By day a diver who keeps beside a hatbox lamp shell for three looks climbs the tower the shells have stacked themselves into, up to the chandeliers, once a dive: the store's fog clears, and the message counts the floorwalker crocodiles and escalators seen from the top (OS_PitThought_HatboxTower, +2). Three store thoughts that still named the creatures from before redesign 13 (the present, the new hat, the lift music) were reworded.
+Files: Source/PitStore.cs (Tower), Source/PitMapMemory.cs (towerNear, towerSeen), Source/staged/files/Defs/Cesspit.xml.
+
+### Round 1473 (12 Dec), the store's loyalty card
+A diver who rides an escalator in the drowned department store with no card is handed a loyalty card (OS_PitLoyaltyCard) at the bottom by a price-tag butterflyfish, their name already on it. Every ride after stamps the card they carry (CompPitLoyalty, shown as n/10). Ten stamps, and a ride up the lift to the roof restaurant with the full card, and the gift counter punches it and gives a store gift: a hatbox, a cog music box or chocolate (OS_PitThought_LoyaltyGift, +3, three days).
+Files: Source/PitStore.cs (Stamp, Redeem, CardOn, CompPitLoyalty), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Store.py, Textures/OpenSeas/Cesspit/PitLoyaltyCard.png.
 
 ### Round 1472 (12 Dec), the descriptions cleaned
 At the user's word, 982 item, building, plant and fish descriptions across Open Seas (all of Cesspit.xml's, plus Cooking, Carcass, the bar defs and the boss loot) were rewritten by hand as one short flavour paragraph each: no second paragraph of mechanics, no field-guide inventories of fins and colours, no "Found nowhere but..." tails, and a small story beat where there was none. Creatures whose defNames mislead are now named as the animal the text describes. Animal races (bosses, Aquatic species) and descriptions written by code at load time are unchanged.

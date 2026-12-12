@@ -1605,3 +1605,59 @@ User request: items kept in the fish tank and show tank are no longer drawn on i
 ## 2026-12-12, round 359: item descriptions cleaned (phase 2)
 - 982 ThingDef descriptions rewritten as one short flavour paragraph (mechanics, catalogue detail and "Found nowhere but" tails removed); XML validated.
 - Files: Source/staged/files/Defs/*.xml, Defs/CareyLoot.xml, Defs/OceanFavor.xml, Defs/StormGull.xml, Source/cloud-build.sh, Design/Cesspit.md.
+
+## 2026-12-12, round 360: the store's loyalty card (phase 2, parallel batch)
+- Design round 1473. A diver who rides an escalator in the drowned department store with no card is handed a loyalty card (OS_PitLoyaltyCard) at the bottom by a price-tag butterflyfish, their name already on it.
+- Files: Source/PitStore.cs (Stamp, Redeem, CardOn, CompPitLoyalty), Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Store.py, Textures/OpenSeas/Cesspit/PitLoyaltyCard.png. Compiled clean.
+
+## 2026-12-12, round 361: up the hatbox tower (phase 2, parallel batch)
+- Design round 1474. By day a diver who keeps beside a hatbox lamp shell for three looks climbs the tower the shells have stacked themselves into, up to the chandeliers, once a dive: the store's fog clears, and the message counts the floorwalker crocodiles and escalators seen from the top (OS_PitThought_HatboxTower, +2).
+- Files: Source/PitStore.cs (Tower), Source/PitMapMemory.cs (towerNear, towerSeen), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 362: a column about the cesspit (phase 2, parallel batch)
+- Design round 1475. A reviewer who wrote ahead for a rare cesspit creature's dish, was served it and gave four stars or more also prints a column about the cesspit itself, in their review letter.
+- Files: Source/Reviewers.cs (Column), Source/PitPilgrims.cs (Reader, Column), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 363: a pearl in the dish of the house (phase 2, parallel batch)
+- Design round 1476. A diner served the bar's dish of the house now and then finds a sea pearl in it (4%, or 16% when the fish is an oyster, clam, mussel or pearl creature): a cry over their head, a message, the pearl goes home in their pack and the review is a star better.
+- Files: Source/SushiBar.cs (PearlInSoup, pearlsFound). Compiled clean.
+
+## 2026-12-12, round 364: the meteor shower (phase 2, parallel batch)
+- Design round 1477. Once a season the first night hour a dive spends in the drowned planetarium becomes a meteor shower: six meteor arrow worms fly in across the dome, every diver makes a wish at once (an inspiration where one is free) and has a night of shooting stars (OS_PitThought_MeteorShower, +4, three days), and a letter names who wished.
+- Files: Source/PitPlanetarium.cs (Shower, Wish), Source/PitLog.cs (showerSeason), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 365: spinning the globe (phase 2, parallel batch)
+- Design round 1478. The celestial globe of the sky that never was has a Spin the globe gizmo: a chosen colonist goes, spins it and stops it with a finger, once a day each (JobDriver_PitSpinGlobe).
+- Files: Source/PitPlanetarium.cs (Fortune, Building_PitNeverGlobe gizmo, JobDriver_PitSpinGlobe), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 366: the little gold chairs (phase 2, parallel batch)
+- Design round 1479. Rows of little gold chairs (OS_PitFeature_GoldChair) now stand along the drowned ballroom's walls.
+- Files: Source/PitBallroom.cs, Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Ballroom.py, Textures/OpenSeas/Cesspit/Features/GoldChair/. Compiled clean.
+
+## 2026-12-12, round 367: the band behind the last mirror (phase 2, parallel batch)
+- Design round 1480. A diver who has had their reflection in a gilt mirror can feel behind its frame; the band is always behind the last mirror tried, which swings open, and the band (OS_PitFeature_DrownedBand, three sardines with a double bass, a cornet and a drum) comes out onto the floor.
+- Files: Source/PitBallroom.cs (CardDance), Source/PitMapMemory.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Ballroom.py, Textures/OpenSeas/Cesspit/Features/DrownedBand/. Compiled clean.
+
+## 2026-12-12, round 368: crossing beams and a lost trader (phase 2, parallel batch)
+- Design round 1481. At home a hostile caught in one lighthouse lamp's sweep while standing in another lamp's reach is caught where the beams cross and dazzled twice as long.
+- Files: Source/PitLighthouse.cs (Building_PitLighthouseLamp: Cross, Ship, shipAt). Compiled clean.
+
+## 2026-12-12, round 369: the cat at the front door, PLATFORM 9 (phase 2, parallel batch)
+- Design round 1482. On a station dive, in the hour before the train, the station cat at home goes and sits just inside the colony's front door for a couple of hours, and a message gives the train's hour.
+- Files: Source/PitStation.cs (Door, FrontDoor, CatBoard), Source/PitMapMemory.cs (catWaited), Source/PitLog.cs (catBoard), Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 370: the crystal ribbons dance (phase 2, parallel batch)
+- Design round 1483. On the cesspit's own sea, on dry evenings, the crystal ribbons gather in the crystal water and swim round each other in a slow ring with pale gold glints and a glassy shimmer (OS_Pit_RibbonShimmer).
+- Files: Source/PitRibbons.cs (new), Source/PitHunt.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitSurfaceAudio.py, Sounds/OpenSeas/Cesspit/RibbonShimmer1-3.wav. Compiled clean.
+
+## 2026-12-12, round 371: the fish write in light (phase 2, parallel batch)
+- Design round 1484. On sea-fire nights everything moving through the crystal water leaves a blue glow sized to its body, fish and animals as well as colonists, so a shoal bolting from a wader lights up all at once; a colonist who watches three or more fish from the sand is glad of it (OS_PitThought_SeaFireFish, +2).
+- Files: Source/PitSeaFire.cs (PitSeaFireTrail), Source/PitBoil.cs, Source/staged/files/Defs/Cesspit.xml. Compiled clean.
+
+## 2026-12-12, round 372: the striped windbreak (phase 2, parallel batch)
+- Design round 1485. A deckchair plaice butchered that leaves no deckchair may leave a rolled striped windbreak instead: three panels (OS_PitWindbreak) that block the wind like a wall.
+- Files: Source/PitLido.cs (Plaice, Building_PitWindbreak), Source/PitKeepsakes.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Lido.py, Textures/OpenSeas/Cesspit/PitWindbreak_*.png. Compiled clean.
+
+## 2026-12-12, round 373: changing huts and the striped costume (phase 2, parallel batch)
+- Design round 1486. Each pool at the drowned lido now has a striped changing hut beside it (OS_PitFeature_ChangingHut).
+- Files: Source/PitLido.cs (Huts, ChangeBack, InCostume), Source/PitMapMemory.cs (hutChanged), Source/PitMenagerie.cs, Source/staged/files/Defs/Cesspit.xml, Source/AudioGen/cloud/PitArt_Lido.py, Textures/OpenSeas/Cesspit/PitBathingCostume.png, Worn/, Features/ChangingHut/. Compiled clean.

@@ -4,7 +4,7 @@
 // message says so if anyone is on the map. While it boils, the cesspit's fishing (PitShoreFishing) lands a full catch
 // instead of half: a reason to have a fisher on the beach at dawn. From PitHunt's 250-tick list on the surface. Kept
 // per map, not saved. ErrorOnce 81224408. Not tested in the game. C# 5.
-// Surface round 2: on the evening before a sea-fire night the dusk boil lasts two hours, on into the dark, and froths
+// round 1484: on the evening before a sea-fire night the dusk boil lasts two hours, on into the dark, and froths
 // blue light there instead of silver (PitSeaFire.Glow).
 using System.Collections.Generic;
 using RimWorld;
@@ -100,7 +100,7 @@ namespace OpenSeas
                 SoundDef s = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Pit_ShoalSplash");
                 if (s != null) try { s.PlayOneShot(new TargetInfo(c, map)); } catch { }
             }
-            bool fire = PitSeaFire.Tonight();                                         // past dusk on a sea-fire night it froths blue (Surface round 2)
+            bool fire = PitSeaFire.Tonight();                                         // past dusk on a sea-fire night it froths blue (round 1484)
             for (int i = 0; i < 4; i++)
             {
                 IntVec3 x = c + GenRadial.RadialPattern[Rand.Range(0, GenRadial.NumCellsInRadius(Spread))];

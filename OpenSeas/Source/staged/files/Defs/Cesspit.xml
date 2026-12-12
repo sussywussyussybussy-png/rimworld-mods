@@ -31186,7 +31186,7 @@
 
   <!-- ONE MORE GO ROUND (round 1425, PitMenagerie.Encore) -->
   <ThoughtDef>
-    <defName>OS_PitThought_Encore</defName>
+    <defName>OS_PitThought_ParadeEncore</defName>
     <durationDays>2</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -31844,6 +31844,379 @@
       <li>
         <label>applauded at the matinee</label>
         <description>I sat in among the ushers at the two o'clock show in the drowned planetarium, and when it ended they turned round in their seats and clapped at me. I don't know what I did. I took a little bow.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Round 1473: the drowned department store's loyalty card, stamped on every escalator ride (PitStore.Stamp, CompPitLoyalty) -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitLoyaltyCard</defName>
+    <label>store loyalty card</label>
+    <description>A little cream card in the drowned department store's red and gold, with ten boxes on the back and a name already written on the front in copperplate. It has been in the sea for a hundred years and is not even damp.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLoyaltyCard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.55</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.01</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompPitLoyalty</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_LoyaltyGift</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a full loyalty card</label>
+        <description>I filled every box on a loyalty card at the bottom of the sea and took it up to the gift counter on the top floor, and they gave me a present and thanked me for shopping with them. Nobody has ever thanked me for shopping before.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- Round 1474: up the hatbox tower, the whole store floor seen from the top (PitStore.Tower) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_HatboxTower</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>up the hatbox tower</label>
+        <description>I climbed a tower of hatboxes in a drowned shop and saw the whole floor from the top, every counter, every rail, and everything lying still in the aisles. It is a very nice shop from up there.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A COLUMN ABOUT THE CESSPIT (Reviewers.Column, PitPilgrims.Tip): the pit bar's host, asked all about the hole by a diver-tourist -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ToldTheTourists</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the diver-tourists</label>
+        <description>Somebody read about the cesspit in the paper and came all this way with a diving helmet under their arm, and asked me everything over supper. I told them what I could. I left out the parts I do not tell.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1477: the meteor shower in the drowned planetarium, once a season (PitPlanetarium.Shower) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MeteorShower</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a night of shooting stars</label>
+        <description>The whole dome of the drowned planetarium filled up with shooting stars, all at once, crossing and crossing, and we all stood there and wished. I don't know what the others wished for. I know what I did.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1478: spinning the celestial globe at home for a fortune for the day (PitPlanetarium.Fortune) -->
+  <JobDef>
+    <defName>OS_PitSpinGlobe</defName>
+    <driverClass>OpenSeas.JobDriver_PitSpinGlobe</driverClass>
+    <reportString>spinning the celestial globe.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GlobeFortune</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a good fortune from the globe</label>
+        <description>I spun the celestial globe and stopped it with my finger, and it landed on a good one. It is only a globe. Still.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>a fair fortune from the globe</label>
+        <description>I spun the celestial globe and stopped it with my finger. The fortune was neither here nor there, which is about right for most days.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>a poor fortune from the globe</label>
+        <description>I spun the celestial globe and my finger came down on a gloomy one. I don't believe in it. I am being careful anyway.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>an unwritten fortune</label>
+        <description>I spun the celestial globe and my finger came down on blank blue, a part of the sky nobody has seen yet. Nothing is written for me today. I find I quite like that.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>the twenty-fifth under my finger</label>
+        <description>I spun the celestial globe and my finger came down on the twenty-fifth constellation, the new one, the one that is one of us. I don't know what fortune that is, but it felt like being picked.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 12 Dec: the drowned ballroom's little gold chairs, set out along the walls at the start of a dive (PitBallroom) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GoldChair</defName>
+    <label>little gold chair</label>
+    <description>A little gilt chair with a red plush seat gone dark with the water, one of a row along the drowned ballroom's wall, for sitting out the dances. Nobody has sat on it for a long time, and it still looks hopeful.</description>
+    <passability>Standable</passability>
+    <fillPercent>0.2</fillPercent>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GoldChair</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Wallflower</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a wallflower</label>
+        <description>I sat on a little gold chair by the wall in the drowned ballroom and three dances went by and nobody asked me. Not even a sardine.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>sat out with the wallflower</label>
+        <description>I sat out three dances in the drowned ballroom, and then the wallflower tapir came along the wall and sat down beside me, not too close, and we watched the dancers together. It was the nicest dance I didn't have.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <!-- 12 Dec: the band, found behind the last gilt mirror (PitBallroom) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DrownedBand</defName>
+    <label>drowned band</label>
+    <description>The band of the drowned ballroom, come out from behind the last mirror with its music stands: a double bass, a drum with a gilt rim, music gone soft as lettuce, and a few small silver fish who have been playing all this time and are a little shy of the light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DrownedBand</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_AskedTheBand</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked the band for a number</label>
+        <description>The band of the drowned ballroom was behind the last mirror all along, and I went up and asked for a number, and they played it, just for me. Then they played slow ones, and the whole floor swayed.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CatBoard</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>PLATFORM 9</label>
+        <description>The departures board in the drowned station turned over and said PLATFORM 9, and then the cat's name, and then ON TIME. There is no platform 9. I asked the cat about it when I got home. It looked at me.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the crystal ribbons dance in the evening (round 1483, PitRibbons.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_RibbonDance</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the ribbons danced</label>
+        <description>At the end of the day the clear ribbons came together off the beach and went round and round one another, slowly, with the last of the light running along them. I kept my distance. It felt like being let in on something.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the ribbons' shimmer (round 1483, PitRibbons.cs; Source/AudioGen/cloud/PitSurfaceAudio.py) -->
+  <SoundDef>
+    <defName>OS_Pit_RibbonShimmer</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/RibbonShimmer1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/RibbonShimmer2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/RibbonShimmer3</clipPath></li>
+        </grains>
+        <volumeRange><min>12</min><max>17</max></volumeRange>
+        <pitchRange><min>0.96</min><max>1.04</max></pitchRange>
+        <distRange><min>12</min><max>45</max></distRange>
+        <repeatMode>NeverTwice</repeatMode>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- the fish write in light on a sea-fire night, watched from the sand (round 1484, PitSeaFire.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SeaFireFish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the fish wrote in light</label>
+        <description>Out in the dark crystal water the little fish were drawing lines of blue light behind them, crossing and crossing again. I stood at the edge and watched them write something I could not read.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- THE WINDBREAK from the drowned lido (round 1485, PitLido.cs Plaice, Building_PitWindbreak); not built, only found -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitWindbreak</defName>
+    <label>striped windbreak</label>
+    <description>A panel of seaside windbreak from the drowned lido, canvas in red, cream and blue stripes between two pointed poles. Somebody's initials are inked on one pole. It still has sand in the folds, and the sand is warm.</description>
+    <thingClass>OpenSeas.Building_PitWindbreak</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWindbreak</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.4</fillPercent>
+    <blockWind>true</blockWind>
+    <rotatable>true</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>3</Mass>
+      <MarketValue>45</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Windbreak</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sit behind the windbreak</label>
+        <description>I sat behind the striped windbreak a while. There wasn't any wind to speak of. It's the having it up that counts.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OutOfWind</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>out of the wind</label>
+        <description>The wind was up and the windbreak was flapping like a sail, and behind it, sitting down, it was perfectly still and almost warm. A little room made of stripes.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- THE CHANGING HUTS and the striped bathing costume (round 1486, PitLido.cs Huts, ChangeBack; laid by PitLido.Lay) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChangingHut</defName>
+    <label>changing hut</label>
+    <description>A changing hut on the lido terrace, tall and narrow, painted in stripes, with a pitched roof and a round hole in the gable. The door hangs a crack open. There is a towel over it that nobody has come back for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChangingHut</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- the costume's own layer, between the outer suit and the belt, so it is worn over everything and takes nothing off -->
+  <ApparelLayerDef>
+    <defName>OS_PitCostumeLayer</defName>
+    <label>bathing costume</label>
+    <drawOrder>250</drawOrder>
+  </ApparelLayerDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>OS_PitBathingCostume</defName>
+    <label>striped bathing costume</label>
+    <description>A one-piece bathing costume from a peg in a changing hut at the drowned lido, red and cream stripes down to the knee, with a navy belt and three white buttons. It is always a little damp, and it fits everyone, more or less.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBathingCostume</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <MarketValue>30</MarketValue>
+      <Mass>0.4</Mass>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <wornGraphicPath>OpenSeas/Cesspit/Worn/PitBathingCostume</wornGraphicPath>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OS_PitCostumeLayer</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ChangingHut</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>changed in a striped hut</label>
+        <description>I changed in one of the striped huts at the drowned lido, banging my elbows on the boards, and came out in a bathing costume, stripes to the knee. I felt about nine years old.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

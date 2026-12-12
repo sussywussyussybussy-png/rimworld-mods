@@ -950,7 +950,7 @@ namespace OpenSeas
                 job.locomotionUrgency = LocomotionUrgency.Walk;
                 f.jobs.StartJob(job, JobCondition.InterruptForced);
             }
-            foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_Encore");
+            foreach (Pawn c in map.mapPawns.FreeColonistsSpawned) PitThoughts.Give(c, "OS_PitThought_ParadeEncore");
             MoteMaker.ThrowText(drummer.DrawPos, map, "*boom... boom...*", 5f);
             Messages.Message(drummer.LabelShort + " has brought the parade drum back down to the drowned menagerie, and by the cages it beat once on its own, boom, the way it did the night of the last parade. And out of the dark they came again, everything that was let out, back to the ring, in step, for one more go round.", new LookTargets(drummer), MessageTypeDefOf.PositiveEvent, false);
         }
