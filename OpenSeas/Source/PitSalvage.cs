@@ -100,6 +100,13 @@ namespace OpenSeas
             { "Dray",           new[] { Y("WoodLog", 10, 20), Y("@alcohol", 1, 3) } },
             // the cinema
             { "CinemaKiosk",    new[] { Y("@snack", 3, 8) } },
+            // round 37: the kitchen, the rink, the fair, the studio
+            { "PantryShelf",    new[] { Y("@snack", 0, 2), Y("WoodLog", 1, 2) } },
+            { "SkateRack",      new[] { Y("Leather_Plain", 1, 3), Y("Steel", 1, 2) } },
+            { "PrizeStall",     new[] { Y("@snack", 1, 3), Y("Cloth", 1, 4), Y("WoodLog", 2, 4) } },
+            { "PrizeStallLit",  new[] { Y("@snack", 1, 3), Y("Cloth", 1, 4), Y("WoodLog", 2, 4) } },
+            { "ShowmansWagonLit", new[] { Y("WoodLog", 6, 12), Y("Cloth", 2, 8), Y("Silver", 0, 10) } },
+            { "DevelopingTrays", new[] { Y("Chemfuel", 0, 2), Y("Steel", 0, 1) } },
             // round 36: the ship graveyard
             { "SunkDinghy",      new[] { Y("WoodLog", 3, 6) } },
             { "SunkDinghyLantern", new[] { Y("WoodLog", 3, 6), Y("Chemfuel", 1, 3) } },
