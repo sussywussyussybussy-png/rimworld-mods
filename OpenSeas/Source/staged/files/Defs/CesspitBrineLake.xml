@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 182 of the perfect cesspit: the salt rakers and the picklers of the brine lake (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltRakings</defName>
+    <label>salt rakings</label>
+    <description>A heap of grey-white salt raked up off the crust at the brine lake's edge, the rake still standing in it and the marks of the raking in curves round its foot. The crust grows back as fast as it is taken; the rakers only have to come back. Taken apart: the salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltRakings</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PickleCrocks</defName>
+    <label>pickle crocks</label>
+    <description>Three stoneware crocks lashed together, their wooden lids held down with stones, set at the end of the jetty with the rope that lets them down into the brine and pulls them up again. A white tide mark rings each one where the brine came to. What goes into the lake does not go off, and someone has been making use of it. Taken apart: whatever has been curing in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PickleCrocks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.35</fillPercent>
+  </ThingDef>
+</Defs>

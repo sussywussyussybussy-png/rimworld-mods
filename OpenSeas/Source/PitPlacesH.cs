@@ -165,6 +165,32 @@ namespace OpenSeas
             }
             Unshut(p);
             p.Rim(4f);
+            // (round 182) the people who use the lake: heaps of salt raked up off the crust at its edge, away from the jetty,
+            // and the picklers' crocks at the jetty's end, ready to let down into the brine
+            ThingDef rakings = F("SaltRakings"), crocks = F("PickleCrocks");
+            float toJetty = (p.MidV - lake).AngleFlat();
+            int groups = Rand.RangeInclusive(2, 3);
+            for (int k = 0; k < 40 && groups > 0; k++)
+            {
+                float a = Rand.Range(0f, 360f);
+                if (Mathf.Abs(Mathf.DeltaAngle(a, toJetty)) < 25f) continue;
+                int put = 0;
+                for (int h = 0; h < 5; h++)
+                {
+                    float ah = a + Rand.Range(-7f, 7f);
+                    Vector3 at = lake + Vector3Utility.FromAngleFlat(ah) * R * 0.8f;
+                    for (int s = 0; s < 40 && at.ToIntVec3().InBounds(p.map) && at.ToIntVec3().GetTerrain(p.map) == brine; s++) at += Vector3Utility.FromAngleFlat(ah);
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(ah) * Rand.Range(1.5f, 4f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) == brine || !G_Room(p, rakings, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, rakings, c.x, c.z); put++;
+                }
+                if (put > 0) groups--;
+            }
+            foreach (float sg in new[] { -1f, 1f })
+            {
+                IntVec3 c = (j1 - dir * 0.5f + side * sg * 1f).ToIntVec3();
+                if (Free(p, c) && G_Joined(p, c, 60)) Put(p, crocks, c.x, c.z);
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
