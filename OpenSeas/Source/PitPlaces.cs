@@ -291,6 +291,38 @@ namespace OpenSeas
                 for (int x = cx - 14; x <= cx + 14; x++) if (Mathf.Abs(x - cx) > 1) Most(p, F("SparRack"), x, z, 0.92f);
             // anchors by the west fence, waiting for boats
             for (int k = 0; k < 3; k++) Anchor(p, new IntVec3(yard.minX + 6 + k * 8, 0, yard.minZ + 12 + (k % 2) * 6), Rot4.North);
+            // (round 38 of the perfect cesspit) a second boat on the stocks on the middle slip, her frames up and staging
+            // round her; the third slip left empty with its cradle, as the sea found it
+            if (slipX[1] + 4 < yard.maxX)
+            {
+                int hx = slipX[1], h0 = headZ[1] - 6;
+                for (int z = h0; z >= Mathf.Max(h0 - 26, 6); z -= 2) Most(p, frame, hx, z, 0.95f);
+                for (int z = h0 - 2; z >= Mathf.Max(h0 - 24, 8); z -= 6) { Post(p, new IntVec3(hx - 5, 0, z)); Post(p, new IntVec3(hx + 5, 0, z)); }
+                Put(p, horse, hx - 7, h0 - 10); Put(p, timber, hx + 7, h0 - 14); Put(p, timber, hx + 7, h0 - 15);
+            }
+            // the sail loft east of the last slip: sail cloth in bolts down the walls, the long tables the sails were cut
+            // out on, coils of hawser and the chain heaps by its door
+            CellRect loft = Span(Mathf.Max(slipX[2] + 7, cx + 66), p.mid.z - 44, yard.maxX - 2, p.mid.z - 14);
+            if (loft.Width >= 12)
+            {
+                Walls(p, loft, p.hi);
+                Gap(p, new IntVec3(loft.minX, 0, loft.CenterCell.z), false, 3);
+                for (int z = loft.minZ + 2; z <= loft.maxZ - 2; z += 2) Most(p, F("ClothBolts"), loft.maxX - 1, z, 0.85f);
+                for (int z = loft.minZ + 4; z <= loft.maxZ - 4; z += 6)
+                    for (int x = loft.minX + 3; x <= loft.maxX - 5; x++) Most(p, F("CuttingTable"), x, z, 0.9f);
+                for (int x = loft.minX + 2; x <= loft.maxX - 2; x += 3) Most(p, F("HawserCoil"), x, loft.maxZ - 1, 0.8f);
+                Put(p, F("ChainHeap"), loft.minX - 2, loft.CenterCell.z + 4); Put(p, F("ChainHeap"), loft.minX - 2, loft.CenterCell.z - 4);
+            }
+            // the yard office at the gate: the clerk's desk, the order book, the board of names inside the door
+            CellRect office = new CellRect(store.minX - 15, yard.maxZ - 12, 12, 9);
+            if (!office.Overlaps(store.ExpandedBy(2)) && !office.Overlaps(shed.ExpandedBy(2)))
+            {
+                foreach (IntVec3 c in office) p.Clear(c);
+                Walls(p, office, p.hi);
+                Gap(p, new IntVec3(office.maxX, 0, office.CenterCell.z), false, 1);
+                Put(p, F("LedgerDesk"), office.CenterCell.x, office.maxZ - 2); Put(p, F("Gasolier"), office.CenterCell.x, office.CenterCell.z);
+                for (int x = office.minX + 2; x <= office.maxX - 2; x++) Most(p, names, x, office.minZ + 1, 0.8f);
+            }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
