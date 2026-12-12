@@ -68,6 +68,12 @@
 //    forbidden), it goes over the plates a drizzle at a time, one a plate: HoneyStars on the review, which names whose
 //    jar it came out of (PitLog.jarsOpened). PitApiary.Drizzle, from Building_SushiBar.Finished beside the drowned
 //    bakery's bread. ErrorOnce 81237410 (bringing it up) and 81237411 (at the bar).
+//  - Real news (round 1616). Telling the bees (round 1097) now tells them the colony's real news when there is any:
+//    the most recent, within NewsWindow, of a colonist's death (a memory one of the living keeps of a dead colonist,
+//    KnowColonistDied, PawnWithGoodOpinionDied and the rest whose defName holds "Died"), a wedding (TaleDefOf.Marriage)
+//    or a birth (TaleDefOf.GaveBirth), from the game's own records (RealNews). Each is told the old way: for a death a
+//    strip of black is tied to every skep and the hum comes back low; for a wedding a white favour and a crumb of the
+//    cake; for a birth the baby's name. With nothing new to tell, the old News stand in. ErrorOnce 81237851.
 //  - Also (round 1517): The jar on the extractor, the last of the list, is the finale's own and can no longer come up
 //    before the end. Everything that picks one (Pick) picks only from the others (Ordinary); the finale comes when
 //    those are all done (Known), and the last one goes into PitLog.jarsOpened at the finale. Saved lists keep them by
@@ -104,6 +110,7 @@ namespace OpenSeas
         public const string HoneyDef = "OS_PitLimeHoney";
         public const int HoneyTake = 3;
         public const float HoneyStars = 0.25f;
+        public const int NewsWindow = 900000;   // fifteen days: older news the bees have heard already
         static readonly string[] News = { "that the harvest is in", "that there is a new face at the table", "that we came through the winter", "who has been walking out with whom", "that the roof is mended at last", "that nobody has been lost this season", "that the dog had puppies", "that we have been down here before, and will come again" };
 
         // "whose it was|what it was put by for"
@@ -358,7 +365,75 @@ namespace OpenSeas
             string col = Faction.OfPlayer != null ? Faction.OfPlayer.Name : "the colony";
             Thing at = Near(skeps, tellers[0].Position, TellReach);
             MoteMaker.ThrowText(at.DrawPos, map, "*telling the bees*", 5f);
-            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back. Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+            int kind = 0;
+            string news = null;
+            try { news = RealNews(out kind); }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitApiary.RealNews: " + e, 81237851); } catch { } news = null; }
+            string told;
+            if (news == null) told = "They told them " + News.RandomElement() + " at " + col + ", and every skep in the garden hummed back.";
+            else if (kind == 1) told = "They told them " + news + ", and tied a strip of black to every skep, as you must when there is a death, or the bees will go after the one who is gone; and every skep in the garden hummed back, low.";
+            else if (kind == 2) told = "They told them " + news + ", and tied a white favour on every skep and left a crumb of the cake on each bench, as you do for a wedding, so the bees will not feel left out; and every skep in the garden hummed back, glad.";
+            else told = "They told them " + news + ", so the bees will know the new one and not sting them when they are grown; and every skep in the garden hummed back.";
+            Messages.Message("Ten in the morning in the drowned apiary, and " + names.ToCommaList(true) + " told the bees, the old way: a knock on each skep, and the news said quietly into the little door, so the bees will know and will stay. " + told + " Any stings went down at once. And a jar came down off the bench for the news: " + Whose(i) + "'s, put by for " + ForWhat(i) + "." + (isNew ? " (" + Known(log) + " of " + Ordinary + " jars.)" : "") + (off > 0 ? " And the queen honey buzzard went back to the hive to hear it, and has stopped hunting." : ""), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- real news (round 1616)
+        // The colony's latest news from the game's own records, within NewsWindow, or null: kind 1 a death, 2 a wedding, 3 a birth.
+        static string RealNews(out int kind)
+        {
+            kind = 0;
+            string news = null;
+            int bestAgo = NewsWindow + 1;
+            foreach (Pawn c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                if (c.needs == null || c.needs.mood == null || c.needs.mood.thoughts == null) continue;
+                List<Thought_Memory> mems = c.needs.mood.thoughts.memories.Memories;
+                for (int i = 0; i < mems.Count; i++)
+                {
+                    Thought_Memory m = mems[i];
+                    Pawn o = m.otherPawn;
+                    if (o == null || !o.Dead || o.RaceProps == null || !o.RaceProps.Humanlike || o.Faction != Faction.OfPlayer) continue;
+                    if (m.def == null || m.def.defName.IndexOf("Died") < 0 || m.age >= bestAgo) continue;
+                    bestAgo = m.age; kind = 1;
+                    news = "that " + o.LabelShort + " has died";
+                }
+            }
+            if (Find.TaleManager != null)
+            {
+                List<Tale> tales = Find.TaleManager.AllTalesListForReading;
+                for (int i = 0; i < tales.Count; i++)
+                {
+                    Tale t = tales[i];
+                    if (t == null || t.def == null || t.AgeTicks >= bestAgo) continue;
+                    bool wed = t.def == TaleDefOf.Marriage, born = t.def == TaleDefOf.GaveBirth;
+                    if (!wed && !born) continue;
+                    string a = null, b = null;
+                    Tale_DoublePawn d = t as Tale_DoublePawn;
+                    Tale_SinglePawn one = t as Tale_SinglePawn;
+                    if (d != null) { a = Called(d.firstPawnData); b = Called(d.secondPawnData); }
+                    else if (one != null) a = Called(one.pawnData);
+                    if (a == null) continue;
+                    if (!Ours(d != null ? d.firstPawnData : one != null ? one.pawnData : null)) continue;
+                    bestAgo = t.AgeTicks;
+                    if (wed) { kind = 2; news = b != null ? "that " + a + " and " + b + " are married" : "that " + a + " is married"; }
+                    else { kind = 3; news = b != null ? "that " + a + " has had a baby, and its name is " + b : "that " + a + " has had a baby"; }
+                }
+            }
+            return news;
+        }
+
+        static string Called(TaleData_Pawn d)
+        {
+            if (d == null) return null;
+            if (d.pawn != null) return d.pawn.LabelShort;
+            return d.name != null ? d.name.ToStringShort : null;
+        }
+
+        static bool Ours(TaleData_Pawn d)
+        {
+            if (d == null) return false;
+            if (d.pawn != null) return d.pawn.Faction == Faction.OfPlayer && d.pawn.RaceProps != null && d.pawn.RaceProps.Humanlike;
+            return d.faction == Faction.OfPlayer && d.kind != null && d.kind.RaceProps != null && d.kind.RaceProps.Humanlike;
         }
 
         // ---------------------------------------------------------------- stung all over (round 1096, the queen honey buzzard's danger)
