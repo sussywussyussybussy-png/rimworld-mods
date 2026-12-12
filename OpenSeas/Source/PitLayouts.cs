@@ -901,7 +901,7 @@ namespace OpenSeas
                 case "Glass": Pillars(p, 4, false, 0.9f); return true;
                 case "City": Streets(p, 18, 5, 0.25f); return true;
                 case "WhaleFall": Skeleton(p, false); return true;
-                case "Brinicle": Craters(p, 40, 2.5f, 6f, 1, false); return true;
+                case "Brinicle": Craters(p, 40, 2.5f, 6f, 1, false, 0.45f); return true;
                 // the third
                 case "Twilight": Shelf(p, 7, false); return true;
                 case "Bloom": Craters(p, 55, 1.6f, 4.2f, 3, true); return true;
@@ -1192,7 +1192,9 @@ namespace OpenSeas
 
 
         // round craters: a rim of rock (with a gap or two), a hollow of the low floor (or pool)
-        static void Craters(PitPlan p, int count, float rMin, float rMax, int gaps, bool pooled)
+        // roofed: the chance a crater small enough (all of it within reach of its rim, so the roof holds) is roofed over
+        // with rock, a grotto (the brinicle field: brinicles hang from a roof, not from nothing - the user, 11 Dec)
+        static void Craters(PitPlan p, int count, float rMin, float rMax, int gaps, bool pooled, float roofed = 0f)
         {
             p.NoiseFloor(0.05f);
             for (int i = 0; i < count; i++)
@@ -1210,6 +1212,8 @@ namespace OpenSeas
                     for (float u = r + 2.5f; u < r * 2.2f + 4f; u += 1.3f) if (Chance(0.45f)) p.Rock((c + rd * u).ToIntVec3());
                 }
                 if (r > 7f) p.Disc(c + new Vector3(2.5f, 0f, 0f), 1.3f, delegate(IntVec3 cell) { p.Rock(cell); });
+                if (roofed > 0f && r <= 5.2f && Chance(roofed))
+                    p.Disc(c, r + 1.6f, delegate(IntVec3 cell) { if (p.In(cell) && !p.Middle(cell)) p.map.roofGrid.SetRoof(cell, RoofDefOf.RoofRockThin); });
                 p.Slot(c.ToIntVec3());
             }
             p.Rim(4f);

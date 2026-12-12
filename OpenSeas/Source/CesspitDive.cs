@@ -317,6 +317,17 @@ namespace OpenSeas
             if (ribcage && !laid) Ribs(map, DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitFeature_Rib") ?? feat, mid);
             int featureCount = features >= 10 ? Mathf.RoundToInt(features * Mathf.Min(grow, 3f)) : features;
             int placedFeatures = 0;
+            // Brinicles hang from a roof (the brinicle field's grottoes, PitLayouts.Craters), never from open water
+            // (the user, 11 Dec: "They come down from roofed structures rather than from nowhere").
+            bool underRoof = feat != null && feat.defName == PitBrinicle.Brinicle;
+            List<IntVec3> roofedOpen = null;
+            if (underRoof)
+            {
+                roofedOpen = new List<IntVec3>();
+                foreach (IntVec3 c in map.AllCells)
+                    if (map.roofGrid.Roofed(c) && c.Standable(map) && !c.InHorDistOf(mid, 7f)) roofedOpen.Add(c);
+                featureCount = Mathf.Min(featureCount, roofedOpen.Count / 8);      // hanging here and there in them, not a thicket
+            }
             // the shape's own places for them first, a little apart (PitLayouts' slots)
             if (feat != null && plan.slots.Count > 0)
             {
@@ -327,7 +338,7 @@ namespace OpenSeas
                     IntVec3 s = plan.slots[i];
                     bool close = false;
                     for (int u = 0; u < used.Count; u++) if (used[u].InHorDistOf(s, 3f)) { close = true; break; }
-                    if (close || !Fits(map, feat, s)) continue;
+                    if (close || !Fits(map, feat, s) || (underRoof && !map.roofGrid.Roofed(s))) continue;
                     Grown(GenSpawn.Spawn(feat, s, map));
                     used.Add(s);
                     placedFeatures++;
@@ -337,12 +348,14 @@ namespace OpenSeas
                 for (int k = placedFeatures; k < featureCount; )
                 {
                     IntVec3 c0;
-                    if (!Open(map, mid, out c0)) break;
+                    if (underRoof) { if (roofedOpen.Count == 0) break; c0 = roofedOpen.RandomElement(); }
+                    else if (!Open(map, mid, out c0)) break;
                     int n = Rand.RangeInclusive(1, Mathf.Max(1, featureCluster));
                     foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 2.5f, true))
                     {
                         if (n <= 0 || k >= featureCount) break;
                         if (!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetPlant(map) != null || !Rand.Chance(0.45f)) continue;
+                        if (underRoof && !map.roofGrid.Roofed(c)) continue;
                         Grown(GenSpawn.Spawn(feat, c, map));
                         n--; k++;
                     }
