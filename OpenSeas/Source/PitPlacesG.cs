@@ -736,6 +736,8 @@ namespace OpenSeas
                 else if (x < 10.5f && Mathf.Repeat(s + gapPh + (x > 9.5f ? 1f : 0f), 34f) > 6f) p.Rock(c);
             }
             ThingDef geyser = F("Geyser");
+            // (round 150) the geysers' spots, filled in last, once every ring is down
+            var spouts = new List<IntVec3>();
             // the chimneys along the rift
             for (float s = -p.Reach * 1.5f; s < p.Reach * 1.5f; s += Rand.Range(10f, 16f))
             {
@@ -750,7 +752,7 @@ namespace OpenSeas
                     p.Floor(q.ToIntVec3(), deep);
                 }
                 IntVec3 g = (at + side * Rand.Range(4f, 6f) * (Chance(0.5f) ? 1f : -1f)).ToIntVec3();
-                if (Chance(0.5f)) Put(p, geyser, g.x, g.z);
+                if (Chance(0.5f)) spouts.Add(g);
             }
             // fields of little vents off the rift
             for (int k = 0; k < 5; k++)
@@ -761,9 +763,16 @@ namespace OpenSeas
                 {
                     Vector3 q = at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 9f);
                     Pad(p, q, Rand.Range(1.8f, 2.8f), crust);
-                    if (Chance(0.55f)) Put(p, geyser, q.ToIntVec3().x, q.ToIntVec3().z);
+                    if (Chance(0.55f)) spouts.Add(q.ToIntVec3());
                     else p.Ring(q, 1.2f, 1, 1.4f, delegate(IntVec3 c) { p.Rock(c); });
                 }
+            }
+            foreach (IntVec3 g in spouts)
+            {
+                if (!p.In(g)) continue;
+                int open = 0;
+                foreach (IntVec3 d in GenAdj.CardinalDirections) if (p.In(g + d) && !p.Solid(g + d)) open++;
+                if (open >= 2) Put(p, geyser, g.x, g.z);
             }
             G_End(p, 4f);
         }
