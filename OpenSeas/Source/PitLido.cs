@@ -43,7 +43,7 @@
 //    up in it, spilled at its foot, change from bathers a hundred years gone.
 //  - VERRUCAS (round 1462, Feet). The first time in a dive a diver stands in a pool, VerrucaOdds, they pick up a verruca
 //    off the tiles (OS_PitVerruca, on a foot): a tiny nagging pain that never goes away on its own and that no doctor
-//    can touch. Only a chlorine goby going over them cleans it off (Cleans).
+//    can touch. A chlorine goby going over them cleans it off (Cleans), and so does a loofah star in the drowned bathhouse (round 1585).
 //  - THE HIGH CHAIR (round 1449). Laying each pool also stands a lifeguard's chair (OS_PitFeature_LifeguardChair) at
 //    its far corner. A diver who comes within Reach of one climbs up, once a dive each (chairSat), and from up there
 //    sees the whole lido: every wild hunter on the layer is marked (*seen*) and named in a message, and they are "up in
