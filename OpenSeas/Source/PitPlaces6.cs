@@ -57,7 +57,7 @@ namespace OpenSeas
                 for (int x = square.minX + 4; x <= square.maxX - 4; x += 9) { Put(p, F("LimeTree"), x, square.minZ + 3); Put(p, F("LimeTree"), x, square.maxZ - 3); }
                 for (int x = square.minX + 8; x <= square.maxX - 8; x += 18) if (Mathf.Abs(x - mx) > 6) { Put(p, F("Bench"), x, square.CenterCell.z + 2); Put(p, F("Bench"), x + 3, square.CenterCell.z - 2); }
             }
-            ThingDef car = F("MotorCar");
+            ThingDef car = F("Taxicab");                                         // the cab rank
             for (int x = mx + 14; x + 4 < mx + 60; x += 6) if (Chance(0.75f)) PutBig(p, car, new IntVec3(x, 0, front - 12));
             // the canopy over the pavement, the revolving door, the side doors
             for (int z = front - 8; z < front; z += 3) { Post(p, new IntVec3(mx - 5, 0, z)); Post(p, new IntVec3(mx + 5, 0, z)); }

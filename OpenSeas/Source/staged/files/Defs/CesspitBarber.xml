@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BarberPole</defName>
+    <label>barber's pole</label>
+    <description>A barber's pole on its bracket by the door, the red and white spiral in its glass case turning slowly upward for ever and never getting anywhere. The motor that turned it is rusted solid.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BarberPole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BarberTill</defName>
+    <label>till</label>
+    <description>A little brass till on the end of the counter, the drawer out, a saucer of change beside it. The last price rung up is sixpence: a short back and sides. The sixpence is in the drawer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BarberTill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TowelSteamer</defName>
+    <label>towel steamer</label>
+    <description>A copper urn on legs with hot towels rolled in its rack, and it is still steaming, and the towels are still hot, a long way under the cold water. It smells of bay rum.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TowelSteamer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,190,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShavingStand</defName>
+    <label>shaving stand</label>
+    <description>A marble-topped washstand with a basin and jug, the customers' own shaving mugs in a row with their names on in gold, the brushes standing in them, and the strop hanging from its hook, worn to a shine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShavingStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaitingTable</defName>
+    <label>waiting table</label>
+    <description>A low table by the waiting bench with the magazines fanned out on it, a year of them, all the same year, and an ashtray with a cigarette in it that has never quite gone out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaitingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CapPegs</defName>
+    <label>cap pegs</label>
+    <description>A board of brass pegs by the door of the barber's, a flat cap, a trilby, a schoolboy's cap and a muffler hung on them, each waiting for somebody who was next.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CapPegs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dustbin</defName>
+    <label>dustbin</label>
+    <description>A galvanised dustbin with its lid on crooked, full of cut hair swept up and tipped in, all colours, a whole town's worth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dustbin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PillarBox</defName>
+    <label>pillar box</label>
+    <description>A red pillar box at the kerb, the times of collection on its little enamel plate. The last collection never came. If you put your ear to the slot you can hear the letters shifting about inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PillarBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ReflectedChair</defName>
+    <label>chair in the mirror</label>
+    <description>A barber's chair the wrong way round, the leather gone green and cold to touch, in the shop on the other side of the glass. Everything in here is the wrong way round. Nothing in here was ever sat in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ReflectedChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ReflectedSitter</defName>
+    <label>somebody in the mirror</label>
+    <description>A barber's chair in the shop on the other side of the glass, and at night somebody is sitting in it under a white cape, very still, with their face to the mirror, waiting to be seen to. In the morning the chair is empty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ReflectedSitter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(170,220,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Taxicab</defName>
+    <label>taxicab</label>
+    <description>A black taxicab on the rank outside the drowned hotel, its flag up for hire, a rug folded on the back seat. The meter has stopped at one and nine. The driver has gone in for a cup of tea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Taxicab</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,5)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TaxicabLit</defName>
+    <label>taxicab, for hire</label>
+    <description>A black taxicab on the rank outside the drowned hotel at night, the little FOR HIRE lamp lit on its roof and its headlamps on. Nobody is in it. It is ready to take you anywhere at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TaxicabLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,5)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,220,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShopBlind</defName>
+    <label>shop, closed</label>
+    <description>A shop across the street from the drowned barber's with its blind pulled down and a CLOSED card hung on a string in the door. It was early closing day. It has been early closing day ever since, all down the street.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShopBlind</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <fillPercent>1.0</fillPercent>
+  </ThingDef>
+</Defs>
