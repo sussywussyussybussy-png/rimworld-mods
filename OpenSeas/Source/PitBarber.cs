@@ -55,6 +55,12 @@
 //    of the Waves was added after The Mirror Image; The Quiff is still Style 12); the finale comes when those sixteen
 //    are cut (Known), and The Last Customer goes into PitLog.stylesCut at the finale. Saved lists keep the styles by
 //    name, so an old save that already had The Last Customer from a chair simply needs the ordinary ones it is missing.
+//  - A SECOND CHAIR FOR THE REGULARS (round 1532). The shop remembers who comes back: every dive a colonist has their
+//    first haircut there goes down in PitLog.barberVisits (by name, once a dive). On their RegularDives-th dive in the
+//    chair they are made a regular: a brass plate with their name on it turns up on the back of the second chair along,
+//    and they get OS_PitThought_BarberRegular. From then on a regular's chair is ready for them (one look, not
+//    ChairLooks), and after the cut there is a hot towel round their neck, RegularRest rest, and the thought again. The
+//    pole at home names the regulars. Still works after the shop is closed. ErrorOnce 81237440.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -88,6 +94,8 @@ namespace OpenSeas
         public const float PoleReach = 3f, PoleWatch = 12f;
         public const int PoleStun = 2500;
         public const string HomePoleDef = "OS_PitBarberPole";
+        public const int RegularDives = 3;
+        public const float RegularRest = 0.2f;
 
         // "name|what it is": sixteen styles nobody has ever asked for by name.
         public static readonly string[] Styles =
@@ -151,7 +159,7 @@ namespace OpenSeas
                 int n;
                 mem.chairNear.TryGetValue(p.thingIDNumber, out n);
                 mem.chairNear[p.thingIDNumber] = ++n;
-                if (n < ChairLooks) { MoteMaker.ThrowText(c.DrawPos, map, "*snip snip*", 3f); continue; }
+                if (n < (Visits(fin, p) >= RegularDives ? 1 : ChairLooks)) { MoteMaker.ThrowText(c.DrawPos, map, "*snip snip*", 3f); continue; }     // a regular's chair is ready for them (round 1532)
                 mem.chairNear.Remove(p.thingIDNumber);
                 mem.cutFor.Add(p.thingIDNumber);
                 mem.turnNear[p.thingIDNumber] = -1;     // they must get up and come back for a second cut (round 888)
@@ -464,11 +472,58 @@ namespace OpenSeas
                 if (p.inventory == null || !p.inventory.innerContainer.TryAdd(t)) GenPlace.TryPlaceThing(t, p.PositionHeld, map, ThingPlaceMode.Near);
             }
             PitThoughts.Give(p, "OS_PitThought_FreshCut");
+            string regular = again ? "" : Regular(p, log);
             MoteMaker.ThrowText(chair.DrawPos, map, "*" + Style(i) + "*", 4f);
             string how = again
                 ? "Somebody, nobody, called \"Next!\" in the drowned barber's shop, and the chair " + p.LabelShort + " had already had their hair cut in spun them round by itself to face the other way, and the snipping started again from the back, where the barber left off when the shop went under, for a long time."
                 : p.LabelShort + " sat down in one of the cracked red chairs of the drowned barber's shop to rest a moment, and it tipped back by itself, and a sheet settled over them, and there was a great deal of snipping from nobody at all, all round their head, for a long time.";
-            Messages.Message(how + " When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + (isNew ? " (" + Known(log) + " of " + Cuttable + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(how + " When the chair tipped them upright again, the mirrors on both walls showed them, over and over, all the way along, with " + Style(i) + ": " + Look(i) + "." + (restyled ? "" : " It looks, to anybody else, exactly the same as before.") + " There was a lollipop on the arm of the chair." + regular + (isNew ? " (" + Known(log) + " of " + Cuttable + " styles.)" : ""), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // ---------------------------------------------------------------- a second chair for the regulars (round 1532)
+        // How many dives this colonist has had their hair cut at the shop (PitLog.barberVisits, by name, once a dive).
+        public static int Visits(PitLog log, Pawn p)
+        {
+            if (log == null || p == null || log.barberVisits == null) return 0;
+            string name = p.LabelShort;
+            int n = 0;
+            for (int i = 0; i < log.barberVisits.Count; i++) if (log.barberVisits[i] == name) n++;
+            return n;
+        }
+
+        // The colonists with a brass plate on the second chair, for the pole's inspect pane.
+        public static List<string> Regulars(PitLog log)
+        {
+            var seen = new List<string>();
+            var regs = new List<string>();
+            if (log == null || log.barberVisits == null) return regs;
+            foreach (string name in log.barberVisits)
+            {
+                if (seen.Contains(name)) continue;
+                seen.Add(name);
+                int n = 0;
+                for (int i = 0; i < log.barberVisits.Count; i++) if (log.barberVisits[i] == name) n++;
+                if (n >= RegularDives) regs.Add(name);
+            }
+            return regs;
+        }
+
+        // Counts this dive's first cut; makes a regular of them, or looks after one. The words to add to the message.
+        static string Regular(Pawn p, PitLog log)
+        {
+            if (log == null || log.barberVisits == null) return "";
+            try
+            {
+                log.barberVisits.Add(p.LabelShort);
+                int n = Visits(log, p);
+                if (n < RegularDives) return "";
+                PitThoughts.Give(p, "OS_PitThought_BarberRegular");
+                if (n == RegularDives)
+                    return " When they got up, there was a small brass plate on the back of the second chair along that had not been there before, and on it, engraved, " + p.LabelShort + ". The shop keeps a chair for its regulars.";
+                if (p.needs != null && p.needs.rest != null) p.needs.rest.CurLevel += RegularRest;
+                return " Their chair was ready for them, the second one along, with their name on the brass plate on the back, and afterwards there was a hot towel round their neck, which there is not for everybody. The shop looks after its regulars. (" + n + " dives in the chair.)";
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBarber.Regular: " + e, 81237440); } catch { } return ""; }
         }
 
         // A new hairstyle that suits them, at random; false if there was none to give.
@@ -540,7 +595,8 @@ namespace OpenSeas
         {
             string b = base.GetInspectString();
             PitLog log = PitLog.Get;
-            string mine = "Styles cut in the drowned barber's shop: " + PitBarber.Known(log) + " of " + PitBarber.Cuttable + "\nMornings it has turned: " + mornings;
+            List<string> regs = PitBarber.Regulars(log);
+            string mine = "Styles cut in the drowned barber's shop: " + PitBarber.Known(log) + " of " + PitBarber.Cuttable + "\nMornings it has turned: " + mornings + (regs.Count > 0 ? "\nRegulars: " + string.Join(", ", regs.ToArray()) : "");
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
         }
     }

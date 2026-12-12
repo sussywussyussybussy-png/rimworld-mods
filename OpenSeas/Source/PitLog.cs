@@ -146,6 +146,7 @@ namespace OpenSeas
         public List<string> remediesGiven = new List<string>();                       // remedies dispensed at the drowned chemist's shop, ever (round 890)
         public bool barberClosed;                                                     // every style cut: the last customer (round 889)
         public List<string> stylesCut = new List<string>();                           // styles cut at the drowned barber's shop, ever (round 880)
+        public List<string> barberVisits = new List<string>();                        // a colonist's name for each dive they had a haircut at the barber's (round 1532)
         public bool parlourClosed;                                                    // every flavour tasted: the last flavour (round 879)
         public bool rinkClosed;                                                       // every pair of skates hired: the last skate (round 869)
         public int racesWon;                                                          // races won against roller stoats (round 866)
@@ -430,6 +431,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref stylesCut, "osPitLogStylesCut", LookMode.Value);
             if (stylesCut == null) stylesCut = new List<string>();
             Scribe_Values.Look(ref barberClosed, "osPitLogBarberClosed", false);
+            Scribe_Collections.Look(ref barberVisits, "osPitLogBarberVisits", LookMode.Value);
+            if (barberVisits == null) barberVisits = new List<string>();
             Scribe_Collections.Look(ref remediesGiven, "osPitLogRemediesGiven", LookMode.Value);
             if (remediesGiven == null) remediesGiven = new List<string>();
             Scribe_Values.Look(ref chemistClosed, "osPitLogChemistClosed", false);

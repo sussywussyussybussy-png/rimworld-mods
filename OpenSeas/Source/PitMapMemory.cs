@@ -542,6 +542,7 @@ namespace OpenSeas
         public bool groupTaken;                                                 // round 844: the group photograph has been taken, this dive
         public List<int> sepiaSeen = new List<int>();                           // round 843: divers the sepia thylacine has put in an old photograph, this dive
         public List<int> photoFixed = new List<int>();                          // round 842: divers whose photograph a darkroom mole fixed, this dive
+        public List<int> trayShown = new List<int>();                           // round 1533: divers a darkroom mole has shown home in the tray, this dive
         public List<int> flashGone = new List<int>();                           // round 841: flashbulb ostracods that have gone off, this dive
         public Dictionary<int, int> cameraNear = new Dictionary<int, int>();  // round 840: diver -> looks at a portrait camera
         public List<int> satForPortrait = new List<int>();                      // divers who have sat for a portrait, this dive
@@ -1047,6 +1048,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref satForPortrait, "osSatForPortrait", LookMode.Value);
             Scribe_Collections.Look(ref flashGone, "osFlashGone", LookMode.Value);
             Scribe_Collections.Look(ref photoFixed, "osPhotoFixed", LookMode.Value);
+            Scribe_Collections.Look(ref trayShown, "osTrayShown", LookMode.Value);
+            if (trayShown == null) trayShown = new List<int>();
             Scribe_Collections.Look(ref sepiaSeen, "osSepiaSeen", LookMode.Value);
             Scribe_Values.Look(ref groupTaken, "osGroupTaken", false);
             Scribe_Values.Look(ref shutterUntil, "osShutterUntil", 0);
