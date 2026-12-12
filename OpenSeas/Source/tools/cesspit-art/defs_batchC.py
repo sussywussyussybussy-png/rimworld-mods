@@ -6,11 +6,11 @@ P = "PassThroughOnly"; S = "Standable"
 ITEMS = [
     # the park and its bandstand
     ("Deckchair", "deckchair", "A deckchair in a row of deckchairs facing the bandstand, its striped canvas gone soft and pale. There is a ticket for it tucked in the frame, twopence, and the date has washed off.", 0.3, P, None),
-    ("MusicStand", "music stand", "A folding iron music stand on the bandstand, the sheet music still clipped to it and lifting in the current, page by page, as if somebody were reading it through to the end.", 0.3, P, None),
+    ("MusicStand", "music stand", "A folding iron music stand, the sheet music still clipped to it and lifting in the current, page by page, as if somebody were reading it through to the end.", 0.3, P, None),
     ("RowingBoat", "rowing boat", "One of the park's rowing boats, number painted on the bow, oars shipped, drawn up where the lake used to be. Somebody's hour was up a very long time ago.", 0.6, None, None, "(4.2,4.2)", "(2,4)"),
     ("LawnMower", "lawn mower", "The park keeper's push mower, its grass box full, left at the end of a stripe. The stripes are still in the grass, all the way down to it, and none after.", 0.4, None, None),
     ("FlowerUrn", "flower urn", "A stone urn on a plinth at the corner of a bed, its geraniums gone to weed and to something else, flowers nobody planted, opening a little when the band plays.", 0.5, None, None),
-    ("IronLamppost", "lamp post", "A cast-iron lamp post, its glass clean and its lamp lit, though there is no gas down here and never was. Small fish wait under it in the evenings, as if for somebody.", 0.3, None, "(255,224,150,0)"),
+    ("IronLamppost", "lamp post", "A cast-iron lamp post, its glass clean, its lamp out by day. At dusk it lights by itself, though there is no gas down here and never was, and small fish come and wait under it in the evenings.", 0.3, None, None),
     # the waxworks
     ("RopePost", "rope post", "A brass post and a swag of red velvet rope, to keep the public back from the figures. Nobody has touched the figures. The rope has been moved, though, a little further back each time.", 0.2, P, None),
     ("HorrorsCurtain", "black curtain", "A heavy velvet curtain across a doorway, and a card pinned to it: CHAMBER OF HORRORS, NOT SUITABLE FOR CHILDREN OR NERVOUS PERSONS. It sways a little, as if somebody had just gone through.", 0.1, S, None),

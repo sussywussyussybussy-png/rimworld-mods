@@ -92,7 +92,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_MusicStandLit</defName>
     <label>music stand, lamp lit</label>
-    <description>A music stand on the drowned bandstand at night, a little brass lamp clipped to the top and lit over the music, which is open at a waltz. The pages turn by themselves at the end of every line.</description>
+    <description>A music stand at night, a little brass lamp clipped to the top and lit over the music, which is open at a waltz. The pages turn by themselves at the end of every line.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/MusicStandLit</texPath>
       <graphicClass>Graphic_Single</graphicClass>

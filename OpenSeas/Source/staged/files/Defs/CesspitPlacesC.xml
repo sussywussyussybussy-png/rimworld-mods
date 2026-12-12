@@ -15,7 +15,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_MusicStand</defName>
     <label>music stand</label>
-    <description>A folding iron music stand on the bandstand, the sheet music still clipped to it and lifting in the current, page by page, as if somebody were reading it through to the end.</description>
+    <description>A folding iron music stand, the sheet music still clipped to it and lifting in the current, page by page, as if somebody were reading it through to the end.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/MusicStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -61,19 +61,13 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_IronLamppost</defName>
     <label>lamp post</label>
-    <description>A cast-iron lamp post, its glass clean and its lamp lit, though there is no gas down here and never was. Small fish wait under it in the evenings, as if for somebody.</description>
+    <description>A cast-iron lamp post, its glass clean, its lamp out by day. At dusk it lights by itself, though there is no gas down here and never was, and small fish come and wait under it in the evenings.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/IronLamppost</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
     <fillPercent>0.3</fillPercent>
-    <comps>
-      <li Class="CompProperties_Glower">
-        <glowRadius>4</glowRadius>
-        <glowColor>(255,224,150,0)</glowColor>
-      </li>
-    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_RopePost</defName>

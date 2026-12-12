@@ -341,6 +341,7 @@ namespace OpenSeas
             if (!mem.mirrorsHung)
             {
                 mem.mirrorsHung = true;
+                if (map.listerThings.ThingsOfDef(md).Count > 0) return;      // the layout hung them already (PitPlaces5.cs BallroomLayout)
                 int hung = 0;
                 for (int tries = 0; tries < 400 && hung < MirrorCount; tries++)
                 {

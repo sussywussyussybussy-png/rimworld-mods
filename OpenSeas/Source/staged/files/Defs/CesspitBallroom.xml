@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SupperTable</defName>
+    <label>supper table</label>
+    <description>A long table in the supper room of the drowned ballroom under a white cloth, the silver laid, the glasses out, a candelabrum lit, the jellies still standing in their moulds. Supper was to be at midnight. It is always a little before midnight here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SupperTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CardTable</defName>
+    <label>card table</label>
+    <description>A card table in the drowned ballroom's card room, green baize, a hand of whist dealt for four, the cards face down, the scores kept in pencil on a card. It is somebody's turn. It has been somebody's turn for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CardTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PunchBowl</defName>
+    <label>punch bowl</label>
+    <description>A great cut-glass punch bowl on a white cloth in the drowned supper room, the ladle in it, the little cups set round. The punch is still red. Nobody would drink it, and every evening there is a little less of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PunchBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Settee</defName>
+    <label>settee</label>
+    <description>A little gilt settee in rose silk in the drowned ballroom's retiring room, for sitting out a dance. Somebody left a fan on it, and a dance card with every dance taken, all in the same hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Settee</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StoneBalustrade</defName>
+    <label>balustrade</label>
+    <description>A stone balustrade along the drowned ballroom's terrace, turned balusters under a coping worn smooth by elbows. People came out here to cool down between the dances, and lean, and look at the garden.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StoneBalustrade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenFountain</defName>
+    <label>garden fountain</label>
+    <description>A stone fountain in the middle of the drowned ballroom's garden, a round basin and a dolphin on a column. The water still runs from the dolphin's mouth into the basin, which is impossible, down here, and very peaceful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenFountain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <size>(3,3)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoxHedge</defName>
+    <label>box hedge</label>
+    <description>A clipped box hedge round a bed of the drowned garden, low and square, its corners still sharp. Somebody has kept it clipped. There are never any clippings.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoxHedge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BallroomStair</defName>
+    <label>grand staircase</label>
+    <description>The grand staircase in the drowned ballroom's foyer, white marble with a red carpet held down by gilt rods, sweeping up to a gallery that is not there any more. Everyone came down it to be announced.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BallroomStair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <fillPercent>0.0</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EveningCloaks</defName>
+    <label>evening cloaks</label>
+    <description>A rail in the drowned ballroom's cloakroom, hung with evening cloaks and opera hats, each with its numbered ticket. Every ticket is still on its peg. Everybody who came is still here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EveningCloaks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+</Defs>
