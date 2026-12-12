@@ -159,6 +159,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the weather coming: " + e, 81237113); }
             try { PitMenagerie.Trays(); }        // the peanut-seller's tray keeps peanut crabs fresh (PitMenagerie.cs, round 1422)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the peanut-seller's tray, hourly: " + e, 81237104); }
+            try { PitMenagerie.Rings(); }        // the mermaid's ring: its wearer dreams of her (PitMenagerie.cs, round 1506)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the mermaid's ring, hourly: " + e, 81237310); }
             try { PitMenagerie.BarBroom(); }        // jumbo's broom sweeps the sushi bar every morning (PitMenagerie.cs, round 1411)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the broom at the sushi bar: " + e, 81237092); }
             try { PitClock.Stroke(); }        // up like clockwork at six (PitClock.cs, round 1389)

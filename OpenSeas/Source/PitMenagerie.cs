@@ -93,6 +93,9 @@
 //    row (an early feed breaks the run; PitLog.sevenRuns) is its friend for good (PitLog.manEaterFriend): from then,
 //    whenever that diver is on the layer, every man-eater there stops hunting and trots at their heel (a Goto beside
 //    them, re-aimed each look), and a man-eater let out of a cage comes out calm. A letter, once.
+//  - THE MERMAID'S RING (round 1506, Rings). Her scale set in silver at a smithy (OS_PitMermaidRing: the scale and 30
+//    silver, Crafting 6) makes a ring worn on the right hand: in the cesspit its wearer's air lasts an hour longer (PitGear
+//    air 2500), and at home, asleep at night, they dream of her ("dreamt of the mermaid", checked hourly from PitBottles).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -728,6 +731,22 @@ namespace OpenSeas
                 log.trayTold = true;
                 Messages.Message(p.LabelShort + "'s peanut crabs, in the pack beside the peanut-seller's tray, are as fresh as the day they were caught, and will be. Nobody knows how the tray does it. Nobody knew then either.", p.Spawned ? new LookTargets(p) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
             }
+        }
+
+        public const string RingDef = "OS_PitMermaidRing";
+
+        // hourly: a colonist asleep at night wearing the mermaid's ring dreams of her, as if the scale were in the room (round 1506)
+        public static void Rings()
+        {
+            if (!PitBiomes.NightNow()) return;
+            foreach (Map m in Find.Maps)
+                foreach (Pawn p in m.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Awake() || p.apparel == null) continue;
+                    List<Apparel> worn = p.apparel.WornApparel;
+                    for (int i = 0; i < worn.Count; i++)
+                        if (worn[i].def.defName == RingDef) { PitThoughts.Give(p, "OS_PitThought_Mermaid"); break; }
+                }
         }
 
         // the keeper's feeding bucket, in the straw of an empty cage, once a game (round 1421)

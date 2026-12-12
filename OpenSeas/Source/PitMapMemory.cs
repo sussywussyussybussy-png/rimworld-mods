@@ -105,6 +105,7 @@ namespace OpenSeas
         public List<int> bumped = new List<int>();                               // round 707: divers bumped by a dodgem porcupinefish this dive                                                   // round 703: the calliope whale's tunes played this dive
         public Dictionary<int, int> throwing = new Dictionary<int, int>();  // round 701: diver -> rings thrown at a hoopla penguin
         public List<int> hooplaWon = new List<int>();                       // divers who have won a goldfish this dive
+        public List<int> strongman = new List<int>();                       // round 1507: divers who have had a go at the strongman's bell this dive
         public Dictionary<int, int> unlocking = new Dictionary<int, int>(); // the drowned menagerie (round 710): diver -> looks at a cage's lock
         public List<int> opened = new List<int>();                          // cages opened this dive
         public bool toldMenagerie, toldJumbo;
@@ -826,6 +827,8 @@ namespace OpenSeas
             if (throwing == null) throwing = new Dictionary<int, int>();
             Scribe_Collections.Look(ref hooplaWon, "osHooplaWon", LookMode.Value);
             if (hooplaWon == null) hooplaWon = new List<int>();
+            Scribe_Collections.Look(ref strongman, "osStrongman", LookMode.Value);
+            if (strongman == null) strongman = new List<int>();
             Scribe_Collections.Look(ref unlocking, "osUnlocking", LookMode.Value, LookMode.Value);
             if (unlocking == null) unlocking = new Dictionary<int, int>();
             Scribe_Collections.Look(ref opened, "osOpened", LookMode.Value);
