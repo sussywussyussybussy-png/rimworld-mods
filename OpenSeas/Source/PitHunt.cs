@@ -108,6 +108,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ribbons' dance: " + e, 81237210); }
             try { PitSpriteRise.Tick(map); }    // the weed sprites go up at dusk (PitSpriteRise.cs, round 1174)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the weed sprites: " + e, 81224424); }
+            try { PitVelvetRay.Tick(map); }     // the velvet rays lie under the silt (PitVelvetRay.cs, round 1552)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the velvet rays: " + e, 81237532); }
             try { PitEscort.Tick(map); }        // the leatherback escorted (PitEscort.cs, round 1255)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leatherback escort: " + e, 81224480); }
             try { PitStoneCarp.Tick(map); }     // the stone carp left lying wakes (PitStoneCarp.cs, round 1253)

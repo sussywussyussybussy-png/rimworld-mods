@@ -202,8 +202,8 @@ namespace OpenSeas
                 if (c.InBounds(map) && !CesspitFish.IsCrystal(c, map) && c.Standable(map)) { at = c; break; }
             if (!GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near)) return;
             if (p.Position.ShouldSpawnMotesAt(map)) MoteMaker.ThrowText(p.DrawPos, map, "*found something*", new Color(0.85f, 0.95f, 1f), 2.5f);
-            Messages.Message(p.LabelShort + " was paddling in the crystal water and felt something with " + p.Possessive() + " toes: " + t.LabelNoCount
-                + (n > 1 ? " (" + n + ")" : "") + ". It has been put down on the sand.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(p.LabelShort + " was paddling in the crystal water and felt something with " + p.Possessive() + " toes: " + (n > 1 ? t.LabelNoCount + " (" + n + ")" : Find.ActiveLanguageWorker.WithIndefiniteArticle(t.LabelNoCount))
+                + ". It has been put down on the sand.", new LookTargets(t), MessageTypeDefOf.PositiveEvent, false);
         }
     }
 
