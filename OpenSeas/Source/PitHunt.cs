@@ -438,6 +438,7 @@ namespace OpenSeas
                     if (PitPrinter.Inked(d, map)) seen *= PitPrinter.InkSight;                            // black with printer's ink in black water (round 932)
                     if (PitPrinter.Clanked(d, map)) seen *= PitPrinter.ClankSight;                        // lost in the clanking of the press gibbons (round 933)
                     seen *= PitPrinter.OnTheLine(d, f, map);                                              // the guillotine falcon hunts only in straight lines (round 936)
+                    seen *= PitPrinter.FrontPage(d, f, map);                                              // the presses hold the front page for a downed diver (round 1541)
                     seen *= PitPawnshop.Priced(d, f, map);                                                // the broker skua prices what it hunts (round 962)
                     seen *= PitLanes.Shod(d, f, map);                                                     // quiet in hired shoes on the lanes (round 975)
                     seen *= PitHospital.Screened(d, f, map);                                              // screens drawn round a hurt diver at a ward bed (round 981)
