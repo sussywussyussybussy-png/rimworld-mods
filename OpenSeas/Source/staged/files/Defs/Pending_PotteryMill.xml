@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- round 1524: a pot of their own, thrown at the drowned pottery's little kick wheel (PitPottery.Throw, Building_PitThumbPot); not built, only given -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitThumbPot</defName>
+    <label>thumb pot</label>
+    <description>A small brown pot thrown by hand on the little wheel in a drowned pottery, and fired in a kiln with no fire in it. It leans to one side and the rim is not quite round, and whoever made it would not change a thing.</description>
+    <thingClass>OpenSeas.Building_PitThumbPot</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitThumbPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>0.6</Mass>
+      <MarketValue>40</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_ThrewPot</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>threw a pot of my own</label>
+        <description>I sat down at the little kick wheel in the drowned pottery, still centred from the throwing genet, and threw a pot of my own. It leans. The cold kiln fired it anyway, and it rang when I tapped it, the same as the others.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_MyThumbPot</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my lopsided pot</label>
+        <description>The pot I threw in the drowned pottery is here on the shelf. It leans to one side and the rim is not round. I made it, though.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
