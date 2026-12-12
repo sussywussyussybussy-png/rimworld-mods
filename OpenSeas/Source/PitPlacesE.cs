@@ -303,6 +303,7 @@ namespace OpenSeas
             for (int k = 0; k < 15; k++) { IntVec3 c = At(p, k * 24f + 6f, 17f); Most(p, bench, c.x, c.z, 0.85f); }
             for (int k = 0; k < 8; k++) { IntVec3 c = At(p, k * 45f + 22.5f, 20f); Put(p, palm, c.x, c.z); }
             // (round 99) the aquarium stands in its town: the street past its doors, the terraces round about
+            tSeaside = true;                                                                       // (round 137) the aquarium stands on the front
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);

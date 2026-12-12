@@ -39,6 +39,7 @@ namespace OpenSeas
             {
                 int k = (x - x0) / 12;
                 string what = k % 5 == 1 ? "PillarBox" : k % 7 == 5 ? "BusShelter" : k % 3 == 0 ? "Hydrant" : k % 4 == 2 ? "Bench" : null;   // (round 126) the bus stop
+                if (tSeaside && k % 4 == 3) what = "IceCreamKiosk";                                               // (round 137) the front
                 if (what == null) continue;
                 int z = k % 2 == 0 ? zN : zS;
                 if (!T_Kept(keep, new IntVec3(x, 0, z))) Most(p, F(what), x, z, 0.85f);
@@ -150,6 +151,11 @@ namespace OpenSeas
         // clears it again.
         static bool tHighStreet;
 
+        // (round 137) set by a place at the seaside (the lido, the aquarium) just before its T_Around: its terraces are
+        // boarding houses, VACANCIES in the front window, the front room laid as the guests' dining room, and an ice-cream
+        // kiosk on the front now and then. T_Around clears it again.
+        static bool tSeaside;
+
         static void T_Terrace(PitPlan p, int x0, int x1, int z0, int z1, bool frontSouth, List<CellRect> keep)
         {
             if (tVillas) { T_VillaRow(p, x0, x1, z0, z1, frontSouth, keep); return; }
@@ -252,7 +258,15 @@ namespace OpenSeas
                 // its counter across the room with a way past it to the back
                 int trade = n % 17 == 11 && Rand.Chance(0.7f) ? 2 : n % 9 == 8 && Rand.Chance(0.6f) ? 1 : 0;
                 if (tHighStreet) trade = n % 7 == 3 ? 2 : 1;
-                if (trade == 0)
+                if (trade == 0 && tSeaside && n % 4 != 2)
+                {
+                    // (round 137) a boarding house: the card in the window, the front room the guests' dining room
+                    Put(p, F("ParlourGrate"), X(1), Z(3));
+                    Most(p, F("VacancyCard"), X(4), Z(1), 0.85f);
+                    Most(p, F("KitchenTable"), X(3), Z(3), 0.8f);
+                    Most(p, F("BentwoodChair"), X(2), Z(2), 0.7f); Most(p, F("BentwoodChair"), X(4), Z(4), 0.7f);
+                }
+                else if (trade == 0)
                 {
                     Put(p, F("ParlourGrate"), X(1), Z(3));
                     Most(p, F("Aspidistra"), X(4), Z(1), 0.8f);
@@ -298,7 +312,7 @@ namespace OpenSeas
         // the place's own bounds
         static void T_Around(PitPlan p, List<CellRect> keep, List<CellRect> lanes)
         {
-            if (keep == null || keep.Count == 0) { tVillas = false; tWarehouses = false; tHighStreet = false; return; }
+            if (keep == null || keep.Count == 0) { tVillas = false; tWarehouses = false; tHighStreet = false; tSeaside = false; return; }
             int x0 = 6, x1 = p.W - 7, zLo = 5, zHi = p.H - 6;
             CellRect occ = keep[0];
             List<CellRect> pad = new List<CellRect>();
@@ -315,7 +329,7 @@ namespace OpenSeas
             else if (sN >= zLo) T_Ground(p, Span(x0, zLo, x1, sN), p.hi, pad);
             if (zHi - (occ.maxZ + 4) >= 18) { T_Ground(p, Span(x0, occ.maxZ + 4, x1, occ.maxZ + 6), p.hi, pad); T_Town(p, x0, x1, occ.maxZ + 7, zHi, 1, pad); }
             T_Town(p, x0, x1, Mathf.Max(zLo, sN + 1), Mathf.Min(zHi, occ.maxZ + 3), 1, pad);
-            tVillas = false; tWarehouses = false; tHighStreet = false;
+            tVillas = false; tWarehouses = false; tHighStreet = false; tSeaside = false;
         }
 
         // (round 84) A place that stands in the country, not in bare silt: keep is the place itself, its yards and lanes.

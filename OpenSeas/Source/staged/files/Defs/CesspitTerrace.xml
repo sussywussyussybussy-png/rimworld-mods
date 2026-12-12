@@ -201,4 +201,16 @@
     <fillPercent>0.75</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VacancyCard</defName>
+    <label>boarding-house window</label>
+    <description>The front window of a seaside boarding house, lace curtains looped back, a china shepherdess on the sill and a card propped against the glass: VACANCIES. There have been vacancies for a long time. Taken apart: the frame, the lace.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VacancyCard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
