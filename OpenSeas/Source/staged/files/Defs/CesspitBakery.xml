@@ -17,7 +17,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_CakeStand</defName>
     <label>cake stand</label>
-    <description>A cake on a silver stand in the drowned bakery's tea room, two tiers, pink icing, a cherry on the top, never cut. Under the water it has not gone stale. Some of it is still good.</description>
+    <description>A cake on a silver stand, two tiers, pink icing, a cherry on the top, never cut. Under the water it has not gone stale. Some of it is still good.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CakeStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>

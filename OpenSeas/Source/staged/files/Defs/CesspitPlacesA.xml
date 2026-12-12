@@ -3,7 +3,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_StationClock</defName>
     <label>station clock</label>
-    <description>The great round clock of the drowned railway station on its green iron pillar, its face as white as a plate. It stopped at a quarter to, and everybody under it still looks up at it, now and then, out of habit.</description>
+    <description>A great round clock on its green iron pillar, its face as white as a plate. It stopped at a quarter to, and everybody under it still looks up at it, now and then, out of habit.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/StationClock</texPath>
       <graphicClass>Graphic_Single</graphicClass>

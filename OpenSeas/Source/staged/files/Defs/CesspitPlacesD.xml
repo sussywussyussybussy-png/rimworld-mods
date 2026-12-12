@@ -218,7 +218,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_LimeTree</defName>
     <label>lime tree</label>
-    <description>A lime tree in the drowned walled garden, its grey trunk smooth, its leaves heart-shaped and green in the dark. It is in flower. There is no scent down here, but the bees come all the same.</description>
+    <description>A lime tree, its grey trunk smooth, its leaves heart-shaped and green in the dark. It is in flower. There is no scent down here, but the bees come all the same.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/LimeTree</texPath>
       <graphicClass>Graphic_Single</graphicClass>

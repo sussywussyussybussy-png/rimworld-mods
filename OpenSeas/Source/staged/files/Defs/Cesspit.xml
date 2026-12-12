@@ -18048,7 +18048,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Telescope</defName>
     <label>drowned telescope</label>
-    <description>A long brass telescope on a three-legged stand, green at the joints, pointing straight down at the floor of the drowned observatory, where there are lights like stars.</description>
+    <description>A long brass telescope on a three-legged stand, green at the joints, pointing straight down at the floor, as if there were something down there worth watching. Put your eye to it and there are stars in it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Telescope</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -19246,7 +19246,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GardenShed</defName>
     <label>gardener's shed</label>
-    <description>A little tarred shed at the far end of the drowned greenhouse, its felt roof gone to moss, smelling of creosote and string. Something lives in it, and somebody lights the lamp in its cobwebbed window every night.</description>
+    <description>A little tarred shed at the far end of the beds, its felt roof gone to moss, smelling of creosote and string. Something lives in it, and somebody lights the lamp in its cobwebbed window every night.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/GardenShed</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -19257,7 +19257,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Sunflower</defName>
     <label>drowned sunflower</label>
-    <description>A sunflower taller than a diver, grown up out of a bed in the drowned greenhouse towards a sun it has not seen in a very long time. Its great head is heavy with seed and a little bowed, as if it has stopped expecting anything.</description>
+    <description>A sunflower taller than a diver, grown up out of its bed towards a sun it has not seen in a very long time. Its great head is heavy with seed and a little bowed, as if it has stopped expecting anything.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Sunflower</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -19729,7 +19729,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_RockingHorse</defName>
     <label>rocking horse</label>
-    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, rocking, very slowly, by itself, creak, creak, in the drowned toyshop's window or among the drowned nursery's cradles. It is far too small for anyone who comes down here, and it does not mind.</description>
+    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, rocking, very slowly, by itself, creak, creak. It is far too small for anyone who comes down here, and it does not mind.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/RockingHorse</texPath>
       <graphicClass>Graphic_Random</graphicClass>

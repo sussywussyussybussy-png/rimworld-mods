@@ -6,7 +6,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_NaphthaFlare</defName>
     <label>naphtha flare</label>
-    <description>A naphtha flare on its iron pole beside the drowned menagerie's cages, the burner bowl cold by day, the can of naphtha on its arm.</description>
+    <description>A naphtha flare on its iron pole, the kind the travelling shows lit for the evening, the burner bowl cold by day, the can of naphtha on its arm.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/NaphthaFlare</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -17,7 +17,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_NaphthaFlareLit</defName>
     <label>naphtha flare, flaring</label>
-    <description>The menagerie's naphtha flares at night, roaring yellow on their poles round the ring of cages the way they did for the evening show, and throwing the shadows of the bars across the straw.</description>
+    <description>A naphtha flare at night, roaring yellow on its pole the way they did for the evening show, throwing long shadows across the ground.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/NaphthaFlareLit</texPath>
       <graphicClass>Graphic_Single</graphicClass>

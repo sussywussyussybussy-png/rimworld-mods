@@ -36,7 +36,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Settee</defName>
     <label>settee</label>
-    <description>A little gilt settee in rose silk in the drowned ballroom's retiring room, for sitting out a dance. Somebody left a fan on it, and a dance card with every dance taken, all in the same hand.</description>
+    <description>A little gilt settee in rose silk, for sitting out a dance or waiting to be called. Somebody left a fan on it, and a dance card with every dance taken, all in the same hand.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Settee</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -70,7 +70,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BoxHedge</defName>
     <label>box hedge</label>
-    <description>A clipped box hedge round a bed of the drowned garden, low and square, its corners still sharp. Somebody has kept it clipped. There are never any clippings.</description>
+    <description>A clipped box hedge round a bed, low and square, its corners still sharp. Somebody has kept it clipped. There are never any clippings.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/BoxHedge</texPath>
       <graphicClass>Graphic_Single</graphicClass>

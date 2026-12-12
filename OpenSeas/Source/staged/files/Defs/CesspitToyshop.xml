@@ -6,7 +6,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_JackInTheBox</defName>
     <label>jack-in-the-box</label>
-    <description>A jack-in-the-box on the drowned toyshop's floor, red, letter blocks painted on its sides, the lid shut and the crank still. By day it does not move. Something inside is waiting.</description>
+    <description>A jack-in-the-box, red, letter blocks painted on its sides, the lid shut and the crank still. By day it does not move. Something inside is waiting.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/JackInTheBox</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -17,7 +17,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_JackInTheBoxSprung</defName>
     <label>jack-in-the-box, sprung</label>
-    <description>A jack-in-the-box in the drowned toyshop at night, its lid flung back and the jack up on his spring, nodding, grinning, his ruff gone yellow. Nobody turned the crank. At dawn he goes back in.</description>
+    <description>A jack-in-the-box at night, its lid flung back and the jack up on his spring, nodding, grinning, his ruff gone yellow. Nobody turned the crank. At dawn he goes back in.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/JackInTheBoxSprung</texPath>
       <graphicClass>Graphic_Single</graphicClass>

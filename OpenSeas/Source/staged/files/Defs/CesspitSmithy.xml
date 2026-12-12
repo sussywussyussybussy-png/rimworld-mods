@@ -23,7 +23,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_CartWheels</defName>
     <label>cart wheels</label>
-    <description>Cart wheels leaning against the wall of the drowned wheelwright's, elm hubs, ash spokes, oak felloes, their iron tyres shrunk on and gone red. Waiting for carts that never came back for them. Taken apart: wood and iron.</description>
+    <description>Cart wheels leaning against the wall, elm hubs, ash spokes, oak felloes, their iron tyres shrunk on and gone red. Waiting for carts that never came back for them. Taken apart: wood and iron.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CartWheels</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -34,7 +34,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_IronStock</defName>
     <label>rack of bar iron</label>
-    <description>A rack of bar iron at the drowned ironmonger's, flat and round and square, some of it gone to rust, most of it sound under the scale. Good iron, if you carry it up.</description>
+    <description>A rack of bar iron, flat and round and square, some of it gone to rust, most of it sound under the scale. Good iron, if you carry it up.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/IronStock</texPath>
       <graphicClass>Graphic_Single</graphicClass>

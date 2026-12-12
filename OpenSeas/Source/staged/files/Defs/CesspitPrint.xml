@@ -34,7 +34,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_NewsStand</defName>
     <label>news-stand</label>
-    <description>A news-stand outside the drowned printing works, the bill on top shouting LATEST in letters nobody can quite read, the racks still full of the last edition, every copy soaked through and every copy legible.</description>
+    <description>A news-stand, the bill on top shouting LATEST in letters nobody can quite read, the racks still full of the last edition, every copy soaked through and every copy legible.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/NewsStand</texPath>
       <graphicClass>Graphic_Single</graphicClass>
