@@ -454,6 +454,7 @@ namespace OpenSeas
             { "LayingSledge",  new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
             { "RopePost",      new[] { Y("Steel", 1, 2), Y("Cloth", 0, 1) } },
             { "RopeStake",     new[] { Y("WoodLog", 1, 2) } },
+            { "RopeStakeLit",  new[] { Y("WoodLog", 1, 2) } },                               // round 215: its night twin
             { "WaxBench",      new[] { Y("WoodLog", 3, 6) } },
             { "WaxPot",        new[] { Y("Steel", 2, 4) } },
             { "WaxThrone",     new[] { Y("WoodLog", 6, 10), Y("Gold", 0, 2) } },
@@ -639,6 +640,7 @@ namespace OpenSeas
             // the mill
             { "MealArk",       new[] { Y("RawCorn", 4, 10), Y("WoodLog", 2, 4) } },
             { "SackHoist",     new[] { Y("Steel", 2, 4), Y("Cloth", 1, 2) } },
+            { "SackHoistLit",  new[] { Y("Steel", 2, 4), Y("Cloth", 1, 2) } },            // round 215: its night twin
             // the library
             { "LibraryLadder",  new[] { Y("WoodLog", 2, 4) } },
             // the waxworks

@@ -189,6 +189,8 @@ namespace OpenSeas
             new Shift("EggBasket", "EggBasketLit", 1f, false, null, null),                   // round 211: the vent cooks' lanterns
             new Shift("Nightstand", "NightstandLit", 0.5f, false, null, null),               // round 214: bedside lamps left on
             new Shift("LedgerDesk", "LedgerDeskLit", 0.5f, false, null, null),               // round 214: clerks working late
+            new Shift("RopeStake", "RopeStakeLit", 0.25f, false, null, null),                // round 215: lanterns down the ropewalk
+            new Shift("SackHoist", "SackHoistLit", 0.6f, false, null, null),                 // round 215: a lamp lit on the floor above
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

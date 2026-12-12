@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drowned mill's own pieces. Round 215: the sack hoist's night twin (PitNightShift). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SackHoistLit</defName>
+    <label>sack hoist, lit from above</label>
+    <description>The sack hoist at night, with light coming down through the trap doors from the floor above, as if somebody up there had lit a lamp to work the hoist by: it falls down the chain onto the sack still waiting on its hook, and lies in a bright line along the edges of the doors. There is no sound of anyone up there. Taken apart: the chain and its hook, and the sack.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SackHoistLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(255,206,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drowned ropewalk's own pieces. Round 215: the stake head's night twin (PitNightShift). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RopeStakeLit</defName>
+    <label>stake head, a lantern on it</label>
+    <description>A stake in the middle of the walk with a lantern hung from the end of its crossbar, one of a line of them going away down the walk in both directions, the way the spinners lit it to work on after dark. The yarns over the pegs shine in it. Nobody is walking backwards down the walk paying out hemp, but the lanterns have been lit for whoever does. Taken apart: the stake.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RopeStakeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
