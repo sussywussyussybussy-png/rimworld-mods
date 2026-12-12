@@ -49,6 +49,10 @@
 //    FountainHour it pours a float by itself for everyone awake in its room, FountainJoy recreation and
 //    OS_PitThought_FromTheFountain (+2). From then on nothing hunts in the parlour (PitParlour.Closed, in PitHunt).
 //    PitLog.parlourClosed. ErrorOnce 81224193.
+//  - A CONE AT HOME (round 1550). A drowned ice cream (OS_PitIceCream) eaten anywhere but the parlour's layer
+//    (CompPitDrownedCone.PostIngested) tastes of one of the flavours the colony has tasted (PitLog.flavoursTasted), a
+//    reminder: OS_PitThought_ConeAtHome (+2, a day), stage 1 (+4) when it is ConeHot or warmer outside, the only cold
+//    thing for miles. A message the first time (while the thought lasts). ErrorOnce 81237521.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -513,6 +517,46 @@ namespace OpenSeas
             PitLog log = PitLog.Get;
             string mine = "Flavours tasted in the drowned parlour: " + (log != null ? log.flavoursTasted.Count : 0) + " of " + PitParlour.Flavours.Length + "\nAfternoons it has poured: " + afternoons;
             return string.IsNullOrEmpty(b) ? mine : b + "\n" + mine;
+        }
+    }
+
+    // A drowned ice cream, eaten at home (round 1550): it tastes of one of the flavours the colony has tasted down there.
+    public class CompProperties_PitDrownedCone : CompProperties
+    {
+        public CompProperties_PitDrownedCone() { compClass = typeof(CompPitDrownedCone); }
+    }
+
+    public class CompPitDrownedCone : ThingComp
+    {
+        public const string ThoughtName = "OS_PitThought_ConeAtHome";
+        public const float ConeHot = 26f;
+
+        public override void PostIngested(Pawn ingester)
+        {
+            base.PostIngested(ingester);
+            try
+            {
+                if (ingester == null || ingester.RaceProps == null || !ingester.RaceProps.Humanlike) return;
+                Map map = ingester.MapHeld;
+                CesspitDive cd = CesspitDive.Get;
+                if (map != null && cd != null && cd.layer == map) return;
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(ThoughtName);
+                bool had = th != null && ingester.needs != null && ingester.needs.mood != null && ingester.needs.mood.thoughts.memories.GetFirstMemoryOfDef(th) != null;
+                bool hot = map != null && map.mapTemperature != null && map.mapTemperature.OutdoorTemp >= ConeHot;
+                PitThoughts.Give(ingester, ThoughtName, hot ? 1 : 0);
+                if (had) return;
+                int i = -1;
+                PitLog log = PitLog.Get;
+                if (log != null && log.flavoursTasted.Count > 0)
+                {
+                    string name = log.flavoursTasted.RandomElement();
+                    for (int k = 0; k < PitParlour.Flavours.Length; k++) if (PitParlour.Flavour(k) == name) { i = k; break; }
+                }
+                if (i < 0) i = Rand.Range(0, PitParlour.Flavours.Length);
+                if (ingester.Spawned) MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "*" + PitParlour.Flavour(i) + "*", 4f);
+                Messages.Message(ingester.LabelShort + " ate one of the ice creams from the drowned parlour, slowly, " + (hot ? "in the heat of the day, the only cold thing for miles, " : "") + "and it had not melted in all the time since, not at all. It was " + PitParlour.Flavour(i) + " again, and tasted of " + PitParlour.Taste(i) + ".", new LookTargets(ingester), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { try { Log.ErrorOnce("[Open Seas] a drowned ice cream at home: " + e, 81237521); } catch { } }
         }
     }
 }

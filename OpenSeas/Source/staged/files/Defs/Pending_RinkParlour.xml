@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- round 1549: the speed-skating badge, pinned on at home (PitRink, CompUseEffect_PitSpeedBadge) -->
+  <HediffDef>
+    <defName>OS_PitSpeedBadgePinned</defName>
+    <label>speed-skating badge</label>
+    <description>A little enamel badge pinned at the collar, a skate wheel with silver wings, from the drowned roller rink. It was won off a stoat, fair and square, and it is worn with the quiet pride of somebody who leans into corners.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.35, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.05</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SpeedBadgePinned</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OS_PitSpeedBadgePinned</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>my speed-skating badge</label>
+        <description>I wear a little winged wheel on my collar. I won it off a stoat in a drowned roller rink. I catch myself leaning into corners in the corridor.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- round 1550: a drowned ice cream eaten at home (PitParlour, CompPitDrownedCone) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ConeAtHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a drowned ice cream</label>
+        <description>I ate one of the ice creams from the drowned parlour. It still had not melted. It tasted of the flavour on the little card, exactly, and for a minute I was back at the counter.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a drowned ice cream on a hot day</label>
+        <description>I ate one of the ice creams from the drowned parlour on a hot day, the only cold thing for miles, and it still had not melted. I made it last as long as I could.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
