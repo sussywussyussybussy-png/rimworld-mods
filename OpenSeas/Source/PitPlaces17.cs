@@ -167,6 +167,43 @@ namespace OpenSeas
                 if (d <= big + 0.5f || d > big + 3.5f || !p.In(c)) continue;
                 p.Clear(c); p.Floor(c, tile);
             }
+
+            // Round 457: the floor between. Round the telescopes, what came off them when they were turned down:
+            // eyepieces, caps, curved shards of lens. In the ring of rooms, the glass plates the sky was taken on, fanned
+            // out of their sleeves. Out on the hall's slate, the astronomers' reckonings in chalk, half trodden out. And
+            // outside, round the walls, the copper sheathing come off the dome. Never on a star's cell (they are lit), near the middle, or crowding what is up
+            ThingDef shardsD = F("LensShards"), platesD = F("StarPlates"), chalkD = F("ChalkSums"), sheetsD = F("DomeSheets");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || lit.Contains(c) || (D(c) > big - 1f && D(c) < big + 4f)) continue;
+                    bool byScope = false;
+                    for (int dx = -3; dx <= 3 && !byScope; dx++)
+                        for (int dz = -3; dz <= 3 && !byScope; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null && q.GetEdifice(p.map).def == scope) byScope = true;
+                        }
+                    TerrainDef t = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (D(c) >= big + 4f) { if (Chance(0.28f + 0.3f * Mathf.Clamp01((D(c) - big - 4f) / 30f))) what = sheetsD; }
+                    else if (byScope) { if (Chance(0.5f)) what = shardsD; }
+                    else if (D(c) > rIn + 0.5f) { if (Chance(0.4f)) what = platesD; }
+                    else if (t == slate) { if (Chance(0.3f)) what = chalkD; }
+                    else if (Chance(0.15f)) what = shardsD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             Unshut(p);
         }
     }

@@ -73,4 +73,56 @@
     <fillPercent>0.6</fillPercent>
     <size>(3,2)</size>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LensShards</defName>
+    <label>lens shards</label>
+    <description>What came off the telescopes when they were turned down to the floor: eyepieces dropped and rolled, a brass lens cap, and the lenses themselves broken in curved blue-grey shards, each with a glint on it. Under the bigger telescopes there is more glass than you would think one lens could hold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LensShards</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarPlates</defName>
+    <label>star plates</label>
+    <description>Glass plates the sky was taken on, dark, pricked all over with the white points of stars, fanned out of their paper sleeves where a drawer was emptied in a hurry, one cracked across. The stars on them are not the stars on the floor. Some of them are not any stars there are.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StarPlates</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChalkSums</defName>
+    <label>chalk sums</label>
+    <description>The astronomers' reckonings in chalk on the slate, half trodden out: arcs with their degrees ticked off, a star circled and crossed with lines run out to its neighbours, columns of figures with a double line under them, and the stub of chalk dropped beside. Whatever they were working out, the last line of it has been rubbed away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChalkSums</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DomeSheets</defName>
+    <label>dome sheathing</label>
+    <description>Copper sheathing come off the dome and slid down outside the walls: long curved sheets, riveted along their seams, gone to verdigris all over but where they were bent in the fall and the copper shows, raw and orange. Rivets sprung off lie round them like seeds. The dome it came off is still up there, somewhere above the dark, with holes in it the shape of these.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DomeSheets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
