@@ -1001,6 +1001,17 @@ namespace OpenSeas
                         for (int i = 0; i < kinds.Count; i++)
                             if (kinds[i] != null && FishTiers.InSeason(kinds[i], nx) > 0 && FishTiers.InSeason(kinds[i], idx) <= 0) coming.Add(kinds[i].label);
                         lines.Add("Coming " + (soon == 1 ? "tomorrow" : "in " + soon + " days") + ", with " + new[] { "spring", "summer", "autumn", "winter" }[nx] + ": " + Diners.TasteLabel(styleOf[nx]) + " into fashion" + (coming.Count > 0 ? ", and at their best: " + Some(coming) : "") + ".");
+                        // FAREWELL ON THE BOARD (backlog 29, cloud bar round, 13 Dec): the season's best that go out with it, and how
+                        // many of each are in store; a plate of one now is LAST OF THE SEASON, half a star more
+                        var going = new List<string>();
+                        for (int i = 0; i < kinds.Count; i++)
+                        {
+                            if (kinds[i] == null || FishTiers.InSeason(kinds[i], idx) <= 0 || FishTiers.InSeason(kinds[i], nx) > 0) continue;
+                            int gl;
+                            int gn = Count(map, kinds[i], out gl);
+                            going.Add(kinds[i].label + (gn > 0 ? " (" + gn + " in store)" : " (none in store)"));
+                        }
+                        if (going.Count > 0) lines.Add("Last of the season (half a star more on a plate of one till the season turns): " + string.Join(", ", going.ToArray()) + ".");
                     }
                 }
             }

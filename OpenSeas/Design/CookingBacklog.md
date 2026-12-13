@@ -5980,6 +5980,12 @@ into fashion, and at their best: ..." naming the style about to come into fashio
 season that are not at their best now (BarProgress.DaysToNextSeason). ErrorOnce 81241025.
 Files: Source/BarProgress.cs (DaysToNextSeason), Source/CatchBoard.cs (Lines)
 
+### Cloud bar round (13 Dec), farewell on the board
+For the last three days of a season the catch board gains a line: "Last of the season (half a star more on a plate of
+one till the season turns): ..." naming each fish now at its best that will not be next season, with how many of each
+are in store. Shown beside the next season's notice. No new ErrorOnce; it sits inside the season block's try.
+Files: Source/CatchBoard.cs (Lines)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6023,7 +6029,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 26. ~~**Next season's notice.**~~ Done 13 Dec (cloud). Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
 27. **All the firsts.** Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
 28. **The first is saved.** A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.
-29. **Farewell on the board.** In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
+29. ~~**Farewell on the board.**~~ Done 13 Dec (cloud). In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
 30. **Kept for next year.** A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.
 31. **The wedding photograph.** After a wedding under fireworks the couple leave a small framed picture: a wall item for the bar, worth a little beauty, whose inspect text names them and the day.
 32. **Fireworks to order.** A crate of fireworks can be made at the crafting spot; with one in the bar's stock on a festival or wedding night the bursts go up at four stars in place of four and a half, and the crate is used.
