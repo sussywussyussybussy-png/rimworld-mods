@@ -58,4 +58,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 338: thunderbolts weathered out into the scree under the fossil bed's scarps (PitPlacesH.cs, FossilLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Thunderbolts</defName>
+    <label>thunderbolts</label>
+    <description>A fan of scree at the foot of a scarp, the stone that has come away from the face and lies where it fell, and in it the thunderbolts: long amber bullets of stone, blunt at one end and pointed at the other, which the country people say are what the lightning leaves behind when it goes into the ground. They are the hard insides of old squid, the collectors say. With them, a string of star-shaped beads now and then, and a nodule split open on the stones. Taken apart: a barrow of the scree, buff sandstone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Thunderbolts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

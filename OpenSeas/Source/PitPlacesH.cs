@@ -914,6 +914,7 @@ namespace OpenSeas
             }
             Unshut(p);
             p.Rim(4f);
+            G_Tidy(p, 12);          // (round 338) a pocket the rim sometimes shuts in against a scarp's end: filled
             // the dig someone left at the great skeleton: bones dug round and jacketed in plaster along its flanks, never
             // lifted, and the diggers' rack of picks and chisels by the skull; a jacket or two at each coiled shell too
             ThingDef jacket = F("PlasterJackets"), rack = F("ChiselRack");
@@ -937,6 +938,36 @@ namespace OpenSeas
                     if (!G_Room(p, jacket, c, 1) || !G_Joined(p, c, 60)) continue;
                     Put(p, jacket, c.x, c.z); break;
                 }
+            // (round 338) the scree at the foot of each scarp, in front of the face the slabs weather out of, and the
+            // thunderbolts lying in it: a fan every few strides along the scarps, never on the great skeleton or the shells
+            ThingDef bolts = F("Thunderbolts");
+            List<IntVec3> foot = new List<IntVec3>();
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                if (c.DistanceToEdge(p.map) < 8 || p.Solid(c) || p.Middle(c)) continue;
+                Vector3 v = p.V(c) - p.MidV;
+                float along = H_Dot(v, dir), s = H_Dot(v, side) + Mathf.Sin(along * 0.025f) * 9f + (float)n.GetValue(c.x, 0, c.z) * 3f;
+                int band = Mathf.FloorToInt(s / 7f);
+                float inBand = s - band * 7f;
+                if (((band % 3) + 3) % 3 == 0 && inBand > 2.8f && inBand < 4.6f) foot.Add(c);
+            }
+            foot.Shuffle();
+            List<Vector3> fans = new List<Vector3>();
+            int wantF = Mathf.RoundToInt(p.Reach * 0.6f);
+            Vector3 bone = head - tail;
+            foreach (IntVec3 c in foot)
+            {
+                if (bolts == null || fans.Count >= wantF) break;
+                Vector3 cv = p.V(c);
+                float tb = Mathf.Clamp01(G_Dot(cv - tail, bone) / G_Dot(bone, bone));
+                if ((tail + bone * tb - cv).magnitude < 16f) continue;
+                bool ok = true;
+                foreach (Vector3 o in shells) if ((o - cv).magnitude < 16f) ok = false;
+                foreach (Vector3 o in fans) if ((o - cv).magnitude < 7f) ok = false;
+                if (!ok || c.GetEdifice(p.map) != null || !G_Room(p, bolts, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, bolts, c.x, c.z);
+                fans.Add(cv);
+            }
         }
 
         // ---------------------------------------------------------------- the fallen stars
