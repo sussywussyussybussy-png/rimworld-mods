@@ -479,7 +479,7 @@ namespace OpenSeas
             for (float a = 200f; a <= 340f; a += 12f) PutBig(p, stall, (p.V(wheel) + Vector3Utility.FromAngleFlat(a + 180f) * 24f).ToIntVec3());
             for (int x = wheel.x - 14; x <= wheel.x + 14; x += 3) if (Mathf.Abs(x - wheel.x) > 4) Most(p, bench, x, wheel.z - 16, 0.7f);
             // the dodgems
-            CellRect track = new CellRect(cx - 78, cz - 68, 56, 36);
+            CellRect track = new CellRect(Mathf.Max(cx - 78, area.minX + 4), Mathf.Max(cz - 68, area.minZ + 4), 56, 36);     // (round 417) kept inside the fence on a small map, where it used to shut a strip in against it
             Fill(p, track, p.lo);
             foreach (IntVec3 c in track.EdgeCells) p.Wall(c);
             Gap(p, new IntVec3(track.maxX, 0, track.CenterCell.z), false, 3); Gap(p, new IntVec3(track.CenterCell.x, 0, track.maxZ), true, 3);
@@ -557,6 +557,33 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 417) still bare: the open fairground between the rides, where the crowd went, has its litter, torn
+            // ticket stubs and spilled popcorn; and the grey silt patches have the balloons that got away, lying deflated on
+            // their strings. Never inside the dodgem track or the arcade tent, nor round the carousel, the wheel, the slide,
+            // or the hole, nor beside anything standing
+            ThingDef stubD = F("TicketStubs"), cornD = F("PopcornSpill"), loonD = F("LostBalloon");
+            for (int sx = 7; stubD != null && cornD != null && loonD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 14f) || track.ExpandedBy(1).Contains(c) || tent.ExpandedBy(1).Contains(c)) continue;
+                    if (c.InHorDistOf(car.ToIntVec3(), 18f) || c.InHorDistOf(wheel, 12f) || c.InHorDistOf(hs.ToIntVec3(), 14f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.36f)) continue; what = Chance(0.6f) ? stubD : cornD; }
+                    else if (tf == p.lo) { if (!Chance(0.3f)) continue; what = loonD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED MENAGERIE. "A travelling menagerie, sunk with all its wagons: iron cages on great wooden wheels

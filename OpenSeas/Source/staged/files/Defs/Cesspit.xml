@@ -37166,4 +37166,45 @@
     </stages>
   </ThoughtDef>
 
+  <!-- (round 417) the fairground's litter, on its open ground: PitPlaces2.cs, the end of FairLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TicketStubs</defName>
+    <label>ticket stubs</label>
+    <description>Torn ticket stubs trodden into the fairground floor, red and yellow and blue, ADMIT ONE, ADMIT ONE, ADMIT ONE, the halves the man at the booth tears off and drops. Some still have a thumbprint on them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TicketStubs</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PopcornSpill</defName>
+    <label>spilled popcorn</label>
+    <description>A striped paper bag of popcorn dropped on its side, the popcorn spilled out of it in a fan and gone soft and grey in the water, except a few pieces that are somehow still white. Something has been eating the rest.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PopcornSpill</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostBalloon</defName>
+    <label>lost balloon</label>
+    <description>A balloon that got away, gone soft and wrinkled and lying flat on the silt at the end of its string, red or yellow or blue, with a face drawn on it that has slid. The fair sold them at the gate. Somebody cried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostBalloon</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
