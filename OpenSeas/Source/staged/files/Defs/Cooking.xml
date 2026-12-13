@@ -6005,6 +6005,44 @@
     <designationCategory>Furniture</designationCategory>
   </ThingDef>
 
+  <!-- THE SLOP PAIL (BarSlopPail.cs): food going off in a bar's ring is tipped into it, and tame animals eat from it. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SlopPail</defName>
+    <label>slop pail</label>
+    <description>A dented tin pail on a wire handle, to stand by the sushi bar's back door. Within twelve cells of a bar, the food going off in the bar's ring is tipped into it when the ring is cleared and at closing up, instead of being carried to a stockpile. The colony's tame animals that eat meat come to it when they are hungry: the bar cat, the dogs, the pigs if their pen reaches. The slop sours away slowly, and the flies know where it is.</description>
+    <thingClass>OpenSeas.Building_SlopPail</thingClass>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SlopPail</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>250</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+  </ThingDef>
+
+  <JobDef>
+    <defName>OS_TipSlop</defName>
+    <driverClass>OpenSeas.JobDriver_TipSlop</driverClass>
+    <reportString>tipping TargetA into the slop pail.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
   <!-- WATCHING THE FIREWORKS (SushiBar.cs, WatchFireworks): out of doors near the bar when the fireworks went up. -->
   <ThoughtDef>
     <defName>OS_WatchedFireworks</defName>

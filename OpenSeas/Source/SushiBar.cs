@@ -1141,6 +1141,10 @@
 // forbidden and nothing is thrown away. Stacks no outside stockpile will take are left, and the message says how
 // many, so the player knows what is still to be dealt with by hand.
 //
+// THE SLOP PAIL (BarSlopPail.cs; cloud bar round, 13 Dec). With a slop pail within twelve cells, Clear the ring tips
+// what the pail has room for into it in place of a stockpile, and whoever closes up does the same with the night's
+// food going off, unasked. Tame animals that eat meat come to the pail and eat from it.
+//
 // TEN CLEAN BILLS (Building_BarCertificate.GiltAt; in Inspection and BarMap.DrawCertificates; CertificateGilt.png).
 // At a bar's tenth clean bill a letter says so and the certificate by it changes: a gilt frame is drawn over the
 // wooden one, shining seal or not, and it stays. The inspector also treats such a bar as a known house and sends
@@ -8343,6 +8347,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] staff eat the stragglers: " + e, 81223928); }
             try { if (releaseAtClose) ReleaseFading(); }      // RELEASE AT CLOSING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] release at closing: " + e, 81223926); }
+            try { if (by != null && by.Spawned && !by.Dead) Building_SlopPail.Send(this, by, StaleInRing(), false); }      // THE SLOP PAIL: the night's food going off, tipped
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slop pail at closing up: " + e, 81241084); }
             if (songDay == GenDate.DaysPassed && ringDay == songDay) Messages.Message(Label + " is closed up after a night on song: " + ringCount + " ringed plates went out.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);      // RING OF THE HOUSE
             var dirt = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
@@ -11476,9 +11482,8 @@ namespace OpenSeas
 
         // ---- clear the ring
         // CLEAR THE RING: every stack going off in the ring is carried to a stockpile outside it.
-        void ClearRing()
+        List<Thing> StaleInRing()
         {
-            if (!Spawned) return;
             Map map = Map;
             var stale = new List<Thing>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, StockRadius, true))
@@ -11493,6 +11498,14 @@ namespace OpenSeas
                     if (rot != null && rot.Stage != RotStage.Fresh) stale.Add(t);
                 }
             }
+            return stale;
+        }
+
+        void ClearRing()
+        {
+            if (!Spawned) return;
+            Map map = Map;
+            var stale = StaleInRing();
             if (stale.Count == 0) { Messages.Message("Nothing in the ring of " + Label + " is going off.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
             Pawn who = null; float best = 0f;
             foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
@@ -11507,6 +11520,10 @@ namespace OpenSeas
             float ring = StockRadius * StockRadius + 0.01f;
             var used = new HashSet<IntVec3>();
             int sent = 0, left = 0;
+            // THE SLOP PAIL: what a pail by the bar has room for is tipped into it, not carried to a stockpile
+            int tipped = 0;
+            try { tipped = Building_SlopPail.Send(this, who, stale, true); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slop pail, clearing the ring: " + e, 81241083); }
             for (int i = 0; i < stale.Count; i++)
             {
                 Thing t = stale[i];
@@ -11533,8 +11550,14 @@ namespace OpenSeas
                 Job j = HaulAIUtility.HaulToCellStorageJob(who, t, to, false);
                 if (j == null) { left++; continue; }
                 j.playerForced = true;
-                who.jobs.TryTakeOrderedJob(j, JobTag.Misc, sent > 0);
+                who.jobs.TryTakeOrderedJob(j, JobTag.Misc, sent + tipped > 0);
                 sent++;
+            }
+            if (tipped > 0)
+            {
+                Messages.Message(who.LabelShort + " is tipping " + tipped + (tipped == 1 ? " stack" : " stacks") + " of food going off out of the ring of " + Label + " into the slop pail"
+                    + (sent > 0 ? ", and carrying " + sent + " more to a stockpile" : "") + (left > 0 ? ". " + left + " more could not be placed or reached, and are still there." : "."), new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);
+                return;
             }
             if (sent == 0) Messages.Message("No stockpile outside the ring of " + Label + " has a free cell that takes what is going off there (" + left + (left == 1 ? " stack" : " stacks") + "). It has to be dealt with by hand.", new LookTargets(this), MessageTypeDefOf.RejectInput, false);
             else Messages.Message(who.LabelShort + " is carrying " + sent + (sent == 1 ? " stack" : " stacks") + " of food going off out of the ring of " + Label + (left > 0 ? ". " + left + " more could not be placed or reached, and are still there." : "."), new LookTargets(who), MessageTypeDefOf.NeutralEvent, false);

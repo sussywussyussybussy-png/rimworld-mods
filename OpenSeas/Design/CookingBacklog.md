@@ -6109,6 +6109,10 @@ Backlog 91. A bar that is sold out while a cook is at work on its bills at a ben
 
 Backlog 17. A certificate now remembers the bar it was first hung by. A gilt one (ten clean bills at home), installed within six cells of a second bar, counts half its home's clean bills there for a season (fifteen days), with a message when it goes up. The bar's CleanBillsCounted (its own bills plus the borrowed half) is what the gilt frame and the inspector's week of warning go by, so a new bar can open with the old one's name. The certificate's text says how many it brings and for how long. Taken home it is only home's again. Fields homeBar, homeBills, carriedTo, carriedUntil (saved); set on installing (SpawnSetup). ErrorOnce 81241074-75. Not tested in game.
 
+### Cloud bar round (13 Dec), the slop pail
+
+Backlog 19. A new 1x1 building, the slop pail (`OS_SlopPail`, 15 steel, Furniture, beauty -3; art `SlopPail.png` and `SlopPailEmpty.png` by `AudioGen/cloud/SlopPailArt.py`), drawn full or empty. Within twelve cells of a sushi bar: Clear the ring tips the food going off in the ring into the pail (a new job, `OS_TipSlop`: fetch the stack, carry it to the pail, tip it in) before anything goes to a stockpile, as far as the pail's room goes (ten nutrition). Whoever closes up does the same with the night's food going off, queued after closing, unasked. Tame animals of the colony that eat meat, within twelve cells, hungry (food under 75%) and able to reach it (a pen's fence counts) walk to the pail and eat from it ("slurp"; a message the first time). The slop sours away by 0.5 a day. Code: `BarSlopPail.cs` (Building_SlopPail, JobDriver_TipSlop); `StaleInRing`, `ClearRing` and `ClosedUp` in `SushiBar.cs`; defs in `Cooking.xml`. ErrorOnce 81241081-84. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6142,7 +6146,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 16. ~~**Word from the inspector.**~~ Done 13 Dec (cloud). After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
 17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector. ~~**X**~~ Done 13 Dec (cloud).
 18. ~~**The spotless year.**~~ Done in round 1662. Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
-19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
+19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it. ~~**X**~~ Done 13 Dec (cloud).
 20. ~~**Ready for the visit.**~~ Done 13 Dec (cloud). When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
 21. ~~**Wet floor.**~~ Done in round 1500. For an hour after the mop has been round, a diner walking in may slip (a small stumble and a laugh from the bar, no injury): a short good memory for those who saw it and a short bad one for the one who slipped.
 22. **The apprentice's bucket.** With a mop and bucket by the bar, an apprentice with nothing to do mops by themselves and learns a little Social from the regulars who talk to them as they work.
