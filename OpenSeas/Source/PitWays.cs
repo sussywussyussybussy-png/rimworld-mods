@@ -487,6 +487,10 @@ namespace OpenSeas
             { "Fish_Pit_HarlequinShrimp", Shy },             // into the wings
             { "Fish_Pit_BalloonPuffer", Shy },               // it blows up round and spiny and nothing will bite it
             { "Fish_Pit_CandyCrab", Shy },                   // back under the glass among the tubs
+            { "Fish_Pit_StargazerSquid", Shy },              // the stratum's new life, XII: all its lights out at once
+            { "Fish_Pit_BroodSeahorse", Shy },               // tail round a cradle rail, holding on
+            { "Fish_Pit_RulerFish", Shy },                   // straight as a ruler down the corridor
+            { "Fish_Pit_FlyingGurnard", Shy },               // wings flashed blue, and away along the floor
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
