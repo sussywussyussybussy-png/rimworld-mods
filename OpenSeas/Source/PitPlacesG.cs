@@ -1180,6 +1180,39 @@ namespace OpenSeas
                 }
                 if (gotCs > 0) cdrifts.Add(at);
             }
+            // (round 349) the bloom's dead: moon jellies that stopped pulsing and sank, dropped by the slow current where
+            // it slackens at the edge of each pale arm, so they lie in long broken windrows that trace the spiral. Flat on
+            // the silt: the bloom stays open.
+            ThingDef mj = F("MoonJellies");
+            if (mj != null)
+            {
+                List<IntVec3> fallen = new List<IntVec3>(), edges = new List<IntVec3>();
+                int wantMj = Mathf.RoundToInt(p.Reach * 2.2f);
+                for (int z = 8; z < p.H - 8; z++)
+                    for (int x = 8; x < p.W - 8; x++)
+                    {
+                        IntVec3 c = new IntVec3(x, 0, z);
+                        if (c.GetTerrain(p.map) != p.main || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null) continue;
+                        if ((p.V(c) - p.MidV).magnitude < 14f) continue;
+                        for (int i = 0; i < 4; i++)
+                        {
+                            IntVec3 q = c + GenAdj.CardinalDirections[i] * 2;
+                            if (q.InBounds(p.map) && q.GetTerrain(p.map) != p.main) { edges.Add(c); break; }     // the arm's pale silt is two cells off
+                        }
+                    }
+                edges.Shuffle();
+                foreach (IntVec3 c in edges)
+                {
+                    if (fallen.Count >= wantMj) break;
+                    bool near = false;
+                    foreach (IntVec3 o in fallen) if (Mathf.Abs(o.x - c.x) < 4 && Mathf.Abs(o.z - c.z) < 4) { near = true; break; }
+                    if (near) continue;
+                    if (Chance(0.25f)) { fallen.Add(c); continue; }                       // a gap in the windrow
+                    if (c.GetEdifice(p.map) != null || !G_Room(p, mj, c, 0)) continue;
+                    Put(p, mj, c.x, c.z);
+                    fallen.Add(c);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the amber trench

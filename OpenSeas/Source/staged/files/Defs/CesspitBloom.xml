@@ -79,4 +79,16 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MoonJellies</defName>
+    <label>sunk moon jellies</label>
+    <description>Moon jellies that have stopped pulsing and sunk out of the bloom, lying flat on the silt where the slow current let them down: clear bells gone milky at the middle, the four pink rings showing through, the frilled margins settled flat. Some have gone slack and spread, and one or two have a bite out of them. There will be more by tomorrow; there are always more. Taken apart: the jelly, scooped up, and not much of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MoonJellies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
