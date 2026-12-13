@@ -67,4 +67,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 374: sucker rings shed along the arms (PitPlacesH.KrakenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedSuckerRings</defName>
+    <label>shed sucker rings</label>
+    <description>The horny rings that line the kraken's suckers, shed as the arms rub along the floor the way a snake rubs off its skin, and lying where they fell: pale horn, toothed all round the inside, some as wide as a dinner plate and some no bigger than a bracelet, a few cracked through, one with a rag of pink skin still on it. The silt shows through the middle of each. There are always new ones in the morning, and nobody has seen them fall. Taken apart: a ring sound enough to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedSuckerRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.03</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

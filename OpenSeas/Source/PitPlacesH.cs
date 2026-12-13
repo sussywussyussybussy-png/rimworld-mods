@@ -469,6 +469,7 @@ namespace OpenSeas
             for (int k = 0; k < 24; k++) { Vector3 at = PlaceSpot(p, 10, 12f); Pad(p, at, 1.2f, p.lo); H_Put(p, tent, at); }
             Unshut(p);
             p.Rim(4f);
+            A_ShorePockets(p, 40);      // (round 374) a curled arm can close round a little hollow nobody can walk to: filled
             // (round 186) what the kraken collects, laid out at the lip of a hole the way an octopus lays out its garden; and
             // the pots of someone who comes down to catch the ink the arms let go
             ThingDef hoard = F("KrakenHoard"), pots = F("InkPots");
@@ -488,6 +489,36 @@ namespace OpenSeas
                         if (G_Room(p, pots, c, 1) && G_Joined(p, c, 60)) { Put(p, pots, c.x, c.z); inks--; break; }
                     }
             }
+            // (round 374) the horny rings that line the suckers, shed as the arms rub along the floor and lying where they
+            // fell: on the silt beside the arms, never down a hole, flat, clear of anything standing
+            ThingDef shed = F("ShedSuckerRings");
+            for (int z = 8; shed != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == p.lo || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    bool ok = true;
+                    for (int i = 0; i < holes.Count && ok; i++) if ((holes[i] - v).magnitude < holeR[i] + 3f) ok = false;
+                    if (!ok) continue;
+                    bool arm = false;
+                    for (int dx = -5; dx <= 5 && !arm; dx++)
+                        for (int dz = -5; dz <= 5 && !arm; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(q) && p.Solid(q)) arm = true;
+                        }
+                    if (!Chance(arm ? 0.75f : 0.32f)) continue;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(q) && q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, shed, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, shed, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the pearl beds

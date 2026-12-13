@@ -455,6 +455,7 @@ namespace OpenSeas
             { "KrakenHoardLit", new[] { Y("Silver", 8, 20) } },                             // round 251: its night twin
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
             { "InkPotsLit",     new[] { Y("OS_SquidInk", 3, 6) } },                             // round 207: its night twin
+            { "ShedSuckerRings", new[] { Y("OS_PitSuckerRing", 0, 1) } },                       // round 374: the kraken's shed sucker rings
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "DiveStone",      new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },   // round 269: the pearl divers' stones
