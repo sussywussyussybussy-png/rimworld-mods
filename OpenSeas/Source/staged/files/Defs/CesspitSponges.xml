@@ -45,4 +45,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 361: brittle star beds outside the sponge cathedral (PitPlacesF.cs SpongesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrittleStarBed</defName>
+    <label>brittle star bed</label>
+    <description>A bed of brittle stars on the dark silt outside the cathedral, packed so close that their arms lie over one another: each a little round body no bigger than a coin and five long thin arms that snake and coil, some lying flat and some held up into the current to catch whatever drifts down out of the church. Pale grey, orange, rose, a few banded. Touch one and it lets an arm go and crawls off without it, and grows another. Taken apart: the clutches of eggs some of them are holding, and nothing else worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrittleStarBed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

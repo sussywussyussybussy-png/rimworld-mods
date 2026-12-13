@@ -148,6 +148,34 @@ namespace OpenSeas
                     if (c.InBounds(p.map) && G_Room(p, cairn, c, 1) && G_Joined(p, c, 60)) { Put(p, cairn, c.x, c.z); break; }
                 }
             }
+            // (round 361) the dark outside the cross was bare: beds of brittle stars on the silt, packed disc to disc with
+            // their arms up in the current for what drifts down out of the church, one or two beds to a patch; never in
+            // the cross, never crowding a sponge
+            ThingDef brittle = F("BrittleStarBed");
+            for (int z = 10; brittle != null && z < p.H - 10; z += 10)
+                for (int x = 10; x < p.W - 10; x += 10)
+                {
+                    if (!Chance(0.55f)) continue;
+                    IntVec3 at0 = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    int nb = Chance(0.35f) ? 2 : 1;
+                    for (int b = 0; b < nb; b++)
+                    {
+                        IntVec3 c = b == 0 ? at0 : at0 + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                        if (!p.In(c) || p.Middle(c) || p.Solid(c) || F_InCross(p, c, west + 3, east + 3, arm + 3)) continue;
+                        bool ok = true;
+                        for (int dx = -2; dx <= 2 && ok; dx++)
+                            for (int dz = -2; dz <= 2 && ok; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map)) { ok = false; continue; }
+                                Building ed = q.GetEdifice(p.map);
+                                if (ed != null && ed.def != brittle) ok = false;
+                                if (ed != null && ed.def == brittle && Mathf.Abs(dx) <= 1 && Mathf.Abs(dz) <= 1) ok = false;
+                            }
+                        if (!ok || !G_Room(p, brittle, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, brittle, c.x, c.z);
+                    }
+                }
         }
         static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
         {

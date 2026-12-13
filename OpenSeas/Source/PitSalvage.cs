@@ -439,6 +439,7 @@ namespace OpenSeas
             { "VotiveOffering", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },              // round 183: the sponge cathedral
             { "VotiveOfferingLit", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },   // round 206: its night twin
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },
+            { "BrittleStarBed", new[] { Y("OS_PitEggs", 0, 1) } },                               // round 361: brittle stars outside the sponge cathedral
             { "FallenSponge",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "HornRecorder",   new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } },   // round 184: the bone choir
             { "HornRecorderLit", new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } }, // round 255: its night twin
