@@ -164,4 +164,24 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <!-- Round 311: the Heartsease's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HeartseaseLit</defName>
+    <label>heartsease, a pilgrim's candle by it</label>
+    <description>A clump of heartsease at night with a candle stood on a flat stone beside it, left by one of the pilgrims who come down to the heart: they light one by the flowers on their way in, for a heavy heart, and leave it to burn down. The light makes the yellow faces glow and the purple ones go dark as velvet. Taken apart: the flowers and leaves, dried for a tisane, and the rest good only for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HeartseaseLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -217,4 +217,24 @@
     <passability>Standable</passability>
     <pathCost>12</pathCost>
   </ThingDef>
+  <!-- Round 311: the SteamMoss's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SteamMossLit</defName>
+    <label>steam moss, a miner's lantern by it</label>
+    <description>Steam moss at night with a sulphur miner's lantern set down on it, for the miners cross the flats after dark between the caps and the drying grounds and stop on the warm moss to rest their feet; the lantern turns the steam off it gold. Taken apart: a handful of moss fit to pack a wound, and the rest good only for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SteamMossLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>12</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

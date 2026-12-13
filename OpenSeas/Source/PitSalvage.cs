@@ -405,6 +405,7 @@ namespace OpenSeas
             { "SulphurCakes",   new[] { Y("Chemfuel", 2, 5), Y("WoodLog", 1, 2) } },               // round 274: the sulphur miners' drying boards
             { "MudPot",         new[] { Y("MedicineHerbal", 1, 2) } },                            // round 288: the flats' mud, for poultices
             { "SteamMoss",      new[] { Y("MedicineHerbal", 0, 1), Y("Hay", 1, 3) } },              // round 308: the warm ground's moss
+            { "SteamMossLit", new[] { Y("MedicineHerbal", 0, 1), Y("Hay", 1, 3) } },                 // round 311: its night twin
             { "SulphurCakesLit", new[] { Y("Chemfuel", 2, 5), Y("WoodLog", 1, 2) } },               // round 275: its night twin
             { "SulphurBarrowLit", new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 259: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
@@ -453,6 +454,7 @@ namespace OpenSeas
             { "MirrorShards",   new[] { Y("Silver", 2, 5), Y("OS_PitGlass", 2, 4) } },             // round 261: the cutters' spoiled cuts
             { "SilverBlister",  new[] { Y("Silver", 2, 6), Y("OS_PitGlass", 1, 2) } },             // round 281: the mirror's lifted silver
             { "Honesty",        new[] { Y("Hay", 2, 4), Y("Silver", 0, 1) } },                  // round 298: the mirror floor's honesty
+            { "HonestyLit", new[] { Y("Hay", 2, 4), Y("Silver", 0, 1) } },                       // round 311: its night twin
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
             { "KneelingMatLit", new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },   // round 204: its night twin
             { "LensGrinder",    new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 189: the prism caves
@@ -519,6 +521,7 @@ namespace OpenSeas
             { "SleepingRoll",   new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 278: where the pilgrims slept
             { "SleepingRollLit", new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 279: its night twin
             { "Heartsease",     new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },              // round 310: the wild pansy by the veins
+            { "HeartseaseLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },                // round 311: its night twin
             { "TinHeartsLit", new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } }, // round 263: its night twin
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
             { "LeechJarLit",     new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 237: its night twin

@@ -105,4 +105,24 @@
     <pathCost>12</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 311: the Honesty's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HonestyLit</defName>
+    <label>honesty, a lantern shining through it</label>
+    <description>A clump of honesty at night with a lantern stood on the glass sand behind it, and the light coming through the seed pods as through little windows of silver skin, so that the whole plant hangs lit like a chandelier of moons. Whoever set it there meant to see something in the pods, and went away. Taken apart: the stems and pods, good for fodder, and now and then a fleck of silver caught in the skins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HonestyLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>12</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
