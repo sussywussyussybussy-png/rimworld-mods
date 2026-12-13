@@ -1738,6 +1738,27 @@ namespace OpenSeas
             G_End(p, 4f);
             // the glass shards go into the slots after all this: give up any slot where a shard would close off the cell beside it
             for (int i = p.slots.Count - 1; i >= 0; i--) if (G_Pinch(p, p.slots[i])) p.slots.RemoveAt(i);
+            // (round 318) downwind of the cone, the glass hair the wind spins off the fire lake's spray: drifts of it across
+            // the black glass in a widening fan, thickest near the cone, clear of the hornitos, the racks and the groves
+            ThingDef hair = F("GlassHair");
+            Vector3 wind = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), wside = new Vector3(-wind.z, 0f, wind.x);
+            List<Vector3> hairs = new List<Vector3>();
+            int nhair = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nhair * 20 && hair != null && hairs.Count < nhair; t++)
+            {
+                float far = 14f + Mathf.Pow(Rand.Value, 1.4f) * p.Reach * 1.1f;
+                Vector3 gH = cone + wind * far + wside * Rand.Range(-1f, 1f) * (6f + far * 0.45f);
+                IntVec3 cq = gH.ToIntVec3();
+                if (!p.In(cq) || p.Middle(cq) || cq.GetTerrain(p.map) != glass) continue;
+                bool ok = true;
+                foreach (Vector3 q in hairs) if ((q - gH).magnitude < 7f) ok = false;
+                foreach (Vector3 q in horns) if ((q - gH).magnitude < 3f) ok = false;
+                foreach (Vector3 q in racks) if ((q - gH).magnitude < 3f) ok = false;
+                foreach (Vector3 q in groves) if ((q - gH).magnitude < 5f) ok = false;
+                if (!ok || !G_Room(p, hair, cq, 1) || !G_Joined(p, cq, 60)) continue;
+                Put(p, hair, cq.x, cq.z);
+                hairs.Add(gH);
+            }
         }
 
         // ---------------------------------------------------------------- the tar pits

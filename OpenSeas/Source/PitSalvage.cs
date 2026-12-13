@@ -376,6 +376,7 @@ namespace OpenSeas
             { "VolcanicBomb",   new[] { Y("BlocksSlate", 6, 10), Y("OS_PitGlass", 1, 3) } },    // round 177: the lava gardens
             { "CrackPot",       new[] { Y("Steel", 3, 5), Y("EggChickenUnfertilized", 4, 8) } },
             { "Hornito",        new[] { Y("BlocksSlate", 3, 6) } },                              // round 233: the lava gardens
+            { "GlassHair",      new[] { Y("OS_PitGlass", 1, 3) } },                                // round 318: the fire lake's spun glass
             { "SmokeRack",      new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                // round 268: the lava cooks' smoking racks
             { "SmokeRackLit", new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                   // round 271: its night twin
             { "LavaTree",       new[] { Y("BlocksSlate", 2, 4), Y("WoodLog", 0, 2) } },              // round 294: the lava gardens' tree moulds

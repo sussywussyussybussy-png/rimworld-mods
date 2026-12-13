@@ -115,4 +115,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassHair</defName>
+    <label>glass hair</label>
+    <description>A drift of fine gold threads caught in the lee of a stone, soft as a lock of hair to look at and sharp as nettles to handle. When the fire lake spits, the wind catches the spray and draws each drop out into a thread of glass as fine as a hair before it can fall, and carries it off, and combs it into drifts downwind; some threads end in a little black tear where the drop was. The old people call it the fire-woman's hair and will not sleep downwind of it. Taken apart: the glass, gathered up in gloves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassHair</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+  </ThingDef>
 </Defs>
