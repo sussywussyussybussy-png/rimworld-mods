@@ -336,6 +336,7 @@ namespace OpenSeas
             { "StrewnBones",    new[] { Y("Chemfuel", 2, 4) } },                               // round 238: the whale fall's strewn bones
             { "BoneOilSeep",    new[] { Y("Chemfuel", 3, 6) } },                                // round 272: the whale fall's oil seeps
             { "Baleen",         new[] { Y("Silver", 2, 4) } },                                    // round 312: whalebone, carried off the jaw
+            { "BacterialMat",   new[] { Y("Chemfuel", 1, 2) } },                                  // round 366: the whale fall's bacterial mats
             { "BaleenLit", new[] { Y("Silver", 2, 4) } },                                          // round 315: its night twin
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
             { "IceFishingHole", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },              // round 210: the ice fisher's hole

@@ -118,4 +118,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 366: bacterial mats on the soured silt round the whale fall (PitPlacesG.cs WhaleFallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BacterialMat</defName>
+    <label>bacterial mat</label>
+    <description>A ragged patch of bacterial mat on silt the rot has turned black: a fuzz of fine white threads, yellow-white and thick in the middle and orange at the edges, living on the sour gas that comes up through the silt from the whale. Tread in it and it smells of bad eggs, and the black comes up round the foot. The clams and the worms that crowd round the bones live off it, and the hagfish live off them. Taken apart: a scraping of the black silt under it, which smoulders when it dries.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BacterialMat</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

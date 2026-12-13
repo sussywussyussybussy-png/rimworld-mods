@@ -790,6 +790,36 @@ namespace OpenSeas
                 }
                 if (gotB > 0) drops.Add(g);
             }
+            // (round 366) the silt round the skeleton was bare: where the rot has soured it black, the bacterial mats that
+            // live on what comes up through it, white and yellow with an orange rim; thick in the halo round the bones,
+            // thinning further out; never among the ribs, clear of the seeps, the bones and the baleen
+            ThingDef mat = F("BacterialMat");
+            List<Vector3> mats = new List<Vector3>();
+            for (int z = 8; mat != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                    Vector3 v = p.V(c);
+                    float nearR = 1e9f;
+                    foreach (Thing r in ribs) { float m = (p.V(r.Position) - v).magnitude; if (m < nearR) nearR = m; }
+                    if (ribs.Count > 0 && nearR < 5f) continue;
+                    if (!Chance(ribs.Count == 0 ? 0.4f : nearR < 30f ? 0.8f : nearR < 60f ? 0.5f : 0.3f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in mats) if ((o - v).magnitude < 6f) { ok = false; break; }
+                    foreach (Vector3 o in seeps) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in bonesAt) if ((o - v).magnitude < 3f) ok = false;
+                    foreach (Vector3 o in drops) if ((o - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, mat, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, mat, c.x, c.z);
+                    mats.Add(v);
+                }
         }
 
         // ---------------------------------------------------------------- the brinicle field
