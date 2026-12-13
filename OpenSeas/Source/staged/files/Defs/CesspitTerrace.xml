@@ -378,4 +378,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 287: the RagCart's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RagCartLit</defName>
+    <label>rag-and-bone cart, a lantern on its shaft</label>
+    <description>The rag-and-bone man's handcart at night with a lantern hung on the near shaft, lit and left there as if he were only round the corner at a back door and would be back for it; the rags glow every colour in it. Taken apart: the rags.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RagCartLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

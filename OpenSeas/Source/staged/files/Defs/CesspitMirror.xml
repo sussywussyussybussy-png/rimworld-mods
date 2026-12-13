@@ -73,4 +73,22 @@
     <passability>Standable</passability>
     <pathCost>12</pathCost>
   </ThingDef>
+  <!-- Round 287: the MirrorSlabs's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MirrorSlabsLit</defName>
+    <label>cut mirror slabs, a lamp by them</label>
+    <description>The cutters' stacked slabs at night with an oil lamp set down by them, for the cutters work on after dark when the floor shows only the lamp and their own faces; in every slab there is another lamp, and on the far side of the seam another stack with another lamp, burning the same. Taken apart: silver, and the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MirrorSlabsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

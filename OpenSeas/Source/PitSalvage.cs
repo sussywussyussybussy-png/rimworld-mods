@@ -103,6 +103,7 @@ namespace OpenSeas
             // round 112: the terraces' back yards
             { "AshBin",         new[] { Y("Steel", 2, 4) } },
             { "RagCart",        new[] { Y("Cloth", 4, 10), Y("WoodLog", 2, 4) } },          // round 124: the rag-and-bone man's cart
+            { "RagCartLit", new[] { Y("Cloth", 4, 10), Y("WoodLog", 2, 4) } },               // round 287: its night twin
             { "Dartboard",      new[] { Y("WoodLog", 1, 3) } },                              // round 131: the pub's darts cabinet
             { "MarketStall",    new[] { Y("RawPotatoes", 2, 6), Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },   // round 132: the greengrocer's stall
             { "MarketStallLit",    new[] { Y("RawPotatoes", 2, 6), Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },   // round 145: its night twin
@@ -430,6 +431,7 @@ namespace OpenSeas
             { "SeedTraysLit",    new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },   // round 245: its night twin
             { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
+            { "MirrorSlabsLit", new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },      // round 287: its night twin
             { "MirrorShards",   new[] { Y("Silver", 2, 5), Y("OS_PitGlass", 2, 4) } },             // round 261: the cutters' spoiled cuts
             { "SilverBlister",  new[] { Y("Silver", 2, 6), Y("OS_PitGlass", 1, 2) } },             // round 281: the mirror's lifted silver
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
@@ -492,6 +494,7 @@ namespace OpenSeas
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
             { "LeechJarLit",     new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 237: its night twin
             { "HungAnchor",     new[] { Y("Steel", 25, 40) } },                                // round 198: the upside-down sea
+            { "HungAnchorLit", new[] { Y("Steel", 25, 40) } },                                  // round 287: its night twin
             { "TrailingNet",    new[] { Y("Cloth", 8, 14), Y("WoodLog", 2, 3) } },
             { "TrailingNetLit",  new[] { Y("Cloth", 8, 14), Y("WoodLog", 2, 3) } },   // round 237: its night twin
             { "SaltCart",       new[] { Y("OS_SeaSalt", 20, 35), Y("WoodLog", 6, 10), Y("Steel", 2, 4) } },   // round 199: the salt cathedral

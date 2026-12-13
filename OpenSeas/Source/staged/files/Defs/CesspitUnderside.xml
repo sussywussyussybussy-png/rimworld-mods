@@ -101,4 +101,22 @@
     <passability>Standable</passability>
     <pathCost>12</pathCost>
   </ThingDef>
+  <!-- Round 287: the HungAnchor's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HungAnchorLit</defName>
+    <label>hanging anchor, its riding light let down</label>
+    <description>The ship's anchor hanging down through the bright surface at night, and the ship's riding light let down its chain on a line so that it hangs just above the water, as a ship at anchor shows a light; it shines down into the upside-down sea and nobody is there to see it but you. Taken apart: the anchor, and as much chain as will come.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HungAnchorLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
