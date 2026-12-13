@@ -1222,6 +1222,33 @@ namespace OpenSeas
                 }
                 if (gotMo > 0) beds.Add(at);
             }
+            // (round 376) the acorn worms' spiral trails out on the lower shelves: cords of the floor passed through a worm
+            // and laid out behind it, coiled tight where it fed in one place and wandering where it moved on; flat, and
+            // never on a step or its fall of stones, nor in among the coral, the lilies or the squids' beds
+            ThingDef trail = F("SpiralTrails");
+            for (int z = 8; trail != null && z < p.H - 8; z += 9)
+                for (int x = 8; x < p.W - 8; x += 9)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == abyss || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    float u = G_Dot(v - p.MidV, down);
+                    if ((v - p.MidV).magnitude < 14f || u < steps[0] + 6f || u > 86f) continue;
+                    if (!Chance(u > steps[1] ? 0.8f : 0.55f)) continue;
+                    bool ok = true;
+                    for (int i = 0; i < steps.Length; i++) if (Mathf.Abs(u - steps[i]) < 6f) ok = false;
+                    foreach (Vector3 o in stands) if ((o - v).magnitude < 6f) ok = false;
+                    foreach (Vector3 o in meadows) if ((o - v).magnitude < 8f) ok = false;
+                    foreach (Vector3 o in beds) if ((o - v).magnitude < 7f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, trail, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, trail, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom

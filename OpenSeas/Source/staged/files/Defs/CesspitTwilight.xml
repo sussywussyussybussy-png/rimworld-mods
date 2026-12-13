@@ -106,4 +106,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 376: the acorn worms' spiral trails on the lower shelves (PitPlacesG.TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiralTrails</defName>
+    <label>spiral trails</label>
+    <description>What the acorn worms leave behind them on the dark floor. A worm swallows the silt as it goes, takes what little there is to eat out of it and lays the rest out behind in a soft pale cord; where it stayed to feed the cord is coiled into a tight spiral, and where it gave up and moved on it wanders off across the floor. The worm itself is seldom far from the end of its line, pink and orange, its head like an acorn pushed into the silt. A trail keeps for months down here where nothing stirs the floor. Taken apart: the salt dried out of the cord.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiralTrails</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
