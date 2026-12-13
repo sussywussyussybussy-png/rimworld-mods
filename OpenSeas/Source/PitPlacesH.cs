@@ -1356,6 +1356,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, cones, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, cones, c.x, c.z);
                 }
+            // (round 426) the open black and the thrown dust were still bare: on the black, beads of meteoric iron rained out of
+            // the fireballs; on the pale dust of the rays and blankets, splinters of shocked rock thrown out of the craters.
+            // Never in a crater, nor by the hole, nor beside anything standing
+            ThingDef beadD = F("IronSpherules"), shardD = F("ShockedShards");
+            for (int sx = 7; beadD != null && shardD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < craters.Count && ok; i++) if ((craters[i] - v).magnitude < craterR[i] + 2f) ok = false;
+                    if (!ok) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.hi) { if (!Chance(0.42f)) continue; what = shardD; }
+                    else if (tf == p.main) { if (!Chance(0.38f)) continue; what = beadD; }
+                    else continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the unbottom

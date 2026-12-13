@@ -173,4 +173,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 426: the open black and the thrown dust were bare (PitPlacesH.cs, the end of StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronSpherules</defName>
+    <label>iron spherules</label>
+    <description>Beads of iron no bigger than peppercorns, strewn over the black grit where they rained out of a fireball as it came down: molten drops of the star that cooled round on the way. Most have rusted, and bled a little rust into the grit round them; a few have flaked and shine like new shot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronSpherules</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShockedShards</defName>
+    <label>shocked shards</label>
+    <description>Splinters of rock flung out of a crater onto the pale dust, angular and grey-blue, and striped across with fine white lines in sets, close as the lines on a page: the mark a shock wave leaves in stone, and nothing else on earth leaves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShockedShards</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
