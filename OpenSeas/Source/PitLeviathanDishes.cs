@@ -653,6 +653,7 @@ namespace OpenSeas
             if (b == null) return 0f;
             List<PitLeviathan> on = InSlainOrder(OnBoard(b));
             bool planed = bar.InReach(PlaneDef) != null;
+            float extra = 0f;
             // with the plane a block goes twice as far: every other plate leaves the block where it was
             bool spare = false;
             if (planed)
@@ -677,9 +678,30 @@ namespace OpenSeas
                         diner.needs.mood.thoughts.memories.TryGainMemory(curl);
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the curl of the bushi: " + e, 81241180); }
+                try { extra += Hand(bar, ref why); }                                  // THE PLANE PASSED DOWN (PitBushiPlane.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the plane passed down: " + e, 81241191); }
             }
             else why += ", with leviathan bushi shaved over it, " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " smoked hard as wood, the flakes curling in the heat of the rice, which made it taste of the deep";
-            return BushiStars + OfTheYear(on, ref why);
+            return BushiStars + extra + OfTheYear(on, ref why);
+        }
+
+        // the plane counts the plate to the host's hand; in the hand it is worn to it shaves better, in another's the
+        // review says whose it was
+        static float Hand(Building_SushiBar bar, ref string why)
+        {
+            Thing pl = bar.InReach(PlaneDef);
+            CompBushiPlane c = pl != null ? pl.TryGetComp<CompBushiPlane>() : null;
+            Pawn cook = bar.host;
+            if (c == null || cook == null) return 0f;
+            c.Drew(cook);
+            if (!c.Worn) return 0f;
+            if (c.IsOwner(cook))
+            {
+                why += ", " + cook.LabelShort + " drawing it, the plane worn to their hand by " + c.total + " plates so that it went over the block like a breath";
+                return CompBushiPlane.HandStars;
+            }
+            why += ", though the plane was " + c.OwnerName + "'s, worn to " + c.OwnerName + "'s hand and not to " + cook.LabelShort + "'s, and it showed a little in the flakes";
+            return 0f;
         }
 
         // THE BUSHI PLANE (13 Dec, backlog 324). A plane made at the smithy (OS_PitMake_BushiPlane: steel, oak and a tenth

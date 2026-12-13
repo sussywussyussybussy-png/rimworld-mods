@@ -6325,6 +6325,11 @@ Now: at a ceremony in the jade set made by a host with a steady hand, an apprent
 Was: the stick cards of a leviathan moriawase went out with the plate.
 Now: every moriawase a bar serves is counted (Building_SushiBar.boardsServed, saved as osBoardsServed, in PitLeviathanDishes.PlatterReview). At 25 boards the stick cards fill a jar (OS_PitBoardJar), which is put down by the bar with a message. Kept in the stock ring, the jar is something a curious guest asks to see: one diner in five, not at a feast, is shown it, a quarter star more, and the review counts the cards (PitLeviathanDishes.Jar). The festival stall half of the idea is not done. Texture Cooking/BoardJar.png (art_boardjar.py). ErrorOnce 81241187, 81241188. Backlog 322 struck (in part); idea 330 added.
 
+### Cloud bar round (13 Dec), the plane passed down
+
+Was: a bushi plane was the same in any hand, however long it had been drawn and by whom.
+Now: the plane keeps count (CompBushiPlane, PitBushiPlane.cs, saved on the plane as osPlaneTotal, osPlaneHands, osPlaneNames, osPlaneTold) of every plate shaved with it and of whose hand drew it: the bar's host when the plate went out. At 100 plates it is worn to the hand of whoever drew it most, with a message, and again if that changes. In that cook's hand it shaves a quarter star better (PitLeviathanDishes.Hand, from Shave); in anyone else's the review says whose plane it was. The inspect pane shows the count, then whose hand it is worn to. ErrorOnce 81241191. Backlog 327 struck; idea 331 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6720,10 +6725,11 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 324. ~~**The bushi plane.**~~ Done 13 Dec (cloud).
 325. ~~**The steady hand's cup.**~~ Done 13 Dec (cloud).
 326. ~~**The fin re-steeped.**~~ Done 13 Dec (cloud).
-327. **The plane passed down.** A bushi plane that has shaved a hundred plates is worn to the hand of whoever drew it most: they shave a quarter star better with it, and if the plane passes to another cook the review says whose plane it was.
+327. ~~**The plane passed down.**~~ Done 13 Dec (cloud). A bushi plane that has shaved a hundred plates is worn to the hand of whoever drew it most: they shave a quarter star better with it, and if the plane passes to another cook the review says whose plane it was.
 328. **The fin saved for a friend.** A regular given hirezake on a night their friend is not at the bar may ask for the fin to be kept back dry: the next evening the friend comes, it goes into their cup, half a star more for them and a small memory for both.
 329. **The cup handed on.** When an apprentice shown the pour by a steady host reaches a steady hand of their own, the host gives them a cup from the jade set to keep: it hangs by the set with their name, and the first ceremony they make alone is worth half a star more.
 330. **The jar at the festival.** The jar of stick cards can be carried to a festival and set out on the stall: guests at the stall read the cards, and the bar's name rises a little more than it would for the festival alone.
+331. **The plane left to the apprentice.** When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
