@@ -126,4 +126,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 463: the Portholes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PortholesLit</defName>
+    <label>fallen portholes, lit</label>
+    <description>Fallen portholes at night: something living in the old glass, in the scratches and the film on it, lights up after dark, so each porthole lies on the silt like a sea-green window looking into a lit cabin that is not there, and the brass rims catch it. Taken apart: the brass, and the glass goes dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PortholesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,245,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

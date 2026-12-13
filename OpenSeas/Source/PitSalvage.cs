@@ -966,9 +966,11 @@ namespace OpenSeas
             { "SaltVotives",   new[] { Y("Silver", 1, 4) } },
             { "SaltVotivesLit", new[] { Y("Silver", 1, 4) } }, // round 459: its night twin
             { "BrinicleWebs",  new[] { Y("OS_SeaSalt", 2, 5) } },           // round 462: the ice grotto's floor
+            { "BrinicleWebsLit", new[] { Y("OS_SeaSalt", 2, 5) } },          // round 463: its night twin
             { "FrozenFish",    new[] { Y("Fish_Pit_PolarCod", 1, 1) } },
             { "WeedTangles",   new[] { Y("Cloth", 2, 5) } },               // round 461: the graveyard's silt
             { "Portholes",     new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },
+            { "PortholesLit", new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },  // round 463: its night twin
             { "Ballast",       new[] { Y("BlocksGranite", 4, 9) } },
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin

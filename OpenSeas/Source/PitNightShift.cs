@@ -374,6 +374,9 @@ namespace OpenSeas
             new Shift("SaltVotives", "SaltVotivesLit", 0.5f, false, null, null),                // round 459: the pilgrims' candle ends are lit after dark
             new Shift("LensShards", "LensShardsLit", 0.5f, false, null, null),                  // round 459: the floor's stars are brighter, and every shard of lens catches one
             new Shift("WindowLight", "WindowLightLit", 0.6f, false, null, null),                // round 459: the light under the floor burns stronger after dark, rose red
+            new Shift("BrinicleWebs", "BrinicleWebsLit", 0.5f, false, null, null),              // round 463: the brine channels in the ice light up pale blue from inside
+            new Shift("Portholes", "PortholesLit", 0.5f, false, null, null),                    // round 463: something living in the old glass lights it sea-green
+            new Shift("StreamGlass", "StreamGlassLit", 0.5f, false, null, null),                // round 463: every pebble of stream glass lit from within in its own colour
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

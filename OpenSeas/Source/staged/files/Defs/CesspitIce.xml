@@ -85,4 +85,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 463: the BrinicleWebs's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrinicleWebsLit</defName>
+    <label>brinicle web, lit</label>
+    <description>A brinicle web at night: after dark the little things that live in the brine channels inside the ice light up, and the whole web of frozen fingers glows pale blue from within, branch by branch, with the caught starfish dark in the middle of it. Taken apart: the salt in the ice, and the lights go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrinicleWebsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,215,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
