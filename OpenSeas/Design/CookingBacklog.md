@@ -6295,6 +6295,11 @@ Builds clean. Not tested in game.
 Was: leviathan bushi shaved over a plate was the same whichever year its leviathan fell.
 Now: bushi shaved while any leviathan on its board was slain within the year is the year's bushi, chalked up on the menu stand, a quarter star more (PitLeviathanDishes.OfTheYear, inside Shave). A leviathan slain in more than one year (first slaying over a year before its last) gets the diner's verdict on which year's was better, seeded on the slaying so it holds steady. Backlog 323 struck; idea 324 added.
 
+### Cloud bar round (13 Dec), the steady hand
+
+Was: a host could chip the jade set at any ceremony for ever, however many they had made cleanly.
+Now: every ceremony in the jade set counts toward the host's run (SushiBar.cs SteadyCount, in ChipCup), and a chipped cup starts it again. At fifty running the host has a steady hand for good: ChipCup never chips for them again, a message says so, and the inspect pane names the steady hands on the map. Runs and steady hands saved per bar (osSteadyIds, osSteadyRuns, osSteadyHands). Backlog 304 struck; idea 325 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6667,7 +6672,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 301. **The finale.** Two crates of fireworks in stock on a festival night of four and a half stars make a finale: twenty bursts in place of ten, the last all at once, and the bar's name rises by six in place of four.
 302. **A crate gone up.** A crate of fireworks caught by fire goes off where it lies: bursts and a scare for anyone within three cells, and the bar's next festival is talked of as "the one where the crate went up".
 303. **Mended with gold.** A chipped jade set can be mended at the crafting spot with a little gold (a short job, Artistic 8): it gets its quality back, and a legendary set mended so is worth half a star more at the ceremony than before, the gold seam in the review.
-304. **The steady hand.** A host who has made fifty ceremonies without chipping a cup has a steady hand for good: no more chips, and a line in the inspect pane says so.
+304. ~~**The steady hand.**~~ Done 13 Dec (cloud).
 305. **The cup on its hook.** The honoured regulars' own cups hang on a little rack drawn beside the jade set, one hook each; a regular who lapses has their cup turned down on its hook until they come back.
 306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.
 307. **The apprentice pours.** An apprentice who has had tea before opening ten days running may pour the ceremony themselves on a night the host is away: the same as the host's, less a quarter star, and a good deal of Social for them.
@@ -6688,6 +6693,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
 323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).
 324. **The bushi plane.** A proper plane for the bushi, made at the smithy from steel and a scrap of leviathan bone, shaves it thin as paper: a block lasts twice as many plates, and a diner who watches it shaved takes a small memory of the curl of it.
+325. **The steady hand's cup.** A host with a steady hand may take an apprentice's shaking cup out of their hands at the ceremony and finish the pour: the apprentice's next ceremony counts double toward their own run, and they remember being shown.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

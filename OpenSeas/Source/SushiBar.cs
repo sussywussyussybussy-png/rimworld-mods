@@ -1134,6 +1134,11 @@
 // quality (the fame scroll keeps it), and the host takes it hard (OS_Bar_ChippedNamedSet, -8, five days). Counted
 // in the inspect pane.
 //
+// THE STEADY HAND (backlog 304, cloud bar round, 13 Dec; SteadyCount, Steady, in ChipCup; steadyIds, steadyRuns and
+// steadyHands saved). Every ceremony made in the jade set counts toward the host's run, and a chipped cup starts it
+// again. A host who reaches SteadyAt (50) running has a steady hand for good: ChipCup never chips for them again, a
+// message says so, and the inspect pane names the steady hands on the map.
+//
 // THEIR OWN CUP (backlog 41, cloud bar round, 13 Dec; in Finished, ownCups saved). A regular who has been given the
 // ceremony (Regulars.TeaHonoured) has a cup of their own in the jade set from then on. On each later visit, if there
 // is tea in reach and a jade set to pour into, and they have not their own bottle, the host pours them tea unasked
@@ -6299,6 +6304,15 @@ namespace OpenSeas
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
+            Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
+            Scribe_Collections.Look(ref steadyRuns, "osSteadyRuns", LookMode.Value);
+            Scribe_Collections.Look(ref steadyHands, "osSteadyHands", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (steadyIds == null) steadyIds = new List<int>();
+                if (steadyRuns == null || steadyRuns.Count != steadyIds.Count) steadyRuns = new List<int>(new int[steadyIds.Count]);
+                if (steadyHands == null) steadyHands = new List<int>();
+            }
             Scribe_Values.Look(ref ownCups, "ownCups", 0);
             Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
             Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
@@ -11484,16 +11498,40 @@ namespace OpenSeas
         public int cupsChipped;
         public int ownCups;                          // THEIR OWN CUP (backlog 41): tea poured unasked into a regular's own cup
         public const float OwnCupStars = 0.5f;
+        // THE STEADY HAND (backlog 304): a host who has made SteadyAt ceremonies in the jade set running without chipping a
+        // cup has a steady hand for good, and never chips one again; kept per host in steadyIds/steadyRuns and steadyHands
+        public const int SteadyAt = 50;
+        public List<int> steadyIds = new List<int>(), steadyRuns = new List<int>(), steadyHands = new List<int>();
+
+        bool Steady(Pawn p) { return p != null && steadyHands != null && steadyHands.Contains(p.thingIDNumber); }
+
+        void SteadyCount(Pawn p, bool chipped)
+        {
+            if (p == null || Steady(p)) return;
+            if (steadyIds == null) steadyIds = new List<int>();
+            if (steadyRuns == null || steadyRuns.Count != steadyIds.Count) steadyRuns = new List<int>(new int[steadyIds.Count]);
+            int i = steadyIds.IndexOf(p.thingIDNumber);
+            if (i < 0) { steadyIds.Add(p.thingIDNumber); steadyRuns.Add(0); i = steadyIds.Count - 1; }
+            steadyRuns[i] = chipped ? 0 : steadyRuns[i] + 1;
+            if (steadyRuns[i] < SteadyAt) return;
+            if (steadyHands == null) steadyHands = new List<int>();
+            steadyHands.Add(p.thingIDNumber);
+            steadyIds.RemoveAt(i); steadyRuns.RemoveAt(i);
+            Messages.Message(p.LabelShort + " has made " + SteadyAt + " tea ceremonies running in the jade set at " + LabelCap + " without chipping a cup, and has a steady hand for it now, for good. The regulars have noticed how still the cup is when it is set down.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void ChipCup()
         {
             if (host == null || host.skills == null || host.Dead) return;
+            if (Steady(host)) return;                                                     // THE STEADY HAND: never again
             Thing set = InReach(TeaSetName);
             CompQuality cq = set == null ? null : set.TryGetComp<CompQuality>();
-            if (cq == null || cq.Quality <= QualityCategory.Awful) return;
+            if (cq == null) return;
             int art = host.skills.GetSkill(SkillDefOf.Artistic).Level;
             bool foul = host.needs != null && host.needs.mood != null && host.needs.mood.CurLevel < FoulMood;
             float chance = (art < ChipArt ? ChipChance * (ChipArt - art) / 3f : 0f) + (foul ? ChipFoul : 0f);
-            if (chance <= 0f || !Rand.Chance(chance)) return;
+            if (cq.Quality <= QualityCategory.Awful || chance <= 0f || !Rand.Chance(chance)) { SteadyCount(host, false); return; }
+            SteadyCount(host, true);
             QualityCategory was = cq.Quality;
             string title = was >= QualityCategory.Legendary ? SetTitle(set) : null;
             cq.SetQuality(was - 1, ArtGenerationContext.Colony);
@@ -16743,6 +16781,12 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null && cupsChipped > 0) sb.AppendLine("Cups chipped in the jade set here: " + cupsChipped + " (a host under Artistic " + ChipArt + ", or in a foul mood, may chip one).");      // A CHIPPED CUP
+            if (Spawned && teaCeremony && steadyHands != null && steadyHands.Count > 0)      // THE STEADY HAND
+            {
+                var names = new List<string>();
+                foreach (Pawn sp in Map.mapPawns.FreeColonistsSpawned) if (steadyHands.Contains(sp.thingIDNumber)) names.Add(sp.LabelShort);
+                if (names.Count > 0) sb.AppendLine("A steady hand with the jade set (never chips a cup): " + string.Join(", ", names.ToArray()) + ".");
+            }
             if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
