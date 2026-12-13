@@ -511,6 +511,7 @@ namespace OpenSeas
             { "FrostFlorets",   new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 328: the brinicle field's frost flowers
             { "TrailCanes",     new[] { Y("WoodLog", 1, 1), Y("Cloth", 0, 1) } },                 // round 350: the brinicle flat's route canes
             { "SaltCairn",      new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },          // round 350: the brinicle flat's salt cairns
+            { "SaltCairnLit", new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },             // round 351: its night twin
             { "FrostFloretsLit", new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 331: its night twin
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
@@ -541,6 +542,7 @@ namespace OpenSeas
             { "DriveInCar",     new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },   // round 346: a car parked at the drive-in
             { "DriveInCarLit", new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },     // round 347: its night twin
             { "SpeakerPost",    new[] { Y("Steel", 2, 4) } },                                    // round 346: the drive-in's speaker posts
+            { "SpeakerPostLit", new[] { Y("Steel", 2, 4) } },                                     // round 351: its night twin
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin
@@ -690,6 +692,7 @@ namespace OpenSeas
             { "BoxHedge",      new[] { Y("WoodLog", 1, 3) } },
             { "LawnBowls",     new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },
             { "PicnicRug",     new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },
+            { "PicnicRugLit", new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },  // round 351: its night twin
             // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders
             { "SunkDinghyLit", new[] { Y("WoodLog", 6, 12), Y("Steel", 1, 2), Y("Chemfuel", 0, 2) } },
             { "HullRibs",      new[] { Y("WoodLog", 10, 20), Y("Steel", 1, 4) } },

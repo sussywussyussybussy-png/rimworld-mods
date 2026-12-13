@@ -118,4 +118,24 @@
     <passability>PassThroughOnly</passability>
     <pathCost>40</pathCost>
   </ThingDef>
+  <!-- Round 351: the SaltCairn's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltCairnLit</defName>
+    <label>salt cairn, a storm lantern on its cane</label>
+    <description>A cairn of salt blocks with a storm lantern hung on its cane, or stood at its foot where the cane is down, lit to bring the road in at night: from the last cairn you can see the next one's light out on the flat, and walk to it, and so on home. Somebody keeps them filled. Taken apart: the salt, which is good salt, and the cane.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltCairnLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

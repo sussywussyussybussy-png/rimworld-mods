@@ -528,4 +528,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 351: the PicnicRug's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PicnicRugLit</defName>
+    <label>picnic rug, a lantern on it</label>
+    <description>A picnic kept on after dark, a lantern stood on the rug among the plates so nobody need go home yet: the tartan and the hamper and the cups in its little round of light, and the band heard faintly through the trees. Whoever lit it did not come back to put it out, and it burns on. Taken apart: the wool, the wicker, and the crockery, of no use to anybody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PicnicRugLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

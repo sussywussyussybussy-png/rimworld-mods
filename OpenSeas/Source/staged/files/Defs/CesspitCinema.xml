@@ -140,4 +140,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 351: the SpeakerPost's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpeakerPostLit</defName>
+    <label>speaker post, its lamp lit</label>
+    <description>A speaker post between two bays at the drive-in with the little lamp on its top lit, as they were all lit at night so the cars could find their bays in the dark: a row of small lamps down every lane, and the speakers hanging on their posts crackling with a film nobody is watching. Taken apart: the steel of the post and the speakers' little magnets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpeakerPostLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
