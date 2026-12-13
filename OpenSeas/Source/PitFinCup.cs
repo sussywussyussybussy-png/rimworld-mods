@@ -3,9 +3,15 @@
 // thing: the host lacquers a sake cup black for them, with a lid, and keeps it on the shelf behind the bar (finCupIds,
 // saved osFinCupIds). From then on whenever they are poured hirezake at that bar, it is poured into their own cup,
 // CupStars more, and the cup is lent to nobody else. Both halves are remembered per bar (finGot, finGave); the cup is
-// set aside the evening the second half happens. ErrorOnce 81241210. Not tested in the game. C# 5.
+// set aside the evening the second half happens. ErrorOnce 81241210.
+// TWO CUPS, ONE FIN (13 Dec, backlog 339). A diver poured into their own cup while another who has a cup of their own at
+// that bar is at the counter (within StrangerReach, not hostile) may, one time in two and once a day at a bar, ask for
+// the fin to be lifted out of their cup after it has burned and dropped into the other's for a second pour: ShareStars
+// more, and the two think better of each other (OS_PitThought_TwoCupsOneFin, social +10, 30 days). Not tested in the
+// game. C# 5.
 using System;
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace OpenSeas
@@ -32,7 +38,9 @@ namespace OpenSeas
 
     public static class PitFinCup
     {
-        public const float CupStars = 0.25f;
+        public const float CupStars = 0.25f, ShareStars = 0.25f, ShareChance = 0.5f;
+        public const string ShareThought = "OS_PitThought_TwoCupsOneFin";
+        static readonly Dictionary<int, int> sharedOn = new Dictionary<int, int>();      // bar id -> the day a fin was last shared there
 
         // one half of the thing done by this diner at this bar: and if that makes both, their cup is set aside tonight
         public static void Mark(Building_SushiBar bar, Pawn diner, bool gave, ref string why)
@@ -58,10 +66,37 @@ namespace OpenSeas
             {
                 if (bar == null || diner == null || bar.finCupIds == null || !bar.finCupIds.Contains(diner.thingIDNumber)) return 0f;
                 why += "; poured into " + diner.LabelShort + "'s own cup from the shelf behind the bar, black lacquer with the lid on, warm from standing in the hot water, the fumes lit under the lid and the lid lifted on the blue";
-                return CupStars;
+                return CupStars + Share(bar, diner, ref why);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fin's own cup: " + e, 81241210); }
             return 0f;
+        }
+
+        // TWO CUPS, ONE FIN: the other one with a cup here tonight, and the fin passed over
+        static float Share(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            int day = GenDate.DaysPassed, at;
+            if (sharedOn.TryGetValue(bar.thingIDNumber, out at) && at == day) return 0f;
+            if (bar.Map == null || bar.finCupIds.Count < 2) return 0f;
+            Pawn other = null;
+            IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn o = all[i];
+                if (o == diner || o.Dead || o.Downed || !o.RaceProps.Humanlike || o.HostileTo(diner)) continue;
+                if (!bar.finCupIds.Contains(o.thingIDNumber) || !o.Position.InHorDistOf(bar.Position, PitLeviathanDishes.StrangerReach)) continue;
+                other = o; break;
+            }
+            if (other == null || !Rand.Chance(ShareChance)) return 0f;
+            sharedOn[bar.thingIDNumber] = day;
+            why += "; and " + other.LabelShort + " was at the counter with their own cup down from the shelf, so when the blue had gone out " + diner.LabelShort + " lifted the fin out with the chopsticks and dropped it into " + other.LabelShort + "'s cup instead of the bin, and the host poured over it again, and the two of them drank the second pour together";
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ShareThought);
+            if (t != null)
+            {
+                if (diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t, other);
+                if (other.needs != null && other.needs.mood != null) other.needs.mood.thoughts.memories.TryGainMemory(t, diner);
+            }
+            return ShareStars;
         }
     }
 }

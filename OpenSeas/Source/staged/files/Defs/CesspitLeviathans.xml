@@ -2329,6 +2329,20 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 339: two diners with their own hirezake cups shared one fin (PitFinCup.Share). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_TwoCupsOneFin</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>two cups, one fin</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- Backlog 334: a visiting cook tried a named bushi plane (PitBushiPlane.cs, PitLeviathanDishes.Visitor). -->
   <ThoughtDef>
     <defName>OS_PitThought_TriedThePlane</defName>
