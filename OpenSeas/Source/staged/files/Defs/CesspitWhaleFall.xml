@@ -85,4 +85,17 @@
     <pathCost>25</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Baleen</defName>
+    <label>baleen</label>
+    <description>Plates of baleen out on the silt, black and fringed along one edge with coarse pale hair, some still joined in a rack at the strip of gum they grew from. The whale strained its food through them, a mouthful of sea at a time, three hundred plates to a side; when the jaw rotted they fell out, and the scavengers and the slow currents carried them off across the floor and let them drop. It is the whalebone of the stay-makers and the whip-makers, springy and black and worth a good deal, and here it lies for the picking up. Taken apart: the plates, which the stay-makers still buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Baleen</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+  </ThingDef>
 </Defs>
