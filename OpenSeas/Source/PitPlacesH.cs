@@ -2646,6 +2646,28 @@ namespace OpenSeas
                 Put(p, tearD, c.x, c.z);
                 lastTear = l;
             }
+            // (round 387) the wide skin of the lids, away from the creases, was bare: styes come up on it, red and swollen,
+            // in a scatter that thins further from the eye, never on a crease or right at the lid's rim
+            ThingDef styeD = F("LidStyes");
+            for (int sx = 6; styeD != null && sx < p.map.Size.x - 6; sx += 8)
+                for (int sz = 6; sz < p.map.Size.z - 6; sz += 8)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || c.GetTerrain(p.map) != lid || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    Vector3 lc = local(p.V(c));
+                    float uc = Mathf.Clamp(lc.x / hw, -1f, 1f), outC = Mathf.Abs(lc.z) - hh * (1f - uc * uc);
+                    if (Mathf.Abs(lc.x / hw) < 1f && outC < 8f) continue;                                   // not on the lid's rim, among the lashes
+                    if (!Chance(outC > 36f ? 0.22f : 0.4f)) continue;
+                    int skin = 0;
+                    for (int dx = -2; dx <= 2; dx++)
+                        for (int dz = -2; dz <= 2; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (q.InBounds(p.map) && q.GetTerrain(p.map) == lid && q.GetEdifice(p.map) == null) skin++;
+                        }
+                    if (skin < 19 || !G_Room(p, styeD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, styeD, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the upside-down sea

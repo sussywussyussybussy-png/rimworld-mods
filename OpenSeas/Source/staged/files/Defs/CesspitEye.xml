@@ -58,4 +58,17 @@
     <fillPercent>0.1</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 387: styes on the bare skin of the lids. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LidStyes</defName>
+    <label>styes</label>
+    <description>Red swollen lumps come up on the bare skin of the lids, each the size of a cart wheel, hot to stand near, with a flush of angry red spread out round it and the skin over it stretched so tight it shines. Most have a yellow head of pus risen at the top and waiting; one here and there has burst on its own, and crusted, and wept down the lid in a glaze. The fine lid hairs round them lie flat. The eye does not blink while anyone is on them, which is somehow worse. Taken apart: lanced, and the grease from the gland that blocked rendered down for fuel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LidStyes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
