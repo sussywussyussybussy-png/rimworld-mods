@@ -524,6 +524,7 @@ namespace OpenSeas
             { "Thunderbolts",   new[] { Y("BlocksSandstone", 2, 3) } },                          // round 338: the fossil bed's scree
             { "BittenOars",     new[] { Y("WoodLog", 1, 3) } },                                  // round 340: the black maw's lanes
             { "SaltStalagmites", new[] { Y("OS_SeaSalt", 1, 2) } },                              // round 341: the salt cathedral's workings
+            { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin

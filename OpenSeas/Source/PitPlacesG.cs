@@ -1276,6 +1276,35 @@ namespace OpenSeas
             }
             foreach (Vector3 cave in caves) p.Disc(cave, 3f, delegate(IntVec3 c) { if (Chance(0.5f)) p.Slot(c); });
             G_End(p, 4f);
+            for (int i = p.slots.Count - 1; i >= 0; i--) if (G_Pinch(p, p.slots[i])) p.slots.RemoveAt(i);   // (round 342) no stone sealing a nook
+            // (round 342) the forest the amber came from: where the trench cut through a buried stand of the old pines, their
+            // stumps still stand on its floor, three to six together; never on the ledges, the dark middle or in a gully,
+            // and clear of the hole and the caves
+            ThingDef stumpDef = F("AmberPineStump");
+            List<Vector3> stands = new List<Vector3>(), stumps = new List<Vector3>();
+            int wantSt = Mathf.RoundToInt(p.Reach * 0.4f);
+            for (int t = 0; t < 200 && stumpDef != null && spine.Count > 0 && stumps.Count < wantSt; t++)
+            {
+                int i = Rand.Range(0, spine.Count);
+                Vector3 g = spine[i] + side * Rand.Range(-(width[i] - 4f), width[i] - 4f);
+                if ((g - p.MidV).magnitude < 18f) continue;
+                bool far = true;
+                foreach (Vector3 o in stands) if ((o - g).magnitude < 22f) far = false;
+                foreach (Vector3 o in caves) if ((o - g).magnitude < 9f) far = false;
+                if (!far) continue;
+                int want = Rand.RangeInclusive(3, 6), got = 0;
+                for (int k = 0; k < want * 6 && got < want && stumps.Count < wantSt; k++)
+                {
+                    IntVec3 c = (g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 5.5f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main || gully.Contains(c) || c.GetEdifice(p.map) != null) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in stumps) if ((o - p.V(c)).magnitude < 2.3f) ok = false;
+                    if (!ok || !G_Room(p, stumpDef, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, stumpDef, c.x, c.z);
+                    stumps.Add(p.V(c)); got++;
+                }
+                if (got > 0) stands.Add(g);
+            }
         }
 
         // ---------------------------------------------------------------- the aurora shelf
