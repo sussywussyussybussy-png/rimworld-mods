@@ -150,4 +150,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 453: the whale fall's silt between (PitPlacesG.cs, the end of WhaleFallLayout; art_whalefallsilt.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SharkTeeth</defName>
+    <label>shark teeth</label>
+    <description>Teeth the sleeper sharks shed in the whale as they fed on it, lying in the silt round the skeleton: pale serrated triangles, some still white, some gone black with the years they have lain here, and now and then a scrap of rough grey-brown shark skin. A sleeper shark loses its teeth as it bites and grows more behind them. There are a great many.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SharkTeeth</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HagfishSlime</defName>
+    <label>hagfish slime</label>
+    <description>The slime the hagfish leave on the trails into the whale fall: a clear bluish jelly in threads and sheets across the shingle, a bucketful of it from one fish in a fright. Here and there a loop of it where one tied itself in a knot and slid the knot down its body to scrape the slime off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HagfishSlime</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarineSnow</defName>
+    <label>marine snow</label>
+    <description>The drift of what falls from above, out on the far silt of the whale fall: flakes and fluff and the shells of tiny things, the dead and the droppings of all the water overhead, banked soft and grey-white in the hollows. It has been falling here since before the whale.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarineSnow</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

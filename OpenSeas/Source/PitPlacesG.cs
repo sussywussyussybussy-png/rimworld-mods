@@ -873,6 +873,42 @@ namespace OpenSeas
                     Put(p, mat, c.x, c.z);
                     mats.Add(v);
                 }
+            // (round 453) the silt between: round the skeleton, the teeth the sleeper sharks shed in the whale as they fed;
+            // on and beside the trails the feeders wore in, the slime the hagfish leave; and out on the far silt, the drift of what
+            // falls from above. Never among the ribs (5), near the middle, or crowding what is down
+            ThingDef teethD = F("SharkTeeth"), slimeD = F("HagfishSlime"), snowD = F("MarineSnow");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    float nearR = 1e9f;
+                    foreach (Thing r in ribs) { float m = (p.V(r.Position) - v).magnitude; if (m < nearR) nearR = m; }
+                    if (ribs.Count > 0 && nearR < 5f) continue;
+                    ThingDef what = null;
+                    bool trail = false;
+                    for (int dx = -2; dx <= 2 && !trail; dx++)
+                        for (int dz = -2; dz <= 2 && !trail; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetTerrain(p.map) == shingle) trail = true;
+                        }
+                    if (trail) { if (Chance(0.45f)) what = slimeD; }
+                    else if (nearR < 26f) { if (Chance(0.3f)) what = teethD; }
+                    else if (Chance(0.2f)) what = snowD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brinicle field

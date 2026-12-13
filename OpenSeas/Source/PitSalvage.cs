@@ -353,6 +353,7 @@ namespace OpenSeas
             { "BoneOilSeep",    new[] { Y("Chemfuel", 3, 6) } },                                // round 272: the whale fall's oil seeps
             { "Baleen",         new[] { Y("Silver", 2, 4) } },                                    // round 312: whalebone, carried off the jaw
             { "BacterialMat",   new[] { Y("Chemfuel", 1, 2) } },                                  // round 366: the whale fall's bacterial mats
+            { "SharkTeeth",     new[] { Y("Silver", 1, 3) } },                                    // round 453: shed teeth, sold as curios
             { "BacterialMatLit", new[] { Y("Chemfuel", 1, 2) } },                                  // round 367: its night twin
             { "BaleenLit", new[] { Y("Silver", 2, 4) } },                                          // round 315: its night twin
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
