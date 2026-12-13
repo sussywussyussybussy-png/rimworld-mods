@@ -48,13 +48,21 @@
 //    hit); whoever eats the hotpot is numbed for a day (OS_PitVenomNumb: pain counts half).
 //  - ITS HEAD AT A BAR (ViperStare, in PatienceAt): the Lash Viper's head (OS_PitViperHead) in a bar's reach: seated
 //    diners stand and stare at it longer than they mean to, and their patience runs ViperPatience longer.
+//  - THE STEEPLE CRAB (13 Dec): steeple crab nigiri (OS_Dish_Signature_SteepleCrab, raw: its leg meat tied to rice with
+//    seaweed, in a row on a slate off its spire) and bell-copper claw (OS_Dish_Signature_BellClaw, cooked, also on a
+//    stove: a length of the great claw boiled with two of sea salt and cracked at the table). Whoever eats the nigiri has
+//    a house on their back for a day (OS_PitHouseOnBack: they carry 40 more); whoever eats the claw has a voice like a
+//    bell for a day (OS_PitBellVoice: social impact +0.3, negotiation +0.15).
+//  - ITS BELL AT A BAR (in Review): the Steeple Crab's bell (OS_PitSteepleBell) in a bar's reach is rung for every dish of
+//    a leviathan served there: BellStars more, and the bar's name rises BellFame each time, and the review says so.
 // ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
-// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs). Not tested in game. C# 5.
+// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace OpenSeas
 {
@@ -72,6 +80,8 @@ namespace OpenSeas
         public const float BladesTip = 1.15f;
         public const string ViperSashimiDef = "OS_Dish_Signature_LashViper", HotpotDef = "OS_Dish_Signature_ViperHotpot", QuickDef = "OS_PitViperQuick", NumbDef = "OS_PitVenomNumb", ViperHeadDef = "OS_PitViperHead";
         public const float ViperPatience = 1.25f;
+        public const string CrabNigiriDef = "OS_Dish_Signature_SteepleCrab", BellClawDef = "OS_Dish_Signature_BellClaw", HouseDef = "OS_PitHouseOnBack", BellVoiceDef = "OS_PitBellVoice", SteepleBellDef = "OS_PitSteepleBell";
+        public const float BellStars = 0.3f, BellFame = 0.25f;
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
@@ -86,6 +96,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_KeelSmoked", "WreckBorer" },
             { "OS_Dish_Signature_LashViper", "LashViper" },
             { "OS_Dish_Signature_ViperHotpot", "LashViper" },
+            { "OS_Dish_Signature_SteepleCrab", "SteepleCrab" },
+            { "OS_Dish_Signature_BellClaw", "SteepleCrab" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -121,6 +133,18 @@ namespace OpenSeas
                     Messages.Message(bar.LabelCap + " has served its first dish of " + l.Name + ". Word goes round faster than the plates: its name rises by " + FirstFame.ToString("0") + ".", new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
                 }
             }
+            try       // the Steeple Crab's bell, rung for every dish of a leviathan
+            {
+                if (bar.Spawned && bar.InReach(SteepleBellDef) != null)
+                {
+                    why += ", and the Steeple Crab's bell by the counter was rung for the plate, as it is for every dish of a leviathan";
+                    bar.reputation = Mathf.Min(100f, bar.reputation + BellFame);
+                    SoundDef bell = DefDatabase<SoundDef>.GetNamedSilentFail("OS_Bar_Bell");
+                    if (bell != null) bell.PlayOneShot(new TargetInfo(bar.Position, bar.Map));
+                    stars += BellStars;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's bell at a bar: " + e, 81241120); }
             return stars + DishStars;
         }
 
@@ -132,6 +156,7 @@ namespace OpenSeas
             if (eaten.def.defName == AmberSashimiDef || eaten.def.defName == FirstSeaSoupDef) { SleeperAte(p, eaten.def.defName == AmberSashimiDef); return; }
             if (eaten.def.defName == BorerSashimiDef || eaten.def.defName == KeelSmokedDef) { BorerAte(p, eaten.def.defName == BorerSashimiDef); return; }
             if (eaten.def.defName == ViperSashimiDef || eaten.def.defName == HotpotDef) { ViperAte(p, eaten.def.defName == ViperSashimiDef); return; }
+            if (eaten.def.defName == CrabNigiriDef || eaten.def.defName == BellClawDef) { CrabAte(p, eaten.def.defName == CrabNigiriDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -213,6 +238,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten lash viper hotpot, its venom cooked down to nothing but the numbness, and for a day what hurts hurts much less.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's dishes: " + e, 81241109); }
+        }
+
+        // the Steeple Crab's dishes: the nigiri's strong back, the claw's voice
+        static void CrabAte(Pawn p, bool nigiri)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(nigiri ? HouseDef : BellVoiceDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned) return;
+                if (nigiri) Messages.Message(p.LabelShort + " has eaten steeple crab nigiri off a slate from its spire, and for a day they could carry a house on their back: they carry half as much again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the Steeple Crab's claw, cracked at the table with a blow that rang like a bell, and for a day they talk the way it rang: people listen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's dishes: " + e, 81241119); }
         }
 
         // the Lash Viper's head by the counter: the seated diners stand and stare at it, and wait the longer for it

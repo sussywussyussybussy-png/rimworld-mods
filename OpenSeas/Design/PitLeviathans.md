@@ -176,7 +176,12 @@ when it walks. A claw as long as a cart, banded red and cream; legs like the tow
 - **Leaves:** the bell out of its belfry (`OS_PitSteepleBell`, a trophy), the steeple's dressed stone (sandstone blocks
   40-80) and the church plate still in the tower (gold 10-30). It leaves if no diver is within 24 for 3000 ticks, and
   is driven off at 30% the first time.
-- **Dishes:** to come.
+- **Dishes (13 Dec):** *steeple crab nigiri* (raw: its leg meat tied to rice with seaweed, in a row on a slate off its
+  spire, a line of roe beside) gives `OS_PitHouseOnBack` for a day (carrying capacity +40); *bell-copper claw* (a
+  length of the great claw boiled with two sea salt and cracked at the table; counter or stove) gives `OS_PitBellVoice`
+  for a day (social impact +0.3, negotiation +0.15). Its bell in a bar's reach is rung for every dish of any leviathan
+  served there: +0.3 stars and the bar's name +0.25 each time, and the review says so (in `PitLeviathanDishes.Review`).
+  Art `tools/cesspit-art/art_steepledishes.py`.
 - **Built (13 Dec, cloud):** `SteepleCrab` in `PitSteepleCrab.cs`. Art `tools/cesspit-art/art_steeplecrab.py`.
 
 ## At the sushi bars

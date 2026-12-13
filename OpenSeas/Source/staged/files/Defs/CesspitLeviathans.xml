@@ -1456,4 +1456,145 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- the Steeple Crab's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the boiled claw on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SteepleCrab</defName>
+    <label>steeple crab nigiri</label>
+    <description>The Steeple Crab's leg meat, white and sweet and pulled out of the shell in pieces as long as a hand, each laid on its finger of rice and tied on with a strip of seaweed, and the row of them served on a grey slate off the spire it carried, the nail holes still in it. Down the middle of the slate is a line of its pink-orange roe. Whoever eats it could carry a house on their back for a day, and very nearly does: they carry half as much again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSteepleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_BellClaw</defName>
+    <label>bell-copper claw</label>
+    <description>A length of the Steeple Crab's great claw, banded red and cream, boiled whole in a copper with handfuls of sea salt until the shell goes scarlet, and brought to the table on a board with a mallet. It is cracked open at the table: the first blow rings like a bell, every time, and the whole room turns to look, and inside is a single piece of white meat as thick as a forearm. Whoever eats it talks for a day the way a bell rings: they are listened to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBellClaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitHouseOnBack</defName>
+    <label>a house on their back</label>
+    <description>A slate of steeple crab nigiri, and for a day the eater has something of the crab that carried a church: they carry half as much again and hardly feel it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.85, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>40</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitBellVoice</defName>
+    <label>a voice like a bell</label>
+    <description>A boiled length of the Steeple Crab's claw, cracked at the table with a blow that rang like a bell, and for a day the eater talks the way the bell rang: clear, and listened to.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.75, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.3</SocialImpact>
+          <NegotiationAbility>0.15</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SteepleCrab</defName>
+    <label>make steeple crab nigiri</label>
+    <description>Pull the Steeple Crab's leg meat out in long pieces, tie each to its rice with seaweed, and lay the row on a slate off its spire. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making steeple crab nigiri.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_SteepleCrab</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_SteepleCrab</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SteepleCrab>1</OS_Dish_Signature_SteepleCrab>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_BellClaw</defName>
+    <label>make bell-copper claw</label>
+    <description>Boil a length of the Steeple Crab's great claw in a copper with sea salt until the shell goes scarlet, to be cracked at the table. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Boiling the Steeple Crab's claw.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_SteepleCrab</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_SteepleCrab</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_BellClaw>1</OS_Dish_Signature_BellClaw>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
