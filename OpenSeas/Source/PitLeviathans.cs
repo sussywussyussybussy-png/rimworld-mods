@@ -214,7 +214,7 @@ namespace OpenSeas
     {
         public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on

@@ -1642,6 +1642,51 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- ============================================================ the Listener (the hollow moon, brought by noise; PitListener.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Listener</defName>
+    <label>Listener</label>
+    <description>A blind wyrm as long as a barge, moon-pale and soft as a caecilian, ringed like an earthworm and pitted all down its length like the craters it lives under. It has no eyes at all: on its blunt head stand two great fans of ears, thin as sails and veined pink, that it holds up and turns. It lives under the dust of the hollow moon, the quietest place in the pit, and comes up when there is noise. It hunts whoever it last heard, and cannot find a diver who is quiet. Its flesh is white and soft, like a squid's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Listener</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: one of its ears, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitListenerEar</defName>
+    <label>Listener's ear</label>
+    <description>One of the Listener's ears, come away whole and stretched on a frame of driftwood like a sail to dry: a fan of skin as tall as a person, thin enough that the light comes through it pink, veined from the root out like a leaf. Out of the water it has stiffened into a shell. People who stand close to it say that the room goes quieter, and that if they put their own ear to the middle of it they can hear the hollow moon.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitListenerEar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- the Old Jaw's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the plate roast on a stove too -->
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_OldJaw</defName>

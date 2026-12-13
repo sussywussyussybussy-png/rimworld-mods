@@ -215,6 +215,38 @@ small pale eye in a ring of bone. It has no teeth, but two blades of bone for ja
   - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_oldjawdishes.py`. The helmet's use at a
     bar is still to come.
 
+### 9. The Listener — the hollow moon (layer 8)
+
+A blind wyrm as long as a barge, moon-pale and soft as a caecilian, ringed like an earthworm and pitted down its length
+like the craters it lives under. It has no eyes: on its blunt head, above a round mouth ringed with small teeth, stand
+two great fans of ears, thin as sails and veined pink, that it holds up and turns. The hollow moon is the quietest
+place in the pit, and the Listener has been listening to that quiet for a very long time. Layer 8 had no leviathan
+before it. The leviathan's road was not given one, because it already has its own great passing creature.
+
+- **Why it comes:** noise. Every 250 ticks each colonist on the hollow moon adds what they are doing (`Listener.Noise`):
+  firing a gun 0.6, fighting hand to hand 0.4, mining 0.5, building, taking down or smoothing 0.3, running 0.1. The
+  noise fades by 0.02 every 250 ticks. At 4 short of the mark the dust at the loudest diver's feet shivers (a mote).
+  The omen comes at 12 (9 once driven off).
+- **Omen:** a ring of dust lifts off the floor somewhere 10-18 cells from the loudest diver and settles again, the way
+  it does when something under the dust turns its head. It comes an hour later, out of the dust at the layer's edge.
+- **It hunts by sound:** it is not manhunting. It goes for whichever diver it last heard (a noise within 360 ticks,
+  within 45 cells). A diver who stands still or walks is nothing to it. If nobody makes a sound it holds still and
+  listens, and after 2000 quiet ticks it sinks back into the dust and is gone. A party can wait it out, or fight it.
+- **Its ears:** a shot from more than 10 cells off has one chance in three of missing it altogether ("it heard that
+  one coming"; `Listener.Armour`, from `FishPawn.PreApplyDamage`), except while it is dazed.
+- **Moves:**
+  - *Burrow:* the diver it hears is 6 to 22 cells off. It pours itself into the dust, and a disc of 2.5 under that
+    diver trembles, warned 200. Walk out of it: running is a noise. It bursts up there (blunt 12-18, stun 90) and is
+    then dazed for 220 ticks with dust in its ears. Blows do half as much again, and it cannot hear shots coming.
+  - *Bite:* the diver it hears is within 3.5: a short lane, warned 70: cut 16-24, stun 30.
+  - *Boom:* three or more divers within 7 of it, or it is enraged and the diver it hears is within 7: a ring of 7,
+    warned 130. It opens its throat and the water itself thumps: blunt 2-4, stun 150.
+  - It moves every 650 ticks or so (400 enraged), with warnings three fifths as long when enraged.
+- **Leaves:** one of its ears (`OS_PitListenerEar`, a trophy stretched on driftwood like a sail) and the beads of
+  silver in its gizzard (silver 40-80). It is driven off at 30% the first time.
+- **Built (13 Dec, cloud):** `Listener` in `PitListener.cs`. Art: `tools/cesspit-art/art_listener.py`. Its dishes, and
+  the ear's use at a bar, are still to come.
+
 ## At the sushi bars
 
 - Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
