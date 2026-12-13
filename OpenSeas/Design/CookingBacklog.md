@@ -6503,6 +6503,10 @@ Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit i
 
 - **312, warm stones** (BarWarmStones.cs; hooked into the room's warmth in SushiBar.cs beside the brazier, ErrorOnce 81241257). On a cold evening (17:00 to 05:00) with the warming pot lit in reach, the first diner seated out of doors who would feel the cold has the host heat stones in the pot and wrap them for the outdoor seats: two of the pot's own fuel, once an evening a bar, and a message. For the rest of the evening no outdoor diner minds the cold ("warm on hot stones wrapped in cloth"). A pot with under two fuel cannot spare them. Not saved. Not tested in game.
 
+### Cloud bar round (13 Dec), the ice for the children
+
+- **313, the ice for the children** (BarIceForChildren.cs; hooked into the ice seller's bell in SushiBar.cs, ErrorOnce 81241262). When the festival stall's bell would ring on a summer afternoon, if guests' children (a party's, DevelopmentalStage.Child) are within 25 cells of the stall, the bell rings for them first: a cup of shaved ice each, free (up to four, as many as are in reach), joy +0.2 for each child, reputation +1.5, and a message. Nothing is sold that hour. Once a season per bar. Not saved. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6884,7 +6888,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
 312. ~~**Warm stones.**~~ Done 13 Dec (cloud).
-313. **The ice for the children.** When a party with children passes the stall on a summer afternoon, the bell rings for them first: a cup each given free, and their parents think better of the bar (a small reputation rise, once a season).
+313. ~~**The ice for the children.**~~ Done 13 Dec (cloud).
 314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
 316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.

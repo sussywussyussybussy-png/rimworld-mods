@@ -11761,6 +11761,10 @@ namespace OpenSeas
             if (stall == null) return;
             Thing ice = InReach(IceName);
             if (ice == null) return;
+            try { if (BarIceForChildren.Ring(this, stall)) return; }                              // THE ICE FOR THE CHILDREN (backlog 313)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice for the children: " + e, 81241262); }
+            ice = InReach(IceName);
+            if (ice == null) return;
             Thing syrup = InReach(SyrupName);
             int silver = Mathf.Max(1, Mathf.RoundToInt(ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f)));
             UseNote(ice);
