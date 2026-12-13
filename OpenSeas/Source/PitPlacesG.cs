@@ -1163,6 +1163,21 @@ namespace OpenSeas
                     if (Chance(0.75f) && G_Room(p, fallen, c, 1)) PutBig(p, fallen, c);
                 }
             }
+            // (round 234) tubeworm bushes rooted in the warm crust along both banks of the rift
+            ThingDef worms = F("Tubeworms");
+            List<Vector3> bushes = new List<Vector3>();
+            int nbush = Mathf.RoundToInt(p.Reach * 0.25f);
+            for (int t = 0; t < nbush * 10 && worms != null && bushes.Count < nbush; t++)
+            {
+                Vector3 at = o + dir * Rand.Range(-p.Reach * 1.4f, p.Reach * 1.4f) + side * Rand.Range(4.5f, 8.5f) * (Chance(0.5f) ? 1f : -1f);
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 8 || c.GetTerrain(p.map) == deep) continue;
+                bool ok = true;
+                foreach (Vector3 b2 in bushes) if ((b2 - at).magnitude < 7f) ok = false;
+                if (!ok || !G_Room(p, worms, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, worms, c.x, c.z);
+                bushes.Add(at);
+            }
             G_End(p, 4f);
         }
 

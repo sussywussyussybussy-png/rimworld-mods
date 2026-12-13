@@ -342,6 +342,7 @@ namespace OpenSeas
             { "FallenChimney",  new[] { Y("Steel", 14, 24), Y("Gold", 1, 4) } },
             { "EggBasket",      new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: the vent cooks
             { "EggBasketLit",   new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: its night twin
+            { "Tubeworms",      new[] { Y("Leather_Plain", 1, 3) } },                            // round 234: the brine vents' rift
             { "VolcanicBomb",   new[] { Y("BlocksSlate", 6, 10), Y("OS_PitGlass", 1, 3) } },    // round 177: the lava gardens
             { "CrackPot",       new[] { Y("Steel", 3, 5), Y("EggChickenUnfertilized", 4, 8) } },
             { "Hornito",        new[] { Y("BlocksSlate", 3, 6) } },                              // round 233: the lava gardens
