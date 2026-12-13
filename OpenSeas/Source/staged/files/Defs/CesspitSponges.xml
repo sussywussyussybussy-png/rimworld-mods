@@ -181,4 +181,23 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
+  <!-- Round 447: the WeddingBaskets's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeddingBasketsLit</defName>
+    <label>wedding basket, lit</label>
+    <description>A wedding basket at night: the glass lattice of the sponge carries the faint cold green of the cathedral's light along every strut, and the two shrimps shut inside it for life glow a soft pink, close together in the middle. Taken apart: a broken basket and two shrimps let go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeddingBasketsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

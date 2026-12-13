@@ -168,4 +168,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 447: the StingerSkeins's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StingerSkeinsLit</defName>
+    <label>stinger skein, lit</label>
+    <description>A stinger skein at night: every one of the stinging threads in the tangle lights violet-blue when anything brushes it, and in the dark the current is always brushing it, so the whole skein flickers, thread after thread. It is prettiest just before it stings you. Taken apart: a tangle of dead threads, carefully.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StingerSkeinsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,120,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

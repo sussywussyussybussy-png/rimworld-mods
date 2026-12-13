@@ -362,6 +362,9 @@ namespace OpenSeas
             new Shift("SalpChains", "SalpChainsLit", 0.45f, false, null, null),                 // round 443: the salp chains light up barrel by barrel
             new Shift("FairyRings", "FairyRingsLit", 0.45f, false, null, null),                 // round 443: the fairy-ring mushrooms glow with foxfire
             new Shift("ClinkerHeaps", "ClinkerHeapsLit", 0.45f, false, null, null),             // round 443: the newest clinker is not cold yet, and glows red in its cracks
+            new Shift("StingerSkeins", "StingerSkeinsLit", 0.45f, false, null, null),           // round 447: the stinger skeins light violet-blue wherever the current brushes them
+            new Shift("WeddingBaskets", "WeddingBasketsLit", 0.45f, false, null, null),         // round 447: the wedding baskets carry a cold green light, and the pair inside glow pink
+            new Shift("NacreChips", "NacreChipsLit", 0.45f, false, null, null),                 // round 447: sea-fireflies spill blue light that pools in the nacre chips
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

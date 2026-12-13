@@ -201,4 +201,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 447: the NacreChips's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NacreChipsLit</defName>
+    <label>nacre chips, lit</label>
+    <description>Nacre chips at night: sea-fireflies, ostracods no bigger than a grain of rice, have spilt their blue light on the sand over the pearl beds, and it pools in the mother-of-pearl of the broken shells and glows there, and lies about the sand in specks. Taken apart: a handful of mother-of-pearl, blue on the fingers for a moment.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NacreChipsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
