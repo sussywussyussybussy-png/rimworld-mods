@@ -365,6 +365,7 @@ namespace OpenSeas
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain
             { "CrustedBottles", new[] { Y("@alcohol", 2, 4) } },
             { "SaltRakings",    new[] { Y("OS_SeaSalt", 15, 25) } },                          // round 182: the brine lake
+            { "SaltRakingsLit",  new[] { Y("OS_SeaSalt", 15, 25) } },   // round 237: its night twin
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
@@ -424,8 +425,10 @@ namespace OpenSeas
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },
             { "LeechCluster",   new[] { Y("MedicineHerbal", 1, 2) } },                           // round 231: the beating heart's veins
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
+            { "LeechJarLit",     new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 237: its night twin
             { "HungAnchor",     new[] { Y("Steel", 25, 40) } },                                // round 198: the upside-down sea
             { "TrailingNet",    new[] { Y("Cloth", 8, 14), Y("WoodLog", 2, 3) } },
+            { "TrailingNetLit",  new[] { Y("Cloth", 8, 14), Y("WoodLog", 2, 3) } },   // round 237: its night twin
             { "SaltCart",       new[] { Y("OS_SeaSalt", 20, 35), Y("WoodLog", 6, 10), Y("Steel", 2, 4) } },   // round 199: the salt cathedral
             { "SaltCartLit", new[] { Y("OS_SeaSalt", 20, 35), Y("WoodLog", 6, 10), Y("Steel", 2, 4) } },   // round 236: its night twin
             { "SaltLamp",       new[] { Y("OS_SeaSalt", 5, 10) } },

@@ -55,4 +55,22 @@
     <fillPercent>0.15</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrailingNetLit</defName>
+    <label>trailing net, comb jellies in it</label>
+    <description>The trailing net in the dark under the boats, with comb jellies drifted into the mesh and caught there, each one running with blue-green light along its ribs, so that the whole net hangs lit like a paper lamp. The crab has gone to sleep among them. Taken apart: the net, and the floats.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrailingNetLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

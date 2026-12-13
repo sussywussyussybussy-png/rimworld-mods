@@ -203,6 +203,9 @@ namespace OpenSeas
             new Shift("SurveyStake", "SurveyStakeLit", 0.7f, false, null, null),             // round 230: the surveyors' lanterns down the line
             new Shift("SaltCart", "SaltCartLit", 1f, false, null, null),                     // round 236: a lamp on the miners' cart
             new Shift("SampleCase", "SampleCaseLit", 1f, false, null, null),                 // round 236: a candle in the walkers' case
+            new Shift("SaltRakings", "SaltRakingsLit", 0.6f, false, null, null),             // round 237: a lantern on the rakers' heap
+            new Shift("TrailingNet", "TrailingNetLit", 0.7f, false, null, null),             // round 237: comb jellies in the net
+            new Shift("LeechJar", "LeechJarLit", 0.7f, false, null, null),                   // round 237: a candle on the leech jar
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

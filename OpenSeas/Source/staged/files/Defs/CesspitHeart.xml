@@ -65,4 +65,22 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
   </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LeechJarLit</defName>
+    <label>leech jar, a candle on it</label>
+    <description>The apothecary's jar at night, with a stub of candle stood on the muslin over its mouth and dripping wax down the glass, the leeches climbing toward its warmth and the label lit up enough to read again. Taken apart: the jar, and the leeches in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LeechJarLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -84,4 +84,24 @@
     </graphicData>
     <fillPercent>0.6</fillPercent>
   </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltRakingsLit</defName>
+    <label>salt rakings, a lantern on them</label>
+    <description>The rakers' heap of salt at night, with a hand lantern stood on its shoulder against the rake, the raked crystals glittering in its light like frost and the brine beyond gone black. Somebody means to finish the raking by it. Taken apart: the salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltRakingsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
