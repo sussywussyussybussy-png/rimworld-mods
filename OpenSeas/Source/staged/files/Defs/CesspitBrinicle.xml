@@ -184,4 +184,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 387: the AnchorIce's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AnchorIceLit</defName>
+    <label>anchor ice, lit from within</label>
+    <description>Anchor ice at night: the brine still caught in the channels between the platelets is thick with bacteria that glow, and in the dark every rosette on the shingle is lit from inside, pale green-blue, brightest along the seams where platelet meets platelet, while the stones round it are black. Now and then a speck of the light comes loose and drifts up out of the ice. It still ticks as it grows. Taken apart: a block of clear ice, and the light goes out of it as it melts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AnchorIceLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,235,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

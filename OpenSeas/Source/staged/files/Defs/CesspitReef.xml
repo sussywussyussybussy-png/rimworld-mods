@@ -72,4 +72,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 387: the GardenEels's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenEelsLit</defName>
+    <label>garden eels, in sparking plankton</label>
+    <description>Garden eels at night, up later than they ought to be: the plankton has risen off the lagoon floor in the dark, and the little ones in it light up blue-green when anything brushes them, so every sway of the eels through the water sets off a haze of sparks that follows them as they bend. The sparks die in a breath and come back with the next sway. The eels do not seem to notice. Taken apart: a moray that had come for the eels and was down a hole of its own.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenEelsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,230,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

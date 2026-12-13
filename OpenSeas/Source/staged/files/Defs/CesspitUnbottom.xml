@@ -183,4 +183,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 387: the Xenophyophores's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_XenophyophoresLit</defName>
+    <label>xenophyophores, the brittle stars out</label>
+    <description>Xenophyophores at night: the brittle stars that live in their holes have come out, an arm or two from every hole, feeling over the mud for whatever drifts down, and where anything brushes an arm the light runs down it, green, and goes out. So the lumps of lace-mud are crawling with thin arms and little green flashes. Touch one and every arm in it goes back in at once. Taken apart: a little uranium, sifted out of the mud.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/XenophyophoresLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,230,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
