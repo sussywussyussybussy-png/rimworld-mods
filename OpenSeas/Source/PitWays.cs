@@ -506,7 +506,11 @@ namespace OpenSeas
             { "Fish_Pit_Velella", Shy },                     // the stratum's new life, XVI: blown off, sail and all
             { "Fish_Pit_MurmurSprat", Shy },                 // into the ball of the shoal
             { "Fish_Pit_Clingfish", Shy },                   // stuck flat under a holdfast
-            { "Fish_Pit_EiderDuck", Shy },                   // back to the nests               // back behind the glass among the mannequins
+            { "Fish_Pit_EiderDuck", Shy },                   // back to the nests
+            { "Fish_Pit_WeddellSeal", Shy },                 // the stratum's new life, XVII: up its breathing hole
+            { "Fish_Pit_EagleRay", Shy },                    // off over the sand in two wingbeats
+            { "Fish_Pit_OrangeRoughy", Shy },                // slowly, into the dark below the shelf
+            { "Fish_Pit_SpongeCrab", Shy },                  // sits down under its sponge
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
