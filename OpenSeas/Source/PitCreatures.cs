@@ -55,6 +55,7 @@ namespace OpenSeas
             "Fish_Pit_ShantyMidshipman", "Fish_Pit_RoseShrimp", "Fish_Pit_WheelOctopus", "Fish_Pit_ShagreenDogfish",
             "Fish_Pit_SpiceDragonet", "Fish_Pit_VigilPinecone", "Fish_Pit_SemaphoreCuttle", "Fish_Pit_LengthsMackerel",
             "Fish_Pit_BellSpider", "Fish_Pit_OrchardArcher", "Fish_Pit_WardLeech", "Fish_Pit_HoneyguideGoby",
+            "Fish_Pit_DoctorFish", "Fish_Pit_CellarOlm", "Fish_Pit_CourtingSeahorse", "Fish_Pit_NeonGoby",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -424,6 +425,10 @@ namespace OpenSeas
                 case "Fish_Pit_OrchardArcher": return i == 0 ? "jaws" : "water jet";
                 case "Fish_Pit_WardLeech": return i == 0 ? "toothed sucker" : "tail sucker";
                 case "Fish_Pit_HoneyguideGoby": return i == 0 ? "little mouth" : "comb-patterned flank";
+                case "Fish_Pit_DoctorFish": return i == 0 ? "sucker mouth" : "grey flank";
+                case "Fish_Pit_CellarOlm": return i == 0 ? "little jaws" : "white tail";
+                case "Fish_Pit_CourtingSeahorse": return i == 0 ? "snout" : "curled tail";
+                case "Fish_Pit_NeonGoby": return i == 0 ? "little mouth" : "neon stripe";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";

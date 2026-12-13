@@ -467,6 +467,10 @@ namespace OpenSeas
             { "Fish_Pit_OrchardArcher", Alarm },             // a shoal: one spits a warning and they all scatter
             { "Fish_Pit_WardLeech", Shy },                   // it lets go and curls up small under a bed
             { "Fish_Pit_HoneyguideGoby", Shy | Alarm },      // it chatters the alarm and darts into a broken hive
+            { "Fish_Pit_DoctorFish", Shy },                  // the stratum's new life, VII: the whole shoal down a drain grating at once
+            { "Fish_Pit_CellarOlm", Shy },                   // back into the dark between two casks
+            { "Fish_Pit_CourtingSeahorse", Shy },            // the pair grip a chair leg with their tails and go brown
+            { "Fish_Pit_NeonGoby", Shy | Alarm },            // into the drum of a machine, blue stripe and all
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
