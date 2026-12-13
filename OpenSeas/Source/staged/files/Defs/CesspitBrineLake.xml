@@ -284,4 +284,23 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 367: the SaltPolygon's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltPolygonLit</defName>
+    <label>salt polygons, a salt lamp on them</label>
+    <description>Salt polygons with a salt lamp set on the plates: a block cut from the crust and hollowed out, with a candle burning inside it, so the whole block glows pink-gold and lights the white ridges round about. The salt-cutters leave them burning on the flats at night so the way home can be seen from the lake. Taken apart: the ridges, scraped up, are clean salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltPolygonLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,176,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

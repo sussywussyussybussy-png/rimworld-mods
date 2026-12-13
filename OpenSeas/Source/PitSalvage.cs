@@ -337,6 +337,7 @@ namespace OpenSeas
             { "BoneOilSeep",    new[] { Y("Chemfuel", 3, 6) } },                                // round 272: the whale fall's oil seeps
             { "Baleen",         new[] { Y("Silver", 2, 4) } },                                    // round 312: whalebone, carried off the jaw
             { "BacterialMat",   new[] { Y("Chemfuel", 1, 2) } },                                  // round 366: the whale fall's bacterial mats
+            { "BacterialMatLit", new[] { Y("Chemfuel", 1, 2) } },                                  // round 367: its night twin
             { "BaleenLit", new[] { Y("Silver", 2, 4) } },                                          // round 315: its night twin
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
             { "IceFishingHole", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },              // round 210: the ice fisher's hole
@@ -537,9 +538,11 @@ namespace OpenSeas
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake
+            { "SaltPolygonLit", new[] { Y("OS_SeaSalt", 2, 4) } },                                // round 367: its night twin
             { "HopperSaltLit", new[] { Y("OS_SeaSalt", 2, 3) } },                                 // round 339: its night twin
             { "Moonwort",       new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },           // round 337: moonwort on the crater rims
             { "BeadHalo",       new[] { Y("Jade", 1, 2) } },                                     // round 364: the hollow moon's glass bead halos
+            { "BeadHaloLit", new[] { Y("Jade", 1, 2) } },                                         // round 367: its night twin
             { "MoonwortLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },               // round 339: its night twin
             { "Thunderbolts",   new[] { Y("BlocksSandstone", 2, 3) } },                          // round 338: the fossil bed's scree
             { "BittenOars",     new[] { Y("WoodLog", 1, 3) } },                                  // round 340: the black maw's lanes

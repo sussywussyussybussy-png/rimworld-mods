@@ -199,4 +199,23 @@
     <fillPercent>0.08</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 367: the BeadHalo's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeadHaloLit</defName>
+    <label>glass bead halo, a lamp by it</label>
+    <description>A glass bead halo with a bead-picker's oil lamp set down on the dust beside the cone: they come out after dark to pick the black beads, because by lamplight the orange ones glint gold and the black ones show green-black and can be told apart, and they leave the lamp for whoever comes next. Taken apart: a handful of the black beads, hard and green-black in the light, which work like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeadHaloLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.08</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -131,4 +131,23 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 367: the BacterialMat's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BacterialMatLit</defName>
+    <label>bacterial mat, glowing</label>
+    <description>A bacterial mat in the dark, glowing: the threads give off a cold blue-green light of their own, faint, strongest where the mat is thickest, so the whole ring of them round the whale shows like a ghost of its shape. The hagfish come to it at night. Taken apart: a scraping of the black silt under it, which smoulders when it dries.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BacterialMatLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,240,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
