@@ -15136,6 +15136,7 @@ namespace OpenSeas
                         if (!overIce) { try { chilled = ChilledSake(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] cold sake in summer: " + e, 81241044); } }
                         if (overIce) { stars += 0.25f; why += ", with sake over ice on a hot day"; }
                         else if (chilled) { chilledFor = diner; why += ", with the sake chilled in the ice box, the summer way"; }      // COLD SAKE IN SUMMER
+                        if (overIce || chilled) { try { stars += PitSpiculeGlass.Pour(this, diner, ref why); } catch (Exception e) { Log.ErrorOnce("[Open Seas] spicule glass: " + e, 81241223); } }     // SPICULE GLASS (backlog 340)
                         else why += ", with sake";
                     }
                     if (paired) { }
@@ -16877,6 +16878,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned) { string tears = PitPeleTears.Inspect(this); if (tears != null) sb.AppendLine(tears); }      // PELE'S TEARS ON THE COUNTER
+            if (Spawned) { string glasses = PitSpiculeGlass.Inspect(this); if (glasses != null) sb.AppendLine(glasses); }      // SPICULE GLASS
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
             if (Spawned && soldStreak >= 2 && soldOutDay >= 0 && (soldOutDay == GenLocalDate.DayOfYear(Map) || soldOutDay == (GenLocalDate.DayOfYear(Map) + 59) % 60))
                 sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into).") + (StreakDraw > 1f && BarProgress.SignNear(this) ? " Chalked on the sign: it draws " + Mathf.RoundToInt((StreakDraw - 1f) * 100f) + "% more." : ""));

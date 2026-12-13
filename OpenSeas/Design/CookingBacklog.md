@@ -6416,6 +6416,15 @@ down, never used again (finCupDone, saved osFinCupDone, shown in the inspect pan
 colony's bars. PitFinCup.Waits, from BarWorld's tick every thousand ticks. ErrorOnce 81241221. Not tested in
 the game.
 
+### Cloud bar round (13 Dec), spicule glass
+
+Backlog 340. Taking apart a spicule drift in the sponge cathedral (or its night twin) gives 3-6 OS_Spicules, a new item
+(a bundle of glass needles). Twelve of them make OS_SpiculeGlasses at a fueled or electric smithy (Crafting 4, 1500
+work): a pair of little sake glasses, fibres running up through the glass. A bar with some in its reach pours its cold
+sake into them (sake over ice, or chilled in the ice box): a quarter star more, and the review says they rang when
+tapped and the glass was grown, not blown. The inspect pane says so. PitSpiculeGlass.cs, from Finished. ErrorOnce
+81241223. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6824,7 +6833,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 337. ~~**Pele's tears on the counter.**~~ Done 13 Dec (cloud). A dish of Pele's tears set on a bar's counter catches the lamplight: at night it is a small light of its own, and a diner who asks what they are is told, and the evening is a little better for the story.
 338. ~~**The cup that waits.**~~ Done 13 Dec (cloud).
 339. ~~**Two cups, one fin.**~~ Done 13 Dec (cloud). Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.
-340. **Spicule glass.** A bag of spicule drift from the sponge cathedral, washed and melted at a smithy, makes a little glass: drinking glasses for the bar that ring when tapped, a quarter star for cold sake poured into them, and the review says the glass was grown, not blown.
+340. ~~**Spicule glass.**~~ Done 13 Dec (cloud).
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

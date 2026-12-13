@@ -120,4 +120,65 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Bar 340: spicules from the spicule drifts, and glasses melted from them at a smithy (PitSpiculeGlass.cs). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_Spicules</defName>
+    <label>glass spicules</label>
+    <description>A bundle of the needles of glass the sponges of the cesspit's cathedral are built of, washed and tied with twine: each as long as a hand and finer than a hair at the tip, faintly blue. They carry light along them like a fibre. Melted at a smithy they make a clear glass full of fine threads.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/SpiculesItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_SpiculeGlasses</defName>
+    <label>spicule glasses</label>
+    <description>A pair of little sake glasses melted at a smithy from the glass needles of the cesspit's sponges: clear and faintly blue-green, with fine fibres running up through the glass where the needles fused, so that they catch the light in threads. They ring a long time when tapped. A bar that has some in its reach pours its cold sake into them, and diners notice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/SpiculeGlassesItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>0.3</Mass>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <WorkToMake>1500</WorkToMake>
+      <Beauty>4</Beauty>
+    </statBases>
+    <costList>
+      <OS_Spicules>12</OS_Spicules>
+    </costList>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
 </Defs>

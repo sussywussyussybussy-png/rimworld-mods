@@ -369,6 +369,8 @@ namespace OpenSeas
             { "MoonJellies",    new[] { Y("InsectJelly", 1, 3) } },                              // round 349: the bloom's sunk moon jellies
             { "PeleTears",      new[] { Y("OS_PeleTears", 2, 5) } },                             // round 434: the lava field's Pele's tears (bar 337)
             { "PeleTearsLit",   new[] { Y("OS_PeleTears", 2, 5) } },                             // and their night twin
+            { "SpiculeMats",    new[] { Y("OS_Spicules", 3, 6) } },                              // round 438: the sponges' spicule drifts (bar 340)
+            { "SpiculeMatsLit", new[] { Y("OS_Spicules", 3, 6) } },                              // and their night twin
             { "ClinkerHeaps",   new[] { Y("Steel", 2, 4) } },                                    // round 442: the smithy's clinker and scale
             { "ClinkerHeapsLit", new[] { Y("Steel", 2, 4) } },                                    // round 443: its night twin
             { "CastShoes",      new[] { Y("Steel", 1, 2) } },                                    // round 442: a cast horseshoe
