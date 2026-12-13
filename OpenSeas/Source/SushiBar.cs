@@ -14797,6 +14797,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] thanked next visit: " + e, 81241006); }
             try { if (!feast && !rival && setDriver != null) stars = KitchenNamed(setDriver.cookName, stars, ref why); }      // NAME OVER THE DOOR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen's name: " + e, 81241012); }
+            try { if (!feast && !rival && setDriver != null) stars = Rival.OldRecipe(setDriver.cookName, def, stars, ref why); }      // THE COOK'S OLD RECIPE (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest cook's old recipe: " + e, 81241017); }
             try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }

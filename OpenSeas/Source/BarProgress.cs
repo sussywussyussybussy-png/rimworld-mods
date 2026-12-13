@@ -135,6 +135,10 @@ namespace OpenSeas
         public bool stayAsked;          // ASKED TO STAY: the guest cook has been offered a place for good
         public bool stayRefused;        // and the offer was turned down: they go home with a kind word
         public int cooksKept;           // guest cooks who stayed
+        public int guestStyle = -1;     // THE COOK'S OLD RECIPE: the rival's style the guest cook brought (-1: none)
+        public string guestFrom;        // and the rival they brought it from
+        public List<string> taughtCooks = new List<string>();   // colony cooks who learnt it beside them
+        public List<int> taughtStyles = new List<int>();        // and which style each learnt
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<int> bottleLeft = new List<int>();         // NAME TAGS ON THE BOTTLES: pours left in each keeper's bottle
@@ -843,6 +847,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref stayAsked, "osStayAsked");
             Scribe_Values.Look(ref stayRefused, "osStayRefused");
             Scribe_Values.Look(ref cooksKept, "osCooksKept");
+            Scribe_Values.Look(ref guestStyle, "osGuestStyle", -1);
+            Scribe_Values.Look(ref guestFrom, "osGuestFrom");
+            Scribe_Collections.Look(ref taughtCooks, "osTaughtCooks", LookMode.Value);
+            Scribe_Collections.Look(ref taughtStyles, "osTaughtStyles", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (taughtCooks == null) taughtCooks = new List<string>();
+                if (taughtStyles == null) taughtStyles = new List<int>();
+                while (taughtStyles.Count < taughtCooks.Count) taughtStyles.Add(-1);
+            }
             Scribe_Collections.Look(ref carryIds, "carryIds", LookMode.Value);
             Scribe_Values.Look(ref interestDay, "interestDay");
             Scribe_Values.Look(ref settleTold, "settleTold", -1);
@@ -2916,6 +2930,7 @@ namespace OpenSeas
             w.poachedBack = true;
             w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 8f);
             w.stayAsked = false; w.stayRefused = false;
+            w.guestStyle = Style(); w.guestFrom = Name();                                   // THE COOK'S OLD RECIPE
             Find.LetterStack.ReceiveLetter("Poached: " + p.LabelShort,
                 p.LabelShort + " cooked for " + Name() + " until this morning. For " + PoachBackSilver + " silver they have walked out on it and come here, and will work as one of the colony for " + GuestCookDays + " days before going home.\n\nThe town has heard already. " + Name() + " now stands at " + w.rivalStanding.ToString("0") + ".",
                 LetterDefOf.PositiveEvent, new LookTargets(p));
@@ -2980,6 +2995,7 @@ namespace OpenSeas
             }
             w.guestCook = null;
             w.cooksKept++;
+            Taught(w, p.LabelShort, w.guestStyle);                                   // they keep their own way, at half
             ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarAskedToStay");
             if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
             if (p.Spawned) MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 0.6f), p.Map, "Staying!", 5f);
@@ -3003,13 +3019,67 @@ namespace OpenSeas
             Messages.Message(p.LabelShort + " goes home with a kind word for " + (best == null ? "the bar" : best.Label) + ", and says it in town" + (best == null ? "." : ": its name rises.") + " " + Name() + " stands at " + w.rivalStanding.ToString("0") + ".", MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE COOK'S OLD RECIPE (cloud bar round, 13 Dec; BarWorld.guestStyle, guestFrom, taughtCooks, taughtStyles). The
+        // poached cook brings the rival's own style with them (its style the day they came). While they work here a plate
+        // of that style that they cooked is half a star better ("cooked by Mei the way they do it at The Jade Carp"), and
+        // one a colony cook made beside them a quarter ("learnt from Mei"); and that cook has learnt it. After the guest
+        // has gone, a plate of that style by a cook who learnt it is an eighth of a star better, for good (a kept guest
+        // cook too). What the review adds.
+        public const float RecipeGuestStars = 0.5f, RecipeBesideStars = 0.25f, RecipeKeptStars = 0.125f;
+
+        static void Taught(BarWorld w, string cook, int style)
+        {
+            if (w == null || cook.NullOrEmpty() || style <= Diners.Any) return;
+            if (w.taughtCooks == null) w.taughtCooks = new List<string>();
+            if (w.taughtStyles == null) w.taughtStyles = new List<int>();
+            for (int i = 0; i < w.taughtCooks.Count; i++) if (w.taughtCooks[i] == cook && i < w.taughtStyles.Count && w.taughtStyles[i] == style) return;
+            w.taughtCooks.Add(cook); w.taughtStyles.Add(style);
+        }
+
+        public static float OldRecipe(string cookName, ThingDef dish, float stars, ref string why)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || dish == null || cookName.NullOrEmpty()) return stars;
+            int st = Diners.StyleOf(dish);
+            if (st == Diners.Any || st == Diners.Grand) return stars;
+            string from = w.guestFrom.NullOrEmpty() ? "the rival's" : w.guestFrom;
+            if (w.guestCook != null && !w.guestCook.Dead && w.guestStyle == st)
+            {
+                string g = w.guestCook.LabelShort;
+                if (cookName == g)
+                {
+                    why += ", cooked by " + g + " the way they do it at " + from;
+                    return stars + RecipeGuestStars;
+                }
+                if (w.guestCook.Spawned && Find.Maps.Count > 0)
+                {
+                    bool beside = false;
+                    foreach (Pawn c in w.guestCook.Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == cookName) { beside = true; break; }
+                    if (beside)
+                    {
+                        Taught(w, cookName, st);
+                        why += ", in the way of " + from + ", learnt from " + g;
+                        return stars + RecipeBesideStars;
+                    }
+                }
+            }
+            if (w.taughtCooks != null && w.taughtStyles != null)
+                for (int i = 0; i < w.taughtCooks.Count && i < w.taughtStyles.Count; i++)
+                    if (w.taughtCooks[i] == cookName && w.taughtStyles[i] == st)
+                    {
+                        why += ", in a way " + cookName + " learnt from a rival's cook";
+                        return stars + RecipeKeptStars;
+                    }
+            return stars;
+        }
+
         // For the ledger: the rival's cook on loan, or null.
         public static string GuestCookLine()
         {
             BarWorld w = BarWorld.Get;
             if (w == null || w.guestCook == null) return null;
             int days = Mathf.Max(0, (w.guestCookUntil - Find.TickManager.TicksGame + Day - 1) / Day);
-            return w.guestCook.LabelShort + ", poached from the rival, works here for " + days + " more day" + (days == 1 ? "" : "s") + ".";
+            return w.guestCook.LabelShort + ", poached from the rival, works here for " + days + " more day" + (days == 1 ? "" : "s") + (w.guestStyle > Diners.Any ? ", and has brought " + (w.guestFrom.NullOrEmpty() ? "the rival" : w.guestFrom) + "'s way with " + StyleName(w.guestStyle) + " (their own plates of it half a star better, plates by a cook beside them a quarter)" : "") + ".";
         }
 
         // For the ledger: the offer that stands, or null.
