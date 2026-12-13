@@ -312,6 +312,29 @@ namespace OpenSeas
                 Put(p, floatDef, c.x, c.z);
                 floats.Add(at); loose--;
             }
+            // (round 290) out on the salt flats away from the lake, where the crust is clean and dry, the tanners peg their
+            // hides out flesh side up and rub the salt in, two or three in a row, and leave them to cure
+            ThingDef hide = F("PeggedHide");
+            List<Vector3> rows = new List<Vector3>();
+            int nrow = Mathf.RoundToInt(p.Reach * 0.13f);
+            for (int t = 0; t < nrow * 30 && hide != null && rows.Count < nrow; t++)
+            {
+                IntVec3 c0 = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                Vector3 at = p.V(c0);
+                if (c0.GetTerrain(p.map) != p.hi || (at - lake).magnitude < R * 1.15f + 6f || c0.InHorDistOf(p.mid, p.keep + 10f)) continue;
+                bool ok = true;
+                foreach (Vector3 o in rows) if ((o - at).magnitude < 14f) ok = false;
+                if (!ok) continue;
+                Vector3 along = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                int want = Rand.RangeInclusive(2, 3), got = 0;
+                for (int k = 0; k < want + 2 && got < want; k++)
+                {
+                    IntVec3 c = (at + along * (k * 2.6f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.hi || !G_Room(p, hide, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, hide, c.x, c.z); got++;
+                }
+                if (got > 0) rows.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
