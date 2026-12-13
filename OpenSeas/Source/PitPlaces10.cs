@@ -116,6 +116,36 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 450) the farm was still a sixth bare: straw pulled off the hay cart and the barn's bales and trodden
+            // about the farmyard; and out on the grass, the pastures', the cow pats, and patches of buttercups and white
+            // clover. After the rim, so the rim is as it was. Never in the house, the dairy, the byre or the sheds, near
+            // the middle, or crowding what is down
+            ThingDef strawD = F("StrawWisps"), patsD = F("CowPats"), cupsD = F("Buttercups");
+            CellRect[] keepOut = { N, B, H, cart, barn, garden };
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool kept = false;
+                    for (int r = 0; r < keepOut.Length && !kept; r++) if (keepOut[r].ExpandedBy(1).Contains(c)) kept = true;
+                    if (kept) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == cobble) { if (yard.Contains(c) && Chance(0.4f)) what = strawD; }
+                    else if (under == grass) { float roll = Rand.Value; if (roll < 0.12f) what = patsD; else if (roll < 0.24f) what = cupsD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
