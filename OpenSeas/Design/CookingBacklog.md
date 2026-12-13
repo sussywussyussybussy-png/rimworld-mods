@@ -6073,6 +6073,10 @@ wealthy or magnate diner tips a tenth more for it. chilledSakes is saved and cou
 ErrorOnce 81241044.
 Files: Source/SushiBar.cs (ChilledSake; Finished, at the pour and the tip)
 
+### Cloud bar round (13 Dec), lights on the lanterns
+
+Backlog 37. While a festival night is on, the bar asks every paper lantern within six cells to take the night's colour (FestiveLanterns, from Festival every 250 ticks): the lantern's real glower turns pale green, red, amber or ice blue (Building_BarLantern.Festive and Relight; festiveUntil, festiveKind saved), a soft glow of the same colour breathes over it (BarMap.DrawFestiveLanterns, drawn with the string of festival lights), and it is worth +4 beauty while lit (StatPart_FameScroll, "Lit for the festival"), so the room is finer until closing. The lantern now ticks rarely; at the first rare tick after the festival lets it go it goes back to its own warm light. The first time each night a message counts the lanterns lit. The festival letter says so. ErrorOnce 81241045 and 81241046. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6124,7 +6128,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 34. **Fireworks seen from the sea.** Crew on a boat within sight of the bar when the fireworks go up get the memory too, and a visiting ship that saw them sends its people ashore to the bar the next evening.
 35. ~~**Somebody at the stall.**~~ Done 13 Dec (cloud). With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
 36. ~~**Stall on market day.**~~ Done 13 Dec (cloud). When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
-37. **Lights on the lanterns.** On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing.
+37. **Lights on the lanterns.** On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing. ~~**X**~~ Done 13 Dec (cloud).
 38. ~~**The festival year.**~~ Done 13 Dec (cloud). Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
 39. **The set is asked for.** Once a legendary tea set is on the scroll, now and then a visitor comes for the ceremony alone, asking for the set by name: no dish, a good fee, and a point of reputation.
 40. **A chipped cup.** A ceremony made by a host with low Art or in a foul mood may chip a cup: the set drops a quality, with a message, and a host who chips a named set takes it hard.

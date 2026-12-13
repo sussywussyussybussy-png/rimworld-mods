@@ -1202,6 +1202,7 @@
     <label>paper lantern</label>
     <description>A red paper lantern on a short post, with a candle that never seems to need tending. Filled with the Devil Whale's rendered oil, it burns a cold blue-green all season.</description>
     <thingClass>OpenSeas.Building_BarLantern</thingClass>
+    <tickerType>Rare</tickerType>
     <graphicData>
       <texPath>OpenSeas/Cooking/BarLantern</texPath>
       <graphicClass>Graphic_Single</graphicClass>

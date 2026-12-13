@@ -12293,7 +12293,7 @@ namespace OpenSeas
                 festivalDay = day;
                 if (!holdFestival || !open || host == null || reputation < 20f || banquetStage >= 2) return;
                 festivalStage = 1; festivalPlates = 0; festivalStars = 0f; stallSold = 0; stallSilver = 0;
-                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + FestivalName(day) + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter("Festival night", "Tonight is the " + FestivalName(day) + " festival, and " + Label + " is keeping it. From " + FestivalHour + "h to closing, parties of visitors will keep coming, seats fill twice as fast, and a paper lantern by the bar counts for a whole star; every lantern within six cells will be lit in the night's colour, and the room is the finer for it until closing.\n\nThe festival's dish is " + (day < 30 ? "anything grilled" : "a stew") + ": every plate of it sells a quarter dearer tonight and counts as two toward the fireworks.\n\nIf four plates or more are served and the evening's reviews average four and a half stars, there will be fireworks, and the bar's name will rise. Stock the ring well.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 return;
             }
             bool over = day != festivalDay || h >= closeHour;
@@ -12302,6 +12302,11 @@ namespace OpenSeas
             {
                 nextFestivalCall = now + 5000;
                 Invite();
+            }
+            if (festivalStage == 2 && !over)
+            {
+                try { FestiveLanterns(); }      // LIGHTS ON THE LANTERNS
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns on a festival night: " + e, 81241046); }
             }
             if (festivalStage == 2 && !over && now >= stallAt)
             {
@@ -12328,6 +12333,31 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
             }
             else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // LIGHTS ON THE LANTERNS (backlog 37, cloud bar round, 13 Dec): every paper lantern within six cells takes the
+        // night's colour while the festival is on; the first time each night, a line says how many
+        int festiveLanternDay = -1;
+        public int FestiveLanterns()
+        {
+            if (!Spawned) return 0;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+            if (def == null) return 0;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            int lit = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_BarLantern l = all[i] as Building_BarLantern;
+                if (l == null || !l.Spawned || !l.Position.InHorDistOf(Position, Building_BarLantern.FestiveReach)) continue;
+                l.Festive(FestivalKind);
+                lit++;
+            }
+            if (lit > 0 && festiveLanternDay != festivalDay)
+            {
+                festiveLanternDay = festivalDay;
+                Messages.Message((lit == 1 ? "The paper lantern by " + Label + " has" : "The " + lit + " paper lanterns by " + Label + " have") + " been lit in the " + FestivalName(festivalDay) + " colour for the night: the room is the finer for " + (lit == 1 ? "it" : "them") + " until closing.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return lit;
         }
 
         // ---- the health inspector
@@ -18615,6 +18645,21 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
 
         // SPRING AND AUTUMN: a string of five paper lights over each bar that is keeping a festival, in the night's colour.
         static Material[] festMats;
+        void DrawFestiveLanterns(Building_SushiBar bar, Material m, CellRect view, float t)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("OS_BarLantern");
+            if (def == null) return;
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            float y = AltitudeLayer.MoteOverhead.AltitudeFor() - 0.01f;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_BarLantern l = all[i] as Building_BarLantern;
+                if (l == null || !l.FestiveLit || !view.Contains(l.Position) || l.Position.Fogged(map) || !l.Position.InHorDistOf(bar.Position, Building_BarLantern.FestiveReach)) continue;
+                float size = 2.2f + 0.2f * Mathf.Sin(t * 1.7f + l.thingIDNumber);
+                Vector3 at = l.DrawPos; at.y = y;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size, 1f, size)), m, 0);
+            }
+        }
         void DrawFestivalLights()
         {
             CellRect view = Find.CameraDriver.CurrentViewRect;
@@ -18629,6 +18674,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     for (int k = 0; k < 4; k++) festMats[k] = MaterialPool.MatFrom("OpenSeas/Cooking/FestivalGlow", ShaderDatabase.MoteGlow, Building_SushiBar.FestivalColours[k]);
                 }
                 Material m = festMats[bar.FestivalKind];
+                DrawFestiveLanterns(bar, m, view, t);      // LIGHTS ON THE LANTERNS
                 Vector3 at = bar.DrawPos;
                 for (int i = 0; i < 5; i++)
                 {
@@ -19686,14 +19732,59 @@ if (!DrawStars(bar, screen))
         public const int OilTicks = 15 * 60000;
         public int oilUntil = -1;
         public bool OilLit { get { return oilUntil > Find.TickManager.TicksGame; } }
+        // LIGHTS ON THE LANTERNS (backlog 37): lit in the festival's colour while a bar within six cells keeps a festival
+        // night, kept up by the bar every 250 ticks, and let go at the next rare tick after it stops
+        public const float FestiveReach = 6f, FestiveBeauty = 4f;
+        public int festiveUntil = -1, festiveKind;
+        public bool FestiveLit { get { return Spawned && festiveUntil > Find.TickManager.TicksGame; } }
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref oilUntil, "osOilUntil", -1);
+            Scribe_Values.Look(ref festiveUntil, "osFestiveUntil", -1);
+            Scribe_Values.Look(ref festiveKind, "osFestiveKind", 0);
+        }
+        public void Festive(int kind)
+        {
+            festiveKind = Mathf.Clamp(kind, 0, 3);
+            festiveUntil = Find.TickManager.TicksGame + 600;
+            Relight();
+        }
+        public override void TickRare()
+        {
+            base.TickRare();
+            Relight();
+        }
+        void Relight()
+        {
+            try
+            {
+                CompGlower g = GetComp<CompGlower>();
+                if (g == null) return;
+                ColorInt want;
+                if (FestiveLit)
+                {
+                    Color fc = Building_SushiBar.FestivalColours[festiveKind];
+                    want = new ColorInt((int)(fc.r * 255f), (int)(fc.g * 255f), (int)(fc.b * 255f), 0);
+                }
+                else
+                {
+                    CompProperties_Glower own = g.props as CompProperties_Glower;
+                    want = own != null ? own.glowColor : new ColorInt(255, 170, 90, 0);
+                }
+                ColorInt has = g.GlowColor;
+                if (has.r != want.r || has.g != want.g || has.b != want.b) g.GlowColor = want;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lantern's festival light: " + e, 81241045); }
         }
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
+            if (FestiveLit)
+            {
+                string fest = "Lit for the " + Building_SushiBar.FestivalName(festiveKind * 15 + 7) + " festival: +" + FestiveBeauty.ToString("0") + " beauty until closing.";
+                b = b.NullOrEmpty() ? fest : b + "\n" + fest;
+            }
             if (!OilLit) return b;
             string mine = "Burning whale oil: " + ((oilUntil - Find.TickManager.TicksGame) / 60000f).ToString("0.#") + " days left.";
             return b.NullOrEmpty() ? mine : b + "\n" + mine;
