@@ -245,4 +245,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Bar 337: Pele's tears taken from the lava field; a dish of them on a bar's counter (PitPeleTears.cs). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PeleTears</defName>
+    <label>Pele's tears</label>
+    <description>Drops of black volcanic glass from the cesspit's lava field, each no bigger than a pea, with a fine glass thread trailing from it where it was spun out of the fountaining lava. In the dark each shows a dull red ember at its core that has never quite gone out, and they are warm in the hand. A dish of them on a bar's counter is a small light of its own at night, and diners ask about them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PeleTearsItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>6</MarketValue>
+      <Mass>0.2</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,110,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

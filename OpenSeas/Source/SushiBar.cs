@@ -15491,6 +15491,8 @@ namespace OpenSeas
             else if (cutFrom == FishGrade.Trash) { stars -= 0.5f; why += ", of fish that had seen better days"; }
             try { if (BarProgress.ScrollNear(this)) { stars += 0.5f; why += ", in sight of the scroll of names"; } }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll by the bar: " + e, 81223467); }
+            try { stars += PitPeleTears.Counter(this, diner, ref why); }    // PELE'S TEARS ON THE COUNTER (backlog 337)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Pele's tears on the counter: " + e, 81241217); }
             try { stars += PitFeast.Judge(def, ref why); }        // THE PIT'S RARE ONES ON THE MENU (PitFeast.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, in a review: " + e, 81223990); }
             try { if (!feast) stars += PitFeast.Caviar(this, diner, ref why); }        // CAVIAR ON THE SIDE (PitFeast.cs, round 603)
@@ -16873,6 +16875,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
+            if (Spawned) { string tears = PitPeleTears.Inspect(this); if (tears != null) sb.AppendLine(tears); }      // PELE'S TEARS ON THE COUNTER
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
             if (Spawned && soldStreak >= 2 && soldOutDay >= 0 && (soldOutDay == GenLocalDate.DayOfYear(Map) || soldOutDay == (GenLocalDate.DayOfYear(Map) + 59) % 60))
                 sb.AppendLine("Sold out " + soldStreak + " days running" + (soldStreak >= 3 ? ": the place you cannot get into (five at the door, one a magnate)." : " (three makes it the place you cannot get into).") + (StreakDraw > 1f && BarProgress.SignNear(this) ? " Chalked on the sign: it draws " + Mathf.RoundToInt((StreakDraw - 1f) * 100f) + "% more." : ""));

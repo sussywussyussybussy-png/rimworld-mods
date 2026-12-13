@@ -367,6 +367,8 @@ namespace OpenSeas
             { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
             { "JellyCrock",     new[] { Y("@snack", 3, 6), Y("Cloth", 1, 2), Y("WoodLog", 1, 1) } },   // round 213: the jelly-catcher's crock
             { "MoonJellies",    new[] { Y("InsectJelly", 1, 3) } },                              // round 349: the bloom's sunk moon jellies
+            { "PeleTears",      new[] { Y("OS_PeleTears", 2, 5) } },                             // round 434: the lava field's Pele's tears (bar 337)
+            { "PeleTearsLit",   new[] { Y("OS_PeleTears", 2, 5) } },                             // and their night twin
             { "GlassFloatsLit", new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // and its night twin
             { "AmberBasket",    new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 174: the amber trench
             { "AmberBasketLit", new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 207: its night twin
