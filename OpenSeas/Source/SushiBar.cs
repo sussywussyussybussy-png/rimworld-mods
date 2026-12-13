@@ -1021,6 +1021,10 @@
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
 //
+// INTEREST WAIVED (backlog 60; Regulars.Waive, Waived, ThankWaived in BarProgress.cs; a button in the ledger under the
+// reminder; the thanks in Finished). Where tabs carry, one regular may be let off a season's interest: they come back
+// sooner that season and say so in their next review.
+//
 // THE SLATE ON THE WALL (backlog 59; OS_TabSlate, CompTabSlate and Regulars.TopTabs in BarProgress.cs; SlateTick and
 // the tip here). A chalk slate by the bar lists the running tabs by name: guests who are not regulars tip a little more
 // for reading it, and a regular whose name stands at the top for a season settles the lot, embarrassed.
@@ -15717,6 +15721,8 @@ namespace OpenSeas
             }
             if (chilledFor == diner) { chilledFor = null; if (purse >= Diners.Wealthy && !feast) tip += 0.1f; }      // COLD SAKE IN SUMMER: the well-off know to tip for it
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
+            try { if (regular && !feast && Regulars.ThankWaived(diner)) { stars += 0.25f; why += ", grateful to have been let off a season's interest on their tab"; } }      // INTEREST WAIVED
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] thanks for the interest waived: " + e, 81241154); }
             try
             {
                 // SWEETS FOR THE CHILDREN (backlog 45, cloud bar round, 13 Dec): a visiting child is given a matcha sweet
@@ -18717,6 +18723,13 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 if (noteLine != null && l.ButtonText(noteLine)) Regulars.SendReminder(bar);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the reminder: " + e, 81223626); }
+            try
+            {
+                // INTEREST WAIVED
+                string waiveLine = Regulars.WaiveLine();
+                if (waiveLine != null && l.ButtonText(waiveLine)) Regulars.Waive(bar);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] waiving the interest: " + e, 81241153); }
             try
             {
                 // LAPSED REGULARS

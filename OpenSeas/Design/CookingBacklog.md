@@ -6227,6 +6227,15 @@ lot, wherever they are, with a message. Saved on the bar: osSlateTopId, osSlateT
 osSlateTips; a pane line. Regulars.TopTabs and TabSlateNear in BarProgress.cs. ErrorOnce 81241150 (the tip), 81241151
 (the tick), 81241152 (the inspect lines). Idea 317. Not tested in game.
 
+### Cloud bar round (13 Dec), interest waived
+
+Backlog 60. Where tabs carry, the ledger has a button under the reminder to let one regular off a season's interest: the
+one whose carried tab has stood longest, the button naming the silver it saves them. For fifteen days (WaiveDays) the
+season's interest is not written up on their tab (they stay on the carried list), they come back after two thirds of
+their usual gap (Arrive), and at their next visit the review says so, with a quarter star more (ThankWaived, once).
+Once a season each. Saved on BarWorld as waiveIds, waiveTill and waiveSay. ErrorOnce 81241153 (the button), 81241154
+(the thanks). Idea 318. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6301,7 +6310,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 57. ~~**The runner's news.**~~ Done 13 Dec (cloud).
 58. ~~**Paid by post.**~~ Done 13 Dec (cloud).
 59. ~~**The slate on the wall.**~~ Done 13 Dec (cloud).
-60. **Interest waived.** A button in the ledger waives a season's interest for one regular: they come back sooner for a season and say so in their next review.
+60. ~~**Interest waived.**~~ Done 13 Dec (cloud).
 61. ~~**The clean slate drink.**~~ Done in round 1627. A regular who clears their slate on settling up day is stood a cup of sake if one is in reach: a good memory for them, and they come back sooner next quadrum.
 62. **Settling up lanterns.** If festival lanterns are up on settling up day the evening counts as a small festival: guests stay an hour longer and the stall, if there is one, sells to them.
 63. ~~**Find a regular.**~~ Done in round 1588. A small text box over the regulars' table filters the rows by name or usual as it is typed.
@@ -6613,6 +6622,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
 316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
 317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
+318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

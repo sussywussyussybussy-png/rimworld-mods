@@ -126,6 +126,7 @@ namespace OpenSeas
         public List<int> slateIds = new List<int>(), slateTill = new List<int>();    // THE CLEAN SLATE DRINK (round 1627): stood a cup, by id, and until when
         public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
+        public List<int> waiveIds = new List<int>(), waiveTill = new List<int>(), waiveSay = new List<int>();     // INTEREST WAIVED (backlog 60): let off, by id, until when; and who has yet to say so
         public int newsTaste = -1, newsDay = -1;                   // THE RUNNER'S NEWS (backlog 57): what the town is hungry for, and on which day
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
         public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
@@ -1023,6 +1024,16 @@ namespace OpenSeas
             Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
             Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
             Scribe_Values.Look(ref newsTaste, "newsTaste", -1);
+            Scribe_Collections.Look(ref waiveIds, "waiveIds", LookMode.Value);
+            Scribe_Collections.Look(ref waiveTill, "waiveTill", LookMode.Value);
+            Scribe_Collections.Look(ref waiveSay, "waiveSay", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (waiveIds == null) waiveIds = new List<int>();
+                if (waiveTill == null) waiveTill = new List<int>();
+                if (waiveSay == null) waiveSay = new List<int>();
+                while (waiveTill.Count < waiveIds.Count) waiveTill.Add(0);
+            }
             Scribe_Values.Look(ref newsDay, "newsDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -2111,6 +2122,7 @@ namespace OpenSeas
             {
                 Pawn r = w.regulars[i];
                 if (r == null || w.regularTab[i] <= 0 || !w.carryIds.Contains(r.thingIDNumber)) continue;
+                if (Waived(r)) { still.Add(r.thingIDNumber); continue; }      // INTEREST WAIVED
                 int more = (w.regularTab[i] + 9) / 10;
                 w.regularTab[i] += more;
                 added += more; tabs++;
@@ -2118,6 +2130,67 @@ namespace OpenSeas
             }
             w.carryIds = still;          // and those gone, or paid up, drop off the list
             if (added > 0) Messages.Message("A season's interest is written up on the running tabs: " + added + " silver more owed across " + tabs + (tabs == 1 ? " tab." : " tabs."), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // INTEREST WAIVED (backlog 60, cloud bar round, 13 Dec; BarWorld.waiveIds, waiveTill, waiveSay; WaiveFor, WaiveLine,
+        // Waive, Waived, ThankWaived; a button in the ledger, Interest and Arrive above, the bar's Finished). Where tabs
+        // carry, the ledger offers to let one regular off a season's interest: the one whose carried tab has stood
+        // longest. For WaiveDays the interest is not written up on their tab, they come back after two thirds of their
+        // usual gap, and at their next visit they say so in the review (a quarter star more). Once a season each.
+        public const int WaiveDays = 15;
+
+        public static bool Waived(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.waiveIds == null || w.waiveTill == null) return false;
+            int at = w.waiveIds.IndexOf(p.thingIDNumber);
+            return at >= 0 && at < w.waiveTill.Count && w.waiveTill[at] >= Find.TickManager.TicksGame;
+        }
+
+        public static Pawn WaiveFor()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.carryIds == null || w.carryIds.Count == 0) return null;
+            Tidy(w);
+            Pawn best = null; int bestSeen = int.MaxValue;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || w.regularTab[i] <= 0 || !w.carryIds.Contains(r.thingIDNumber) || Waived(r)) continue;
+                if (w.regularSeen[i] < bestSeen) { best = r; bestSeen = w.regularSeen[i]; }
+            }
+            return best;
+        }
+
+        public static string WaiveLine()
+        {
+            Pawn r = WaiveFor();
+            if (r == null) return null;
+            int tab = Tab(r);
+            return "Let " + r.LabelShort + " off a season's interest on their tab of " + tab + " silver (" + ((tab + 9) / 10) + " silver less)";
+        }
+
+        public static void Waive(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            Pawn r = WaiveFor();
+            if (w == null || r == null) return;
+            if (w.waiveIds == null) { w.waiveIds = new List<int>(); w.waiveTill = new List<int>(); }
+            if (w.waiveSay == null) w.waiveSay = new List<int>();
+            int now = Find.TickManager.TicksGame;
+            for (int i = w.waiveIds.Count - 1; i >= 0; i--)
+                if (i >= w.waiveTill.Count || w.waiveTill[i] < now) { w.waiveIds.RemoveAt(i); if (i < w.waiveTill.Count) w.waiveTill.RemoveAt(i); }
+            w.waiveIds.Add(r.thingIDNumber); w.waiveTill.Add(now + WaiveDays * 60000);
+            if (!w.waiveSay.Contains(r.thingIDNumber)) w.waiveSay.Add(r.thingIDNumber);
+            Messages.Message((bar != null ? bar.Label : "The bar") + " has let " + r.LabelShort + " off this season's interest on their tab. Word of it will reach them: they will be back sooner this season, and will say so.", bar != null ? new LookTargets(bar) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // True once, at the first visit after a waiver: the review says so.
+        public static bool ThankWaived(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.waiveSay == null) return false;
+            return w.waiveSay.Remove(p.thingIDNumber);
         }
 
         // THE REMINDER (remIds, remTicks; Reminded, ReminderFor, ReminderLine, SendReminder; a button in the ledger).
@@ -2965,6 +3038,7 @@ namespace OpenSeas
                 int away = HasBottle(r) ? Away * 2 / 3 : Away;                     // a bottle waiting brings them back sooner
                 if (bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;          // and so does room on a generous tab
                 if (CleanSlate(r)) away = away * 2 / 3;                             // THE CLEAN SLATE DRINK: and a cup stood them last settling up day
+                if (Waived(r)) away = away * 2 / 3;                                 // INTEREST WAIVED: and so does a season let off
                 if (r == null || r.Spawned || (now - w.regularSeen[i] < away && !Reminded(r) && !(w.regularTab[i] > 0 && SettlingDay(map)))) continue;       // (THE REMINDER brings them at once)
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;
