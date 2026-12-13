@@ -255,6 +255,7 @@ namespace OpenSeas
             { "Foghorn",       new[] { Y("Steel", 10, 20), Y("ComponentIndustrial", 1, 2) } },
             { "ShoreGleanings", new[] { Y("WoodLog", 4, 8), Y("Cloth", 0, 2), Y("Steel", 0, 1) } },   // round 265: the lighthouse keepers' gleanings
             { "ChannelBuoy",    new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },   // round 265: the lighthouse's buoys
+            { "ChannelBuoyLit", new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },    // round 267: its night twin
             { "UprightBell",   new[] { Y("Steel", 15, 30), Y("ComponentIndustrial", 1, 2) } },
             { "MillWheel",     new[] { Y("WoodLog", 20, 40), Y("Steel", 2, 5) } },
             { "SpurWheel",     new[] { Y("Steel", 10, 20) } },
@@ -429,6 +430,7 @@ namespace OpenSeas
             { "WishCairnLit", new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },   // round 200: its night twin
             { "Tektites",       new[] { Y("OS_PitGlass", 1, 2) } },                              // round 232: the starfall
             { "ProspectHole",   new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 264: the starfall's test holes
+            { "ProspectHoleLit", new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 267: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin
             { "RopeCoils",      new[] { Y("Cloth", 10, 18), Y("Steel", 3, 6), Y("WoodLog", 1, 1) } },
@@ -447,6 +449,7 @@ namespace OpenSeas
             { "RolledBoulder",  new[] { Y("BlocksMarble", 4, 8), Y("OS_PitGlass", 0, 1) } },          // round 239: the hollow moon's boulders
             { "ShadowFrost",    new[] { Y("OS_IceBlock", 1, 3) } },                              // round 266: the hollow moon's frost
             { "HareMortar",     new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },         // round 266: the moon hare's mortar
+            { "HareMortarLit", new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },           // round 267: its night twin
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
             { "SwallowedSkiffLit", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },   // round 245: its night twin
             { "ToothTackle",    new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },

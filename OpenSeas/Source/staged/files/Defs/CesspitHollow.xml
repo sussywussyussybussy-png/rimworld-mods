@@ -98,4 +98,24 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 267: the HareMortar's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HareMortarLit</defName>
+    <label>moon hare's mortar, a candle by it</label>
+    <description>The moon hare's stone bowl at night, a stub of candle stood in the dust beside it, burning steadily with nothing to stir it, and the pounded herb at the bottom of the bowl pale as milk in its light. The prints go off from it two and two into the dark. The candle is always new. Taken apart: the stone, and what was pounded in it, which is good for a wound.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HareMortarLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

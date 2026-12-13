@@ -227,6 +227,9 @@ namespace OpenSeas
             new Shift("TinHearts", "TinHeartsLit", 0.6f, false, null, null),                  // round 263: a candle lit among the pilgrims' tin hearts
             new Shift("TowelStack", "TowelStackLit", 0.5f, false, null, null),                // round 263: a lamp set on the towel shelves
             new Shift("PitchedSnag", "PitchedSnagLit", 0.4f, false, null, null),              // round 263: a skimmer's lantern hung in a snag
+            new Shift("ProspectHole", "ProspectHoleLit", 0.6f, false, null, null),              // round 267: a prospector's lantern on the spoil
+            new Shift("ChannelBuoy", "ChannelBuoyLit", 0.7f, false, null, null),                // round 267: a buoy's lamp lit
+            new Shift("HareMortar", "HareMortarLit", 0.6f, false, null, null),                  // round 267: a candle stood by the hare's mortar
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
