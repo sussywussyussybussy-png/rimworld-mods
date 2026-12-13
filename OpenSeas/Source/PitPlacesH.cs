@@ -950,6 +950,24 @@ namespace OpenSeas
                         Put(p, hole, c.x, c.z);
                     }
             }
+            // (round 300) and where the small stars came down that left no stone at all: star jelly, the rot of the stars,
+            // lying in lumps out on the black, mostly where the silver dust has drifted; clear of the craters
+            ThingDef jelly = F("StarJelly");
+            List<Vector3> jellies = new List<Vector3>();
+            int njel = Mathf.RoundToInt(p.Reach * 0.55f);
+            for (int t = 0; t < njel * 12 && jelly != null && jellies.Count < njel; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!p.In(c) || (c.GetTerrain(p.map) != p.hi && !Chance(0.35f))) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int i = 0; i < craters.Count && ok; i++) if ((craters[i] - v).magnitude < craterR[i] + 4f) ok = false;
+                foreach (Vector3 o in jellies) if ((o - v).magnitude < 7f) ok = false;
+                foreach (Vector3 o in teks) if ((o - v).magnitude < 3f) ok = false;
+                if (!ok || !G_Room(p, jelly, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, jelly, c.x, c.z);
+                jellies.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the unbottom

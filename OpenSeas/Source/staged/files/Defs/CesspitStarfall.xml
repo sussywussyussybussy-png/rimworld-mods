@@ -105,4 +105,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 300: star jelly on the starfall's black (PitPlacesH.cs, StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarJelly</defName>
+    <label>star jelly</label>
+    <description>Lumps of clear jelly lying on the black dust, grey-violet and glossy, with bubbles caught in them; the old name for it is the rot of the stars, for it is found in the morning where a star was seen to fall in the night and nothing else is there. Some lumps have gone slack and spread, and in one or two a black cinder lies sunk in the middle like a stone in a jelly. It smells of nothing, and it is sweet. Taken apart: the jelly, scooped up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StarJelly</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
