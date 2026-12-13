@@ -1992,6 +1992,33 @@ namespace OpenSeas
                 }
                 if (got > 0) windrows.Add(g);
             }
+            // (round 358) the pale blue was still bare between the banks: thistledown the wind took up off the fields of the
+            // world and let fall here, lying in soft drifts all over the open floor, banked deepest in the lee of the clouds;
+            // off the cloudbanks, clear of the lichen rows, the strikes, the hail and the lost things
+            ThingDef down = F("ThistledownDrift");
+            for (int z = 10; down != null && z < p.H - 10; z += 11)
+                for (int x = 10; x < p.W - 10; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main) continue;
+                    Vector3 v = p.V(c);
+                    bool lee = false;
+                    foreach (Vector3 o in clouds) { Vector3 dv = v - o; float dm = dv.magnitude; if (dm > 0.1f && dm < 20f && (dv.x * rainDir.x + dv.z * rainDir.z) / dm > 0.5f) { lee = true; break; } }
+                    if (!Chance(lee ? 0.75f : 0.45f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in windrows) if ((o - v).magnitude < 7f) { ok = false; break; }
+                    foreach (Vector3 o in strikes) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in drifts) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in losts) if ((o - v).magnitude < 3f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, down, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, down, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the beating heart

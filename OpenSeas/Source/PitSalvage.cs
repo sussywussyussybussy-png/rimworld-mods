@@ -579,6 +579,7 @@ namespace OpenSeas
             { "CloudberryPatch", new[] { Y("RawBerries", 4, 8) } },                               // round 286: berries on the clouds
             { "CloudberryPatchLit", new[] { Y("RawBerries", 4, 8) } },                             // round 299: its night twin
             { "MannaLichen",    new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                    // round 309: what the wind lets fall
+            { "ThistledownDrift", new[] { Y("Cloth", 1, 3) } },                                // round 358: the drowned sky's thistledown
             { "MannaLichenLit", new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                     // round 315: its night twin
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin

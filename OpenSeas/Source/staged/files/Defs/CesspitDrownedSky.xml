@@ -161,4 +161,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 358: thistledown drifts on the drowned sky's pale blue (PitPlacesH.cs DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThistledownDrift</defName>
+    <label>thistledown drift</label>
+    <description>A long soft drift of thistledown, the white silk parachutes of thistle seed the wind takes up off every waste field and roadside in the world and carries off, and lets fall here: thousands of them heaped loose along the line the wind blew, each a fan of fine hairs with a seed at its foot, banked deepest in the lee of the clouds. Every breath lifts a few and sets them sailing again. Now and then a spent thistle head lies in one, purple gone to silver, still shedding. Taken apart: a sack of down, which will stuff a pillow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThistledownDrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
