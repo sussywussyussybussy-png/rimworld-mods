@@ -6425,6 +6425,15 @@ sake into them (sake over ice, or chilled in the ice box): a quarter star more, 
 tapped and the glass was grown, not blown. The inspect pane says so. PitSpiculeGlass.cs, from Finished. ErrorOnce
 81241223. Not tested in the game.
 
+### Cloud bar round (13 Dec), the ash glaze
+
+Backlog 336. Taking apart an ash drift on the lava field (or its night twin) gives 2-4 OS_PitAsh, a new item (a bag of
+ash). Ten bags make OS_AshGlaze at a crafting spot (Crafting 4, 800 work), a jar of celadon glaze. At a tea ceremony in
+the jade set (after ChipCup), with a jar in the bar's reach and the set not yet glazed, the host glazes the cups: the
+set rises a quality (not past legendary), one jar is used, a message. A glazed set stays glazed (glazedSets, saved
+osGlazedSets, by thing id), and each ceremony in it after says the green came from the pit's lava field.
+PitAshGlaze.cs. ErrorOnce 81241226. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6829,7 +6838,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 333. ~~**A card for the jar.**~~ Done 13 Dec (cloud).
 334. ~~**The plane's own name.**~~ Done 13 Dec (cloud).
 335. ~~**The fin's own cup.**~~ Done 13 Dec (cloud). A regular who has been given a kept fin (328) and then gives one on themselves (332) is offered hirezake in a cup kept for it at the bar, lidded in lacquer: a quarter star, and the cup is lent to nobody else.
-336. **The ash glaze.** Ash drifts gathered from the lava field (a bag a dive) can be worked into a celadon glaze at the crafting spot: a jade set glazed so is a grade better for the ceremony, and the review says the green came from the pit.
+336. ~~**The ash glaze.**~~ Done 13 Dec (cloud).
 337. ~~**Pele's tears on the counter.**~~ Done 13 Dec (cloud). A dish of Pele's tears set on a bar's counter catches the lamplight: at night it is a small light of its own, and a diner who asks what they are is told, and the evening is a little better for the story.
 338. ~~**The cup that waits.**~~ Done 13 Dec (cloud).
 339. ~~**Two cups, one fin.**~~ Done 13 Dec (cloud). Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.

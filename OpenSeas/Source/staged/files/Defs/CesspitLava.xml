@@ -273,4 +273,63 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Bar 336: ash from the lava field's ash drifts, and a celadon glaze made of it (PitAshGlaze.cs). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitAsh</defName>
+    <label>pit ash</label>
+    <description>A bag of fine grey ash from the drifts on the cesspit's lava field, the ripples of it scooped up with a cinder or two in it. Wood ash and stone ash are what the old potters made their glazes of; this is both, and something else. Ten bags make a jar of celadon glaze at a crafting spot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitAshItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_AshGlaze</defName>
+    <label>celadon ash glaze</label>
+    <description>A stoneware jar of glaze made of the cesspit's lava-field ash ground fine and slaked: thick and grey-green, and where a run of it was fired down the side of the jar it set pale jade, the colour of deep water. At a tea ceremony in the jade set, with a jar of it in the bar's reach, the host glazes the cups with it: the set rises a quality, once, and the review always says the green came from the pit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/AshGlazeItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>All</tradeability>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>1</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <WorkToMake>800</WorkToMake>
+    </statBases>
+    <costList>
+      <OS_PitAsh>10</OS_PitAsh>
+    </costList>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
 </Defs>

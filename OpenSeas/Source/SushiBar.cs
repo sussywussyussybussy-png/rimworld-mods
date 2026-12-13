@@ -6336,6 +6336,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref cupNames, "osCupNames", LookMode.Value);
             Scribe_Collections.Look(ref firstAlone, "osFirstAlone", LookMode.Value);
             ExposeFinCups();                                                       // THE FIN'S OWN CUP (backlog 335)
+            ExposeAshGlaze();                                                      // THE ASH GLAZE (backlog 336)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (shownIds == null || shownBy == null || shownIds.Count != shownBy.Count) { shownIds = new List<int>(); shownBy = new List<string>(); }
@@ -14911,6 +14912,8 @@ namespace OpenSeas
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
                 try { if (jadeSet) ChipCup(); }       // A CHIPPED CUP
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a chipped cup: " + e, 81241114); }
+                try { if (jadeSet) PitAshGlaze.Ceremony(this, host, ref why); }      // THE ASH GLAZE (PitAshGlaze.cs, backlog 336)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the ash glaze: " + e, 81241226); }
                 try { if (jadeSet) ShowPour(ref why); }       // THE STEADY HAND'S CUP (backlog 325)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the steady hand's cup: " + e, 81241186); }
                 try { if (jadeSet) stars += FirstAloneCeremony(ref why); }       // THE CUP HANDED ON (BarHandedCup.cs, backlog 329)
