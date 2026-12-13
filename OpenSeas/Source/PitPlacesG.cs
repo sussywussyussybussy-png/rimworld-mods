@@ -674,6 +674,44 @@ namespace OpenSeas
             // light in pieces
             for (int k = 0; k < 90; k++) Pad(p, PlaceSpot(p, 6, 10f), Rand.Range(0.8f, 1.9f), p.hi);
             G_End(p, 3f);
+
+            // (round 460) the floor between. Along the cold stream, the glass the water has rolled smooth and frosted; under the
+            // spires, what they shed like a wood sheds leaves; out in the clearings, new spires coming up out of the sand, finger
+            // tall. Never near the middle or crowding what is up
+            ThingDef litterD = F("GlassLitter"), peblD = F("SeaGlass"), shootD = F("SpireShoots");
+            TerrainDef stream = G_T("OS_PitDarkSilt", p.lo);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool wet = false; int spires = 0;
+                    for (int dx = -3; dx <= 3; dx++)
+                        for (int dz = -3; dz <= 3; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map)) continue;
+                            if (Mathf.Abs(dx) <= 2 && Mathf.Abs(dz) <= 2 && q.GetTerrain(p.map) == stream) wet = true;
+                            Building e = q.GetEdifice(p.map);
+                            if (e != null && p.spire != null && e.def == p.spire) spires++;
+                        }
+                    ThingDef what = null;
+                    if (wet) { if (Chance(0.45f)) what = peblD; }
+                    else if (spires >= 3) { if (Chance(0.35f)) what = litterD; }
+                    else if (spires == 0) { if (Chance(0.3f)) what = shootD; }
+                    else if (Chance(0.15f)) what = litterD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the whale fall
