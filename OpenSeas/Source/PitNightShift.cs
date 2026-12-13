@@ -269,6 +269,9 @@ namespace OpenSeas
             new Shift("BuriedSupper", "BuriedSupperLit", 0.5f, false, null, null),              // round 319: the cook come back to the buried supper with a lantern
             new Shift("PumiceRaft", "PumiceRaftLit", 0.4f, false, null, null),                  // round 319: a night fisher's lamp set adrift on the pumice raft
             new Shift("PenShells", "PenShellsLit", 0.4f, false, null, null),                    // round 319: a silk gatherer's lantern by the pen shells
+            new Shift("Silverweed", "SilverweedLit", 0.4f, false, null, null),                  // round 323: a root-digger's lantern by the silverweed
+            new Shift("Cottongrass", "CottongrassLit", 0.45f, false, null, null),               // round 323: a watcher's stone lamp burning its wicks by the cottongrass
+            new Shift("GlassHair", "GlassHairLit", 0.4f, false, null, null),                    // round 323: a gatherer's lantern by the glass hair
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

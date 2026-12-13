@@ -139,4 +139,24 @@
     <pathCost>8</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 323: the Silverweed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SilverweedLit</defName>
+    <label>silverweed, a root-digger's lantern by it</label>
+    <description>Silverweed in a joint of the mirror floor at night, with a lantern stood down on the glass beside it: someone has come out to dig the roots after dark, when the floor shows nothing but the lamp and its twin across the seam, and gone off to fetch a fork. The leaves turned silver side up throw the light back in little flashes. Taken apart: a few handfuls of roots fit to eat, and the leaves for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SilverweedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

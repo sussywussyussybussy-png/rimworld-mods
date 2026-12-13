@@ -204,4 +204,24 @@
     <pathCost>8</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 323: the Cottongrass's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CottongrassLit</defName>
+    <label>cottongrass, a watcher's stone lamp by it</label>
+    <description>Cottongrass at the hem of a curtain of light, at night, with a watcher's lamp set down by the tuft: a half-moon dish of soapstone with a row of small flames along its straight edge, where the wicks of twisted cotton down lie in the oil. The watchers trim their wicks from the tuft they sit by, and the down left on the stalks glows in the lamplight as if the curtain had never moved off. Taken apart: a handful of the down, fit to spin or stuff, and the blades for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CottongrassLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

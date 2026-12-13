@@ -128,4 +128,24 @@
     <passability>Standable</passability>
     <pathCost>14</pathCost>
   </ThingDef>
+  <!-- Round 323: the GlassHair's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassHairLit</defName>
+    <label>glass hair, a gatherer's lantern by the drift</label>
+    <description>A drift of glass hair at night with a gatherer's lantern stood by it: the gatherers come after dark with gloves and tongs, when the threads catch the light and show where they lie, and lift the drift a lock at a time into a sack before the wind can scatter it. Taken apart: the threads of glass, gathered up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassHairLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

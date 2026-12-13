@@ -378,6 +378,7 @@ namespace OpenSeas
             { "CrackPot",       new[] { Y("Steel", 3, 5), Y("EggChickenUnfertilized", 4, 8) } },
             { "Hornito",        new[] { Y("BlocksSlate", 3, 6) } },                              // round 233: the lava gardens
             { "GlassHair",      new[] { Y("OS_PitGlass", 1, 3) } },                                // round 318: the fire lake's spun glass
+            { "GlassHairLit", new[] { Y("OS_PitGlass", 1, 3) } },                                   // round 323: its night twin
             { "SmokeRack",      new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                // round 268: the lava cooks' smoking racks
             { "SmokeRackLit", new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                   // round 271: its night twin
             { "LavaTree",       new[] { Y("BlocksSlate", 2, 4), Y("WoodLog", 0, 2) } },              // round 294: the lava gardens' tree moulds
@@ -499,7 +500,9 @@ namespace OpenSeas
             { "Gastroliths",    new[] { Y("BlocksSlate", 2, 4), Y("Silver", 1, 3) } },              // round 301: the leviathan's gizzard stones
             { "OssifrageStone", new[] { Y("BlocksSlate", 3, 5) } },                                // round 320: the bone-breaker's stone
             { "Silverweed",     new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },             // round 321: the mirror floor's silverweed
+            { "SilverweedLit", new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },               // round 323: its night twin
             { "Cottongrass",    new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                    // round 322: the aurora shelf's cottongrass
+            { "CottongrassLit", new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                     // round 323: its night twin
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin
