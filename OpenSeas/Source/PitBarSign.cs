@@ -48,6 +48,9 @@ namespace OpenSeas
                     if (pb != null && pb.diverPlates > 0) add += "\nPlates eaten watching a diver in the crystal water: " + pb.diverPlates + ".";
                     CesspitDive cd = CesspitDive.Get;                            // THE RECORD HOLDER AT THE BAR
                     if (cd != null && !cd.deepestBy.NullOrEmpty() && cd.deepest >= 2) add += "\nKnown here: " + cd.deepestBy + ", deeper than anyone" + (pb != null && pb.holderPlates > 0 ? " (seen at the bar by " + pb.holderPlates + " diners)" : "") + ".";
+                    PitBiome openL = PitBar.OpenLayer();                         // TODAY'S DEPTH
+                    if (openL != null) add += "\nToday's depth: " + openL.name + ". A plate of one of its creatures is eaten as news while the dive lasts" + (pb != null && pb.depthPlates > 0 ? " (" + pb.depthPlates + " so far)" : "") + ".";
+                    else if (pb != null && pb.depthPlates > 0) add += "\nPlates eaten fresh from the layer being dived: " + pb.depthPlates + ".";
                     add += deep > 1.001f ? "\nThe price of the deep: plates cost " + UnityEngine.Mathf.RoundToInt((deep - 1f) * 100f) + "% more for how far down the colony has been." : "\nThe price of the deep: dive past the second layer and diners will pay more to eat at the top of the hole.";
                 }
                 else if (!PitBar.Unlocked) add = PitBar.Progress();

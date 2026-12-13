@@ -7664,3 +7664,7 @@ Files: Source/PitBar.cs (RecordHolder; saved), Source/PitBarSign.cs, Source/Sush
 ### Cloud bar round (13 Dec), the name draws them
 The pit pilgrims come oftener as the pit bar's name grows: every five to nine days as before, every four to seven from a reputation of 50, every three to five from 75 (the best pit bar's name counts), and from 75 one more of them comes each time. A pilgrim who goes home from a plate of four and a half stars or better sends others: the next party comes within a day or two ("and will send others"), and the parties so sent are counted. The pit bar's inspect pane says how often they come.
 Files: Source/PitPilgrims.cs (Interval, BestRep, WordOfMouth, Line; saved), Source/SushiBar.cs (the pilgrim's tip), Source/PitBarSign.cs
+
+### Cloud bar round (13 Dec), today's depth
+While the colony has a layer of the cesspit open, a plate at the pit sushi bar made from one of that layer's own creatures (by day or by night; not its rare visitor, which PitFeast already judges) is eaten as news: a quarter star better ("a dish of the choirmaster angler, from the bone choir they are diving today"). Not at banquets. The inspect pane names the open layer and counts the plates. ErrorOnce 81241015.
+Files: Source/PitBar.cs (OpenLayer, TodaysDepth; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished)

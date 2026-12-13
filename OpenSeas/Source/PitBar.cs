@@ -47,6 +47,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref recordPlates, "osPitBarRecordPlates", 0);
             Scribe_Values.Look(ref diverPlates, "osPitBarDiverPlates", 0);
             Scribe_Values.Look(ref holderPlates, "osPitBarHolderPlates", 0);
+            Scribe_Values.Look(ref depthPlates, "osPitBarDepthPlates", 0);
         }
 
         public override void GameComponentTick()
@@ -180,6 +181,32 @@ namespace OpenSeas
             }
             return stars;
         }
+        // TODAY'S DEPTH (cloud bar round, 13 Dec). While the colony has a layer of the cesspit open, a plate at the pit bar
+        // made from one of that layer's own creatures (not its rare visitor, which PitFeast judges) is eaten as news: the
+        // diver who brought it up is still down there. A quarter star better ("a dish of the choirmaster angler, from the
+        // bone choir they are diving today"). Not at banquets. The bar counts the plates; the inspect pane names the
+        // layer while it is open.
+        public const float DepthStars = 0.25f;
+        public int depthPlates;
+        public static PitBiome OpenLayer()
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.layer == null || d.biome.NullOrEmpty() || !Find.Maps.Contains(d.layer)) return null;
+            return PitBiomes.Named(d.biome);
+        }
+        public static float TodaysDepth(Building_SushiBar bar, ThingDef dish, float stars, ref string why)
+        {
+            if (bar == null || dish == null || bar.def.defName != BarDef) return stars;
+            PitBiome open = OpenLayer();
+            ThingDef c = PitFeast.CreatureOf(dish);
+            if (open == null || c == null || PitBiomes.IsRare(c.defName)) return stars;
+            if (Array.IndexOf(open.day, c.defName) < 0 && Array.IndexOf(open.night, c.defName) < 0) return stars;
+            PitBar p = Get;
+            if (p != null) p.depthPlates++;
+            why += ", a dish of the " + c.label + ", from " + open.name + " they are diving today";
+            return stars + DepthStars;
+        }
+
         // is name one of the names in "A", "A and B" or "A, B and C"?
         static bool Holds(string by, string name)
         {
