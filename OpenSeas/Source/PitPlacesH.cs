@@ -1030,6 +1030,19 @@ namespace OpenSeas
                     Put(p, nest, c.x, c.z); nests--; break;
                 }
             }
+            // (round 225) and all over the pale blue, the things the wind took from people, come down where they came down
+            ThingDef lost = F("WindLost");
+            List<Vector3> losts = new List<Vector3>();
+            int nlost = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nlost * 8 && lost != null && losts.Count < nlost; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                bool ok = true;
+                foreach (Vector3 o in losts) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, lost, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, lost, c.x, c.z);
+                losts.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- the beating heart

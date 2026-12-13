@@ -54,4 +54,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 225: what the wind took, come down in the drowned sky, four ways (PitPlacesH.cs, DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindLost</defName>
+    <label>lost to the wind</label>
+    <description>Something the wind took off somebody, up in the real sky a long way over, and carried until it came down here in the pale blue among the clouds: an umbrella blown inside out, a good hat with a feather in it, a shirt off a washing line with the peg still on, a bundle of letters that never got where they were going. They lie where they settled, dry, as if the water were not there. Taken apart: whatever it is, for the cloth and the bits of metal in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindLost</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
