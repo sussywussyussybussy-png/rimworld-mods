@@ -6315,6 +6315,11 @@ Now: a bushi plane (OS_PitBushiPlane) can be made at either smithy (OS_PitMake_B
 Was: a hirezake fin went into one cup and was thrown away after it.
 Now: four diners in ten given hirezake ask for tsugizake, the cup topped up hot over the same fin (PitLeviathanDishes.Hirezake, which now takes the diner; Building_SushiBar.Tsugizake). It pours another sake from the stock ring, paid at half a snack sake's price (its market value), with a quarter star more and a mote over the diner. It does nothing if there is no sake in reach or the diner won't drink it. ErrorOnce 81241183. Backlog 326 struck; idea 328 added.
 
+### Cloud bar round (13 Dec), the steady hand's cup
+
+Was: a steady hand only kept the host from chipping a cup; the apprentice learned nothing from it.
+Now: at a ceremony in the jade set made by a host with a steady hand, an apprentice within twelve cells of the bar who has not a steady hand of their own pours, and the host takes the shaking cup out of their hands and finishes it (SushiBar.ShowPour, after ChipCup). The ceremony counts twice toward the apprentice's own run (SteadyCount), they learn Artistic (+150), and they remember being shown (OS_Bar_ShownThePour, +3, a day). The review says so, and the inspect pane counts the pours shown (poursShown, saved as osPoursShown). ErrorOnce 81241186. Backlog 325 struck; idea 329 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6708,10 +6713,11 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
 323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).
 324. ~~**The bushi plane.**~~ Done 13 Dec (cloud).
-325. **The steady hand's cup.** A host with a steady hand may take an apprentice's shaking cup out of their hands at the ceremony and finish the pour: the apprentice's next ceremony counts double toward their own run, and they remember being shown.
+325. ~~**The steady hand's cup.**~~ Done 13 Dec (cloud).
 326. ~~**The fin re-steeped.**~~ Done 13 Dec (cloud).
 327. **The plane passed down.** A bushi plane that has shaved a hundred plates is worn to the hand of whoever drew it most: they shave a quarter star better with it, and if the plane passes to another cook the review says whose plane it was.
 328. **The fin saved for a friend.** A regular given hirezake on a night their friend is not at the bar may ask for the fin to be kept back dry: the next evening the friend comes, it goes into their cup, half a star more for them and a small memory for both.
+329. **The cup handed on.** When an apprentice shown the pour by a steady host reaches a steady hand of their own, the host gives them a cup from the jade set to keep: it hangs by the set with their name, and the first ceremony they make alone is worth half a star more.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

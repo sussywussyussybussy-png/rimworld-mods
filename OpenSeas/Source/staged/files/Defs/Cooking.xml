@@ -3940,6 +3940,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE STEADY HAND'S CUP (backlog 325, SushiBar.ShowPour): a steady host finished the apprentice's shaking pour -->
+  <ThoughtDef>
+    <defName>OS_Bar_ShownThePour</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shown the pour</label>
+        <description>I poured at the ceremony and my hand shook, and the host put their hand over mine without a word and finished it, and the cup went down without a sound. I think I felt how it is done.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <RecipeDef>
     <defName>OS_CarveTeaSet</defName>
     <label>carve a jade tea set</label>

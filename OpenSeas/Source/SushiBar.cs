@@ -6322,6 +6322,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
+            Scribe_Values.Look(ref poursShown, "osPoursShown", 0);                  // THE STEADY HAND'S CUP (backlog 325)
             Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
             Scribe_Collections.Look(ref steadyRuns, "osSteadyRuns", LookMode.Value);
             Scribe_Collections.Look(ref steadyHands, "osSteadyHands", LookMode.Value);
@@ -11564,6 +11565,32 @@ namespace OpenSeas
             else Messages.Message(host.LabelShort + " set a cup of the jade tea set down " + how + ", and chipped it: the set is " + cq.Quality.GetLabel() + " now.", new LookTargets(set), MessageTypeDefOf.NegativeEvent, false);
         }
 
+        // THE STEADY HAND'S CUP (backlog 325, 13 Dec): at a ceremony in the jade set made by a host with a steady hand, an
+        // apprentice on hand (within ApprenticeNear of the bar) who has not a steady hand of their own pours, and the host
+        // takes the shaking cup out of their hands and finishes the pour. The ceremony counts twice toward the apprentice's
+        // own run (SteadyCount), they learn Artistic (ShowPourXp) and they remember being shown (OS_Bar_ShownThePour).
+        public const float ApprenticeNear = 12f, ShowPourXp = 150f;
+        public const string ShownPourThought = "OS_Bar_ShownThePour";
+        public int poursShown;
+
+        bool ShowPour(ref string why)
+        {
+            if (host == null || !Steady(host) || apprentice == null || apprentice == host || apprentice.Dead || !apprentice.Spawned || apprentice.Map != Map) return false;
+            if (Steady(apprentice) || apprentice.Downed || !apprentice.Position.InHorDistOf(Position, ApprenticeNear)) return false;
+            SteadyCount(apprentice, false);
+            SteadyCount(apprentice, false);
+            if (apprentice.skills != null)
+            {
+                SkillRecord sk = apprentice.skills.GetSkill(SkillDefOf.Artistic);
+                if (sk != null && !sk.TotallyDisabled) sk.Learn(ShowPourXp, true);
+            }
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ShownPourThought);
+            if (t != null && apprentice.needs != null && apprentice.needs.mood != null) apprentice.needs.mood.thoughts.memories.TryGainMemory(t);
+            poursShown++;
+            why += ", " + apprentice.LabelShort + " pouring, and " + host.LabelShort + " taking the shaking cup out of their hands to finish it without a sound";
+            return true;
+        }
+
         static readonly string[] setFirst = { "Green", "Still", "Morning", "Quiet", "Thin", "Winter", "Last", "River", "Moon", "Patient" };
         static readonly string[] setSecond = { "Hour", "Water", "Leaf", "Rain", "Mist", "Guest", "Shore", "Lantern", "Snow", "Tide" };
         // A legendary set's own name: the same every time for the same set.
@@ -14862,6 +14889,8 @@ namespace OpenSeas
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
                 try { if (jadeSet) ChipCup(); }       // A CHIPPED CUP
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a chipped cup: " + e, 81241114); }
+                try { if (jadeSet) ShowPour(ref why); }       // THE STEADY HAND'S CUP (backlog 325)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the steady hand's cup: " + e, 81241186); }
                 if (Rand.Chance(1f / 3f))
                 {
                     try
@@ -16809,6 +16838,7 @@ if (BarProgress.FishOfDay != null)
                 var names = new List<string>();
                 foreach (Pawn sp in Map.mapPawns.FreeColonistsSpawned) if (steadyHands.Contains(sp.thingIDNumber)) names.Add(sp.LabelShort);
                 if (names.Count > 0) sb.AppendLine("A steady hand with the jade set (never chips a cup): " + string.Join(", ", names.ToArray()) + ".");
+                if (poursShown > 0) sb.AppendLine("Pours finished for the apprentice by a steady hand: " + poursShown + ".");
             }
             if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
