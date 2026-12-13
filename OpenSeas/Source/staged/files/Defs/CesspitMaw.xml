@@ -58,4 +58,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 340: bitten oars lying in the black maw's lanes, drawn in towards the throat (PitPlacesH.cs, MawLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BittenOars</defName>
+    <label>bitten oars</label>
+    <description>Oars bitten through, lying in the lanes between the rows of teeth where everything in the maw slowly goes towards the throat: the looms snapped off clean in a row of little notches, the blades still in their village colours, red or blue, and here and there a rowlock still on, or a length of thwart with a half moon taken out of the end. Boats come too close looking for the big fish that lie up in the dark, and come back rowing with their hands. Taken apart: the oars, good ash, for the fire or for mending.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BittenOars</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

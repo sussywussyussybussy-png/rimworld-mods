@@ -1745,6 +1745,24 @@ namespace OpenSeas
                 Put(p, d, c.x, c.z);
                 if (isSkiff) skiffs--; else tackles--;
             }
+            // (round 340) more of what it has had: bitten oars lying in the open lanes between the rows, out past the milk
+            // teeth, thicker the nearer the throat, the way everything in the maw goes; kept off the rows themselves
+            ThingDef oars = F("BittenOars");
+            List<Vector3> oarAt = new List<Vector3>();
+            int wantO = Mathf.RoundToInt(p.Reach * 0.5f);
+            for (int t = 0; t < wantO * 12 && oars != null && oarAt.Count < wantO; t++)
+            {
+                float r = Mathf.Lerp(44f, p.Reach * 1.3f, Rand.Value * Rand.Value);
+                float a0 = spin + Rand.RangeInclusive(0, arms - 1) * 360f / arms + 180f / arms + Rand.Range(-0.22f, 0.22f) * 360f / arms;
+                Vector3 at = p.MidV + Vector3Utility.FromAngleFlat(a0 + twist * (float)Math.Log(r / 15f)) * r;
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == p.hi || c.GetEdifice(p.map) != null) continue;
+                bool ok = true;
+                foreach (Vector3 o in oarAt) if ((o - at).magnitude < 7f) ok = false;
+                if (!ok || !G_Room(p, oars, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, oars, c.x, c.z);
+                oarAt.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the drowned sky
