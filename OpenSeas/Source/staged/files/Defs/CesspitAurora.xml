@@ -286,4 +286,24 @@
     <pathCost>6</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 403: the FrostFlowers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFlowersLit</defName>
+    <label>frost flowers, lit</label>
+    <description>The frost flowers in the dark hollows at night, under the curtains: every frond lit pale green from inside, as if the ice had drunk the light all day, and the tips of them burning green and rose, so each rosette is a little fire of cold colours on the black grit. They go out one by one as the curtains move off. Taken apart: nothing but cold water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFlowersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

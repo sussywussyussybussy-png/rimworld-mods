@@ -168,4 +168,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 403: the SunkHouses's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkHousesLit</defName>
+    <label>sunk houses, glowing</label>
+    <description>The larvaceans' sunk houses at night: the mucus they are spun from glows blue-white wherever the current touches it, as the living houses do in the water above, so the upper shelf is strewn with pale lit bags, and the folded filter wings inside each one brightest. The snow caught on them shines like frost. Taken apart: a handful of jelly, and the light runs off the fingers.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkHousesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,215,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

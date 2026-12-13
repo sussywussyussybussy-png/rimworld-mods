@@ -17330,6 +17330,24 @@
     </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedZooidsLit</defName>
+    <label>fallen links (lit)</label>
+    <description>The fallen links at night, when every bell and leaf along the thread lights up at once, as if the chain still thought it was part of the curtain: a violet that runs along the loops in slow pulses from one end to the other and back, brightest where the eggs are. By morning most of them have gone out for good. Taken apart: the eggs, if there are any.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedZooidsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(205,150,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_SnowMounds</defName>
     <label>marine snow</label>
     <description>What falls through the curtain's light all the time, very slowly, like snow: flakes of everything that ever lived further up, dead and drifting down. Down here it has drifted into soft pale heaps against the stones and in the hollows of the silt, light as ash, and it goes up in a cloud if anything touches it. Across one heap runs the double row of dimples a sea pig left walking over it. Taken apart: a pinch of salt, when the rest has been rinsed away.</description>

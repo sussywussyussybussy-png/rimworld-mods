@@ -787,6 +787,7 @@ namespace OpenSeas
             { "WormCasts",     new[] { Y("OS_PitEggs", 0, 1) } },
             { "TilefishBurrows", new[] { Y("BlocksSlate", 0, 1), Y("OS_SeaSalt", 0, 1) } },   // round 400: the twilight slope
             { "SunkHouses",    new[] { Y("InsectJelly", 0, 1) } },
+            { "SunkHousesLit", new[] { Y("InsectJelly", 0, 1) } }, // round 403: its night twin
             // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders
             { "SunkDinghyLit", new[] { Y("WoodLog", 6, 12), Y("Steel", 1, 2), Y("Chemfuel", 0, 2) } },
             { "HullRibs",      new[] { Y("WoodLog", 10, 20), Y("Steel", 1, 4) } },
@@ -836,6 +837,7 @@ namespace OpenSeas
             { "FallenPanes",   new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } },
             { "FallenPanesLit", new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } }, // round 399: its night twin
             { "ShedZooids",    new[] { Y("OS_PitEggs", 0, 2) } },
+            { "ShedZooidsLit", new[] { Y("OS_PitEggs", 0, 2) } },
             { "SnowMounds",    new[] { Y("OS_SeaSalt", 0, 1) } },
             // the hospital
             { "OperatingTable",  new[] { Y("Steel", 6, 12), Y("MedicineIndustrial", 0, 1) } },
