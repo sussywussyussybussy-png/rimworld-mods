@@ -389,6 +389,7 @@ namespace OpenSeas
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
+            { "SeedTraysLit",    new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },   // round 245: its night twin
             { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
@@ -411,6 +412,7 @@ namespace OpenSeas
             { "SurveyStake",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: the unbottom's surveyors
             { "SurveyStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: its night twin
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
+            { "ChainedHookLit",  new[] { Y("Steel", 25, 40) } },   // round 245: its night twin
             { "HuntersBlind",   new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },
             { "CastPellet",     new[] { Y("Steel", 2, 5), Y("Leather_Plain", 1, 2), Y("Silver", 0, 6) } },   // round 242: the leviathan's road
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
@@ -420,6 +422,7 @@ namespace OpenSeas
             { "SampleCaseLit", new[] { Y("OS_PitGlass", 3, 6), Y("Gold", 0, 1), Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },   // round 236: its night twin
             { "RolledBoulder",  new[] { Y("BlocksMarble", 4, 8), Y("OS_PitGlass", 0, 1) } },          // round 239: the hollow moon's boulders
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
+            { "SwallowedSkiffLit", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },   // round 245: its night twin
             { "ToothTackle",    new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },
             { "ToothTackleLit", new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },   // round 204: its night twin
             { "RainbowPot",     new[] { Y("Gold", 3, 6), Y("Silver", 10, 25), Y("Steel", 4, 6) } },   // round 196: the drowned sky

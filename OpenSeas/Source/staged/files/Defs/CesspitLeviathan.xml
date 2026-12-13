@@ -55,4 +55,21 @@
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChainedHookLit</defName>
+    <label>great hook, a lantern on it</label>
+    <description>The great hook at night, with a lantern hung from its bend on a short chain, burning there for a lure, as if what uses the road might come up out of it to the light where the bait used to be. Taken apart: a great deal of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChainedHookLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

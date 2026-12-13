@@ -56,4 +56,21 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeedTraysLit</defName>
+    <label>seed trays, a lantern on them</label>
+    <description>The rack of seed trays at night, with a lantern stood on its top, the young clams in the trays below opening a little toward its light. The farmers look in on them after dark. Taken apart: the frame and the netting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeedTraysLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

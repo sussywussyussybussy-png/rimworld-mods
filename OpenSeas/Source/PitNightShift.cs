@@ -209,6 +209,9 @@ namespace OpenSeas
             new Shift("SieveCradle", "SieveCradleLit", 0.7f, false, null, null),             // round 241: a lantern on the amber washers' cradle
             new Shift("PlasterJackets", "PlasterJacketsLit", 0.6f, false, null, null),       // round 241: a candle on the jackets
             new Shift("HaulingSledge", "HaulingSledgeLit", 1f, false, null, null),           // round 241: a lantern on the star-haulers' sledge
+            new Shift("SwallowedSkiff", "SwallowedSkiffLit", 0.7f, false, null, null),       // round 245: a lantern in the bitten skiff
+            new Shift("SeedTrays", "SeedTraysLit", 0.6f, false, null, null),                 // round 245: a lantern on the pearl farmers' trays
+            new Shift("ChainedHook", "ChainedHookLit", 0.6f, false, null, null),             // round 245: a lantern on the great hook for a lure
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

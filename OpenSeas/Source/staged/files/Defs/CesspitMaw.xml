@@ -41,4 +41,21 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SwallowedSkiffLit</defName>
+    <label>bitten skiff, a lantern in it</label>
+    <description>The front half of the blue skiff at night, with a hand lantern stood on its thwart between the shipped oars, lighting the clean bitten edge behind it and the nearest of the teeth. Somebody sat out here in what was left of it. Taken apart: the planking and the nails.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SwallowedSkiffLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
