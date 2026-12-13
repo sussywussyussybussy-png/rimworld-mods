@@ -1728,6 +1728,35 @@ namespace OpenSeas
                     patches.Add(v); want--;
                 }
             }
+            // (round 309) out on the pale blue, windrows of manna lichen: the wandering lichen the wind carries for days and
+            // lets fall, lying in rows across the way it blew, three to five lumps to a row; off the cloudbanks, clear of
+            // the strikes and the hail
+            ThingDef manna = F("MannaLichen");
+            Vector3 across = new Vector3(rainDir.z, 0f, -rainDir.x);
+            List<Vector3> windrows = new List<Vector3>();
+            int nrow = Mathf.RoundToInt(p.Reach * 0.25f);
+            for (int t = 0; t < nrow * 12 && manna != null && windrows.Count < nrow; t++)
+            {
+                Vector3 g = PlaceSpot(p, 10, 14f);
+                IntVec3 gc = g.ToIntVec3();
+                if (!p.In(gc) || gc.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                foreach (Vector3 o in windrows) if ((o - g).magnitude < 13f) ok = false;
+                foreach (Vector3 o in strikes) if ((o - g).magnitude < 6f) ok = false;
+                foreach (Vector3 o in drifts) if ((o - g).magnitude < 6f) ok = false;
+                foreach (Vector3 o in losts) if ((o - g).magnitude < 4f) ok = false;
+                if (!ok) continue;
+                int want = Rand.RangeInclusive(3, 5), got = 0;
+                float bend = Rand.Range(-0.8f, 0.8f);
+                for (int k = 0; k < want + 2 && got < want; k++)
+                {
+                    float u = (k - (want - 1) * 0.5f) * 2.2f;
+                    IntVec3 c = (g + across * u + rainDir * (bend * u * u * 0.15f + Rand.Range(-0.5f, 0.5f))).ToIntVec3();
+                    if (!p.In(c) || c.GetTerrain(p.map) != p.main || !G_Room(p, manna, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, manna, c.x, c.z); got++;
+                }
+                if (got > 0) windrows.Add(g);
+            }
         }
 
         // ---------------------------------------------------------------- the beating heart

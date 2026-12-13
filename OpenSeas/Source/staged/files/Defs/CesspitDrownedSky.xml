@@ -128,4 +128,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MannaLichen</defName>
+    <label>manna lichen</label>
+    <description>A windrow of grey-white lumps the size of walnuts, crinkled like dried bread, lying across the floor the way the wind left them. It is the wandering lichen, which grows on nothing and roots nowhere: the wind tears it off the high stones and carries it for days and lets it fall in drifts, and in hungry years whole towns have gone out to gather it off their fields and called it bread from heaven. Here it fell out of the sky below. Taken apart: the lichen, which grinds and bakes, and does for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MannaLichen</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
 </Defs>
