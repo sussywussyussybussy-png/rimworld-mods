@@ -1877,6 +1877,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, pigs, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, pigs, c.x, c.z);
                 }
+            // (round 433) between the herds the abyss was still a fifth bare: whale barnacles the leviathan scrapes off
+            // its hide as it passes, thickest near the road and thinning out away from it, and on the bone sand broken
+            // bone with the red bone-eating worms rooted in it; never in the road, its walls or its gullies
+            ThingDef shed = F("SloughedBarnacles"), snot = F("SnotFlowers");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c) - p.MidV;
+                    float tt = H_Dot(v, dir), off = Mathf.Abs(H_Dot(v, side) - Mathf.Sin(tt * 0.018f + ph) * 16f + Mathf.Sin(ph) * 16f);
+                    if (off < 23f) continue;
+                    TerrainDef ter = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (ter == p.hi) { if (Chance(0.42f)) what = snot; }
+                    else if (Chance(off < 50f ? 0.55f : 0.32f)) what = shed;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the hollow moon
