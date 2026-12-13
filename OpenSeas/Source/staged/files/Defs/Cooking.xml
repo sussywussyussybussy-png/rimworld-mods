@@ -5917,6 +5917,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- READY FOR THE VISIT (Building_SushiBar.ReadyForVisit): the bar spotless on the inspection's eve. -->
+  <ThoughtDef>
+    <defName>OS_BarReadyForVisit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ready for the inspector</label>
+        <description>Not a speck on the floor and nothing going off. Let them come and look.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- LOYAL TO THE HOUSE (Rival.PayBonus and Poach in BarProgress.cs): a cook paid a bonus twice. -->
   <ThoughtDef>
     <defName>OS_LoyalToTheHouse</defName>

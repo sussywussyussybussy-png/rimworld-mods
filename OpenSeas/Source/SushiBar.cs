@@ -4472,6 +4472,7 @@ namespace OpenSeas
         public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
         public int inspectorPlates;                 // lines the inspector has written on the certificate
         public bool inspectionWarned, cleanNow;
+        public bool readyTold;                      // READY FOR THE VISIT: told on this inspection's eve
         public int cleanRun;                        // clean bills in a row (the certificate on the wall)
         public List<int> cleanTicks = new List<int>();      // THE SPOTLESS YEAR (round 1662): when each clean bill since the last fine came
         public bool spotless;                               // four of them inside a year: the house is patient-with until a fine
@@ -6100,6 +6101,7 @@ namespace OpenSeas
             Scribe_References.Look(ref tallyB, "tallyB");
             Scribe_Values.Look(ref catWelcome, "catWelcome", true);
             Scribe_Values.Look(ref nextInspection, "nextInspection");
+            Scribe_Values.Look(ref readyTold, "osReadyTold", false);
             Scribe_Values.Look(ref cleanBills, "cleanBills");
             Scribe_Values.Look(ref cleanRun, "cleanRun");
             Scribe_Collections.Look(ref cleanTicks, "cleanTicks", LookMode.Value);       // THE SPOTLESS YEAR (round 1662)
@@ -11186,7 +11188,7 @@ namespace OpenSeas
                 return "";
             }
             inspectorPlates++;
-            if (nextInspection > 0) nextInspection += 5 * Day;
+            if (nextInspection > 0) { nextInspection += 5 * Day; readyTold = false; }
             Messages.Message(diner.LabelShort + " at " + Label + " was the health inspector, staying for a plate after the clean bill. They have written a line on the certificate, and the next inspection is put back five days.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             return " The inspector ate here and wrote it on the certificate.";
         }
@@ -12165,6 +12167,21 @@ namespace OpenSeas
             if (filth > 0 && MouserOn) filth--;        // THE MOUSER
         }
 
+        // READY FOR THE VISIT (cloud bar round, 13 Dec; readyTold, saved). On the eve of an inspection (the last six hours),
+        // if the ring has no filth at all and nothing going off, a quiet message says so once, and the host goes into the
+        // day a little calmer (OS_BarReadyForVisit, +3 for a day).
+        void ReadyForVisit(int now)
+        {
+            if (readyTold || now < nextInspection - Day / 4 || now >= nextInspection) return;
+            int dirt, off;
+            Faults(out dirt, out off);
+            if (dirt > 0 || off > 0) return;
+            readyTold = true;
+            ThoughtDef calm = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarReadyForVisit");
+            if (calm != null && host != null && !host.Dead && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(calm);
+            Messages.Message(Label + " is ready for the inspector: not a speck on the floor and nothing going off in the ring." + (host != null ? " " + host.LabelShort + " can sleep on it." : ""), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         void Inspection(int now)
         {
             if (nextInspection == 0) { nextInspection = now + Rand.Range(10 * Day, 15 * Day); return; }
@@ -12176,9 +12193,12 @@ namespace OpenSeas
                 int warnDays = Mathf.Max(1, Mathf.RoundToInt((nextInspection - now) / (float)Day));
                 Find.LetterStack.ReceiveLetter(warnDays <= 1 ? "Inspector tomorrow" : "Inspector in " + warnDays + " days", (gilt ? "Ten clean bills earn a house some notice. " : "") + "The health inspector will look over " + Label + (warnDays <= 1 ? " in a day." : " in " + warnDays + " days.") + " What is counted, within the ring where its stock lies: filth on the floor (three pieces are forgiven) and food that has begun to go off." + HygieneWarn + " A clean bar earns a clean bill of health; faults are fined in silver.", LetterDefOf.NeutralEvent, new LookTargets(this));
             }
+            try { ReadyForVisit(now); }       // READY FOR THE VISIT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ready for the visit: " + e, 81241013); }
             if (now < nextInspection) return;
             nextInspection = now + Rand.Range(13 * Day, 17 * Day);
             inspectionWarned = false;
+            readyTold = false;
             int filth, spoiling;
             Faults(out filth, out spoiling);
             int over = Math.Max(0, filth - 3);

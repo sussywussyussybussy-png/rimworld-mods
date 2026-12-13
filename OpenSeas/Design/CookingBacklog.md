@@ -5902,6 +5902,12 @@ OS_KitchenNamed (+5 for ten days), and a cook whose name comes down for another'
 ten days). ErrorOnce 81241012.
 Files: Source/SushiBar.cs (NameKitchen, KitchenNamed, LoyalCooks; gizmo, inspect, Finished), Defs Cooking.xml
 
+### Cloud bar round (13 Dec), ready for the visit
+In the last six hours before an inspection, if the ring has no filth at all and nothing going off (Faults), a quiet
+message says the bar is ready for the inspector, once (readyTold, saved; reset when the inspection is held or put
+back), and the host has OS_BarReadyForVisit (+3 for a day). ErrorOnce 81241013.
+Files: Source/SushiBar.cs (ReadyForVisit, Inspection), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5936,7 +5942,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector.
 18. **The spotless year.** Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
 19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
-20. **Ready for the visit.** When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
+20. ~~**Ready for the visit.**~~ Done 13 Dec (cloud). When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
 21. ~~**Wet floor.**~~ Done in round 1500. For an hour after the mop has been round, a diner walking in may slip (a small stumble and a laugh from the bar, no injury): a short good memory for those who saw it and a short bad one for the one who slipped.
 22. **The apprentice's bucket.** With a mop and bucket by the bar, an apprentice with nothing to do mops by themselves and learns a little Social from the regulars who talk to them as they work.
 23. **Season box on the prep list.** Bills the catch board's prep list writes are ticked "fish in season only" by themselves when the board's own toggle says so, and the list notes which plates wait for a fish to come into season.
