@@ -6461,6 +6461,16 @@ time on each such day, the bar's name rises a point, the slayer (if on the bar's
 +5, two days), and a message; the day is kept in PitLeviathans.barServed. The slayer is named if known; one slain before
 slayers were kept is drunk to as "the divers who slew it". PitSlayer.Toast. ErrorOnce 81241236. Not tested in the game.
 
+### Cloud bar round (13 Dec), a hunter of the deep
+
+Backlog 343. Every slaying's slayer is now kept (PitLeviathans.hunts, "colonist id:leviathan", saved); a colonist who
+has slain two different leviathans is a hunter of the deep, and a message says so the day they become one. At either
+bar, a dish reviewed with a hunter up and about within ten cells: the diners stood up when they came in (a quarter star,
+and the review says so); the first time each day at each bar the hunter remembers it (OS_Bar_StoodFor, +4, a day) and
+the bar's name rises half a point. A trader on the bar's map while a hunter is on it asks after them by name, once per
+trader (OS_Bar_AskedAfter, +3, two days, and a message). PitSlayer.Hunter, Kills, Asked. ErrorOnce 81241237. Not tested
+in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6872,7 +6882,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 340. ~~**Spicule glass.**~~ Done 13 Dec (cloud).
 341. ~~**The slayer at the counter.**~~ Done 13 Dec (cloud). The colonist who struck the last blow at a leviathan is its slayer: when its dish is served with them by the bar, the diner asks how it was done and they tell it, half a star more.
 342. ~~**The slayer's toast.**~~ Done 13 Dec (cloud).
-343. **A hunter of the deep.** A colonist who has slain two different leviathans is known at the bars: diners seated when they come in stand up, the review says so, and traders ask after them by name.
+343. ~~**A hunter of the deep.**~~ Done 13 Dec (cloud).
 344. **The place laid.** When a leviathan's slayer dies, the next dish of that leviathan served at the pit bar is served with a place laid for them at the counter, and every diner there that evening remembers it.
 345. **The story bought.** A trader at the bar while a slayer tells their story offers silver for it, to tell at other fires: the slayer may take it, and the leviathan is heard of in that faction's settlements.
 346. **The eye in brine.** The eye of a slain leviathan kept in a jar of brine in the pit bar's reach turns at night to follow the host: a diner who notices it is thrilled or unsettled, by their nature, and says so in the review.

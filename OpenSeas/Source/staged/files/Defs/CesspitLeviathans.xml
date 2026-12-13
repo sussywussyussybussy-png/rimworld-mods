@@ -2396,4 +2396,29 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 343: a hunter of the deep (PitSlayer.Hunter). -->
+  <ThoughtDef>
+    <defName>OS_Bar_StoodFor</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bar stood for me</label>
+        <description>I came into the bar and the diners stood up. Two leviathans. I suppose that is what it is for.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_AskedAfter</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked after by name</label>
+        <description>A trader I have never met asked after me by name. They had heard about the leviathans in a settlement I have never been to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
