@@ -369,6 +369,7 @@ namespace OpenSeas
             { "FallenChimney",  new[] { Y("Steel", 14, 24), Y("Gold", 1, 4) } },
             { "EggBasket",      new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: the vent cooks
             { "EggBasketLit",   new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: its night twin
+            { "BuriedSupper",   new[] { Y("MealSimple", 1, 2), Y("Cloth", 0, 1) } },                  // round 317: the vent cooks' pit supper
             { "Tubeworms",      new[] { Y("Leather_Plain", 1, 3) } },                            // round 234: the brine vents' rift
             { "SulphideLumps",  new[] { Y("Steel", 2, 4), Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 248: the brine vents
             { "NoduleField",    new[] { Y("Steel", 3, 6), Y("Silver", 0, 2) } },                   // round 285: the far plains' nodules

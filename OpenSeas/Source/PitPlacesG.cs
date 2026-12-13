@@ -1534,6 +1534,24 @@ namespace OpenSeas
             }
             G_End(p, 4f);
             G_TidyWith(p, 80, new List<ThingDef> { worms, ore, nod, cold });                              // the rim can close a corner off
+            // (round 317) the cooks' other way: a supper buried in the hot crust to cook under wet sacking, on the crust by
+            // the rift or out in the little fields of vents, clear of the geysers and the tubeworm bushes
+            ThingDef supper = F("BuriedSupper");
+            List<Vector3> suppers = new List<Vector3>();
+            int nsup = Mathf.RoundToInt(p.Reach * 0.09f);
+            for (int t = 0; t < nsup * 250 && supper != null && suppers.Count < nsup; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                if (!p.In(c) || p.Middle(c) || c.GetTerrain(p.map) != crust) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                foreach (Vector3 q in suppers) if ((q - v).magnitude < 14f) ok = false;
+                foreach (Vector3 q in bushes) if ((q - v).magnitude < 3.5f) ok = false;
+                foreach (IntVec3 q in spouts) if (q.InHorDistOf(c, 3f)) ok = false;
+                if (!ok || !G_Room(p, supper, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, supper, c.x, c.z);
+                suppers.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the lava gardens

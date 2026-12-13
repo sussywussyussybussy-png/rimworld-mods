@@ -99,4 +99,17 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BuriedSupper</defName>
+    <label>buried supper</label>
+    <description>A supper put down to cook in the warm crust: a hole dug where the ground is hot enough to hurt a bare foot, a basket of food done up in leaves let down into it, wet sacking over the top weighted at the corners with stones, and a stick with a rag on it so the cook can find it again. Steam leaks out round the edges and smells of dinner. Nobody has come back for it yet. Taken apart: the supper, cooked through, and the sacking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BuriedSupper</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>
