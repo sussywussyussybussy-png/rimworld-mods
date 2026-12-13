@@ -6164,6 +6164,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref whiteWorks, "whiteWorks");
             Scribe_Values.Look(ref stallAt, "stallAt");
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
+            Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
             Scribe_Values.Look(ref stallSold, "stallSold");
             Scribe_Values.Look(ref stallSilver, "stallSilver");
@@ -11073,6 +11074,8 @@ namespace OpenSeas
         // ordinary plate an hour (the cheapest dish in the bar's stock that is not a grand one) at the bar's plain price,
         // no festival quarter on it, while the bar is open and in its hours. Nobody is seated and nobody reviews it.
         // Counted in the inspect pane. Not on a festival night (the stall is busy) or at a banquet or wedding.
+        HashSet<int> sweetParties = new HashSet<int>();      // SWEETS FOR THE CHILDREN: lords whose child was given one (not saved)
+        public int sweetsGiven;
         int marketAt;
         public int marketSold, marketSilver;
         void MarketStall(int now)
@@ -14994,8 +14997,27 @@ namespace OpenSeas
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
             try
             {
+                // SWEETS FOR THE CHILDREN (backlog 45, cloud bar round, 13 Dec): a visiting child is given a matcha sweet
+                // for nothing, whatever the stars, and remembers it (OS_GivenASweet); the grown-ups of the same party tip a
+                // tenth more after. Which parties have had one is kept for the evening only.
+                bool child = !feast && !rival && diner.Faction != Faction.OfPlayer && diner.DevelopmentalStage == DevelopmentalStage.Child;
+                Lord party = diner.GetLord();
+                if (!child && party != null && sweetParties.Contains(party.loadID) && !feast) { tip += 0.1f; why += ", and their child was given a sweet"; }
+                Thing kidSweet = child ? InReach(SweetName) : null;
+                if (kidSweet != null)
+                {
+                    UseNote(kidSweet);
+                    Thing oneKid = kidSweet.stackCount > 1 ? kidSweet.SplitOff(1) : kidSweet;
+                    if (!oneKid.Destroyed) oneKid.Destroy(DestroyMode.Vanish);
+                    if (party != null) { if (sweetParties.Count > 40) sweetParties.Clear(); sweetParties.Add(party.loadID); }
+                    ThoughtDef given = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_GivenASweet");
+                    if (given != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(given);
+                    if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "a sweet for the child", new Color(0.8f, 1f, 0.75f), 3.5f);
+                    sweetsGiven++;
+                    why += ", and given a matcha sweet for nothing";
+                }
                 // MATCHA SWEETS
-                Thing sweet = stars >= 4f && !feast && !rival ? InReach(SweetName) : null;
+                Thing sweet = stars >= 4f && !feast && !rival && !child ? InReach(SweetName) : null;
                 if (sweet != null)
                 {
                     price += sweet.MarketValue * 2f * (1.1f + 0.9f * reputation / 100f);
@@ -15988,6 +16010,7 @@ if (BarProgress.FishOfDay != null)
             }
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             if (festivalStage == 2 && stallSold > 0) sb.AppendLine("The stall outside has sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " tonight (" + stallSilver + " silver).");
+            if (sweetsGiven > 0) sb.AppendLine("Matcha sweets given to children: " + sweetsGiven + ".");      // SWEETS FOR THE CHILDREN
             if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());

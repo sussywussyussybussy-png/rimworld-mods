@@ -8543,4 +8543,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- SWEETS FOR THE CHILDREN (Building_SushiBar, Finished): a visiting child given a matcha sweet for nothing. -->
+  <ThoughtDef>
+    <defName>OS_GivenASweet</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given a sweet</label>
+        <description>The person at the bar gave me a green sweet and did not even ask for anything. It was soft inside. I am going to go there again.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

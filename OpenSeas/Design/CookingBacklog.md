@@ -6052,6 +6052,13 @@ reviews it. There is a mote at the stall, and the inspect pane counts plates and
 are saved. ErrorOnce 81241041.
 Files: Source/SushiBar.cs (MarketStall)
 
+### Cloud bar round (13 Dec), sweets for the children
+A visiting child who finishes a plate is given a matcha sweet free, whatever the stars, if there is one in the bar's
+reach. They get "given a sweet" (+5 mood for three days) and a mote. The grown-ups of the same party (same lord) who
+finish after tip a tenth more ("and their child was given a sweet"). A child never gets the ordinary paid sweet.
+Which parties had a sweet is kept for the evening only. sweetsGiven is saved and shown in the inspect pane.
+Files: Source/SushiBar.cs (Finished, at the matcha sweets), Defs Cooking.xml (OS_GivenASweet)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6111,7 +6118,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 42. **Ceremony day.** Once a season the host may hold the ceremony for all honoured regulars at once (a gizmo): they are invited for one evening, the tea is poured for each, and the bar's name rises a point for every one who came.
 43. ~~**Running low.**~~ Done 13 Dec (cloud). When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
-45. **Sweets for the children.** A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
+45. ~~**Sweets for the children.**~~ Done 13 Dec (cloud). A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
 46. **A box to take home.** A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
 47. **The cook's cup.** A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
 48. **Tea for the apprentice.** With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
