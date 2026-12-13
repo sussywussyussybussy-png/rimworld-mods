@@ -206,8 +206,14 @@ small pale eye in a ring of bone. It has no teeth, but two blades of bone for ja
   - It moves every 700 ticks or so (420 enraged), with warnings three fifths as long when enraged.
 - **Leaves:** its helmet (`OS_PitOldJawHelm`, a trophy) and the gizzard stones it ground its food with, polished green
   (jade 10-20). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
-- **Built (13 Dec, cloud):** `OldJaw` in `PitOldJaw.cs`. Art: `tools/cesspit-art/art_oldjaw.py`. Its dishes are
-  still to come.
+- **Built (13 Dec, cloud):** `OldJaw` in `PitOldJaw.cs`. Art: `tools/cesspit-art/art_oldjaw.py`.
+- **Dishes (13 Dec):**
+  - *Old jaw usuzukuri* (raw): its flesh cut paper-thin and laid in an ammonite's coil on a slab of
+    the fossil bed. It gives `OS_PitDeepTime` for a day (learning +0.25).
+  - *Plate-roasted Old Jaw* (a piece of the flank roasted in a plate of its own helmet with one sea salt; counter or
+    stove). It gives `OS_PitBoneHide` for a day (sharp and blunt armour +0.12).
+  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_oldjawdishes.py`. The helmet's use at a
+    bar is still to come.
 
 ## At the sushi bars
 

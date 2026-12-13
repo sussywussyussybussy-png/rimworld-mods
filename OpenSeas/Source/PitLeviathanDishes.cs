@@ -53,10 +53,15 @@
 //    stove: a length of the great claw boiled with two of sea salt and cracked at the table). Whoever eats the nigiri has
 //    a house on their back for a day (OS_PitHouseOnBack: they carry 40 more); whoever eats the claw has a voice like a
 //    bell for a day (OS_PitBellVoice: social impact +0.3, negotiation +0.15).
+//  - THE OLD JAW (13 Dec): old jaw usuzukuri (OS_Dish_Signature_OldJaw, raw: its flesh cut paper-thin and laid in an
+//    ammonite's coil on a slab of the fossil bed) and plate-roasted Old Jaw (OS_Dish_Signature_PlateRoast, cooked, also on
+//    a stove: a piece of the flank roasted in a plate of its own helmet, with one of sea salt). Whoever eats the usuzukuri
+//    has deep time for a day (OS_PitDeepTime: learning +0.25); whoever eats the roast a hide like a helmet for a day
+//    (OS_PitBoneHide: sharp and blunt armour +0.12).
 //  - ITS BELL AT A BAR (in Review): the Steeple Crab's bell (OS_PitSteepleBell) in a bar's reach is rung for every dish of
 //    a leviathan served there: BellStars more, and the bar's name rises BellFame each time, and the review says so.
 // ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
-// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20. Not tested in game. C# 5.
+// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20, 81241125. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -82,6 +87,7 @@ namespace OpenSeas
         public const float ViperPatience = 1.25f;
         public const string CrabNigiriDef = "OS_Dish_Signature_SteepleCrab", BellClawDef = "OS_Dish_Signature_BellClaw", HouseDef = "OS_PitHouseOnBack", BellVoiceDef = "OS_PitBellVoice", SteepleBellDef = "OS_PitSteepleBell";
         public const float BellStars = 0.3f, BellFame = 0.25f;
+        public const string JawRawDef = "OS_Dish_Signature_OldJaw", PlateRoastDef = "OS_Dish_Signature_PlateRoast", DeepTimeDef = "OS_PitDeepTime", BoneHideDef = "OS_PitBoneHide";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
@@ -98,6 +104,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_ViperHotpot", "LashViper" },
             { "OS_Dish_Signature_SteepleCrab", "SteepleCrab" },
             { "OS_Dish_Signature_BellClaw", "SteepleCrab" },
+            { "OS_Dish_Signature_OldJaw", "OldJaw" },
+            { "OS_Dish_Signature_PlateRoast", "OldJaw" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -157,6 +165,7 @@ namespace OpenSeas
             if (eaten.def.defName == BorerSashimiDef || eaten.def.defName == KeelSmokedDef) { BorerAte(p, eaten.def.defName == BorerSashimiDef); return; }
             if (eaten.def.defName == ViperSashimiDef || eaten.def.defName == HotpotDef) { ViperAte(p, eaten.def.defName == ViperSashimiDef); return; }
             if (eaten.def.defName == CrabNigiriDef || eaten.def.defName == BellClawDef) { CrabAte(p, eaten.def.defName == CrabNigiriDef); return; }
+            if (eaten.def.defName == JawRawDef || eaten.def.defName == PlateRoastDef) { JawAte(p, eaten.def.defName == JawRawDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -255,6 +264,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Steeple Crab's claw, cracked at the table with a blow that rang like a bell, and for a day they talk the way it rang: people listen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's dishes: " + e, 81241119); }
+        }
+
+        // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
+        static void JawAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? DeepTimeDef : BoneHideDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten old jaw usuzukuri, laid in an ammonite's coil on a slab of the fossil bed, and for a day they think in ages: they learn a quarter as fast again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the Old Jaw's flank roasted in a plate of its own helmet, and for a day blows land on them a little softer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's dishes: " + e, 81241125); }
         }
 
         // the Lash Viper's head by the counter: the seated diners stand and stare at it, and wait the longer for it
