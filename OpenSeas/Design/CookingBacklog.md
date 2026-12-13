@@ -5848,6 +5848,12 @@ bar's cook of the month, the round is drunk to the cook: "To the cook!" over the
 the cook has OS_BarToastedCook (+4 for a day) wherever they are on any map.
 Files: Source/SushiBar.cs (Toast), Defs Cooking.xml
 
+### Cloud bar round (13 Dec), toasts remembered
+The bar counts the toasts its host drinks with the house (toastsDrunk, saved; the ledger's regulars section shows
+it). At the tenth a message says the host is known as "a host who drinks with the house", and the bar's inspect
+pane carries the title with their name (toastHost, saved).
+Files: Source/SushiBar.cs
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5859,7 +5865,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     quarter more on the tip instead of a fifth.
 3. ~~**A toast to the cook.**~~ Done 13 Dec (cloud). If the cook of the pourer's plate is the cook of the month, the toast is to them:
     the cook gets the mood as well, wherever they are.
-4. **Toasts remembered.** The ledger counts toasts drunk, and the tenth earns the host a title in the bar's
+4. ~~**Toasts remembered.**~~ Done 13 Dec (cloud). The ledger counts toasts drunk, and the tenth earns the host a title in the bar's
     inspect line ("a host who drinks with the house").
 5. **Thanked next visit.** A regular whose bottle was bought for them thanks whoever bought it if both are at
     the bar again: a social memory both ways, and the buyer may become a regular's friend.

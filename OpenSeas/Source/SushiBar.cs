@@ -3499,6 +3499,9 @@ namespace OpenSeas
         public int annivYear = -1;                  // the year whose anniversary has been announced
         public bool annivCalled;                    // and its visitors sent for
         public int roundsPoured;                    // rounds a regular has stood the bar from a kept bottle
+        public int toastsDrunk;                     // TOASTS REMEMBERED: rounds the host has drunk with
+        public string toastHost;                    // the host who drank the tenth, and has the title
+        public const int ToastTitleAt = 10;
         public int icedTeas;                        // pots of tea poured over ice in summer
         // A HOST IN THEIR OWN RIGHT: whose plates are counted, how many they have served alone, and who has made it
         public Pawn soloFor, journeyman;
@@ -5808,6 +5811,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref annivYear, "annivYear", -1);
             Scribe_Values.Look(ref annivCalled, "annivCalled");
             Scribe_Values.Look(ref roundsPoured, "roundsPoured");
+            Scribe_Values.Look(ref toastsDrunk, "toastsDrunk");
+            Scribe_Values.Look(ref toastHost, "toastHost");
             Scribe_Values.Look(ref icedTeas, "icedTeas");
             Scribe_Values.Look(ref icedSakes, "icedSakes");
             Scribe_Values.Look(ref pauperPickles, "pauperPickles");
@@ -11234,6 +11239,14 @@ namespace OpenSeas
                     d.needs.mood.thoughts.memories.TryGainMemory(with, host);
                 }
             MoteMaker.ThrowText(host.DrawPos, Map, toastedCook == null ? "A toast!" : "To the cook!", new Color(1f, 0.9f, 0.6f), 4f);
+            // TOASTS REMEMBERED (cloud bar round, 13 Dec): the bar counts the toasts; at the tenth the host who drank it is
+            // known as a host who drinks with the house, on the bar's inspect pane and the ledger
+            toastsDrunk++;
+            if (toastsDrunk == ToastTitleAt)
+            {
+                toastHost = host.LabelShort;
+                Messages.Message("That is the tenth toast drunk at " + Label + ". " + host.LabelShort + " is known now as a host who drinks with the house.", new LookTargets(host), MessageTypeDefOf.PositiveEvent, false);
+            }
             return true;
         }
 
@@ -15524,6 +15537,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " of " + QueueRoom + " waiting for a seat" + (QueueRoom > QueueMost ? ", on two benches" : "") + ". The last of them has about " + Mathf.CeilToInt(QueueWaitTold(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
+            if (!toastHost.NullOrEmpty()) sb.AppendLine(toastHost + ": a host who drinks with the house (" + toastsDrunk + " toasts).");      // TOASTS REMEMBERED
             if (houseCups > 0) sb.AppendLine("The house's own " + (houseAged ? "aged " : "") + "bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip " + (houseAged ? "a quarter" : "a fifth") + " more).");
             try { if (AnnivYears > 0 && BarProgress.SignNear(this)) sb.AppendLine("The sign is chalked for the anniversary: " + AnnivYears + (AnnivYears == 1 ? " year" : " years") + (AnnivDish != null ? ", and the first dish, " + AnnivDish.label + ", in place of the fish of the day." : ".")); }      // ANNIVERSARY MENU CARD
             catch (Exception) { }
@@ -17571,6 +17585,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (Regulars.TabTotal() > 0) regularLines.Add("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             if (Regulars.DebtLine() != null) regularLines.Add(Regulars.DebtLine());
             if (bar.roundsPoured > 0) regularLines.Add("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
+            if (bar.toastsDrunk > 0) regularLines.Add("Toasts the host has drunk with the bar: " + bar.toastsDrunk + "." + (bar.toastHost.NullOrEmpty() ? "" : " " + bar.toastHost + " is a host who drinks with the house."));      // TOASTS REMEMBERED
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))
                 regularLines.Add("Regulars' birthdays (all bars): " + giftWorld.birthdaysKept + " kept, " + giftWorld.birthdaysMissed + " missed, " + giftWorld.giftsLeft + (giftWorld.giftsLeft == 1 ? " gift" : " gifts") + " left in thanks" + (giftWorld.giftOwed != null && giftWorld.giftOwed.Count > 0 ? ", " + giftWorld.giftOwed.Count + " still to come" : "") + ".");
