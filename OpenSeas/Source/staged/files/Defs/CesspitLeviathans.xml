@@ -922,4 +922,100 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Wreck-Borer (the ship graveyard, woken by the noise of the wrecks being taken apart) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WreckBorer</defName>
+    <label>Wreck-Borer</label>
+    <description>A shipworm grown long enough to bore a ship's keel from end to end: a pale soft body as long as a ship and as thick as a mast, ringed and glistening, lined with the chalk of its own tube, and on its head two shell-blades ridged like files and edged like ploughshares, that grind back and forth and cut through oak. It lives under the silt of the cesspit's ship graveyard and eats the wrecks, and it hears them being taken apart. Its flesh is long and white and clean.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckBorer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- under the silt it can hardly be hurt (PitLeviathans.cs, WreckBorer) -->
+  <HediffDef>
+    <defName>OS_PitBorerUnder</defName>
+    <label>under the silt</label>
+    <description>Down under the silt, with only a moving mound of it to show where it is. Blows hardly reach it there, and it goes quicker. It comes up when it strikes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.68, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.1</IncomingDamageFactor>
+        </statFactors>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.2</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- the chalky tube it leaves behind it, which crumbles away in an hour -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBorerTube</defName>
+    <label>borer's tube</label>
+    <description>A wall of chalky white tube that the Wreck-Borer lined its way with as it ploughed through, ringed like a worm and still wet. It is crumbling already, and in an hour it will be gone.</description>
+    <thingClass>OpenSeas.Building_BorerTube</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBorerTube</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+
+  <!-- what it leaves: its two shell-blades, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBorerBlades</defName>
+    <label>Wreck-Borer's shell-blades</label>
+    <description>The Wreck-Borer's two shell-blades, each as long as a man's arm, white and ridged like files on the outside and edged like ploughshares, set back to back in a foot of old ship's oak with the wormholes still in it. Splinters of the last keel it was boring are caught in the ridges. Whoever sees them knows somebody here went down among the wrecks and came back up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBorerBlades</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>18</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

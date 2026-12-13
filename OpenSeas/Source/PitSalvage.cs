@@ -39,6 +39,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's vents: " + e, 81241085); }
             try { if (parent.def.defName.IndexOf("Amber", StringComparison.Ordinal) >= 0) AmberSleeper.Cracked(previousMap, parent.Position); }      // cracked on the Amber Sleeper's trench
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Amber Sleeper's trench: " + e, 81241092); }
+            try { WreckBorer.Heard(previousMap, parent.Position); }      // heard on the Wreck-Borer's ship graveyard (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's graveyard: " + e, 81241100); }
             try
             {
                 IntVec3 at = parent.Position;

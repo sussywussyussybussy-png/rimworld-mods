@@ -92,6 +92,25 @@
 //    whoever is in it is dizzy (OS_PitOldBreath).
 //  - SLAIN: a lump of living amber (OS_PitLivingAmber, a trophy, beautiful), and its meat in its carcass.
 // ErrorOnce 81241092-93. Not tested in game. C# 5.
+//
+// THE WRECK-BORER (the ship graveyard, layer 6; WreckBorer). A shipworm grown long enough to bore a ship's keel end to end,
+// with two shell-blades on its head like a plough.
+//  - WHY IT COMES: noise. Every piece taken apart on the ship graveyard is heard (Heard, from CompPitSalvage): HeardBuild
+//    a piece; at OmenBuild (fewer once it has been driven off) the omen. It forgets slowly (Fade every 250 ticks).
+//  - OMEN: the wrecks creak and settle ("*creeeak*") and sawdust drifts up out of the silt. It comes an hour later, and
+//    it comes for whoever was making the noise.
+//  - ON THE LAYER: it travels under the silt (OS_PitBorerUnder: it takes almost no harm there, and it is quicker), a
+//    moving mound of silt. It comes up only when it strikes, and stays up for UpFor ticks: that is when it can be hurt.
+//    If no diver comes within Alone cells of it for AloneFor ticks it sinks away and goes.
+//  - BURST: a ring BurstR under a diver for BurstWarn ticks; then it bursts up out of the floor there (it is there,
+//    and up), and whoever is in the ring is thrown about (blunt, stunned).
+//  - BORE: a lane BoreLen long towards a diver for BoreWarn ticks; then it ploughs through it to the far end (it is
+//    there, and up), cutting whoever is in it, and every wreck in its path comes apart and spills what was in it
+//    (taken apart, as by a diver). TUBE: behind it, along both sides of the lane, it leaves walls of chalky tube
+//    (OS_PitBorerTube) that crumble away in TubeLife ticks.
+//  - SLAIN: its two shell-blades (OS_PitBorerBlades, a trophy), what it had swallowed of the wrecks (steel, components,
+//    silver) spilled where it died, and its meat in its carcass.
+// ErrorOnce 81241100-01.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -195,7 +214,7 @@ namespace OpenSeas
     {
         public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -1635,6 +1654,386 @@ namespace OpenSeas
                 + (lump != null ? "A lump of the amber that held it has come away whole, and it is still warm, and something deep in it still moves, very slowly. Set it up somewhere it will be seen: there is nothing like it anywhere." : "The amber that held it shattered.")
                 + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
                 LetterDefOf.PositiveEvent, lump != null ? new LookTargets(lump) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
+        }
+    }
+
+    public class WreckBorer : PitLeviathan
+    {
+        public override string Key { get { return "WreckBorer"; } }
+        public override string Biome { get { return "Graveyard"; } }
+        public override string Fish { get { return "Fish_Pit_WreckBorer"; } }
+        public override string Name { get { return "the Wreck-Borer"; } }
+
+        public const string UnderDef = "OS_PitBorerUnder", TubeDef = "OS_PitBorerTube", BladesDef = "OS_PitBorerBlades";
+        public const float OmenBuild = 6f, HeardBuild = 1f, Fade = 0.004f, Alone = 24f;
+        public const int AloneFor = 3000, UpFor = 1100, TubeLife = 2500;
+        public const int BurstWarn = 190, BoreWarn = 170, MoveGap = 900, MoveGapEnraged = 520;
+        public const float BurstR = 2.2f, BurstReach = 26f, BoreLen = 14f, BoreHalf = 1.2f, TubeChance = 0.6f;
+        const int MoveBurst = 1, MoveBore = 2;
+        static readonly Color Silt = new Color(0.55f, 0.5f, 0.42f), Sawdust = new Color(0.85f, 0.74f, 0.52f), Chalk = new Color(0.92f, 0.9f, 0.84f), Red = new Color(1f, 0.35f, 0.3f);
+
+        // A piece of the ship graveyard was taken apart: the noise is heard.
+        public static void Heard(Map map, IntVec3 at)
+        {
+            if (map == null) return;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth < 1) return;
+            PitBiome b = PitBiomes.Of(depth);
+            if (b == null || b.key != "Graveyard") return;
+            PitLeviathanRecord r = PitLeviathans.Rec("WreckBorer");
+            if (r == null || r.slain > 0 || r.state != PitLeviathanRecord.Asleep) return;
+            r.build += HeardBuild;
+            float mark = r.drivenOff > 0 ? OmenBuild - 2f : OmenBuild;
+            if (r.build >= mark - 1f && r.build < mark && at.IsValid)
+                MoteMaker.ThrowText(at.ToVector3Shifted() + new Vector3(0f, 0f, 0.8f), map, "*under the silt, something stops, and listens*", Sawdust, 3.5f);
+        }
+
+        static bool Under(Pawn p)
+        {
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(UnderDef);
+            return h != null && p.health != null && p.health.hediffSet.HasHediff(h);
+        }
+
+        static void Surface(Map map, PitLeviathanRecord r)
+        {
+            Pawn p = r.pawn;
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(UnderDef);
+            Hediff u = h == null ? null : p.health.hediffSet.GetFirstHediffOfDef(h);
+            if (u != null) p.health.RemoveHediff(u);
+            r.bareUntil = Find.TickManager.TicksGame + UpFor;
+        }
+
+        public override void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (r.state == PitLeviathanRecord.Asleep)
+            {
+                float mark = r.drivenOff > 0 ? OmenBuild - 2f : OmenBuild;
+                if (r.build < mark) { r.build = Mathf.Max(0f, r.build - Fade); return; }
+                r.state = PitLeviathanRecord.Omen; r.omenTick = now;
+                List<Thing> all = map.listerThings.AllThings;
+                int creaks = 0;
+                for (int i = 0; i < all.Count && creaks < 30; i++)
+                {
+                    Thing t = all[i];
+                    if (t == null || !t.Spawned || t.def.defName.IndexOf("OS_PitFeature_", StringComparison.Ordinal) != 0 || !Rand.Chance(0.12f)) continue;
+                    creaks++;
+                    MoteMaker.ThrowText(t.DrawPos + new Vector3(0f, 0f, 0.6f), map, Rand.Bool ? "*creeeak*" : "*the wreck settles*", Sawdust, 3.5f);
+                    FleckMaker.ThrowDustPuffThick(t.DrawPos, map, 1.4f, Sawdust);
+                }
+                Messages.Message("All over the ship graveyard the wrecks are creaking and settling on their keels, as if something had moved under them, and sawdust is drifting up out of the silt." + (r.drivenOff > 0 ? " It has been here before." : " Too much has been taken apart down here, too loudly."),
+                    MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+            if (r.state == PitLeviathanRecord.Omen)
+            {
+                if (now - r.omenTick < OmenTicks) return;
+                Pawn p = Spawn(map, r);
+                if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
+                Give(p, UnderDef);
+                r.bareUntil = -1;
+                r.build = 0f;
+                Provoke(r);
+                Find.LetterStack.ReceiveLetter(r.scarred ? "The Wreck-Borer comes again" : "The Wreck-Borer",
+                    (r.scarred
+                        ? "The silt is moving again, a long mound of it coming across the ship graveyard, and the wrecks in its way are shaking. It is the one your divers drove off. It has not forgotten the noise.\n\n"
+                        : "Something heard the wrecks being taken apart. A long mound is moving through the silt of the ship graveyard, under it, and the wrecks it passes shake and drop their planks: a shipworm, grown long enough to bore a ship's keel from end to end, with two shell-blades on its head like a plough. It has come to see what is eating its wrecks.\n\n")
+                    + "Under the silt it can hardly be hurt. It comes up when it strikes, and stays up a little while: that is the time to hit it.\n\n"
+                    + "Watch the floor. A ring under a diver means it is about to burst up out of the floor there. A lane from it means it is about to plough through, cutting whoever is in the way, and every wreck in its path will come apart and spill what was in it; behind it, it leaves walls of chalky tube that crumble away in an hour.\n\n"
+                    + "Keep away from it for a while and it will sink away and go.",
+                    LetterDefOf.ThreatBig, new LookTargets(p));
+            }
+        }
+
+        static void Provoke(PitLeviathanRecord r)
+        {
+            if (r.provoked || r.pawn == null) return;
+            r.provoked = true;
+            Pawn p = r.pawn;
+            if (p.mindState != null && p.mindState.mentalStateHandler != null)
+                p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+        }
+
+        public override void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            float hp = Hp(p);
+            r.lastHp = hp;
+            CrumbleTubes(map, now);
+            if (r.state == PitLeviathanRecord.Fleeing || r.state == PitLeviathanRecord.Leaving)
+            {
+                if (!Under(p)) Give(p, UnderDef);
+                FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 1.8f, Silt);
+                if (p.Position.InHorDistOf(r.moveA.ToIntVec3(), 3f) || now > r.moveEnd)
+                {
+                    bool fled = r.state == PitLeviathanRecord.Fleeing;
+                    for (int i = 0; i < 6; i++) FleckMaker.ThrowDustPuffThick(p.DrawPos + Vector3Utility.FromAngleFlat(i * 60f) * 1.4f, map, 2.2f, Silt);
+                    p.Destroy();
+                    r.pawn = null; r.lastLeft = now;
+                    r.state = PitLeviathanRecord.Asleep; r.build = 0f;
+                    if (fled)
+                    {
+                        r.drivenOff++;
+                        Find.LetterStack.ReceiveLetter("The Wreck-Borer is driven off", "It has gone down into the silt and away under the wrecks, leaking, and the mound of it has flattened out. It is badly hurt and it is not dead, and it will hear the wrecks sooner now. Take them apart quietly.", LetterDefOf.PositiveEvent);
+                    }
+                    else Messages.Message("The Wreck-Borer has sunk away under the silt, and the wrecks have stopped shaking. It has gone back to its boring, for now.", MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
+            // up after a strike for a while, then back under the silt
+            if (!Under(p) && now > r.bareUntil && r.move == 0)
+            {
+                Give(p, UnderDef);
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*it sinks back into the silt*", Silt, 3f);
+            }
+            if (Under(p)) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 1.6f, Silt);
+            Pawn target = GrottoBull.Nearest(map, p.DrawPos);
+            float dist = target == null ? 1e9f : (target.DrawPos - p.DrawPos).magnitude;
+            if (dist > Alone) r.calmTicks += 30; else r.calmTicks = 0;
+            if (r.calmTicks > AloneFor) { Leave(r, false); return; }
+            if (r.move != 0 || target == null) return;
+            if (now < r.nextMove || dist > BurstReach) return;
+            if (dist < BoreLen && Rand.Chance(0.5f)) StartBore(map, r, target);
+            else StartBurst(map, r, target);
+            r.nextMove = now + (Enraged(r) ? MoveGapEnraged : MoveGap) + Rand.Range(0, 240);
+        }
+
+        int Warn(PitLeviathanRecord r, int ticks) { return Enraged(r) ? ticks * 3 / 5 : ticks; }
+
+        void StartBurst(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            r.move = MoveBurst;
+            int warn = Warn(r, BurstWarn);
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = target.DrawPos; r.moveA.y = 0f;
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Ring, r.moveA, r.moveA, BurstR, r.moveFire, Sawdust);
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(r.moveA + new Vector3(0f, 0f, 1.2f), map, "*the silt heaves*", Sawdust, 3.5f);
+        }
+
+        void StartBore(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            Vector3 from = p.DrawPos; from.y = 0f;
+            Vector3 dir = target.DrawPos - from; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return;
+            r.move = MoveBore;
+            int warn = Warn(r, BoreWarn);
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = from; r.moveB = from + dir.normalized * BoreLen;
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Lane, r.moveA, r.moveB, BoreHalf, r.moveFire, Chalk);
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*its shell-blades grind*", Chalk, 3.5f);
+        }
+
+        // move it to the cell nearest `to` along from-to that it can stand on
+        static void Put(Pawn p, Vector3 from, Vector3 to)
+        {
+            Map map = p.Map;
+            Vector3 dir = to - from; dir.y = 0f;
+            float len = dir.magnitude;
+            IntVec3 at = to.ToIntVec3();
+            if (len > 0.01f)
+            {
+                dir /= len;
+                for (float s = len; s >= 0f; s -= 0.5f)
+                {
+                    IntVec3 c = (from + dir * s).ToIntVec3();
+                    if (c.InBounds(map) && c.Standable(map)) { at = c; break; }
+                }
+            }
+            if (!at.InBounds(map) || !at.Standable(map)) return;
+            p.Position = at; p.Notify_Teleported(true, true);
+        }
+
+        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            if (r.move == 0 || now < r.moveFire) return;
+            int move = r.move;
+            r.move = 0;
+            if (move == MoveBurst)
+            {
+                Put(p, p.DrawPos, r.moveA);
+                Surface(map, r);
+                for (int i = 0; i < 10; i++) FleckMaker.ThrowDustPuffThick(r.moveA + Vector3Utility.FromAngleFlat(i * 36f) * BurstR * 0.7f, map, 2.2f, Silt);
+                MoteMaker.ThrowText(r.moveA + new Vector3(0f, 0f, 1.6f), map, "*it bursts out of the floor*", Red, 3.5f);
+                foreach (Pawn v in GrottoBull.Victims(map, r.moveA, BurstR, p)) GrottoBull.Knock(v, p, DamageDefOf.Blunt, 10, 16, 150, 0f);
+                return;
+            }
+            if (move == MoveBore)
+            {
+                Vector3 dir = r.moveB - r.moveA; dir.y = 0f;
+                if (dir.sqrMagnitude < 0.01f) return;
+                dir.Normalize();
+                for (float s = 1f; s <= BoreLen; s += 1.5f) FleckMaker.ThrowDustPuffThick(r.moveA + dir * s, map, 1.8f, Silt);
+                foreach (Pawn v in AmberLane(map, r.moveA, r.moveB, BoreHalf, p))
+                {
+                    if (m.Hit(v.thingIDNumber, now)) continue;
+                    GrottoBull.Knock(v, p, DamageDefOf.Cut, 12, 18, 90, 0f);
+                }
+                int broke = Plough(map, r.moveA, r.moveB, BoreHalf);
+                Tubes(map, r.moveA, r.moveB, BoreHalf);
+                Put(p, r.moveA, r.moveB);
+                Surface(map, r);
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, broke > 0 ? "*the wreck comes apart round it*" : "*it ploughs through*", Red, 3.5f);
+            }
+        }
+
+        static List<Pawn> AmberLane(Map map, Vector3 from, Vector3 to, float half, Pawn not)
+        {
+            List<Pawn> got = new List<Pawn>();
+            Vector3 dir = to - from; dir.y = 0f;
+            float len = dir.magnitude;
+            if (len < 0.01f) return got;
+            dir /= len;
+            for (float s = 0.5f; s <= len; s += 0.5f)
+                foreach (IntVec3 q in GenRadial.RadialCellsAround((from + dir * s).ToIntVec3(), half, true))
+                {
+                    if (!q.InBounds(map)) continue;
+                    List<Thing> here = q.GetThingList(map);
+                    for (int i = 0; i < here.Count; i++)
+                    {
+                        Pawn v = here[i] as Pawn;
+                        if (v != null && v != not && !v.Dead && !got.Contains(v)) got.Add(v);
+                    }
+                }
+            return got;
+        }
+
+        // every wreck (any piece of the layer that can be taken apart) in the lane comes apart and spills
+        static int Plough(Map map, Vector3 from, Vector3 to, float half)
+        {
+            List<Thing> hit = new List<Thing>();
+            Vector3 dir = to - from; dir.y = 0f;
+            float len = dir.magnitude;
+            if (len < 0.01f) return 0;
+            dir /= len;
+            for (float s = 0.5f; s <= len; s += 0.5f)
+                foreach (IntVec3 q in GenRadial.RadialCellsAround((from + dir * s).ToIntVec3(), half, true))
+                {
+                    if (!q.InBounds(map)) continue;
+                    List<Thing> here = q.GetThingList(map);
+                    for (int i = 0; i < here.Count; i++)
+                    {
+                        Thing t = here[i];
+                        if (t is Pawn || hit.Contains(t) || t.Faction != null || t.TryGetComp<CompPitSalvage>() == null) continue;
+                        hit.Add(t);
+                    }
+                }
+            for (int i = 0; i < hit.Count; i++)
+                if (!hit[i].Destroyed) { FleckMaker.ThrowDustPuffThick(hit[i].DrawPos, map, 2f, Sawdust); hit[i].Destroy(DestroyMode.Deconstruct); }
+            return hit.Count;
+        }
+
+        // the chalky tube it leaves along both sides of its lane
+        static void Tubes(Map map, Vector3 from, Vector3 to, float half)
+        {
+            ThingDef tube = DefDatabase<ThingDef>.GetNamedSilentFail(TubeDef);
+            if (tube == null) return;
+            Vector3 dir = to - from; dir.y = 0f;
+            float len = dir.magnitude;
+            if (len < 0.01f) return;
+            dir /= len;
+            Vector3 side = new Vector3(-dir.z, 0f, dir.x);
+            HashSet<IntVec3> done = new HashSet<IntVec3>();
+            for (float s = 1.5f; s <= len - 1f; s += 0.7f)
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    IntVec3 c = (from + dir * s + side * k * (half + 1f)).ToIntVec3();
+                    if (!done.Add(c) || !c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstPawn(map) != null || c.GetFirstItem(map) != null) continue;
+                    if (!Rand.Chance(TubeChance)) continue;
+                    Thing t = GenSpawn.Spawn(tube, c, map);
+                    Building_BorerTube b = t as Building_BorerTube;
+                    if (b != null) b.laid = Find.TickManager.TicksGame;
+                }
+        }
+
+        static void CrumbleTubes(Map map, int now)
+        {
+            ThingDef tube = DefDatabase<ThingDef>.GetNamedSilentFail(TubeDef);
+            if (tube == null) return;
+            List<Thing> all = map.listerThings.ThingsOfDef(tube);
+            for (int i = all.Count - 1; i >= 0; i--)
+            {
+                Building_BorerTube b = all[i] as Building_BorerTube;
+                if (b != null && b.Spawned && now - b.laid > TubeLife) b.Crumble();
+            }
+        }
+
+        public override void Slain(Map map, PitLeviathanRecord r, Corpse body)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(BladesDef);
+            IntVec3 at = body != null && body.Spawned ? body.Position : IntVec3.Invalid;
+            Thing blades = null;
+            if (td != null && at.IsValid)
+            {
+                Thing made = ThingMaker.MakeThing(td);
+                blades = td.Minifiable ? (Thing)MinifyUtility.MakeMinified(made) : made;
+                if (blades == null || !GenPlace.TryPlaceThing(blades, at, map, ThingPlaceMode.Near)) blades = null;
+            }
+            if (at.IsValid)
+            {
+                string[] what = { "Steel", "ComponentIndustrial", "Silver" };
+                int[] lo = { 40, 3, 60 }, hi = { 80, 6, 160 };
+                for (int i = 0; i < what.Length; i++)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(what[i]);
+                    if (d == null) continue;
+                    int n = Rand.RangeInclusive(lo[i], hi[i]);
+                    while (n > 0)
+                    {
+                        Thing t = ThingMaker.MakeThing(d);
+                        t.stackCount = Mathf.Min(n, d.stackLimit);
+                        n -= t.stackCount;
+                        GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near);
+                    }
+                }
+            }
+            CrumbleTubes(map, int.MaxValue / 2);
+            Find.LetterStack.ReceiveLetter("The Wreck-Borer is dead",
+                "It has come up out of the silt for the last time, and lies across the wrecks it was boring, and its tubes are crumbling to chalk all round it. Under the shell-blades its flesh is long and white and clean, like nothing else down here.\n\n"
+                + "What it had swallowed of the wrecks has spilled out of it: nails and plate, the works of a ship, and a captain's silver."
+                + (blades != null ? " Its two shell-blades have come away whole, ridged like files and edged like ploughshares. Set them up somewhere they will be seen." : " Its shell-blades were broken.")
+                + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
+                LetterDefOf.PositiveEvent, blades != null ? new LookTargets(blades) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
+        }
+    }
+
+    // The chalky tube the Wreck-Borer leaves behind it: it crumbles away on its own after a while (WreckBorer.TubeLife).
+    public class Building_BorerTube : Building
+    {
+        public int laid = -1;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref laid, "laid", -1);
+        }
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (laid < 0) laid = Find.TickManager.TicksGame;
+        }
+
+        public override void TickRare()
+        {
+            base.TickRare();
+            try { if (Spawned && Find.TickManager.TicksGame - laid > WreckBorer.TubeLife) Crumble(); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's tube: " + e, 81241101); }
+        }
+
+        public void Crumble()
+        {
+            if (!Spawned) return;
+            FleckMaker.ThrowDustPuffThick(DrawPos, Map, 1.2f, new Color(0.92f, 0.9f, 0.84f));
+            Destroy(DestroyMode.Vanish);
         }
     }
 

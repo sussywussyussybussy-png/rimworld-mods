@@ -114,6 +114,16 @@ plough.
 - **Leaves:** its two shell-blades (a trophy, or a pair of heavy blades), what it had swallowed (steel, components,
   silver), meat.
 - **Dishes:** *borer sashimi* (raw, long white ribbons) and *keel-smoked borer* (cooked over old ship's timber).
+- **Built (13 Dec, cloud):** `WreckBorer` in `PitLeviathans.cs`. Every piece taken apart on the ship graveyard is heard
+  (`WreckBorer.Heard` from `CompPitSalvage`, 1 each; omen at 6, at 4 once driven off; it forgets 0.004 every 250
+  ticks). Omen: creaking and sawdust on the layer's pieces, then it comes an hour later, provoked. Under the silt it has
+  `OS_PitBorerUnder` (takes a tenth of the harm, moves quicker) and throws up silt as it goes; it surfaces when it
+  strikes and stays up 1100 ticks. Burst: a 2.2 ring under a diver, then it is there (blunt, stun). Bore: a lane 14
+  long, then it is at the far end (cut, stun), every piece in the lane that can be taken apart comes apart and spills
+  its salvage, and chalk tube (`OS_PitBorerTube`, impassable, `Building_BorerTube`) lines both sides of the lane and
+  crumbles after 2500 ticks. It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30%. Slain: its
+  shell-blades (`OS_PitBorerBlades`, a trophy), 40-80 steel, 3-6 components and 60-160 silver spilled where it died.
+  Art `tools/cesspit-art/art_wreckborer.py`. Dishes still to come.
 
 ## At the sushi bars
 
