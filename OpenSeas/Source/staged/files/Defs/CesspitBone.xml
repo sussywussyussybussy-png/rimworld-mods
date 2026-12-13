@@ -57,4 +57,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 334: knitbone growing in the bone sand by the old ribcages and outcrops, outside the choir (PitPlacesF.cs, BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Knitbone</defName>
+    <label>knitbone</label>
+    <description>Clumps of knitbone out on the bone sand, great rough leaves as long as a forearm and curled sprays of hanging bells, mauve or cream, nodding in the hum: it comes up thickest where old bones lie, and grows round them, and the old wives say that is how it got the name and why it mends a break. The leaves are cut green and bound on with a cloth, or dried and pounded. Bees from nowhere come down to it. Taken apart: an armful of leaves and the black root.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Knitbone</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

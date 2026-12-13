@@ -404,6 +404,42 @@ namespace OpenSeas
                 Put(p, shells, c.x, c.z);
                 shellAt.Add(p.V(c));
             }
+            // (round 334) knitbone out on the bone sand, which comes up thickest where old bones lie: clumps of two to four
+            // round the old ribcages and at the feet of the white outcrops; never in the choir, clear of the shells
+            ThingDef knit = F("Knitbone");
+            List<IntVec3> kSeeds = new List<IntVec3>();
+            foreach (Thing r in ribsOut) kSeeds.Add(r.Position);
+            for (int x = 14; x < p.W - 14; x++)
+                for (int z = 14; z < p.H - 14; z++)
+                {
+                    IntVec3 c = new IntVec3(x, 0, z);
+                    if (!p.Solid(c) || (Mathf.Abs(x - mx) < 40 && Mathf.Abs(z - mz) < half + 10)) continue;
+                    foreach (IntVec3 q in GenAdj.AdjacentCells) { IntVec3 e = c + q * 2; if (e.InBounds(p.map) && !p.Solid(e)) { kSeeds.Add(e); break; } }
+                }
+            kSeeds.Shuffle();
+            List<Vector3> knitAt = new List<Vector3>();
+            int wantK = Mathf.RoundToInt(p.Reach * 0.6f);
+            foreach (IntVec3 s0 in kSeeds)
+            {
+                if (knit == null || knitAt.Count >= wantK) break;
+                if (Mathf.Abs(s0.x - mx) < 36 && Mathf.Abs(s0.z - mz) < half + 8) continue;
+                bool far = true;
+                foreach (Vector3 o in knitAt) if ((o - p.V(s0)).magnitude < 8f) { far = false; break; }
+                if (!far) continue;
+                int nk = Rand.RangeInclusive(2, 4);
+                for (int t = 0; t < 20 && nk > 0; t++)
+                {
+                    IntVec3 c = s0 + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (Mathf.Abs(c.x - mx) < 36 && Mathf.Abs(c.z - mz) < half + 8) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in knitAt) if ((o - p.V(c)).magnitude < 1.5f) ok = false;
+                    if (!ok || !G_Room(p, knit, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, knit, c.x, c.z);
+                    knitAt.Add(p.V(c)); nk--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN
