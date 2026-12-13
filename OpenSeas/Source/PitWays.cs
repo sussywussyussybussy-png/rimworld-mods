@@ -427,6 +427,10 @@ namespace OpenSeas
             { "Fish_Pit_BlanketOctopus", Spines },           // the jelly threads she carries sting the hand that grabs her
             { "Fish_Pit_Placodus", Grip },                   // the cobble teeth shut and hold
             { "Fish_Pit_Narwhal", Alarm },                   // one is hurt and the pod is gone
+            { "Fish_Pit_SarcasticFringehead", Grip },        // layer four's new life: it hangs on by the mouth
+            { "Fish_Pit_MarineIguana", Shy },                // it slips off the rock into the water
+            { "Fish_Pit_Hagfish", Ink },                     // a cloud of slime in place of ink
+            { "Fish_Pit_TorpedoRay", Spines },               // the shock goes up the arm that grabs it
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins
