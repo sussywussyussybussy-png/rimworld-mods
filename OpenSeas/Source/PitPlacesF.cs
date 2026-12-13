@@ -746,6 +746,30 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 394) inside the ring walk between the petal beds, glass flowers gone to seed; out on the sand beyond
+            // it, panes the glasshouses lost, carried off and dropped. Only on the plain glass sand, off every bed and path.
+            {
+                ThingDef seeds = F("GlassSeedheads"), panes = F("FallenPanes");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c) || c.GetTerrain(p.map) != p.main) continue;
+                        float r = (p.V(c) - p.MidV).magnitude;
+                        if (r < 17f || (r > ring - 5f && r < ring + 6f)) continue;                       // the heart, the ring walk
+                        bool inBed = false;
+                        for (int k = 0; k < 8 && !inBed; k++)
+                        {
+                            Vector3 dir = Vector3Utility.FromAngleFlat(a0 + k * 45f), side = new Vector3(dir.z, 0f, -dir.x), d = p.V(c) - (p.MidV + dir * petalAt);
+                            float u = F_Dot(d, dir) / (len + 2f), v = F_Dot(d, side) / (wid + 2f);
+                            if (u * u + v * v <= 1f) inBed = true;                                       // a petal bed and its midrib
+                        }
+                        if (inBed) continue;
+                        ThingDef t = r < ring ? seeds : panes;
+                        if (t == null || !Chance(r < ring ? 0.7f : 0.5f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
     }
 }

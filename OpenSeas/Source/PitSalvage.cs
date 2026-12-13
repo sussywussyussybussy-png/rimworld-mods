@@ -819,6 +819,8 @@ namespace OpenSeas
             { "Topiary",       new[] { Y("WoodLog", 1, 3) } },
             { "GlassChimes",   new[] { Y("Steel", 0, 1), Y("Silver", 0, 3) } },
             { "GlassCloche",   new[] { Y("Steel", 0, 1) } },
+            { "GlassSeedheads", new[] { Y("Silver", 0, 2) } },
+            { "FallenPanes",   new[] { Y("Steel", 1, 2) } },
             // the hospital
             { "OperatingTable",  new[] { Y("Steel", 6, 12), Y("MedicineIndustrial", 0, 1) } },
             { "DispensaryShelf",  new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 1, 3), Y("MedicineIndustrial", 0, 1) } },

@@ -132,4 +132,28 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSeedheads</defName>
+    <label>glass seedheads</label>
+    <description>Glass flowers that have gone over: the cup fallen, the little light in it long since drunk, and in its place a round head of glass seeds on fine glass threads, clear as water, like a dandelion clock blown out of a furnace. They chime very faintly. When the water moves hard a few of the seeds let go and drift off, and wherever they come down another glass flower comes up. Taken apart: the silver wire the stems were drawn on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSeedheads</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenPanes</defName>
+    <label>fallen panes</label>
+    <description>Panes the glasshouses lost when their frames came down, carried off by the water and dropped on the sand: a whole sheet lying flat, green at its edges, with the sky of the last place it saw still in it; one stood on edge and half sunk, cracked from corner to corner; a stack of three slid apart like dealt cards, still in a scrap of their iron glazing bars. Walk round, not over. Taken apart: the glazing bars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenPanes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
