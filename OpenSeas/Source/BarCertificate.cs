@@ -55,6 +55,8 @@ namespace OpenSeas
                 else
                 {
                     sb.AppendLine(bar.LabelCap + ": " + bar.cleanBills + (bar.cleanBills == 1 ? " clean bill" : " clean bills") + ", " + bar.cleanRun + " in a row.");
+                    ThingDef usualD = bar.inspectorUsual.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(bar.inspectorUsual);      // THE INSPECTOR'S USUAL
+                    if (usualD != null) sb.AppendLine("The inspector's usual: the " + usualD.label + ". In stock on the day, one fault is let go" + (bar.usualKept > 0 ? " (so far " + bar.usualKept + ")" : "") + ".");
                     if (bar.inspectorPlates > 0) sb.AppendLine("Written under the seal, " + bar.inspectorPlates + (bar.inspectorPlates == 1 ? " time" : " times") + ": \"Ate here. Would again.\"");
                     sb.AppendLine(bar.cleanNow ? "The seal shines: the last inspection was clean (beauty +6)." : "The seal is dull: the last inspection found fault.");
                     sb.AppendLine(bar.cleanBills >= GiltAt ? "The frame is gilt: ten clean bills. The inspector sends word a week ahead." : "At " + GiltAt + " clean bills the frame is gilded and the inspector sends word a week ahead.");

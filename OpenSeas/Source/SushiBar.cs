@@ -4471,6 +4471,8 @@ namespace OpenSeas
         public bool Wet { get { return Spawned && wetUntil > Find.TickManager.TicksGame; } }
         public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
         public int inspectorPlates;                 // lines the inspector has written on the certificate
+        public int usualKept;                       // inspections where the usual let a fault go
+        public string inspectorUsual;               // THE INSPECTOR'S USUAL: the dish they ask for, from the third line (defName)
         public bool inspectionWarned, cleanNow;
         public bool readyTold;                      // READY FOR THE VISIT: told on this inspection's eve
         public int cleanRun;                        // clean bills in a row (the certificate on the wall)
@@ -5856,6 +5858,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref inspectorDue, "inspectorDue");
             Scribe_Values.Look(ref mopAt, "mopAt");
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
+            Scribe_Values.Look(ref inspectorUsual, "osInspectorUsual");
+            Scribe_Values.Look(ref usualKept, "osUsualKept");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref releaseAtClose, "osReleaseAtClose");
@@ -11179,7 +11183,7 @@ namespace OpenSeas
 
         // ---- the inspector eats
         // THE INSPECTOR EATS: the quiet one at the end was the inspector. What the review adds.
-        string InspectorAte(Pawn diner, float stars)
+        string InspectorAte(Pawn diner, float stars, ThingDef dish)
         {
             inspectorDue = false;
             if (stars < 4f)
@@ -11190,6 +11194,12 @@ namespace OpenSeas
             inspectorPlates++;
             if (nextInspection > 0) { nextInspection += 5 * Day; readyTold = false; }
             Messages.Message(diner.LabelShort + " at " + Label + " was the health inspector, staying for a plate after the clean bill. They have written a line on the certificate, and the next inspection is put back five days.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            // THE INSPECTOR'S USUAL (cloud bar round, 13 Dec): from the third line, the dish they had is the one they ask for
+            if (inspectorPlates >= 3 && inspectorUsual.NullOrEmpty() && dish != null && OnTheMenu(dish))
+            {
+                inspectorUsual = dish.defName;
+                Messages.Message("The inspector has eaten at " + Label + " three times now, and has a usual: the " + dish.label + ". Have it in stock in the bar's ring on inspection day and they will let one fault go.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
             return " The inspector ate here and wrote it on the certificate.";
         }
 
@@ -12205,6 +12215,20 @@ namespace OpenSeas
             int sick = 0;
             try { sick = HygieneFine(); }       // KITCHEN HYGIENE (BarMoney.cs): a dirty kitchen and diners taken ill
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector and the kitchen: " + e, 81233010); }
+            try
+            {
+                // THE INSPECTOR'S USUAL (cloud bar round, 13 Dec): their dish in stock, and one fault is overlooked
+                ThingDef usual = inspectorUsual.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(inspectorUsual);
+                bool have = false;
+                if (usual != null && (over > 0 || spoiling > 0)) foreach (Thing t in Stock()) if (t.def == usual) { have = true; break; }
+                if (have)
+                {
+                    if (spoiling > 0) spoiling--; else over--;
+                    usualKept++;
+                    Messages.Message("The inspector had their usual " + usual.label + " at " + Label + " before starting, and let one fault go" + (over == 0 && spoiling == 0 && sick == 0 ? ", which made it a clean bill." : "."), new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector's usual: " + e, 81241021); }
             if (over == 0 && spoiling == 0 && sick == 0)
             {
                 cleanBills++; cleanNow = true;
@@ -14805,7 +14829,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyal cook vouching: " + e, 81241020); }
             try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
-            try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
+            try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
             try { if (!feast && !rival) why += Rival.OwnerAte(this, diner, stars); }      // A RIVAL COMES TO EAT (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's owner eats: " + e, 81241014); }

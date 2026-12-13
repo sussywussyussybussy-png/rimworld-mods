@@ -5940,6 +5940,13 @@ newer cooks: if the best cook on the map is not loyal but a loyal one is there, 
 turns it down as before. The ledger's rival section says who vouches. ErrorOnce 81241020.
 Files: Source/BarProgress.cs (Rival.Vouch, LoyalOn, VouchLine, Poach), Source/SushiBar.cs (review, ledger)
 
+### Cloud bar round (13 Dec), the inspector's usual
+When the inspector writes their third line on the certificate, the dish they ate becomes their usual (inspectorUsual,
+saved), with a message. On inspection day, if that dish is in the bar's stock ring and there is a fault, one is let
+go (a stack going off first, else one piece of filth over the three forgiven), which can make a clean bill of it;
+usualKept counts. The certificate's inspect text names the usual. ErrorOnce 81241021.
+Files: Source/SushiBar.cs (InspectorAte, Inspection), Source/BarCertificate.cs
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5969,7 +5976,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 12. ~~**The cook's old recipe.**~~ Done 13 Dec (cloud). A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
 13. ~~**Name over the door.**~~ Done 13 Dec (cloud). A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
 14. ~~**The loyal cook vouches.**~~ Done 13 Dec (cloud). While a loyal cook works the bar, a new colonist cook with less skill learns Cooking a little faster there, and is never the one the rival picks.
-15. **The inspector's usual.** An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
+15. ~~**The inspector's usual.**~~ Done 13 Dec (cloud). An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
 16. **Word from the inspector.** After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
 17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector.
 18. **The spotless year.** Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
