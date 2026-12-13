@@ -63,4 +63,24 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 271: the SmokeRack's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SmokeRackLit</defName>
+    <label>smoking rack, a lantern on it</label>
+    <description>One of the lava cooks' smoking racks at night, a lantern hung on it to see the fish by, and under it the crack glowing brighter than it ever shows by day, red-gold in the black glass, the thin smoke going up through the lantern light. The cooks sit up with their racks the way others sit up with a sick animal. Taken apart: the smoked fish, which keeps for a season, and the sticks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SmokeRackLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

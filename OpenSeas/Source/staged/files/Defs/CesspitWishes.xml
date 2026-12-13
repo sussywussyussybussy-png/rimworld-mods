@@ -102,4 +102,24 @@
     <pathCost>35</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 271: the FallenWindlass's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenWindlassLit</defName>
+    <label>fallen windlass, a lantern let down by it</label>
+    <description>A fallen windlass at night, and beside it a lantern let down on a rope from the well it came out of, all that way, come to rest on the coins with its light going round the drum and the crank and the coins for a stride or two, and its rope going up into the dark. Somebody up there is looking for something. Taken apart: the timber, the rope, and the iron of the crank.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenWindlassLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <pathCost>35</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

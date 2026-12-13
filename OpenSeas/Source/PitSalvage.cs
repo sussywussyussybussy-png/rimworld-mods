@@ -363,6 +363,7 @@ namespace OpenSeas
             { "CrackPot",       new[] { Y("Steel", 3, 5), Y("EggChickenUnfertilized", 4, 8) } },
             { "Hornito",        new[] { Y("BlocksSlate", 3, 6) } },                              // round 233: the lava gardens
             { "SmokeRack",      new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                // round 268: the lava cooks' smoking racks
+            { "SmokeRackLit", new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                   // round 271: its night twin
             { "PitchBarrels",   new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 178: the tar pits
             { "PitchBarrelsLit", new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 207: its night twin
             { "PitchKettle",    new[] { Y("Steel", 15, 25), Y("WoodLog", 4, 8), Y("Chemfuel", 5, 10) } },   // round 220: the skimmers' camp
@@ -411,6 +412,7 @@ namespace OpenSeas
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "DiveStone",      new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },   // round 269: the pearl divers' stones
+            { "DiveStoneLit", new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },      // round 271: its night twin
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
             { "SeedTraysLit",    new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },   // round 245: its night twin
             { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand
@@ -599,6 +601,7 @@ namespace OpenSeas
             { "WellDoll",      new[] { Y("Cloth", 1, 3) } },
             { "DroppedKeepsakes", new[] { Y("Silver", 3, 8), Y("Steel", 1, 2), Y("Gold", 0, 1) } },   // round 240: the wishing floor
             { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
+            { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },
             // the drowned garden and the glass garden
