@@ -130,4 +130,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 455: the BrazierAsh's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrazierAshLit</defName>
+    <label>brazier ash, burning</label>
+    <description>Brazier ash at night: the braziers of the drowned hall are alight, and what falls out of them still burns, the lumps of charcoal glowing ember-red in the grey ash, and now and then a spark goes up off them. Taken apart: charcoal, once it is out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrazierAshLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,140,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 455: the HallWreaths's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HallWreathsLit</defName>
+    <label>wreaths with candles</label>
+    <description>Wreaths at night: whoever lays them in the drowned hall comes back after dark and sets candle stubs in them, three or four to a wreath, and lights them. Nobody has seen who. The candles are always new. Taken apart: dried kelp, and a little wax.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HallWreathsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

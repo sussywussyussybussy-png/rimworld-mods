@@ -190,4 +190,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 455: the MarineSnow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarineSnowLit</defName>
+    <label>marine snow, glowing</label>
+    <description>Marine snow at night: the drift is full of the small things that glow, and in the dark it sparkles blue-green wherever it is stirred, a diver's step lighting it up round their feet like frost catching a lamp. Taken apart: nothing, and the sparkle goes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarineSnowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

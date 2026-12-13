@@ -368,6 +368,9 @@ namespace OpenSeas
             new Shift("SealHoles", "SealHolesLit", 0.45f, false, null, null),                   // round 451: the sky's pale light comes down through the seal holes and lies in them, ice-blue
             new Shift("MedicineBottles", "MedicineBottlesLit", 0.45f, false, null, null),       // round 451: the bottles the night ward's radium paint was mixed in glow green in the grass
             new Shift("Buttercups", "ButtercupsLit", 0.45f, false, null, null),                 // round 451: glow-worms come up on the pasture's clover, tails lit yellow-green
+            new Shift("BrazierAsh", "BrazierAshLit", 0.45f, false, null, null),                 // round 455: what falls out of the lit braziers still burns, ember-red in the ash
+            new Shift("HallWreaths", "HallWreathsLit", 0.45f, false, null, null),               // round 455: whoever lays the wreaths sets candles in them after dark, lit
+            new Shift("MarineSnow", "MarineSnowLit", 0.45f, false, null, null),                 // round 455: the marine snow sparkles blue-green where the small glowing things in it are stirred
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

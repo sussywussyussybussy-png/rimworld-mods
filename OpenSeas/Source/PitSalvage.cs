@@ -958,6 +958,7 @@ namespace OpenSeas
             { "FallenColumn",  new[] { Y("BlocksMarble", 4, 10) } },
             { "MarbleChips",   new[] { Y("BlocksMarble", 1, 2) } },
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
+            { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal
             { "LockSill",      new[] { Y("WoodLog", 4, 8) } },
             { "PaddleGear",    new[] { Y("Steel", 3, 6) } },
