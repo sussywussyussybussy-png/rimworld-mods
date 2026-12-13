@@ -1776,6 +1776,27 @@ namespace OpenSeas
                     carts.Add(v); want--;
                 }
             }
+            // (round 289) the skimmers' rafts, poled out over the pits to where the pitch is softest and lifted off with long
+            // ladles into pails; one on most pits, two on the wide ones, never on the great pit where the beast is going down
+            ThingDef raft = F("SkimmingRaft");
+            List<Vector3> rafts = new List<Vector3>();
+            for (int i = 1; i < pits.Count && raft != null; i++)
+            {
+                if (radii[i] < 5f || !Chance(0.75f)) continue;
+                int want = radii[i] >= 8f ? 2 : 1;
+                for (int t = 0; t < 16 * want && want > 0; t++)
+                {
+                    Vector3 v = pits[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(radii[i] * 0.2f, radii[i] * 0.7f);
+                    IntVec3 c = v.ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || c.GetTerrain(p.map) != tar) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in carts) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in rafts) if ((o - v).magnitude < 6f) ok = false;
+                    if (!ok || !G_Room(p, raft, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, raft, c.x, c.z);
+                    rafts.Add(v); want--;
+                }
+            }
             G_End(p, 4f);
         }
 

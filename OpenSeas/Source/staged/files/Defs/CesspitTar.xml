@@ -165,4 +165,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 289: the skimmers' rafts out on the pits (PitPlacesG.cs, TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkimmingRaft</defName>
+    <label>skimming raft</label>
+    <description>A square raft of planks pegged to two crossbeams, lying out on the tar where the skimmers poled it to reach the softest pitch: a long-handled iron ladle laid across it, a pail half full and gone hard, the boards black with what was spilled. One has gone down at a corner and the tar is coming over it slowly; one has its pole and a coil of rope to haul it back to the rim. Taken apart: the planks, and the pitch on them, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkimmingRaft</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
 </Defs>
