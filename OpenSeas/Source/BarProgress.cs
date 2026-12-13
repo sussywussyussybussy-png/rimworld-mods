@@ -147,6 +147,9 @@ namespace OpenSeas
         public int birthdayDay = -1;    // the day of the year last looked at for birthdays
         public bool birthdayCalled;     // their party has been sent for
         public List<Pawn> giftOwed = new List<Pawn>();         // regulars given their usual on their birthday: a gift next time
+        public List<Pawn> thanksOwed = new List<Pawn>();       // THANKED NEXT VISIT: regulars whose next bottle was bought for them,
+        public List<Pawn> thanksTo = new List<Pawn>();         // and who bought it (the two lists kept the same length)
+        public int thanksGiven;                                // for the ledger
         public int birthdaysKept, birthdaysMissed, giftsLeft;  // for the ledger
         public List<Pawn> namers = new List<Pawn>();           // cooks who have made a dish that was given a name
         public List<int> namerCount = new List<int>();         // and how many each has made
@@ -862,6 +865,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref bottlePoured, "osBottlePoured", LookMode.Value);
             Scribe_Collections.Look(ref bottleWord, "osBottleWord", LookMode.Value);
             Scribe_Collections.Look(ref giftOwed, "giftOwed", LookMode.Reference);
+            Scribe_Collections.Look(ref thanksOwed, "osThanksOwed", LookMode.Reference);
+            Scribe_Collections.Look(ref thanksTo, "osThanksTo", LookMode.Reference);
+            Scribe_Values.Look(ref thanksGiven, "osThanksGiven");
             Scribe_Values.Look(ref birthdaysKept, "birthdaysKept");
             Scribe_Values.Look(ref birthdaysMissed, "birthdaysMissed");
             Scribe_Values.Look(ref giftsLeft, "giftsLeft");
@@ -888,6 +894,11 @@ namespace OpenSeas
                 if (cashOnly == null) cashOnly = new List<Pawn>();
                 cashOnly.RemoveAll(delegate(Pawn cp) { return cp == null; });
                 giftOwed.RemoveAll(delegate(Pawn gp) { return gp == null; });
+                if (thanksOwed == null) thanksOwed = new List<Pawn>();
+                if (thanksTo == null) thanksTo = new List<Pawn>();
+                for (int ti = Mathf.Max(thanksOwed.Count, thanksTo.Count) - 1; ti >= 0; ti--)
+                    if (ti >= thanksOwed.Count || ti >= thanksTo.Count || thanksOwed[ti] == null || thanksTo[ti] == null)
+                    { if (ti < thanksOwed.Count) thanksOwed.RemoveAt(ti); if (ti < thanksTo.Count) thanksTo.RemoveAt(ti); }
                 if (cardOf == null) cardOf = new List<Pawn>();
                 if (guestBook == null) guestBook = new List<string>();
                 if (shownFish == null) shownFish = new List<string>();

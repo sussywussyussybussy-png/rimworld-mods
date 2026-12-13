@@ -5845,6 +5845,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THANKED NEXT VISIT (ThankedNextVisit in SushiBar.cs): a bottle bought in return for a round, thanked for at the bar. -->
+  <ThoughtDef>
+    <defName>OS_BarThankedForBottle</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>a bottle bought and thanked for</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- LOYAL TO THE HOUSE (Rival.PayBonus and Poach in BarProgress.cs): a cook paid a bonus twice. -->
   <ThoughtDef>
     <defName>OS_LoyalToTheHouse</defName>

@@ -11209,8 +11209,40 @@ namespace OpenSeas
             if (!kept.Destroyed) kept.Destroy(DestroyMode.Vanish);
             Regulars.KeepBottle(r, true);
             Pay(paid);
+            if (w.thanksOwed != null && w.thanksTo != null && w.thanksOwed.Count < 40) { w.thanksOwed.Add(r); w.thanksTo.Add(diner); }   // THANKED NEXT VISIT
             Messages.Message(diner.LabelShort + " has bought " + r.LabelShort + "'s next bottle at " + Label + ", in return for the round: it is on the shelf in their name, and " + paid + " silver is paid.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             return ", and bought " + r.LabelShort + "'s next bottle in return (" + paid + " silver)";
+        }
+
+        // ---- thanked next visit
+        // THANKED NEXT VISIT (cloud bar round, 13 Dec; BarWorld.thanksOwed and thanksTo): a regular whose next bottle was
+        // bought for them in return for a round thanks whoever bought it the first time both are at one of the colony's
+        // bars together, whichever of them finishes a plate first: OS_BarThankedForBottle both ways (a social memory, +8
+        // opinion for a month, a good start on a friendship), a "Thank you!" over the regular and a message. The ledger
+        // counts the thanks. What the review adds.
+        string ThankedNextVisit(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.thanksOwed == null || w.thanksTo == null || diner == null) return "";
+            for (int i = 0; i < w.thanksOwed.Count && i < w.thanksTo.Count; i++)
+            {
+                Pawn owes = w.thanksOwed[i], to = w.thanksTo[i];
+                if (owes == null || to == null || owes.Dead || to.Dead) { w.thanksOwed.RemoveAt(i); w.thanksTo.RemoveAt(i); i--; continue; }
+                Pawn other = diner == owes ? to : diner == to ? owes : null;
+                if (other == null || !seats.Contains(other) || !other.Spawned || other.Map != diner.Map) continue;
+                w.thanksOwed.RemoveAt(i); w.thanksTo.RemoveAt(i);
+                w.thanksGiven++;
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarThankedForBottle");
+                if (th != null)
+                {
+                    if (owes.needs != null && owes.needs.mood != null) owes.needs.mood.thoughts.memories.TryGainMemory(th, to);
+                    if (to.needs != null && to.needs.mood != null) to.needs.mood.thoughts.memories.TryGainMemory(th, owes);
+                }
+                if (owes.Spawned) MoteMaker.ThrowText(owes.DrawPos + new Vector3(0f, 0f, 0.6f), owes.Map, "Thank you!", 4f);
+                Messages.Message(owes.LabelShort + " has found " + to.LabelShort + " at " + Label + " and thanked them for the bottle bought in return for the round. The two of them are on good terms now.", new LookTargets(owes), MessageTypeDefOf.PositiveEvent, false);
+                return diner == owes ? ", and found " + to.LabelShort + " at the bar to thank for the bottle" : ", and was thanked by " + owes.LabelShort + " for the bottle bought them";
+            }
+            return "";
         }
 
         // ---- the toast
@@ -14694,6 +14726,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
+            try { if (!feast) why += ThankedNextVisit(diner); }      // THANKED NEXT VISIT
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] thanked next visit: " + e, 81241006); }
             try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
@@ -17611,6 +17645,8 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (Regulars.TabTotal() > 0) regularLines.Add("Owed on regulars' tabs: " + Regulars.TabTotal() + " silver.");
             if (Regulars.DebtLine() != null) regularLines.Add(Regulars.DebtLine());
             if (bar.roundsPoured > 0) regularLines.Add("Rounds stood for the bar from a kept bottle: " + bar.roundsPoured + ".");
+            if (BarWorld.Get != null && (BarWorld.Get.thanksGiven > 0 || BarWorld.Get.thanksOwed.Count > 0))
+                regularLines.Add("Bottles bought in return for a round: " + BarWorld.Get.thanksGiven + " thanked for" + (BarWorld.Get.thanksOwed.Count > 0 ? ", " + BarWorld.Get.thanksOwed.Count + " still to be" : "") + ".");
             if (bar.toastsDrunk > 0) regularLines.Add("Toasts the host has drunk with the bar: " + bar.toastsDrunk + "." + (bar.toastHost.NullOrEmpty() ? "" : " " + bar.toastHost + " is a host who drinks with the house."));      // TOASTS REMEMBERED
             BarWorld giftWorld = BarWorld.Get;
             if (giftWorld != null && (giftWorld.birthdaysKept > 0 || giftWorld.birthdaysMissed > 0))

@@ -5861,6 +5861,13 @@ host!" over them, and the bottle joins the house's own cups (ten more, or a new 
 reach; with no shelf the host keeps it). ErrorOnce 81241005.
 Files: Source/SushiBar.cs (BottleForHost), Defs Cooking.xml
 
+### Cloud bar round (13 Dec), thanked next visit
+When a diner buys a regular's next bottle in return for a round, the pair is remembered (BarWorld.thanksOwed and
+thanksTo, saved). The first time both are seated at one of the colony's bars together, whichever finishes a plate
+first: OS_BarThankedForBottle both ways (social, +8 opinion for 30 days), "Thank you!" over the regular, a message,
+and a line in the review. The ledger counts bottles thanked for and still to be. ErrorOnce 81241006.
+Files: Source/SushiBar.cs (ThankedNextVisit, ReturnRound), Source/BarProgress.cs (BarWorld), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5874,7 +5881,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     the cook gets the mood as well, wherever they are.
 4. ~~**Toasts remembered.**~~ Done 13 Dec (cloud). The ledger counts toasts drunk, and the tenth earns the host a title in the bar's
     inspect line ("a host who drinks with the house").
-5. **Thanked next visit.** A regular whose bottle was bought for them thanks whoever bought it if both are at
+5. ~~**Thanked next visit.**~~ Done 13 Dec (cloud). A regular whose bottle was bought for them thanks whoever bought it if both are at
     the bar again: a social memory both ways, and the buyer may become a regular's friend.
 6. ~~**A bottle for the host.**~~ Done 13 Dec (cloud). A magnate who gives five stars sometimes buys the host a bottle instead: the
     host's mood for three days, and the bottle joins the house's own cups.
