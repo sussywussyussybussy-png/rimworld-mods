@@ -857,6 +857,30 @@ namespace OpenSeas
                 }
                 if (put > 2) lines++;
             }
+            // (round 260) all over the broken floor, where a slab's edge meets a crack, its corner has lifted, and in the dark
+            // under the lifted corners pale blind things live; never by a false hole
+            ThingDef lifted = F("LiftedSlab");
+            List<Vector3> lifts = new List<Vector3>();
+            int nlift = Mathf.RoundToInt(p.Reach * 0.32f);
+            for (int t = 0; t < nlift * 10 && lifted != null && lifts.Count < nlift; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.hi) continue;
+                bool crack = false;
+                for (int dx = -2; dx <= 2 && !crack; dx++) for (int dz = -2; dz <= 2 && !crack; dz++)
+                {
+                    IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                    if (q.InBounds(p.map) && q.GetTerrain(p.map) == p.lo) crack = true;
+                }
+                if (!crack) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 7f) ok = false;
+                foreach (Vector3 o in lifts) if ((o - v).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, lifted, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, lifted, c.x, c.z);
+                lifts.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the leviathan's road

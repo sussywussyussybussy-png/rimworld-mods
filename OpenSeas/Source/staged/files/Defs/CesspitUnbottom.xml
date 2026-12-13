@@ -74,4 +74,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 260: lifted slab corners all over the broken floor (PitPlacesH.cs, UnbottomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LiftedSlab</defName>
+    <label>lifted slab</label>
+    <description>The corner of one of the floor's black slabs, lifted where it meets a crack and left tipped up at a slant, knee-high, its back edge still down on the floor and the dark open under the front of it. Things live under there that have never needed eyes: pale feelers come out and test the air, a white crab comes half out and goes back, small pale shrimps cling to the wet underside of a piece that broke off. Taken apart: the slab, in slates.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LiftedSlab</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+  </ThingDef>
 </Defs>
