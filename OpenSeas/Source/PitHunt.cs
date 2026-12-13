@@ -184,6 +184,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] layer one's new life: " + e, 81241073); }
             try { PitLayerTwoLife.Tick(map); }        // the pistol shrimp, the cleaner shrimp, the giant isopod, the emperor penguins (PitLayerTwoLife.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] layer two's new life: " + e, 81241080); }
+            try { PitLayerThreeLife.Tick(map); }      // the vampire squid, the beroe, the dunkleosteus, the narwhals (PitLayerThreeLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer three's new life: " + e, 81241091); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)

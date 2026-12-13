@@ -43,6 +43,7 @@ namespace OpenSeas
             "Fish_Pit_SergeantMajor", "Fish_Pit_SpanishDancer", "Fish_Pit_ManOWar", "Fish_Pit_Leatherback", "Fish_Pit_PumiceFish", "Fish_Pit_ObsidianRay",
             "Fish_Pit_LettuceSlug", "Fish_Pit_HairyFrogfish", "Fish_Pit_SunflowerStar", "Fish_Pit_Lumpsucker",
             "Fish_Pit_PistolShrimp", "Fish_Pit_CleanerShrimp", "Fish_Pit_GiantIsopod", "Fish_Pit_EmperorPenguin",
+            "Fish_Pit_DumboOctopus", "Fish_Pit_BlanketOctopus", "Fish_Pit_Placodus", "Fish_Pit_Narwhal",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -368,6 +369,10 @@ namespace OpenSeas
                 case "Fish_Pit_CleanerShrimp": return i == 0 ? "picking claws" : "tail";
                 case "Fish_Pit_GiantIsopod": return i == 0 ? "mouthparts" : "legs";
                 case "Fish_Pit_EmperorPenguin": return i == 0 ? "beak" : "flippers";
+                case "Fish_Pit_DumboOctopus": return i == 0 ? "beak" : "ear fins";
+                case "Fish_Pit_BlanketOctopus": return i == 0 ? "stolen threads" : "beak";
+                case "Fish_Pit_Placodus": return i == 0 ? "cobble teeth" : "paddles";
+                case "Fish_Pit_Narwhal": return i == 0 ? "tusk" : "flukes";
                 case "Fish_Pit_HornShark": return i == 0 ? "flat teeth" : "horns";
                 case "Fish_Pit_Orthocone": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_Liopleurodon": return i == 0 ? "jaws" : "paddles";

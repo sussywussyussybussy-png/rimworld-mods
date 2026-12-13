@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer three's new life (PitLayerThreeLife.cs, 13 Dec): one creature more for each of the third layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DumboOctopus</defName>
+    <label>dumbo octopus</label>
+    <description>A soft pale-pink octopus the size of a fist, freckled, with a dome of a head, one big dark eye on each side and a skirt of webbed arms it hangs beneath itself like an umbrella. It flies through the twilight shelf's dark by flapping two fins on top of its head that stick out like ears. It is drawn to light, and to a diver's lamp most of all: a diver who stands still may find it has come down and settled on their helmet, and sits there flapping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DumboOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlanketOctopus</defName>
+    <label>blanket octopus</label>
+    <description>A small magenta octopus with gold eyes that trails behind her a cape of web many times her own length, violet at her arms and blue at the hem, with dark eyespots on it, which she lets out in the bloom's light like a flag. The bloom's stinging jellies cannot hurt her. She tears the arms off a man o' war or a lantern jelly and holds the stinging threads in her own arms like a pair of whips, and lashes whatever hunts too close.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlanketOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Placodus</defName>
+    <label>placodus</label>
+    <description>A reptile from the oldest seas, long as a man and stout as a barrel, olive-brown with bands of amber across its back and a row of knobs of bone down its spine, swimming on four paddles. Its front teeth stick straight out to pry shellfish off the rocks, and the rest of its mouth is paved with flat teeth like cobbles, for crushing them. By day, when the amber sea's ammonites are out, it goes after them, and what it leaves of them is good to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Placodus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Narwhal</defName>
+    <label>narwhal</label>
+    <description>A whale the length of a boat, mottled grey on white, with a round blunt head and no fin on its back, and out of its upper lip one long tusk twisted in a spiral, as long as a man is tall. They swim the aurora by day in pods and keep together. A pod looks after its own, and a narwhal will drive its tusk into a hunter going for one of them, or for a diver swimming among them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Narwhal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>60.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- the dumbo octopus sat on a still diver's helmet (PitLayerThreeLife.Sit) -->
+  <ThoughtDef>
+    <defName>OS_PitDumboVisit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a dumbo octopus sat on my helmet</label>
+        <description>It came down out of the dark to my lamp, flapping its little ears, and sat on my helmet. I held so still.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

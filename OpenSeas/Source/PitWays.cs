@@ -423,6 +423,10 @@ namespace OpenSeas
             { "Fish_Pit_PistolShrimp", Shy },                // layer two's new life: back into its burrow under a glass root
             { "Fish_Pit_GiantIsopod", ShellUp },             // it rolls up into a ball of plates
             { "Fish_Pit_EmperorPenguin", Alarm },            // one is hurt and they are all gone, flying
+            { "Fish_Pit_DumboOctopus", Shy },                // layer three's new life: it flaps off into the dark
+            { "Fish_Pit_BlanketOctopus", Spines },           // the jelly threads she carries sting the hand that grabs her
+            { "Fish_Pit_Placodus", Grip },                   // the cobble teeth shut and hold
+            { "Fish_Pit_Narwhal", Alarm },                   // one is hurt and the pod is gone
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins
