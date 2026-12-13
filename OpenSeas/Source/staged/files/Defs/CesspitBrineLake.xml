@@ -237,4 +237,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 336: hopper salt afloat on the brine lake, drifted to its lee side (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HopperSalt</defName>
+    <label>hopper salt</label>
+    <description>Salt growing on the skin of the brine: each crystal starts as a speck held up by the surface and builds outward and downward from its edges, so that it ends a little square funnel, hollow, stepped like a stair going down, and floats there until it is too heavy and sinks. Thousands of them drift together on the wind and grow into rafts, and the rafts pile up on the lee side of the lake in a crust that rings when it knocks. The picklers will have no other salt. Taken apart: a crock's worth of the finest salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HopperSalt</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

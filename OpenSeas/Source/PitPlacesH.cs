@@ -365,6 +365,39 @@ namespace OpenSeas
                 }
                 if (got > 0) beds.Add(g);
             }
+            // (round 336) hopper salt: the little hollow crystals grow on the brine's skin, and the wind drifts them together
+            // into rafts that gather on the lee side of the lake, in the shallows towards the shore; off the jetty's line,
+            // clear of the floats and the islands' pillars
+            ThingDef hopper = F("HopperSalt");
+            float lee = Rand.Range(0f, 360f);
+            List<Vector3> drifts = new List<Vector3>();
+            List<Vector3> hoppers = new List<Vector3>();
+            int wantH = Mathf.RoundToInt(p.Reach * 0.5f);
+            for (int t = 0; t < 400 && hopper != null && hoppers.Count < wantH; t++)
+            {
+                Vector3 g = lake + Vector3Utility.FromAngleFlat(lee + Rand.Range(-75f, 75f)) * R * Rand.Range(0.5f, 0.95f);
+                IntVec3 gc = g.ToIntVec3();
+                if (!p.In(gc) || gc.GetTerrain(p.map) != brine) continue;
+                Vector3 off = g - p.MidV;
+                if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 9f) continue;
+                bool near = false;
+                foreach (Vector3 o in drifts) if ((o - g).magnitude < 12f) near = true;
+                if (near) continue;
+                int want = Rand.RangeInclusive(3, 6), got = 0;
+                for (int k = 0; k < 30 && got < want; k++)
+                {
+                    IntVec3 c = (g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 5f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != brine || c.GetEdifice(p.map) != null) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in floats) if ((o - p.V(c)).magnitude < 3f) ok = false;
+                    foreach (Vector3 o in isles) if ((o - p.V(c)).magnitude < 7f) ok = false;
+                    foreach (Vector3 o in hoppers) if ((o - p.V(c)).magnitude < 1.5f) ok = false;
+                    if (!ok || !G_Room(p, hopper, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, hopper, c.x, c.z);
+                    hoppers.Add(p.V(c)); got++;
+                }
+                if (got > 0) drifts.Add(g);
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
