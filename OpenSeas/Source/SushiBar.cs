@@ -11064,6 +11064,38 @@ namespace OpenSeas
             MoteMaker.ThrowText(stall.DrawPos, Map, what + " sold: " + silver + " silver", new Color(1f, 0.9f, 0.6f), 3.5f);
         }
 
+        // SOMEBODY AT THE STALL (backlog 35, cloud bar round, 13 Dec). On a festival night, an apprentice who is free (not
+        // covering for the host, awake, not drafted or downed, not on an order of the player's) is sent to stand at the
+        // stall. While they are within StallReach cells of it, the stall sells every twenty minutes in place of every half
+        // hour, and they learn StallSocial Social from each sale. Returns whether they are at the stall now.
+        public const int StallMannedEvery = 833;
+        public const float StallReach = 3f, StallSocial = 25f;
+        bool StallManned()
+        {
+            Pawn a = apprentice;
+            if (a == null || covering || !a.Spawned || a.Map != Map || a.Dead || a.Downed || a.Drafted || !a.Awake() || a.InMentalState) return false;
+            Thing stall = BarProgress.StallNear(this);
+            if (stall == null) return false;
+            if (a.Position.InHorDistOf(stall.Position, StallReach))
+            {
+                if (a.skills != null) a.skills.Learn(SkillDefOf.Social, StallSocial, true);
+                return true;
+            }
+            Job cur = a.CurJob;
+            if (cur != null && (cur.playerForced || cur.def == JobDefOf.LayDown || a.jobs.curDriver is JobDriver_DineAtBar)) return false;
+            IntVec3 spot = IntVec3.Invalid;
+            foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(stall))
+                if (c.InBounds(Map) && c.Standable(Map) && c.GetFirstPawn(Map) == null && a.CanReach(c, PathEndMode.OnCell, Danger.Some)) { spot = c; break; }
+            if (!spot.IsValid) return false;
+            Job go = JobMaker.MakeJob(JobDefOf.Goto, spot);
+            go.expiryInterval = 1500;
+            a.jobs.StartJob(go, JobCondition.InterruptForced, null, true);
+            Job stand = JobMaker.MakeJob(JobDefOf.Wait, spot);
+            stand.expiryInterval = 1200;
+            a.jobs.jobQueue.EnqueueFirst(stand);
+            return false;
+        }
+
         // ---- watching the fireworks
         void WatchFireworks()
         {
@@ -12174,7 +12206,10 @@ namespace OpenSeas
             }
             if (festivalStage == 2 && !over && now >= stallAt)
             {
-                stallAt = now + 1250;
+                bool manned = false;
+                try { manned = StallManned(); }      // SOMEBODY AT THE STALL
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice at the stall: " + e, 81241040); }
+                stallAt = now + (manned ? StallMannedEvery : 1250);
                 try { Stall(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival stall: " + e, 81223615); }
             }

@@ -6036,6 +6036,14 @@ all four", worth 3 beauty. The scroll's inspect pane counts these lines and its 
 festMask and festivalYears are saved. ErrorOnce 81241039.
 Files: Source/BarProgress.cs (FestivalFireworks), Source/SushiBar.cs (Festival), Source/FameScroll.cs
 
+### Cloud bar round (13 Dec), somebody at the stall
+On a festival night, a free apprentice is sent to stand at the festival stall. Free means not covering, awake, not
+drafted or downed, not in a mental state, and not on a player-forced job, asleep or dining. They walk to a free cell
+beside it and wait there for about half an hour, and are sent again if they wander off. While they are within 3 cells
+of the stall, it sells every 20 minutes in place of every half hour, and they learn 25 Social XP per sale.
+ErrorOnce 81241040.
+Files: Source/SushiBar.cs (StallManned, Festival)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6085,7 +6093,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 32. **Fireworks to order.** A crate of fireworks can be made at the crafting spot; with one in the bar's stock on a festival or wedding night the bursts go up at four stars in place of four and a half, and the crate is used.
 33. ~~**The children's fireworks.**~~ Done 13 Dec (cloud). A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.
 34. **Fireworks seen from the sea.** Crew on a boat within sight of the bar when the fireworks go up get the memory too, and a visiting ship that saw them sends its people ashore to the bar the next evening.
-35. **Somebody at the stall.** With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
+35. ~~**Somebody at the stall.**~~ Done 13 Dec (cloud). With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
 36. **Stall on market day.** When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
 37. **Lights on the lanterns.** On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing.
 38. ~~**The festival year.**~~ Done 13 Dec (cloud). Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
