@@ -41,4 +41,28 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 231: leeches on the veins, and the apothecaries' jars (PitPlacesH.cs, HeartLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LeechCluster</defName>
+    <label>leeches</label>
+    <description>A knot of fat leeches fastened on the wall of a vein where it runs close under the floor, glossy olive-black with an orange stripe down each, some stretched out long and feeling about, some drawn up round and full. There is a smear of red round them. They let go of the vein for nobody, but they let go of it for salt. Taken apart: the leeches, which a physician will want.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LeechCluster</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LeechJar</defName>
+    <label>leech jar</label>
+    <description>An apothecary's jar of thick glass with muslin tied over its mouth and a paper label in a careful hand, half full of water and of leeches gathered off the veins, climbing the inside of the glass. A pair of wooden tongs is laid beside it. Whoever was filling it meant to come back before it was full. Taken apart: the jar, and the leeches in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LeechJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
 </Defs>

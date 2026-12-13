@@ -1177,6 +1177,41 @@ namespace OpenSeas
                     break;
                 }
             }
+            // (round 231) leeches fastened on the veins out over the rest of the layer, wherever one runs close under the
+            // floor; by two or three of the knots an apothecary's jar, half filled
+            ThingDef leeches = F("LeechCluster"), jar = F("LeechJar");
+            List<Vector3> knots = new List<Vector3>();
+            int nknot = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nknot * 30 && leeches != null && knots.Count < nknot; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(8, p.W - 8), 0, Rand.Range(8, p.H - 8));
+                if (c.GetTerrain(p.map) == blood || (p.V(c) - p.MidV).magnitude < 64f) continue;
+                bool byVein = false;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (q.InBounds(p.map) && q.GetTerrain(p.map) == blood) byVein = true;
+                    }
+                if (!byVein) continue;
+                bool ok = true;
+                foreach (Vector3 o in knots) if ((o - p.V(c)).magnitude < 8f) ok = false;
+                if (!ok || !G_Room(p, leeches, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, leeches, c.x, c.z);
+                knots.Add(p.V(c));
+            }
+            knots.Shuffle();
+            int jars = Rand.RangeInclusive(2, 3);
+            foreach (Vector3 k in knots)
+            {
+                if (jar == null || jars <= 0) break;
+                for (int t = 0; t < 10; t++)
+                {
+                    IntVec3 c = (k + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2.5f, 3.5f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) == blood || !G_Room(p, jar, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, jar, c.x, c.z); jars--; break;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the open eye
