@@ -1,0 +1,132 @@
+# The cesspit's leviathans
+
+The Devil Whale, the Feeder and the Beachcomber are the sea's great bosses up top. The cesspit gets bosses of its own:
+**leviathan-class creatures**, one to a layer, each far bigger and harder than anything else that lives there.
+Each one comes for a reason the player can learn, read the signs of, and so choose to meet or avoid. They are
+minibosses, not world bosses: a well-armed dive team can kill one, a careless one loses a diver.
+
+They follow the same rules as the big bosses up top:
+
+- **Every attack is told in advance.** A mark is drawn on the floor (a ring where something will burst up, a lane
+  where something will charge, a closing circle) for one to three seconds before it lands. A diver who is watching
+  can always step out of it.
+- **It comes for a reason, and with an omen.** Nothing simply spawns. Each leviathan has a cause (light, noise,
+  hunger, a season, something taken), a build-up the layer shows, an omen message at the turn, and then the arrival,
+  out of sight, from the layer's edge.
+- **It has a life of its own on the layer.** Before it is fought it does what it came to do: it hunts lights,
+  grazes the vents, bores through wrecks. Some of them can be left alone.
+- **It is driven off once.** The first time it is brought low it flees, badly hurt, and a letter says so. The next time
+  it comes it is scarred, angrier and fights to the death.
+- **It is worth it.** It leaves meat that only it has, a trophy that does something, and dishes that exist nowhere
+  else, which are the best things the sushi bars can serve.
+
+## The framework (PitLeviathans.cs)
+
+- A `PitLeviathans` GameComponent keeps one saved record per leviathan: its state (asleep, building, omen, here, gone,
+  driven off, slain), the build-up, when it last came, how often it was driven off, and the pawn while it is here.
+- Each leviathan is an ordinary cesspit creature (an item `Fish_Pit_<Name>` that FishKinds turns into an animal), very
+  large (body size 6 to 9). It carries the hediff **OS_PitLeviathanHide**: it takes a third of the damage, feels no
+  pain and bleeds slowly, so it is not downed by a lucky shot. Its health is shown as a bar over it while it fights.
+- A `PitLeviathanMarks` MapComponent draws the warnings: rings, discs and lanes that fill as the blow comes.
+- Phases: below half health it is **enraged**: faster moves, shorter warnings, one extra move. At a fifth (the first
+  time) it is **driven off**.
+- Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
+  a visit.
+- The Pit Log lists each leviathan once met: how it was met, driven off and slain.
+
+## The roster
+
+### 1. The Grotto Bull — the ice grotto (layer 1, winter)
+
+A bull walrus the size of a boat, with tusks like ice spears and a hide crusted with frost. It keeps the grotto's
+breathing holes.
+
+- **Why it comes:** the breathing holes are its own. Fishing at them, or taking from the grotto's ice, rouses it.
+  Each catch or take adds to the build-up. It comes in winter only.
+- **Omen:** the ice groans; the breathing holes slop over; "something heavy is coming under the ice".
+- **On the layer:** it hauls out by the holes and **warns first**: a bellow and a tusk-slam on the ice (a ring) that
+  hurts nobody. If the divers back off past twelve cells it does not fight, and after an hour it goes. If they stay or
+  strike, it charges. This is the leviathan that teaches the rules.
+- **Moves:** *Tusk charge* (a lane), *Ice slam* (a ring that knocks down and chills), *Haul under* (it dives into a hole
+  and bursts up under a diver at another, telegraphed by the water there).
+- **Leaves:** walrus-ivory tusks (a trophy for the bar), blubber, meat.
+- **Dishes:** *grotto bull tartare* (raw) and *ice-hole stew* (cooked, warming: no cold for a day).
+
+### 2. The Ironfoot — the brine vents (layer 4)
+
+A snail as big as a house, its foot plated with scales of iron sulphide, its shell black and smoking. It grazes the
+bacterial mats on the vent chimneys.
+
+- **Why it comes:** it keeps a round. Every few days (colony time) it comes to graze the vents, and a dive in that
+  window meets it. Taking things from the vents near it (salvaging chimneys and crust) provokes it.
+- **Omen:** the vents' flow falters; the water tastes of iron; a slow scraping comes through the floor.
+- **On the layer:** it grazes from chimney to chimney, slowly, ignoring the divers. Its shell turns most blows:
+  only the soft foot takes full damage, and the foot shows only when it **rears**.
+- **Moves:** *Shell slam* (it rears, foot bare for two seconds, then drops: a ring that stuns), *Vent call* (it
+  presses down and the floor bursts with scalding water under the divers, rings), *Scale shed* (a cone of iron
+  scales flung out like shrapnel).
+- **Leaves:** a heap of iron scales (steel, and a scale-plate armour material), its operculum (a trophy), meat.
+- **Dishes:** *ironfoot escargot* (cooked, a lot of iron: blood loss heals faster) and *vent-smoked foot* (cooked).
+
+### 3. The Lantern Thief — the pressing dark (layer 5)
+
+A gulper the size of a whale, nearly all mouth, black on black, with one blue light on a long rod over its jaws. It
+eats lights, and what carries them.
+
+- **Why it comes:** light. Every diver's lit lamp and every light the colony builds on the layer adds glare. When the
+  glare has built up far enough, it has seen it.
+- **Omen:** far off in the dark, a blue light that is not yours; the creatures of the layer go quiet.
+- **On the layer:** it stalks the brightest lamp, out at the edge of the light. If every lamp goes dark for an hour
+  it loses them and goes.
+- **Moves:** *Lure* (its light swings out and a diver who is not drafted may walk towards it), *Gulp* (a lane: it
+  lunges and swallows the first diver in it whole; hurt it enough, or wait, and it spits them out, half digested),
+  *Snuff* (a closing ring: every lamp in it goes out and the divers are dazzled).
+- **Leaves:** its lure (a lamp that burns without fuel; at a sushi bar it draws diners after dark), meat.
+- **Dishes:** *thief's lantern nigiri* (raw: the glowing throat, which still glows on the plate) and
+  *black broth* (cooked: night vision for a night).
+
+### 4. The Amber Sleeper — the amber trench (layer 3)
+
+Something caught in a block of amber the size of a hill, a very long time ago. It is not dead.
+
+- **Why it comes:** it is woken. Every amber stone cracked open on the trench (PitAmberWake) stirs it; the third crack
+  in a visit wakes it.
+- **Omen:** the amber hums; the shapes in the stones turn their heads.
+- **On the layer:** it pulls itself out of the trench wall, half free, slow, still crusted in resin. Below half health it
+  is wholly free and fast.
+- **Moves:** *Resin spit* (a ring: those caught are set in amber, stuck until the others chip them out or it wears
+  off), *Sticky floor* (lanes of fresh resin that slow), *Old breath* (a cone of air from before the seas: dizzy).
+- **Leaves:** living amber (a trophy that ages a room's mood well), meat from before the seas.
+- **Dishes:** *amber-cured sashimi* (raw, cured for a hundred million years) and *first-sea soup* (cooked).
+
+### 5. The Wreck-Borer — the ship graveyard (layer 6)
+
+A shipworm grown long enough to bore through a ship's keel end to end, with two shell-blades on its head like a
+plough.
+
+- **Why it comes:** noise. Every wreck piece taken apart on the layer is heard. When enough has been heard, it comes to
+  see what is eating its wrecks.
+- **Omen:** the wrecks creak and settle; sawdust drifts up out of the silt.
+- **On the layer:** it travels under the silt (a moving mound), surfaces in wrecks and eats through them (they come
+  apart, and what was in them spills out). It can only be hurt while it is up.
+- **Moves:** *Burst* (a ring under a diver), *Bore* (a lane: it ploughs through, throwing wreck and silt aside),
+  *Tube* (it leaves a wall of chalky tube behind it that crumbles in an hour).
+- **Leaves:** its two shell-blades (a trophy, or a pair of heavy blades), what it had swallowed (steel, components,
+  silver), meat.
+- **Dishes:** *borer sashimi* (raw, long white ribbons) and *keel-smoked borer* (cooked over old ship's timber).
+
+## At the sushi bars
+
+- Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
+- They are signature dishes: the most valuable plates in the mod after the great bosses' own.
+- A diner served one writes it up: a better review, a line naming the leviathan, and the bar's name rises.
+- The trophies can stand at a bar: each does something there (the Lantern Thief's lure brings diners after dark; the
+  Grotto Bull's tusks make the wealthy pay more; and so on).
+- A "leviathan night": the first evening a bar serves a new leviathan's dish, word goes round and the bar fills.
+
+## Order of work
+
+1. The framework and the Lantern Thief.
+2. Its dishes and lure at the bars.
+3. The Grotto Bull, the Ironfoot, the Amber Sleeper, the Wreck-Borer in turn, each with its dishes.
+4. Later: leviathans for the strata below the unbottom.
