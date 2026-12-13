@@ -1014,6 +1014,31 @@ namespace OpenSeas
                 Put(p, lifted, c.x, c.z);
                 lifts.Add(v);
             }
+            // (round 284) and what the sounders let down: their leads come back up, not out of the hole they went into but
+            // out of the dark water over the sunk slabs, far from any hole, the line cut and the tallow in the foot still
+            // clean, having found no bottom
+            ThingDef risen = F("RisenLead");
+            List<Vector3> leads = new List<Vector3>();
+            int nlead = Mathf.RoundToInt(p.Reach * 0.15f);
+            for (int t = 0; t < nlead * 30 && risen != null && leads.Count < nlead; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                if (c.InHorDistOf(p.mid, p.keep + 14f)) continue;
+                bool open = true;
+                for (int dx = -2; dx <= 2 && open; dx++) for (int dz = -2; dz <= 2 && open; dz++)
+                {
+                    IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                    if (!q.InBounds(p.map) || q.GetTerrain(p.map) != p.lo) open = false;
+                }
+                if (!open) continue;                                                                      // out on a sunk slab, not in a crack
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 8f) ok = false;
+                foreach (Vector3 o in leads) if ((o - v).magnitude < 10f) ok = false;
+                if (!ok || !G_Room(p, risen, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, risen, c.x, c.z);
+                leads.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the leviathan's road
