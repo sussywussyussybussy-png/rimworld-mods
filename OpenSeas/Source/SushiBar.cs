@@ -14799,6 +14799,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the inspector eats: " + e, 81223603); }
+            try { if (!feast && !rival) why += Rival.OwnerAte(this, diner, stars); }      // A RIVAL COMES TO EAT (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's owner eats: " + e, 81241014); }
             try
             {
                 // SHAVED ICE

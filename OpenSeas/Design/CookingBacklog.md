@@ -5908,6 +5908,14 @@ message says the bar is ready for the inspector, once (readyTold, saved; reset w
 back), and the host has OS_BarReadyForVisit (+3 for a day). ErrorOnce 81241013.
 Files: Source/SushiBar.cs (ReadyForVisit, Inspection), Defs Cooking.xml
 
+### Cloud bar round (13 Dec), a rival comes to eat
+Eight to eleven days after a feud is won (before the next rival takes notice), the beaten bar's owner comes to eat:
+the first outside visitor to finish a plate at any of the colony's bars after that turns out to have been them
+(ownerDue, ownerOf, saved; dropped if nobody eats within thirty days). Five stars from them adds "its owner ate here
+after, and gave five stars" to their line at the foot of the fame scroll, with a letter, and rivalsPraised doubles
+that line's beauty (+3). Fewer stars: a message only. ErrorOnce 81241014.
+Files: Source/BarProgress.cs (Rival.OwnerAte, BarWorld fields, feud end), Source/SushiBar.cs (review), Source/FameScroll.cs
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5931,7 +5939,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     for five days the ledger shows the rival's standing to a decimal and which dish it is pushing.
 9. ~~**The rival's sign.**~~ Done 13 Dec (cloud). A rival seen off sends its old signboard with the purse: a decoration to hang by the
     bar, worth beauty, with its name and the score in its description.
-10. **A rival comes to eat.** A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
+10. ~~**A rival comes to eat.**~~ Done 13 Dec (cloud). A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
     stars from them is written on the scroll beside their bar's name and doubles its beauty there.
 11. **Asked to stay.** On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
 12. **The cook's old recipe.** A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.

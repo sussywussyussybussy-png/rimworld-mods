@@ -131,7 +131,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
             BarWorld lw = BarWorld.Get;
             if (lw != null && lw.lostCount > 0) sb.AppendLine("Named dishes never served: " + lw.lostCount);
-            if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count) + ")");
+            if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count + 3 * lw.rivalsPraised) + (lw.rivalsPraised > 0 ? ", " + lw.rivalsPraised + " with five stars from the owner" : "") + ")");
             return sb.ToString().TrimEndNewlines();
         }
 
@@ -206,7 +206,8 @@ namespace OpenSeas
             if (!req.HasThing || !(req.Thing is Building_FameScroll)) return 0f;
             BarWorld sw = BarWorld.Get;
             return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned())       // THE DINER SIGNS TOO
-                + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count);                       // RIVALS ON THE SCROLL
+                + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count)                        // RIVALS ON THE SCROLL
+                + (sw == null ? 0 : 3 * sw.rivalsPraised);                                                        // A RIVAL COMES TO EAT
         }
 
         public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }

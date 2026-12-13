@@ -103,6 +103,9 @@ namespace OpenSeas
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
+        public int ownerDue;                        // A RIVAL COMES TO EAT: from when the last beaten rival's owner may come (0: not due)
+        public string ownerOf;                      // the name of their bar
+        public int rivalsPraised;                   // owners of beaten rivals who gave five stars here (each doubles their line's beauty)
         public List<string> seasonBills = new List<string>();   // SEASON FILTER ON BILLS (SeasonBills.cs): load ids of ticked bills
         public HashSet<Bill> seasonKnown, seasonOn;             // looked up this session (not saved)
         public List<int> bonusOnce = new List<int>();   // LOYAL TO THE HOUSE: cooks paid one bonus (thingIDNumber)
@@ -826,6 +829,9 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && namedSets == null) namedSets = new List<string>();
             Scribe_Collections.Look(ref beatenRivals, "beatenRivals", LookMode.Value);
             Scribe_Values.Look(ref sealName, "osSealName");
+            Scribe_Values.Look(ref ownerDue, "osOwnerDue");
+            Scribe_Values.Look(ref ownerOf, "osOwnerOf");
+            Scribe_Values.Look(ref rivalsPraised, "osRivalsPraised");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && beatenRivals == null) beatenRivals = new List<string>();
             Scribe_References.Look(ref poached, "poached");
             Scribe_References.Look(ref guestCook, "guestCook");
@@ -3042,6 +3048,36 @@ namespace OpenSeas
                 LetterDefOf.NegativeEvent, new LookTargets(bar));
         }
 
+        // A RIVAL COMES TO EAT (cloud bar round, 13 Dec; BarWorld.ownerDue, ownerOf, rivalsPraised). Eight to eleven days
+        // after a feud is won, before the next rival takes notice, the beaten bar's owner comes to eat like anybody else:
+        // the first visitor to finish a plate at one of the colony's bars after that turns out to have been them, and says
+        // so. Five stars from them is written on the fame scroll beside their bar's name, which doubles the beauty of that
+        // line (three more); less is only remembered in the ledger. If no visitor eats within thirty days, they never came.
+        // What the review adds.
+        public static string OwnerAte(Building_SushiBar bar, Pawn diner, float stars)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || diner == null || w.ownerDue <= 0 || w.ownerOf.NullOrEmpty()) return "";
+            int now = Find.TickManager.TicksGame;
+            if (now < w.ownerDue) return "";
+            if (now > w.ownerDue + 30 * Day) { w.ownerDue = 0; w.ownerOf = null; return ""; }
+            if (diner.Faction == Faction.OfPlayer || !diner.RaceProps.Humanlike || Critic.Is(diner) || diner == w.rival) return "";
+            string of = w.ownerOf;
+            w.ownerDue = 0; w.ownerOf = null;
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.6f), diner.Map, stars >= 5f ? "My compliments" : "Hm.", 5f);
+            if (stars >= 5f)
+            {
+                w.rivalsPraised++;
+                if (w.beatenRivals != null)
+                    for (int i = w.beatenRivals.Count - 1; i >= 0; i--)
+                        if (w.beatenRivals[i].StartsWith(of + ",")) { w.beatenRivals[i] += "; its owner ate here after, and gave five stars"; break; }
+                Find.LetterStack.ReceiveLetter("A rival comes to eat", diner.LabelShort + ", who has just eaten at " + bar.Label + ", turns out to have been the owner of " + of + ", the bar the colony saw off. They came quietly, ate like anybody, and gave five stars.\n\nIt has been written on the fame scroll beside " + of + "'s name, where the town can read it, and the line is worth twice what it was.", LetterDefOf.PositiveEvent, new LookTargets(diner));
+                return ", and turned out to be the owner of " + of + ", come to see what beat them, and five stars from them is on the scroll";
+            }
+            Messages.Message(diner.LabelShort + " turns out to have been the owner of " + of + ", come to eat at " + bar.Label + " and see what beat them. " + stars.ToString("0.#") + " stars: they go home with something to say, but not to the scroll.", new LookTargets(diner), MessageTypeDefOf.NeutralEvent, false);
+            return ", and turned out to be the owner of " + of + ", come to see what beat them";
+        }
+
         static readonly string[] rivalFirst = { "Golden", "Jade", "Laughing", "Crooked", "Three", "Black", "Lucky", "Sleeping", "Imperial", "Honest" };
         static readonly string[] rivalSecond = { "Carp", "Crane", "Anchor", "Lantern", "Oyster", "Dragon", "Gull", "Pearl", "Net", "Kettle" };
 
@@ -3085,6 +3121,8 @@ namespace OpenSeas
                 int gift = 400 + 50 * w.feudWon;
                 bar.FeudGift(gift);
                 bool signSent = Building_RivalSign.Send(bar, w.rivalName, w.feudWon, w.feudLost);       // THE RIVAL'S SIGN (RivalSign.cs)
+                w.ownerDue = Find.TickManager.TicksGame + Rand.Range(8 * Day, 11 * Day);                // A RIVAL COMES TO EAT
+                w.ownerOf = w.rivalName;
                 Find.LetterStack.ReceiveLetter("The feud is over", w.rivalName + " has had enough. " + w.feudWon + " of its people have been shown the door of " + bar.Label + ", and the town now says which of the two is the better bar. A purse of " + gift + " silver has come with a short note: no more will be sent. It lies at the bar."
                     + (signSent ? "\n\nWith it, packed in straw, is " + w.rivalName + "'s own signboard, taken down off its door. Hang it where you like." : ""), LetterDefOf.PositiveEvent, new LookTargets(bar));
             }
