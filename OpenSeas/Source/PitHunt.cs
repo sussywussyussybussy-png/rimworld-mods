@@ -214,6 +214,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, VIII: " + e, 81241179); }
             try { PitStratumLifeIX.Tick(map); }   // the bottle octopus, the starry flounder, the leaf slug, the pump cucumber (PitStratumLifeIX.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, IX: " + e, 81241182); }
+            try { PitStratumLifeX.Tick(map); }    // the cushion star, the sea pen, the ropefish, the decorator crab (PitStratumLifeX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, X: " + e, 81241190); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

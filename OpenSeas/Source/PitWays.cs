@@ -479,6 +479,10 @@ namespace OpenSeas
             { "Fish_Pit_StarryFlounder", Shy },              // it flips sand over itself and the stars go out
             { "Fish_Pit_LeafSlug", Shy },                    // it folds its wings over its back and is a leaf
             { "Fish_Pit_PumpCucumber", Shy },                // it squirts itself backwards out of reach
+            { "Fish_Pit_CushionStar", Shy },                 // the stratum's new life, X: it goes flat and hard as a hassock
+            { "Fish_Pit_SeaPen", Shy },                      // it pulls itself down into the floor, quill and all
+            { "Fish_Pit_Ropefish", Shy },                    // into the coils, and there is no telling it from the rope
+            { "Fish_Pit_DecoratorCrab", Shy },               // it sits tight and is a heap of pawned things
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
