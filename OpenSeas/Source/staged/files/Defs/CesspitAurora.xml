@@ -105,4 +105,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 280: lichen on the dark floor between the curtains (PitPlacesG.cs, AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LichenMat</defName>
+    <label>lichen mat</label>
+    <description>A low cushion of pale grey-green lichen grown thick on the dark floor, soft and springy underfoot, branched as fine as a heap of tiny antlers, a few stalks tipped with red. Nothing else grows here; it lives on the lights alone, drinking them down every night the curtains pass over, and in places a mouthful has been torn out of it and a pair of cloven prints go away from the bite. Taken apart: the lichen, dried, which beasts will eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LichenMat</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>8</pathCost>
+  </ThingDef>
 </Defs>

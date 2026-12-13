@@ -1216,6 +1216,33 @@ namespace OpenSeas
                 Put(p, hummock, c.x, c.z);
                 hums.Add(v);
             }
+            // (round 280) lichen grown thick on the dark floor between the curtains, where the lights fall on it all night
+            // and nothing else grows: cushions of it in patches of two to four, and the bites out of them where something
+            // comes to graze
+            ThingDef lichen = F("LichenMat");
+            List<Vector3> patches = new List<Vector3>();
+            int npatch = Mathf.RoundToInt(p.Reach * 0.2f);
+            for (int t = 0; t < npatch * 10 && lichen != null && patches.Count < npatch; t++)
+            {
+                Vector3 at = PlaceSpot(p, 8, 12f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!c0.InBounds(p.map) || c0.GetTerrain(p.map) == glow || (at - ring).magnitude < 12f) continue;
+                bool ok = true;
+                foreach (Vector3 o in patches) if ((o - at).magnitude < 12f) ok = false;
+                if (!ok) continue;
+                int want5 = Rand.RangeInclusive(2, 4), got = 0;
+                List<Vector3> here = new List<Vector3>();
+                for (int u = 0; u < 24 && got < want5; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4f)).ToIntVec3();
+                    bool ok2 = c.InBounds(p.map) && c.GetTerrain(p.map) != glow;
+                    foreach (Vector3 o in here) if ((o - p.V(c)).magnitude < 1.9f) ok2 = false;
+                    if (!ok2 || !G_Room(p, lichen, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, lichen, c.x, c.z);
+                    here.Add(p.V(c)); got++;
+                }
+                if (got > 0) patches.Add(at);
+            }
             G_End(p, 3f);
         }
 
