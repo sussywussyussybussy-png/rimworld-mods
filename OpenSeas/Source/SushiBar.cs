@@ -11210,9 +11210,19 @@ namespace OpenSeas
 
         // ---- the toast
         // THE TOAST: the host joins a round if they are at their post. True if they did.
-        bool Toast(Pawn pourer)
+        // A TOAST TO THE COOK (cloud bar round, 13 Dec): if the pourer's plate was cooked by the bar's cook of the month,
+        // the round is drunk to them, and the cook has OS_BarToastedCook (+4 for a day) wherever they are, on any map.
+        bool Toast(Pawn pourer, string plateCook, out string toastedCook)
         {
+            toastedCook = null;
             if (!HostAvailable || !HostAtPost || host == null || !host.Spawned) return false;
+            if (!plateCook.NullOrEmpty() && plateCook == cookOfMonth)
+            {
+                toastedCook = cookOfMonth;
+                ThoughtDef toCook = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarToastedCook");
+                foreach (Pawn c in PawnsFinder.AllMaps_FreeColonists)
+                    if (c != null && c.LabelShort == cookOfMonth && c.needs != null && c.needs.mood != null && toCook != null) { c.needs.mood.thoughts.memories.TryGainMemory(toCook); break; }
+            }
             ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarToast");
             ThoughtDef with = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ToastedWith");
             if (glad != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad);
@@ -11223,7 +11233,7 @@ namespace OpenSeas
                     if (d == null || d == host || !d.Spawned || d.needs == null || d.needs.mood == null) continue;
                     d.needs.mood.thoughts.memories.TryGainMemory(with, host);
                 }
-            MoteMaker.ThrowText(host.DrawPos, Map, "A toast!", new Color(1f, 0.9f, 0.6f), 4f);
+            MoteMaker.ThrowText(host.DrawPos, Map, toastedCook == null ? "A toast!" : "To the cook!", new Color(1f, 0.9f, 0.6f), 4f);
             return true;
         }
 
@@ -13888,7 +13898,13 @@ namespace OpenSeas
                             roundsPoured++;
                             Regulars.KeepBottle(diner, false);
                             why += ", and poured a round for the bar from it (the bottle is finished)";
-                            try { if (Toast(diner)) why += ", the host raising a cup with them"; }
+                            try
+                            {
+                                JobDriver_DineAtBar toastDriver = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
+                                string toastedCook = null;
+                                if (Toast(diner, toastDriver == null ? null : toastDriver.cookName, out toastedCook))
+                                    why += toastedCook == null ? ", the host raising a cup with them" : ", the host raising a cup with them to " + toastedCook + ", the cook of the month";
+                            }
                             catch (Exception e) { Log.ErrorOnce("[Open Seas] the toast: " + e, 81223598); }
                             Sound("OS_Bar_Bell");
                             Messages.Message(diner.LabelShort + " has stood " + Label + " a round from their own bottle: " + poured + (poured == 1 ? " diner has" : " diners have") + " a cup in hand and will think the better of the evening. The bottle is finished.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);

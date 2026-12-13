@@ -5842,6 +5842,12 @@ the bar's and shelf's inspect lines and the gizmo say so, and on the shelf its s
 houseAged; reset when the bottle is finished.
 Files: Source/SushiBar.cs, Source/BottleShelf.cs
 
+### Cloud bar round (13 Dec), a toast to the cook
+When a regular stands the bar a round and the host drinks with them, and the pourer's plate was cooked by the
+bar's cook of the month, the round is drunk to the cook: "To the cook!" over the host, the review says so, and
+the cook has OS_BarToastedCook (+4 for a day) wherever they are on any map.
+Files: Source/SushiBar.cs (Toast), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5851,7 +5857,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     seal, its level falling as the cups go.
 2. ~~**Aged for the house.**~~ Done 13 Dec (cloud). A vintage or aged bottle set aside as the house's own gives fifteen cups and a
     quarter more on the tip instead of a fifth.
-3. **A toast to the cook.** If the cook of the pourer's plate is the cook of the month, the toast is to them:
+3. ~~**A toast to the cook.**~~ Done 13 Dec (cloud). If the cook of the pourer's plate is the cook of the month, the toast is to them:
     the cook gets the mood as well, wherever they are.
 4. **Toasts remembered.** The ledger counts toasts drunk, and the tenth earns the host a title in the bar's
     inspect line ("a host who drinks with the house").

@@ -5804,6 +5804,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- A TOAST TO THE COOK (Building_SushiBar.Toast): a round at the bar was drunk to the cook of the month. -->
+  <ThoughtDef>
+    <defName>OS_BarToastedCook</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>drunk to at the bar</label>
+        <description>Somebody stood the whole bar a round tonight and the host raised a cup to me, by name, for the plate I made them. I was not even there. I heard about it after.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <ThoughtDef>
     <defName>OS_ToastedWith</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
