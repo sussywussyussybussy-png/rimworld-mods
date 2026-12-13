@@ -271,4 +271,29 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BadAirBoard</defName>
+    <label>bad air board</label>
+    <description>A board on a stake, painted bright yellow with a black skull and crossed bones on it, one of a ring of them set round a hollow in the flats where the air off the springs lies heavy and still and nothing grows. The miners put them up. What walks into the middle of a ring lies down after a few steps and does not get up, and the boards are not there for decoration. Some hang by one nail now; some are down. Taken apart: the board and the stake, and the paint still bright.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BadAirBoard</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GasDead</defName>
+    <label>gassed creatures</label>
+    <description>What walked or flew into the hollow and did not come out: small birds lying on their backs with their feet in the air, a rat curled up as if asleep, feathers and little white bones from the ones before, and the yellow crust round them gone a darker stain. Nothing has eaten them. Nothing comes near enough. Taken apart: feathers, enough to stuff a little cloth, best not breathed over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GasDead</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

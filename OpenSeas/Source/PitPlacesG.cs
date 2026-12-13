@@ -2639,6 +2639,47 @@ namespace OpenSeas
                 Put(p, trav, c.x, c.z);
                 stairs.Add(v);
             }
+            // (round 353) out on the open flats, where the ground dips a little and nothing grows: hollows where the bad air
+            // off the springs lies still and heavy. Whatever walks or flies into one does not come out; the miners ring each
+            // with painted boards on stakes, a skull and bones on yellow, and what died there lies in the middle.
+            ThingDef boardD = F("BadAirBoard"), deadD = F("GasDead");
+            List<Vector3> hollows = new List<Vector3>();
+            int nhol = Mathf.Max(3, Mathf.RoundToInt(p.Reach * 0.06f));
+            for (int t = 0; t < 400 && boardD != null && hollows.Count < nhol; t++)
+            {
+                Vector3 at = PlaceSpot(p, 14, 20f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!p.In(c0) || c0.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                foreach (Vector3 o in hollows) if ((o - at).magnitude < 24f) ok = false;
+                for (int b = 0; b < bathAt.Count && ok; b++) if ((bathAt[b] - at).magnitude < bathR[b] + 10f) ok = false;
+                for (int dx = -8; dx <= 8 && ok; dx++)
+                    for (int dz = -8; dz <= 8 && ok; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c0.x + dx, 0, c0.z + dz);
+                        if (!q.InBounds(p.map) || p.Solid(q) || q.GetEdifice(p.map) != null || p.Middle(q)) ok = false;
+                        else if (dx * dx + dz * dz <= 36 && q.GetTerrain(p.map) != p.main) ok = false;   // the hollow is all open yellow
+                    }
+                if (!ok) continue;
+                hollows.Add(at);
+                G_Blob(p, at, Rand.Range(3.6f, 4.4f), 0.25f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q)) p.Floor(q, basin); });   // bare and grey
+                float ring = Rand.Range(5.2f, 6.4f), a0 = Rand.Range(0f, 360f);
+                int nb = Rand.RangeInclusive(4, 6);
+                for (int k = 0; k < nb; k++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(a0 + k * 360f / nb + Rand.Range(-12f, 12f)) * ring).ToIntVec3();
+                    if (!p.In(c) || !G_Room(p, boardD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, boardD, c.x, c.z);
+                }
+                int nd = Rand.RangeInclusive(2, 4);
+                for (int u = 0; u < 20 && deadD != null && nd > 0; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3f)).ToIntVec3();
+                    if (!p.In(c) || c.GetEdifice(p.map) != null || !G_Room(p, deadD, c, 0)) continue;
+                    Put(p, deadD, c.x, c.z);
+                    nd--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the pressing dark

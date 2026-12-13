@@ -519,6 +519,8 @@ namespace OpenSeas
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
             { "Travertine",     new[] { Y("BlocksLimestone", 2, 3) } },                          // round 332: the sulphur springs' travertine
+            { "BadAirBoard",    new[] { Y("WoodLog", 1, 3) } },                                  // round 353: the sulphur flats' bad air boards
+            { "GasDead",        new[] { Y("Cloth", 0, 1) } },                                      // round 353: what died in the hollows
             { "TravertineLit", new[] { Y("BlocksLimestone", 2, 3) } },                            // round 335: its night twin
             { "WarningStake",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 333: the tar skimmers' warning stakes
             { "WarningStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 335: its night twin
