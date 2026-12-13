@@ -139,4 +139,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PumiceRaft</defName>
+    <label>pumice raft</label>
+    <description>Stones floating on the bright surface overhead, seen from beneath: grey and frothy and full of holes, a patch of them riding together with the light coming through between. They are the froth of some mountain that blew itself apart far away and a long time ago, and they have been drifting since, growing weed and barnacles underneath as they go; a raft of them will cross an ocean and carry crabs and corals with it to shores they never saw. Taken apart: the stones, which the polishers and the bath-houses buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PumiceRaft</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>12</pathCost>
+  </ThingDef>
 </Defs>

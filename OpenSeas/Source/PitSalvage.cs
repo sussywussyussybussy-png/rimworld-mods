@@ -623,6 +623,7 @@ namespace OpenSeas
             { "WeedRaft",       new[] { Y("OS_PitHarvest_BellKelp", 1, 2), Y("Hay", 3, 6) } },  // round 258: the windrows of weed
             { "GooseBarnacles", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                  // round 282: off the ships' bottoms
             { "GooseBarnaclesLit", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                // round 295: its night twin
+            { "PumiceRaft",     new[] { Y("Silver", 1, 2) } },                                     // round 316: stone froth from a far eruption
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },

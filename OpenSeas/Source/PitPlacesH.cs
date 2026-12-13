@@ -2247,6 +2247,28 @@ namespace OpenSeas
                     Put(p, goose, c.x, c.z); break;
                 }
             }
+            // (round 316) out on the open surface, away from the hulls: rafts of pumice from some far eruption, a patch of
+            // frothy stones riding together, three to six pieces to a raft
+            ThingDef pumice = F("PumiceRaft");
+            List<Vector3> patches = new List<Vector3>();
+            int npatch = Mathf.RoundToInt(p.Reach * 0.18f);
+            for (int t = 0; t < npatch * 14 && pumice != null && patches.Count < npatch; t++)
+            {
+                Vector3 g = PlaceSpot(p, 10, 14f);
+                bool ok = p.In(g.ToIntVec3());
+                for (int i = 0; i < hullAt.Count && ok; i++) if ((hullAt[i] - g).magnitude < hullR[i] + 4f) ok = false;
+                foreach (Vector3 o in patches) if ((o - g).magnitude < 15f) ok = false;
+                foreach (Vector3 o in drifts) if ((o - g).magnitude < 6f) ok = false;
+                if (!ok) continue;
+                int wantR = Rand.RangeInclusive(3, 6), gotR = 0;
+                for (int u = 0; u < 24 && gotR < wantR; u++)
+                {
+                    IntVec3 c = (g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4f)).ToIntVec3();
+                    if (!p.In(c) || !G_Room(p, pumice, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pumice, c.x, c.z); gotR++;
+                }
+                if (gotR > 0) patches.Add(g);
+            }
         }
     }
 }
