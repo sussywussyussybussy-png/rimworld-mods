@@ -95,6 +95,9 @@ namespace OpenSeas
         public List<int> magnateIds = new List<int>();         // those friends: they count as magnates at the bar (ids)
         public string rivalName;        // the rival bar, once it has sent its first diner (Rival.Name)
         public float rivalStanding = 60f;
+        public int rivalStyleShift;                 // THE RIVAL CHANGES ITS MENU: added to the name's own style
+        public int rivalStyleLost;                  // standing it has lost to five-star plates of its style, since it last changed
+        public int rivalOldStyle = -1, rivalOldUntil;   // the style it gave up, and until when the town remembers it here
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
@@ -783,6 +786,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref truceB, "osTruceB");
             Scribe_Values.Look(ref truceUntil, "osTruceUntil", -1);
             Scribe_Values.Look(ref rivalStanding, "rivalStanding", 60f);
+            Scribe_Values.Look(ref rivalStyleShift, "osRivalStyleShift", 0);
+            Scribe_Values.Look(ref rivalStyleLost, "osRivalStyleLost", 0);
+            Scribe_Values.Look(ref rivalOldStyle, "osRivalOldStyle", -1);
+            Scribe_Values.Look(ref rivalOldUntil, "osRivalOldUntil", 0);
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
             Scribe_Values.Look(ref feudOver, "feudOver");
@@ -2697,7 +2704,7 @@ namespace OpenSeas
             int sum = 0;
             for (int i = 0; i < w.rivalName.Length; i++) sum += w.rivalName[i];
             int[] styles = { Diners.Raw, Diners.Fried, Diners.Grilled, Diners.Stew };
-            return styles[sum % styles.Length];
+            return styles[(sum + Math.Max(0, w.rivalStyleShift)) % styles.Length];
         }
 
         static string StyleName(int style) { return style == Diners.Raw ? "raw fish" : style == Diners.Fried ? "fried dishes" : style == Diners.Grilled ? "grilled dishes" : style == Diners.Stew ? "stews" : "cooking"; }
@@ -2710,7 +2717,42 @@ namespace OpenSeas
             int style = Style();
             if (style == Diners.Any || Diners.StyleOf(dish) != style) return "";
             w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 2f);
-            return ", better than " + w.rivalName + " does its own " + StyleName(style) + " (their standing falls by two)";
+            string said = ", better than " + w.rivalName + " does its own " + StyleName(style) + " (their standing falls by two)";
+            w.rivalStyleLost += 2;
+            if (w.rivalStyleLost >= MenuGivenUp) said += MenuChanged(w, style);
+            return said;
+        }
+
+        // THE RIVAL CHANGES ITS MENU (cloud bar round, 13 Dec; BarWorld.rivalStyleShift, rivalStyleLost, rivalOldStyle,
+        // rivalOldUntil). A rival that has lost MenuGivenUp points of standing to five-star plates of its own style gives
+        // that style up and takes another (one of the other three; the new one is what the ledger and StyleBeaten use from
+        // then on). A letter says so. For a quadrum after, the town talks of the colony's bars for the old style: any plate
+        // of it there, at any score, is thought a quarter star better ("the plate the town comes here for now"). A new
+        // rival starts afresh.
+        public const int MenuGivenUp = 10;
+        public const float OldStyleStars = 0.25f;
+        static string MenuChanged(BarWorld w, int old)
+        {
+            w.rivalOldStyle = old;
+            w.rivalOldUntil = Find.TickManager.TicksGame + Season * Day;
+            w.rivalStyleShift += Rand.RangeInclusive(1, 3);
+            w.rivalStyleLost = 0;
+            int now = Style();
+            Find.LetterStack.ReceiveLetter(w.rivalName + " changes its menu",
+                w.rivalName + " has given up its " + StyleName(old) + ". Too many people were saying they ate better " + StyleName(old) + " at the colony's bars, and the kitchen has taken the dishes off the board and put up " + StyleName(now) + " in their place.\n\n"
+                + "For a quadrum the town will talk of the colony's bars for " + StyleName(old) + ": every plate of it served there will be thought a little better of. From now on it is five-star " + StyleName(now) + " that hurts " + w.rivalName + ".",
+                LetterDefOf.PositiveEvent);
+            return "; " + w.rivalName + " has given up its " + StyleName(old);
+        }
+
+        // From Building_SushiBar.Finished: a plate of the style the rival gave up, while the town remembers. The stars.
+        public static float OldStyle(ThingDef dish, float stars, ref string why)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || dish == null || w.rivalOldStyle < 0 || Find.TickManager.TicksGame > w.rivalOldUntil) return stars;
+            if (Diners.StyleOf(dish) != w.rivalOldStyle) return stars;
+            why += ", the " + StyleName(w.rivalOldStyle) + " the town comes here for since " + (w.rivalName.NullOrEmpty() ? "the rival" : w.rivalName) + " gave it up";
+            return stars + OldStyleStars;
         }
 
         // THE RIVAL'S NAME. The rival bar has a name and a standing (it starts at 60), both on the ledger. Each of its
@@ -2943,6 +2985,7 @@ namespace OpenSeas
                 if (w.rivalName != old) break;
             }
             w.rivalStanding = Mathf.Min(95f, 60f + 10f * w.rivalsBeaten);
+            w.rivalStyleShift = 0; w.rivalStyleLost = 0;
             w.feudWon = 0; w.feudLost = 0;
             w.poachedBack = false;
             w.loyalTold = false;
@@ -2970,7 +3013,7 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w == null || w.rivalName.NullOrEmpty()) return null;
             if (w.feudOver) return "The rival: " + w.rivalName + ". The feud is over, and they send their regards. Rivals seen off: " + Math.Max(1, w.rivalsBeaten) + ". Another will take notice in time.";
-            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ", known for its " + StyleName(Style()) + " (a five-star plate of that here takes two off their standing). Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
+            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ", known for its " + StyleName(Style()) + " (a five-star plate of that here takes two off their standing). Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalOldStyle >= 0 && Find.TickManager.TicksGame <= w.rivalOldUntil ? " They gave up their " + StyleName(w.rivalOldStyle) + ", and the town comes here for it now (" + ((w.rivalOldUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days more)." : "") + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
         }
 
         // won: the colony's bar saw the diner off; otherwise the bad review landed.

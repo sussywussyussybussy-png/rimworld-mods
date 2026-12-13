@@ -5868,6 +5868,15 @@ first: OS_BarThankedForBottle both ways (social, +8 opinion for 30 days), "Thank
 and a line in the review. The ledger counts bottles thanked for and still to be. ErrorOnce 81241006.
 Files: Source/SushiBar.cs (ThankedNextVisit, ReturnRound), Source/BarProgress.cs (BarWorld), Defs Cooking.xml
 
+### Cloud bar round (13 Dec), the rival changes its menu
+Every five-star plate of the rival's own style (Rival.StyleBeaten, two off its standing) is also counted
+(BarWorld.rivalStyleLost). At ten points the rival gives the style up and takes one of the other three
+(rivalStyleShift, added to the style its name gives; from then on Style, StyleBeaten and the ledger use the new
+one). A letter says so. For a quadrum the town talks of the colony's bars for the old style: any plate of it, at
+any score, is thought a quarter star better ("the stews the town comes here for since The Jade Carp gave it up"),
+and the ledger's rival line says how many days are left. A new rival starts afresh. ErrorOnce 81241008.
+Files: Source/BarProgress.cs (Rival: MenuChanged, OldStyle; BarWorld), Source/SushiBar.cs (Finished)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5885,7 +5894,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     the bar again: a social memory both ways, and the buyer may become a regular's friend.
 6. ~~**A bottle for the host.**~~ Done 13 Dec (cloud). A magnate who gives five stars sometimes buys the host a bottle instead: the
     host's mood for three days, and the bottle joins the house's own cups.
-7. **The rival changes its menu.** A rival whose standing has fallen ten points by its own style gives it up
+7. ~~**The rival changes its menu.**~~ Done 13 Dec (cloud). A rival whose standing has fallen ten points by its own style gives it up
     and takes another: a letter says so, and the colony's bar is talked of for the old one for a quadrum.
 8. **Spying on the rival.** A regular can be asked (a gizmo, a little silver) to eat at the rival's and report:
     for five days the ledger shows the rival's standing to a decimal and which dish it is pushing.
