@@ -37263,4 +37263,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 423: the CoinRipple's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoinRippleLit</defName>
+    <label>coin ripples, glinting</label>
+    <description>The coin ripples at night: along every crest the brass is lit, a soft gold, though there is nothing down here to light it, and here and there a single coin glints bright and goes out. The old people say it is the wishes. Taken apart: a few coins, if anybody dared.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoinRippleLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,210,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

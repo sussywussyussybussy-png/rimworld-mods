@@ -225,4 +225,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 423: the VentSnow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentSnowLit</defName>
+    <label>vent snow, glowing</label>
+    <description>Vent snow at night: the white flakes glow, faint and blue-green, the light of the bacteria in them, so the drift on the black silt looks like frost under a lamp, and the flakes still coming down are little falling lights. Brush it and the cloud that goes up is lit. Taken apart: nothing. It is snow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentSnowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,255,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 423: the VentShrimp's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentShrimpLit</defName>
+    <label>vent shrimp, shining</label>
+    <description>Vent shrimp at night: the bright patches on their backs, that see the chimneys' glow, shine with it, each a little pale-gold point, and the swarm is a drift of them moving together over the silt like a slow shoal of stars. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentShrimpLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,240,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
