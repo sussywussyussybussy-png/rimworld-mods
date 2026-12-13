@@ -5891,6 +5891,32 @@
     </stages>
   </ThoughtDef>
 
+  <!-- NAME OVER THE DOOR (Building_SushiBar.NameKitchen): a loyal cook's name over the bar's kitchen door, and taken down. -->
+  <ThoughtDef>
+    <defName>OS_KitchenNamed</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my name over the kitchen door</label>
+        <description>They have put my name over the kitchen door. Everyone who eats at the bar knows whose kitchen it is.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_KitchenNameTaken</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my name taken down</label>
+        <description>They took my name down off the kitchen door and put somebody else's up. After everything.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- LOYAL TO THE HOUSE (Rival.PayBonus and Poach in BarProgress.cs): a cook paid a bonus twice. -->
   <ThoughtDef>
     <defName>OS_LoyalToTheHouse</defName>

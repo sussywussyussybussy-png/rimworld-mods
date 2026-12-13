@@ -5851,6 +5851,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref houseCups, "houseCups");
             Scribe_Values.Look(ref houseAged, "houseAged", false);
+            Scribe_Values.Look(ref kitchenOf, "osKitchenOf");
             Scribe_Values.Look(ref inspectorDue, "inspectorDue");
             Scribe_Values.Look(ref mopAt, "mopAt");
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
@@ -11214,6 +11215,41 @@ namespace OpenSeas
             return ", and bought " + r.LabelShort + "'s next bottle in return (" + paid + " silver)";
         }
 
+        // ---- name over the door
+        // NAME OVER THE DOOR (cloud bar round, 13 Dec; kitchenOf, saved; the gizmo). A cook loyal to the house (paid the bonus
+        // twice, BarWorld.loyalCooks) can have the bar's kitchen named for them: "Over the kitchen door: the kitchen of Okoro"
+        // in the inspect pane. Plates they cook for this bar are a quarter star better ("from the kitchen of Okoro"), and
+        // they are proud of it (OS_KitchenNamed, +5 for ten days). Another loyal cook can be named in their place, and the
+        // one whose name comes down takes it hard (OS_KitchenNameTaken, -6 for ten days).
+        public const float KitchenStars = 0.25f;
+        List<Pawn> LoyalCooks()
+        {
+            List<Pawn> l = new List<Pawn>();
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.loyalCooks == null || w.loyalCooks.Count == 0) return l;
+            foreach (Pawn c in PawnsFinder.AllMaps_FreeColonists)
+                if (c != null && !c.Dead && w.loyalCooks.Contains(c.thingIDNumber) && c.LabelShort != kitchenOf) l.Add(c);
+            return l;
+        }
+        void NameKitchen(Pawn cook)
+        {
+            if (cook == null) return;
+            string old = kitchenOf;
+            kitchenOf = cook.LabelShort;
+            ThoughtDef proud = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KitchenNamed"), hurt = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KitchenNameTaken");
+            if (proud != null && cook.needs != null && cook.needs.mood != null) cook.needs.mood.thoughts.memories.TryGainMemory(proud);
+            if (!old.NullOrEmpty() && hurt != null)
+                foreach (Pawn c in PawnsFinder.AllMaps_FreeColonists)
+                    if (c != null && c.LabelShort == old && c.needs != null && c.needs.mood != null) { c.needs.mood.thoughts.memories.TryGainMemory(hurt); break; }
+            Messages.Message("The kitchen of " + Label + " is named for " + cook.LabelShort + " now: the board over the kitchen door says so" + (old.NullOrEmpty() ? "." : ", and " + old + "'s name has come down.") + " Their plates here will be thought a little better of.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+        float KitchenNamed(string cookName, float stars, ref string why)
+        {
+            if (kitchenOf.NullOrEmpty() || cookName.NullOrEmpty() || cookName != kitchenOf) return stars;
+            why += ", from the kitchen of " + kitchenOf;
+            return stars + KitchenStars;
+        }
+
         // ---- thanked next visit
         // THANKED NEXT VISIT (cloud bar round, 13 Dec; BarWorld.thanksOwed and thanksTo): a regular whose next bottle was
         // bought for them in return for a round thanks whoever bought it the first time both are at one of the colony's
@@ -11311,6 +11347,7 @@ namespace OpenSeas
         public const int HouseCupsFull = 10;
         public const int HouseCupsAged = 15;        // AGED FOR THE HOUSE
         public bool houseAged;                      // the bottle set aside is aged sake
+        public string kitchenOf;                    // NAME OVER THE DOOR: the loyal cook the bar's kitchen is named for
         public int HouseFull { get { return houseAged ? HouseCupsAged : HouseCupsFull; } }
 
         void SetHouseBottle()
@@ -14736,6 +14773,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the round in return: " + e, 81223599); }
             try { if (!feast) why += ThankedNextVisit(diner); }      // THANKED NEXT VISIT
             catch (Exception e) { Log.ErrorOnce("[Open Seas] thanked next visit: " + e, 81241006); }
+            try { if (!feast && !rival && setDriver != null) stars = KitchenNamed(setDriver.cookName, stars, ref why); }      // NAME OVER THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen's name: " + e, 81241012); }
             try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
@@ -15548,6 +15587,7 @@ namespace OpenSeas
             var sb = new StringBuilder();
             string b = base.GetInspectString();
             if (!b.NullOrEmpty()) sb.AppendLine(b);
+            if (!kitchenOf.NullOrEmpty()) sb.AppendLine("Over the kitchen door: the kitchen of " + kitchenOf + ".");      // NAME OVER THE DOOR
             if (!open) sb.AppendLine("Shut.");
             else if (host == null) sb.AppendLine("Open, but it has no host. Pick one.");
             else if (!Hours) sb.AppendLine("Open from " + openHour + "h to " + closeHour + "h. Host: " + host.LabelShort + ".");
@@ -15900,6 +15940,22 @@ if (BarProgress.FishOfDay != null)
                     defaultDesc = Rival.Name() + " is losing the feud, and its cook knows it. For " + Rival.PoachBackSilver + " silver (lying unforbidden on this map) a skilled cook of theirs comes over and works here for " + Rival.GuestCookDays + " days as one of the colony, then goes home. The rival loses standing for it. Once a feud.",
                     icon = familyIcon,
                     action = delegate { Rival.PoachBack(this); }
+                };
+            }
+            if (Spawned && LoyalCooks().Count > 0)
+            {
+                // NAME OVER THE DOOR
+                yield return new Command_Action
+                {
+                    defaultLabel = kitchenOf.NullOrEmpty() ? "Name the kitchen" : "Rename the kitchen",
+                    defaultDesc = "Name this bar's kitchen for a cook loyal to the house: the board over the kitchen door carries their name, their plates here are a quarter star better, and they are proud of it." + (kitchenOf.NullOrEmpty() ? "" : "\n\nIt is the kitchen of " + kitchenOf + " now, and they will take it hard if their name comes down."),
+                    icon = familyIcon,
+                    action = delegate
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        foreach (Pawn lc in LoyalCooks()) { Pawn lcc = lc; opts.Add(new FloatMenuOption(lcc.LabelShort, delegate { NameKitchen(lcc); })); }
+                        if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+                    }
                 };
             }
             if (Spawned && Rival.SpyFor() != null)

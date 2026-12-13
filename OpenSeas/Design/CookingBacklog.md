@@ -5893,6 +5893,15 @@ keeps the standing to a decimal and names the regular and the dish, and a five-s
 colony's bars takes one point more off the rival (three in all). Saved (BarWorld.spyUntil, spyBy, spyDish).
 Files: Source/BarProgress.cs (Rival: Spy, SpyFor, SpyFresh; StyleBeaten, LedgerLine), Source/SushiBar.cs (gizmo)
 
+### Cloud bar round (13 Dec), name over the door
+With a cook loyal to the house (BarWorld.loyalCooks) among the colonists, the bar has a gizmo "Name the kitchen"
+(a float menu of the loyal cooks; "Rename the kitchen" once named). The bar remembers the name (kitchenOf, saved)
+and its inspect pane says "Over the kitchen door: the kitchen of Okoro". Plates that cook made for this bar are a
+quarter star better ("from the kitchen of Okoro"; not for banquets or the rival's people), the cook has
+OS_KitchenNamed (+5 for ten days), and a cook whose name comes down for another's has OS_KitchenNameTaken (-6 for
+ten days). ErrorOnce 81241012.
+Files: Source/SushiBar.cs (NameKitchen, KitchenNamed, LoyalCooks; gizmo, inspect, Finished), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5920,7 +5929,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     stars from them is written on the scroll beside their bar's name and doubles its beauty there.
 11. **Asked to stay.** On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
 12. **The cook's old recipe.** A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
-13. **Name over the door.** A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
+13. ~~**Name over the door.**~~ Done 13 Dec (cloud). A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
 14. **The loyal cook vouches.** While a loyal cook works the bar, a new colonist cook with less skill learns Cooking a little faster there, and is never the one the rival picks.
 15. **The inspector's usual.** An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
 16. **Word from the inspector.** After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
