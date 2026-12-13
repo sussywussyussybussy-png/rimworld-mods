@@ -174,4 +174,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 445: the open sand between the beds (PitPlacesH.cs, the end of PearlLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RayPits</defName>
+    <label>ray's feeding pit</label>
+    <description>A shallow dish blown out of the sand where a ray has fed: it settles on the bottom and flaps its wings until the sand lifts off whatever is buried, and eats it there. The sand it threw up lies in a rim on the downcurrent side, the floor of the dish is scalloped by its wingbeats, and in the middle lie the cracked shells of the clams it found. The pearl farmers hate them. Taken apart: a handful of broken shell.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RayPits</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NacreChips</defName>
+    <label>nacre chips</label>
+    <description>Chips of the beds' broken oyster shells, swept along the pale crests of the sand ripples where the current sorts out the light things and leaves them, most of them lying nacre up: mother-of-pearl catching the light pink and green and blue as a diver's lamp goes over, and now and then a whole valve with its hinge, worn at the lip. The farmers' children used to gather them for buttons. Taken apart: a handful of mother-of-pearl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NacreChips</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

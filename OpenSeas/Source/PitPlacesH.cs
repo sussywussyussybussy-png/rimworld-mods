@@ -788,6 +788,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, collars, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, collars, c.x, c.z);
                 }
+            // (round 445) the open sand between the beds was still a sixth bare: dishes blown out of the sand where a ray
+            // fed, cracked shells in them; and along the pale ripple crests, where the current sorts the light things,
+            // chips of the beds' broken oyster shells lying nacre up. Clear of the beds, the middle and what is down
+            ThingDef rayD = F("RayPits"), nacreD = F("NacreChips");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool clear = true;
+                    foreach (CellRect r in beds) if (r.ExpandedBy(3).Contains(c)) clear = false;
+                    if (!clear) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.main) { if (Chance(0.22f)) what = rayD; }
+                    else if (under == p.hi) { if (Chance(0.4f)) what = nacreD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the mirror floor
