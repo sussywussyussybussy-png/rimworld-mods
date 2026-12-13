@@ -2037,7 +2037,29 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (!Curious(p)) return false;
             w.noteIds.Remove(p.thingIDNumber);
+            cameBackId = p.thingIDNumber;          // WORD OF THE LAPSED: and how it went, at the end of the visit
             return true;
+        }
+
+        // WORD OF THE LAPSED (backlog 66, cloud bar round, 13 Dec; cameBackId, WordOfLapsed; the bar's Finished, once the
+        // stars are settled). A lapsed regular brought back by the cook's note who gives four stars or more tells another
+        // lapsed regular about it: the one longest away who has not been written to is curious now too, as if the cook
+        // had written (the cards say "written to"), and comes hungry with the next of their own people, tipping a
+        // quarter more. One word per return. Not saved: it is said at the table, or not at all.
+        static int cameBackId = -1;
+
+        public static void WordOfLapsed(Pawn diner, float stars, Building_SushiBar bar)
+        {
+            if (diner == null || diner.thingIDNumber != cameBackId) return;
+            cameBackId = -1;
+            if (stars < 4f) return;
+            BarWorld w = BarWorld.Get;
+            Pawn other = LapsedFor();
+            if (w == null || other == null || other == diner) return;
+            if (w.noteIds == null) w.noteIds = new List<int>();
+            w.noteIds.Add(other.thingIDNumber);
+            Messages.Message(diner.LabelShort + ", brought back to " + (bar != null ? bar.Label : "the bar") + " by the cook's note, had a good evening of it, and has told " + other.LabelShort + ", who has not been in for a season either. They will come hungry and curious with the next of their people to visit.",
+                bar != null ? new LookTargets(bar) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
         }
 
         // SETTLING UP DAY (BarWorld.settleTold; SettlingDay, SettleNotice; in Arrive below and in the bar's Finished).

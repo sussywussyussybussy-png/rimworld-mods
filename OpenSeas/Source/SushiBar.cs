@@ -1021,6 +1021,10 @@
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
 //
+// WORD OF THE LAPSED (backlog 66; Regulars.WordOfLapsed in BarProgress.cs, called in Finished once the stars are
+// settled). A lapsed regular the cook's note brought back who gives four stars tells another lapsed regular, who comes
+// hungry and curious too.
+//
 // INTEREST WAIVED (backlog 60; Regulars.Waive, Waived, ThankWaived in BarProgress.cs; a button in the ledger under the
 // reminder; the thanks in Finished). Where tabs carry, one regular may be let off a season's interest: they come back
 // sooner that season and say so in their next review.
@@ -16066,6 +16070,8 @@ namespace OpenSeas
                 Messages.Message(diner.LabelShort + " has eaten the " + markN + "th plate served at " + Label + ". The host tells them so, and it is on the house.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             }
             if (request) silver += wantReward;
+            try { Regulars.WordOfLapsed(diner, stars, this); }      // WORD OF THE LAPSED (backlog 66)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] word of the lapsed: " + e, 81241157); }
             bool cashNow = runTabs && regular && !feast && !request && Regulars.CashOnly(diner);
             bool onTab = runTabs && regular && !feast && !request && !cashNow;
             if (cashNow) why += ", paid in advance, as they do now";

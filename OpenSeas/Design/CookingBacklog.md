@@ -6236,6 +6236,14 @@ their usual gap (Arrive), and at their next visit the review says so, with a qua
 Once a season each. Saved on BarWorld as waiveIds, waiveTill and waiveSay. ErrorOnce 81241153 (the button), 81241154
 (the thanks). Idea 318. Not tested in game.
 
+### Cloud bar round (13 Dec), word of the lapsed
+
+Backlog 66. A lapsed regular brought back by the cook's note (CameBack) who gives four stars or more, once the stars are
+settled at the end of the visit, tells another lapsed regular about it: the one longest away who has not been written
+to is marked curious, as if the cook had written (the cards show "written to"), and comes hungry with the next of
+their people, tipping a quarter more, like any written-to regular. One word per return, not saved
+(Regulars.WordOfLapsed, cameBackId). ErrorOnce 81241157. Idea 319. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6316,7 +6324,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 63. ~~**Find a regular.**~~ Done in round 1588. A small text box over the regulars' table filters the rows by name or usual as it is typed.
 64. **The card in the hand.** Clicking a regular's row on the ledger opens a small card: their visits, best review, what they have spent in all and when they are next expected.
 65. **The note in the post.** The cook really writes the note: a short job at the bar's counter with a brush, a little Social experience, and the letter leaves with the next caravan or visitor of that faction.
-66. **Word of the lapsed.** A lapsed regular written to who comes back and gives four stars tells one other lapsed regular, who is lapsed no longer.
+66. ~~**Word of the lapsed.**~~ Done 13 Dec (cloud).
 67. **Keeping the seat.** While a gold-card regular is on the map their named seat is held for them: nobody else is seated there until they have eaten or left.
 68. **Polish the brass.** The brass plates dull over a season; a colonist cleaning near the bar polishes them, and polished plates add a little beauty at each named seat.
 69. **Two at the counter.** A gold-card regular and the friend they brought are seated side by side when two neighbouring seats are free, and each review is a quarter star better for the company.
@@ -6623,6 +6631,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
 317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
+319. **The two of them together.** A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
