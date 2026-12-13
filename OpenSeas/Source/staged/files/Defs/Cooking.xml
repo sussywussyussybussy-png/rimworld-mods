@@ -5931,6 +5931,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- ASKED TO STAY (Rival.KeepCook in BarProgress.cs): the poached cook kept for good. -->
+  <ThoughtDef>
+    <defName>OS_BarAskedToStay</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked to stay</label>
+        <description>They wanted me enough to pay for it. This kitchen is mine now as much as anybody's.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- LOYAL TO THE HOUSE (Rival.PayBonus and Poach in BarProgress.cs): a cook paid a bonus twice. -->
   <ThoughtDef>
     <defName>OS_LoyalToTheHouse</defName>

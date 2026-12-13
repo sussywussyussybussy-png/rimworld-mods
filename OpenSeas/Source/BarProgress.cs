@@ -132,6 +132,9 @@ namespace OpenSeas
         public Pawn guestCook;          // POACHING BACK: the rival's cook working a season here
         public int guestCookUntil;      // the tick they go home
         public bool poachedBack;        // done once a feud
+        public bool stayAsked;          // ASKED TO STAY: the guest cook has been offered a place for good
+        public bool stayRefused;        // and the offer was turned down: they go home with a kind word
+        public int cooksKept;           // guest cooks who stayed
         public Pawn poached;            // the cook the rival has made an offer to, until it is answered or lapses
         public int poachUntil, poachPrice;
         public List<int> bottleLeft = new List<int>();         // NAME TAGS ON THE BOTTLES: pours left in each keeper's bottle
@@ -837,6 +840,9 @@ namespace OpenSeas
             Scribe_References.Look(ref guestCook, "guestCook");
             Scribe_Values.Look(ref guestCookUntil, "guestCookUntil");
             Scribe_Values.Look(ref poachedBack, "poachedBack");
+            Scribe_Values.Look(ref stayAsked, "osStayAsked");
+            Scribe_Values.Look(ref stayRefused, "osStayRefused");
+            Scribe_Values.Look(ref cooksKept, "osCooksKept");
             Scribe_Collections.Look(ref carryIds, "carryIds", LookMode.Value);
             Scribe_Values.Look(ref interestDay, "interestDay");
             Scribe_Values.Look(ref settleTold, "settleTold", -1);
@@ -2909,6 +2915,7 @@ namespace OpenSeas
             w.guestCookUntil = Find.TickManager.TicksGame + GuestCookDays * Day;
             w.poachedBack = true;
             w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 8f);
+            w.stayAsked = false; w.stayRefused = false;
             Find.LetterStack.ReceiveLetter("Poached: " + p.LabelShort,
                 p.LabelShort + " cooked for " + Name() + " until this morning. For " + PoachBackSilver + " silver they have walked out on it and come here, and will work as one of the colony for " + GuestCookDays + " days before going home.\n\nThe town has heard already. " + Name() + " now stands at " + w.rivalStanding.ToString("0") + ".",
                 LetterDefOf.PositiveEvent, new LookTargets(p));
@@ -2920,9 +2927,15 @@ namespace OpenSeas
             if (w == null || w.guestCook == null) return;
             Pawn p = w.guestCook;
             if (p.Dead || p.Destroyed || p.Faction != Faction.OfPlayer) { w.guestCook = null; return; }
+            if (!w.stayAsked && now >= w.guestCookUntil - Day && now < w.guestCookUntil && p.Spawned)
+            {
+                try { AskToStay(p); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] asking the guest cook to stay: " + e, 81241016); }
+            }
             if (now < w.guestCookUntil || !p.Spawned) return;      // away with a caravan: they go when they are back
             w.guestCook = null;
             Messages.Message(p.LabelShort + "'s " + GuestCookDays + " days are up. They have hung up the apron, left what they were carrying and gone home.", new LookTargets(p.Position, p.Map), MessageTypeDefOf.NeutralEvent, false);
+            if (w.stayRefused) KindWord(p);
             if (p.inventory != null) p.inventory.DropAllNearPawn(p.Position);
             if (p.carryTracker != null && p.carryTracker.CarriedThing != null)
             {
@@ -2931,6 +2944,63 @@ namespace OpenSeas
             }
             p.DeSpawn();
             Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Discard);
+        }
+
+        // ASKED TO STAY (cloud bar round, 13 Dec; BarWorld.stayAsked, stayRefused, cooksKept). On the poached cook's last
+        // day, if their mood is good (half or better), a letter-box asks whether to keep them for good for StaySilver more:
+        // kept, they stay as one of the colony (OS_BarAskedToStay, +6 for ten days); the silver must be lying on the map.
+        // Turned down, or not enough silver, they go home at the end as before, but say a kind word for the bar in town:
+        // its name rises two and the rival's standing falls two. Asked once.
+        public const int StaySilver = 600;
+
+        static void AskToStay(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            if (p.needs == null || p.needs.mood == null || p.needs.mood.CurLevelPercentage < 0.5f) { w.stayAsked = true; return; }
+            w.stayAsked = true;
+            Map map = p.Map;
+            string who = p.LabelShort;
+            Find.WindowStack.Add(new Dialog_MessageBox(
+                who + " has one day left of the fifteen, and has been happy at the bar: they like the kitchen and the people in it, and they have said so.\n\nThey could be asked to stay for good, for " + StaySilver + " silver more to settle with " + Name() + ". Or they can go home tomorrow, and will speak well of the place.",
+                "Ask them to stay (" + StaySilver + " silver)", delegate { KeepCook(p, map); },
+                "Let them go home", delegate { if (BarWorld.Get != null) BarWorld.Get.stayRefused = true; },
+                "Asked to stay: " + who));
+        }
+
+        static void KeepCook(Pawn p, Map map)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || p.Dead || w.guestCook != p) return;
+            if (map == null || !Spend(map, StaySilver))
+            {
+                w.stayRefused = true;
+                Messages.Message("There is not " + StaySilver + " silver lying unforbidden on the map to settle with " + Name() + ". " + p.LabelShort + " will go home tomorrow, with no hard feelings.", new LookTargets(p), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            w.guestCook = null;
+            w.cooksKept++;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarAskedToStay");
+            if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            if (p.Spawned) MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 0.6f), p.Map, "Staying!", 5f);
+            Messages.Message(p.LabelShort + " is staying. " + StaySilver + " silver has gone to " + Name() + " to settle it, and the apron stays on its hook.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static void KindWord(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null) return;
+            w.stayRefused = false;
+            w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 2f);
+            Building_SushiBar best = null;
+            foreach (Map m in Find.Maps)
+                foreach (Building b in m.listerBuildings.allBuildingsColonist)
+                {
+                    Building_SushiBar sb = b as Building_SushiBar;
+                    if (sb != null && (best == null || sb.reputation > best.reputation)) best = sb;
+                }
+            if (best != null) best.reputation = Mathf.Min(100f, best.reputation + 2f);
+            Messages.Message(p.LabelShort + " goes home with a kind word for " + (best == null ? "the bar" : best.Label) + ", and says it in town" + (best == null ? "." : ": its name rises.") + " " + Name() + " stands at " + w.rivalStanding.ToString("0") + ".", MessageTypeDefOf.PositiveEvent, false);
         }
 
         // For the ledger: the rival's cook on loan, or null.

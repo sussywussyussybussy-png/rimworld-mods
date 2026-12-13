@@ -5916,6 +5916,14 @@ after, and gave five stars" to their line at the foot of the fame scroll, with a
 that line's beauty (+3). Fewer stars: a message only. ErrorOnce 81241014.
 Files: Source/BarProgress.cs (Rival.OwnerAte, BarWorld fields, feud end), Source/SushiBar.cs (review), Source/FameScroll.cs
 
+### Cloud bar round (13 Dec), asked to stay
+On the poached cook's last day (one day before their fifteen are up), if their mood is half or better, a message box
+asks whether to keep them for good for 600 silver more (it must be lying unforbidden on the map). Kept: they stay as
+one of the colony (OS_BarAskedToStay, +6 for ten days), "Staying!" over them, cooksKept counts. Turned down, or not
+enough silver: they go home the next day as before, and say a kind word in town: the best bar's name +2, the
+rival's standing -2. Asked once a guest cook (stayAsked, stayRefused, saved). ErrorOnce 81241016.
+Files: Source/BarProgress.cs (AskToStay, KeepCook, KindWord, GuestCookTick, PoachBack), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5941,7 +5949,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     bar, worth beauty, with its name and the score in its description.
 10. ~~**A rival comes to eat.**~~ Done 13 Dec (cloud). A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
     stars from them is written on the scroll beside their bar's name and doubles its beauty there.
-11. **Asked to stay.** On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
+11. ~~**Asked to stay.**~~ Done 13 Dec (cloud). On the poached cook's last day, if their mood has been good, a letter offers to keep them for good for more silver; refusing sends them home with a kind word for the bar.
 12. **The cook's old recipe.** A poached cook brings one dish style from the rival: while they work here, plates of that style score a little higher, and a colonist cook who works beside them keeps half of it after they leave.
 13. ~~**Name over the door.**~~ Done 13 Dec (cloud). A cook loyal to the house can be given the bar's sign: a gizmo adds "kitchen of NAME" under the bar's label, their plates there score a little higher, and they take it hard if another cook is named instead.
 14. **The loyal cook vouches.** While a loyal cook works the bar, a new colonist cook with less skill learns Cooking a little faster there, and is never the one the rival picks.
