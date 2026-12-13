@@ -1968,6 +1968,30 @@ namespace OpenSeas
                         laid.Add(v);
                     }
             }
+            // (round 288) and out on the open flats, away from the springs and the miners, mud pots: pits of grey mud kept
+            // boiling by the heat under them, one to three together, ringed in yellow crust, spitting
+            ThingDef mud = F("MudPot");
+            List<Vector3> pots = new List<Vector3>();
+            int ngroup = Mathf.RoundToInt(p.Reach * 0.16f), groups = 0;
+            for (int t = 0; t < ngroup * 12 && mud != null && groups < ngroup; t++)
+            {
+                Vector3 at = PlaceSpot(p, 10, 14f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!p.In(c0) || c0.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                foreach (Vector3 o in pots) if ((o - at).magnitude < 12f) ok = false;
+                foreach (Vector3 o in laid) if ((o - at).magnitude < 8f) ok = false;
+                foreach (Vector3 o in capAt) if ((o - at).magnitude < 8f) ok = false;
+                if (!ok) continue;
+                int want = Rand.RangeInclusive(1, 3), got = 0;
+                for (int u = 0; u < 16 && got < want; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (got == 0 ? 0f : Rand.Range(2f, 3.5f))).ToIntVec3();
+                    if (!p.In(c) || c.GetTerrain(p.map) != p.main || !G_Room(p, mud, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, mud, c.x, c.z); got++;
+                }
+                if (got > 0) { pots.Add(at); groups++; }
+            }
             G_End(p, 4f);
         }
 

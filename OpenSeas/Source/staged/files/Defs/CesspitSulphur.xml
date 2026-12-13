@@ -190,4 +190,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 288: mud pots on the open flats (PitPlacesG.cs, SulphurLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MudPot</defName>
+    <label>mud pot</label>
+    <description>A pit of grey mud out on the sulphur flat, kept at the boil by the heat under it: a bubble swells slowly in the middle, the rings go out from it, and it bursts with a soft fat noise and a smell of eggs. Some have built little spitting cones at their edges; one beside it has gone thick and cracked and quiet. The miners say the mud draws out a poison and plaster their cuts with it. Taken apart: the mud, scooped and cooled, for poultices.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MudPot</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>40</pathCost>
+  </ThingDef>
 </Defs>
