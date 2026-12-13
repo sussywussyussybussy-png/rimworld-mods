@@ -1797,6 +1797,23 @@ namespace OpenSeas
                     rafts.Add(v); want--;
                 }
             }
+            // (round 292) out on the plains, well off from the pits and the skimmers' fires, the dens of the scavengers that
+            // come to the tar for what it has caught and drag it home: a hole under a mound, the leavings strewn round
+            ThingDef den = F("ScavengerDen");
+            List<Vector3> dens = new List<Vector3>();
+            int nden = Mathf.RoundToInt(p.Reach * 0.06f);
+            for (int t = 0; t < nden * 30 && den != null && dens.Count < nden; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 14f).ToIntVec3();
+                Vector3 v = p.V(c);
+                bool ok = c.GetTerrain(p.map) != tar;
+                for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < radii[i] + 8f) ok = false;
+                foreach (Vector3 o in camps) if ((o - v).magnitude < 25f) ok = false;
+                foreach (Vector3 o in dens) if ((o - v).magnitude < 22f) ok = false;
+                if (!ok || !G_Room(p, den, c, 1) || !G_Joined(p, c, 60) || G_Pinch(p, c)) continue;
+                Put(p, den, c.x, c.z);
+                dens.Add(v);
+            }
             G_End(p, 4f);
         }
 

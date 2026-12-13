@@ -381,6 +381,7 @@ namespace OpenSeas
             { "PitchedSnagLit", new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },       // round 263: its night twin
             { "MiredCart",      new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },   // round 273: the tar pits' mired carts
             { "SkimmingRaft",   new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 289: the skimmers' rafts
+            { "ScavengerDen",   new[] { Y("Leather_Plain", 2, 4), Y("ElephantTusk", 0, 1) } },       // round 292: what the scavengers dragged home
             { "SkimmingRaftLit", new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 291: its night twin
             { "MiredCartLit", new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },      // round 275: its night twin
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
