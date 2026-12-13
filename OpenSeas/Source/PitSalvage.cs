@@ -444,6 +444,7 @@ namespace OpenSeas
             { "MirrorSlabsLit", new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },      // round 287: its night twin
             { "MirrorShards",   new[] { Y("Silver", 2, 5), Y("OS_PitGlass", 2, 4) } },             // round 261: the cutters' spoiled cuts
             { "SilverBlister",  new[] { Y("Silver", 2, 6), Y("OS_PitGlass", 1, 2) } },             // round 281: the mirror's lifted silver
+            { "Honesty",        new[] { Y("Hay", 2, 4), Y("Silver", 0, 1) } },                  // round 298: the mirror floor's honesty
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
             { "KneelingMatLit", new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },   // round 204: its night twin
             { "LensGrinder",    new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 189: the prism caves

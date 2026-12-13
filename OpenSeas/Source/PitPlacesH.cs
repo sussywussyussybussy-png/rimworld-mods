@@ -614,6 +614,35 @@ namespace OpenSeas
                 Put(p, blister, c.x, c.z); Put(p, blister, m.x, m.z);
                 blisters.Add(p.V(c)); blisters.Add(p.V(m));
             }
+            // (round 298) and growing out on the glass sand, the one living thing here: honesty, the plant whose seed pods dry
+            // to discs of silver you can see through, in clumps of two or three; and every clump has its twin across the
+            // seam, stem for stem, as if the floor could not help it
+            ThingDef honesty = F("Honesty");
+            List<Vector3> clumps = new List<Vector3>();
+            int wantHo = Mathf.RoundToInt(p.Reach * 0.2f);
+            for (int t = 0; t < wantHo * 25 && honesty != null && clumps.Count < wantHo * 2; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(8, cx - 6), 0, Rand.Range(8, p.H - 8));
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.lo || c.DistanceToEdge(p.map) < 8) continue;
+                float ex = (c.x - p.MidV.x + 0.5f) / rx, ez = (c.z - p.MidV.z + 0.5f) / rz;
+                if (ex * ex + ez * ez < 1.12f) continue;                                                  // off the oval
+                bool ok = true;
+                foreach (Vector3 o in clumps) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                foreach (Vector3 o in heaps) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                if (!ok) continue;
+                int put = 0;
+                for (int k = 0, want = Rand.RangeInclusive(2, 3); k < want * 5 && put < want; k++)
+                {
+                    IntVec3 q = c + new IntVec3(Rand.RangeInclusive(-2, 2), 0, Rand.RangeInclusive(-2, 2));
+                    IntVec3 m = new IntVec3(2 * cx - q.x, 0, q.z);
+                    if (q.x >= cx - 1 || !q.InBounds(p.map) || !m.InBounds(p.map) || q.GetTerrain(p.map) != p.lo || m.GetTerrain(p.map) != p.lo) continue;
+                    if (q.GetEdifice(p.map) != null || m.GetEdifice(p.map) != null) continue;
+                    if (!G_Room(p, honesty, q, 1) || !G_Room(p, honesty, m, 1) || !G_Joined(p, q, 60) || !G_Joined(p, m, 60)) continue;
+                    Put(p, honesty, q.x, q.z); Put(p, honesty, m.x, m.z);
+                    put++;
+                }
+                if (put > 0) { clumps.Add(p.V(c)); clumps.Add(p.V(new IntVec3(2 * cx - c.x, 0, c.z))); }
+            }
         }
 
         // ---------------------------------------------------------------- the prism caves

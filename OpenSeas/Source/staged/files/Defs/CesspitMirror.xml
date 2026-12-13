@@ -91,4 +91,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 298: honesty on the mirror floor's glass sand, in mirrored clumps (PitPlacesH.cs, MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Honesty</defName>
+    <label>honesty</label>
+    <description>A clump of honesty grown out on the glass sand, the plant whose seed pods dry to flat ovals of silver skin you can see straight through, the seeds showing dark inside like coins in a purse; when the husks peel away the discs rattle on the stems. Some clumps are still green and purple with flower. Whatever grows on one side of the seam grows on the other, stem for stem and pod for pod. Taken apart: the stems and pods, good for fodder, and now and then a fleck of silver caught in the skins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Honesty</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>12</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
