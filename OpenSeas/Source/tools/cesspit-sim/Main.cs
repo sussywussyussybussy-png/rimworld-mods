@@ -16,6 +16,13 @@ public static class Program
 
     static void LoadDefs(string dir)
     {
+        // (round 384) CesspitDive.cs makes some pit terrains in code (Clone("Mud", "OS_PitBrine", ...)), not in XML: without
+        // them a layout's G_T("OS_PitBrine", p.lo) fell back to its own drift-low terrain and read the shingle as brine
+        if (dir.EndsWith(".cs"))
+        {
+            if (File.Exists(dir)) foreach (Match m in Regex.Matches(File.ReadAllText(dir), "Clone\\(\"\\w+\", \"(\\w+)\"")) DefDatabase<TerrainDef>.Add(m.Groups[1].Value);
+            return;
+        }
         foreach (string f in Directory.GetFiles(dir, "*.xml", SearchOption.AllDirectories))
         {
             string t = File.ReadAllText(f);

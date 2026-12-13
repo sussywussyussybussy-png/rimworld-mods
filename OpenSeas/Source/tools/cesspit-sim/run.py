@@ -7,7 +7,7 @@
 import sys, os, re, subprocess, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.environ.get('SIM_SRC') or os.path.normpath(os.path.join(HERE, '..', '..'))          # OpenSeas/Source
-DEFS = [os.path.normpath(os.path.join(SRC, '..', 'Defs')), SRC + '/staged/files/Defs']
+DEFS = [os.path.normpath(os.path.join(SRC, '..', 'Defs')), SRC + '/staged/files/Defs', SRC + '/CesspitDive.cs']
 # --mine FILE[,FILE]: compile only PitLayouts.cs, PitPlaces.cs, PitPlaces2.cs and these (paths absolute or under Source), so
 # another agent's half-written PitPlaces file can't break this build. Without it: every PitPlaces*.cs in Source.
 _a = sys.argv[1:]
