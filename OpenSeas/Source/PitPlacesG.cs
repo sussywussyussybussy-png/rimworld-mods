@@ -844,6 +844,29 @@ namespace OpenSeas
                 Vector3 at = p.MidV + down * Rand.Range(96f, p.Reach * 1.5f) + side * Rand.Range(-p.Reach, p.Reach);
                 if (p.In(at.ToIntVec3())) G_Blob(p, at, Rand.Range(1.5f, 3f), 0.3f, delegate(IntVec3 c) { p.Rock(c); });
             }
+            // (round 244) meadows of sea lilies on the upper shelves, stalked and feathered, leaning all one way into the
+            // current coming up the slope; never on a step or its fall of stones
+            ThingDef lily = F("SeaLilies");
+            List<Vector3> meadows = new List<Vector3>();
+            int nmead = Mathf.RoundToInt(p.Reach * 0.1f);
+            for (int t = 0; t < nmead * 10 && lily != null && meadows.Count < nmead; t++)
+            {
+                Vector3 at = PlaceSpot(p, 10, 14f);
+                float u = G_Dot(at - p.MidV, down);
+                if (u > steps[1] - 6f) continue;
+                bool ok = true;
+                for (int i = 0; i < steps.Length; i++) if (Mathf.Abs(u - steps[i]) < 9f) ok = false;
+                foreach (Vector3 o in meadows) if ((o - at).magnitude < 18f) ok = false;
+                if (!ok || !G_Room(p, lily, at.ToIntVec3(), 1) || !G_Joined(p, at.ToIntVec3(), 60)) continue;
+                meadows.Add(at);
+                for (int i = 0, n = Rand.RangeInclusive(4, 7), tries = 0; i < n && tries < 40; tries++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4.5f)).ToIntVec3();
+                    if (!G_Room(p, lily, c, 0) || c.GetEdifice(p.map) != null) continue;
+                    Put(p, lily, c.x, c.z);
+                    i++;
+                }
+            }
             G_End(p, 3f);
         }
 

@@ -26,4 +26,17 @@
     <fillPercent>0.3</fillPercent>
     <size>(2,1)</size>
   </ThingDef>
+  <!-- Round 244: sea lilies in meadows on the upper shelves, three ways (PitPlacesG.cs, TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaLilies</defName>
+    <label>sea lilies</label>
+    <description>Sea lilies standing in the blue dark on the shelf, which are not lilies but animals: each holds by its little roots to the silt and lifts a stalk of stone beads as high as a knee or a hip, and at the top opens a crown of feathered arms to the current, all of them leaning the same way into it. Some are pale, some red, some yellow; one now and then has its arms curled shut. Brittle stars pick about their feet. Taken apart: the beads of their stalks, which sell strung.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaLilies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
