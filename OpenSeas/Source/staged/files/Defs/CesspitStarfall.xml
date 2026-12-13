@@ -139,4 +139,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 377: shatter cones beyond the craters' rims (PitPlacesH.StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShatterCones</defName>
+    <label>shatter cones</label>
+    <description>Where a star came down, the rock under it did not crack as rock cracks: it broke in cones. Here the dust has blown off a slab of the floor beside a crater and the fractures show, nested cones striped from the point outwards like horses' tails, every one pointing back up the way the star came in. Nothing else in the world makes them. Taken apart: a block of the broken stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShatterCones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

@@ -1176,6 +1176,38 @@ namespace OpenSeas
                 Put(p, jelly, c.x, c.z);
                 jellies.Add(v);
             }
+            // (round 377) shatter cones: just outside the craters, where the dust has blown off the rock the star broke,
+            // nested cones striped from the point like horses' tails, all pointing back up the way it came; thickest in
+            // the ring beyond each rim, a few out on the open black; clear of the craters, the tektites, the jelly and the
+            // prospectors' grids
+            ThingDef cones = F("ShatterCones");
+            for (int z = 8; cones != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f) continue;
+                    bool ok = true, rim = false;
+                    for (int i = 0; i < craters.Count && ok; i++)
+                    {
+                        float dc = (craters[i] - v).magnitude;
+                        if (dc < craterR[i] + 4f) ok = false;
+                        else if (dc < craterR[i] + 16f) rim = true;
+                    }
+                    if (!ok || !Chance(rim ? 0.8f : 0.3f)) continue;
+                    foreach (Vector3 o in teks) if ((o - v).magnitude < 3f) ok = false;
+                    foreach (Vector3 o in jellies) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in grids) if ((o - v).magnitude < 16f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, cones, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, cones, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the unbottom
