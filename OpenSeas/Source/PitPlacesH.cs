@@ -1968,6 +1968,33 @@ namespace OpenSeas
                     Put(p, beads, c.x, c.z);
                     halos.Add(v);
                 }
+            // (round 410) the dust still lay bare between the craters: the walkers' bootprints out on the grey dust, crisp
+            // as the day they were made; and on the dark seas, fresh little craterlets with their bright splash of rays.
+            // Never on a crater's floor or rim, nor beside anything standing
+            ThingDef boots = F("BootPrints"), lets = F("Craterlets");
+            for (int z = 7; boots != null && lets != null && z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf != p.main && tf != p.lo) continue;
+                    bool sea = tf == p.lo;
+                    if (!Chance(sea ? 0.5f : 0.24f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < pitR[i] + 1.5f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(q) && q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    ThingDef what = sea ? lets : boots;
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the black maw

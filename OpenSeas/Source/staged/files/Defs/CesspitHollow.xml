@@ -218,4 +218,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 410: the hollow moon's bootprints and craterlets (PitPlacesH.cs, HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BootPrints</defName>
+    <label>bootprints</label>
+    <description>A line of prints in the grey dust, left and right and left: a deep ribbed sole and a heel, as crisp as the day they were made, because nothing here ever moves the dust. Here and there whoever made them stood a while and shuffled, and then went on. They are the size of a big diver's boots. None of them come back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BootPrints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Craterlets</defName>
+    <label>fresh craterlets</label>
+    <description>Little craters on the dark sea floor, none wider than a hand, each with a pale raised rim, a floor in shadow on one side, and a bright splash of rays thrown out round it, whiter and sharper than anything else on the moon: they are new. Something small comes down here, now and then, very fast, out of the black water overhead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Craterlets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
