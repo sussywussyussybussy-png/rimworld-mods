@@ -455,6 +455,7 @@ namespace OpenSeas
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },
             { "LeechCluster",   new[] { Y("MedicineHerbal", 1, 2) } },                           // round 231: the beating heart's veins
+            { "TinHearts",      new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } },   // round 262: the pilgrims' hearts
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
             { "LeechJarLit",     new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 237: its night twin
             { "HungAnchor",     new[] { Y("Steel", 25, 40) } },                                // round 198: the upside-down sea

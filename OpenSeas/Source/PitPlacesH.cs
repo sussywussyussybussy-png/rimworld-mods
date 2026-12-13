@@ -1431,6 +1431,46 @@ namespace OpenSeas
                     Put(p, jar, c.x, c.z); jars--; break;
                 }
             }
+            // (round 262) those who came down to it as to a shrine: little tin and silver hearts pinned into the warm walls of
+            // the chambers with ribbons through them, a few to each chamber, none across a valve; and more of them along the
+            // first stretch of each great vessel out, where the pilgrims walked in
+            ThingDef tin = F("TinHearts");
+            List<Vector3> pinned = new List<Vector3>();
+            for (int i = 0; i < 4 && tin != null; i++)
+            {
+                Vector3 toMid = (p.MidV - cs[i]).normalized;
+                int want4 = Rand.RangeInclusive(4, 6), put = 0;
+                for (int t = 0; t < 60 && put < want4; t++)
+                {
+                    float ang = Rand.Range(0f, 360f);
+                    Vector3 dirA = Vector3Utility.FromAngleFlat(ang);
+                    float off = Mathf.Abs(Mathf.DeltaAngle(ang, toMid.AngleFlat()));
+                    if (off < 28f || off > 158f) continue;                                                        // not across a valve or the vessel
+                    Vector3 v = cs[i] + dirA * (rs[i] - Rand.Range(2.6f, 4f));
+                    bool ok = true;
+                    foreach (Vector3 o in pinned) if ((o - v).magnitude < 6f) ok = false;
+                    IntVec3 c = v.ToIntVec3();
+                    if (!ok || !G_Room(p, tin, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, tin, c.x, c.z);
+                    pinned.Add(p.V(c)); put++;
+                }
+                Vector3 outDir = -toMid;
+                for (float u = rs[i] + 9f; u < rs[i] + 40f; u += Rand.Range(7f, 10f))
+                {
+                    for (int k = 0; k < 6; k++)
+                    {
+                        Vector3 v = cs[i] + outDir * u + new Vector3(-outDir.z, 0f, outDir.x) * ((k % 2 == 0 ? 1f : -1f) * Rand.Range(5f, 8f));
+                        IntVec3 c = v.ToIntVec3();
+                        if (!c.InBounds(p.map) || c.GetTerrain(p.map) == blood || !G_Room(p, tin, c, 1) || !G_Joined(p, c, 60)) continue;
+                        bool ok = true;
+                        foreach (Vector3 o in pinned) if ((o - v).magnitude < 5f) ok = false;
+                        if (!ok) continue;
+                        Put(p, tin, c.x, c.z);
+                        pinned.Add(p.V(c));
+                        break;
+                    }
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the open eye

@@ -83,4 +83,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 262: the pilgrims' tin hearts in the chambers and along the great vessels (PitPlacesH.cs, HeartLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TinHearts</defName>
+    <label>tin hearts</label>
+    <description>Little hearts stamped out of tin, and now and then one of silver with a flame on it, pinned into the warm red wall with a ribbon through each, the way people pin thanks to a saint: some who came down here came to it as to a shrine. A folded note is tucked under one; a candle stub burned out long ago stands in a ring of them. The wall goes on beating under the pins. Taken apart: the silver and the tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TinHearts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
 </Defs>
