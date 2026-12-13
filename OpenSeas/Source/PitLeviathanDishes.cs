@@ -463,7 +463,7 @@ namespace OpenSeas
 
         // ---- THE LEVIATHAN MORIAWASE (cloud bar round, 13 Dec): a board of three portions, each of a leviathan's meat
         public const string PlatterDef = "OS_Dish_Signature_Moriawase", PlatterThoughtDef = "OS_PitThought_Moriawase";
-        public const float PlatterStars = 0.35f, PlatterFame = 6f;
+        public const float PlatterStars = 0.35f, PlatterFame = 6f, OrderStars = 0.25f;
         public const int TasteTicks = 15000;
         static bool quiet;      // the dishes' own messages are held back while the moriawase gives its tastes
         static readonly Dictionary<string, string> tasteOf = new Dictionary<string, string>
@@ -486,6 +486,26 @@ namespace OpenSeas
             return on;
         }
 
+        // THE BOARD IN ORDER (backlog 321): the leviathans on a board in the order they were first slain. Those slain before
+        // the order was kept (firstSlainTick -1) come first, in the order of PitLeviathan.All; those never slain last.
+        public static List<PitLeviathan> InSlainOrder(List<PitLeviathan> on)
+        {
+            var sorted = new List<PitLeviathan>(on);
+            sorted.Sort(delegate(PitLeviathan a, PitLeviathan b)
+            {
+                int c = SlainKey(a).CompareTo(SlainKey(b));
+                return c != 0 ? c : PitLeviathan.All.IndexOf(a).CompareTo(PitLeviathan.All.IndexOf(b));
+            });
+            return sorted;
+        }
+
+        static long SlainKey(PitLeviathan l)
+        {
+            PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
+            if (r == null || r.slain <= 0) return long.MaxValue;
+            return r.firstSlainTick < 0 ? -1L : r.firstSlainTick;
+        }
+
         public static string Names(List<PitLeviathan> on)
         {
             if (on.Count == 0) return "no leviathan anyone could name";
@@ -499,7 +519,7 @@ namespace OpenSeas
         // is left as it was), and a memory by how many leviathans were on the board.
         static void PlatterAte(Pawn p, Thing eaten)
         {
-            List<PitLeviathan> on = OnBoard(eaten);
+            List<PitLeviathan> on = InSlainOrder(OnBoard(eaten));
             var hadDefs = new HashSet<HediffDef>();
             var before = new HashSet<Hediff>();
             for (int i = 0; i < p.health.hediffSet.hediffs.Count; i++) { hadDefs.Add(p.health.hediffSet.hediffs[i].def); before.Add(p.health.hediffSet.hediffs[i]); }
@@ -546,8 +566,16 @@ namespace OpenSeas
             List<PitLeviathan> on;
             if (!platterFor.TryGetValue(diner.thingIDNumber, out on)) on = new List<PitLeviathan>();
             platterFor.Remove(diner.thingIDNumber);
+            on = InSlainOrder(on);       // named, and laid out, in the order they fell
             why += on.Count == 0 ? ", a leviathan moriawase, though nobody could say of what" : ", a leviathan moriawase of " + Names(on) + ", which nobody alive has eaten all together";
             stars += PlatterStars * Mathf.Min(3, on.Count);
+            // THE BOARD IN ORDER (backlog 321): the card on its stick says which fell first; a regular knows the story and asks
+            // for the board laid out so, and it is the better for it.
+            if (on.Count >= 2 && Regulars.Is(diner))
+            {
+                stars += OrderStars;
+                why += ", laid out in the order they fell, " + on[0].Name + " first, as a regular knows to ask for it";
+            }
             if (on.Count >= 3)
             {
                 PitLeviathans g = PitLeviathans.Get;

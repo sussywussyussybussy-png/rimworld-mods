@@ -6267,6 +6267,17 @@ and the review gives 0.35 stars for each, naming them. The first board of three 
 and the Steeple Crab's bell rings once for each leviathan on it. A diner asks for it only once three leviathans have
 been slain. Texture: art_moriawase.py. ErrorOnce 81241162-64. Idea 321. Not tested in game.
 
+### Cloud bar round (13 Dec), the board in order
+
+What was wrong: the leviathan moriawase named its leviathans in whatever order the cook had happened to pick up the meat, and nothing about the board remembered which of them had fallen first.
+
+What is there now:
+- Each leviathan's record keeps the tick it was first slain (`firstSlainTick`, saved; -1 for one slain before this was kept).
+- The board's review and the message when it is eaten name its leviathans in the order they fell: older kills of unknown date first, in the usual order, then by date.
+- A regular served a board of two leviathans or more knows the story and asks for it laid out so: a quarter star more (`OrderStars`), and the review says which fell first.
+
+Builds clean. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6656,7 +6667,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 319. **The two of them together.** A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
-321. **The board in order.** A moriawase eaten in the order the leviathans were slain (the card on its stick says which was first) is worth a quarter star more, and a diner who knows the story asks for it that way.
+321. ~~**The board in order.**~~ Done 13 Dec (cloud).
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
@@ -6895,3 +6906,4 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     name next time, and a timid diner (a pauper, or one with a nervous trait) who did so takes a good memory home.
 **Show and tell.** A child of the colony who sees a whale relic behind the bar spends their next free hour staring at
     it and learns a little Intellectual, and asks the host where it came from (a note).
+322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
