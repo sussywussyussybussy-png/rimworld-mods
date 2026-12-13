@@ -508,8 +508,11 @@ namespace OpenSeas
             { "SquidEggMopsLit", new[] { Y("OS_PitEggs", 1, 2) } },                               // round 327: its night twin
             { "TearSalt",       new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 326: the open eye's tear salt
             { "FrostFlorets",   new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 328: the brinicle field's frost flowers
+            { "FrostFloretsLit", new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 331: its night twin
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
+            { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
+            { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin
             { "TearSaltLit", new[] { Y("OS_SeaSalt", 2, 4) } },                                   // round 327: its night twin
             { "CottongrassLit", new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                     // round 323: its night twin
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin

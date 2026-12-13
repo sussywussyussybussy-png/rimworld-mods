@@ -59,4 +59,24 @@
     <pathCost>8</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 331: the ConchShells's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ConchShellsLit</defName>
+    <label>conch shells, one made a lamp</label>
+    <description>Conch shells on the pink silt at night, and one of them made a lamp: someone has poured oil into the mouth of the shell and laid a wick in the lip, as the shore people do, and the flame stands in the pink like a tongue of light in a mouth. The jellies come down to it and hang round it in the dark. Taken apart: the shell, which the shell-dealers buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ConchShellsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

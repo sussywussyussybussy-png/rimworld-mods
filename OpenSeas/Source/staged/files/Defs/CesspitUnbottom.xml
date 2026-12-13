@@ -149,4 +149,24 @@
     <pathCost>10</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 331: the Dendrites's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DendritesLit</defName>
+    <label>dendrites, a collector's lantern by them</label>
+    <description>Dendrite flakes out on a slab at night with a collector's lantern stood by them: the collectors come down after dark to turn the flakes to the light one at a time and look for the finest ferns, and leave the lantern to mark the ones they mean to come back for. In the lamplight the black ferns seem to move. Taken apart: the stone, good slate, and the prettiest flakes kept back by whoever is doing the taking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DendritesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

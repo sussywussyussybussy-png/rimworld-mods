@@ -72,4 +72,24 @@
     <pathCost>6</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 331: the FrostFlorets's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFloretsLit</defName>
+    <label>frost flowers, an ice fisher's lantern among them</label>
+    <description>A bed of frost flowers at night with an ice fisher's lantern set down in the middle of it on the way to the pools: the light goes into the feathered crystals and comes out of every frond at once, so the whole bed burns white round the lamp and throws long blue shadows over the flat. Taken apart: a pinch of the salt they drew up out of the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFloretsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

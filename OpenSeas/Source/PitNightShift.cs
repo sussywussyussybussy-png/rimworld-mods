@@ -275,6 +275,9 @@ namespace OpenSeas
             new Shift("SquidEggMops", "SquidEggMopsLit", 0.5f, false, null, null),              // round 327: the young in the squid eggs making their own light
             new Shift("TearSalt", "TearSaltLit", 0.4f, false, null, null),                      // round 327: a mourner's candle in the crease by the tear salt
             new Shift("PillowLava", "PillowLavaLit", 0.4f, false, null, null),                  // round 327: a stone-cutter's lantern by the pillow lava
+            new Shift("FrostFlorets", "FrostFloretsLit", 0.4f, false, null, null),              // round 331: an ice fisher's lantern set down in the frost flowers
+            new Shift("ConchShells", "ConchShellsLit", 0.4f, false, null, null),                // round 331: a conch shell made a lamp, oil in its mouth and a wick lit
+            new Shift("Dendrites", "DendritesLit", 0.4f, false, null, null),                    // round 331: a collector's lantern by the dendrite flakes
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
