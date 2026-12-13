@@ -119,4 +119,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 411: the BreathPores's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BreathPoresLit</defName>
+    <label>breath pores, glowing</label>
+    <description>The breath pores at night: the warm water coming up out of each dark mouth glows a dull rose-red, as if there were a fire a long way down, and the puckered tissue round it is lit from inside, and the shimmer over it catches the light. The lanes between the rows of teeth are dotted with them, slow and steady, breathing. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BreathPoresLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

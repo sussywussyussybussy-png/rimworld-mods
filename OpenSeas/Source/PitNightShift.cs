@@ -335,6 +335,9 @@ namespace OpenSeas
             new Shift("FallingBubbles", "FallingBubblesLit", 0.45f, false, null, null),         // round 407: the falling bubbles carry the plankton's light down with them
             new Shift("PulseRipples", "PulseRipplesLit", 0.45f, false, null, null),             // round 407: the pulse ripples glow red with each beat
             new Shift("BilgeSlick", "BilgeSlickLit", 0.4f, false, null, null),                  // round 407: the ships' lanterns are caught in the bilge slicks
+            new Shift("BreathPores", "BreathPoresLit", 0.45f, false, null, null),               // round 411: the breath pores glow rose-red, as if a fire were far down
+            new Shift("Craterlets", "CraterletsLit", 0.4f, false, null, null),                  // round 411: the craterlets' splashes catch the earthshine
+            new Shift("SquidBeaks", "SquidBeaksLit", 0.4f, false, null, null),                  // round 411: the old ink under the kraken's spat beaks shines blue
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

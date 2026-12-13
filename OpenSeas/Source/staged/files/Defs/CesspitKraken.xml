@@ -128,4 +128,24 @@
     <fillPercent>0.04</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 411: the SquidBeaks's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidBeaksLit</defName>
+    <label>spat beaks, ink glowing</label>
+    <description>A heap of spat beaks at night: the slick of old ink under them shines a soft blue, the way the ink of the deepest squid does, flecked here and there with brighter points, and the black beaks lie on it in silhouette. Whatever the kraken ate was from a long way further down than this. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidBeaksLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.04</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,160,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

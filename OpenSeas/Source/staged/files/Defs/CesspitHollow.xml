@@ -245,4 +245,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 411: the Craterlets's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CraterletsLit</defName>
+    <label>fresh craterlets, earthshine-lit</label>
+    <description>The fresh craterlets at night: the beads of glass thrown out in each splash catch the earthshine from somewhere overhead, and every ray is lit a pale blue-white, so the dark seas are starred with little bright splashes. The older craters round them stay dark. Taken apart: nothing. A handful of grit.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CraterletsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
