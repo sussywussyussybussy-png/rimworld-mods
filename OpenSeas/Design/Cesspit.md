@@ -7636,3 +7636,7 @@ round slow sunfish after the mola (the snowball sunfish, the egg mother). Same d
   diva indri: the biggest lemur, black and white with a teddy-bear face and green eyes, who very rarely climbs onto
   the drowned theatre's stage, holds out her long arms and sings the wailing song indris sing in duets. The duet
   (PitStage) works as before: a diver who bows while she is there sings with her (hands, teeth).
+
+### Cloud bar round (13 Dec), what comes for the scraps
+At closing the pit sushi bar's host tips the night's scraps into the crystal water. After a night of three plates or more (with the host on the map and up), one time in four (a little more for each plate past three, at most 60%) something comes up for them: a long dark head under the clear water, bigger than a boat, faded in, drifting and out again over about fifteen seconds, with a deep groan. It leaves a sea pearl, 3-6 old gold or one of the old divers' bottles on the sand at the water's edge. Everyone awake in sight of the water within 18 cells has OS_PitThought_ScrapsTaker (+4, a day); if a guest saw it the bar's name rises a point. Otherwise "the scraps go down". Once a day a bar. ErrorOnce 81241001, 81241002.
+Files: Source/PitScraps.cs (new), Defs Cesspit.xml (OS_PitThought_ScrapsTaker), PitArt_SushiBar.py (scrapstaker), Textures/OpenSeas/Cesspit/PitScrapsTaker.png

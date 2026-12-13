@@ -229,6 +229,50 @@ def housebottle():
     im.resize((64, 128), Image.LANCZOS).save(COOKING + 'HouseBottleFront.png')
 
 
+def scrapstaker():
+    # WHAT COMES FOR THE SCRAPS (PitScraps.cs): the thing under the crystal water seen from above, a long blunt dark
+    # head coming up out of the deep (to the right), the body going down and away into the dark (to the left), mottled,
+    # two pale eyes set wide at the front. Soft-edged: it is under the water. 512x256, drawn at about 4.5 x 2.3 cells.
+    W, H = 1024, 512
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    # the outline: a long teardrop, blunt at the head (x ~ 900), narrowing to the left
+    cx = xx / W
+    half = np.where(cx > 0.78, 0.36 * np.sqrt(np.clip(1 - ((cx - 0.78) / 0.12) ** 2, 0, 1)), 0.36 * (0.35 + 0.65 * (cx / 0.78) ** 0.7))
+    inside = np.abs(yy / H - 0.5) < half
+    a = np.zeros((H, W))
+    a[inside] = 1.0
+    a *= np.clip(cx / 0.55, 0, 1) ** 1.6                       # the body goes down into the dark
+    rng = np.random.RandomState(7)
+    blot = rng.rand(H // 32, W // 32)
+    blot = np.array(Image.fromarray((blot * 255).astype('uint8')).resize((W, H), Image.BICUBIC)) / 255.0
+    col = np.zeros((H, W, 3))
+    base = np.array([18, 40, 52]); light = np.array([40, 74, 84])
+    t = np.clip((blot - 0.35) * 2.2, 0, 1)[:, :, None]
+    col[:] = base * (1 - t) + light * t
+    # paler along the back, the ridge down the middle
+    ridge = np.exp(-((yy / H - 0.5) / 0.06) ** 2)[:, :, None] * np.clip((cx - 0.3) / 0.6, 0, 1)[:, :, None]
+    col = col + ridge * np.array([22, 30, 28])
+    # two broad fins spread from the sides, behind the head, fainter than the body
+    fins = np.zeros((H, W))
+    for side in (-1, 1):
+        fy = 0.5 + side * 0.3
+        fins += np.clip(1 - (((cx - 0.6) / 0.11) ** 2 + ((yy / H - fy) / 0.16) ** 2), 0, 1) ** 0.5
+    a = np.maximum(a, np.clip(fins, 0, 1) * 0.55)
+    rgba = np.dstack([col, a * 235]).clip(0, 255).astype('uint8')
+    im = Image.fromarray(rgba, 'RGBA').filter(ImageFilter.GaussianBlur(10))
+    d = ImageDraw.Draw(im)
+    # the eyes, pale and round, wide on the head
+    for ey in (176, 336):
+        d.ellipse([786, ey - 15, 816, ey + 15], fill=(170, 200, 190, 170))
+        d.ellipse([798, ey - 8, 812, ey + 8], fill=(14, 24, 28, 210))
+    im = im.filter(ImageFilter.GaussianBlur(3))
+    arr = np.array(im).astype(float)
+    edge = np.minimum(np.minimum(xx, W - 1 - xx), np.minimum(yy, H - 1 - yy))
+    arr[:, :, 3] *= np.clip(edge / 24.0, 0, 1)
+    Image.fromarray(arr.astype('uint8'), 'RGBA').resize((512, 256), Image.LANCZOS).save('Textures/OpenSeas/Cesspit/PitScrapsTaker.png')
+
+
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['mopbucketwet']:
         globals()[n]()

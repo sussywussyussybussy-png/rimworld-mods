@@ -37061,4 +37061,18 @@
     <fillPercent>0.45</fillPercent>
   </ThingDef>
 
+  <!-- something came up for the pit bar's scraps (cloud bar round, 13 Dec; PitScraps.cs) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_ScrapsTaker</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something came for the scraps</label>
+        <description>The scraps went into the water at closing and something came up for them: a head under the water longer than a boat, and an eye that looked at the bar as if it knew where its supper came from. Then it went down again. I keep thinking about how far down.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
