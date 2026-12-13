@@ -145,4 +145,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 391: the Oarweed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OarweedLit</defName>
+    <label>oarweed, full of sea fireflies</label>
+    <description>Oarweed at night: the sea fireflies have come up out of the sand, little seed-shrimps no bigger than a grain of rice, and swarm in the weed, and wherever a frond moves they spark blue, so every finger of the blade is edged with light and a blue haze hangs over the bed and shifts when the current turns. Put a hand in and it comes out glittering. Taken apart: the weed, for the pot or the garden, and the light runs off it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OarweedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

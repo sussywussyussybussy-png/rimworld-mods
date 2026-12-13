@@ -320,6 +320,9 @@ namespace OpenSeas
             new Shift("GardenEels", "GardenEelsLit", 0.4f, false, null, null),                  // round 387: the plankton sparking round the swaying eels
             new Shift("AnchorIce", "AnchorIceLit", 0.4f, false, null, null),                    // round 387: the anchor ice lit from within
             new Shift("Xenophyophores", "XenophyophoresLit", 0.4f, false, null, null),          // round 387: the brittle stars out of the xenophyophores' holes
+            new Shift("Oarweed", "OarweedLit", 0.4f, false, null, null),                        // round 391: sea fireflies sparking in the oarweed
+            new Shift("RinkLeavings", "RinkLeavingsLit", 0.4f, false, null, null),              // round 391: the mirrorball's spots sliding over the rink's leavings
+            new Shift("LaneStrays", "LaneStraysLit", 0.4f, false, null, null),                  // round 391: cosmic bowling: the strays glowing under the blacklights
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

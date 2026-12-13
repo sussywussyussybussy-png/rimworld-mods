@@ -453,4 +453,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 391: the RinkLeavings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RinkLeavingsLit</defName>
+    <label>rink leavings, under the mirrorball</label>
+    <description>What the skaters dropped, at night: somewhere up in the dark the mirrorball still turns, nobody knows on what, and its spots of light come sliding over the maple one after another and over the things lying on it, the skate, the popcorn, the beads, so that each shows its colour for a moment and goes grey again. The light goes round the way the skaters went. Taken apart: what is any use picked out of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RinkLeavingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(230,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
