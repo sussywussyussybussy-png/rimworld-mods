@@ -798,6 +798,8 @@ namespace OpenSeas
             int now = Find.TickManager.TicksGame;
             if (now % 1000 != 11) return;
             int day = now / 60000;
+            try { PitFinCup.Waits(); }                          // THE CUP THAT WAITS (PitFinCup.cs, backlog 338)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cup that waits: " + e, 81241221); }
             try { if (offUntil >= 0 && (now > offUntil || offA == null || offB == null)) CookOffEnd(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ending the cook-off: " + e, 81223586); }
             try { Teach(day); }

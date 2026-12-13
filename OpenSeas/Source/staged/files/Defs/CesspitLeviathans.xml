@@ -2357,4 +2357,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 338: the cup that waits (PitFinCup.Waits). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CupThatWaits</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>the cup that waits</label>
+        <description>The host set a dead diner's own cup out on the counter tonight, full, with a fin in it, and lit it. We watched the blue burn down by the empty stool. Then it went back on the shelf, turned down.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

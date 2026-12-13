@@ -16872,6 +16872,7 @@ if (BarProgress.FishOfDay != null)
                 if (cupNames != null && cupNames.Count > 0) sb.AppendLine("Cups handed on, hanging by the set: " + string.Join(", ", cupNames.ToArray()) + ".");      // THE CUP HANDED ON
             }
             if (Spawned && finCupNames != null && finCupNames.Count > 0) sb.AppendLine("Lacquered hirezake cups on the shelf, lent to nobody: " + string.Join(", ", finCupNames.ToArray()) + ".");      // THE FIN'S OWN CUP
+            if (Spawned && finCupDone != null && finCupDone.Count > 0) sb.AppendLine("Turned down on the shelf, never to be used again: " + string.Join(", ", finCupDone.ToArray()) + ".");      // THE CUP THAT WAITS
             if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");

@@ -6406,6 +6406,16 @@ of them on the counter: from 18:00 to 06:00 the review mentions it, and one dine
 story, a quarter star more (PitPeleTears.cs; in Finished after the scroll). The inspect pane says so. ErrorOnce
 81241217. Not tested in the game.
 
+### Cloud bar round (13 Dec), the cup that waits
+
+Backlog 338. A diner with their own lacquered hirezake cup (335) who dies, or is gone from every list of the living
+the game keeps: on the first evening after (19:00-22:00, the bar open) the host fills the cup, sets it on the counter
+by an empty stool with the lid off and a fin in it, and lights it. Everyone humanlike at the counter (within 12 cells,
+not hostile) takes OS_PitThought_CupThatWaits (-3, three days); a message tells it; the cup goes on the shelf turned
+down, never used again (finCupDone, saved osFinCupDone, shown in the inspect pane). One cup an evening across the
+colony's bars. PitFinCup.Waits, from BarWorld's tick every thousand ticks. ErrorOnce 81241221. Not tested in
+the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6812,7 +6822,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 335. ~~**The fin's own cup.**~~ Done 13 Dec (cloud). A regular who has been given a kept fin (328) and then gives one on themselves (332) is offered hirezake in a cup kept for it at the bar, lidded in lacquer: a quarter star, and the cup is lent to nobody else.
 336. **The ash glaze.** Ash drifts gathered from the lava field (a bag a dive) can be worked into a celadon glaze at the crafting spot: a jade set glazed so is a grade better for the ceremony, and the review says the green came from the pit.
 337. ~~**Pele's tears on the counter.**~~ Done 13 Dec (cloud). A dish of Pele's tears set on a bar's counter catches the lamplight: at night it is a small light of its own, and a diner who asks what they are is told, and the evening is a little better for the story.
-338. **The cup that waits.** A diner with their own lacquered hirezake cup (335) who dies or leaves for good: on the next night the host fills it and sets it on the counter with the lid off and a fin in it, and lights it; everyone at the bar sees it burn off blue and takes a small sad memory together, and the cup goes back on the shelf, never used again.
+338. ~~**The cup that waits.**~~ Done 13 Dec (cloud).
 339. ~~**Two cups, one fin.**~~ Done 13 Dec (cloud). Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.
 340. **Spicule glass.** A bag of spicule drift from the sponge cathedral, washed and melted at a smithy, makes a little glass: drinking glasses for the bar that ring when tapped, a quarter star for cold sake poured into them, and the review says the glass was grown, not blown.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
