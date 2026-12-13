@@ -94,4 +94,18 @@
     <passability>Standable</passability>
     <pathCost>20</pathCost>
   </ThingDef>
+  <!-- Round 286: cloudberries on the cloudbanks (PitPlacesH.cs, DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CloudberryPatch</defName>
+    <label>cloudberries</label>
+    <description>A low clump of round, crinkled leaves rooted in the top of a cloudbank, where nothing has any business growing, and standing up out of it on short stalks the berries: amber when they are ripe and soft as a breath, hard and red before. Up north they grow on the bogs and are worth more than any other berry; here they grow on the clouds, which is what their name always said. Some are still in white bloom. Something has pecked one. Taken apart: the berries, picked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CloudberryPatch</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>8</pathCost>
+  </ThingDef>
 </Defs>

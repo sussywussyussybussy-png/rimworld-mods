@@ -1527,6 +1527,26 @@ namespace OpenSeas
                     drifts.Add(v); want--;
                 }
             }
+            // (round 286) and up on the cloudbanks, where nothing should grow, cloudberries: low clumps of round leaves with
+            // the amber berries standing up out of them, two to four on most banks, some still in white bloom
+            ThingDef berries = F("CloudberryPatch");
+            List<Vector3> patches = new List<Vector3>();
+            foreach (Vector3 cl in clouds)
+            {
+                if (berries == null || !Chance(0.85f)) continue;
+                int want = Rand.RangeInclusive(2, 4);
+                for (int t = 0; t < want * 10 && want > 0; t++)
+                {
+                    Vector3 v = cl + new Vector3(Rand.Range(-13f, 13f), 0f, Rand.Range(-4f, 6f));
+                    IntVec3 c = v.ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.hi) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in patches) if ((o - v).magnitude < 3.5f) ok = false;
+                    if (!ok || !G_Room(p, berries, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, berries, c.x, c.z);
+                    patches.Add(v); want--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the beating heart
