@@ -670,8 +670,18 @@ namespace OpenSeas
         // banquet in any case).
         public const string FinDef = "OS_PitLeviathanFin";
         public const float HirezakeStars = 0.5f;
+        // THE FIN RE-STEEPED (13 Dec, backlog 326). Four diners in ten given hirezake ask for tsugizake: the cup topped up
+        // with hot sake over the same fin (Building_SushiBar.Tsugizake: another sake from the stock ring, paid at half a
+        // snack sake's price), TsugiStars more. The fin goes with the cup either way: it was spent after the second pour
+        // rather than before.
+        public const float TsugiChance = 0.4f, TsugiStars = 0.25f;
 
         public static float Hirezake(Building_SushiBar bar, ref string why)
+        {
+            return Hirezake(bar, null, ref why);
+        }
+
+        public static float Hirezake(Building_SushiBar bar, Pawn diner, ref string why)
         {
             if (bar == null || !bar.Spawned) return 0f;
             Thing f = bar.InReach(FinDef);
@@ -680,7 +690,18 @@ namespace OpenSeas
             Thing one = f.stackCount > 1 ? f.SplitOff(1) : f;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             why += ", made hirezake: a toasted fin of " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " dropped in the hot cup and the lid put on, then the fumes lit with a match and burned off blue, and the sake gone amber and smoky and tasting of the deep";
-            return HirezakeStars;
+            float extra = 0f;
+            try
+            {
+                int paid;
+                if (diner != null && Rand.Chance(TsugiChance) && bar.Tsugizake(diner, out paid))
+                {
+                    extra = TsugiStars;
+                    why += "; and then tsugizake, the cup topped up hot over the same fin for " + paid + " silver, paler and gentler the second time, the fin given up at last";
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tsugizake: " + e, 81241183); }
+            return HirezakeStars + extra;
         }
 
         // BUSHI OF THE YEAR (13 Dec, backlog 323): bushi of a leviathan slain within the year is the year's bushi, chalked up

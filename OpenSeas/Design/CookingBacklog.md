@@ -6310,6 +6310,11 @@ Now: toasted leviathan fins (OS_PitLeviathanFin; OS_PitMake_LeviathanFin at the 
 Was: leviathan bushi was shaved one block a plate, and the bar had nothing better to shave it with than a knife.
 Now: a bushi plane (OS_PitBushiPlane) can be made at either smithy (OS_PitMake_BushiPlane: 25 steel, 8 wood and a tenth of a portion of any of the nine leviathans for the bone of its knob and sole; Crafting 6, Smithing). Kept in the stock ring with the bushi, it means a block lasts two plates instead of one (PitLeviathanDishes.Shave counts the plates per bar; the count is not saved, so a reload costs at most one flake). The review says the bushi was planed paper-thin, and the diner takes OS_PitThought_BushiCurl (+2, a day; ErrorOnce 81241180). Texture Cooking/BushiPlane.png (art_bushiplane.py). Backlog 324 struck; idea 327 added.
 
+### Cloud bar round (13 Dec), the fin re-steeped
+
+Was: a hirezake fin went into one cup and was thrown away after it.
+Now: four diners in ten given hirezake ask for tsugizake, the cup topped up hot over the same fin (PitLeviathanDishes.Hirezake, which now takes the diner; Building_SushiBar.Tsugizake). It pours another sake from the stock ring, paid at half a snack sake's price (its market value), with a quarter star more and a mote over the diner. It does nothing if there is no sake in reach or the diner won't drink it. ErrorOnce 81241183. Backlog 326 struck; idea 328 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6704,8 +6709,9 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).
 324. ~~**The bushi plane.**~~ Done 13 Dec (cloud).
 325. **The steady hand's cup.** A host with a steady hand may take an apprentice's shaking cup out of their hands at the ceremony and finish the pour: the apprentice's next ceremony counts double toward their own run, and they remember being shown.
-326. **The fin re-steeped.** A diner given hirezake may ask for the cup to be topped up over the same fin (tsugizake): a second hot pour at half the price, a quarter star, and the fin is spent after it rather than before.
+326. ~~**The fin re-steeped.**~~ Done 13 Dec (cloud).
 327. **The plane passed down.** A bushi plane that has shaved a hundred plates is worn to the hand of whoever drew it most: they shave a quarter star better with it, and if the plane passes to another cook the review says whose plane it was.
+328. **The fin saved for a friend.** A regular given hirezake on a night their friend is not at the bar may ask for the fin to be kept back dry: the next evening the friend comes, it goes into their cup, half a star more for them and a small memory for both.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

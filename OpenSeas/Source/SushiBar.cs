@@ -3972,6 +3972,24 @@ namespace OpenSeas
             return true;
         }
 
+        // THE FIN RE-STEEPED (13 Dec, backlog 326; PitLeviathanDishes.Hirezake): a second hot pour over the same fin
+        // (tsugizake), at half what a sake with the snacks costs. False if there is no sake in reach, or the diner will not
+        // drink it.
+        public bool Tsugizake(Pawn diner, out int paid)
+        {
+            paid = 0;
+            if (!Spawned || diner == null || !diner.Spawned) return false;
+            Thing drink = Sake();
+            if (drink == null || !BarDrinks.WillDrink(diner, drink.def)) return false;
+            paid = Mathf.Max(1, Mathf.RoundToInt(drink.MarketValue));
+            UseNote(drink);
+            Thing poured = drink.stackCount > 1 ? drink.SplitOff(1) : drink;
+            if (!poured.Destroyed) poured.Destroy(DestroyMode.Vanish);
+            Pay(paid);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "Tsugizake, over the same fin +" + paid, new Color(1f, 0.8f, 0.5f), 3.5f);
+            return true;
+        }
+
         // COURSE PACING
         public const int PaceTicks = 1500;
         public int pacedPlates, rushedPlates;
@@ -15053,7 +15071,7 @@ namespace OpenSeas
                     else if (hotSake)
                     {
                         why += ", with sake warmed at the fire"; warmWith = true;
-                        try { stars += PitLeviathanDishes.Hirezake(this, ref why); }        // LEVIATHAN HIREZAKE (PitLeviathanDishes.cs, 13 Dec)
+                        try { stars += PitLeviathanDishes.Hirezake(this, diner, ref why); }        // LEVIATHAN HIREZAKE (PitLeviathanDishes.cs, 13 Dec)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] leviathan hirezake: " + e, 81241177); }
                     }
                     else
