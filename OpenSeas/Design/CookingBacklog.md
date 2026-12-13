@@ -6507,6 +6507,10 @@ Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit i
 
 - **313, the ice for the children** (BarIceForChildren.cs; hooked into the ice seller's bell in SushiBar.cs, ErrorOnce 81241262). When the festival stall's bell would ring on a summer afternoon, if guests' children (a party's, DevelopmentalStage.Child) are within 25 cells of the stall, the bell rings for them first: a cup of shaved ice each, free (up to four, as many as are in reach), joy +0.2 for each child, reputation +1.5, and a message. Nothing is sold that hour. Once a season per bar. Not saved. Not tested in game.
 
+### Cloud bar round (13 Dec), the night of the deep
+
+- **347, the night of the deep** (BarNightOfTheDeep.cs; hooks in PitLeviathans.cs at the slaying, ErrorOnce 81241265, in Building_SushiBar.Hours, and in the review after the slayer's toast, ErrorOnce 81241266). At a slaying, every colonist up on that layer is remembered as having been there ("Deep:..." keys in PitLeviathans.barServed, let go after three days). The pit bar keeps its doors open past closing until 03:00 the night after (not saved). One of those divers reviewed at the pit bar within a day gets the best seat and the first plate: +0.5 stars, OS_Bar_NightOfTheDeep +4 for a day, and +0.5 to the bar's name for each diver, once each; a message for the first. The toast and the bar's fame that night were already PitLeviathanDishes.Abroad. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6922,7 +6926,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 344. ~~**The place laid.**~~ Done 13 Dec (cloud).
 345. ~~**The story bought.**~~ Done 13 Dec (cloud).
 346. ~~**The eye in brine.**~~ Done 13 Dec (cloud).
-347. **The night of the deep.** On the night a leviathan is slain the pit bar opens late for the divers who were there: each is seated free and served the best in reach, and the bar's name rises a little for every one of them.
+347. ~~**The night of the deep.**~~ Done 13 Dec (cloud).
 348. ~~**The bowl of the deep.**~~ Done 13 Dec (cloud).
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.

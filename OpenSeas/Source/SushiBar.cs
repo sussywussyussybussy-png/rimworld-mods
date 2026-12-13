@@ -6968,7 +6968,7 @@ namespace OpenSeas
 
         public bool Hours
         {
-            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow; }
+            get { if (devAllHours) return true; if (DayOffToday) return false; int h = GenLocalDate.HourOfDay(Map); return (h >= openHour && h < closeHour) || LateShiftNow || BarNightOfTheDeep.Late(this); }
         }
 
         // ---- DEV ACTIONS (Debug actions menu > Open Seas > "Sushi bar: ..."): skip the waiting, to see the bar work.
@@ -15764,6 +15764,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan abroad, at the pit bar: " + e, 81241170); }
             try { if (!feast) stars = PitSlayer.Toast(this, stars, ref why); }      // THE SLAYER'S TOAST (PitSlayer.cs, backlog 342)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer's toast: " + e, 81241236); }
+            try { if (!feast) stars = BarNightOfTheDeep.Seated(this, diner, stars, ref why); }      // THE NIGHT OF THE DEEP (BarNightOfTheDeep.cs, backlog 347)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the night of the deep, at the counter: " + e, 81241266); }
             try { if (!feast) stars = PitBar.DiverSeen(this, diner, stars, ref why); }      // DIVERS IN SIGHT (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] divers in sight of the pit bar: " + e, 81241009); }
             try { PitBar.MenuServed(this, def); }      // THE DEEP'S MENU (PitBar.cs)

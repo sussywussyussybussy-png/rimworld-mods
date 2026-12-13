@@ -2583,4 +2583,17 @@
       </li>
     </stages>
   </HediffDef>
+  <!-- The night of the deep (BarNightOfTheDeep.cs, backlog 347). -->
+  <ThoughtDef>
+    <defName>OS_Bar_NightOfTheDeep</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the night of the deep</label>
+        <description>We went down after a leviathan and killed it, and the bar on the beach kept its doors open late for us: the best seat at the counter, the first plate off the board, and everybody in the place on their feet when we came in.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

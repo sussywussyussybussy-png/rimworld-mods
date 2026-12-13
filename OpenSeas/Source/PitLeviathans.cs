@@ -2129,6 +2129,8 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer of a leviathan: " + e, 81241233); }
                         try { PitEyeInBrine.Taken(map, l, r, body); }       // THE EYE IN BRINE (PitEyeInBrine.cs, backlog 346)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's eye put up in brine: " + e, 81241247); }
+                        try { BarNightOfTheDeep.Slain(map, l, now); }       // THE NIGHT OF THE DEEP (BarNightOfTheDeep.cs, backlog 347)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the night of the deep: " + e, 81241265); }
                         r.slain++; if (r.firstSlainTick < 0) r.firstSlainTick = now; r.lastSlainTick = now; r.pawn = null; r.state = PitLeviathanRecord.Asleep; r.build = 0f; r.move = 0;
                         PitLeviathan.DropLure(r);
                         try { l.Slain(map, r, body); }
