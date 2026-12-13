@@ -1991,6 +1991,28 @@ namespace OpenSeas
                 Put(p, rushes, c.x, c.z);
                 beds.Add(at); seepBeds++;
             }
+            // (round 314) out on the pitch itself, the gas coming up through it pushes it into glossy domes that swell for a
+            // week and burst: a few on every lesser pit, more on the wide ones, never on the great pit where the beast is
+            // going down, clear of the rafts and the carts
+            ThingDef blisters = F("TarBlisters");
+            List<Vector3> domes = new List<Vector3>();
+            for (int i = 1; i < pits.Count && blisters != null; i++)
+            {
+                int wantD = Mathf.Clamp(Mathf.RoundToInt(radii[i] * 0.75f), 2, 7), gotD = 0;
+                for (int t = 0; t < wantD * 14 && gotD < wantD; t++)
+                {
+                    Vector3 v = pits[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, radii[i] * 0.8f);
+                    IntVec3 c = v.ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || c.GetTerrain(p.map) != tar) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in domes) if ((o - v).magnitude < 3f) ok = false;
+                    foreach (Vector3 o in rafts) if ((o - v).magnitude < 3f) ok = false;
+                    foreach (Vector3 o in carts) if ((o - v).magnitude < 3f) ok = false;
+                    if (!ok || !G_Room(p, blisters, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, blisters, c.x, c.z);
+                    domes.Add(v); gotD++;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the sulphur springs

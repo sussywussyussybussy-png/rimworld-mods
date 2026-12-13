@@ -247,4 +247,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarBlisters</defName>
+    <label>tar blisters</label>
+    <description>Domes of pitch pushed up out of the pit by the gas coming through it from below, glossy as wet stones and slow as anything in the world: one swells for a week, shining, and then one night it bursts with a sound like a cork and a breath of bad air, and the lip slumps back into the pit over a month. The skimmers lance the big ones with a pole, from upwind, for the soft clean pitch inside. Taken apart: the pitch, which renders down for fuel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarBlisters</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>
