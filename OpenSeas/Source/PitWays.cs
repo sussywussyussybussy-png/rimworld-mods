@@ -431,6 +431,10 @@ namespace OpenSeas
             { "Fish_Pit_MarineIguana", Shy },                // it slips off the rock into the water
             { "Fish_Pit_Hagfish", Ink },                     // a cloud of slime in place of ink
             { "Fish_Pit_TorpedoRay", Spines },               // the shock goes up the arm that grabs it
+            { "Fish_Pit_Daggertooth", Grip },                // layer five's new life: the dagger goes in and holds
+            { "Fish_Pit_Atolla", Dazzle },                   // its alarm goes off in the face of whatever hurt it
+            { "Fish_Pit_Coffinfish", Shy },                  // it walks off along the shore
+            { "Fish_Pit_Pyrosome", Shed },                   // a piece breaks off, and is a colony of its own
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins

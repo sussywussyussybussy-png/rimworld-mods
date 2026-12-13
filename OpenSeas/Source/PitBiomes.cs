@@ -104,7 +104,7 @@ namespace OpenSeas
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
-                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish")),
+                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish")),
             // Fish_Pit_ChoirSpider is a choir tuatara since redesign 56 (9 Dec): it was a sea spider like the giant sea spider.
             new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera")),
@@ -117,13 +117,13 @@ namespace OpenSeas
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
-                A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw")),
+                A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw", "Fish_Pit_Atolla")),
             // Fish_Pit_BrineShrimp is a brine fire ant, Fish_Pit_BrineCrab a brine sanderling and Fish_Pit_BrineSkater a brine basilisk since redesign 60 (9 Dec).
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",
-                A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater")),
+                A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab", "Fish_Pit_Coffinfish"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater")),
             // Fish_Pit_LatticeCrab is a lattice carrier shell since redesign 61 (9 Dec).
             new PitBiome(5, 3, "Sponges", "the sponge cathedral", "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the water moving through them hums.",
-                A("Fish_Pit_LatticeCrab", "Fish_Pit_SeaPig", "Fish_Pit_BasketShrimp"), A("Fish_Pit_GlassOctopus", "Fish_Pit_DeepAngler", "Fish_Pit_Rockfish")),
+                A("Fish_Pit_LatticeCrab", "Fish_Pit_SeaPig", "Fish_Pit_BasketShrimp"), A("Fish_Pit_GlassOctopus", "Fish_Pit_DeepAngler", "Fish_Pit_Rockfish", "Fish_Pit_Pyrosome")),
             // Fish_Pit_BarnacleTurtle is a barnacle desmostylus and Fish_Pit_WreckWraith a wreck potoo since redesign 62 (9 Dec).
             new PitBiome(6, 1, "Graveyard", "the ship graveyard", "Wrecks. Every boat that ever went down the cesspit seems to have ended here, in heaps and in rows, with the weed growing through them.",
                 A("Fish_Pit_BarnacleTurtle", "Fish_Pit_GoliathGrouper", "Fish_Pit_Shipworm"), A("Fish_Pit_WreckConger", "Fish_Pit_WreckWraith", "Fish_Pit_GhostNet")),

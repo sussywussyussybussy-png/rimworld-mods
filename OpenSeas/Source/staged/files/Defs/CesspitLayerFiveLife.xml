@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer five's new life (PitLayerFiveLife.cs, 13 Dec): one creature more for each of the fifth layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Daggertooth</defName>
+    <label>daggertooth</label>
+    <description>A long slim fish as long as an arm, silver-white and without a scale on it, with a little fin set far back on its spine, great eyes, and long jaws with one fang standing up in the lower one like a dagger out of a boot. It hangs still in the pressing dark, head up, and when a fish goes by it is out and back in a moment, and the fish swims on with a round piece gone out of its side. Where one hunts, the fish about are scarred with half-moons.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Daggertooth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Atolla</defName>
+    <label>atolla</label>
+    <description>A crown jelly as wide as a cartwheel, deep red so that in the dark it is nothing at all: a dome set in a grooved ring, a skirt of lappets, a fringe of short tentacles and one very long one trailing. When anything comes for it, it sets off its alarm: a wheel of blue light that runs round and round its rim, seen a long way off in the black water, and it is not calling for help, it is calling for something bigger, to come and eat whatever is eating it. It is called the alarm jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Atolla</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Coffinfish</defName>
+    <label>coffinfish</label>
+    <description>A sea toad: a round, boxy fish, pink and orange freckled with yellow-green, with a small upturned mouth and a little folded lure on its snout, that walks along the brine lake's shore on its pectoral fins as if they were arms. When anything comes to bite it, it gulps water into its gill chambers and blows itself up into a ball too big to swallow, and it can hold its breath like that for minutes at a time. Coffinfish because of its shape, and because of where it lives.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Coffinfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pyrosome</defName>
+    <label>giant pyrosome</label>
+    <description>A giant fire-body, a kin of the little censer pyrosomes of the salt cathedral grown huge: a hollow tube of jelly as long as a person, pink and see-through, shut at one end and open at the other, drifting slowly through the sponge cathedral. It is not one animal but thousands, each a little thing no bigger than a grain of rice, packed side by side in its wall, and each one carries a point of blue-green light. Touch it and it lights up from end to end; the light of one sets off the next, and the next. A piece that breaks off goes on as a colony of its own.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pyrosome</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver set a pyrosome glowing (PitLayerFiveLife.Light) -->
+  <ThoughtDef>
+    <defName>OS_PitPyrosomeGlow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lit up a giant pyrosome</label>
+        <description>I brushed one of the tubes of jelly in the dark and it lit up blue-green, end to end, and then the next one did, and the next, all the way down between the sponges.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
