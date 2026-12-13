@@ -2201,6 +2201,39 @@ namespace OpenSeas
                     domes.Add(v); gotD++;
                 }
             }
+            // (round 333) the skimmers' safe ways across the flats: from pit to pit, a stake each side every few strides with a
+            // rag of pitch on top, where the ground between has held so far; only out on the dry, never on the tar or a seep
+            ThingDef stake = F("WarningStake");
+            List<Vector3> stakes = new List<Vector3>();
+            int wantSt = Mathf.RoundToInt(p.Reach * 0.6f);
+            for (int i = 0; i < pits.Count && stake != null && stakes.Count < wantSt; i++)
+            {
+                int best = -1; float bd = 1e9f;
+                for (int j = 0; j < pits.Count; j++)
+                {
+                    if (j == i) continue;
+                    float dd = (pits[j] - pits[i]).magnitude - radii[i] - radii[j];
+                    if (dd > 14f && dd < bd) { bd = dd; best = j; }
+                }
+                if (best < 0 || bd > 70f) continue;
+                Vector3 dir = (pits[best] - pits[i]).normalized, side = new Vector3(-dir.z, 0f, dir.x);
+                float side0 = Chance(0.5f) ? 1f : -1f;
+                Vector3 from = pits[i] + dir * (radii[i] + 5f) + side * side0 * Rand.Range(6f, 10f);
+                float len = (pits[best] - pits[i]).magnitude - radii[i] - radii[best] - 10f;
+                int k = 0;
+                for (float u = 0f; u <= len && stakes.Count < wantSt; u += Rand.Range(6f, 8f), k++)
+                {
+                    float sg = k % 2 == 0 ? 1f : -1f;
+                    IntVec3 c = (from + dir * u + side * sg * 2f).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == tar || c.GetEdifice(p.map) != null) continue;
+                    bool ok = true;
+                    for (int q = 0; q < pits.Count && ok; q++) if ((pits[q] - p.V(c)).magnitude < radii[q] + 3f) ok = false;
+                    foreach (Vector3 o in stakes) if ((o - p.V(c)).magnitude < 3.5f) ok = false;
+                    if (!ok || !G_Room(p, stake, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, stake, c.x, c.z);
+                    stakes.Add(p.V(c));
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the sulphur springs

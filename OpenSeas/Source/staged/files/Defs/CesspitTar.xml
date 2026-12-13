@@ -280,4 +280,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 333: the skimmers' warning stakes along the safe ways between the pits (PitPlacesG.cs TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WarningStake</defName>
+    <label>warning stake</label>
+    <description>A peeled stake driven into the silt with a rag dipped in pitch tied round the top, stiff and black: the skimmers mark the safe ways across the flats with them, a stake each side every so many strides, because the ground between the pits can go soft without warning and the pits do not give anything back. Some have a bunch of white bones lashed on under the rag so they show at dusk; some lean where the ground has already begun to go, with a cairn heaped at the foot to hold them up. Taken apart: the stake, good seasoned wood, and the rag.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WarningStake</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>4</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
