@@ -175,4 +175,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 399: the FallenPanes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenPanesLit</defName>
+    <label>fallen panes, holding the light</label>
+    <description>The fallen glass panes at night: they took in the garden's light all day and give it back now, cold blue-green, brightest along the streaks and the cracks, so each pane lies on the sand like a window onto somewhere lit. Taken apart: the steel of the frames, and the glass goes dark in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenPanesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,235,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

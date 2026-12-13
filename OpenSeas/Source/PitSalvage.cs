@@ -469,6 +469,7 @@ namespace OpenSeas
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
             { "SpilledCargo",   new[] { Y("WoodLog", 2, 5), Y("Cloth", 0, 3) } },          // round 397: the ship graveyard
             { "SunkBuoys",      new[] { Y("Steel", 2, 4) } },
+            { "SunkBuoysLit", new[] { Y("Steel", 2, 4) } },   // round 399: its night twin
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "KrakenHoardLit", new[] { Y("Silver", 8, 20) } },                             // round 251: its night twin
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
@@ -604,6 +605,7 @@ namespace OpenSeas
             { "SpeakerPost",    new[] { Y("Steel", 2, 4) } },                                    // round 346: the drive-in's speaker posts
             { "SpeakerPostLit", new[] { Y("Steel", 2, 4) } },                                     // round 351: its night twin
             { "FilmReels",      new[] { Y("Steel", 0, 1), Y("Chemfuel", 1, 3) } },                         // round 393: the cinema's loose film
+            { "FilmReelsLit", new[] { Y("Steel", 0, 1), Y("Chemfuel", 1, 3) } },                            // round 399: its night twin
             { "MarqueeLetters", new[] { Y("Steel", 2, 4) } },                                                // round 393: its fallen marquee letters
             { "MarqueeLettersLit", new[] { Y("Steel", 2, 4) } },                                              // round 395: its night twin
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
@@ -828,6 +830,7 @@ namespace OpenSeas
             { "GlassSeedheads", new[] { Y("Silver", 0, 2) } },
             { "GlassSeedheadsLit", new[] { Y("Silver", 0, 2) } }, // round 395: its night twin
             { "FallenPanes",   new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } },
+            { "FallenPanesLit", new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } }, // round 399: its night twin
             { "ShedZooids",    new[] { Y("OS_PitEggs", 0, 2) } },
             { "SnowMounds",    new[] { Y("OS_SeaSalt", 0, 1) } },
             // the hospital

@@ -68,4 +68,23 @@
     <fillPercent>0.1</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 399: the SunkBuoys's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkBuoysLit</defName>
+    <label>sunk buoy, lit</label>
+    <description>A sunk buoy at night: the weed up its chain is grown over with little animals that light green when the current touches them, so the chain shows as a trail of green sparks off into the silt; and on the caged ones the lamp comes on again, yellow, as it did when it marked the wreck, though nobody has filled it in years. Taken apart: the iron of it, and the lights go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkBuoysLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

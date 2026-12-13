@@ -326,6 +326,9 @@ namespace OpenSeas
             new Shift("MarqueeLetters", "MarqueeLettersLit", 0.4f, false, null, null),          // round 395: the bulbs left in the fallen letters come on
             new Shift("GlassSeedheads", "GlassSeedheadsLit", 0.4f, false, null, null),          // round 395: the light the flowers drank comes back in their seeds
             new Shift("MillMeadow", "MillMeadowLit", 0.4f, false, null, null),                  // round 395: glow-worms up the stems of the corn weeds
+            new Shift("FilmReels", "FilmReelsLit", 0.4f, false, null, null),                    // round 399: the spilled film lit silver from behind, still being shown
+            new Shift("FallenPanes", "FallenPanesLit", 0.4f, false, null, null),                // round 399: the fallen panes give back the garden's light
+            new Shift("SunkBuoys", "SunkBuoysLit", 0.4f, false, null, null),                    // round 399: the weed on the buoys' chains lit green, and the caged lamps on
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

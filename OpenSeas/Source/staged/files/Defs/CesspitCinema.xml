@@ -203,4 +203,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 399: the FilmReels's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FilmReelsLit</defName>
+    <label>spilled film, showing</label>
+    <description>The spilled film at night: every frame of it lit from behind, silver, the way the screen is lit, as if the film were still being shown, frame after frame, along the floor where it unspooled. Bend close and each frame has a picture in it, very small, and none of them are of anything you know. Taken apart: the tin of the cans, and the light goes out of the film as it is wound up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FilmReelsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(215,228,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
