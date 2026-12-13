@@ -459,6 +459,10 @@ namespace OpenSeas
             { "Fish_Pit_RoseShrimp", Shy },                  // the cloud of them comes apart and drifts off
             { "Fish_Pit_WheelOctopus", Shy | Ink },          // an octopus: a cloud of grey slip, and gone
             { "Fish_Pit_ShagreenDogfish", Curious },         // a catshark comes nosing at what is new
+            { "Fish_Pit_SpiceDragonet", Shy | Venom },       // the stratum's new life, V: a dragonet, slimed and bitter, slips off under a stove
+            { "Fish_Pit_VigilPinecone", ShellUp },           // it tucks into its armour and its lights go out
+            { "Fish_Pit_SemaphoreCuttle", Shy | Ink },       // a cuttle: the signal drops, a cloud of ink, and gone
+            { "Fish_Pit_LengthsMackerel", Alarm },           // the shoal turns all at once, a flash of silver, and the rest know
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

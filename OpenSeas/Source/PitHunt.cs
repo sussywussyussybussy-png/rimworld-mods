@@ -204,6 +204,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, III: " + e, 81241141); }
             try { PitStratumLifeIV.Tick(map); }     // the shanty midshipman, the brine shrimp, the wheel octopus, the shagreen dogfish (PitStratumLifeIV.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, IV: " + e, 81241149); }
+            try { PitStratumLifeV.Tick(map); }      // the spice dragonet, the vigil pinecone, the semaphore cuttle, the lengths mackerel (PitStratumLifeV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, V: " + e, 81241161); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
