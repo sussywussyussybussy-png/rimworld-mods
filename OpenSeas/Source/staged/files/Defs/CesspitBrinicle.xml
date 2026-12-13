@@ -231,4 +231,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 451: the SealHoles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SealHolesLit</defName>
+    <label>seal hole, lit</label>
+    <description>A seal's breathing hole at night: the pale light of the sky over the ice comes down through it and lies in the hole, ice-blue, the only light on the flat, and the chips round it glint. Now and then it goes dark as a seal comes up into it to breathe. Taken apart: chips of ice, and the hole freezes over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SealHolesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

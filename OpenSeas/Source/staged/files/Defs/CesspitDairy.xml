@@ -129,4 +129,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 451: the Buttercups's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ButtercupsLit</defName>
+    <label>buttercups and glow-worms</label>
+    <description>Buttercups and clover at night: the cups shut and grey, and glow-worms up on the clover, the females, each with her tail lit yellow-green to call the males down out of the dark. Taken apart: a handful of clover, and the lights go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ButtercupsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(220,255,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
