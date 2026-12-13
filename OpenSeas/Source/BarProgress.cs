@@ -98,6 +98,8 @@ namespace OpenSeas
         public int rivalStyleShift;                 // THE RIVAL CHANGES ITS MENU: added to the name's own style
         public int rivalStyleLost;                  // standing it has lost to five-star plates of its style, since it last changed
         public int rivalOldStyle = -1, rivalOldUntil;   // the style it gave up, and until when the town remembers it here
+        public int spyUntil;                        // SPYING ON THE RIVAL: until when the report is fresh
+        public string spyBy, spyDish;               // the regular who ate there, and the dish the rival is pushing (defName)
         public int feudWon, feudLost;   // its diners shown the door, and its diners' reviews that landed
         public bool feudOver;
         public int feudEndTick;         // when the last feud was won (0: not yet noted)
@@ -790,6 +792,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref rivalStyleLost, "osRivalStyleLost", 0);
             Scribe_Values.Look(ref rivalOldStyle, "osRivalOldStyle", -1);
             Scribe_Values.Look(ref rivalOldUntil, "osRivalOldUntil", 0);
+            Scribe_Values.Look(ref spyUntil, "osSpyUntil", 0);
+            Scribe_Values.Look(ref spyBy, "osSpyBy");
+            Scribe_Values.Look(ref spyDish, "osSpyDish");
             Scribe_Values.Look(ref feudWon, "feudWon");
             Scribe_Values.Look(ref feudLost, "feudLost");
             Scribe_Values.Look(ref feudOver, "feudOver");
@@ -2718,6 +2723,7 @@ namespace OpenSeas
             if (style == Diners.Any || Diners.StyleOf(dish) != style) return "";
             w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 2f);
             string said = ", better than " + w.rivalName + " does its own " + StyleName(style) + " (their standing falls by two)";
+            if (SpyFresh && dish.defName == w.spyDish) { w.rivalStanding = Mathf.Max(0f, w.rivalStanding - 1f); said += ", and the very dish they are pushing (one more)"; }
             w.rivalStyleLost += 2;
             if (w.rivalStyleLost >= MenuGivenUp) said += MenuChanged(w, style);
             return said;
@@ -2753,6 +2759,45 @@ namespace OpenSeas
             if (Diners.StyleOf(dish) != w.rivalOldStyle) return stars;
             why += ", the " + StyleName(w.rivalOldStyle) + " the town comes here for since " + (w.rivalName.NullOrEmpty() ? "the rival" : w.rivalName) + " gave it up";
             return stars + OldStyleStars;
+        }
+
+        // SPYING ON THE RIVAL (cloud bar round, 13 Dec; BarWorld.spyUntil, spyBy, spyDish; the bar's gizmo). While a feud runs,
+        // a regular can be asked to eat at the rival's and say how it is doing, for SpySilver (lying unforbidden on the bar's
+        // map). For SpyDays the ledger gives the rival's standing to a decimal and names the dish it is pushing (one of its own
+        // style, chosen when the regular eats there), and a five-star plate of that very dish at the colony's bars takes one
+        // more point off it. Once the report is stale another can be asked for.
+        public const int SpySilver = 60, SpyDays = 5;
+        public static bool SpyFresh { get { BarWorld w = BarWorld.Get; return w != null && w.spyUntil > 0 && Find.TickManager.TicksGame < w.spyUntil; } }
+        public static Pawn SpyFor()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null || w.rivalName.NullOrEmpty() || w.feudOver || SpyFresh) return null;
+            List<Pawn> can = new List<Pawn>();
+            for (int i = 0; i < w.regulars.Count; i++) if (w.regulars[i] != null && !w.regulars[i].Dead) can.Add(w.regulars[i]);
+            return can.Count == 0 ? null : can[(Find.TickManager.TicksGame / 2500) % can.Count];
+        }
+        public static void Spy(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            Pawn r = SpyFor();
+            if (w == null || r == null || bar == null || !bar.Spawned) return;
+            if (!Spend(bar.Map, SpySilver))
+            {
+                Messages.Message("There is not " + SpySilver + " silver lying unforbidden on this map for " + r.LabelShort + "'s plate at " + Name() + ".", new LookTargets(bar), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            int style = Style();
+            List<ThingDef> theirs = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                if (d != null && d.defName != null && d.defName.StartsWith("OS_Dish_") && d.IsIngestible && Diners.StyleOf(d) == style) theirs.Add(d);
+            ThingDef pushed = theirs.Count == 0 ? null : theirs.RandomElement();
+            w.spyUntil = Find.TickManager.TicksGame + SpyDays * Day;
+            w.spyBy = r.LabelShort;
+            w.spyDish = pushed == null ? null : pushed.defName;
+            Find.LetterStack.ReceiveLetter("Word from " + Name(),
+                r.LabelShort + " ate at " + Name() + " on the colony's silver and has sent word of it. The place stands at " + w.rivalStanding.ToString("0.0") + " with the town" + (pushed == null ? "." : ", and is pushing its " + pushed.label + " hard: it is on the board by the door and the staff push it on everyone.")
+                + "\n\nFor " + SpyDays + " days the ledger keeps the rival's standing to a decimal" + (pushed == null ? "." : ", and a five-star plate of " + pushed.label + " at the colony's bars takes a point more off them than usual."),
+                LetterDefOf.NeutralEvent, new LookTargets(bar));
         }
 
         // THE RIVAL'S NAME. The rival bar has a name and a standing (it starts at 60), both on the ledger. Each of its
@@ -3013,7 +3058,7 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w == null || w.rivalName.NullOrEmpty()) return null;
             if (w.feudOver) return "The rival: " + w.rivalName + ". The feud is over, and they send their regards. Rivals seen off: " + Math.Max(1, w.rivalsBeaten) + ". Another will take notice in time.";
-            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString("0") + ", known for its " + StyleName(Style()) + " (a five-star plate of that here takes two off their standing). Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalOldStyle >= 0 && Find.TickManager.TicksGame <= w.rivalOldUntil ? " They gave up their " + StyleName(w.rivalOldStyle) + ", and the town comes here for it now (" + ((w.rivalOldUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days more)." : "") + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
+            return "The rival: " + w.rivalName + ", standing " + w.rivalStanding.ToString(SpyFresh ? "0.0" : "0") + (SpyFresh ? " (" + w.spyBy + " ate there" + (w.spyDish.NullOrEmpty() || DefDatabase<ThingDef>.GetNamedSilentFail(w.spyDish) == null ? "" : "; they are pushing their " + DefDatabase<ThingDef>.GetNamedSilentFail(w.spyDish).label) + ")" : "") + ", known for its " + StyleName(Style()) + " (a five-star plate of that here takes two off their standing). Their diners shown the door: " + w.feudWon + ". Their reviews that landed: " + w.feudLost + "." + (w.rivalOldStyle >= 0 && Find.TickManager.TicksGame <= w.rivalOldUntil ? " They gave up their " + StyleName(w.rivalOldStyle) + ", and the town comes here for it now (" + ((w.rivalOldUntil - Find.TickManager.TicksGame) / (float)Day).ToString("0.#") + " days more)." : "") + (w.rivalsBeaten > 0 ? " Rivals seen off before: " + w.rivalsBeaten + ". A host needs Social " + SpotNeed + " to tell their people." : "");
         }
 
         // won: the colony's bar saw the diner off; otherwise the bad review landed.

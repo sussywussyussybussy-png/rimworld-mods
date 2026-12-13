@@ -15902,6 +15902,18 @@ if (BarProgress.FishOfDay != null)
                     action = delegate { Rival.PoachBack(this); }
                 };
             }
+            if (Spawned && Rival.SpyFor() != null)
+            {
+                // SPYING ON THE RIVAL (BarProgress.cs)
+                Pawn spyR = Rival.SpyFor();
+                yield return new Command_Action
+                {
+                    defaultLabel = "Ask a regular to eat at " + Rival.Name(),
+                    defaultDesc = "Ask " + spyR.LabelShort + ", a regular, to eat at " + Rival.Name() + " on the colony's silver (" + Rival.SpySilver + ", lying unforbidden on this map) and send word. For " + Rival.SpyDays + " days the ledger keeps the rival's standing to a decimal and names the dish it is pushing; a five-star plate of that dish here takes a point more off them.",
+                    icon = familyIcon,
+                    action = delegate { Rival.Spy(this); }
+                };
+            }
             if (CardReady)
             {
                 BarWorld cardWorld = BarWorld.Get;

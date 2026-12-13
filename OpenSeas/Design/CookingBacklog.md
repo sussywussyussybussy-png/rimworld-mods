@@ -5885,6 +5885,14 @@ seen off 4 to 1 by the sushi bar." The feud letter mentions it. Art: BarArt_Riva
 256x128: dark lacquer, gold brushed name, a carp roundel, a red paper lantern). ErrorOnce 81241010.
 Files: Source/RivalSign.cs (new), Source/BarProgress.cs (feud end), Defs Cooking.xml
 
+### Cloud bar round (13 Dec), spying on the rival
+While a feud runs and no report is fresh, the bar has a gizmo "Ask a regular to eat at The Jade Carp" (one of the
+regulars, by turns): 60 silver lying unforbidden on the map. A letter brings word: the rival's standing to a
+decimal and the dish it is pushing (a random OS_Dish_ of its own style). For five days the ledger's rival line
+keeps the standing to a decimal and names the regular and the dish, and a five-star plate of that very dish at the
+colony's bars takes one point more off the rival (three in all). Saved (BarWorld.spyUntil, spyBy, spyDish).
+Files: Source/BarProgress.cs (Rival: Spy, SpyFor, SpyFresh; StyleBeaten, LedgerLine), Source/SushiBar.cs (gizmo)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5904,7 +5912,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     host's mood for three days, and the bottle joins the house's own cups.
 7. ~~**The rival changes its menu.**~~ Done 13 Dec (cloud). A rival whose standing has fallen ten points by its own style gives it up
     and takes another: a letter says so, and the colony's bar is talked of for the old one for a quadrum.
-8. **Spying on the rival.** A regular can be asked (a gizmo, a little silver) to eat at the rival's and report:
+8. ~~**Spying on the rival.**~~ Done 13 Dec (cloud). A regular can be asked (a gizmo, a little silver) to eat at the rival's and report:
     for five days the ledger shows the rival's standing to a decimal and which dish it is pushing.
 9. ~~**The rival's sign.**~~ Done 13 Dec (cloud). A rival seen off sends its old signboard with the purse: a decoration to hang by the
     bar, worth beauty, with its name and the score in its description.
