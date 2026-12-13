@@ -92,4 +92,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 429: the open strata between the scarps were bare (PitPlacesH.cs, the end of FossilLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SmallAmmonites</defName>
+    <label>small ammonites</label>
+    <description>Little ammonites weathering out of the bedding plane, a few fingers across each: coiled flat and ribbed all the way round, some amber where the iron got into them and some plain grey, and one here and there broken through so that the chambers inside show, their walls frilled like a cut cabbage. Hundreds of millions of years old, and the stone gives them up a few at a time. Taken apart: nothing worth the carrying, though somebody always pockets one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SmallAmmonites</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrinoidBeads</defName>
+    <label>crinoid stems</label>
+    <description>The stems of sea lilies weathering out of the stone, lengths of little round discs fitted one on another like a string of beads, broken where the bedding broke them; loose about them the single discs, each a little five-pointed star with a hole through the middle, that the old people threaded on strings and called saints' beads. Now and then the crown is there too at a stem's end, its arms folded up together like a shut hand. Taken apart: nothing. The beads are nobody's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrinoidBeads</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

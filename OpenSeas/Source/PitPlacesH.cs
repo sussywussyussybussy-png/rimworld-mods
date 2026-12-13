@@ -1174,6 +1174,36 @@ namespace OpenSeas
                 Put(p, bolts, c.x, c.z);
                 fans.Add(cv);
             }
+            // (round 429) the open strata between the scarps were still bare: little ammonites weathering out of one band,
+            // crinoid stems out of the other; never on the great skeleton or the coiled shells, nor by the hole, nor beside
+            // anything standing
+            ThingDef ammD = F("SmallAmmonites"), crinD = F("CrinoidBeads");
+            for (int sx = 7; ammD != null && crinD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 cv = p.V(c);
+                    float tb = Mathf.Clamp01(G_Dot(cv - tail, bone) / G_Dot(bone, bone));
+                    if ((tail + bone * tb - cv).magnitude < 14f) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in shells) if ((o - cv).magnitude < 14f) ok = false;
+                    if (!ok) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.42f)) continue; what = ammD; }
+                    else if (tf == p.lo) { if (!Chance(0.42f)) continue; what = crinD; }
+                    else continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the fallen stars
