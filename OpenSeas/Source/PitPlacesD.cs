@@ -271,6 +271,56 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 449) the cobbled yard was still a sixth bare: round the bottle kiln the waster heaps, pots that came out
+            // wrong and were thrown down outside it; by the slip house and the clay store, slip slopped from the buckets
+            // carried across and dried crazed, a barrow's track through it; and all over the yard, sherds broken underfoot.
+            // After the rim, so the rim is as it was. Only in the yard, never in the houses or the kiln, near the middle,
+            // or crowding what is down
+            ThingDef wastersD = F("Wasters"), sherdsD = F("PotSherds"), slipD = F("SlipSplashes");
+            CellRect yard = works.ContractedBy(1);
+            CellRect[] houses = { thr, dry, slip, store, ware, sag, gate };
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    if (!works.Contains(c))
+                    {
+                        // out in the lanes and fields, where the yard's sweepings were carted and spread: a sherd here and there
+                        if (c.GetTerrain(p.map) != p.main || !Chance(0.14f)) continue;
+                        bool clear = true;
+                        for (int dx = -1; dx <= 1 && clear; dx++)
+                            for (int dz = -1; dz <= 1 && clear; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) clear = false;
+                            }
+                        if (clear && G_Room(p, sherdsD, c, 0) && G_Joined(p, c, 60)) Put(p, sherdsD, c.x, c.z);
+                        continue;
+                    }
+                    if (!yard.Contains(c) || c.GetTerrain(p.map) != p.hi) continue;
+                    float dk = (p.V(c) - k).magnitude;
+                    if (dk < 18.5f) continue;                                                     // the hovel and its saggars
+                    bool inside = false;
+                    for (int h = 0; h < houses.Length && !inside; h++) if (houses[h].ExpandedBy(1).Contains(c)) inside = true;
+                    if (inside) continue;
+                    bool bySlip = slip.ExpandedBy(14).Contains(c) || store.ExpandedBy(14).Contains(c);
+                    ThingDef what = null;
+                    if (dk < 30f && Chance(0.5f)) what = wastersD;
+                    else if (bySlip && Chance(0.45f)) what = slipD;
+                    else if (Chance(0.24f)) what = sherdsD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED ROPEWALK. "The long low shed running away into the dark a quarter of a mile, the big spinning wheel

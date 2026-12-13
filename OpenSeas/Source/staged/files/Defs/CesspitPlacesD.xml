@@ -382,4 +382,43 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wasters</defName>
+    <label>waster heap</label>
+    <description>A heap of wasters outside the drowned pottery's bottle kiln: the pots that came out of the firing wrong and were thrown down here, slumped, cracked, bloated with blisters in the glaze, two fused together where they touched, and the little three-armed clay stilts they stood on, broken. Every pottery has one. The potters used to say you could tell a good kiln-master by how small it was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wasters</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PotSherds</defName>
+    <label>pot sherds</label>
+    <description>Sherds of pots broken underfoot in the drowned pottery's yard, curved pieces of rim and wall, unfired and biscuit, the pale clay showing at every break. On a round base that has survived whole there is a name scratched into the foot, the name of whoever the pot was made for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PotSherds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SlipSplashes</defName>
+    <label>slip splashes</label>
+    <description>Splashes of slip on the drowned pottery's cobbles, slopped from the buckets carried across the yard from the slip house, dried pale grey and crazed all over like old glaze, with the track of a barrow wheel run through the middle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SlipSplashes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
