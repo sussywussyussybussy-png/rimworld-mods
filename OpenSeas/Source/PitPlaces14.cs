@@ -131,6 +131,32 @@ namespace OpenSeas
                 Put(p, keepsakes, c.x, c.z);
                 lost.Add(p.V(c));
             }
+            // (round 270) and sometimes the well's works came down after the coins: the windlass, drum and crank and the
+            // rope still wound on it, rolled out past the well's rings onto the plain where it came to rest
+            ThingDef windlass = F("FallenWindlass");
+            List<Vector3> fallen = new List<Vector3>();
+            int nwind = Mathf.RoundToInt(p.Reach * 0.25f);
+            List<Vector3> order = new List<Vector3>(wells);
+            order.Shuffle();
+            foreach (Vector3 w in order)
+            {
+                if (windlass == null || fallen.Count >= nwind) break;
+                if (!Chance(0.6f)) continue;
+                for (int t = 0; t < 10; t++)
+                {
+                    Vector3 v = w + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(7f, 14f);
+                    IntVec3 c = v.ToIntVec3();
+                    if (!p.In(c) || c.GetTerrain(p.map) == silt) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in fallen) if ((o - v).magnitude < 10f) ok = false;
+                    foreach (Vector3 o in lost) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in wells) if ((o - w).magnitude > 0.5f && (o - v).magnitude < 6f) ok = false;
+                    if (!ok || !G_Room(p, windlass, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, windlass, c.x, c.z);
+                    fallen.Add(v);
+                    break;
+                }
+            }
         }
 
         // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,

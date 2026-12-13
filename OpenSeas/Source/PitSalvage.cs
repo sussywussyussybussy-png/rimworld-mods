@@ -598,6 +598,7 @@ namespace OpenSeas
             { "WellStones",    new[] { Y("BlocksGranite", 4, 10) } },
             { "WellDoll",      new[] { Y("Cloth", 1, 3) } },
             { "DroppedKeepsakes", new[] { Y("Silver", 3, 8), Y("Steel", 1, 2), Y("Gold", 0, 1) } },   // round 240: the wishing floor
+            { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },
             // the drowned garden and the glass garden

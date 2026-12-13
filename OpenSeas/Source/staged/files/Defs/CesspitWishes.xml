@@ -88,4 +88,18 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 270: a well's windlass come down after the coins (PitPlaces14.cs, WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenWindlass</defName>
+    <label>fallen windlass</label>
+    <description>The windlass of a well somewhere above, come down after all the coins when the well was let go or the frame rotted through: the log drum lying on its side with the rope still wound round it, the iron crank sticking up out of the coins, sometimes one of the uprights still pinned to it, sometimes the drum split along its grain and the crank broken off and lying apart. Weed has started on it. Whoever wound it up and down every morning is a long time gone. Taken apart: the timber, the rope, and the iron of the crank.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenWindlass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <pathCost>35</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
