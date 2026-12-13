@@ -81,4 +81,24 @@
     <fillPercent>0.03</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 375: the ShedSuckerRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedSuckerRingsLit</defName>
+    <label>shed sucker rings, scavengers on them</label>
+    <description>Shed sucker rings at night with the scavengers at them: a cloud of tiny glowing things no bigger than grains of rice, come up out of the silt to pick the rings clean, so each one lies in a drift of blue-green sparks that scatter when a foot comes near and settle again. By morning the horn is white. Taken apart: a ring sound enough to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedSuckerRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.03</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

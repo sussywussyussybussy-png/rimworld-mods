@@ -456,6 +456,7 @@ namespace OpenSeas
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
             { "InkPotsLit",     new[] { Y("OS_SquidInk", 3, 6) } },                             // round 207: its night twin
             { "ShedSuckerRings", new[] { Y("OS_PitSuckerRing", 0, 1) } },                       // round 374: the kraken's shed sucker rings
+            { "ShedSuckerRingsLit", new[] { Y("OS_PitSuckerRing", 0, 1) } },                     // round 375: its night twin
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "DiveStone",      new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },   // round 269: the pearl divers' stones
@@ -529,6 +530,7 @@ namespace OpenSeas
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
             { "PolypBed",       new[] { Y("InsectJelly", 0, 1) } },                              // round 372: the bloom's polyp beds
+            { "PolypBedLit", new[] { Y("InsectJelly", 0, 1) } },                                  // round 375: its night twin
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
             { "Travertine",     new[] { Y("BlocksLimestone", 2, 3) } },                          // round 332: the sulphur springs' travertine
             { "BadAirBoard",    new[] { Y("WoodLog", 1, 3) } },                                  // round 353: the sulphur flats' bad air boards
@@ -574,6 +576,7 @@ namespace OpenSeas
             { "TearSaltLit", new[] { Y("OS_SeaSalt", 2, 4) } },                                   // round 327: its night twin
             { "CottongrassLit", new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                     // round 323: its night twin
             { "WatchersChart",  new[] { Y("BlocksSlate", 0, 1) } },                              // round 373: the watchers' charts in the silt
+            { "WatchersChartLit", new[] { Y("BlocksSlate", 0, 1) } },                             // round 375: its night twin
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin

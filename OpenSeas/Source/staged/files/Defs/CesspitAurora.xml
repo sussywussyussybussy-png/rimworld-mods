@@ -238,4 +238,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 375: the WatchersChart's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersChartLit</defName>
+    <label>watchers' chart, filled with light</label>
+    <description>A watchers' chart at night, filled in with light: on a night the curtains do not come, the watchers carry handfuls of the glowing silt from under the old hems and press it into the grooves of a chart, so that the lights of some other night shine up green out of the dark floor in their place. Taken apart: the slate pebbles off the lines.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersChartLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,245,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

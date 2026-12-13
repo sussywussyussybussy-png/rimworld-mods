@@ -105,4 +105,24 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 375: the PolypBed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PolypBedLit</defName>
+    <label>polyp bed, glowing</label>
+    <description>A polyp bed at night, glowing: the little cups light up pink one after another when the current touches them, and the stacks of saucers glow brightest, and every baby jelly that peels off the top swims away lit, so the shell sits in a soft pink haze of its own making with sparks going up out of it. The bloom overhead began like this. Taken apart: a scraping of the polyps off the shell, which is jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PolypBedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,150,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
