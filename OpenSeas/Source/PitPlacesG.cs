@@ -2896,6 +2896,33 @@ namespace OpenSeas
                     nd--;
                 }
             }
+            // (round 380) out on the open yellow, where a vent's breath has been seeping up through a crack for years:
+            // the sulphur grown out of the crack as crystals, a pale crusted patch with lemon-yellow points along it;
+            // clear of the springs' basins, the bad-air hollows, the travertine, the moss, the mud pots and the pipes
+            ThingDef druse = F("SulphurDruses");
+            for (int z = 8; druse != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || !Chance(0.6f)) continue;
+                    bool ok = true;
+                    for (int b = 0; b < bathAt.Count && ok; b++) if ((bathAt[b] - v).magnitude < bathR[b] + 3f) ok = false;
+                    foreach (Vector3 q in hollows) if ((q - v).magnitude < 9f) ok = false;
+                    foreach (Vector3 q in stairs) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in mats) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in pots) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in capAt) if ((q - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, druse, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, druse, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the pressing dark
