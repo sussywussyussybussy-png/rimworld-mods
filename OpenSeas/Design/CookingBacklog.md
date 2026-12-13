@@ -6081,6 +6081,10 @@ Backlog 37. While a festival night is on, the bar asks every paper lantern withi
 
 Backlog 47. Each day the top cook is collected by their tea before opening (both ways: sent for a cup, or host and cook in one), the bar counts the run (CupStreak; cupStreakName, cupStreak, cupStreakDay, saved). At five days running the cook asks for a cup of their own (cookCup, with a message); a different cook who makes their own run of five takes it over. At every opening after that (CooksCup, from CookTea, once a day at the opening hour) the cook, if on the map, is glad of it when there is tea in the ring (OS_CooksCup, +3 for a day), and the first opening there is none they mind (OS_CooksCupMissed, -2 for a day, with a message), once until the tea is back. ErrorOnce 81241048. Not tested in game.
 
+### Cloud bar round (13 Dec), chalked on the sign
+
+Backlog 75. Every fourth bar tick the bar looks whether a specimen of the day is in store and not yet served with a signboard by it (specimenChalked). While it is, the signboard's chalked price has a star in front of it ("* 24 silver"), and the fish of the day's line in the inspect pane says so. Wealthy guests and magnates are drawn to it: at each tidy of the queue, the first of them who is waiting, not at its head, and has not been moved for it before is brought to the front ("Saw the star on the sign"), so the first to have the specimen is likeliest one of them. ErrorOnce 81241049 and 81241050. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6170,7 +6174,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 72. **Teaching the eye.** A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too.
 73. **Admiring the trophy.** Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map.
 74. **The fisher's wall.** Three trophy boards mounted by one bar, each a different look, make a set: the ledger names it and visiting parties come a little more often.
-75. **Chalked on the sign.** While a specimen of the day is in store the signboard chalks a star beside the price, and wealthy guests are drawn to that bar first.
+75. **Chalked on the sign.** While a specimen of the day is in store the signboard chalks a star beside the price, and wealthy guests are drawn to that bar first. ~~**X**~~ Done 13 Dec (cloud).
 76. **Shown at the counter.** The host carries the specimen of the day to the counter before cutting it: a short job, and every seated diner who sees it thinks a quarter star better of their own plate.
 77. **The apology walked.** The host sent to apologise really leaves: they walk to the map's edge, are gone the half day, and walk back in, tired but glad of it.
 78. **A gift with the apology.** If a fine dish or a bottle of sake is in reach when the host goes to apologise they take it along: the complaining faction's goodwill rises a little as well.

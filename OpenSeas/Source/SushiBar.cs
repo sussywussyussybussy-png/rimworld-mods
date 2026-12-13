@@ -3771,6 +3771,9 @@ namespace OpenSeas
         Pawn apologyHost;                           // AN APOLOGY IN PERSON: the host who has gone to town, and until when
         int apologyUntil;
         int specimenDay = -1;                       // SPECIMEN OF THE DAY: the day one was last served
+        // CHALKED ON THE SIGN (backlog 75): a specimen of the day is in store and a signboard stands by: a star by the price
+        public bool specimenChalked;
+        HashSet<int> starDrawn = new HashSet<int>();
         Pawn goldFriend;                            // A FRIEND'S FIRST ORDER: the friend brought, and what they will have
         ThingDef goldFriendDish;
         public bool carryTabs;                      // TABS THAT CARRY: settle only what is past half the limit
@@ -9914,6 +9917,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rattled host: " + e, 81223621); }
             try { KindWord(); }      // A WORD FROM A REGULAR (round 1671)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a word from a regular: " + e, 81238130); }
+            try { if ((now / 250) % 4 == 0) specimenChalked = open && specimenDay != GenDate.DaysPassed && BarProgress.SignNear(this) && SpecimenOfDay() != null; }      // CHALKED ON THE SIGN
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the star chalked on the sign: " + e, 81241049); }
             try { RefreshDayInStock(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the sign of the day: " + e, 81223457); }
             Requests(now);
@@ -10406,6 +10411,26 @@ namespace OpenSeas
             return true;
         }
 
+        // CHALKED ON THE SIGN (backlog 75, cloud bar round, 13 Dec). While a specimen of the day is in store and not yet
+        // served, a signboard by the bar chalks a star beside the price (BarMap.MapComponentOnGUI). Wealthy guests and
+        // magnates are drawn by it: one of them waiting in the queue, not at its head, is brought to the front, once each
+        // diner, at most one at each tidy of the queue.
+        void StarDraws()
+        {
+            if (starDrawn == null) starDrawn = new HashSet<int>();
+            for (int i = 1; i < queue.Count && i < queued.Count; i++)
+            {
+                Pawn p = queue[i];
+                if (p == null || starDrawn.Contains(p.thingIDNumber) || Diners.Purse(p) < Diners.Wealthy) continue;
+                starDrawn.Add(p.thingIDNumber);
+                int since = queued[i];
+                queue.RemoveAt(i); queued.RemoveAt(i);
+                queue.Insert(0, p); queued.Insert(0, since);
+                if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "Saw the star on the sign", new Color(1f, 0.85f, 0.4f), 3.5f);
+                return;
+            }
+        }
+
         // Did this diner watch a regular being met at the door? Then they want to be one.
         public bool SawGreeting(Pawn p)
         {
@@ -10417,6 +10442,8 @@ namespace OpenSeas
         void QueueTidy(int now)
         {
             while (queued.Count < queue.Count) queued.Add(now);
+            try { if (specimenChalked && specimenDay != GenDate.DaysPassed) StarDraws(); }      // CHALKED ON THE SIGN
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the star on the sign drawing the wealthy: " + e, 81241050); }
             Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
             Thing bench2 = queue.Count > 3 && bench != null ? BarProgress.SecondBenchNear(this) : null;      // A LONGER BENCH (round 1654): the fourth and after wait at the other
             Thing menuStand = queue.Count > 0 ? BarProgress.MenuStand(this) : null;        // READING THE MENU
@@ -16019,7 +16046,7 @@ if (BarProgress.FishOfDay != null)
                 {
                     Thing shown = SpecimenOfDay();
                     CompFishGrade shownGrade = shown == null ? null : shown.TryGetComp<CompFishGrade>();
-                    if (shownGrade != null) specimenNote = " (specimen of the day in store: " + FishGrade.Words(shownGrade.grade, shownGrade.look) + "; the first to have it pays double)";
+                    if (shownGrade != null) specimenNote = " (specimen of the day in store: " + FishGrade.Words(shownGrade.grade, shownGrade.look) + "; the first to have it pays double" + (specimenChalked ? "; a star is chalked by the price on the sign, and the wealthy in the queue are drawn to the front" : "") + ")";
                 }
                 sb.AppendLine("Fish of the day: " + BarProgress.FishOfDay.label + specimenNote);
             }
@@ -18975,7 +19002,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     under.z -= 0.45f;
                     Vector2 at = Find.Camera.WorldToScreenPoint(under) / Prefs.UIScale;
                     at.y = UI.screenHeight - at.y;
-                    string chalked = near.ChalkPrice + " silver";
+                    string chalked = (near.specimenChalked ? "* " : "") + near.ChalkPrice + " silver";      // CHALKED ON THE SIGN
                     bool rubbed = near.RubbedOut;      // RUBBED OUT
                     GenMapUI.DrawThingLabel(at, chalked, rubbed ? new Color(0.65f, 0.65f, 0.62f) : near.HappyCheap ? new Color(1f, 0.9f, 0.3f) : new Color(0.92f, 0.92f, 0.88f));
                     if (rubbed)
