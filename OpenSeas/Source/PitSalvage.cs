@@ -46,10 +46,14 @@ namespace OpenSeas
             try
             {
                 IntVec3 at = parent.Position;
+                float led = 1f;
+                try { led = PitLayerSixLife.LedBonus(parent); }      // a wreck a wreckfish led a diver to (PitLayerSixLife.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the wreckfish's wreck: " + e, 81241113); }
                 foreach (PitYield y in Props.yields)
                 {
                     ThingDef d = PitLoot.Resolve(y.what);
                     int n = Rand.RangeInclusive(y.min, y.max);
+                    if (led > 1f && n > 0) n = Mathf.CeilToInt(n * led);
                     if (d == null || n <= 0) continue;
                     while (n > 0)
                     {

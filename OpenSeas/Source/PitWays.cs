@@ -435,6 +435,10 @@ namespace OpenSeas
             { "Fish_Pit_Atolla", Dazzle },                   // its alarm goes off in the face of whatever hurt it
             { "Fish_Pit_Coffinfish", Shy },                  // it walks off along the shore
             { "Fish_Pit_Pyrosome", Shed },                   // a piece breaks off, and is a colony of its own
+            { "Fish_Pit_BlackDrum", Alarm },                 // layer six's new life: it drums, and the others are gone
+            { "Fish_Pit_Wreckfish", Grip },                  // the great jaw shuts and holds
+            { "Fish_Pit_Cockeye", Ink | Dazzle },            // every light at once, then the ink
+            { "Fish_Pit_PeaCrab", ShellUp },                 // back into its clam
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins

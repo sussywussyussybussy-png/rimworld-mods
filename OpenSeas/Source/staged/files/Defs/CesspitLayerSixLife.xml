@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer six's new life (PitLayerSixLife.cs, 13 Dec): one creature more for each of the sixth layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlackDrum</defName>
+    <label>black drum</label>
+    <description>A deep-bodied fish as long as a man's leg and as heavy as a sack of meal, bronze going grey, with four broad black bars down its sides, a spiny fin and a soft one along its high back, and under its chin a beard of little barbels it feels the sand with. It drums: a muscle beats on its swim bladder, a deep slow thrum like a heart against a door, and in the bone choir the hum takes the drumming up and carries it. Hunters near it lose the will to bite. Its teeth are flat, for crushing shells.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlackDrum</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Wreckfish</defName>
+    <label>wreckfish</label>
+    <description>A heavy grey-brown grouper of the ship graveyard, mottled like old paint on old iron, with a great underslung jaw, a rough bony ridge over each eye and a line of barnacles down its back. The young ones drift for months under floating wreckage, and the grown ones never leave the wrecks. It knows every one of them by heart, and where the good parts are, and when a diver comes near it will turn and swim off slowly to one, and hang over it, looking back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wreckfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>15.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cockeye</defName>
+    <label>cock-eyed squid</label>
+    <description>A strawberry squid: a mantle as red as the fruit and studded all over with little lights like seeds, eight arms, and two eyes that do not match. The left one is huge and yellow and bulges up out of its head, watching the faint light from above for the shapes of things coming; the right one is small and dark and looks down for the glow of what is below. It sees a hunter coming long before the hunter sees anything, and if the hunter is going for something else it lights every light on its body at once in its face.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cockeye</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PeaCrab</defName>
+    <label>pea crab</label>
+    <description>A crab no bigger than a thumbnail, round and soft and pale pink, half see-through like a pea in its pod, that lives inside one of the giant clams of the pearl beds and eats the clam's dinner off its gills. At night it comes out, carrying in both claws a seed pearl it has stolen from its host, and it does not seem to know what to do with it. Now and then it gives it to a diver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PeaCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a black drum drummed near a diver (PitLayerSixLife.Thrum) -->
+  <ThoughtDef>
+    <defName>OS_PitDrumSong</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the black drum</label>
+        <description>A fish down in the bone choir drummed, slow and deep, and the whole floor hummed along with it. I felt it in my chest for an hour after.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a pea crab gave a diver its pearl (PitLayerSixLife.Gift) -->
+  <ThoughtDef>
+    <defName>OS_PitPeaCrabGift</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given a pearl by a pea crab</label>
+        <description>A crab no bigger than my thumbnail came out of a clam with a pearl in its claws and put it down at my feet, and ran away. I don't think anything has ever given me anything so politely.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -46,6 +46,7 @@ namespace OpenSeas
             "Fish_Pit_DumboOctopus", "Fish_Pit_BlanketOctopus", "Fish_Pit_Placodus", "Fish_Pit_Narwhal",
             "Fish_Pit_SarcasticFringehead", "Fish_Pit_MarineIguana", "Fish_Pit_Hagfish", "Fish_Pit_TorpedoRay",
             "Fish_Pit_Daggertooth", "Fish_Pit_Atolla", "Fish_Pit_Coffinfish", "Fish_Pit_Pyrosome",
+            "Fish_Pit_BlackDrum", "Fish_Pit_Wreckfish", "Fish_Pit_Cockeye", "Fish_Pit_PeaCrab",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -383,6 +384,10 @@ namespace OpenSeas
                 case "Fish_Pit_Atolla": return i == 0 ? "stinging tentacles" : "long tentacle";
                 case "Fish_Pit_Coffinfish": return i == 0 ? "upturned mouth" : "walking fins";
                 case "Fish_Pit_Pyrosome": return i == 0 ? "jelly" : "glowing zooids";
+                case "Fish_Pit_BlackDrum": return i == 0 ? "crushing teeth" : "barbels";
+                case "Fish_Pit_Wreckfish": return i == 0 ? "great jaw" : "bony head";
+                case "Fish_Pit_Cockeye": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_PeaCrab": return i == 0 ? "claws" : "soft shell";
                 case "Fish_Pit_HornShark": return i == 0 ? "flat teeth" : "horns";
                 case "Fish_Pit_Orthocone": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_Liopleurodon": return i == 0 ? "jaws" : "paddles";
