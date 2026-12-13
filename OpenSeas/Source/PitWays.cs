@@ -463,6 +463,10 @@ namespace OpenSeas
             { "Fish_Pit_VigilPinecone", ShellUp },           // it tucks into its armour and its lights go out
             { "Fish_Pit_SemaphoreCuttle", Shy | Ink },       // a cuttle: the signal drops, a cloud of ink, and gone
             { "Fish_Pit_LengthsMackerel", Alarm },           // the shoal turns all at once, a flash of silver, and the rest know
+            { "Fish_Pit_BellSpider", Shy },                  // the stratum's new life, VI: back into its bubble, and the bubble up into the bell
+            { "Fish_Pit_OrchardArcher", Alarm },             // a shoal: one spits a warning and they all scatter
+            { "Fish_Pit_WardLeech", Shy },                   // it lets go and curls up small under a bed
+            { "Fish_Pit_HoneyguideGoby", Shy | Alarm },      // it chatters the alarm and darts into a broken hive
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

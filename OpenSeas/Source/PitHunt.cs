@@ -206,6 +206,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, IV: " + e, 81241149); }
             try { PitStratumLifeV.Tick(map); }      // the spice dragonet, the vigil pinecone, the semaphore cuttle, the lengths mackerel (PitStratumLifeV.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, V: " + e, 81241161); }
+            try { PitStratumLifeVI.Tick(map); }     // the bell spider, the orchard archerfish, the ward leech, the honeyguide goby (PitStratumLifeVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, VI: " + e, 81241168); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

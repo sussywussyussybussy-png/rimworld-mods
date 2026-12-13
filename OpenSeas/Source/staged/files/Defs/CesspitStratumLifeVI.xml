@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, VI (PitStratumLifeVI.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BellSpider</defName>
+    <label>bell spider</label>
+    <description>A diving bell spider, the one spider that lives its whole life under water: brown, long-legged, its belly furred with fine hairs that hold a skin of air, so it looks dipped in silver. Inside a fallen bell on the field it has strung a web round a bubble of air as big as a head and keeps it full, carrying the air down to it a bead at a time. A diver who puts their face in the bubble gets a breath of real air, and the spider doesn't seem to mind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellSpider</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OrchardArcher</defName>
+    <label>orchard archerfish</label>
+    <description>An archerfish, silver-white and flat, with a row of black blotches along its back and its fins set far back and yellow. It hangs under the egg orchard's branches looking up with its big eyes, and when it sees a ripe egg it spits a jet of water up at it from its pointed snout and knocks it down. It never misses. Stand under it and sometimes the egg lands at your feet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrchardArcher</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WardLeech</defName>
+    <label>ward leech</label>
+    <description>A medicinal leech, olive green, ridged across like a concertina, with two rust-red stripes down its back dotted with black, and a sucker at each end. They got out of the dispensary's leech jar the night the water came and live in the wards now, and at night they come to anyone who is bruised, as they were kept to do, and draw the bruise. It hardly hurts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WardLeech</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HoneyguideGoby</defName>
+    <label>honeyguide goby</label>
+    <description>A round-headed, big-eyed goby the colour of amber, patterned all over in little gold hexagons edged dark, like comb. It can find the drowned apiary's combs but can't open a hive, so it finds somebody who can: it chatters round a diver, darts off, comes back, darts off, until they follow, and leads them to the honey, and waits for its share of the wax.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoneyguideGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

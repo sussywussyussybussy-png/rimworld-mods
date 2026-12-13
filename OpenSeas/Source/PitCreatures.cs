@@ -54,6 +54,7 @@ namespace OpenSeas
             "Fish_Pit_RinkSkate", "Fish_Pit_ProvingPuffer", "Fish_Pit_EscapementCrab", "Fish_Pit_ValveClam",
             "Fish_Pit_ShantyMidshipman", "Fish_Pit_RoseShrimp", "Fish_Pit_WheelOctopus", "Fish_Pit_ShagreenDogfish",
             "Fish_Pit_SpiceDragonet", "Fish_Pit_VigilPinecone", "Fish_Pit_SemaphoreCuttle", "Fish_Pit_LengthsMackerel",
+            "Fish_Pit_BellSpider", "Fish_Pit_OrchardArcher", "Fish_Pit_WardLeech", "Fish_Pit_HoneyguideGoby",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -419,6 +420,10 @@ namespace OpenSeas
                 case "Fish_Pit_VigilPinecone": return i == 0 ? "lit jaw" : "armour plates";
                 case "Fish_Pit_SemaphoreCuttle": return i == 0 ? "beak" : "signal arms";
                 case "Fish_Pit_LengthsMackerel": return i == 0 ? "jaws" : "forked tail";
+                case "Fish_Pit_BellSpider": return i == 0 ? "fangs" : "silvered legs";
+                case "Fish_Pit_OrchardArcher": return i == 0 ? "jaws" : "water jet";
+                case "Fish_Pit_WardLeech": return i == 0 ? "toothed sucker" : "tail sucker";
+                case "Fish_Pit_HoneyguideGoby": return i == 0 ? "little mouth" : "comb-patterned flank";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";
