@@ -968,6 +968,39 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, quick, c, 0) || !G_Room(p, quick, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
                     Put(p, quick, c.x, c.z); Put(p, quick, m.x, m.z);
                 }
+            // (round 432) the glass sand round the oval and the oval past the ripples were still bare: sea glass on the sand,
+            // and hand prints pressed up against the mirror from the other side of it; in pairs across the seam like
+            // everything else, clear of the blisters and the silverweed, nor by the hole, nor beside anything standing
+            ThingDef glassD = F("SeaGlass"), handD = F("PalmPrints");
+            for (int sz = 7; glassD != null && handD != null && sz < p.H - 7; sz += 6)
+                for (int sx = 7; sx < cx - 4; sx += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (c.x >= cx - 3) continue;
+                    IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                    if (!c.InBounds(p.map) || !m.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || m.DistanceToEdge(p.map) < 7) continue;
+                    if (p.Middle(c) || p.Middle(m) || p.Solid(c) || p.Solid(m) || c.GetEdifice(p.map) != null || m.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (m.GetTerrain(p.map) != tf) continue;
+                    Vector3 v = p.V(c);
+                    ThingDef what;
+                    if (tf == p.lo && (v - p.MidV).magnitude > 40f) { if (!Chance(0.45f)) continue; what = glassD; }         // the sand round the oval, not the ripples
+                    else if (tf == p.main && (v - p.MidV).magnitude > 40f) { if (!Chance(0.3f)) continue; what = handD; }
+                    else continue;
+                    bool ok = true;
+                    foreach (Vector3 q in blisters) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in weeds) if ((q - v).magnitude < 3f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz), wm = new IntVec3(m.x - dx, 0, m.z + dz);
+                            if (!wq.InBounds(p.map) || wq.GetEdifice(p.map) != null) ok = false;
+                            if (!wm.InBounds(p.map) || wm.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Room(p, what, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                    Put(p, what, c.x, c.z); Put(p, what, m.x, m.z);
+                }
         }
 
         // ---------------------------------------------------------------- the prism caves

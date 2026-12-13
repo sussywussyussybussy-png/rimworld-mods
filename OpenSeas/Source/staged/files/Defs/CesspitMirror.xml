@@ -193,4 +193,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 432: the glass sand and the oval past the ripples were still bare (PitPlacesH.cs, the end of MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaGlass</defName>
+    <label>sea glass</label>
+    <description>Sea glass on the glass sand: pebbles of broken bottle, worn round and frosted milky by the sand going over them for longer than anyone can say, bottle green mostly, and brown, and here and there the white and the rare blue; a stopper among them, and the lip of a bottle. Every piece has its twin lying across the seam, worn the same. Taken apart: nothing worth the carrying, though somebody always pockets a blue one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaGlass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PalmPrints</defName>
+    <label>hand prints</label>
+    <description>Hand prints on the mirror floor, two or three hands together, palms and spread fingers, the whorls of the fingertips clear in them, misted round the edges the way glass mists round a breath. They are not on the glass. They are on the other side of it, pressed up against it from underneath, and wiping does nothing. Across the seam the same hands are pressed against the glass the other way round. One of them has been dragged a little way down. Taken apart: nothing. There is nothing to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PalmPrints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
