@@ -86,4 +86,24 @@
     <pathCost>10</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 327: the SquidEggMops's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidEggMopsLit</defName>
+    <label>squid egg mops, the young lit up inside</label>
+    <description>A mop of squid eggs at night, and every capsule lit from inside: the young curled up in them have begun to make their own light, a cold blue-green that comes and goes in little flashes, as if they were practising for the dark they will go down into. Seen from a way off the whole bed glimmers like a town at night. Taken apart: a clutch of the eggs, soft-shelled and still alive.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidEggMopsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,210,240,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

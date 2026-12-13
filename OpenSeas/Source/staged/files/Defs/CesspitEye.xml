@@ -14,4 +14,24 @@
     <pathCost>6</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 327: the TearSalt's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TearSaltLit</defName>
+    <label>tear salt, a mourner's candle by it</label>
+    <description>Tear salt in a crease of the lid at night, with a candle stood beside it on a scrap of slate: someone comes down after dark to sit by the eye while it weeps, and leaves a candle when they go, the way one does at a grave. The crystals take the light and give it back in white sparks, and the wet tear in the middle of its ring shines like a coin. Taken apart: the salt, scraped up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TearSaltLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

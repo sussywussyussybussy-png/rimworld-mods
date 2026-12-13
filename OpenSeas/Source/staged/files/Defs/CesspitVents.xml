@@ -146,4 +146,24 @@
     <pathCost>24</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 327: the PillowLava's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PillowLavaLit</defName>
+    <label>pillow lava, a stone-cutter's lantern by it</label>
+    <description>Pillow lava out on the plain at night, with a stone-cutter's lantern set down by the heap: they come after the day's heat has gone off the rift to split the pillows open, and the light catches the glassy rinds so the whole heap shines like wet coal. Taken apart: blocks of the dark stone, sound under the rind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PillowLavaLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>24</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
