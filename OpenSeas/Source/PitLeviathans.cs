@@ -74,6 +74,24 @@
 //  - SLAIN: its operculum (OS_PitIronfootOperculum, a trophy) and a heap of its iron scales (steel), and its meat in its
 //    carcass.
 // ErrorOnce 81241063-66, 81241076, 81241085. Not tested in game. C# 5.
+// THE AMBER SLEEPER (AmberSleeper; the amber trench, layer 3). A lobe-finned fish as long as a ship, from the first seas,
+// caught in a block of amber in the trench wall since before these seas were. It is not dead.
+//  - WHY IT COMES: it is woken. Every amber piece cracked open on the trench builds CrackBuild (Cracked: from
+//    PitAmberWake when a stone wakes by itself, and from CompPitSalvage when a piece with Amber in its name is taken
+//    apart); the third crack (the second for one driven off before) brings the omen. It fades very slowly (Fade).
+//  - OMEN: the amber hums, every stone of it ("*hmmmm*"), and the shapes in the stones turn their heads. It comes an hour
+//    later, angry, whatever is done.
+//  - ON THE LAYER: crusted in resin (OS_PitAmberCrust: slow, and it takes less damage) until it is down to half, when the
+//    crust cracks off and it is free and fast. If no diver comes within Alone cells of it for AloneFor ticks it settles
+//    back into the amber and goes.
+//  - RESIN SPIT: a ring SpitR on a diver for SpitWarn ticks; whoever is caught is set in amber (OS_PitSetInAmber: they
+//    can hardly move or use their hands) until it wears off or a friend stands beside them and chips them out.
+//  - STICKY FLOOR: two lanes fanned out towards a diver for FloorWarn ticks; then fresh resin floods down them, and it
+//    sticks to the feet of whoever is in them (OS_PitResinFeet: slow).
+//  - OLD BREATH: a broad lane from its mouth for BreathWarn ticks; then it breathes out air from before the seas, and
+//    whoever is in it is dizzy (OS_PitOldBreath).
+//  - SLAIN: a lump of living amber (OS_PitLivingAmber, a trophy, beautiful), and its meat in its carcass.
+// ErrorOnce 81241092-93. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -177,7 +195,7 @@ namespace OpenSeas
     {
         public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -1314,6 +1332,309 @@ namespace OpenSeas
                 + (door != null ? "The door it shut its shell with came away whole: a round plate of horn and iron as wide as a cartwheel. Set it up somewhere it will be seen." : "The door it shut its shell with was lost.")
                 + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
                 LetterDefOf.PositiveEvent, door != null ? new LookTargets(door) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
+        }
+    }
+
+    public class AmberSleeper : PitLeviathan
+    {
+        public override string Key { get { return "AmberSleeper"; } }
+        public override string Biome { get { return "Amber"; } }
+        public override string Fish { get { return "Fish_Pit_AmberSleeper"; } }
+        public override string Name { get { return "the Amber Sleeper"; } }
+
+        public const string CrustDef = "OS_PitAmberCrust", SetDef = "OS_PitSetInAmber", FeetDef = "OS_PitResinFeet", BreathDef = "OS_PitOldBreath";
+        public const float OmenBuild = 3f, CrackBuild = 1f, Fade = 0.003f, Alone = 22f;
+        public const int AloneFor = 3000;
+        public const int SpitWarn = 200, FloorWarn = 170, BreathWarn = 160, MoveGap = 840, MoveGapEnraged = 480;
+        public const float SpitR = 2.4f, SpitReach = 22f, FloorLen = 12f, FloorHalf = 1.0f, FloorFan = 14f, BreathLen = 8f, BreathHalf = 2.0f, ChipChance = 0.15f;
+        const int MoveSpit = 1, MoveFloor = 2, MoveBreath = 3;
+        static readonly Color Amber = new Color(1f, 0.68f, 0.22f), Resin = new Color(0.85f, 0.55f, 0.15f), Old = new Color(0.75f, 0.85f, 0.7f), Red = new Color(1f, 0.35f, 0.3f);
+
+        // An amber stone cracked open on the amber trench: woken by itself beside a diver (PitAmberWake), or taken apart
+        // (CompPitSalvage: any piece with Amber in its name).
+        public static void Cracked(Map map, IntVec3 at)
+        {
+            if (map == null) return;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth < 1) return;
+            PitBiome b = PitBiomes.Of(depth);
+            if (b == null || b.key != "Amber") return;
+            PitLeviathanRecord r = PitLeviathans.Rec("AmberSleeper");
+            if (r == null || r.slain > 0 || r.state != PitLeviathanRecord.Asleep) return;
+            r.build += CrackBuild;
+            float mark = r.drivenOff > 0 ? OmenBuild - 1f : OmenBuild;
+            if (r.build < mark && at.IsValid)
+                MoteMaker.ThrowText(at.ToVector3Shifted() + new Vector3(0f, 0f, 0.8f), map, r.build + 1f >= mark ? "*deep in the trench wall, something shifts*" : "*a long way off, the amber creaks*", Amber, 3.5f);
+        }
+
+        public override void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (r.state == PitLeviathanRecord.Asleep)
+            {
+                float mark = r.drivenOff > 0 ? OmenBuild - 1f : OmenBuild;
+                if (r.build < mark) { r.build = Mathf.Max(0f, r.build - Fade); return; }
+                r.state = PitLeviathanRecord.Omen; r.omenTick = now;
+                ThingDef stone = DefDatabase<ThingDef>.GetNamedSilentFail(PitAmberWake.Stone);
+                if (stone != null)
+                {
+                    List<Thing> stones = map.listerThings.ThingsOfDef(stone);
+                    for (int i = 0; i < stones.Count; i++) if (Rand.Chance(0.6f)) MoteMaker.ThrowText(stones[i].DrawPos + new Vector3(0f, 0f, 0.6f), map, "*hmmmm*", Amber, 3.5f);
+                }
+                Messages.Message("The amber is humming, every stone of it on the trench, one long low note, and the shapes caught in the stones have turned their heads all the same way, towards the trench wall." + (r.drivenOff > 0 ? " It has woken before." : " Too much of it has been cracked open."),
+                    MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+            if (r.state == PitLeviathanRecord.Omen)
+            {
+                if (now - r.omenTick < OmenTicks) return;
+                Pawn p = Spawn(map, r);
+                if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
+                Give(p, CrustDef);
+                r.build = 0f;
+                Provoke(r);
+                Find.LetterStack.ReceiveLetter(r.scarred ? "The Amber Sleeper wakes again" : "The Amber Sleeper",
+                    (r.scarred
+                        ? "It has pulled itself out of the trench wall again, still crusted where the amber held it, and the scars your divers gave it have not healed in the resin. It knows them.\n\n"
+                        : "Something has pulled itself out of the trench wall: a fish as long as a ship, lobe-finned like the first fish that ever crawled, blue under blotches of white, caught in a block of amber since long before there were seas like these. It is not dead. It was asleep, and the cracking woke it, and it is slow with resin and very angry.\n\n")
+                    + "While the amber still crusts it, it is slow and blows glance off the resin. Hurt it to half and the crust cracks off it: it is free, and fast.\n\n"
+                    + "Watch the floor. A ring on a diver means it is about to spit resin there: whoever is caught is set in amber until it wears off or somebody stands beside them and chips them out. Two lanes from it mean a flood of fresh resin that sticks to the feet. A broad lane from its mouth means it is about to breathe out air from before the seas, which makes a diver dizzy.\n\n"
+                    + "Keep away from it for a while and it will settle back into the amber.",
+                    LetterDefOf.ThreatBig, new LookTargets(p));
+            }
+        }
+
+        static void Provoke(PitLeviathanRecord r)
+        {
+            if (r.provoked || r.pawn == null) return;
+            r.provoked = true;
+            Pawn p = r.pawn;
+            if (p.mindState != null && p.mindState.mentalStateHandler != null)
+                p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+        }
+
+        static bool Set(Pawn v)
+        {
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(SetDef);
+            return h != null && v.health != null && v.health.hediffSet.HasHediff(h);
+        }
+
+        // a diver set in amber with a friend beside them is chipped out, now and then
+        static void ChipOut(Map map)
+        {
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(SetDef);
+            if (h == null) return;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn v = ours[i];
+                Hediff set = v.Dead || v.health == null ? null : v.health.hediffSet.GetFirstHediffOfDef(h);
+                if (set == null) continue;
+                Pawn friend = null;
+                for (int k = 0; k < ours.Count && friend == null; k++)
+                {
+                    Pawn f = ours[k];
+                    if (f != v && !f.Dead && !f.Downed && f.Position.AdjacentTo8WayOrInside(v.Position) && !Set(f)) friend = f;
+                }
+                if (friend == null || !Rand.Chance(ChipChance)) continue;
+                v.health.RemoveHediff(set);
+                MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 0.6f), map, "chipped out", Amber, 3f);
+                FleckMaker.ThrowDustPuffThick(v.DrawPos, map, 1.2f, Resin);
+            }
+        }
+
+        public override void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            float hp = Hp(p);
+            r.lastHp = hp;
+            ChipOut(map);
+            if (r.state == PitLeviathanRecord.Fleeing || r.state == PitLeviathanRecord.Leaving)
+            {
+                if (p.Position.InHorDistOf(r.moveA.ToIntVec3(), 3f) || now > r.moveEnd)
+                {
+                    bool fled = r.state == PitLeviathanRecord.Fleeing;
+                    FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 3f, Amber);
+                    p.Destroy();
+                    r.pawn = null; r.lastLeft = now;
+                    r.state = PitLeviathanRecord.Asleep; r.build = 0f;
+                    if (fled)
+                    {
+                        r.drivenOff++;
+                        Find.LetterStack.ReceiveLetter("The Amber Sleeper is driven off", "It has dragged itself back into the trench wall, bleeding resin, and the amber has closed over it again. It is badly hurt, and it is not dead, and it will not sleep as soundly. Crack the stones again and it will wake sooner, and it will know your divers.", LetterDefOf.PositiveEvent);
+                    }
+                    else Messages.Message("The Amber Sleeper has settled back into the trench wall, and the amber has closed over it. It is asleep again, for now.", MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            // the crust cracks off it at half health
+            HediffDef crust = DefDatabase<HediffDef>.GetNamedSilentFail(CrustDef);
+            Hediff ch = crust == null ? null : p.health.hediffSet.GetFirstHediffOfDef(crust);
+            if (ch != null && hp < EnrageAt)
+            {
+                p.health.RemoveHediff(ch);
+                for (int i = 0; i < 8; i++) FleckMaker.ThrowDustPuffThick(p.DrawPos + Vector3Utility.FromAngleFlat(i * 45f) * 1.6f, map, 2f, Resin);
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*the amber cracks off it: it is free*", Red, 4f);
+                Messages.Message("The last of the amber has cracked off the Amber Sleeper. It is free of it for the first time since before the seas, and fast.", new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+            }
+            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
+            // left alone long enough, it goes back to sleep
+            Pawn target = GrottoBull.Nearest(map, p.DrawPos);
+            float dist = target == null ? 1e9f : (target.DrawPos - p.DrawPos).magnitude;
+            if (dist > Alone) r.calmTicks += 30; else r.calmTicks = 0;
+            if (r.calmTicks > AloneFor) { Leave(r, false); return; }
+            if (r.move != 0 || target == null) return;
+            if (now < r.nextMove || dist > SpitReach) return;
+            bool rage = Enraged(r);
+            float roll = Rand.Value;
+            if (dist < BreathLen && roll < 0.45f) StartBreath(map, r, target);
+            else if (dist < FloorLen && roll < 0.75f) StartFloor(map, r, target);
+            else StartSpit(map, r, target);
+            r.nextMove = now + (rage ? MoveGapEnraged : MoveGap) + Rand.Range(0, 240);
+        }
+
+        int Warn(PitLeviathanRecord r, int ticks) { return Enraged(r) ? ticks * 3 / 5 : ticks; }
+
+        void StartSpit(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            r.move = MoveSpit;
+            int warn = Warn(r, SpitWarn);
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = target.DrawPos; r.moveA.y = 0f;
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Ring, r.moveA, r.moveA, SpitR, r.moveFire, Amber);
+            p.Rotation = Rot4.FromAngleFlat((r.moveA - p.DrawPos).AngleFlat());
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*its throat swells with resin*", Amber, 3.5f);
+        }
+
+        void StartFloor(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            Vector3 from = p.DrawPos; from.y = 0f;
+            Vector3 dir = target.DrawPos - from; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return;
+            r.move = MoveFloor;
+            int warn = Warn(r, FloorWarn);
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = from; r.moveB = from + dir.normalized * FloorLen;
+            PitLeviathanMap pm = map.GetComponent<PitLeviathanMap>();
+            for (int k = -1; k <= 1; k += 2)
+            {
+                Vector3 d = Quaternion.AngleAxis(k * FloorFan, Vector3.up) * dir.normalized;
+                pm.Warn(PitLeviathanMark.Lane, from, from + d * FloorLen, FloorHalf, r.moveFire, Resin);
+            }
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*resin wells out of its cracks*", Resin, 3.5f);
+        }
+
+        void StartBreath(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            Vector3 from = p.DrawPos; from.y = 0f;
+            Vector3 dir = target.DrawPos - from; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return;
+            r.move = MoveBreath;
+            int warn = Warn(r, BreathWarn);
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = from; r.moveB = from + dir.normalized * BreathLen;
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Lane, r.moveA, r.moveB, BreathHalf, r.moveFire, Old);
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*it draws a breath*", Old, 3.5f);
+        }
+
+        static List<Pawn> InLane(Map map, Vector3 from, Vector3 to, float half, Pawn not)
+        {
+            List<Pawn> got = new List<Pawn>();
+            Vector3 dir = to - from; dir.y = 0f;
+            float len = dir.magnitude;
+            if (len < 0.01f) return got;
+            dir /= len;
+            for (float s = 0.5f; s <= len; s += 0.5f)
+                foreach (IntVec3 q in GenRadial.RadialCellsAround((from + dir * s).ToIntVec3(), half, true))
+                {
+                    if (!q.InBounds(map)) continue;
+                    List<Thing> here = q.GetThingList(map);
+                    for (int i = 0; i < here.Count; i++)
+                    {
+                        Pawn v = here[i] as Pawn;
+                        if (v != null && v != not && !v.Dead && !got.Contains(v)) got.Add(v);
+                    }
+                }
+            return got;
+        }
+
+        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            if (r.move == 0 || now < r.moveFire) return;
+            int move = r.move;
+            r.move = 0;
+            if (move == MoveSpit)
+            {
+                for (int i = 0; i < 8; i++) FleckMaker.ThrowDustPuffThick(r.moveA + Vector3Utility.FromAngleFlat(i * 45f) * SpitR * 0.6f, map, 1.8f, Amber);
+                MoteMaker.ThrowText(r.moveA + new Vector3(0f, 0f, 0.8f), map, "*splat*", Amber, 3f);
+                foreach (Pawn v in GrottoBull.Victims(map, r.moveA, SpitR, p))
+                {
+                    if (!v.RaceProps.Humanlike) { v.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 6, 0f, -1f, p)); continue; }
+                    Give(v, SetDef);
+                    MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 0.6f), map, "set in amber", Amber, 3.5f);
+                }
+                return;
+            }
+            if (move == MoveFloor)
+            {
+                Vector3 dir = r.moveB - r.moveA; dir.y = 0f;
+                if (dir.sqrMagnitude < 0.01f) return;
+                dir.Normalize();
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    Vector3 d = Quaternion.AngleAxis(k * FloorFan, Vector3.up) * dir;
+                    for (float s = 1f; s <= FloorLen; s += 2f) FleckMaker.ThrowDustPuffThick(r.moveA + d * s, map, 1.1f, Resin);
+                    foreach (Pawn v in InLane(map, r.moveA, r.moveA + d * FloorLen, FloorHalf, p))
+                    {
+                        if (m.Hit(v.thingIDNumber, now)) continue;
+                        Give(v, FeetDef);
+                        MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 0.6f), map, "stuck in resin", Resin, 2.5f);
+                    }
+                }
+                return;
+            }
+            if (move == MoveBreath)
+            {
+                Vector3 dir = r.moveB - r.moveA; dir.y = 0f;
+                if (dir.sqrMagnitude < 0.01f) return;
+                dir.Normalize();
+                for (float s = 1f; s <= BreathLen; s += 1.5f) FleckMaker.ThrowDustPuffThick(r.moveA + dir * s, map, 2.2f, Old);
+                MoteMaker.ThrowText(r.moveA + dir * BreathLen * 0.6f + new Vector3(0f, 0f, 0.8f), map, "*air from before the seas*", Old, 3f);
+                foreach (Pawn v in InLane(map, r.moveA, r.moveB, BreathHalf, p))
+                {
+                    if (!v.RaceProps.Humanlike) continue;
+                    Give(v, BreathDef);
+                }
+            }
+        }
+
+        public override void Slain(Map map, PitLeviathanRecord r, Corpse body)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitLivingAmber");
+            IntVec3 at = body != null && body.Spawned ? body.Position : IntVec3.Invalid;
+            Thing lump = null;
+            if (td != null && at.IsValid)
+            {
+                Thing made = ThingMaker.MakeThing(td);
+                lump = td.Minifiable ? (Thing)MinifyUtility.MakeMinified(made) : made;
+                if (lump == null || !GenPlace.TryPlaceThing(lump, at, map, ThingPlaceMode.Near)) lump = null;
+            }
+            Find.LetterStack.ReceiveLetter("The Amber Sleeper is dead",
+                "It has gone still on the trench floor, and this time it is not asleep. Under the crust its flesh is pale and sweet and smells of pine and the sea at once, kept by the amber from before the seas: meat that nothing alive has tasted.\n\n"
+                + (lump != null ? "A lump of the amber that held it has come away whole, and it is still warm, and something deep in it still moves, very slowly. Set it up somewhere it will be seen: there is nothing like it anywhere." : "The amber that held it shattered.")
+                + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
+                LetterDefOf.PositiveEvent, lump != null ? new LookTargets(lump) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
         }
     }
 

@@ -37,6 +37,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's grotto: " + e, 81241076); }
             try { Ironfoot.Taken(previousMap, parent.Position); }      // taken from the Ironfoot's vents (PitLeviathans.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's vents: " + e, 81241085); }
+            try { if (parent.def.defName.IndexOf("Amber", StringComparison.Ordinal) >= 0) AmberSleeper.Cracked(previousMap, parent.Position); }      // cracked on the Amber Sleeper's trench
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Amber Sleeper's trench: " + e, 81241092); }
             try
             {
                 IntVec3 at = parent.Position;

@@ -64,6 +64,8 @@ namespace OpenSeas
             Messages.Message("The amber stone beside " + saw.LabelShort + " has cracked down the middle, and the " + fish.label + " that was caught in it, since long before there were people, has swum out, slowly, as if it had only closed its eyes.",
                 new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             PitThoughts.Give(saw, Thought);
+            try { AmberSleeper.Cracked(map, stone.Position); }       // every stone that cracks stirs the Amber Sleeper (PitLeviathans.cs)
+            catch (System.Exception e) { Log.ErrorOnce("[Open Seas] the Amber Sleeper stirring: " + e, 81241093); }
         }
     }
 }
