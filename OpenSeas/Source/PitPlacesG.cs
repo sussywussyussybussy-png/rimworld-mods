@@ -1779,6 +1779,7 @@ namespace OpenSeas
             // the one landing near the edge where the sulphur is hauled up, going round the hole, never through it; their
             // barrows stand along the tracks, laden or tipped, and more of them and a basket or two wait at the landing
             ThingDef barrow = F("SulphurBarrow");
+            List<Vector3> trackAt = new List<Vector3>(), trackDir = new List<Vector3>();
             Vector3 landing = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.82f;
             if (barrow != null && capAt.Count > 0)
             {
@@ -1816,6 +1817,7 @@ namespace OpenSeas
                         float w = amp * Mathf.Sin(u / 8f + phase) * Mathf.Min(1f, u / 6f) * Mathf.Min(1f, (len - u) / 6f);
                         Vector3 v = a0 + dir * u + side * w;
                         walked += 1f;
+                        if (Mathf.Repeat(walked, 9f) < 1f && u > 10f && u < len - 10f) { trackAt.Add(v); trackDir.Add(dir); }
                         p.Disc(v, 1.1f, delegate(IntVec3 q)
                         {
                             if (!p.In(q) || p.Middle(q) || p.Solid(q) || q.DistanceToEdge(p.map) < 6) return;
@@ -1846,6 +1848,39 @@ namespace OpenSeas
                 if (!ok || !G_Room(p, brim, c, 1) || !G_Joined(p, c, 60)) continue;
                 Put(p, brim, c.x, c.z);
                 brims.Add(p.V(c));
+            }
+            // (round 274) where the miners dry what they melt down: beside a track, out on the flat, two or three rows of
+            // boards laid square to the way with the poured cakes of sulphur set out on them to harden
+            ThingDef cakes = F("SulphurCakes");
+            List<Vector3> grounds = new List<Vector3>(), laid = new List<Vector3>();
+            int ngrounds = p.Reach > 85f ? 3 : 2;
+            for (int t = 0; t < 60 && cakes != null && trackAt.Count > 0 && grounds.Count < ngrounds; t++)
+            {
+                int k = Rand.Range(0, trackAt.Count);
+                Vector3 dir = trackDir[k], side = new Vector3(-dir.z, 0f, dir.x) * (Chance(0.5f) ? 1f : -1f);
+                Vector3 g = trackAt[k] + side * Rand.Range(7f, 9f);
+                bool ok = (g - p.MidV).magnitude > p.keep + 14f;
+                foreach (Vector3 o in grounds) if ((o - g).magnitude < 30f) ok = false;
+                foreach (Vector3 o in capAt) if ((o - g).magnitude < 12f) ok = false;
+                if ((g - landing).magnitude < 12f) ok = false;
+                if (!ok) continue;
+                grounds.Add(g);
+                int rows = Rand.RangeInclusive(2, 3), cols = Rand.RangeInclusive(3, 4);
+                for (int i = 0; i < rows; i++)
+                    for (int j = 0; j < cols; j++)
+                    {
+                        if (Chance(0.12f)) continue;
+                        Vector3 v = g + side * (i * 3f) + dir * ((j - (cols - 1) * 0.5f) * 3f);
+                        IntVec3 c = v.ToIntVec3();
+                        if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                        TerrainDef under = c.GetTerrain(p.map);
+                        if (under == basin || under == throat) continue;
+                        bool clear = true;
+                        foreach (Vector3 o in brims) if ((o - v).magnitude < 2.5f) clear = false;
+                        if (!clear || !G_Room(p, cakes, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, cakes, c.x, c.z);
+                        laid.Add(v);
+                    }
             }
             G_End(p, 4f);
         }

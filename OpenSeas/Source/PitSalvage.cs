@@ -383,6 +383,7 @@ namespace OpenSeas
             { "RobeBenchLit",   new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222: its night twin
             { "Brimstone",      new[] { Y("Chemfuel", 2, 4) } },                                 // round 226: the sulphur flats
             { "SulphurBarrow",  new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 253: the miners' tracks
+            { "SulphurCakes",   new[] { Y("Chemfuel", 2, 5), Y("WoodLog", 1, 2) } },               // round 274: the sulphur miners' drying boards
             { "SulphurBarrowLit", new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 259: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
