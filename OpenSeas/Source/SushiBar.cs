@@ -15050,7 +15050,12 @@ namespace OpenSeas
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the sommelier: " + e, 81223867); }
                         if (Critic.Is(diner)) { stars += 0.5f; reputation = Mathf.Min(100f, reputation + 1f); why += " (the critic writes of the pairing)"; }
                     }
-                    else if (hotSake) { why += ", with sake warmed at the fire"; warmWith = true; }
+                    else if (hotSake)
+                    {
+                        why += ", with sake warmed at the fire"; warmWith = true;
+                        try { stars += PitLeviathanDishes.Hirezake(this, ref why); }        // LEVIATHAN HIREZAKE (PitLeviathanDishes.cs, 13 Dec)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] leviathan hirezake: " + e, 81241177); }
+                    }
                     else
                     {
                         bool overIce = false;

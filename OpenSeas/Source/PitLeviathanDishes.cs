@@ -624,6 +624,27 @@ namespace OpenSeas
             return BushiStars + OfTheYear(on, ref why);
         }
 
+        // LEVIATHAN HIREZAKE (13 Dec). The way a fugu's fin is done: a leviathan's fin, cut and dried and toasted over the
+        // coals until it curls and goes amber (OS_PitMake_LeviathanFin: a quarter portion of any leviathan makes eight), is
+        // dropped into a cup of sake warmed at the fire, the cup lidded a minute, and the fumes lit with a match so they burn
+        // off blue. At either bar, a diner poured hot sake while a fin is in the stock ring gets their sake so, one fin a
+        // cup: HirezakeStars, the review naming the leviathan (CompIngredients). Not at a feast (hot sake is not poured at a
+        // banquet in any case).
+        public const string FinDef = "OS_PitLeviathanFin";
+        public const float HirezakeStars = 0.5f;
+
+        public static float Hirezake(Building_SushiBar bar, ref string why)
+        {
+            if (bar == null || !bar.Spawned) return 0f;
+            Thing f = bar.InReach(FinDef);
+            if (f == null) return 0f;
+            List<PitLeviathan> on = InSlainOrder(OnBoard(f));
+            Thing one = f.stackCount > 1 ? f.SplitOff(1) : f;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            why += ", made hirezake: a toasted fin of " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " dropped in the hot cup and the lid put on, then the fumes lit with a match and burned off blue, and the sake gone amber and smoky and tasting of the deep";
+            return HirezakeStars;
+        }
+
         // BUSHI OF THE YEAR (13 Dec, backlog 323): bushi of a leviathan slain within the year is the year's bushi, chalked up
         // on the menu stand as such, YearStars more. A leviathan slain in more than one year (its first slaying over a year
         // before its last) has been tasted in more than one year too, and the diner says which year's was better.

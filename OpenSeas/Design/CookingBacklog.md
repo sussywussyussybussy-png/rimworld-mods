@@ -6300,6 +6300,11 @@ Now: bushi shaved while any leviathan on its board was slain within the year is 
 Was: a host could chip the jade set at any ceremony for ever, however many they had made cleanly.
 Now: every ceremony in the jade set counts toward the host's run (SushiBar.cs SteadyCount, in ChipCup), and a chipped cup starts it again. At fifty running the host has a steady hand for good: ChipCup never chips for them again, a message says so, and the inspect pane names the steady hands on the map. Runs and steady hands saved per bar (osSteadyIds, osSteadyRuns, osSteadyHands). Backlog 304 struck; idea 325 added.
 
+### Cloud bar round (13 Dec), leviathan hirezake
+
+Was: hot sake was hot sake, and nothing of a leviathan went into a cup.
+Now: toasted leviathan fins (OS_PitLeviathanFin; OS_PitMake_LeviathanFin at the sushi counter, a quarter portion of any of the nine leviathans makes eight, Cooking 8; they keep, no rot) are dropped into the cup when either bar pours sake warmed at the fire: the cup lidded, the fumes lit with a match and burned off blue, half a star more (PitLeviathanDishes.Hirezake, hooked in the hot-sake branch of Finished), one fin a cup, the review naming the leviathan (CompIngredients). Texture Cooking/LeviathanFin.png (art_leviathanfin.py). Idea 326 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6694,6 +6699,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).
 324. **The bushi plane.** A proper plane for the bushi, made at the smithy from steel and a scrap of leviathan bone, shaves it thin as paper: a block lasts twice as many plates, and a diner who watches it shaved takes a small memory of the curl of it.
 325. **The steady hand's cup.** A host with a steady hand may take an apprentice's shaking cup out of their hands at the ceremony and finish the pour: the apprentice's next ceremony counts double toward their own run, and they remember being shown.
+326. **The fin re-steeped.** A diner given hirezake may ask for the cup to be topped up over the same fin (tsugizake): a second hot pour at half the price, a quarter star, and the fin is spent after it rather than before.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

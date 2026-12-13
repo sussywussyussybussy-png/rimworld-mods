@@ -2109,4 +2109,64 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+  <!-- LEVIATHAN HIREZAKE (PitLeviathanDishes.Hirezake, 13 Dec): a leviathan's fin, toasted, dropped into hot sake at either bar. -->
+  <ThingDef>
+    <defName>OS_PitLeviathanFin</defName>
+    <label>toasted leviathan fin</label>
+    <description>A leviathan's fin (or whatever it has that does for one: a frill, a flap, the web between two spines), cut, salted, dried in the wind and toasted over the coals until it curls up and goes amber and smells of the sea on fire. It keeps for a long time. Kept in a sushi bar's stock ring, one is dropped into a cup of hot sake, the cup lidded for a minute, and the fumes lit with a match to burn off blue: hirezake, the way it is done with the fins of the poisonous fish in the old country, only this fish was a good deal bigger.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/LeviathanFin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>0.6</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Ingredients" />
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_LeviathanFin</defName>
+    <label>toast leviathan fins</label>
+    <description>Cut the fins (or frills, or flaps) off a leviathan, salt them, dry them and toast them over the coals until they curl and go amber: eight fins that keep a long time, each to be dropped into a cup of hot sake at the bar.</description>
+    <jobString>Toasting leviathan fins.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLeviathanFin>8</OS_PitLeviathanFin>
+    </products>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
