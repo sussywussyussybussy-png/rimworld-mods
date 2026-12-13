@@ -347,6 +347,9 @@ namespace OpenSeas
             new Shift("VentSnow", "VentSnowLit", 0.45f, false, null, null),                     // round 423: the vent snow's bacteria glow faint blue-green
             new Shift("CoinRipple", "CoinRippleLit", 0.45f, false, null, null),                 // round 423: the wishes on the coin ripples glow gold along the crests
             new Shift("VentShrimp", "VentShrimpLit", 0.4f, false, null, null),                  // round 423: the vent shrimps' back patches shine pale gold
+            new Shift("SulphurFrost", "SulphurFrostLit", 0.45f, false, null, null),             // round 427: the sulphur frost burns blue along its fronds
+            new Shift("IronSpherules", "IronSpherulesLit", 0.4f, false, null, null),            // round 427: the bright iron beads glow ember red
+            new Shift("HumRings", "HumRingsLit", 0.45f, false, null, null),                     // round 427: the hum rings shimmer lilac with the night's hum
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

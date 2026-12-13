@@ -1139,6 +1139,8 @@ namespace OpenSeas
             { "TowelStackLit", new[] { Y("Cloth", 4, 9) } },                                // round 263: its night twin
             { "SlipperBath",    new[] { Y("Steel", 8, 14) } },
             { "MassageSlab",    new[] { Y("BlocksMarble", 10, 20) } },
+            { "IronSpherules",  new[] { Y("Steel", 1, 3) } },                                // round 427: a pinch of meteor iron
+            { "IronSpherulesLit", new[] { Y("Steel", 1, 3) } },                              // round 427: its night twin
         };
 
         static PitYield Y(string what, int min, int max) { return new PitYield(what, min, max); }

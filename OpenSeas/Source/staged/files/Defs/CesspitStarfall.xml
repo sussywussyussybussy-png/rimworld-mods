@@ -200,4 +200,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 427: the IronSpherules's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IronSpherulesLit</defName>
+    <label>iron spherules, still warm</label>
+    <description>Iron spherules at night: the bright beads among them glow a dull ember red, as if they had never quite cooled from the fireball they rained out of, and the rusted ones round them catch the light of it. Pick one up and it is cold. Put it down and it glows again. Taken apart: a pinch of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IronSpherulesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,110,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

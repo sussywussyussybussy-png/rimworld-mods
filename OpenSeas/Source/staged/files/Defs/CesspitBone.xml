@@ -150,4 +150,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 427: the HumRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HumRingsLit</defName>
+    <label>hum rings, shimmering</label>
+    <description>Hum rings at night, when the choir hums loudest: the crests of the rings shimmer a pale lilac as the sand shivers in them, brightest round the chip of bone in the middle, so the bone sand is strewn with faint rings of light like the ripples round a dropped stone, holding still. Taken apart: nothing. It is sand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HumRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(210,180,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

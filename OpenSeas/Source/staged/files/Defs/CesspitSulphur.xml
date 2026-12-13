@@ -377,4 +377,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 427: the SulphurFrost's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurFrostLit</defName>
+    <label>sulphur frost, burning</label>
+    <description>Sulphur frost at night: the gas still seeping up through it catches, nobody knows on what, and every frond burns along its edges with the small blue flame of brimstone, too faint to warm a hand, so the yellow floor is strewn with blue frost-flowers of fire. The smell is worse. Taken apart: nothing. It breaks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurFrostLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,160,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
