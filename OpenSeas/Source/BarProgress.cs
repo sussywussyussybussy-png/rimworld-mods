@@ -126,7 +126,25 @@ namespace OpenSeas
         public List<int> slateIds = new List<int>(), slateTill = new List<int>();    // THE CLEAN SLATE DRINK (round 1627): stood a cup, by id, and until when
         public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
-        public List<int> waiveIds = new List<int>(), waiveTill = new List<int>(), waiveSay = new List<int>();     // INTEREST WAIVED (backlog 60): let off, by id, until when; and who has yet to say so
+        public List<int> waiveIds = new List<int>(), waiveTill = new List<int>(), waiveSay = new List<int>();
+        // the card lists kept the same length (an old save has none of them)
+        public void CardsTidy()
+        {
+            if (cardIds == null) cardIds = new List<int>();
+            if (cardVisits == null) cardVisits = new List<int>();
+            if (cardSpent == null) cardSpent = new List<int>();
+            if (cardFirst == null) cardFirst = new List<int>();
+            if (cardLast == null) cardLast = new List<int>();
+            if (cardBest == null) cardBest = new List<float>();
+            while (cardVisits.Count < cardIds.Count) cardVisits.Add(0);
+            while (cardSpent.Count < cardIds.Count) cardSpent.Add(0);
+            while (cardFirst.Count < cardIds.Count) cardFirst.Add(-1);
+            while (cardLast.Count < cardIds.Count) cardLast.Add(-1);
+            while (cardBest.Count < cardIds.Count) cardBest.Add(0f);
+        }
+
+        public List<int> cardIds = new List<int>(), cardVisits = new List<int>(), cardSpent = new List<int>(), cardFirst = new List<int>(), cardLast = new List<int>();     // THE CARD IN THE HAND (backlog 64): by id, visits, silver spent, first and last plate noted
+        public List<float> cardBest = new List<float>();                                                     // and the best stars given     // INTEREST WAIVED (backlog 60): let off, by id, until when; and who has yet to say so
         public int newsTaste = -1, newsDay = -1;                   // THE RUNNER'S NEWS (backlog 57): what the town is hungry for, and on which day
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
         public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
@@ -1035,6 +1053,13 @@ namespace OpenSeas
                 while (waiveTill.Count < waiveIds.Count) waiveTill.Add(0);
             }
             Scribe_Values.Look(ref newsDay, "newsDay", -1);
+            Scribe_Collections.Look(ref cardIds, "cardIds", LookMode.Value);
+            Scribe_Collections.Look(ref cardVisits, "cardVisits", LookMode.Value);
+            Scribe_Collections.Look(ref cardSpent, "cardSpent", LookMode.Value);
+            Scribe_Collections.Look(ref cardFirst, "cardFirst", LookMode.Value);
+            Scribe_Collections.Look(ref cardLast, "cardLast", LookMode.Value);
+            Scribe_Collections.Look(ref cardBest, "cardBest", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) CardsTidy();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (remIds == null) remIds = new List<int>();
@@ -2659,7 +2684,10 @@ namespace OpenSeas
         // stamps, 3 biggest tab, 4 kept bottles first, 5 next birthday counted on from today); -1 is the order above.
         public static List<string[]> Cards() { return Cards(-1, 0); }
 
-        public static List<string[]> Cards(int sort, int today)
+        public static List<string[]> Cards(int sort, int today) { return Cards(sort, today, null); }
+
+        // whoOut, if given, is filled with the regulars in the same order as the rows
+        public static List<string[]> Cards(int sort, int today, List<Pawn> whoOut)
         {
             var rows = new List<string[]>();
             BarWorld w = BarWorld.Get;
@@ -2687,6 +2715,7 @@ namespace OpenSeas
                 if (byTab != 0) return byTab;
                 return StampsOn(b).CompareTo(StampsOn(a));
             });
+            if (whoOut != null) { whoOut.Clear(); whoOut.AddRange(who); }
             for (int i = 0; i < who.Count; i++)
             {
                 Pawn p = who[i];
@@ -3047,6 +3076,81 @@ namespace OpenSeas
 
         // Every so often while a bar is open and has stock: if people of a regular's faction are visiting and the
         // regular is out in the world, they walk in with them.
+        // How long this regular stays away between visits to this bar, in ticks.
+        public static int AwayFor(Pawn r, Building_SushiBar bar)
+        {
+            int away = HasBottle(r) ? Away * 2 / 3 : Away;                                  // a bottle waiting brings them back sooner
+            if (bar != null && bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;       // and so does room on a generous tab
+            if (CleanSlate(r)) away = away * 2 / 3;                                         // THE CLEAN SLATE DRINK: and a cup stood them last settling up day
+            if (Waived(r)) away = away * 2 / 3;                                             // INTEREST WAIVED: and so does a season let off
+            return away;
+        }
+
+        // THE CARD IN THE HAND (backlog 64, cloud bar round, 13 Dec; BarWorld.cardIds, cardVisits, cardSpent, cardFirst,
+        // cardLast, cardBest; CardNote in the bar's Finished after the review; Dialog_RegularCard, opened by clicking a
+        // regular's row in the ledger's cards). Every plate a regular eats is noted on their card: a visit (a plate more
+        // than half a day after the last), the silver it came to, on the tab or not, and the best stars they have given.
+        public static void CardNote(Pawn p, float stars, int silver)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || !Is(p)) return;
+            w.CardsTidy();
+            int now = Find.TickManager.TicksGame;
+            int at = w.cardIds.IndexOf(p.thingIDNumber);
+            if (at < 0)
+            {
+                w.cardIds.Add(p.thingIDNumber); w.cardVisits.Add(0); w.cardSpent.Add(0); w.cardFirst.Add(now); w.cardLast.Add(-1); w.cardBest.Add(0f);
+                at = w.cardIds.Count - 1;
+            }
+            if (w.cardLast[at] < 0 || now - w.cardLast[at] >= 30000) w.cardVisits[at]++;
+            w.cardLast[at] = now;
+            w.cardSpent[at] += Math.Max(0, silver);
+            if (stars > w.cardBest[at]) w.cardBest[at] = stars;
+            // the cards of those who are regulars no longer are thrown away
+            for (int i = w.cardIds.Count - 1; i >= 0; i--)
+            {
+                bool still = false;
+                for (int k = 0; k < w.regulars.Count && !still; k++) if (w.regulars[k] != null && w.regulars[k].thingIDNumber == w.cardIds[i]) still = true;
+                if (still) continue;
+                w.cardIds.RemoveAt(i); w.cardVisits.RemoveAt(i); w.cardSpent.RemoveAt(i); w.cardFirst.RemoveAt(i); w.cardLast.RemoveAt(i); w.cardBest.RemoveAt(i);
+            }
+        }
+
+        // What the card says of them: visits, silver spent, best stars, the tick first noted (-1 if before the bar kept
+        // cards). False if nothing has been noted yet.
+        public static bool CardOf(Pawn p, out int visits, out int spent, out float best, out int first)
+        {
+            visits = 0; spent = 0; best = 0f; first = -1;
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null) return false;
+            w.CardsTidy();
+            int at = w.cardIds.IndexOf(p.thingIDNumber);
+            if (at < 0) return false;
+            visits = w.cardVisits[at]; spent = w.cardSpent[at]; best = w.cardBest[at]; first = w.cardFirst[at];
+            return true;
+        }
+
+        // When they are next looked for at this bar, in words.
+        public static string NextExpected(Pawn r, Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || r == null) return "-";
+            if (r.Dead) return "not again";
+            if (r.Spawned) return r.Map == (bar == null ? null : bar.Map) ? "here now" : "elsewhere just now";
+            int at = w.regulars.IndexOf(r);
+            if (at < 0 || at >= w.regularSeen.Count) return "-";
+            int now = Find.TickManager.TicksGame;
+            if (Curious(r)) return "whenever their people next come by: the note has gone, and they are curious";
+            if (Lapsed(r)) return "nobody knows: they have been away " + ((now - w.regularSeen[at]) / 60000) + " days";
+            if (Reminded(r)) return "with the next of their people to come by: the reminder has gone";
+            if (bar != null && at < w.regularTab.Count && w.regularTab[at] > 0 && SettlingDay(bar.Map)) return "today, to settle up, if their people come";
+            int due = w.regularSeen[at] + AwayFor(r, bar) - now;
+            string who = r.Faction != null && r.Faction != Faction.OfPlayer ? " (" + r.Faction.Name + ")" : "";
+            if (due <= 0) return "with the next of their people to come by" + who;
+            int days = Mathf.Max(1, Mathf.CeilToInt(due / 60000f));
+            return "in " + (days == 1 ? "a day" : days + " days") + " or so, with their people" + who;
+        }
+
         public static void Arrive(Building_SushiBar bar)
         {
             BarWorld w = BarWorld.Get;
@@ -3057,10 +3161,7 @@ namespace OpenSeas
             for (int i = 0; i < w.regulars.Count; i++)
             {
                 Pawn r = w.regulars[i];
-                int away = HasBottle(r) ? Away * 2 / 3 : Away;                     // a bottle waiting brings them back sooner
-                if (bar.GenerousTabs && !CashOnly(r)) away = away * 5 / 6;          // and so does room on a generous tab
-                if (CleanSlate(r)) away = away * 2 / 3;                             // THE CLEAN SLATE DRINK: and a cup stood them last settling up day
-                if (Waived(r)) away = away * 2 / 3;                                 // INTEREST WAIVED: and so does a season let off
+                int away = AwayFor(r, bar);
                 if (r == null || r.Spawned || (now - w.regularSeen[i] < away && !Reminded(r) && !(w.regularTab[i] > 0 && SettlingDay(map)))) continue;       // (THE REMINDER brings them at once)
                 if (r.Downed || !Find.WorldPawns.Contains(r)) continue;
                 Pawn friend = null;

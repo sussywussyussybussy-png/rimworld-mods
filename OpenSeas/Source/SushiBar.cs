@@ -16307,6 +16307,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a kitten for a regular: " + e, 81223553); }
             try { Regulars.Reviewed(this, diner, stars, def); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's review: " + e, 81223382); }
+            try { Regulars.CardNote(diner, stars, silver); }       // THE CARD IN THE HAND (backlog 64)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's card: " + e, 81241158); }
             try
             {
                 if (known && stars >= 5f && host != null && Regulars.Is(diner))
@@ -18361,6 +18363,101 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
     }
 
     // The bar's book, to be read.
+    // THE CARD IN THE HAND (backlog 64, cloud bar round, 13 Dec). One regular's card, opened from their row in the
+    // ledger: who they are and whose, the stars at their best, and what the bar knows of them, read and never changed.
+    public class Dialog_RegularCard : Window
+    {
+        Building_SushiBar bar;
+        Pawn who;
+
+        public Dialog_RegularCard(Building_SushiBar bar, Pawn who)
+        {
+            this.bar = bar;
+            this.who = who;
+            doCloseButton = true;
+            doCloseX = true;
+            absorbInputAroundWindow = false;
+            closeOnClickedOutside = true;
+        }
+
+        public override Vector2 InitialSize { get { return new Vector2(460f, 540f); } }
+
+        protected override float Margin { get { return 0f; } }
+
+        static void Row(Listing_Standard l, string what, string says)
+        {
+            Rect r = l.GetRect(Mathf.Max(24f, Text.CalcHeight(says, l.ColumnWidth * 0.62f) + 2f));
+            Color was = GUI.color;
+            GUI.color = BarStyle.Muted;
+            Widgets.Label(new Rect(r.x + 4f, r.y, r.width * 0.36f, r.height), what);
+            GUI.color = BarStyle.Cream;
+            Widgets.Label(new Rect(r.x + r.width * 0.38f, r.y, r.width * 0.62f, r.height), says);
+            GUI.color = was;
+        }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            if (bar == null || bar.Destroyed || who == null || !Regulars.Is(who)) { Close(); return; }
+            string whose = who.Faction != null && who.Faction != Faction.OfPlayer ? who.Faction.Name : "of no people";
+            inRect = BarStyle.Frame(inRect, who.LabelShortCap, "a regular at " + bar.Label + ", " + whose, Dialog_BarMenu.Accent(bar));
+            var l = new Listing_Standard();
+            l.maxOneColumn = true;
+            l.Begin(new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 50f));
+            Text.Font = GameFont.Small;
+            try
+            {
+                int visits, spent, first; float best;
+                bool noted = Regulars.CardOf(who, out visits, out spent, out best, out first);
+                Rect top = l.GetRect(62f);
+                float gap = 8f, w = (top.width - gap * 2f) / 3f;
+                BarStyle.Panel(new Rect(top.x, top.y, w, top.height), new Color(0f, 0f, 0f, 0f));
+                BarStyle.Stars(new Rect(top.x + 8f, top.y + 8f, w - 16f, 22f), noted ? best : 0f);
+                Color was = GUI.color;
+                TextAnchor anchor = Text.Anchor;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Text.Font = GameFont.Tiny;
+                GUI.color = BarStyle.Muted;
+                Widgets.Label(new Rect(top.x, top.y + 34f, w, 24f), noted && best > 0f ? "best review, " + best.ToString("0.0") : "no review noted yet");
+                GUI.color = was;
+                Text.Anchor = anchor;
+                Text.Font = GameFont.Small;
+                BarStyle.Chip(new Rect(top.x + w + gap, top.y, w, top.height), noted ? visits.ToString() : "-", "visits", BarStyle.Cream);
+                BarStyle.Chip(new Rect(top.x + 2f * (w + gap), top.y, w, top.height), noted ? spent.ToString() : "-", "silver spent", BarStyle.Gold);
+                l.Gap(6f);
+                BarStyle.Head(l, "What the bar knows of them");
+                ThingDef usual = Regulars.Usual(who);
+                Row(l, "Their usual", usual != null ? usual.LabelCap.ToString() : "none yet");
+                Row(l, "On the card", Regulars.Gold(who) ? "a gold card, " + Regulars.StampsOn(who) + " plates" : Regulars.StampsOn(who) + " of " + Regulars.CardFull + " stamps");
+                int tab = Regulars.Tab(who);
+                Row(l, "Their tab", Regulars.CashOnly(who) ? "they pay first, these days" : tab > 0 ? tab + " silver owing" + (Regulars.Waived(who) ? ", the interest let off this season" : "") : "clear");
+                Row(l, "Kept bottle", Regulars.HasBottle(who) ? "one waits behind the bar" : "none");
+                int born = Regulars.BirthdayOf(who);
+                Row(l, "Birthday", born >= 0 ? "day " + (born + 1) + " of the year" : "-");
+                if (first >= 0) Row(l, "On the books since", GenDate.DateFullStringAt(GenDate.TickGameToAbs(first), Find.WorldGrid.LongLatOf(bar.Map.Tile)));
+                else Row(l, "On the books since", "before the bar kept cards");
+                Row(l, "Next expected", Regulars.NextExpected(who, bar));
+                var marks = new List<string>();
+                if (Regulars.TeaHonoured(who)) marks.Add("their own cup on the rack");
+                if (Regulars.Curious(who)) marks.Add("written to, and curious");
+                else if (Regulars.Lapsed(who)) marks.Add("lapsed");
+                BarWorld bw = BarWorld.Get;
+                if (bw != null && bw.lifers != null && bw.lifers.Contains(who)) marks.Add("a regular for life");
+                if (marks.Count > 0) Row(l, "Of note", string.Join("; ", marks.ToArray()));
+                if (!noted)
+                {
+                    l.Gap(6f);
+                    GUI.color = BarStyle.Muted;
+                    Text.Font = GameFont.Tiny;
+                    l.Label("Their visits, their best review and what they have spent are noted from the next plate they eat.");
+                    Text.Font = GameFont.Small;
+                    GUI.color = was;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a regular's card in the ledger: " + e, 81241159); }
+            l.End();
+        }
+    }
+
     public partial class Dialog_BarLedger : Window
     {
         Building_SushiBar bar;
@@ -18576,21 +18673,31 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
 
         void CardsTable(Listing_Standard l)
         {
-            List<string[]> rows = Regulars.Cards(cardSort, GenLocalDate.DayOfYear(bar.Map));
+            var whoRows = new List<Pawn>();
+            List<string[]> rows = Regulars.Cards(cardSort, GenLocalDate.DayOfYear(bar.Map), whoRows);
             if (rows.Count == 0) return;
             BarStyle.Head(l, "The regulars' cards");
             Color was = GUI.color;
             GUI.color = BarStyle.Muted;
             Text.Font = GameFont.Tiny;
-            l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort.");
+            l.Label("A birthday is a day of the year; today is day " + (GenLocalDate.DayOfYear(bar.Map) + 1) + ". Click a heading to sort, and a regular for their card.");
             Text.Font = GameFont.Small;
             GUI.color = was;
             var found = new List<string[]>();         // FIND A REGULAR
-            for (int i = 0; i < rows.Count; i++) if (Matches(rows[i], cardFind)) found.Add(rows[i]);
+            var foundWho = new List<Pawn>();
+            for (int i = 0; i < rows.Count; i++) if (Matches(rows[i], cardFind)) { found.Add(rows[i]); foundWho.Add(i < whoRows.Count ? whoRows[i] : null); }
             FindRow(l.GetRect(24f), found.Count, rows.Count);
             l.Gap(2f);
             CardRow(l.GetRect(22f), cardHeads, true, false);
-            for (int i = 0; i < found.Count; i++) CardRow(l.GetRect(22f), found[i], false, i % 2 == 1);
+            for (int i = 0; i < found.Count; i++)
+            {
+                Rect row = l.GetRect(22f);
+                CardRow(row, found[i], false, i % 2 == 1);
+                Pawn who = foundWho[i];      // THE CARD IN THE HAND (backlog 64): the row opens the regular's card
+                if (who == null) continue;
+                Widgets.DrawHighlightIfMouseover(row);
+                if (Widgets.ButtonInvisible(row)) Find.WindowStack.Add(new Dialog_RegularCard(bar, who));
+            }
             if (found.Count == 0)
             {
                 Color quiet = GUI.color;

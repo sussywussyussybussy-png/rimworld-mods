@@ -6244,6 +6244,17 @@ to is marked curious, as if the cook had written (the cards show "written to"), 
 their people, tipping a quarter more, like any written-to regular. One word per return, not saved
 (Regulars.WordOfLapsed, cameBackId). ErrorOnce 81241157. Idea 319. Not tested in game.
 
+### Cloud bar round (13 Dec), the card in the hand
+
+Backlog 64. Clicking a regular's row among the ledger's cards opens their card (Dialog_RegularCard). It shows their
+best review as stars, their visits and the silver they have spent, both on the tab and in cash. Under that come their
+usual, stamps, tab, kept bottle, birthday, when they went on the books and when they are next expected. That last is
+worked out from their last visit and how long they stay away at this bar (Regulars.AwayFor, which Arrive now uses as
+well); it says "here now", "lapsed" or "the note has gone" where those fit. Each plate a regular eats is noted after
+the review (Regulars.CardNote; saved in BarWorld.card*). A new visit is a plate more than half a day after the last.
+Cards of those no longer regulars are thrown away. Regulars from before this have "before the bar kept cards" and
+start counting at their next plate. ErrorOnce 81241158/59. Idea 320. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6322,7 +6333,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 61. ~~**The clean slate drink.**~~ Done in round 1627. A regular who clears their slate on settling up day is stood a cup of sake if one is in reach: a good memory for them, and they come back sooner next quadrum.
 62. **Settling up lanterns.** If festival lanterns are up on settling up day the evening counts as a small festival: guests stay an hour longer and the stall, if there is one, sells to them.
 63. ~~**Find a regular.**~~ Done in round 1588. A small text box over the regulars' table filters the rows by name or usual as it is typed.
-64. **The card in the hand.** Clicking a regular's row on the ledger opens a small card: their visits, best review, what they have spent in all and when they are next expected.
+64. ~~**The card in the hand.**~~ Done 13 Dec (cloud).
 65. **The note in the post.** The cook really writes the note: a short job at the bar's counter with a brush, a little Social experience, and the letter leaves with the next caravan or visitor of that faction.
 66. ~~**Word of the lapsed.**~~ Done 13 Dec (cloud).
 67. **Keeping the seat.** While a gold-card regular is on the map their named seat is held for them: nobody else is seated there until they have eaten or left.
@@ -6632,6 +6643,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 319. **The two of them together.** A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
+320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
