@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, III (PitSpeciesEventsIII.cs, 13 Dec): the coelacanth, the batfish and the archelon's memories. -->
+<Defs>
+
+  <!-- a diver saw the coelacanth (PitSpeciesEventsIII.Fossil) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SawLivingFossil</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a living fossil</label>
+        <description>A coelacanth, hanging head down in the brine and walking on nothing with its four lobed fins. A fish that was old before there were dinosaurs, and it looked at me. I saw a thing that everybody thought was gone.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a diver saw the batfish walk (PitSpeciesEventsIII.Walk) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WalkingFish</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fish walked up to me</label>
+        <description>A batfish got up on its fins and walked across the floor to me like somebody in shoes too big for them, and looked up with its red lips pursed. I laughed so hard I nearly lost my mouthpiece.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a diver scraped the archelon's shell (PitSpeciesEventsIII.OldOne) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_OldTurtle</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>scratched an old turtle's back</label>
+        <description>The great old turtle in the drowned city let me scrape the barnacles off its shell, and leaned into it, and shut its eyes. It must be older than anyone I know.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
