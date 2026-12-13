@@ -1312,7 +1312,8 @@ namespace OpenSeas
             p.ownExtras = true;
             H_AllFloor(p, p.main);
             Vector3 rainDir = Vector3Utility.FromAngleFlat(180f + Rand.Range(-30f, 30f));
-            List<Vector3> clouds = new List<Vector3>();
+            List<Vector3> clouds = new List<Vector3>(), rainy = new List<Vector3>();
+            List<float> rainW = new List<float>();
             // banks of cloud heaped up, each with its grey shadow under it on the south side, and rain falling from some
             for (int i = 0; i < 22; i++)
             {
@@ -1325,11 +1326,14 @@ namespace OpenSeas
                 foreach (Vector3 pf in puffs) p.Disc(pf + new Vector3(0.8f, 0f, -2.2f), Rand.Range(2.5f, 4.5f), delegate(IntVec3 cell) { H_Floor(p, cell, p.lo); });
                 foreach (Vector3 pf in puffs) p.Disc(pf, Rand.Range(2.8f, 4.8f), delegate(IntVec3 cell) { H_Floor(p, cell, p.hi); });
                 if (Chance(0.4f))
+                {
+                    rainy.Add(c); rainW.Add(w);
                     for (float x = -w * 0.7f; x < w * 0.7f; x += 2.2f)
                     {
                         Vector3 s = c + new Vector3(x, 0f, -5f);
                         p.Line(s, s + rainDir * Rand.Range(8f, 16f), 1f, delegate(IntVec3 cell) { if (Chance(0.75f)) H_Floor(p, cell, p.lo); });
                     }
+                }
             }
             // a rainbow, laid on the floor in three bands
             Vector3 bow = PlaceSpot(p, 50, 40f);
@@ -1459,6 +1463,26 @@ namespace OpenSeas
                 if (!ok || !G_Room(p, fulg, c, 1) || !G_Joined(p, c, 60)) continue;
                 Put(p, fulg, c.x, c.z);
                 strikes.Add(p.V(c)); old++;
+            }
+            // (round 277) hail: at the foot of each curtain of rain, where it comes down out of the cloud as ice before it
+            // reaches the floor, drifts of hailstones lie heaped in the dust, two or three to a curtain
+            ThingDef hail = F("HailDrift");
+            List<Vector3> drifts = new List<Vector3>();
+            for (int i = 0; i < rainy.Count && hail != null; i++)
+            {
+                int want = Rand.RangeInclusive(2, 3);
+                for (int t = 0; t < want * 10 && want > 0; t++)
+                {
+                    Vector3 v = rainy[i] + new Vector3(Rand.Range(-rainW[i] * 0.7f, rainW[i] * 0.7f), 0f, -5f) + rainDir * Rand.Range(10f, 18f);
+                    IntVec3 c = v.ToIntVec3();
+                    if (!c.InBounds(p.map) || p.Middle(c) || c.GetTerrain(p.map) == p.hi) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in drifts) if ((o - v).magnitude < 4.5f) ok = false;
+                    foreach (Vector3 o in strikes) if ((o - v).magnitude < 4f) ok = false;
+                    if (!ok || !G_Room(p, hail, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, hail, c.x, c.z);
+                    drifts.Add(v); want--;
+                }
             }
         }
 

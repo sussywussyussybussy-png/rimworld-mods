@@ -81,4 +81,17 @@
     <passability>PassThroughOnly</passability>
     <pathCost>25</pathCost>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HailDrift</defName>
+    <label>drift of hail</label>
+    <description>Not all of what the drowned clouds let go of is rain. Some of it froze on the way down and came down as stones of ice, round and white and as big as eggs, and where the wind behind the rain heaped them they lie in drifts against whatever stood in the way, slow to melt in the cold of the floor. Cut one open and it is ringed inside like an onion, one ring for every time it fell and was blown back up. Taken apart: the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HailDrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>
