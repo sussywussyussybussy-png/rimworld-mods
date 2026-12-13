@@ -230,4 +230,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 419: the StressCracks's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StressCracksLit</defName>
+    <label>stress cracks, glowing</label>
+    <description>Stress cracks at night: the white in the cracks glows, faint and blue, as if the slab were lit from inside and the light were coming out through every crack in it, brightest where they branch. Every now and then one ticks, and a new hair of light runs a little further. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StressCracksLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(160,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 419: the SiftedGrit's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SiftedGritLit</defName>
+    <label>sifted grit, lit</label>
+    <description>Sifted grit at night: a light falls on the little cone from straight above, warm, like lamplight through a crack in a ceiling, and the grains still landing on it glint as they come down through it. Look up and there is nothing to see but dark. Something up there, on the floor above, is lit. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SiftedGritLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

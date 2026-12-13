@@ -221,4 +221,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 419: the SnailTrail's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnailTrailLit</defName>
+    <label>snail trail, glowing</label>
+    <description>A snail trail at night: the silver slime has a faint green glow to it, so you can see the whole wandering way the snail has been across the weed, all the way to the snail itself at the end of it, dark, still going. In the morning it is only silver again. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnailTrailLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(160,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
