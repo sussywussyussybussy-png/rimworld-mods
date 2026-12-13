@@ -6171,6 +6171,18 @@ much longer again for it (in MusicPct, so the pane's figure shows it). While nob
 diners put their own ears to it and hear the hollow moon: +0.3 stars. Both are named in the review and in the bar's
 pane. ErrorOnce 81241135-39. Not tested in game.
 
+### Cloud bar round (13 Dec), the ice seller's bell
+
+Backlog 54. The festival stall stood idle all summer except on festival nights and market days, and shaved ice only went
+out after a seated plate. Now, on a summer afternoon (noon to six), with the stall in the yard and a cup of shaved ice
+in the bar's reach, the stall rings its bell (the bar's bell sound) and sells a cup to somebody passing, one an hour,
+while the bar is open and in its hours (Building_SushiBar.IceBell, from the bar's tick). It sells at the bar's price
+for a thing of its worth; with a jar of berry syrup in reach the cup goes out red at twice that, using the jar, as at
+the counter (it counts towards syrupCups). Nobody is seated and nobody reviews it. Not on a festival night, at a
+banquet or a wedding. A note over the stall says what it took; the pane counts the cups and the silver
+(iceBellSold and iceBellSilver, saved as osIceBellSold and osIceBellSilver). ErrorOnce 81241142. New idea 313 (the
+ice for the children). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6239,7 +6251,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 51. ~~**The warming pot.**~~ Done 13 Dec (cloud). A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
 52. ~~**Cold sake in summer.**~~ Done 13 Dec (cloud). In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
 53. ~~**Syrup on the ice.**~~ Done 13 Dec (cloud). With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
-54. **The ice seller's bell.** With the festival stall in the yard, shaved ice is sold from it on any summer afternoon to passers-by, a cup an hour, with a small bell sound.
+54. ~~**The ice seller's bell.**~~ Done 13 Dec (cloud).
 55. ~~**Friends at the door.**~~ Done in part 13 Dec (cloud): the queue, not the stool. A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
 56. **The friend brings a guest.** Once a season a friend of the house brings somebody new, who orders what the friend orders and becomes a regular after one good visit in place of the usual run.
 57. **The runner's news.** The runner who carries a note comes back with word of the town: the catch board gains a line for a day naming which kind of diner is most likely tomorrow.
@@ -6552,6 +6564,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 311. **The pot for a guest.** A regular who comes in cold (out of doors under freezing on the way) is sat nearest the warming pot and given the first flask out of it: a quarter star, and they remember the bar on a cold night.
 312. **Warm stones.** On a winter evening the host may set stones in the warming pot's fire and wrap them in cloth for the outdoor seats: diners seated outside do not mind the cold for the evening, two logs extra.
+313. **The ice for the children.** When a party with children passes the stall on a summer afternoon, the bell rings for them first: a cup each given free, and their parents think better of the bar (a small reputation rise, once a season).
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

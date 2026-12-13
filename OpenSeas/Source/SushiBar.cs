@@ -1033,6 +1033,12 @@
 // beside the ice, a summer cup goes out red: it is offered to every purse, not only plain tastes, and sells for
 // twice the price; one jar to a cup. The review says it was red with syrup; the pane says when there is syrup.
 //
+// THE ICE SELLER'S BELL (backlog 54; IceBell, from BarTick; iceBellSold and iceBellSilver saved as osIceBellSold and
+// osIceBellSilver; a line in the pane). With the festival stall in the yard and shaved ice in reach, on a summer
+// afternoon (noon to six) while the bar is open, the stall rings its bell and sells a cup to somebody passing, one an
+// hour, at the bar's price; red with syrup, at twice that, if there is a jar in reach. No seat, no review. Not on a
+// festival night, at a banquet or a wedding.
+//
 // HOT SAKE (HotSake; in Finished at the wait and at the pour). In winter, a bar with a lit campfire or a stove
 // that is burning or powered within its stock ring warms its sake. While it pours sake and has a bottle in
 // reach, a diner's wait counts a quarter shorter (the warm cup comes out first), the review says the sake was
@@ -6251,6 +6257,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref whiteWorks, "whiteWorks");
             Scribe_Values.Look(ref stallAt, "stallAt");
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
+            Scribe_Values.Look(ref iceBellSold, "osIceBellSold", 0);
+            Scribe_Values.Look(ref iceBellSilver, "osIceBellSilver", 0);
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
@@ -10157,6 +10165,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { MarketStall(now); }      // STALL ON MARKET DAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stall on market day: " + e, 81241041); }
+            try { IceBell(now); }          // THE ICE SELLER'S BELL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice seller's bell: " + e, 81241142); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
             try { WhaleTable(); }      // THE WHALE'S OWN TABLE
@@ -11530,6 +11540,43 @@ namespace OpenSeas
             Pay(silver);
             marketSold++; marketSilver += silver;
             MoteMaker.ThrowText(stall.DrawPos, Map, "market day: " + what + ", " + silver + " silver", new Color(1f, 0.9f, 0.6f), 3.5f);
+        }
+
+        // THE ICE SELLER'S BELL (backlog 54, cloud bar round, 13 Dec; iceBellAt not saved, iceBellSold and iceBellSilver
+        // saved). On a summer afternoon (noon to six), with the festival stall in the yard and a cup of shaved ice in the
+        // bar's reach, the stall rings its little bell and sells a cup to somebody passing, one an hour, while the bar is
+        // open and in its hours: at the bar's price for a thing of its worth, and if there is berry syrup in reach the cup
+        // goes out red at twice that, using a jar, as at the counter. Nobody is seated and nobody reviews it. Not on a
+        // festival night, at a banquet or a wedding. Counted in the inspect pane.
+        int iceBellAt;
+        public int iceBellSold, iceBellSilver;
+        void IceBell(int now)
+        {
+            if (now < iceBellAt || !Spawned || !open || !Hours || FestivalNow || BanquetOn || WeddingNow) return;
+            iceBellAt = now + 2500;
+            if (BarProgress.SeasonIndex(Map) != 1) return;
+            int hour = GenLocalDate.HourOfDay(Map);
+            if (hour < 12 || hour >= 18) return;
+            Thing stall = BarProgress.StallNear(this);
+            if (stall == null) return;
+            Thing ice = InReach(IceName);
+            if (ice == null) return;
+            Thing syrup = InReach(SyrupName);
+            int silver = Mathf.Max(1, Mathf.RoundToInt(ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f)));
+            UseNote(ice);
+            Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
+            if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
+            if (syrup != null)
+            {
+                UseNote(syrup);
+                Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
+                if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+                syrupCups++;
+            }
+            Pay(silver);
+            iceBellSold++; iceBellSilver += silver;
+            Sound("OS_Bar_Bell");
+            MoteMaker.ThrowText(stall.DrawPos, Map, "*ting* shaved ice" + (syrup != null ? ", red" : "") + ": " + silver + " silver", new Color(0.75f, 0.9f, 1f), 3.5f);
         }
 
         // SOMEBODY AT THE STALL (backlog 35, cloud bar round, 13 Dec). On a festival night, an apprentice who is free (not
@@ -16592,6 +16639,7 @@ if (BarProgress.FishOfDay != null)
             if (boxesSold > 0) sb.AppendLine("Boxes of matcha sweets sold to take home: " + boxesSold + ".");      // A BOX TO TAKE HOME
             if (sweetsGiven > 0) sb.AppendLine("Matcha sweets given to children: " + sweetsGiven + ".");      // SWEETS FOR THE CHILDREN
             if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
+            if (iceBellSold > 0) sb.AppendLine("Shaved ice sold from the stall on summer afternoons, to the bell: " + iceBellSold + (iceBellSold == 1 ? " cup" : " cups") + " (" + iceBellSilver + " silver).");      // THE ICE SELLER'S BELL
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
