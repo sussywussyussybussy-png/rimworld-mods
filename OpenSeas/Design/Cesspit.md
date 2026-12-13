@@ -7688,3 +7688,7 @@ When the pit bar's host carries the "pit diver" title (OS_PitDiverTitle, earned 
 
 ### Cloud bar round (13 Dec), the deep's menu
 The pit bar keeps a list of every kind of cesspit creature it has served a dish of (`PitFeast.CreatureOf`), at any pit bar, banquets included. At 10, 25, 50 and 100 kinds, a letter names the creature that made the mark, and every pit bar's reputation rises by 3. The inspect pane shows "The deep's menu: N kinds of cesspit creature served (next mark M)". menuServed and menuStep are saved. Code is `PitBar.MenuServed`; ErrorOnce 81241042. Not tested in game.
+
+### Cloud bar round (13 Dec), postcards from below
+
+Every place in the cesspit the colony has found (CesspitDive.seen) has a postcard of it pinned up behind the counter of every pit sushi bar: +1 beauty to the bar for each, up to 24 (StatPart_FameScroll, beside the ten-thousand-plates bonus; PitBar.PostcardsBeauty). Places found before the bar was built count too. When a new place is found while the pit bar is unlocked and one stands, a message says its postcard has gone up (PitBar.Postcard, from CesspitDive.Entered). The inspect pane counts them and names the newest (PitBar.PostcardLine, in PitBarSign). ErrorOnce 81241047. Not tested in game.

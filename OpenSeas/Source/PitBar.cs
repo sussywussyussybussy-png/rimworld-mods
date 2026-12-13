@@ -441,6 +441,46 @@ namespace OpenSeas
             return "The deep's menu: " + n + " kinds of cesspit creature served" + (pb.menuStep < MenuMarks.Length ? " (next mark " + MenuMarks[pb.menuStep] + ")" : "") + ".";
         }
 
+        // POSTCARDS FROM BELOW (cloud bar round, 13 Dec). Every place in the cesspit the colony has found (CesspitDive.seen)
+        // has a postcard of it pinned up behind the counter of every pit bar: each one is worth PostcardBeauty to the bar
+        // (StatPart_FameScroll), up to PostcardsMost. When a new place is found while a pit bar stands, a message says its
+        // postcard has gone up. The inspect pane counts them and names the newest.
+        public const float PostcardBeauty = 1f;
+        public const int PostcardsMost = 24;
+        public static int Postcards()
+        {
+            CesspitDive d = CesspitDive.Get;
+            return d == null || d.seen == null ? 0 : d.seen.Count;
+        }
+        public static float PostcardsBeauty(Building_SushiBar bar)
+        {
+            if (bar == null || bar.def.defName != BarDef) return 0f;
+            return PostcardBeauty * Mathf.Min(PostcardsMost, Postcards());
+        }
+        public static void Postcard(PitBiome b)
+        {
+            if (b == null || !Unlocked) return;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BarDef);
+            if (bd == null) return;
+            Thing at = null;
+            foreach (Map m in Find.Maps)
+            {
+                List<Thing> bars = m.listerThings.ThingsOfDef(bd);
+                if (bars.Count > 0) { at = bars[0]; break; }
+            }
+            if (at == null) return;
+            int n = Postcards();
+            Messages.Message("A postcard of " + b.name + " has been pinned up behind the counter of the pit sushi bar: " + n + (n == 1 ? " place" : " places") + " of the cesspit on the wall now" + (n > PostcardsMost ? " (the wall is full; they overlap)." : "."), new LookTargets(at), MessageTypeDefOf.PositiveEvent, false);
+        }
+        public static string PostcardLine()
+        {
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.seen == null || d.seen.Count == 0) return null;
+            PitBiome last = PitBiomes.Named(d.seen[d.seen.Count - 1]);
+            int n = d.seen.Count;
+            return "Postcards from below behind the counter: " + n + (n == 1 ? " place" : " places") + " of the cesspit (+" + (PostcardBeauty * Mathf.Min(PostcardsMost, n)).ToString("0") + " beauty)" + (last == null ? "" : ", the newest of " + last.name) + ".";
+        }
+
         // is name one of the names in "A", "A and B" or "A, B and C"?
         static bool Holds(string by, string name)
         {
