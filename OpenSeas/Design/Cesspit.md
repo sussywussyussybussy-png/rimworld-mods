@@ -7679,3 +7679,6 @@ Files: Source/PitBar.cs (WeatherSeen; saved), Source/SushiBar.cs (Finished), Sou
 
 ### Cloud bar round (13 Dec), the diver's tale
 A diver who comes up out of the whirlpool has a story. For six hours afterwards, while they stand within 6 cells of a pit bar, a diner who finishes a plate there hears it and rates the plate a quarter star higher ("and heard Okoro tell of the Drowned Sky"). The closest teller is used, up to three tellings per dive. On a dive's first telling the diver gets 60 Social XP and "told the tale of the deep" (+3 mood for a day). Not at banquets. The bar's inspect pane counts the plates. Code is `PitBar.DiverTale`; `PitBar.Surfaced` records the layer and the time. Not tested in game.
+
+### Cloud bar round (13 Dec), a coin for the water
+A visiting diner who rates a pit bar plate four stars or more throws a coin into the crystal water for luck, one time in three ("a coin for the water" over them). It only happens with crystal water within 12 cells of the bar. The coins add up, to 30 at most. The next colonist to come up out of the whirlpool brings them up, 3 silver each, with a message. The inspect pane shows the coins waiting and the coins brought up so far. Not at banquets. Code is `PitBar.CoinThrown`, plus `CoinsUp` in `PitBar.Surfaced`. ErrorOnce 81241030 and 81241031. Not tested in game.

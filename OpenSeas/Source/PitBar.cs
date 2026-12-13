@@ -53,6 +53,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref surfacePlates, "osPitBarSurfacePlates", 0);
             Scribe_Values.Look(ref weatherPlates, "osPitBarWeatherPlates", 0);
             Scribe_Values.Look(ref talePlates, "osPitBarTalePlates", 0);
+            Scribe_Values.Look(ref coinsIn, "osPitBarCoinsIn", 0);
+            Scribe_Values.Look(ref coinsUp, "osPitBarCoinsUp", 0);
         }
 
         public override void GameComponentTick()
@@ -231,6 +233,8 @@ namespace OpenSeas
                 if (from != null) { pb.tales[p.thingIDNumber] = from.name; pb.taleTick[p.thingIDNumber] = Find.TickManager.TicksGame; pb.taleTold.Remove(p.thingIDNumber); }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] remembering the diver's tale: " + e, 81241026); }
+            try { CoinsUp(pb, p); }                                 // A COIN FOR THE WATER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the diners' coins brought up: " + e, 81241030); }
             ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BarDef);
             if (bd == null) return;
             bool seated = false, any = false;
@@ -333,6 +337,40 @@ namespace OpenSeas
             pb.talePlates++;
             why += ", and heard " + teller.LabelShort + " tell of " + layerName;
             return stars + TaleStars;
+        }
+
+        // A COIN FOR THE WATER (cloud bar round, 13 Dec). A diner at a pit bar who liked the plate (CoinStars or better) may
+        // throw a coin into the crystal water on the way out, for luck, the way people do at any water worth looking at:
+        // one in CoinOdds, and only with crystal water within 12 cells. The coins go down to the wishing floor with all
+        // the others, but the divers pass them on the way: the next of the colony's divers up out of the whirlpool brings
+        // up what has been thrown since the last one, CoinSilver silver each, CoinsMost at most (the rest are lost). Not at
+        // banquets. Counted in the inspect pane.
+        public const float CoinStars = 4f;
+        public const int CoinOdds = 3, CoinSilver = 3, CoinsMost = 30;
+        public int coinsIn, coinsUp;
+        public static void CoinThrown(Building_SushiBar bar, Pawn diner, float stars)
+        {
+            PitBar pb = Get;
+            if (pb == null || bar == null || diner == null || bar.def.defName != BarDef || !bar.Spawned || stars < CoinStars) return;
+            if (diner.Faction == Faction.OfPlayer || Rand.Range(0, CoinOdds) != 0) return;
+            Map map = bar.Map;
+            bool water = false;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, 12f, true))
+                if (c.InBounds(map) && CesspitFish.IsCrystal(c, map)) { water = true; break; }
+            if (!water) return;
+            pb.coinsIn = Mathf.Min(CoinsMost, pb.coinsIn + 1);
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.5f), map, "a coin for the water", new Color(0.95f, 0.9f, 0.7f), 3.5f);
+        }
+        static void CoinsUp(PitBar pb, Pawn p)
+        {
+            if (pb.coinsIn <= 0 || !p.Spawned) return;
+            int n = pb.coinsIn;
+            pb.coinsIn = 0;
+            pb.coinsUp += n;
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = n * CoinSilver;
+            GenPlace.TryPlaceThing(silver, p.Position, p.Map, ThingPlaceMode.Near);
+            Messages.Message(p.LabelShort + " came up out of the whirlpool with a fistful of coins the pit bar's diners have thrown in for luck since the last diver: " + n * CoinSilver + " silver. Someone's luck, anyway.", new LookTargets(silver), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // is name one of the names in "A", "A and B" or "A, B and C"?

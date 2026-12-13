@@ -14825,6 +14825,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the record holder at the pit bar: " + e, 81241011); }
             try { if (!feast) stars = PitBar.DiverTale(this, diner, stars, ref why); }      // THE DIVER'S TALE (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver's tale at the pit bar: " + e, 81241027); }
+            try { if (!feast) PitBar.CoinThrown(this, diner, stars); }      // A COIN FOR THE WATER (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a coin for the pit bar's water: " + e, 81241031); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's old menu: " + e, 81241008); }
             try { if (stars >= 5f && !feast && !rival) why += Rival.StyleBeaten(def); }       // THE RIVAL'S MENU (BarProgress.cs)
