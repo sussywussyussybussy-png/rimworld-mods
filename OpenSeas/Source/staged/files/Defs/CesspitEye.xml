@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 326 of the perfect cesspit: tear salt crusted in the creases of the lids (PitPlacesH.cs, EyeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TearSalt</defName>
+    <label>tear salt</label>
+    <description>Salt crusted in a crease of the great lid, where tears have run out over the rim of the eye and down into the folds of the skin and dried there, a tear at a time, for longer than anyone has been coming down to look. The crust is built up in little square crystals, white and bitter, with a tide-mark round the place where each tear stopped; here and there one is still standing wet in the middle of its ring, warm as a bath. Nobody knows what the eye is weeping for. Taken apart: the salt, scraped up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TearSalt</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

@@ -2165,6 +2165,44 @@ namespace OpenSeas
             Pad(p, corner, 4f, lid); Pad(p, corner + new Vector3(4f * cs, 0f, 4f * sn), 2f, p.lo);
             Unshut(p);
             p.Rim(4f);
+            // (round 326) tear salt in the creases of the lids, where the tears have run out over the rim and down into the
+            // folds and dried a tear at a time: crusts in short runs along each crease, thinner further out
+            ThingDef salt = F("TearSalt");
+            List<IntVec3> creases = new List<IntVec3>();
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                if (c.GetTerrain(p.map) != p.lo || c.DistanceToEdge(p.map) < 6 || p.Solid(c)) continue;
+                Vector3 lc = local(p.V(c));
+                float uc = lc.x / hw;
+                if (Mathf.Abs(uc) < 1f && Mathf.Abs(lc.z) <= hh * (1f - uc * uc)) continue;                // the eye itself
+                creases.Add(c);
+            }
+            creases.Shuffle();
+            List<Vector3> runs = new List<Vector3>();
+            int wantRuns = Mathf.RoundToInt(p.Reach * 0.55f);
+            foreach (IntVec3 c in creases)
+            {
+                if (salt == null || runs.Count >= wantRuns) break;
+                Vector3 v = p.V(c);
+                Vector3 lc = local(v);
+                float uc = Mathf.Clamp(lc.x / hw, -1f, 1f), outC = Mathf.Abs(lc.z) - hh * (1f - uc * uc);
+                if (outC > 40f && !Chance(0.4f)) continue;                                               // fewer further out
+                bool ok = true;
+                foreach (Vector3 o in runs) if ((o - v).magnitude < 7f) ok = false;
+                if (!ok || !G_Room(p, salt, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, salt, c.x, c.z);
+                runs.Add(v);
+                // one or two more along the same crease
+                int more = Rand.RangeInclusive(1, 3);
+                for (int k = 0; k < 16 && more > 0; k++)
+                {
+                    IntVec3 q = c + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                    if (!q.InBounds(p.map) || q.GetTerrain(p.map) != p.lo || q.GetEdifice(p.map) != null || q.DistanceToEdge(p.map) < 6) continue;
+                    if ((p.V(q) - v).magnitude < 1.9f || !G_Room(p, salt, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, salt, q.x, q.z);
+                    more--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the upside-down sea
