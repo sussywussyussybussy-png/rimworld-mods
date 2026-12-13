@@ -51,6 +51,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref surfaceTick, "osPitBarSurfaceTick", -1);
             Scribe_Values.Look(ref surfaceBy, "osPitBarSurfaceBy");
             Scribe_Values.Look(ref surfacePlates, "osPitBarSurfacePlates", 0);
+            Scribe_Values.Look(ref weatherPlates, "osPitBarWeatherPlates", 0);
         }
 
         public override void GameComponentTick()
@@ -252,6 +253,32 @@ namespace OpenSeas
             pb.surfacePlates++;
             why += ", and saw " + pb.surfaceBy + " come up out of the whirlpool";
             return stars + SurfaceStars;
+        }
+
+        // WEATHER ON THE WATER (cloud bar round, 13 Dec). The pit bar faces the crystal water, and the weather over it is part
+        // of the meal. In fog, a quarter star ("with the fog lying on the crystal water"); in rain or snow, for a diner whose
+        // seat is under a roof, a quarter star ("watching the rain come down on the crystal water from under the roof", or
+        // the snow); in rain without a roof, nothing. Only with crystal water within 12 cells of the bar. Not at banquets.
+        public const float WeatherStars = 0.25f;
+        public int weatherPlates;
+        public static float WeatherSeen(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            if (bar == null || diner == null || bar.def.defName != BarDef || !bar.Spawned || !diner.Spawned || diner.Map != bar.Map) return stars;
+            Map map = bar.Map;
+            WeatherDef w = map.weatherManager.curWeather;
+            if (w == null || w.defName.NullOrEmpty()) return stars;
+            string n = w.defName;
+            bool fog = n.Contains("Fog"), snow = n.Contains("Snow"), rain = !snow && (n.Contains("Rain") || n.Contains("Storm"));
+            if (!fog && !snow && !rain) return stars;
+            if ((rain || snow) && !map.roofGrid.Roofed(diner.Position)) return stars;
+            bool water = false;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(bar.Position, 12f, true))
+                if (c.InBounds(map) && CesspitFish.IsCrystal(c, map)) { water = true; break; }
+            if (!water) return stars;
+            PitBar p = Get;
+            if (p != null) p.weatherPlates++;
+            why += fog ? ", with the fog lying on the crystal water" : snow ? ", watching the snow come down on the crystal water from under the roof" : ", watching the rain come down on the crystal water from under the roof";
+            return stars + WeatherStars;
         }
 
         // is name one of the names in "A", "A and B" or "A, B and C"?

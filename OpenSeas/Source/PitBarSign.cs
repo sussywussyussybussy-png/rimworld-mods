@@ -49,6 +49,7 @@ namespace OpenSeas
                     CesspitDive cd = CesspitDive.Get;                            // THE RECORD HOLDER AT THE BAR
                     if (cd != null && !cd.deepestBy.NullOrEmpty() && cd.deepest >= 2) add += "\nKnown here: " + cd.deepestBy + ", deeper than anyone" + (pb != null && pb.holderPlates > 0 ? " (seen at the bar by " + pb.holderPlates + " diners)" : "") + ".";
                     if (pb != null && pb.surfacePlates > 0) add += "\nPlates eaten as a diver came up out of the whirlpool: " + pb.surfacePlates + ".";      // UP OUT OF THE WHIRLPOOL
+                    if (pb != null && pb.weatherPlates > 0) add += "\nPlates eaten with weather on the water (fog, or rain or snow from under a roof): " + pb.weatherPlates + ".";      // WEATHER ON THE WATER
                     PitBiome openL = PitBar.OpenLayer();                         // TODAY'S DEPTH
                     if (openL != null) add += "\nToday's depth: " + openL.name + ". A plate of one of its creatures is eaten as news while the dive lasts" + (pb != null && pb.depthPlates > 0 ? " (" + pb.depthPlates + " so far)" : "") + ".";
                     else if (pb != null && pb.depthPlates > 0) add += "\nPlates eaten fresh from the layer being dived: " + pb.depthPlates + ".";

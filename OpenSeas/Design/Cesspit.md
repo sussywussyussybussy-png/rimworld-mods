@@ -7672,3 +7672,7 @@ Files: Source/PitBar.cs (OpenLayer, TodaysDepth; saved), Source/PitBarSign.cs, S
 ### Cloud bar round (13 Dec), up out of the whirlpool
 When one of the colony's divers comes up out of the whirlpool onto the surface (CesspitDive.SurfaceUp, from the first layer) and a pit sushi bar stands on that map, everyone eating there has something to talk about: for an hour every plate finished at it is a quarter star better ("and saw Okoro come up out of the whirlpool"), and if anyone is seated at the moment the diver comes up, "Bravo!" goes up over them. Not at banquets. The inspect pane counts the plates. ErrorOnce 81241018, 81241019.
 Files: Source/PitBar.cs (Surfaced, SurfaceSeen; saved), Source/CesspitDive.cs (SurfaceUp), Source/SushiBar.cs (Finished), Source/PitBarSign.cs
+
+### Cloud bar round (13 Dec), weather on the water
+The weather over the crystal water is part of a meal at the pit sushi bar (only with crystal water within 12 cells of it). In fog, a quarter star better ("with the fog lying on the crystal water"). In rain or snow, a quarter star for a diner whose seat is under a roof ("watching the rain come down on the crystal water from under the roof"), and nothing for one out in it. Not at banquets. The inspect pane counts the plates. ErrorOnce 81241023.
+Files: Source/PitBar.cs (WeatherSeen; saved), Source/SushiBar.cs (Finished), Source/PitBarSign.cs

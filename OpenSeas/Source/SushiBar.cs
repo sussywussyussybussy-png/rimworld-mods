@@ -14819,6 +14819,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] today's depth at the pit bar: " + e, 81241015); }
             try { if (!feast) stars = PitBar.SurfaceSeen(this, stars, ref why); }      // UP OUT OF THE WHIRLPOOL (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver seen surfacing from the pit bar: " + e, 81241019); }
+            try { if (!feast) stars = PitBar.WeatherSeen(this, diner, stars, ref why); }      // WEATHER ON THE WATER (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the weather on the pit bar's water: " + e, 81241023); }
             try { if (!feast) stars = PitBar.RecordHolder(this, diner, stars, ref why); }      // THE RECORD HOLDER AT THE BAR (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the record holder at the pit bar: " + e, 81241011); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
