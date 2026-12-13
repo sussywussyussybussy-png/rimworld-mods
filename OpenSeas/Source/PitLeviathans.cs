@@ -131,6 +131,7 @@ namespace OpenSeas
         public int lastSlainTick = -1;         // when it was last slain (the night of the slaying, PitLeviathanDishes.Abroad)
         public int slayerId = -1, slayerTold;  // THE SLAYER AT THE COUNTER (PitSlayer.cs): who struck the last blow, and how often they have told it
         public string slayerName;
+        public bool placeLaid;                 // THE PLACE LAID (PitSlayer.cs): a place has been laid at the pit bar for its slayer, dead
         public Pawn pawn;
         public Thing omenLight;
         public bool provoked, scarred;
@@ -164,6 +165,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref slayerId, "slayerId", -1);
             Scribe_Values.Look(ref slayerTold, "slayerTold", 0);
             Scribe_Values.Look(ref slayerName, "slayerName");
+            Scribe_Values.Look(ref placeLaid, "placeLaid", false);
             Scribe_Values.Look(ref provoked, "provoked", false);
             Scribe_Values.Look(ref scarred, "scarred", false);
             Scribe_Values.Look(ref lastHp, "lastHp", 1f);

@@ -6471,6 +6471,14 @@ the bar's name rises half a point. A trader on the bar's map while a hunter is o
 trader (OS_Bar_AskedAfter, +3, two days, and a message). PitSlayer.Hunter, Kills, Asked. ErrorOnce 81241237. Not tested
 in the game.
 
+### Cloud bar round (13 Dec), the place laid
+
+Backlog 344. When a leviathan's slayer has died (found among the dead world pawns or the corpses on any map), the next
+dish of that leviathan reviewed at the pit bar comes with a place laid beside it at the counter, a plate and a cup and
+the stool pulled out: 0.4 star, and the review says so; every person within twelve cells of the bar remembers it
+(OS_Bar_PlaceLaid, +3, a day), and a message. Once for each slayer: PitLeviathanRecord.placeLaid, saved, and cleared
+when a new slayer is recorded. PitSlayer.PlaceLaid and DeadNow. ErrorOnce 81241242. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6883,7 +6891,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 341. ~~**The slayer at the counter.**~~ Done 13 Dec (cloud). The colonist who struck the last blow at a leviathan is its slayer: when its dish is served with them by the bar, the diner asks how it was done and they tell it, half a star more.
 342. ~~**The slayer's toast.**~~ Done 13 Dec (cloud).
 343. ~~**A hunter of the deep.**~~ Done 13 Dec (cloud).
-344. **The place laid.** When a leviathan's slayer dies, the next dish of that leviathan served at the pit bar is served with a place laid for them at the counter, and every diner there that evening remembers it.
+344. ~~**The place laid.**~~ Done 13 Dec (cloud).
 345. **The story bought.** A trader at the bar while a slayer tells their story offers silver for it, to tell at other fires: the slayer may take it, and the leviathan is heard of in that faction's settlements.
 346. **The eye in brine.** The eye of a slain leviathan kept in a jar of brine in the pit bar's reach turns at night to follow the host: a diner who notices it is thrilled or unsettled, by their nature, and says so in the review.
 347. **The night of the deep.** On the night a leviathan is slain the pit bar opens late for the divers who were there: each is seated free and served the best in reach, and the bar's name rises a little for every one of them.

@@ -2421,4 +2421,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 344: the place laid (PitSlayer.PlaceLaid). -->
+  <ThoughtDef>
+    <defName>OS_Bar_PlaceLaid</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a place laid for the slayer</label>
+        <description>There was a place laid at the counter tonight, a plate and a cup and the stool pulled out, for the diver who slew the leviathan, who is dead. Nobody sat in it. Nobody needed to say why.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

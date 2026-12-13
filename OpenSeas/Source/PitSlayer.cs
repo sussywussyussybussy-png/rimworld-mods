@@ -21,7 +21,14 @@
 // the review says so; the first time each day at each bar, the hunter remembers it (OS_Bar_StoodFor, +4, a day) and the
 // bar's name rises by HunterFame. And a trader on the bar's map while a hunter is on it asks after them by name, once
 // for each trader: the hunter remembers it (OS_Bar_AskedAfter, +3, two days), and a message. The day keys are kept in
-// PitLeviathans.barServed and yesterday's let go. ErrorOnce 81241237 (in SushiBar.cs). C# 5.
+// PitLeviathans.barServed and yesterday's let go. ErrorOnce 81241237 (in SushiBar.cs).
+//
+// THE PLACE LAID (13 Dec, backlog 344). When a leviathan's slayer has died, the next dish of that leviathan reviewed at
+// the pit bar is served with a place laid for them at the counter, a plate and a cup and their stool pulled out: the
+// dish is PlaceStars better and the review says so, and every person within PlaceNear of the bar remembers it
+// (OS_Bar_PlaceLaid, +3, a day), and a message. Once for each slayer (PitLeviathanRecord.placeLaid, saved; cleared when a
+// new slayer is recorded). The slayer is looked for among the dead world pawns and the corpses on every map.
+// ErrorOnce 81241242 (in SushiBar.cs). C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -37,6 +44,8 @@ namespace OpenSeas
         public const float ToastStars = 0.3f, ToastFame = 1f;
         public const float HunterNear = 10f, HunterStars = 0.25f, HunterFame = 0.5f;
         public const string StoodThought = "OS_Bar_StoodFor", AskedThought = "OS_Bar_AskedAfter";
+        public const float PlaceStars = 0.4f, PlaceNear = 12f;
+        public const string PlaceThought = "OS_Bar_PlaceLaid";
 
         // at the slaying, before the record lets go of the dead leviathan
         public static void Record(PitLeviathanRecord r, Map map, Pawn dead, int now)
@@ -57,6 +66,7 @@ namespace OpenSeas
             r.slayerId = best.thingIDNumber;
             r.slayerName = best.LabelShort;
             r.slayerTold = 0;
+            r.placeLaid = false;
             PitLeviathans g = PitLeviathans.Get;
             if (g == null) return;
             if (g.hunts == null) g.hunts = new List<string>();
@@ -66,6 +76,49 @@ namespace OpenSeas
             List<string> now2 = Kills(best.thingIDNumber);
             if (had < 2 && now2.Count >= 2)
                 Messages.Message(best.LabelShort + " has slain " + now2[0] + " and " + now2[1] + ": two of the deep's leviathans, by one hand. Word goes round the bars that there is a hunter of the deep in the colony, and the next trader through will ask after " + best.LabelShort + " by name.", new LookTargets(best), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // is the colonist with this id dead? (a dead world pawn, or a corpse on any map)
+        static bool DeadNow(int id)
+        {
+            if (id <= 0) return false;
+            if (Find.WorldPawns != null)
+                foreach (Pawn p in Find.WorldPawns.AllPawnsDead)
+                    if (p != null && p.thingIDNumber == id) return true;
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                List<Thing> corpses = maps[m].listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+                for (int i = 0; i < corpses.Count; i++)
+                {
+                    Corpse c = corpses[i] as Corpse;
+                    if (c != null && c.InnerPawn != null && c.InnerPawn.thingIDNumber == id) return true;
+                }
+            }
+            return false;
+        }
+
+        // in the review at the pit bar: a place laid for the dead slayer
+        public static float PlaceLaid(Building_SushiBar bar, ThingDef dish, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.def.defName != PitBar.BarDef) return stars;
+            PitLeviathan l = PitLeviathanDishes.Of(dish);
+            if (l == null) return stars;
+            PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
+            if (r == null || r.slayerId <= 0 || r.placeLaid || Slayer(bar.Map, r.slayerId) != null || !DeadNow(r.slayerId)) return stars;
+            r.placeLaid = true;
+            string who = string.IsNullOrEmpty(r.slayerName) ? "the diver who slew it" : r.slayerName;
+            why += ", and a place laid at the counter for " + who + ", who slew " + l.Name + " and is dead";
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(PlaceThought);
+            IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn p = all[i];
+                if (p == null || p.Dead || !p.RaceProps.Humanlike || !p.Position.InHorDistOf(bar.Position, PlaceNear)) continue;
+                if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            }
+            Messages.Message("The first " + dish.label + " served at " + bar.Label + " since " + who + " died came with a place laid beside it at the counter: a plate, a cup, the stool pulled out, for whoever slew " + l.Name + ". Nobody sat in it. Everybody at the bar that evening will remember it.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+            return stars + PlaceStars;
         }
 
         // the names of the different leviathans a colonist has slain
