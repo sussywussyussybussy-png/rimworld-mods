@@ -6487,6 +6487,10 @@ leviathan heard of in that faction's settlements (five goodwill with it), and a 
 ("Story:trader id" in PitLeviathans.barServed). PitSlayer.Bought, from PitSlayer.Review (ErrorOnce 81241232). Not tested
 in the game.
 
+### Cloud bar round (13 Dec), the eye in brine
+
+Backlog 346. The first time each cesspit leviathan is slain, one of its eyes is put up in a jar of brine where it fell (OS_PitLeviathanEyeJar, a PitEyeJar that keeps the leviathan's name, so it reads "eye of the Lantern Thief in brine"), with a message to keep it by the pit bar. At the pit bar between 20h and 5h, with the jar in the bar's reach, a diner notices it turn to follow the host (0.3): diners of a hard nature (psychopath, bloodlust, steadfast or iron-willed) are thrilled, +0.2 stars and OS_Bar_EyeThrilled (+3); soft ones (nervous, volatile, kind, wimp) are unsettled, -0.1 and OS_Bar_EyeUnsettled (-3); anyone else goes by their id, so a diner always takes it the same way. PitEyeInBrine.cs; art_eyejar.py; ErrorOnce 81241247 (PitLeviathans.cs), 81241248 (SushiBar.cs). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6901,7 +6905,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 343. ~~**A hunter of the deep.**~~ Done 13 Dec (cloud).
 344. ~~**The place laid.**~~ Done 13 Dec (cloud).
 345. ~~**The story bought.**~~ Done 13 Dec (cloud).
-346. **The eye in brine.** The eye of a slain leviathan kept in a jar of brine in the pit bar's reach turns at night to follow the host: a diner who notices it is thrilled or unsettled, by their nature, and says so in the review.
+346. ~~**The eye in brine.**~~ Done 13 Dec (cloud).
 347. **The night of the deep.** On the night a leviathan is slain the pit bar opens late for the divers who were there: each is seated free and served the best in reach, and the bar's name rises a little for every one of them.
 348. **The bowl of the deep.** A stock from the bones of three different leviathans, simmered a day at the pit counter: one bowl warms, numbs and steadies all at once, and is served at the pit bar only.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".

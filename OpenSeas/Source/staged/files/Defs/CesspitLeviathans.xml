@@ -2434,4 +2434,62 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- THE EYE IN BRINE (PitEyeInBrine.cs, backlog 346, 13 Dec). -->
+  <ThingDef>
+    <defName>OS_PitLeviathanEyeJar</defName>
+    <label>leviathan eye in brine</label>
+    <description>One of a cesspit leviathan's eyes, taken the day it was slain and put up in a squat jar of yellow-green brine under a waxed cloth: a great pale ball veined red, a gold iris, a black slit of a pupil, a strand of nerve trailing down. By day it lies still. At night, everyone at the pit bar swears, it turns to follow whoever is behind the counter. Some diners love it. Some cannot eat for it.</description>
+    <thingClass>OpenSeas.PitEyeJar</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/EyeJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>2</Mass>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.1</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>OS_Bar_EyeThrilled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the eye in brine watched</label>
+        <description>The leviathan's eye in its jar behind the pit bar turned in the dark to follow the host. I saw it. I want to see it again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_EyeUnsettled</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the eye in brine watched</label>
+        <description>The leviathan's eye in its jar behind the pit bar turned in the dark to follow the host. Dead things should not do that. I could not finish my plate.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
