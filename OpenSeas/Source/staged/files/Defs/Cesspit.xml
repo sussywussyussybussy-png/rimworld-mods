@@ -17310,6 +17310,37 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 396: the open water between the curtains -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedZooids</defName>
+    <label>fallen links</label>
+    <description>A length of the living chain that broke off the curtain overhead and sank: a string of little clear animals, each one a bell or a leaf or a feeding tentacle, still joined on their one thread and lying in loops on the black silt. They have not quite died yet. Each still holds a little of the violet, fading from the ends in. Here and there along the thread a bead of eggs. Taken apart: the eggs, if there are any.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedZooids</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(150,110,240,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnowMounds</defName>
+    <label>marine snow</label>
+    <description>What falls through the curtain's light all the time, very slowly, like snow: flakes of everything that ever lived further up, dead and drifting down. Down here it has drifted into soft pale heaps against the stones and in the hollows of the silt, light as ash, and it goes up in a cloud if anything touches it. Across one heap runs the double row of dimples a sea pig left walking over it. Taken apart: a pinch of salt, when the rest has been rinsed away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnowMounds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassSponge</defName>

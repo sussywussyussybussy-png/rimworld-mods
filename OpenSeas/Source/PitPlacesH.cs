@@ -105,6 +105,28 @@ namespace OpenSeas
                     Put(p, bottles, b2.x, b2.z); n--;
                 }
             }
+            // (round 396) the open water between the curtains: close under a chain, lengths of it that broke off and sank,
+            // still faintly lit; further out, the marine snow that falls through the light, drifted into soft heaps
+            {
+                ThingDef zooids = F("ShedZooids"), snow = F("SnowMounds");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c) || c.GetTerrain(p.map) != p.main) continue;
+                        float near = 99f;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 6f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            Building e = o.GetEdifice(p.map);
+                            if (e != null && e.def == chain) { float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z)); if (dd < near) near = dd; }
+                        }
+                        if (near < 2.5f) continue;                                                     // not in the curtain itself
+                        ThingDef t = near <= 6f ? zooids : snow;
+                        if (t == null || !Chance(near <= 6f ? 0.5f : 0.6f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
 
         // ---------------------------------------------------------------- the brine lake

@@ -823,7 +823,9 @@ namespace OpenSeas
             { "GlassCloche",   new[] { Y("Steel", 0, 1) } },
             { "GlassSeedheads", new[] { Y("Silver", 0, 2) } },
             { "GlassSeedheadsLit", new[] { Y("Silver", 0, 2) } }, // round 395: its night twin
-            { "FallenPanes",   new[] { Y("Steel", 1, 2) } },
+            { "FallenPanes",   new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } },
+            { "ShedZooids",    new[] { Y("OS_PitEggs", 0, 2) } },
+            { "SnowMounds",    new[] { Y("OS_SeaSalt", 0, 1) } },
             // the hospital
             { "OperatingTable",  new[] { Y("Steel", 6, 12), Y("MedicineIndustrial", 0, 1) } },
             { "DispensaryShelf",  new[] { Y("WoodLog", 2, 4), Y("MedicineHerbal", 1, 3), Y("MedicineIndustrial", 0, 1) } },
