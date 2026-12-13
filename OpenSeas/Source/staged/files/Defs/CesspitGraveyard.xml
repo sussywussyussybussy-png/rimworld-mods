@@ -43,4 +43,29 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 397: the spilled cargo close under the wrecks, and the sunk buoys out in the open silt (GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpilledCargo</defName>
+    <label>spilled cargo</label>
+    <description>What a wreck was carrying when she went down, spilled out of her side across the silt: crates burst open at the corners, a barrel staved in with its hoops sprung, and what was in them gone soft and grey. A bolt of cloth has unrolled a little way over the silt, and the crabs have been through the rest. Taken apart: the staves and planks, and what cloth can still be rinsed out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpilledCargo</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkBuoys</defName>
+    <label>sunk buoy</label>
+    <description>A mooring buoy, iron, once painted in red and white bands, that marked where a ship went down until its own chain rusted through and it followed her. It lies on its side in the open silt, half sunk, the paint gone to flakes and rust, with the stub of its chain trailing off and the weed grown up it. Taken apart: the iron of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkBuoys</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

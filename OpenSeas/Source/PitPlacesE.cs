@@ -553,6 +553,30 @@ namespace OpenSeas
                 if (!w) { if (G_Room(p, winch, c, 1) && G_Joined(p, c, 60)) { Put(p, winch, c.x, c.z); w = true; } continue; }
                 if (G_Room(p, fittings, c, 1) && G_Joined(p, c, 60)) { Put(p, fittings, c.x, c.z); piles--; }
             }
+            // (round 397) close under the wrecks, out of their sides, the cargo they were carrying: burst crates and staved-in
+            // barrels spilled over the silt; out in the open silt, far from any of them, the buoys that marked where they
+            // went down, sunk after them and lying on their sides with the weed grown up their chains
+            {
+                ThingDef cargo = F("SpilledCargo"), buoy = F("SunkBuoys");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;                                      // not in a hull or a heap
+                        float near = 99f;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 9f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            Building e = o.GetEdifice(p.map);
+                            if (e != null && e.def == ThingDefOf.Wall) { float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z)); if (dd < near) near = dd; }
+                        }
+                        ThingDef t = near >= 1.5f && near <= 5f ? cargo : near > 9f ? buoy : null;
+                        if (t == null || !Chance(t == cargo ? 0.55f : 0.3f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
 
         // a hull: pointed at the bow, square at the stern, open in places; timbers in her, and her bits about her

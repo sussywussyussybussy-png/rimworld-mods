@@ -467,6 +467,8 @@ namespace OpenSeas
             { "SalvageWinch",   new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 185: the ship graveyard
             { "SalvageWinchLit", new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 206: its night twin
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
+            { "SpilledCargo",   new[] { Y("WoodLog", 2, 5), Y("Cloth", 0, 3) } },          // round 397: the ship graveyard
+            { "SunkBuoys",      new[] { Y("Steel", 2, 4) } },
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
             { "KrakenHoardLit", new[] { Y("Silver", 8, 20) } },                             // round 251: its night twin
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
