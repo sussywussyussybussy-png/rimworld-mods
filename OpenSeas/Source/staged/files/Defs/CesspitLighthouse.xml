@@ -120,4 +120,29 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 390: the island's turf and the sea floor round it. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IslandThrift</defName>
+    <label>island turf</label>
+    <description>What grows and nests on a rock in the sea where nobody walks but the keepers: a cushion of sea thrift, tight dark green grass in a dome and pink pompoms standing up all over it on wiry stalks; a gull's nest, a rough ring of wrack and dry grass and a feather or two with three olive eggs speckled brown in the hollow, still warm somehow; a boulder dropped by the ice long ago, crusted orange and grey-green with lichen in rosettes, a white gull's feather caught against its foot. Taken apart: the eggs, carefully, and the rest left for the gulls.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IslandThrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Oarweed</defName>
+    <label>oarweed</label>
+    <description>Oarweed on the sea floor off the shore: a holdfast of brown rooty claws gripping a stone, a stiff stalk out of it, and the blade split into long flat fingers as broad as a hand, lying over all one way in the current and lifting a little when it turns. In among the roots there is always something: a purple sea urchin wedged in, a red starfish lying across. The lobsters like it. Taken apart: the weed, for the pot or the garden.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Oarweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

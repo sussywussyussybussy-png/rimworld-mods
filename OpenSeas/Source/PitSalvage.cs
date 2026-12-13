@@ -587,6 +587,8 @@ namespace OpenSeas
             { "WindingKey",     new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },             // round 344: the clock's winding crank
             { "WindingKeyLit", new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },               // round 347: its night twin
             { "LobsterPots",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },               // round 345: the lighthouse keepers' creels
+            { "IslandThrift",   new[] { Y("EggChickenUnfertilized", 0, 2) } },                   // round 390: the lighthouse island's turf
+            { "Oarweed",        new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                // round 390: the oarweed off its shore
             { "LobsterPotsLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 347: its night twin
             { "DriveInScreen",  new[] { Y("WoodLog", 12, 20) } },                                 // round 346: the drive-in's screen
             { "DriveInCar",     new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },   // round 346: a car parked at the drive-in

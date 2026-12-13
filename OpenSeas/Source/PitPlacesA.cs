@@ -501,6 +501,32 @@ namespace OpenSeas
             Unshut(p);
             A_ShorePockets(p, 160);
             p.Rim(4f);
+            // (round 390) the island's own turf round the tower: thrift cushions, gulls' nests, lichened boulders; and out on
+            // the sea floor off the shore the oarweed, thick near the island and thinning further out, off the buoyed channel
+            ThingDef turf = F("IslandThrift"), weed = F("Oarweed");
+            for (int gx = 5; gx < p.map.Size.x - 5; gx += 7)
+                for (int gz = 5; gz < p.map.Size.z - 5; gz += 7)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                    float dm = (p.V(c) - p.MidV).magnitude;
+                    if (c.GetTerrain(p.map) == p.lo)
+                    {
+                        if (weed == null || !Chance(dm < isle + 40f ? 0.5f : 0.25f)) continue;
+                        bool near = false;
+                        foreach (Vector3 q in buoys) if ((q - p.V(c)).magnitude < 5f) { near = true; break; }
+                        if (near || Mathf.Abs(c.x - (int)jetty.x) < 10 && c.z < jetty.z + 4f) continue;          // off the buoyed channel and the jetty
+                        if (!G_Room(p, weed, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, weed, c.x, c.z);
+                    }
+                    else
+                    {
+                        if (turf == null || dm < R + 7f || !Chance(0.55f)) continue;
+                        if (yard.ExpandedBy(3).Contains(c) || fog.ExpandedBy(3).Contains(c) || oil.ExpandedBy(3).Contains(c)) continue;
+                        if (!G_Room(p, turf, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, turf, c.x, c.z);
+                    }
+                }
         }
 
         // THE DROWNED DEPARTMENT STORE. "A great department store, sunk whole: six floors of it standing in the dark with the
