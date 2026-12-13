@@ -356,6 +356,7 @@ namespace OpenSeas
             { "LightJars",      new[] { Y("OS_PitGlass", 2, 4) } },
             { "SealHole",       new[] { Y("OS_IceBlock", 2, 4) } },                              // round 223: the aurora shelf's floes
             { "WatchersSledge", new[] { Y("Leather_Plain", 8, 15), Y("WoodLog", 4, 6), Y("Cloth", 1, 2), Y("OS_PitGlass", 1, 2) } },   // round 223
+            { "WatchersSledgeLit", new[] { Y("Leather_Plain", 8, 15), Y("WoodLog", 4, 6), Y("Cloth", 1, 2), Y("OS_PitGlass", 1, 2) } }, // round 299: its night twin
             { "IceHummock",     new[] { Y("OS_IceBlock", 1, 3) } },                              // round 228: the aurora shelf
             { "LichenMat",      new[] { Y("Hay", 4, 8) } },                                      // round 280: lichen fed on the lights
             { "Waymark",        new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } },  // round 257: the watchers' waymarks
@@ -483,6 +484,7 @@ namespace OpenSeas
             { "HareMortar",     new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },         // round 266: the moon hare's mortar
             { "HareMortarLit", new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },           // round 267: its night twin
             { "MoonThorn",      new[] { Y("WoodLog", 2, 4), Y("RawBerries", 2, 5) } },               // round 296: the hollow moon's thorn thickets
+            { "MoonThornLit", new[] { Y("WoodLog", 2, 4), Y("RawBerries", 2, 5) } },                  // round 299: its night twin
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
             { "SwallowedSkiffLit", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },   // round 245: its night twin
             { "ToothTackle",    new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },
@@ -495,6 +497,7 @@ namespace OpenSeas
             { "Fulgurite",      new[] { Y("OS_PitGlass", 2, 5), Y("Silver", 0, 2) } },           // round 254: where the lightning struck
             { "HailDrift",      new[] { Y("OS_IceBlock", 1, 2) } },                               // round 277: hail out of the drowned clouds
             { "CloudberryPatch", new[] { Y("RawBerries", 4, 8) } },                               // round 286: berries on the clouds
+            { "CloudberryPatchLit", new[] { Y("RawBerries", 4, 8) } },                             // round 299: its night twin
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },

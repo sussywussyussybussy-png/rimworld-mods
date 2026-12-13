@@ -251,6 +251,9 @@ namespace OpenSeas
             new Shift("LavaTree", "LavaTreeLit", 0.5f, false, null, null),                      // round 295: the moulds' heartwood smouldering in the hollow
             new Shift("PeggedHide", "PeggedHideLit", 0.5f, false, null, null),                  // round 295: a tanner's lantern by the pegged hides
             new Shift("GooseBarnacles", "GooseBarnaclesLit", 0.5f, false, null, null),          // round 295: a gatherer's lantern by the goose barnacles
+            new Shift("MoonThorn", "MoonThornLit", 0.4f, false, null, null),                    // round 299: the thorn-cutter's lantern hung in the moon thorn
+            new Shift("CloudberryPatch", "CloudberryPatchLit", 0.4f, false, null, null),        // round 299: a picker's lantern among the cloudberries
+            new Shift("WatchersSledge", "WatchersSledgeLit", 0.5f, false, null, null),          // round 299: a lantern hung on the watchers' sledge's prow
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

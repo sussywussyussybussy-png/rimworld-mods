@@ -108,4 +108,24 @@
     <passability>Standable</passability>
     <pathCost>8</pathCost>
   </ThingDef>
+  <!-- Round 299: the CloudberryPatch's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CloudberryPatchLit</defName>
+    <label>cloudberries, a picker's lantern by them</label>
+    <description>A clump of cloudberries on the top of a cloudbank at night with a picker's lantern set down among the leaves, for the ripe ones shine amber in its light and are easiest found after dark, when the cloud is cool and firm enough to kneel on. The basket has gone on without the lantern. Taken apart: the berries, picked.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CloudberryPatchLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>8</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

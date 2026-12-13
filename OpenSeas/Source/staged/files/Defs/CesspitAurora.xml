@@ -137,4 +137,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 299: the WatchersSledge's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersSledgeLit</defName>
+    <label>watchers' sledge, a lantern on its prow</label>
+    <description>The light-watchers' sledge at night with a lantern hung on the curl of its prow for the walk back over the ice, its furs still lashed down and the two corked jars of the glow tied on behind; the lantern is warm beside the cold green of the jars. Taken apart: the furs, the slats and runners, the rope, and the jars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersSledgeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
