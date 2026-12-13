@@ -111,8 +111,33 @@ namespace OpenSeas
                     if (Mathf.Abs(xm - xa) > 8) { Gap(p, new IntVec3(xm, 0, dzz - 2), true, 3); Gap(p, new IntVec3(xm, 0, dzz + 2), true, 3); }
                 }
             }
+            // ---- (round 346) the drive-in, on the waste ground south of the picture house, between the corridors to the
+            // screening rooms: the open-air screen at the far end, and facing it rows of parked cars, a speaker post between
+            // every two bays, a lane down the middle from the foyer's doors
+            {
+                ThingDef dScreen = F("DriveInScreen"), dCar = F("DriveInCar"), dPost = F("SpeakerPost");
+                CellRect ib2 = p.Inset(10);
+                int lotW = Mathf.Min(G(46), (ib2.Width - 2 * 28) / 2);
+                CellRect lot = Span(cx - lotW, ib2.minZ + 3, cx + lotW, foyer.minZ - 9);
+                if (dScreen != null && dCar != null && lot.Width >= 24 && lot.Height >= 20)
+                {
+                    for (int z = lot.minZ + 3; z < foyer.minZ; z++)                                // the lane, paved
+                        for (int x = cx - 2; x <= cx + 2; x++) { IntVec3 c = new IntVec3(x, 0, z); if (p.In(c) && !p.Solid(c) && !p.Middle(c)) p.Floor(c, p.hi); }
+                    IntVec3 sAt = new IntVec3(cx - 4, 0, lot.minZ + 1);
+                    if (G_Room(p, dScreen, sAt, 1)) PutBig(p, dScreen, sAt);
+                    for (int z = lot.minZ + 9; z + 3 <= lot.maxZ; z += 8)
+                        for (int x = lot.minX; x + 1 <= lot.maxX; x += 5)
+                        {
+                            if (Mathf.Abs(x + 1 - cx) < 5) continue;                              // the lane down the middle
+                            IntVec3 c = new IntVec3(x, 0, z);
+                            if (Chance(0.75f) && G_Room(p, dCar, c, 0)) PutBig(p, dCar, c);
+                            if (dPost != null && x + 3 <= lot.maxX && Mathf.Abs(x + 3 - cx) >= 4) Put(p, dPost, x + 3, z + 1);
+                        }
+                }
+            }
             ClearDoors(p);
             Unshut(p);
+            G_Tidy(p, 12);                // (round 346) a lone cell or two shut off in the rim on some dives
         }
     }
 }
