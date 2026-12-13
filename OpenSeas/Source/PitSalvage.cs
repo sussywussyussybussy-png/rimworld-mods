@@ -539,6 +539,7 @@ namespace OpenSeas
             { "DippedOar",     new[] { Y("WoodLog", 2, 3) } },
             { "DippedOarLit", new[] { Y("WoodLog", 2, 3) } },   // round 208: its night twin
             { "SurfaceDrift",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("OS_PitGlass", 0, 1) } },             // round 227: the upside-down sea
+            { "WeedRaft",       new[] { Y("OS_PitHarvest_BellKelp", 1, 2), Y("Hay", 3, 6) } },  // round 258: the windrows of weed
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },

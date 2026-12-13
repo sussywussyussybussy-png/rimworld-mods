@@ -1537,6 +1537,35 @@ namespace OpenSeas
                 Put(p, drift, c.x, c.z);
                 drifts.Add(v);
             }
+            // (round 258) the wind has combed the floating weed into long lines across the surface, parallel, a long way
+            // apart: rafts of it strung out along each line with gaps between, going round the hulls
+            ThingDef weed = F("WeedRaft");
+            if (weed != null)
+            {
+                Vector3 wd = Vector3Utility.FromAngleFlat(Rand.Range(0f, 180f)), ws = new Vector3(-wd.z, 0f, wd.x);
+                float gap = Rand.Range(24f, 32f);
+                float off0 = Rand.Range(-gap * 0.5f, gap * 0.5f);
+                List<Vector3> rafts = new List<Vector3>();
+                for (float off = off0 - gap * 4f; off <= gap * 4f; off += gap)
+                {
+                    float ph = Rand.Range(0f, 6.3f), amp = Rand.Range(2f, 4f), gph = Rand.Range(0f, 6.3f);
+                    float u = -p.Reach * 1.5f;
+                    while (u < p.Reach * 1.5f)
+                    {
+                        u += Rand.Range(3.5f, 6.5f);
+                        if (Mathf.Sin(u * 0.07f + gph) < -0.15f) continue;                                     // a gap in the line
+                        Vector3 v = p.MidV + wd * u + ws * (off + amp * Mathf.Sin(u * 0.05f + ph) + Rand.Range(-1f, 1f));
+                        IntVec3 c = v.ToIntVec3();
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 8 || c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                        bool ok = true;
+                        for (int i = 0; i < hullAt.Count && ok; i++) if ((hullAt[i] - v).magnitude < hullR[i]) ok = false;
+                        foreach (Vector3 o in drifts) if ((o - v).magnitude < 3f) ok = false;
+                        if (!ok || !G_Room(p, weed, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, weed, c.x, c.z);
+                        rafts.Add(v);
+                    }
+                }
+            }
         }
     }
 }

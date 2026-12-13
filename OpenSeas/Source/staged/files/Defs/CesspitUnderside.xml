@@ -73,4 +73,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 258: the weed rafts strung in windrows across the surface (PitPlacesH.cs, UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeedRaft</defName>
+    <label>weed raft</label>
+    <description>A raft of golden weed floating on the bright surface overhead, held up by thousands of its own little round bladders bunched like grapes, its fronds trailing down into the light. The wind has combed the weed into long lines across the surface, and this is one knot of one line. Things live in it that live nowhere else: a crab the colour of the weed, a turtle no bigger than a hand hiding from everything that would eat it. Taken apart: armfuls of the weed, which beasts will eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeedRaft</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>15</pathCost>
+  </ThingDef>
 </Defs>
