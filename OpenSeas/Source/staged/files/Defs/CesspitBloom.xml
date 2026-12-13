@@ -125,4 +125,28 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StingerSkeins</defName>
+    <label>stinger skein</label>
+    <description>The stinging threads the bloom sheds as it turns, drifted together on the pale silt of the arms into a loose tangled skein, lilac and pink, like a hank of silk somebody dropped: fine as hair, beaded here and there with the little white knots that sting. They go on stinging for days after the jelly is gone. Do not pick it up. Taken apart: welts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StingerSkeins</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SalpChains</defName>
+    <label>salp chain</label>
+    <description>Chains of salps come down out of the bloom onto the pink silt: clear little barrels of jelly linked end to end, each ringed with bands of muscle and with an orange spot of gut in it, lying in broken loops like a glass-bead necklace dropped. Each one is a whole animal; the chain is a family, cloned one from the next, and still holding on. Taken apart: a handful of cold beads that will not stay in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SalpChains</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

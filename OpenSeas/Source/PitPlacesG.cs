@@ -1492,6 +1492,37 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, polyps, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, polyps, c.x, c.z);
                 }
+            // (round 440) the open silt was still a fifth bare: on the arms' pale silt, skeins of the stinging threads the
+            // bloom sheds as it turns; on the pink silt between, chains of salps come down out of it, lying in broken
+            // loops. Flat on the silt, so the bloom stays open; clear of the middle, the conchs, the crocks and anything
+            // standing
+            ThingDef skeinsDef = F("StingerSkeins"), salpsDef = F("SalpChains");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in cdrifts) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (IntVec3 o in crocks) if ((p.V(o) - v).magnitude < 6f) ok = false;
+                    if (!ok) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.hi) { if (Chance(0.4f)) what = skeinsDef; }
+                    else if (under == cloud) { if (Chance(0.2f)) what = skeinsDef; }
+                    else if (under == p.main) { if (Chance(0.32f)) what = salpsDef; }
+                    if (what == null) continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the amber trench
