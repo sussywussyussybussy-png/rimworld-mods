@@ -351,6 +351,37 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 446) the open ground was still a sixth bare: the cut ends of new rope thrown down wherever a rope was
+            // trimmed, out on the ground and on the shed floor between the walks; drifts of combed-out tow blown round the
+            // hackling house; and tar spilt round the tar house where the yarns were carried out dripping. Not on the
+            // walks, inside the houses and cottages, in the middle or crowding anything. Laid after the rim, so that the rim
+            // falls as it did (drawn before it, it shifted the rim and once closed both ends of the shed)
+            ThingDef cutsD = F("RopeOffcuts"), towD = F("TowDrifts"), tarD = F("TarSpills");
+            Vector3 tarAt = p.V(tar.CenterCell), hackAt = p.V(hack.CenterCell);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || c.GetTerrain(p.map) != p.main) continue;
+                    if (tar.ExpandedBy(1).Contains(c) || hack.ExpandedBy(1).Contains(c) || ropes.ExpandedBy(1).Contains(c) || count.ExpandedBy(1).Contains(c)) continue;
+                    if (c.z > lz + 1) continue;                                                    // the cottages and fields behind the lane keep their own
+                    float dTar = (p.V(c) - tarAt).magnitude, dHack = (p.V(c) - hackAt).magnitude;
+                    ThingDef what = null;
+                    if (dTar < 22f && Chance(0.5f)) what = tarD;
+                    else if (dHack < 24f && Chance(0.5f)) what = towD;
+                    else if (Chance(0.26f)) what = cutsD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED APIARY. "A cottage apiary sunk whole: a walled garden with lime trees, a row of straw skeps and white

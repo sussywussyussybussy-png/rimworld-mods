@@ -889,6 +889,8 @@ namespace OpenSeas
             { "TarPot",        new[] { Y("Chemfuel", 1, 4), Y("Steel", 1, 3) } },
             { "WoodShavings",  new[] { Y("WoodLog", 0, 2) } },                          // round 404: the boatyard planking
             { "TarSpills",     new[] { Y("Chemfuel", 0, 1) } },
+            { "RopeOffcuts",   new[] { Y("Cloth", 2, 5) } },                                    // round 446: the ropewalk's cut ends
+            { "TowDrifts",     new[] { Y("Cloth", 3, 6) } },                                    // and its drifts of tow
             { "TarPotLit",     new[] { Y("Chemfuel", 1, 4), Y("Steel", 1, 3) } },
             { "JoinersBench",  new[] { Y("WoodLog", 4, 8), Y("Steel", 0, 2) } },
             { "SawHorse",      new[] { Y("WoodLog", 2, 4) } },

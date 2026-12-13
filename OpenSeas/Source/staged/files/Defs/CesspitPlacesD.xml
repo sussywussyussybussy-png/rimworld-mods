@@ -355,4 +355,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 446: the ropewalk's open ground (PitPlacesD.cs, the end of RopewalkLayout); the tar house also gets TarSpills. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RopeOffcuts</defName>
+    <label>rope offcuts</label>
+    <description>The cut ends of new rope, thrown down wherever a rope was trimmed to length: short pieces of three-strand hemp, some tarred brown and some still pale, one end frayed out into yarns where the knife went through, the other whipped tight with tarred twine. The ropemakers' children made skipping ropes of the long ones. Taken apart: a little cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RopeOffcuts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TowDrifts</defName>
+    <label>tow drift</label>
+    <description>A drift of tow, the short tangled fibre the hacklers combed out of the hemp on their boards of steel teeth before it could be spun: pale gold and soft as a fleece, blown out of the hackling house door and banked up against whatever stopped it, with broken bits of stem in it. It was sold for caulking and for stuffing mattresses. Taken apart: a handful of cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TowDrifts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
