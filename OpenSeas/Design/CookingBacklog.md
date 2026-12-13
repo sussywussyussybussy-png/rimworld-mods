@@ -6383,6 +6383,14 @@ the host who showed them gives them a cup from the jade set to keep, with a mess
 saved) is worth half a star more, the review saying they poured into their own cup first, for luck. ErrorOnce 81241207.
 Not tested in the game.
 
+### Cloud bar round (13 Dec), the fin's own cup
+
+Backlog 335. Each bar now remembers who has had a kept fin in their cup (328, finGot) and who has given their own on to a
+stranger (332, finGave), saved. The evening a diner completes both, the host lacquers a lidded sake cup for them and puts
+it on the shelf with their name (finCupIds/finCupNames, saved; listed in the inspect pane). From then on every hirezake
+poured for them at that bar, from a kept fin or the stock ring, goes into that cup: a quarter star more, and the review
+says so (PitFinCup.cs). ErrorOnce 81241210. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6786,9 +6794,12 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 332. ~~**The fin that went round.**~~ Done 13 Dec (cloud).
 333. ~~**A card for the jar.**~~ Done 13 Dec (cloud).
 334. ~~**The plane's own name.**~~ Done 13 Dec (cloud).
-335. **The fin's own cup.** A regular who has been given a kept fin (328) and then gives one on themselves (332) is offered hirezake in a cup kept for it at the bar, lidded in lacquer: a quarter star, and the cup is lent to nobody else.
+335. ~~**The fin's own cup.**~~ Done 13 Dec (cloud). A regular who has been given a kept fin (328) and then gives one on themselves (332) is offered hirezake in a cup kept for it at the bar, lidded in lacquer: a quarter star, and the cup is lent to nobody else.
 336. **The ash glaze.** Ash drifts gathered from the lava field (a bag a dive) can be worked into a celadon glaze at the crafting spot: a jade set glazed so is a grade better for the ceremony, and the review says the green came from the pit.
 337. **Pele's tears on the counter.** A dish of Pele's tears set on a bar's counter catches the lamplight: at night it is a small light of its own, and a diner who asks what they are is told, and the evening is a little better for the story.
+338. **The cup that waits.** A diner with their own lacquered hirezake cup (335) who dies or leaves for good: on the next night the host fills it and sets it on the counter with the lid off and a fin in it, and lights it; everyone at the bar sees it burn off blue and takes a small sad memory together, and the cup goes back on the shelf, never used again.
+339. **Two cups, one fin.** Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.
+340. **Spicule glass.** A bag of spicule drift from the sponge cathedral, washed and melted at a smithy, makes a little glass: drinking glasses for the bar that ring when tapped, a quarter star for cold sake poured into them, and the review says the glass was grown, not blown.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

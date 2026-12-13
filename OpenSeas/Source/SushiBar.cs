@@ -6335,6 +6335,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref shownBy, "osShownBy", LookMode.Value);
             Scribe_Collections.Look(ref cupNames, "osCupNames", LookMode.Value);
             Scribe_Collections.Look(ref firstAlone, "osFirstAlone", LookMode.Value);
+            ExposeFinCups();                                                       // THE FIN'S OWN CUP (backlog 335)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (shownIds == null || shownBy == null || shownIds.Count != shownBy.Count) { shownIds = new List<int>(); shownBy = new List<string>(); }
@@ -16868,6 +16869,7 @@ if (BarProgress.FishOfDay != null)
                 if (poursShown > 0) sb.AppendLine("Pours finished for the apprentice by a steady hand: " + poursShown + ".");
                 if (cupNames != null && cupNames.Count > 0) sb.AppendLine("Cups handed on, hanging by the set: " + string.Join(", ", cupNames.ToArray()) + ".");      // THE CUP HANDED ON
             }
+            if (Spawned && finCupNames != null && finCupNames.Count > 0) sb.AppendLine("Lacquered hirezake cups on the shelf, lent to nobody: " + string.Join(", ", finCupNames.ToArray()) + ".");      // THE FIN'S OWN CUP
             if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");

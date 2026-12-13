@@ -848,6 +848,7 @@ namespace OpenSeas
             Thing f = bar.InReach(FinDef);
             if (f == null) return round;
             List<PitLeviathan> on = InSlainOrder(OnBoard(f));
+            float cup = PitFinCup.Pour(bar, diner, ref why);                                        // THE FIN'S OWN CUP
             Thing one = f.stackCount > 1 ? f.SplitOff(1) : f;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             why += ", made hirezake: a toasted fin of " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " dropped in the hot cup and the lid put on, then the fumes lit with a match and burned off blue, and the sake gone amber and smoky and tasting of the deep";
@@ -867,7 +868,7 @@ namespace OpenSeas
                 try { MaybeKeep(bar, diner, on.Count == 0 ? "a leviathan nobody could name" : Names(on), ref why); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping a fin for a friend: " + e, 81241195); }
             }
-            return HirezakeStars + extra + round;
+            return HirezakeStars + extra + round + cup;
         }
 
         // THE FIN SAVED FOR A FRIEND (13 Dec, backlog 328; PitKeptFin.cs)
@@ -890,7 +891,9 @@ namespace OpenSeas
                 why += ", made hirezake with a fin kept back for them: " + who + " had it in their own cup " + (now - k.tick < GenDate.TicksPerDay * 3 / 2 ? "the night before" : "a night or two before") + " and asked for it to be dried and saved, a toasted fin of " + (k.names ?? "a leviathan nobody could name") + ", and it went into the hot cup with " + who + "'s name said over it, and burned off blue";
                 Gain(diner, KeptThought);
                 if (k.giver != null && !k.giver.Dead) Gain(k.giver, GaveThought);
-                return HirezakeStars + KeptStars;
+                float cup = PitFinCup.Pour(bar, diner, ref why);                                    // THE FIN'S OWN CUP
+                PitFinCup.Mark(bar, diner, false, ref why);
+                return HirezakeStars + KeptStars + cup;
             }
             return -1f;
         }
@@ -938,6 +941,7 @@ namespace OpenSeas
             why += "; and the host gave them back " + fin + ", dry and curled, with a note saying the friend never came, and they dropped it in the cup of " + s.LabelShort + ", a stranger at the counter, instead, and the two of them watched it burn off blue";
             GainOf(s, StrangerThought, diner);
             GainOf(diner, StrangerThought, s);
+            PitFinCup.Mark(bar, diner, true, ref why);                                              // THE FIN'S OWN CUP
             return RoundStars;
         }
 
