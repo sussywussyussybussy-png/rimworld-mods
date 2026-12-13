@@ -77,4 +77,28 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiculeMats</defName>
+    <label>spicule drift</label>
+    <description>A drift of the glass needles a sponge is built of, left on the silt when one dies and its flesh goes and the lattice comes apart: fine as straw, lying crossed like spilt hay, with the little six-rayed stars among them, and every one of them catching what light there is. It looks soft. It is not soft. Taken apart: nothing, only splinters in the hands for a week.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiculeMats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeddingBaskets</defName>
+    <label>fallen flower basket</label>
+    <description>A Venus's flower basket that has come loose and fallen: a curved tube of glass lattice lying on its side, open at one end behind a sieve plate, and inside it, too big now to get out, the pair of pale shrimp that crept in through the lattice when they were young and have lived in there together ever since. They are still alive. They will be in there until they are not. In the old country these were a wedding present. Taken apart: nothing anyone would do.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeddingBaskets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

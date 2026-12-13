@@ -176,6 +176,33 @@ namespace OpenSeas
                         Put(p, brittle, c.x, c.z);
                     }
                 }
+            // (round 438) the dark outside the church was still a fifth bare silt: drifts of the glass needles the dead
+            // sponges fall apart into, and here and there one of the fallen flower baskets with its two shrimp shut in;
+            // never in the cross or the crossing, clear of the middle and of anything standing
+            ThingDef matsDef = F("SpiculeMats"), basketsDef = F("WeddingBaskets");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || F_InCross(p, c, west + 3, east + 3, arm + 3)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if (under == p.hi) continue;
+                    ThingDef what = null;
+                    float roll = Rand.Value;
+                    if (roll < 0.11f) what = basketsDef;
+                    else if (roll < 0.47f) what = matsDef;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
         static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
         {
