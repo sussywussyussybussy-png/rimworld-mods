@@ -45,4 +45,18 @@
     <passability>PassThroughOnly</passability>
     <pathCost>25</pathCost>
   </ThingDef>
+  <!-- Round 329: conch shells in drifts on the pink silt (PitPlacesG.cs BloomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ConchShells</defName>
+    <label>conch shells</label>
+    <description>Conch shells lying in the pink silt under the bloom, the knobbed spire and the wide flared lip, pink as the inside of a mouth; the silt itself is pink because it is made of them, ground down over more years than the jellies have been coming. The conchs that built them are long gone, and the hermit crabs move in, so that now and then an empty shell gets up and walks off with a pair of red claws out of its mouth. Hold one to your ear and you hear the bloom, which is louder than the sea. Taken apart: the shell, which the shell-dealers buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ConchShells</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

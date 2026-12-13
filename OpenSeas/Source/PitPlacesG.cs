@@ -1155,6 +1155,31 @@ namespace OpenSeas
                 crocks.Add(c);
             }
             G_End(p, 3f);
+            // (round 329) out on the pink silt between the arms, the shells the silt is ground from: conchs lying in loose
+            // drifts of two or three where the current leaves them, some with a hermit crab in; never on the arms' pale silt
+            ThingDef conch = F("ConchShells");
+            List<Vector3> cdrifts = new List<Vector3>();
+            int ncd = Mathf.RoundToInt(p.Reach * 0.4f);
+            for (int t = 0; t < ncd * 25 && conch != null && cdrifts.Count < ncd; t++)
+            {
+                Vector3 at = PlaceSpot(p, 9, 14f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!p.In(c0) || c0.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                foreach (Vector3 o in cdrifts) if ((o - at).magnitude < 10f) ok = false;
+                foreach (IntVec3 o in crocks) if ((p.V(o) - at).magnitude < 6f) ok = false;
+                if (!ok) continue;
+                int wantCs = Rand.RangeInclusive(2, 3), gotCs = 0;
+                for (int u = 0; u < 24 && gotCs < wantCs; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.GetTerrain(p.map) != p.main) continue;
+                    if (!G_Room(p, conch, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, conch, c.x, c.z);
+                    gotCs++;
+                }
+                if (gotCs > 0) cdrifts.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the amber trench
