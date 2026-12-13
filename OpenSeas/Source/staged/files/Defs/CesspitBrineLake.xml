@@ -271,4 +271,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 365: salt polygons on the dry ground back from the brine lake (PitPlacesH.cs BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltPolygon</defName>
+    <label>salt polygons</label>
+    <description>A patch of old lake floor where the salt crust has drawn itself up into polygons as it dried: plates of five and six sides, a hand or two across, each ringed with a raised white ridge where the salt pushed up between them, sharp enough to cut a bare foot. They creak when walked on and break with a sound like ice. Nobody knows why they come out so nearly even; they do it on every dry salt flat there is. Taken apart: the ridges, scraped up, are clean salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltPolygon</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

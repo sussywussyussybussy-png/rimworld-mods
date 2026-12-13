@@ -535,6 +535,7 @@ namespace OpenSeas
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
+            { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake
             { "HopperSaltLit", new[] { Y("OS_SeaSalt", 2, 3) } },                                 // round 339: its night twin
             { "Moonwort",       new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },           // round 337: moonwort on the crater rims
             { "BeadHalo",       new[] { Y("Jade", 1, 2) } },                                     // round 364: the hollow moon's glass bead halos

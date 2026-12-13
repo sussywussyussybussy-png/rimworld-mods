@@ -398,6 +398,33 @@ namespace OpenSeas
                 }
                 if (got > 0) drifts.Add(g);
             }
+            // (round 365) the dry ground back from the lake, past the beach and the tide-lines, was bare: salt polygons where
+            // the old lake floor dried, the crust drawn up into plates with raised white ridges; thicker on the salt flats,
+            // thinner on the silt and shingle; clear of the jetty's line and every other thing
+            ThingDef poly = F("SaltPolygon");
+            List<Vector3> polys = new List<Vector3>();
+            for (int z = 8; poly != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf == brine || (p.V(c) - lake).magnitude < R + 12f) continue;
+                    if (!Chance(tf == p.hi ? 0.7f : 0.4f)) continue;
+                    Vector3 v = p.V(c), off = v - p.MidV;
+                    if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 6f) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in polys) if ((o - v).magnitude < 6f) { ok = false; break; }
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, poly, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, poly, c.x, c.z);
+                    polys.Add(v);
+                }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
