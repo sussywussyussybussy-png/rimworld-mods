@@ -1601,6 +1601,7 @@ namespace OpenSeas
             // fumaroles; (round 179) the miners have capped a few with clay pipes to run the sulphur off, and left their
             // baskets by them
             ThingDef pipes = F("CondensingPipes"), baskets = F("SulphurBaskets");
+            List<Vector3> capAt = new List<Vector3>();
             int capped = Rand.RangeInclusive(3, 4);
             for (int k = 0; k < 12; k++)
             {
@@ -1610,6 +1611,7 @@ namespace OpenSeas
                 if (capped > 0 && G_Room(p, pipes, c, 1))
                 {
                     PutBig(p, pipes, c);
+                    capAt.Add(at);
                     capped--;
                     for (int t = 0; t < 10; t++)
                     {
@@ -1637,6 +1639,62 @@ namespace OpenSeas
                 Put(p, stepsDef, sc.x, sc.z);
                 Put(p, bench, bc.x, bc.z);
                 bathers--;
+            }
+            // (round 253) the miners' tracks: from each capped fumarole a trodden path of pale crust winds across the flats to
+            // the one landing near the edge where the sulphur is hauled up, going round the hole, never through it; their
+            // barrows stand along the tracks, laden or tipped, and more of them and a basket or two wait at the landing
+            ThingDef barrow = F("SulphurBarrow");
+            Vector3 landing = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.82f;
+            if (barrow != null && capAt.Count > 0)
+            {
+                int atLanding = 0;
+                for (int t = 0; t < 40 && atLanding < 3; t++)
+                {
+                    IntVec3 lc = (landing + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1.5f, 4.5f)).ToIntVec3();
+                    ThingDef what = atLanding == 2 && baskets != null ? baskets : barrow;
+                    if (!G_Room(p, what, lc, 1) || !G_Joined(p, lc, 60)) continue;
+                    Put(p, what, lc.x, lc.z);
+                    atLanding++;
+                }
+            }
+            foreach (Vector3 cap in capAt)
+            {
+                if (barrow == null) break;
+                List<Vector3> legs = new List<Vector3> { cap };
+                Vector3 run = landing - cap;
+                Vector3 toMid = p.MidV - cap;
+                float along = Mathf.Clamp01((toMid.x * run.x + toMid.z * run.z) / Mathf.Max(1f, run.x * run.x + run.z * run.z));
+                Vector3 nearest = cap + run * along, off = nearest - p.MidV;
+                if (off.magnitude < 24f)
+                {
+                    if (off.magnitude < 0.5f) off = new Vector3(-run.z, 0f, run.x);
+                    legs.Add(p.MidV + off.normalized * 28f);
+                }
+                legs.Add(landing);
+                float nextBarrow = Rand.Range(8f, 12f), walked = 0f;
+                for (int l = 0; l + 1 < legs.Count; l++)
+                {
+                    Vector3 a0 = legs[l], a1 = legs[l + 1], dir = (a1 - a0).normalized, side = new Vector3(-dir.z, 0f, dir.x);
+                    float len = (a1 - a0).magnitude, phase = Rand.Range(0f, 6.3f), amp = Rand.Range(1.5f, 3f);
+                    for (float u = (l == 0 ? 3.5f : 0f); u < len - (l + 2 == legs.Count ? 5f : 0f); u += 1f)
+                    {
+                        float w = amp * Mathf.Sin(u / 8f + phase) * Mathf.Min(1f, u / 6f) * Mathf.Min(1f, (len - u) / 6f);
+                        Vector3 v = a0 + dir * u + side * w;
+                        walked += 1f;
+                        p.Disc(v, 1.1f, delegate(IntVec3 q)
+                        {
+                            if (!p.In(q) || p.Middle(q) || p.Solid(q) || q.DistanceToEdge(p.map) < 6) return;
+                            TerrainDef under = q.GetTerrain(p.map);
+                            if (under == basin || under == throat || !Chance(0.8f)) return;
+                            p.Floor(q, crust);
+                        });
+                        if (walked < nextBarrow) continue;
+                        IntVec3 bc = (v + side * (Chance(0.5f) ? 2.2f : -2.2f)).ToIntVec3();
+                        if (!G_Room(p, barrow, bc, 1) || !G_Joined(p, bc, 60)) continue;
+                        Put(p, barrow, bc.x, bc.z);
+                        nextBarrow = walked + Rand.Range(13f, 20f);
+                    }
+                }
             }
             // (round 226) brimstone grown up out of the flats wherever a breath of the springs comes through
             ThingDef brim = F("Brimstone");
