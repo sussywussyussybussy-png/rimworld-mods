@@ -336,4 +336,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 395: the MillMeadow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MillMeadowLit</defName>
+    <label>corn weeds, with glow-worms</label>
+    <description>The corn weeds at night: the poppies and the cornflowers have gone to grey, and up every stem and along every ear of the spilled wheat climb glow-worms, each with its tail lit green-gold, waiting, and the whole tuft is pricked with them. They came to the mill in the sacks with everything else. Taken apart: an armful of hay, and the glow-worms climb down off it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MillMeadowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,255,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

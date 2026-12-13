@@ -594,6 +594,7 @@ namespace OpenSeas
             { "OarweedLit", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                     // round 391: its night twin
             { "SpentMillstones", new[] { Y("BlocksGranite", 4, 8) } },                                     // round 392: the mill yard's spent stones
             { "MillMeadow",     new[] { Y("Hay", 1, 3) } },                                                // round 392: the corn weeds round the yard
+            { "MillMeadowLit", new[] { Y("Hay", 1, 3) } },                                                  // round 395: its night twin
             { "LobsterPotsLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 347: its night twin
             { "DriveInScreen",  new[] { Y("WoodLog", 12, 20) } },                                 // round 346: the drive-in's screen
             { "DriveInCar",     new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },   // round 346: a car parked at the drive-in
@@ -602,6 +603,7 @@ namespace OpenSeas
             { "SpeakerPostLit", new[] { Y("Steel", 2, 4) } },                                     // round 351: its night twin
             { "FilmReels",      new[] { Y("Steel", 0, 1), Y("Chemfuel", 1, 3) } },                         // round 393: the cinema's loose film
             { "MarqueeLetters", new[] { Y("Steel", 2, 4) } },                                                // round 393: its fallen marquee letters
+            { "MarqueeLettersLit", new[] { Y("Steel", 2, 4) } },                                              // round 395: its night twin
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin
@@ -820,6 +822,7 @@ namespace OpenSeas
             { "GlassChimes",   new[] { Y("Steel", 0, 1), Y("Silver", 0, 3) } },
             { "GlassCloche",   new[] { Y("Steel", 0, 1) } },
             { "GlassSeedheads", new[] { Y("Silver", 0, 2) } },
+            { "GlassSeedheadsLit", new[] { Y("Silver", 0, 2) } }, // round 395: its night twin
             { "FallenPanes",   new[] { Y("Steel", 1, 2) } },
             // the hospital
             { "OperatingTable",  new[] { Y("Steel", 6, 12), Y("MedicineIndustrial", 0, 1) } },

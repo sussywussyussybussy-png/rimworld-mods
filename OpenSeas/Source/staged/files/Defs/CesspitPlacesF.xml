@@ -156,4 +156,23 @@
     <fillPercent>0.1</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 395: the GlassSeedheads's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassSeedheadsLit</defName>
+    <label>glass seedheads, sparking</label>
+    <description>Glass flowers gone to seed, at night: the light the flower drank was not lost after all, but went into the seeds, and in the dark every clear bead on its thread holds a gold pinpoint, so each clock stands over the sand like a ball of sparks. The seeds that drift off go on glowing where they land. Taken apart: the silver wire the stems were drawn on, and the little lights go out one by one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassSeedheadsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,222,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

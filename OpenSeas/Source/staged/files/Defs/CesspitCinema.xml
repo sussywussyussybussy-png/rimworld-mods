@@ -184,4 +184,23 @@
     <fillPercent>0.1</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 395: the MarqueeLetters's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarqueeLettersLit</defName>
+    <label>marquee letters, lit</label>
+    <description>The fallen letters at night: the bulbs that are left in them come on when the dark does, as they did over the picture house's doors, warm yellow, with nothing to run them that anyone can find, and the red of the letters glows round each one. Some are broken and stay dark, so whatever the sign says now it says it with gaps. Taken apart: the sheet steel of the letters, and the bulbs go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarqueeLettersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,214,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
