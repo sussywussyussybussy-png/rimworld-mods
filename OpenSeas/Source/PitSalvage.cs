@@ -377,6 +377,7 @@ namespace OpenSeas
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain
             { "CrustedBottles", new[] { Y("@alcohol", 2, 4) } },
             { "SaltRakings",    new[] { Y("OS_SeaSalt", 15, 25) } },                          // round 182: the brine lake
+            { "FlamingoNest",   new[] { Y("OS_PitEggs", 0, 1) } },                               // round 256: the brine lake's colonies
             { "SaltRakingsLit",  new[] { Y("OS_SeaSalt", 15, 25) } },   // round 237: its night twin
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin

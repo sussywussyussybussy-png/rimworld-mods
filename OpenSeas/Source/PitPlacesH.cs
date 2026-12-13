@@ -244,6 +244,40 @@ namespace OpenSeas
                     Put(p, tufa, c.x, c.z); towers--;
                 }
             }
+            // (round 256) out on the dry flats back from the shore, the flamingos' colonies: a patch of mud trodden flat and
+            // salted white, and on it their nests, little cones of mud a stride apart, each with its bird or its egg; off the
+            // jetty's line, clear of the seeps and the tufa groves
+            ThingDef nestDef = F("FlamingoNest");
+            var colonies = new List<Vector3>();
+            int wantColonies = p.Reach > 85f ? 3 : 2;
+            for (int t = 0; t < 300 && nestDef != null && colonies.Count < wantColonies; t++)
+            {
+                Vector3 g = lake + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (R + Rand.Range(24f, 70f));
+                IntVec3 gc = g.ToIntVec3();
+                if (!p.In(gc) || gc.DistanceToEdge(p.map) < 18 || gc.InHorDistOf(p.mid, p.keep + 22f)) continue;
+                Vector3 off = g - p.MidV;
+                if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 14f) continue;
+                bool near = false;
+                foreach (Vector3 o in colonies) if ((o - g).magnitude < 34f) near = true;
+                foreach (Vector3 o in groves) if ((o - g).magnitude < 18f) near = true;
+                foreach (IntVec3 o in seeps) if (o.InHorDistOf(gc, 18f)) near = true;
+                if (near) continue;
+                colonies.Add(g);
+                float cr = Rand.Range(8f, 11f);
+                p.Disc(g, cr + 1.5f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q) && q.GetTerrain(p.map) != brine && Chance(0.8f)) p.Floor(q, p.hi); });
+                List<Vector3> nests = new List<Vector3>();
+                int want = Rand.RangeInclusive(12, 18);
+                for (int u = 0; u < want * 8 && nests.Count < want; u++)
+                {
+                    Vector3 v = g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * cr * Mathf.Sqrt(Rand.Value);
+                    bool ok = true;
+                    foreach (Vector3 o in nests) if ((o - v).magnitude < 3f) ok = false;
+                    IntVec3 c = v.ToIntVec3();
+                    if (!ok || !c.InBounds(p.map) || c.GetTerrain(p.map) == brine || !G_Room(p, nestDef, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, nestDef, c.x, c.z);
+                    nests.Add(p.V(c));
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden

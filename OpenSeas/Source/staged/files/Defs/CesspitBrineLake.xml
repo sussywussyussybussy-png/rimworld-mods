@@ -104,4 +104,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 256: the flamingos' colonies out on the dry flats (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlamingoNest</defName>
+    <label>flamingo nest</label>
+    <description>A little cone of mud as high as a knee, built up a beakful at a time and dried hard in layers, with a cup scooped in its top; one of a whole colony of them a stride apart on a patch of flat trodden white. Pink birds sit on them with their necks folded, or stand over a grey chick on one leg, and all of them complain at once when anyone comes near. A few cups hold just the one big white egg. Taken apart: the egg, if there is one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlamingoNest</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>
