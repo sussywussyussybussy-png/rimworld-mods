@@ -1924,6 +1924,47 @@ namespace OpenSeas
                 dens.Add(v);
             }
             G_End(p, 4f);
+            // (round 304) where the rain stands in a skin of water over the pitch at a pit's lip, rushes have rooted in it,
+            // their feet black: a clump or three round most of the lesser pits, on the crust; laid after the rim, so the
+            // rim cannot shut a clump in
+            ThingDef rushes = F("TarRushes");
+            List<Vector3> beds = new List<Vector3>();
+            for (int i = 1; i < pits.Count && rushes != null; i++)
+            {
+                if (!Chance(0.75f)) continue;
+                int want = radii[i] >= 7f ? Rand.RangeInclusive(2, 4) : Rand.RangeInclusive(1, 3), got = 0;
+                for (int t = 0; t < want * 10 && got < want; t++)
+                {
+                    Vector3 at = pits[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (radii[i] + Rand.Range(1.2f, 3f));
+                    IntVec3 c = at.ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == tar) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in beds) if ((o - at).magnitude < 2.5f) ok = false;
+                    foreach (Vector3 o in camps) if ((o - at).magnitude < 8f) ok = false;
+                    if (!ok || !G_Room(p, rushes, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, rushes, c.x, c.z);
+                    beds.Add(at); got++;
+                }
+            }
+            // and beside the seeps that run between the pits, out on the flats, wherever the rain lies along them
+            int nseep = Mathf.RoundToInt(p.Reach * 0.25f), seepBeds = 0;
+            for (int t = 0; t < nseep * 40 && rushes != null && seepBeds < nseep; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(8, p.W - 8), 0, Rand.Range(8, p.H - 8));
+                if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == tar) continue;
+                bool wet = false;
+                for (int dx = -1; dx <= 1 && !wet; dx++)
+                    for (int dz = -1; dz <= 1 && !wet; dz++) { IntVec3 q = c + new IntVec3(dx, 0, dz); if (q.InBounds(p.map) && q.GetTerrain(p.map) == tar) wet = true; }
+                if (!wet) continue;
+                Vector3 at = p.V(c);
+                bool ok = true;
+                for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - at).magnitude < radii[i] + 5f) ok = false;
+                foreach (Vector3 o in beds) if ((o - at).magnitude < 9f) ok = false;
+                foreach (Vector3 o in camps) if ((o - at).magnitude < 8f) ok = false;
+                if (!ok || !G_Room(p, rushes, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, rushes, c.x, c.z);
+                beds.Add(at); seepBeds++;
+            }
         }
 
         // ---------------------------------------------------------------- the sulphur springs

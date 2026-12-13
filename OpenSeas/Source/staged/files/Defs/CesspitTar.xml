@@ -213,4 +213,18 @@
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
   </ThingDef>
+  <!-- Round 304: rushes at the tar pits' lips (PitPlacesG.cs, TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarRushes</defName>
+    <label>tar-pit rushes</label>
+    <description>A clump of rushes and bulrushes at a pit's lip, rooted where the rain stands in a skin of water over the pitch, so that whatever comes to drink comes to the edge of the tar to do it; the feet of the stems are black with it, and the water lies on the black like a mirror. Some clumps are trodden flat on the pit side, with a feather stuck in the pitch where something went in; on others the brown heads have burst to fluff. Taken apart: the rushes, cut, which do for thatch or fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarRushes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
