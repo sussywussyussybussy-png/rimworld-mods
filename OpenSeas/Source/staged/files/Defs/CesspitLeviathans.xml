@@ -2290,4 +2290,29 @@
       <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
+  <!-- THE FIN SAVED FOR A FRIEND (backlog 328, PitLeviathanDishes.KeptFinFor) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FinKeptForMe</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fin kept back for me</label>
+        <description>A friend had the leviathan's fin in their own cup the night I was not there, and asked for it to be dried and saved for me, and tonight it went into mine. Fancy them thinking of me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_FinPassedOn</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my fin passed on</label>
+        <description>The fin I asked them to keep back went into my friend's cup after all. I am glad I thought of it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

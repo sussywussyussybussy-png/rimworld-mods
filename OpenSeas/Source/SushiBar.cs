@@ -6324,6 +6324,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
             Scribe_Values.Look(ref poursShown, "osPoursShown", 0);
             Scribe_Values.Look(ref boardsServed, "osBoardsServed", 0);              // THE BONES OF THE BOARD (backlog 322)                  // THE STEADY HAND'S CUP (backlog 325)
+            Scribe_Collections.Look(ref keptFins, "osKeptFins", LookMode.Deep);    // THE FIN SAVED FOR A FRIEND (backlog 328)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (keptFins == null) keptFins = new List<KeptFin>(); keptFins.RemoveAll(k => k == null || k.friend == null); }
             Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
             Scribe_Collections.Look(ref steadyRuns, "osSteadyRuns", LookMode.Value);
             Scribe_Collections.Look(ref steadyHands, "osSteadyHands", LookMode.Value);
