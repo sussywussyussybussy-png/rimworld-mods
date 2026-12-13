@@ -212,8 +212,10 @@ small pale eye in a ring of bone. It has no teeth, but two blades of bone for ja
     the fossil bed. It gives `OS_PitDeepTime` for a day (learning +0.25).
   - *Plate-roasted Old Jaw* (a piece of the flank roasted in a plate of its own helmet with one sea salt; counter or
     stove). It gives `OS_PitBoneHide` for a day (sharp and blunt armour +0.12).
-  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_oldjawdishes.py`. The helmet's use at a
-    bar is still to come.
+  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_oldjawdishes.py`.
+- **Its helmet at a bar (13 Dec):** people stand in front of it and go quiet. Every diner thinks 0.2 stars better of
+  the place, and a critic or a reviewer from the papers, who came to find fault, cannot give less than three stars
+  (`PitLeviathanDishes.Helm`, after the other trophies in the review chain).
 
 ### 9. The Listener — the hollow moon (layer 8)
 
@@ -253,8 +255,11 @@ before it. The leviathan's road was not given one, because it already has its ow
     once it is up.
   - *Ear crisp* (a fan of its ear fried into a crackling pink crisp with one sea salt; counter or stove). It gives
     `OS_PitGoodListener` for a day: social impact +0.15, trade prices +0.06.
-  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_listenerdishes.py`. The ear's use at a
-    bar is still to come.
+  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_listenerdishes.py`.
+- **Its ear at a bar (13 Dec):** the room goes quieter round it. While the musician plays, the ear carries every note to
+  every seat: the music's patience is half as much again (`PitLeviathanDishes.EarMusicPct`, in `MusicPct`). While
+  nobody plays, the room is so still that the diners put their own ears to it and hear the hollow moon: +0.3 stars
+  (`PitLeviathanDishes.Ear`). So it is worth having whether or not the bar keeps a musician.
 
 ## At the sushi bars
 

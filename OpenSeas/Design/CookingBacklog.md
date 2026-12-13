@@ -6161,6 +6161,16 @@ making a scene, the review. The bar's pane says when it is the pot warming the s
 (art_sakewarmingpot.py). ErrorOnce 81241133. New ideas 311 (the pot for a guest) and 312 (warm stones). Not tested in
 game.
 
+### Cloud bar round (13 Dec), the helmet and the ear
+
+The Old Jaw's helmet and the Listener's ear were trophies that did nothing at a bar, the only two of the nine. Now
+the helmet in a bar's reach makes every diner think 0.2 stars better of the place, and a critic or a newspaper
+reviewer who stands in front of it cannot bring themselves to give less than three stars (weighed after the other
+trophies in the review). The Listener's ear carries the music: while the musician plays, diners wait half as
+much longer again for it (in MusicPct, so the pane's figure shows it). While nobody plays, the room is so quiet that
+diners put their own ears to it and hear the hollow moon: +0.3 stars. Both are named in the review and in the bar's
+pane. ErrorOnce 81241135-39. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 

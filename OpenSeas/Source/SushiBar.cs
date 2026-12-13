@@ -8746,6 +8746,8 @@ namespace OpenSeas
                 if (rank >= 0 && !Tuned) rank--;      // TUNED BY HAND: a grade worse out of tune
                 int pct = rank < 0 ? 15 : musicPcts[Mathf.Clamp(rank, 0, musicPcts.Length - 1)];
                 if (BarProgress.BatonNear(this)) pct += BarProgress.BatonPct;      // THE CHOIRMASTER'S BATON (round 1286)
+                try { pct = PitLeviathanDishes.EarMusicPct(this, pct); }      // THE LISTENER'S EAR (PitLeviathanDishes.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear and the music: " + e, 81241135); }
                 return pct;
             }
         }
@@ -15461,6 +15463,10 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's operculum by the counter: " + e, 81241087); }
             try { if (!feast) stars = PitLeviathanDishes.LivingAmber(this, stars, ref why); }      // THE AMBER SLEEPER'S LIVING AMBER (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the living amber by the counter: " + e, 81241095); }
+            try { if (!feast) stars = PitLeviathanDishes.Ear(this, stars, ref why); }      // THE LISTENER'S EAR (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear by the counter: " + e, 81241136); }
+            try { if (!feast) stars = PitLeviathanDishes.Helm(this, diner, stars, ref why); }      // THE OLD JAW'S HELMET, after the others: a floor for critics (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's helmet by the counter: " + e, 81241137); }
             try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
@@ -16414,6 +16420,10 @@ namespace OpenSeas
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.BladesDef) != null) sb.AppendLine("The Wreck-Borer's shell-blades stand by the counter: every diner asks about them, and tips more for the story (x" + PitLeviathanDishes.BladesTip.ToString("0.00") + ")."); }
             catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.JawHelmDef) != null) sb.AppendLine("The Old Jaw's helmet stands by the counter: everybody goes quiet in front of it (+" + PitLeviathanDishes.HelmStars.ToString("0.0#") + " stars), and no critic gives less than " + PitLeviathanDishes.HelmFloor.ToString("0") + "."); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's helmet in the bar's text: " + e, 81241138); }
+            try { if (InReach(PitLeviathanDishes.ListenerEarDef) != null) sb.AppendLine(MusicNow ? "The Listener's ear stands by the counter and carries the music to every seat (x" + PitLeviathanDishes.EarMusic.ToString("0.0") + " the music's patience)." : "The Listener's ear stands by the counter, and with no music the room is so still the diners hear the hollow moon in it (+" + PitLeviathanDishes.EarQuiet.ToString("0.0#") + " stars)."); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's ear in the bar's text: " + e, 81241139); }
             try { if (InReach(PitLeviathanDishes.ViperHeadDef) != null) sb.AppendLine("The Lash Viper's head stands by the counter: the seated diners stare at it longer than they mean to (patience x" + PitLeviathanDishes.ViperPatience.ToString("0.00") + ")."); }
             catch (Exception) { }
             try { if (InReach(FireworksCrate) != null) sb.AppendLine("A crate of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5."); }      // FIREWORKS TO ORDER

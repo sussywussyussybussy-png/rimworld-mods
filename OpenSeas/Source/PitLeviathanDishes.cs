@@ -64,10 +64,19 @@
 //    one of sea salt). Whoever eats the somen is hushed for a day (OS_PitHushed: a Listener cannot hear them make a
 //    sound, Listener.Noise, and their hands are steadier, aim +0.03); whoever eats the crisp is a good listener for a day
 //    (OS_PitGoodListener: social impact +0.15, trade prices +0.06).
+//  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
+//    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
+//    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
+//    and the review says they stood in front of it a long time.
+//  - THE LISTENER'S EAR AT A BAR (EarMusic, in MusicPct; Ear, in the review chain): the room goes quieter round it.
+//    While the musician plays, the ear carries every note to every seat: diners wait EarMusic times as much longer
+//    for the music. While nobody plays, the room is so still that the diners put their own ears to it and hear the
+//    hollow moon: EarQuiet stars better, and the review says so. (13 Dec)
 //  - ITS BELL AT A BAR (in Review): the Steeple Crab's bell (OS_PitSteepleBell) in a bar's reach is rung for every dish of
 //    a leviathan served there: BellStars more, and the bar's name rises BellFame each time, and the review says so.
 // ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
-// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20, 81241125, 81241134. Not tested in game. C# 5.
+// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20, 81241125, 81241134, 81241135-39 (all in
+// SushiBar.cs). Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -93,6 +102,8 @@ namespace OpenSeas
         public const float ViperPatience = 1.25f;
         public const string CrabNigiriDef = "OS_Dish_Signature_SteepleCrab", BellClawDef = "OS_Dish_Signature_BellClaw", HouseDef = "OS_PitHouseOnBack", BellVoiceDef = "OS_PitBellVoice", SteepleBellDef = "OS_PitSteepleBell";
         public const float BellStars = 0.3f, BellFame = 0.25f;
+        public const string JawHelmDef = "OS_PitOldJawHelm", ListenerEarDef = "OS_PitListenerEar";
+        public const float HelmStars = 0.2f, HelmFloor = 3f, EarMusic = 1.5f, EarQuiet = 0.3f;
         public const string JawRawDef = "OS_Dish_Signature_OldJaw", PlateRoastDef = "OS_Dish_Signature_PlateRoast", DeepTimeDef = "OS_PitDeepTime", BoneHideDef = "OS_PitBoneHide";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
@@ -372,6 +383,37 @@ namespace OpenSeas
             bool round = Ironfoot.OnItsDay;
             why += round ? ", and the Ironfoot's door by the counter, on the very day of its round, with the story told" : ", and the Ironfoot's door by the counter";
             return stars + (round ? OperculumRound : OperculumStars);
+        }
+
+        // the Old Jaw's helmet by the counter: everybody goes quiet in front of it, and a critic cannot bring themselves
+        // to give less than HelmFloor
+        public static float Helm(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(JawHelmDef) == null) return stars;
+            stars += HelmStars;
+            bool judge = diner != null && (Critic.Is(diner) || Reviewers.Is(diner));
+            if (judge && stars < HelmFloor)
+            {
+                why += ", and the Old Jaw's helmet by the counter, which they stood in front of a long time and could not find fault with";
+                return HelmFloor;
+            }
+            why += ", and the Old Jaw's helmet by the counter, older than anything";
+            return stars;
+        }
+
+        // the Listener's ear by the counter: it carries the music to every seat, and with no music the room is so still
+        // the diners hear the hollow moon in it
+        public static int EarMusicPct(Building_SushiBar bar, int pct)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(ListenerEarDef) == null) return pct;
+            return Mathf.RoundToInt(pct * EarMusic);
+        }
+
+        public static float Ear(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.MusicNow || bar.InReach(ListenerEarDef) == null) return stars;
+            why += ", in a room so quiet round the Listener's ear that they put their own ear to it and heard the hollow moon";
+            return stars + EarQuiet;
         }
 
         // the Grotto Bull's tusks over the counter: every diner looks, and in winter the story is better
