@@ -28,7 +28,14 @@
 // dish is PlaceStars better and the review says so, and every person within PlaceNear of the bar remembers it
 // (OS_Bar_PlaceLaid, +3, a day), and a message. Once for each slayer (PitLeviathanRecord.placeLaid, saved; cleared when a
 // new slayer is recorded). The slayer is looked for among the dead world pawns and the corpses on every map.
-// ErrorOnce 81241242 (in SushiBar.cs). C# 5.
+// ErrorOnce 81241242 (in SushiBar.cs).
+//
+// THE STORY BOUGHT (13 Dec, backlog 345). When a slayer tells how it was done at the counter (Review, above) and a
+// trader of another faction, not hostile, is within StoryNear of the bar, the trader buys the story to tell at other
+// fires: StorySilverMin to StorySilverMax silver at the slayer's feet, the leviathan heard of in that faction's
+// settlements (StoryGoodwill with it), and a message. Once for each trader ("Story:trader id" in
+// PitLeviathans.barServed). Inside the slayer-at-the-counter call, ErrorOnce 81241232. C# 5.
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -46,6 +53,8 @@ namespace OpenSeas
         public const string StoodThought = "OS_Bar_StoodFor", AskedThought = "OS_Bar_AskedAfter";
         public const float PlaceStars = 0.4f, PlaceNear = 12f;
         public const string PlaceThought = "OS_Bar_PlaceLaid";
+        public const float StoryNear = 12f;
+        public const int StorySilverMin = 60, StorySilverMax = 120, StoryGoodwill = 5;
 
         // at the slaying, before the record lets go of the dead leviathan
         public static void Record(PitLeviathanRecord r, Map map, Pawn dead, int now)
@@ -231,7 +240,34 @@ namespace OpenSeas
             if (r.slayerTold == 0)
                 Messages.Message("A diner at " + bar.Label + " was served " + l.Name + " and asked who had killed it, and " + s.LabelShort + " was at the counter, and told them: the dark, the waiting, the blow. The whole bar listened, and the plate went cold while they did. " + s.LabelShort + " will be asked again.", new LookTargets(s), MessageTypeDefOf.PositiveEvent, false);
             r.slayerTold++;
+            Bought(bar, s, l);
             return stars + SlayerStars;
+        }
+
+        // a trader at the bar buys the story
+        static void Bought(Building_SushiBar bar, Pawn slayer, PitLeviathan l)
+        {
+            PitLeviathans g = PitLeviathans.Get;
+            if (g == null) return;
+            if (g.barServed == null) g.barServed = new List<string>();
+            IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn t = all[i];
+                if (t == null || t.Dead || t.Downed || t.trader == null || t.Faction == null || t.Faction == Faction.OfPlayer || t.HostileTo(Faction.OfPlayer)) continue;
+                if (!t.Position.InHorDistOf(bar.Position, StoryNear)) continue;
+                string key = "Story:" + t.thingIDNumber;
+                if (g.barServed.Contains(key)) continue;
+                g.barServed.Add(key);
+                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                silver.stackCount = Rand.RangeInclusive(StorySilverMin, StorySilverMax);
+                int paid = silver.stackCount;
+                GenPlace.TryPlaceThing(silver, slayer.Position, slayer.Map, ThingPlaceMode.Near);
+                try { t.Faction.TryAffectGoodwillWith(Faction.OfPlayer, StoryGoodwill, false, false); }
+                catch (Exception) { }
+                Messages.Message(t.LabelShort + ", trading for " + t.Faction.Name + ", was at " + bar.Label + " while " + slayer.LabelShort + " told how " + l.Name + " was slain, and at the end of it counted out " + paid + " silver on the counter for the story, to tell at other fires. " + l.Name + " will be heard of in " + t.Faction.Name + "'s settlements, and " + slayer.LabelShort + " with it.", new LookTargets(slayer), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
         }
 
         // in the review at the pit bar: on a slaying's anniversary, a toast to the slayer

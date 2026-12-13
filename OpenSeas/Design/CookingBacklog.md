@@ -6479,6 +6479,14 @@ the stool pulled out: 0.4 star, and the review says so; every person within twel
 (OS_Bar_PlaceLaid, +3, a day), and a message. Once for each slayer: PitLeviathanRecord.placeLaid, saved, and cleared
 when a new slayer is recorded. PitSlayer.PlaceLaid and DeadNow. ErrorOnce 81241242. Not tested in the game.
 
+### Cloud bar round (13 Dec), the story bought
+
+Backlog 345. When a slayer tells how it was done at the counter (backlog 341), a trader of another faction, not hostile,
+within twelve cells of the bar buys the story to tell at other fires: 60 to 120 silver at the slayer's feet, the
+leviathan heard of in that faction's settlements (five goodwill with it), and a message. Once for each trader
+("Story:trader id" in PitLeviathans.barServed). PitSlayer.Bought, from PitSlayer.Review (ErrorOnce 81241232). Not tested
+in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6892,7 +6900,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 342. ~~**The slayer's toast.**~~ Done 13 Dec (cloud).
 343. ~~**A hunter of the deep.**~~ Done 13 Dec (cloud).
 344. ~~**The place laid.**~~ Done 13 Dec (cloud).
-345. **The story bought.** A trader at the bar while a slayer tells their story offers silver for it, to tell at other fires: the slayer may take it, and the leviathan is heard of in that faction's settlements.
+345. ~~**The story bought.**~~ Done 13 Dec (cloud).
 346. **The eye in brine.** The eye of a slain leviathan kept in a jar of brine in the pit bar's reach turns at night to follow the host: a diner who notices it is thrilled or unsettled, by their nature, and says so in the review.
 347. **The night of the deep.** On the night a leviathan is slain the pit bar opens late for the divers who were there: each is seated free and served the best in reach, and the bar's name rises a little for every one of them.
 348. **The bowl of the deep.** A stock from the bones of three different leviathans, simmered a day at the pit counter: one bowl warms, numbs and steadies all at once, and is served at the pit bar only.
