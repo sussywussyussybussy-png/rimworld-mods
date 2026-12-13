@@ -6668,6 +6668,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 319. **The two of them together.** A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
 321. ~~**The board in order.**~~ Done 13 Dec (cloud).
+322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
@@ -6906,4 +6907,3 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     name next time, and a timid diner (a pauper, or one with a nervous trait) who did so takes a good memory home.
 **Show and tell.** A child of the colony who sees a whale relic behind the bar spends their next free hour staring at
     it and learns a little Intellectual, and asks the host where it came from (a note).
-322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
