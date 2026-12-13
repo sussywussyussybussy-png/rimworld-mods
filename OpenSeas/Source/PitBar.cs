@@ -55,6 +55,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref talePlates, "osPitBarTalePlates", 0);
             Scribe_Values.Look(ref coinsIn, "osPitBarCoinsIn", 0);
             Scribe_Values.Look(ref coinsUp, "osPitBarCoinsUp", 0);
+            Scribe_Values.Look(ref diverHostPlates, "osPitBarDiverHostPlates", 0);
         }
 
         public override void GameComponentTick()
@@ -371,6 +372,29 @@ namespace OpenSeas
             silver.stackCount = n * CoinSilver;
             GenPlace.TryPlaceThing(silver, p.Position, p.Map, ThingPlaceMode.Near);
             Messages.Message(p.LabelShort + " came up out of the whirlpool with a fistful of coins the pit bar's diners have thrown in for luck since the last diver: " + n * CoinSilver + " silver. Someone's luck, anyway.", new LookTargets(silver), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // A DIVER BEHIND THE COUNTER (cloud bar round, 13 Dec). A pit bar whose host has earned the name of pit diver (the
+        // hediff OS_PitDiverTitle, layer 5 or deeper) is served by someone who has been down there: diners think a quarter
+        // star better ("served by Okoro, who has been down past the fifth layer"), and the host, asked about it every plate,
+        // gains a little Social. Not if the host is the depth record holder (they have RECORD HOLDER AT THE BAR already).
+        // Not at banquets. The bar counts the plates.
+        public const float DiverHostStars = 0.25f, DiverHostSocial = 15f;
+        public int diverHostPlates;
+        public static float DiverHost(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || bar.def.defName != BarDef || bar.host == null || bar.host.Dead || bar.host.health == null) return stars;
+            Pawn h = bar.host;
+            HediffDef title = DefDatabase<HediffDef>.GetNamedSilentFail(PitDiverTitle.Def);
+            if (title == null || !h.health.hediffSet.HasHediff(title)) return stars;
+            CesspitDive d = CesspitDive.Get;
+            if (d != null && !d.deepestBy.NullOrEmpty() && Holds(d.deepestBy, h.LabelShort)) return stars;
+            if (!h.Spawned || h.Map != bar.Map || !h.Position.InHorDistOf(bar.Position, 8f)) return stars;
+            PitBar p = Get;
+            if (p != null) p.diverHostPlates++;
+            if (h.skills != null) h.skills.Learn(SkillDefOf.Social, DiverHostSocial, true);
+            why += ", served by " + h.LabelShort + ", who has been down past the " + PitDiverTitle.Depth + "th layer";
+            return stars + DiverHostStars;
         }
 
         // is name one of the names in "A", "A and B" or "A, B and C"?

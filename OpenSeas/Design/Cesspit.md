@@ -7682,3 +7682,6 @@ A diver who comes up out of the whirlpool has a story. For six hours afterwards,
 
 ### Cloud bar round (13 Dec), a coin for the water
 A visiting diner who rates a pit bar plate four stars or more throws a coin into the crystal water for luck, one time in three ("a coin for the water" over them). It only happens with crystal water within 12 cells of the bar. The coins add up, to 30 at most. The next colonist to come up out of the whirlpool brings them up, 3 silver each, with a message. The inspect pane shows the coins waiting and the coins brought up so far. Not at banquets. Code is `PitBar.CoinThrown`, plus `CoinsUp` in `PitBar.Surfaced`. ErrorOnce 81241030 and 81241031. Not tested in game.
+
+### Cloud bar round (13 Dec), a diver behind the counter
+When the pit bar's host carries the "pit diver" title (OS_PitDiverTitle, earned at layer 5) and stands within 8 cells of the bar, every plate is a quarter star better ("served by Okoro, who has been down past the 5th layer"). The host also gains 15 Social XP per plate. It doesn't apply when the host is the depth record holder, who already has the record holder bonus. Not at banquets. The inspect pane counts the plates. Code is `PitBar.DiverHost`; ErrorOnce 81241036. Not tested in game.
