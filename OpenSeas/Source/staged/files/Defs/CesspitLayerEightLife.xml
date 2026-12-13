@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer eight's new life (PitLayerEightLife.cs, 13 Dec): one creature more for each of the eighth layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Snailfish</defName>
+    <label>snailfish</label>
+    <description>The deepest fish there is: as long as a hand, pink and soft and half see-through, so that its spine and its heart show through it, with a big round tadpole's head, tiny dark eyes and no scales at all, and a body that trails away into a fringe of fin. Down in the unbottom the water weighs more than anything with bones could carry, and it carries it, gently, drifting along a hand's breadth over the stone without any hurry. It is very calming to watch. A tired diver who watches one a while rests a little.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Snailfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BaskingShark</defName>
+    <label>basking shark</label>
+    <description>A shark as long as a boat, grey-brown and mottled, with a pointed snout, gill slits that almost meet around its throat, and a mouth that opens as wide as a door and is white inside, ribbed with the rakers it sieves the water through. It eats nothing bigger than shrimp. At night it swims the leviathan's road with its mouth open, slowly, as if the road were made for it, and pays no attention at all to divers: one who swims close can catch hold of its great fin and be carried along the trench, a long way and fast.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BaskingShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>120.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CirclePuffer</defName>
+    <label>circle puffer</label>
+    <description>A small brown pufferfish no longer than a finger, spotted all over with white, with a beak like a parrot's and fins that whirr. On the hollow moon the male works for days in the grey dust with nothing but his fins, ploughing ridges and furrows that run out from a middle he smooths flat, until there is a circle as wide as a room that looks like a flower or a sun, perfect, and the female comes and judges it. A diver who comes over a rise and finds one stops and looks. Do not eat it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CirclePuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Mouthbrooder</defName>
+    <label>mouthbrooder</label>
+    <description>A little cardinalfish, red as an ember, with big gold eyes and a pale bar at the tail. The father keeps the eggs in his mouth until they hatch, and goes without eating the whole time, and his throat bulges with them. The black maw is all mouth too. They shoal by day between its teeth, and one will swim up to a diver who has gone too long without food and spit a mouthful of its roe into their hand, as if it knew.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Mouthbrooder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver caught a basking shark's fin (PitLayerEightLife.Tow) -->
+  <HediffDef>
+    <defName>OS_PitSharkTow</defName>
+    <label>towed</label>
+    <description>They caught hold of a basking shark's fin on the leviathan's road and were carried along the trench, and they still have the speed of it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.85, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>1.5</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- a diver found a circle puffer's sand circle (PitLayerEightLife.Circle) -->
+  <ThoughtDef>
+    <defName>OS_PitSandCircle</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found a sand circle</label>
+        <description>Out on the hollow moon there was a circle in the dust as wide as a room, every ridge even, every furrow running true to the middle, and a fish no bigger than my finger in the middle of it, still smoothing. It made it for someone. I didn't step on it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

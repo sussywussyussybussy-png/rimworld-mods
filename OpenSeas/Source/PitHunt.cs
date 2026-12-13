@@ -194,6 +194,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] layer six's new life: " + e, 81241112); }
             try { PitLayerSevenLife.Tick(map); }       // the silver moony, the cleaner wrasse, the Tully monster, the stargazer (PitLayerSevenLife.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] layer seven's new life: " + e, 81241116); }
+            try { PitLayerEightLife.Tick(map); }       // the snailfish, the basking shark, the circle puffer, the mouthbrooder (PitLayerEightLife.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] layer eight's new life: " + e, 81241122); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)
