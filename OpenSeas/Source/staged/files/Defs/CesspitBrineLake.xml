@@ -152,4 +152,22 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 283: the HydrateMound's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HydrateMoundLit</defName>
+    <label>hydrate mound, a piece of it burning</label>
+    <description>A mound of the brine lake's burning ice at night with a piece of it alight, put to the flame by someone who wanted to see it done or wanted the light, and burning on by itself, a low ragged fire on the white with the bubbles still coming up through it. It will burn till the piece is gone. Taken apart: the burning ice, which keeps its fire in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HydrateMoundLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

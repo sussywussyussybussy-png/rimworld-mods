@@ -239,6 +239,9 @@ namespace OpenSeas
             new Shift("SleepingRoll", "SleepingRollLit", 0.5f, false, null, null),              // round 279: a candle burning by a pilgrim's sleeping roll
             new Shift("CrockFloat", "CrockFloatLit", 0.6f, false, null, null),                  // round 279: a pickler's lamp on a crock float
             new Shift("DroppedKeepsakes", "DroppedKeepsakesLit", 0.5f, false, null, null),      // round 279: a candle left among the dropped keepsakes
+            new Shift("TallyStone", "TallyStoneLit", 0.6f, false, null, null),                  // round 283: a watcher's lamp at the foot of a tally stone
+            new Shift("BathingSteps", "BathingStepsLit", 0.5f, false, null, null),              // round 283: a lantern on the bathers' top step
+            new Shift("HydrateMound", "HydrateMoundLit", 0.4f, false, null, null),              // round 283: a piece of the burning ice set alight
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

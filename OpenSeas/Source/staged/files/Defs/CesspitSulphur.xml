@@ -170,4 +170,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 283: the BathingSteps's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BathingStepsLit</defName>
+    <label>bathing steps, a lantern on them</label>
+    <description>The bathers' plank steps down into the spring at night with a storm lantern stood on the top step, so whoever goes down into the hot sour water after dark can find the rail again coming out; the steam goes up gold through the light of it. Taken apart: the planks, the posts, and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BathingStepsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

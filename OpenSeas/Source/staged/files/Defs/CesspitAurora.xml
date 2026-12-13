@@ -119,4 +119,22 @@
     <passability>Standable</passability>
     <pathCost>8</pathCost>
   </ThingDef>
+  <!-- Round 283: the TallyStone's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TallyStoneLit</defName>
+    <label>tally stone, a lamp at its foot</label>
+    <description>One of the watchers' tally stones at night with an oil lamp set down at its foot, so the rows of notches can be read and the night's stroke cut while the lights are still burning overhead; the green in the old notches shines back at the lamp. Somebody is still keeping count. Taken apart: good slate blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TallyStoneLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

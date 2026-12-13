@@ -349,6 +349,7 @@ namespace OpenSeas
             { "SieveCradle",    new[] { Y("WoodLog", 4, 7), Y("Steel", 1, 2), Y("Jade", 1, 3) } },
             { "SieveCradleLit",  new[] { Y("WoodLog", 4, 7), Y("Steel", 1, 2), Y("Jade", 1, 3) } },   // round 241: its night twin
             { "TallyStone",     new[] { Y("BlocksSlate", 10, 18) } },                       // round 175: the aurora shelf
+            { "TallyStoneLit", new[] { Y("BlocksSlate", 10, 18) } },                         // round 283: its night twin
             { "LightJars",      new[] { Y("OS_PitGlass", 2, 4) } },
             { "SealHole",       new[] { Y("OS_IceBlock", 2, 4) } },                              // round 223: the aurora shelf's floes
             { "WatchersSledge", new[] { Y("Leather_Plain", 8, 15), Y("WoodLog", 4, 6), Y("Cloth", 1, 2), Y("OS_PitGlass", 1, 2) } },   // round 223
@@ -382,6 +383,7 @@ namespace OpenSeas
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
             { "SulphurBasketsLit", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },     // round 207: its night twin
             { "BathingSteps",   new[] { Y("WoodLog", 3, 6), Y("Cloth", 1, 2) } },                // round 222: bathing in the springs
+            { "BathingStepsLit", new[] { Y("WoodLog", 3, 6), Y("Cloth", 1, 2) } },                // round 283: its night twin
             { "RobeBench",      new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222
             { "RobeBenchLit",   new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222: its night twin
             { "Brimstone",      new[] { Y("Chemfuel", 2, 4) } },                                 // round 226: the sulphur flats
@@ -401,6 +403,7 @@ namespace OpenSeas
             { "CrockFloatLit", new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                      // round 279: its night twin
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
+            { "HydrateMoundLit", new[] { Y("Chemfuel", 10, 20) } },                              // round 283: its night twin
             { "MusselClump",    new[] { Y("OS_SeaPearl", 0, 1) } },
             { "TufaTower",      new[] { Y("BlocksLimestone", 5, 10) } },                         // round 229: the brine lake's shore
             { "VotiveOffering", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },              // round 183: the sponge cathedral
