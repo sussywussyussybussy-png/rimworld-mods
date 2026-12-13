@@ -215,6 +215,9 @@ namespace OpenSeas
             new Shift("PackedLenses", "PackedLensesLit", 0.7f, false, null, null),           // round 249: a candle on the crate of lenses
             new Shift("Bathysphere", "BathysphereLit", 0.6f, false, null, null),             // round 249: a light inside the bathysphere
             new Shift("EmptyPlinth", "EmptyPlinthLit", 0.4f, false, null, null),             // round 249: a candle left on the empty plinth
+            new Shift("SnaggedAnchor", "SnaggedAnchorLit", 0.6f, false, null, null),          // round 251: a lantern hung off the anchor's stock
+            new Shift("WrackHeap", "WrackHeapLit", 0.6f, false, null, null),                  // round 251: a gatherer's lantern stood on the wrack
+            new Shift("KrakenHoard", "KrakenHoardLit", 0.7f, false, null, null),              // round 251: a candle left in the kraken's hoard
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

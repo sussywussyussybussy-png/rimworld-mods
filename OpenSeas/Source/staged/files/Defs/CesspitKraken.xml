@@ -47,4 +47,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 251: the KrakenHoard's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KrakenHoardLit</defName>
+    <label>kraken's hoard, a candle in it</label>
+    <description>The arc of shiny things at the lip of the hole at night, and somebody has crept up to it in the dark and stood a lit candle in the middle of it: as an offering, or to see by, or to see what comes up to look. Every coin and shell and bit of glass in the arc has a spark in it. Nothing has come up yet. Taken apart: the coins and the silver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KrakenHoardLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

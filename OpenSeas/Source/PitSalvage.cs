@@ -312,7 +312,9 @@ namespace OpenSeas
             { "RedCoral",       new[] { Y("Silver", 4, 8), Y("Gold", 0, 1) } },                 // round 250: the reef's lagoon
             { "BrainCoralSpawning", new[] { Y("BlocksLimestone", 8, 16) } },                // round 165: its night twin
             { "SnaggedAnchor",  new[] { Y("Steel", 12, 25) } },                                // round 166: the kelp cathedral
+            { "SnaggedAnchorLit", new[] { Y("Steel", 12, 25) } },                           // round 251: its night twin
             { "WrackHeap",      new[] { Y("OS_PitHarvest_BellKelp", 3, 8), Y("Hay", 6, 14) } },
+            { "WrackHeapLit", new[] { Y("OS_PitHarvest_BellKelp", 3, 8), Y("Hay", 6, 14) } }, // round 251: its night twin
             { "FrozenTent",     new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 167: the ice grotto
             { "ManhaulSledge",  new[] { Y("WoodLog", 5, 9), Y("Pemmican", 8, 16) } },
             { "FrozenTentLit",  new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 168: its night twin
@@ -388,6 +390,7 @@ namespace OpenSeas
             { "SalvageWinchLit", new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 206: its night twin
             { "FittingsPile",   new[] { Y("Steel", 10, 18), Y("Silver", 5, 15), Y("Cloth", 2, 4) } },
             { "KrakenHoard",    new[] { Y("Silver", 8, 20) } },                                // round 186: the kraken's garden
+            { "KrakenHoardLit", new[] { Y("Silver", 8, 20) } },                             // round 251: its night twin
             { "InkPots",        new[] { Y("OS_SquidInk", 3, 6) } },
             { "InkPotsLit",     new[] { Y("OS_SquidInk", 3, 6) } },                             // round 207: its night twin
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
