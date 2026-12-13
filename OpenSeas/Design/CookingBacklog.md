@@ -6093,6 +6093,10 @@ Backlog 55, in part. A friend of the house (Regulars.HouseFriend, whose tab was 
 
 Backlog 71. When a colonist lands a catch (FisherEye.Catches_Post) and their Animals, the skill fishing goes by here, is 8 or more, there is a chance (4% at 8, half a percent more for every level past it) that they had something far better on the line first and lost it (GotAway.Catch, CatchBoard.cs): a mote ("The one that got away"), a memory (OS_TheOneThatGotAway, +1 for two days: it was this big), and for the rest of the day the catch board carries a NEAR MISS line naming the fisher and what they landed instead. Not saved, as the board's ticks are not. ErrorOnce 81241053 and 81241054. Not tested in game.
 
+### Cloud bar round (13 Dec), teaching the eye
+
+Backlog 72. When a colonist lands a catch with a prize fish in it (FishGrade.Prize or better; FisherEye.TeachEye, from Catches_Post), they gain 600 Animals experience, the skill fishing goes by here (1200 for a legendary), with a mote ("Learned what to look for"); one other colonist within six cells, awake and on their feet, learns a third as much ("Watched it landed"). ErrorOnce 81241056. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6179,7 +6183,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 69. **Two at the counter.** A gold-card regular and the friend they brought are seated side by side when two neighbouring seats are free, and each review is a quarter star better for the company.
 70. **The friend's thanks.** A friend made a regular by their first order leaves a small gift of silver for the gold-card regular's tab, and says who it is for.
 71. **The one that got away.** Now and then a skilled fisher hooks something better than they land: a mote and a memory, and the catch board notes the day's near miss. ~~**X**~~ Done 13 Dec (cloud).
-72. **Teaching the eye.** A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too.
+72. **Teaching the eye.** A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too. ~~**X**~~ Done 13 Dec (cloud).
 73. **Admiring the trophy.** Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map.
 74. **The fisher's wall.** Three trophy boards mounted by one bar, each a different look, make a set: the ledger names it and visiting parties come a little more often.
 75. **Chalked on the sign.** While a specimen of the day is in store the signboard chalks a star beside the price, and wealthy guests are drawn to that bar first. ~~**X**~~ Done 13 Dec (cloud).

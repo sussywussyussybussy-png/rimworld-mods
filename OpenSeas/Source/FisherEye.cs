@@ -104,6 +104,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] ticking off the board: " + e, 81223905); }
                 try { GotAway.Catch(who, got); }      // THE ONE THAT GOT AWAY (CatchBoard.cs)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the one that got away: " + e, 81241053); }
+                try { TeachEye(who, got); }      // TEACHING THE EYE
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] teaching the eye: " + e, 81241056); }
                 for (int i = 0; i < got.Count; i++)
                 {
                     Thing t = got[i];
@@ -118,6 +120,33 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] telling of a legendary catch: " + e, 81223634); }
             try { if (who != null && who.IsColonist) LiveFish.Caught(who, __result as List<Thing>); }      // caught alive (LiveFish.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a catch caught alive: " + e, 81224315); }
+        }
+
+        // TEACHING THE EYE (backlog 72, cloud bar round, 13 Dec). Landing a prize or legendary fish teaches the fisher what
+        // to look for: a burst of Animals experience (the skill fishing goes by here), twice as much for a legendary; and
+        // one colonist watching from close by (within six cells, awake, on their feet) learns a third as much.
+        public const float EyePrize = 600f, EyeWatch = 0.33f;
+        static void TeachEye(Pawn who, List<Thing> got)
+        {
+            if (who == null || got == null || who.skills == null) return;
+            int best = -1;
+            for (int i = 0; i < got.Count; i++)
+            {
+                CompFishGrade c = got[i] == null ? null : got[i].TryGetComp<CompFishGrade>();
+                if (c != null && c.grade > best) best = c.grade;
+            }
+            if (best < FishGrade.Prize) return;
+            float xp = EyePrize * (best >= FishGrade.Legendary ? 2f : 1f);
+            who.skills.Learn(SkillDefOf.Animals, xp, true);
+            if (who.Spawned) MoteMaker.ThrowText(who.DrawPos, who.Map, "Learned what to look for", new Color(0.8f, 0.95f, 0.8f), 4f);
+            if (!who.Spawned) return;
+            foreach (Pawn p in who.Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == who || p.skills == null || p.Downed || !p.Awake() || !p.Position.InHorDistOf(who.Position, 6f)) continue;
+                p.skills.Learn(SkillDefOf.Animals, xp * EyeWatch, true);
+                MoteMaker.ThrowText(p.DrawPos, p.Map, "Watched it landed", new Color(0.8f, 0.95f, 0.8f), 3.5f);
+                break;
+            }
         }
 
         // whatever happened in there, nobody is remembered afterwards
