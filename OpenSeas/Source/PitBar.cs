@@ -48,6 +48,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref diverPlates, "osPitBarDiverPlates", 0);
             Scribe_Values.Look(ref holderPlates, "osPitBarHolderPlates", 0);
             Scribe_Values.Look(ref depthPlates, "osPitBarDepthPlates", 0);
+            Scribe_Values.Look(ref surfaceTick, "osPitBarSurfaceTick", -1);
+            Scribe_Values.Look(ref surfaceBy, "osPitBarSurfaceBy");
+            Scribe_Values.Look(ref surfacePlates, "osPitBarSurfacePlates", 0);
         }
 
         public override void GameComponentTick()
@@ -205,6 +208,50 @@ namespace OpenSeas
             if (p != null) p.depthPlates++;
             why += ", a dish of the " + c.label + ", from " + open.name + " they are diving today";
             return stars + DepthStars;
+        }
+
+        // UP OUT OF THE WHIRLPOOL (cloud bar round, 13 Dec). When one of the colony's divers comes up out of the whirlpool
+        // onto the surface (CesspitDive.SurfaceUp), anyone eating at a pit bar on that map has something to talk about:
+        // for an hour, every plate finished there is a quarter star better ("and saw Okoro come up out of the whirlpool"),
+        // and if anyone is seated at the time, the diver is cheered ("Bravo!"). Not at banquets. The bar counts the plates.
+        public const float SurfaceStars = 0.25f;
+        public const int SurfaceHour = 2500;
+        public int surfaceTick = -1, surfacePlates;
+        public string surfaceBy;
+        public Map surfaceMap;          // not saved: an hour is short
+        public static void Surfaced(Pawn p, Map map)
+        {
+            PitBar pb = Get;
+            if (pb == null || p == null || map == null || p.Faction != Faction.OfPlayer) return;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BarDef);
+            if (bd == null) return;
+            bool seated = false, any = false;
+            foreach (Thing t in map.listerThings.ThingsOfDef(bd))
+            {
+                Building_SushiBar sb = t as Building_SushiBar;
+                if (sb == null) continue;
+                any = true;
+                foreach (Pawn g in map.mapPawns.AllPawnsSpawned)
+                {
+                    JobDriver_DineAtBar dr = g.jobs == null ? null : g.jobs.curDriver as JobDriver_DineAtBar;
+                    if (dr != null && dr.Bar == sb) { seated = true; break; }
+                }
+                if (seated) break;
+            }
+            if (!any) return;
+            pb.surfaceTick = Find.TickManager.TicksGame;
+            pb.surfaceBy = p.LabelShort;
+            pb.surfaceMap = map;
+            if (seated && p.Spawned) MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 0.7f), p.Map, "Bravo!", new Color(1f, 0.9f, 0.6f), 4f);
+        }
+        public static float SurfaceSeen(Building_SushiBar bar, float stars, ref string why)
+        {
+            PitBar pb = Get;
+            if (pb == null || bar == null || bar.def.defName != BarDef || pb.surfaceTick < 0 || pb.surfaceBy.NullOrEmpty()) return stars;
+            if (Find.TickManager.TicksGame - pb.surfaceTick > SurfaceHour || (pb.surfaceMap != null && pb.surfaceMap != bar.Map)) return stars;
+            pb.surfacePlates++;
+            why += ", and saw " + pb.surfaceBy + " come up out of the whirlpool";
+            return stars + SurfaceStars;
         }
 
         // is name one of the names in "A", "A and B" or "A, B and C"?

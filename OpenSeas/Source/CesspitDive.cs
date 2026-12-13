@@ -867,7 +867,12 @@ namespace OpenSeas
                     {
                         IntVec3 at = CesspitWhirl.SpotIn(surface);         // up out of the whirlpool
                         if (!at.IsValid) at = Spot(surface, Scale(p.Position, from, surface), true);
-                        if (at.IsValid) Move(p, surface, at);
+                        if (at.IsValid)
+                        {
+                            Move(p, surface, at);
+                            try { PitBar.Surfaced(p, surface); }      // UP OUT OF THE WHIRLPOOL (PitBar.cs)
+                            catch (Exception e) { Log.ErrorOnce("[Open Seas] a diver cheered at the pit bar: " + e, 81241018); }
+                        }
                     }
                     catch (Exception e) { Log.Error("[Open Seas] surfacing from the cesspit: " + e); }
                 }

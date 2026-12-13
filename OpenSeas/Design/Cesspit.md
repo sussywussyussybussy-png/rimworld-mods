@@ -7668,3 +7668,7 @@ Files: Source/PitPilgrims.cs (Interval, BestRep, WordOfMouth, Line; saved), Sour
 ### Cloud bar round (13 Dec), today's depth
 While the colony has a layer of the cesspit open, a plate at the pit sushi bar made from one of that layer's own creatures (by day or by night; not its rare visitor, which PitFeast already judges) is eaten as news: a quarter star better ("a dish of the choirmaster angler, from the bone choir they are diving today"). Not at banquets. The inspect pane names the open layer and counts the plates. ErrorOnce 81241015.
 Files: Source/PitBar.cs (OpenLayer, TodaysDepth; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished)
+
+### Cloud bar round (13 Dec), up out of the whirlpool
+When one of the colony's divers comes up out of the whirlpool onto the surface (CesspitDive.SurfaceUp, from the first layer) and a pit sushi bar stands on that map, everyone eating there has something to talk about: for an hour every plate finished at it is a quarter star better ("and saw Okoro come up out of the whirlpool"), and if anyone is seated at the moment the diver comes up, "Bravo!" goes up over them. Not at banquets. The inspect pane counts the plates. ErrorOnce 81241018, 81241019.
+Files: Source/PitBar.cs (Surfaced, SurfaceSeen; saved), Source/CesspitDive.cs (SurfaceUp), Source/SushiBar.cs (Finished), Source/PitBarSign.cs
