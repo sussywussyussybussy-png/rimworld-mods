@@ -1974,6 +1974,38 @@ namespace OpenSeas
                 }
                 if (got > 0) camps.Add(v);
             }
+            // (round 310) out on the flesh, beside the veins and only where one runs close under, clumps of heartsease, as
+            // though they drank from it; outside the chambers, clear of the leeches and the camps
+            ThingDef ease = F("Heartsease");
+            List<Vector3> beds = new List<Vector3>();
+            int nbed = Mathf.RoundToInt(p.Reach * 0.25f);
+            for (int t = 0; t < nbed * 30 && ease != null && beds.Count < nbed; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(8, p.W - 8), 0, Rand.Range(8, p.H - 8));
+                Vector3 v = p.V(c);
+                if (c.GetTerrain(p.map) == blood || (v - p.MidV).magnitude < 64f) continue;
+                bool ok = true;
+                foreach (Vector3 o in beds) if ((o - v).magnitude < 12f) ok = false;
+                foreach (Vector3 o in camps) if ((o - v).magnitude < 7f) ok = false;
+                foreach (Vector3 o in knots) if ((o - v).magnitude < 5f) ok = false;
+                if (!ok) continue;
+                int wantE = Rand.RangeInclusive(2, 4), gotE = 0;
+                for (int u = 0; u < 20 && gotE < wantE; u++)
+                {
+                    IntVec3 q = (v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3f)).ToIntVec3();
+                    if (!q.InBounds(p.map) || q.GetTerrain(p.map) == blood) continue;
+                    bool byVein = false;
+                    for (int dx = -1; dx <= 1 && !byVein; dx++)
+                        for (int dz = -1; dz <= 1 && !byVein; dz++)
+                        {
+                            IntVec3 w = new IntVec3(q.x + dx, 0, q.z + dz);
+                            if (w.InBounds(p.map) && w.GetTerrain(p.map) == blood) byVein = true;
+                        }
+                    if (!byVein || !G_Room(p, ease, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, ease, q.x, q.z); gotE++;
+                }
+                if (gotE > 0) beds.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the open eye

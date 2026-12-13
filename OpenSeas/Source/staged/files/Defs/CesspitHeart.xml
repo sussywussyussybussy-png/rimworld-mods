@@ -151,4 +151,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Heartsease</defName>
+    <label>heartsease</label>
+    <description>A clump of heartsease rooted in the warm flesh beside a vein, the little wild pansy with its purple ears and yellow face, whiskered like a cat's. It grows nowhere else in the layer and only where the vein runs close under, as though it drank from it. The old physicians gave it for a heavy heart and for a weak one, and lovers for the other kind; here it seems to have come of its own accord. Taken apart: the flowers and leaves, dried for a tisane, and the rest good only for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Heartsease</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
 </Defs>
