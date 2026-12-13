@@ -4551,6 +4551,86 @@ The cream of the crop: by day, a diver who comes within 1.9 cells of a cream jel
 - "It waits in the dark of the twilight shelf for whatever comes to look at the light. Divers have." A diver who comes within two steps of a lamp-jaw, in its sight, is struck first: a 7-point bite and a moment's stun ("lured!"), with a message, once for each lamp-jaw and each diver
 - Its imagined dishes glow its lamp's yellow (PitGlow). PitLure.cs, from PitHunt's 250-tick list; ErrorOnce 81224389
 
+### Round 1676 (12 Dec), the kettle egg cases keep their warmth
+The kettle octopus's empty egg cases, glued to a flake of black vent stone still warm from the hottest crack, give off about a torch's heat at home, so a cold room is a little less cold (CompPitKettleEggCases). The inspect line says the stone takes the chill off the room a little, as she kept it off her eggs, or, in a warm room, that it is still warm like a cup someone has just put down.
+Files: Source/PitKettleEggWarmth.cs, Defs (Cesspit.xml OS_PitKettleEggCases)
+
+### Round 1675 (12 Dec), the pearled pearlfish sleeps in the bedroom
+A pearled pearlfish set down indoors in a room with a bed sleeps along with whoever sleeps there: each colonist asleep in a bed in that room gets "slept by the pearled pearlfish" (OS_PitThought_SleptByPearlfish, +2, renewed while they sleep; "I slept like that too. Unlike it, I woke up."). Its inspect line says whether it is in a room where people sleep. ErrorOnce 81238150.
+Files: Source/PitPearledPearlfishSleep.cs, Defs (Cesspit.xml OS_PitPearledPearlfish, Pending_HomeFinds3)
+
+### Round 1672 (12 Dec), the apprentice steps in
+When the host is rattled and the bar has an apprentice, the other of the two takes the night's first long wait themselves if they are fit and near: that wait costs only the normal stars, without the rattled half star, and the review says who took it over. The one stepping in learns a little Social, says "I'll see to this one", and a message shows. The bar now saves which pawn was rattled, so if host and apprentice have changed places the right one steps in. ErrorOnce 81238131.
+Files: Source/SushiBar.cs
+
+### Round 1671 (12 Dec), a word from a regular
+While the host is rattled and at their post, a regular seated at the bar says something kind ("Rough day? You're doing fine"), and the host is steadied for the rest of the night: the extra half star for a rattled long wait is not charged, and the bar's pane says who steadied them. The host gets OS_Bar_SteadiedByRegular (+3, 1 day), host and regular each OS_Bar_KindWordAtBar (+6 opinion, 10 days), and that regular's review is a quarter star better. Once a night, not at banquets, not from the rival's paid diner. ErrorOnce 81238130.
+Files: Source/SushiBar.cs, Defs (Pending_SushiBar14)
+
+### Round 1670 (12 Dec), the trilobites moult
+By day on the fossil bed a wild trilobite now and then creeps out of its old shell, leaving it on the floor with a "*crick*" (OS_PitTrilobiteMoult, a small curio, at most two a visit); the first time on a visit a message says it left the shell whole, down to the eyes, and empty. Art: PitTrilobiteMoult.png. ErrorOnce 81238121.
+Files: Source/PitFossils.cs, Defs (Pending_Creatures2), Source/AudioGen/cloud/PitArt_Creatures2.py, Textures/OpenSeas/Cesspit/PitTrilobiteMoult.png
+
+### Round 1669 (12 Dec), the leedsichthys goes over
+At night on the fossil bed a diver near the leedsichthys may hear the water going through it like wind through a barn (OS_Pit_LeedsPass, a low slow rush with the beat of the gill covers, at most once an hour). A diver close by who can see it, awake and not drafted, gets "the leedsichthys went over" (OS_PitThought_LeedsOver, +4, 1 day), and the first time on a visit a message: "...slow as weather, with its mouth open wide enough to take a boat. It did not so much as look down." New clips from PitAudio_Creatures2.py. ErrorOnce 81238120.
+Files: Source/PitFossils.cs, Defs (Pending_Creatures2), Source/AudioGen/cloud/PitAudio_Creatures2.py, Sounds/OpenSeas/Cesspit/LeedsPass*.wav
+
+### Round 1668 (12 Dec), the crownfish's favour
+When a crownfish's look finds a diver worth keeping, it now also lets fall one of its gold-tipped spines at their feet with a few sparks, and the diver keeps it (OS_PitCrownSpine, a curio); a diver is only looked at once in their life. Fix: a sleeping crownfish no longer turns and looks at anyone. Art: PitCrownSpine.png. ErrorOnce 81238112.
+Files: Source/PitCrown.cs, Defs (Pending_CrownBends2), Source/AudioGen/cloud/PitArt_CrownBends2.py, Textures/OpenSeas/Cesspit/PitCrownSpine.png
+
+### Round 1667 (12 Dec), the bends on the Surface button, and the ears popping
+On layer 3 or deeper, the Surface button's description names the divers who would get the bends if the party came up now, and how many seconds more on the layer lets the pressure out (or that everyone has lingered long enough). The moment a diver has lingered long enough on such a layer, "ears pop" shows over them, so the safe climb can be seen. The first bends message now says the ears pop when the pressure is out. ErrorOnce 81238110-81238111.
+Files: Source/PitBends.cs, Source/CesspitDive.cs, Source/PitHunt.cs
+
+### Round 1666 (12 Dec), moods from the deep, looked over
+Seen moods now need a diver awake with working eyes (the general dive thoughts, the looking-glass arowana and everything through PitThoughts.Near); the stockpot donkey's smell still reaches a blind or sleeping diver. The aurora siren's song needs a diver awake who can hear. Anything of body size 3 or more now counts as "something enormous", picking up the rare visitors added since the old list (leedsichthys, titanichthys, pledge whale, egg mother, ghost whale and others). A blind diver near something enormous feels it go by in the water instead (OS_PitThought_FeltGiant, +3, 2 days). ErrorOnce 81238101.
+Files: Source/PitThoughts.cs, Source/PitKitchen.cs, Defs (Pending_ScarsThoughts)
+
+### Round 1665 (12 Dec), the lamprey's ring
+The first time a pitch lamprey comes off a diver it leaves a ring of small pale tooth marks on the torso for good (OS_PitLampreyRing, harmless), with a message. At home, a diver out in the rain under open sky feels the ring go cold, as if something were fastened there again: OS_PitThought_LampreyRing (-2, half a day), checked by Hediff_PitLampreyRing. ErrorOnce 81238100.
+Files: Source/PitScars.cs, Source/PitLamprey.cs, Defs (Pending_ScarsThoughts)
+
+### Round 1662 (12 Dec), the spotless year
+At the fourth clean bill inside a year with no fine between, an "A spotless year" letter comes, and until the next fine a long wait costs a quarter star less ("though a house with a spotless year behind it is given some patience"; not at banquets or with the host rattled). A blue silk ribbon with a silver star is drawn across that bar's certificate, whose text counts progress; the ledger counts spotless years and waits forgiven. A fine ends it with a message. Art: CertificateRibbon.png. ErrorOnce 81238081-81238082.
+Files: Source/SushiBar.cs, Source/BarCertificate.cs, Source/AudioGen/cloud/PitArt_SushiBar.py, Textures/OpenSeas/Cooking/CertificateRibbon.png
+
+### Round 1661 (12 Dec), thin fish
+The other way from fat fish: a tank by the bar left unfed seven days running, while the bar is open, drops every fish stack in the tanks near the bar one specimen grade (ordinary and legendary are left alone; a look the lower grade cannot have goes plain, and fattened fish lose their fat). A "Thin fish" mote shows over each tank, a message gives the count, and the bar's text warns while the tank is listless. Once per starving spell; a bar the player has shut pauses the count. ErrorOnce 81238080.
+Files: Source/SushiBar.cs
+
+### Round 1660 (12 Dec), a rainbow into the cesspit
+When daytime rain stops on the cesspit's sea and the sky is bright again, one time in two (at most once a day) a rainbow stands over the crystal water for an hour, one foot on the sand and the other straight down the whirlpool, fading in and out. Every colonist awake out of doors has "a rainbow into the cesspit" (OS_PitThought_RainbowIntoPit, +3, 1 day). Where the near foot comes down something glints, a little gold or sea glass; whoever picks it up while the rainbow stands has "found the end of the rainbow" (OS_PitThought_RainbowsEnd, +4, 2 days), and if it is still lying there when the rainbow fades it vanishes ("It was never quite there."). Art: PitRainbow.png. ErrorOnce 81238071-81238072.
+Files: Source/PitRainbow.cs, Source/PitHunt.cs, Defs (Pending_Surface3), Source/AudioGen/cloud/PitArt_Surface3.py, Textures/OpenSeas/Cesspit/PitRainbow.png
+
+### Round 1659 (12 Dec), the fish rise to the rain
+In ordinary daytime rain on the cesspit's own sea (not snow, not a thunderstorm), the shallows' five fish come up to it: ripples where they rise, a small splash now and then and a glassy plink (OS_Pit_RainRise). A colonist awake who sees enough of them rise has "the fish rose to the rain" (OS_PitThought_FishRoseToRain, +2, half a day, once a day). While they rise, fishing from the beach lands a full catch of the shallows' fish, with one message a day. ErrorOnce 81238070.
+Files: Source/PitRainRise.cs, Source/PitHunt.cs, Source/PitShoreFishing.cs, Defs (Pending_Surface3)
+
+### Round 1658 (12 Dec), pictures of what the cesspit remembers
+Each of the fourteen history pieces now has a little mosaic picture beside it on the "Remembered" page, laid in tiles with a terracotta border as if lifted from the drowned hall's floor (the town and its well, fish down the well, the first diver, the bell beside an empty chain, the bowed statues, the egg orchard's lilac hand, the open eye, the whirlpool off the white beach and the rest). On the "By place" tab, places whose chapter is closed show in gold, and each place's page says which layer and season it is now. Fix: "New in the pit log" now names the place the creature was actually seen, so a frostshell turtle in the brinicle field is no longer said to be from the ice grotto. Art: History/PitHistory01-14.png.
+Files: Source/PitHistory.cs, Source/PitLog.cs, Source/AudioGen/cloud/PitArt_BiomesHistory.py, Textures/OpenSeas/Cesspit/History/
+
+### Round 1657 (12 Dec), what the cesspit remembers, its own page
+The pit log window has a third tab, "Remembered": the pieces of the cesspit's history learned so far, each with a small grey note of how it was learned, by whom and on what day ("Made out, in the mosaics, by Ana, ..."), saved as PitLog.historyBy. Below them a tally of where pieces have come from (the mosaics, the bookworm, the salt pillars, the drowned library) and how many are still to learn, with a hint of where to look; once all fourteen are known, the open eye line instead. ErrorOnce 81238060.
+Files: Source/PitHistory.cs, Source/PitLog.cs
+
+### Round 1656 (12 Dec), the snow crab march is heard and watched
+A diver near the marching snow crabs hears hundreds of legs pattering across the ice (OS_Pit_CrabMarch). An awake, undrafted diver close by who can see them stops to watch them go by: "watched the snow crabs march" (OS_PitThought_CrabMarch, +3, half a day). On screen the marching crabs kick up little white rime puffs at night. Fix: the march message only came if a colonist was there the moment the night's edge was chosen; now it comes the first time each night a colonist is on the ice grotto during the march (PitMapMemory.marchTold, saved). ErrorOnce 81238051.
+Files: Source/PitMarch.cs, Source/PitMapMemory.cs, Source/PitStir.cs, Defs (Pending_StirTricks), Source/AudioGen/cloud/PitStirTricksAudio.py, Sounds/OpenSeas/Cesspit/CrabMarch*.wav
+
+### Round 1655 (12 Dec), the clockwork snail is heard ticking
+A diver within 10 cells of a clockwork snail still counting down hears it tick, a slow brass tick-tock (OS_Pit_SnailTick); in its last stretch it ticks fast (OS_Pit_SnailHurry), with a message once as it starts to hurry ("Out on the field the bells are very still."). When it stops the spring is heard running out (OS_Pit_SnailStop), the great bell tolls, three bell claps sound and a ring of light goes out from every diving bell on the field a moment apart (PitStir.Peal), so the old "every bell rang at once" message has something behind it. New clips from PitStirTricksAudio.py. ErrorOnce 81238050.
+Files: Source/PitTricks.cs, Source/PitStir.cs, Defs (Pending_StirTricks), Source/AudioGen/cloud/PitStirTricksAudio.py, Sounds/OpenSeas/Cesspit/SnailTick*.wav, SnailHurry1.wav, SnailStop1.wav
+
+### Round 1646 (12 Dec), the black maw's milk teeth and the tooth fairy
+When the black maw closes, the new teeth push out two or three old milk teeth beside the new rows (OS_PitMawMilkTooth, a small find). One time in two the tooth fairy comes in for them: it flits to the nearest loose milk tooth no diver has claimed, takes it and leaves a silver coin where it lay ("a coin for it"), so divers can race it for the teeth. Fix: the record of closed maws now starts fresh for each game, so a maw no longer fails to close after loading another save. Art: PitMawMilkTooth.png. ErrorOnce 81238001.
+Files: Source/PitMaw.cs, Defs (Pending_LightEater), Source/AudioGen/cloud/PitArt_LightEater.py, Textures/OpenSeas/Cesspit/PitMawMilkTooth.png
+
+### Round 1645 (12 Dec), the drunk glass flowers look dark
+A glass flower a light-eater aye-aye has drunk is now drawn dark until dawn: smoky glass, dimmed petals, a black cup with one glint (Building_PitGlassFlower, GlassFlowerDark art matching each lit twin). Its inspect line says a light-eater has drunk its light and it will light again at dawn, and the first time one drinks while a diver is on the layer a message says what happened. Fix: the light-eater dish's description said "the way the slug did"; it now names the aye-aye. ErrorOnce 81238000.
+Files: Source/PitLightEater.cs, Source/PitGlow.cs, Defs (Cesspit.xml OS_PitFeature_GlassFlower), Source/AudioGen/cloud/PitArt_LightEater.py, Textures/OpenSeas/Cesspit/Features/GlassFlowerDark/
+
 ### Round 1654 (12 Dec), a longer bench, a longer queue
 With two waiting benches within six cells of a bar, its queue holds six instead of four: the first three wait at the nearer bench and the rest at the other, with bench tea poured wherever each waits (with numbered tickets on, only the first two sit, as before). The wait the host tells someone joining the line now matches the bar's info line, which reads "Queue: N of M waiting for a seat, on two benches".
 Files: Source/SushiBar.cs, Source/BarProgress.cs, Source/BarTables.cs
