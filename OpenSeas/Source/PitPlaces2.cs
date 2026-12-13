@@ -305,6 +305,34 @@ namespace OpenSeas
                     IntVec3 c = new IntVec3(px + dx, 0, top - 10 - (dx % 2 == 0 ? 0 : 4));
                     if (!p.Middle(c) && !underWheel(p.V(c), 1f)) Put(p, weight, c.x, c.z);
                 }
+            // (round 344) what falls out of a clock this size: teeth sheared off the wheels overhead, lying about the open
+            // floor between the trains, now and then a jewel bearing come out of a plate; and the winding key, laid down
+            // by the spring room
+            ThingDef teethD = F("ShearedTeeth"), jewelD = F("FallenJewel"), keyD = F("WindingKey");
+            if (teethD != null)
+                for (int z = p.mid.z - (int)big; z <= p.mid.z + (int)big; z += 7)
+                    for (int x = p.mid.x - (int)big; x <= p.mid.x + (int)big; x += 7)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                        if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || !c.InHorDistOf(p.mid, big - 5f) || springs.Contains(c)) continue;
+                        bool near = false;
+                        for (int dx = -3; dx <= 3 && !near; dx++)
+                            for (int dz = -3; dz <= 3 && !near; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near = true;
+                            }
+                        if (near || !Chance(underWheel(p.V(c), 3f) ? 0.85f : 0.25f)) continue;       // they come down under the wheels
+                        Put(p, jewelD != null && Chance(0.08f) ? jewelD : teethD, c.x, c.z);
+                    }
+            if (keyD != null)
+                for (int k = 0; k < 8; k++)
+                {
+                    IntVec3 c = new IntVec3(springs.maxX + 3, 0, springs.CenterCell.z + (k % 2 == 0 ? k : -k) * 2);
+                    if (!c.InBounds(p.map) || !G_Room(p, keyD, c, 1)) continue;
+                    PutBig(p, keyD, c);
+                    if (c.GetEdifice(p.map) != null) break;
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(3f);

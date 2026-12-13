@@ -528,6 +528,9 @@ namespace OpenSeas
             { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
             { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
+            { "ShearedTeeth",   new[] { Y("Steel", 2, 4) } },                                    // round 344: the clockworks' fallen teeth
+            { "FallenJewel",    new[] { Y("Gold", 1, 2), Y("Jade", 0, 1) } },                   // round 344: a jewel bearing (Jade for the stone)
+            { "WindingKey",     new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },             // round 344: the clock's winding crank
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin

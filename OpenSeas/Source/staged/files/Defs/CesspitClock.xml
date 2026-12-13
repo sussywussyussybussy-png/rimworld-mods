@@ -43,4 +43,43 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 344: what falls out of a clock this size (PitPlaces2.cs, ClockLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShearedTeeth</defName>
+    <label>sheared teeth</label>
+    <description>Teeth sheared off one of the great wheels turning overhead, each the size of a footstool, lying where they came down with a little puddle of black oil under them. Now and then a wheel meets a fault in the next one's teeth and something gives, and there is a sound like a church door slammed, and a little later another tooth comes down out of the dark. The wheel goes on turning without it. Taken apart: the brass, heavy and soft.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShearedTeeth</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>12</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenJewel</defName>
+    <label>fallen jewel</label>
+    <description>A jewel bearing fallen out of one of the plates high up, where the arbors turn in holes bored through red stones the size of a fist so they will not wear: the stone still in its brass setting with the two screws that held it, or knocked out of it and lying a little way off, catching the light. Somewhere above, a pivot is turning in bare brass and wearing, and one day that wheel will come down too. Taken apart: the setting, gilt brass, and the stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenJewel</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindingKey</defName>
+    <label>winding key</label>
+    <description>The key that winds the clock, laid down on the floor by the spring room: a crank as long as a cart, the square socket at one end big enough to put a head in, a shaft of iron banded with brass, and the wooden grip of the handle worn pale and smooth by hands. It takes a team to turn it. The weights have nearly come down, and nobody has wound the clock in a very long time, and still it goes. Taken apart: a great deal of iron, and the wooden grip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindingKey</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>
