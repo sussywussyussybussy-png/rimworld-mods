@@ -11078,7 +11078,11 @@ namespace OpenSeas
                 if (p.Faction == null || p.HostileTo(Faction.OfPlayer) || p.Position.Roofed(Map)) continue;
                 if (!p.Position.InHorDistOf(Position, 30f)) continue;
                 saw++;
-                if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                bool kid = p.Faction == Faction.OfPlayer && p.DevelopmentalStage == DevelopmentalStage.Child;      // THE CHILDREN'S FIREWORKS (BarProgress.cs)
+                ThoughtDef kidTh = kid ? DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_WatchedFireworksChild") : null;
+                if (kidTh != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(kidTh);
+                else if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                if (kid) { try { if (BarWorld.Get != null) BarWorld.Get.KidSaw(p); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a child at the fireworks: " + e, 81241038); } }
                 if (p.Faction != Faction.OfPlayer || p.Drafted || p.jobs == null) continue;
                 Job cur = p.CurJob;
                 if (cur != null && (cur.playerForced || cur.def == CloseDef || p.jobs.curDriver is JobDriver_DineAtBar)) continue;

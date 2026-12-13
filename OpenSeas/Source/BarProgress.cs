@@ -332,6 +332,40 @@ namespace OpenSeas
         // the season is still to be served can be marked "keep for the first plate" (a button on any stack of it): while
         // its first is pending, no bill takes it but one of the bars' own dishes (SeasonBills), so the triple tip does not
         // go into somebody's lunch. Once the first is served the mark lapses by itself.
+        // THE CHILDREN'S FIREWORKS (backlog 33, cloud bar round, 13 Dec). A child of the colony who watches the fireworks
+        // (Building_SushiBar.WatchFireworks) takes the stronger memory OS_WatchedFireworksChild (+6, four days) and is noted
+        // here; the next day they talk of nothing else, and each grows a little: KidsGrowth growth points (Biotech's growth
+        // tracker, found by name, so nothing happens without it) and a message. Saved.
+        public const float KidsGrowth = 3f;
+        public List<int> fireworkKids = new List<int>();
+        public int fireworkKidsDay = -1;
+        public void KidSaw(Pawn p)
+        {
+            if (p == null) return;
+            if (fireworkKids == null) fireworkKids = new List<int>();
+            int day = Find.TickManager.TicksGame / 60000;
+            if (fireworkKidsDay != day) { fireworkKids.Clear(); fireworkKidsDay = day; }
+            if (!fireworkKids.Contains(p.thingIDNumber)) fireworkKids.Add(p.thingIDNumber);
+        }
+        static System.Reflection.FieldInfo growthField;
+        void KidsTalk(int day)
+        {
+            if (fireworkKids == null || fireworkKids.Count == 0 || fireworkKidsDay < 0 || day <= fireworkKidsDay) return;
+            List<int> ids = new List<int>(fireworkKids);
+            fireworkKids.Clear(); fireworkKidsDay = -1;
+            if (growthField == null) growthField = HarmonyLib.AccessTools.Field(typeof(Pawn_AgeTracker), "growthPoints");
+            var names = new List<string>();
+            foreach (Pawn p in PawnsFinder.AllMaps_FreeColonistsSpawned)
+            {
+                if (p == null || !ids.Contains(p.thingIDNumber) || p.Dead || p.ageTracker == null || p.DevelopmentalStage != DevelopmentalStage.Child) continue;
+                if (growthField != null && growthField.FieldType == typeof(float))
+                    growthField.SetValue(p.ageTracker, (float)growthField.GetValue(p.ageTracker) + KidsGrowth);
+                names.Add(p.LabelShort);
+            }
+            if (names.Count == 0) return;
+            Messages.Message(GenText.ToCommaList(names, true) + (names.Count == 1 ? " has" : " have") + " talked of nothing but the fireworks all day: how high they went, which was the best, the bang. " + (names.Count == 1 ? "It has done them good." : "It has done them all good."), new LookTargets(PawnsFinder.AllMaps_FreeColonistsSpawned.Find(delegate(Pawn x) { return x.LabelShort == names[0]; })), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         public List<string> keptFirst = new List<string>();
         public List<string> usualSince = new List<string>();      // KEPT FOR NEXT YEAR: "pawnId:year" the usual was last set
         public List<string> keptYear = new List<string>();        // and "pawnId:year" the date was kept
@@ -736,6 +770,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] settling up day: " + e, 81223628); }
                 try { Regulars.Interest(); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] interest on the tabs: " + e, 81223627); }
+                try { KidsTalk(day); }                          // THE CHILDREN'S FIREWORKS
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the children talking of the fireworks: " + e, 81241037); }
             }
             if (day == fishDay) return;
             try
@@ -798,6 +834,9 @@ namespace OpenSeas
             Scribe_Collections.Look(ref firstOf, "firstOfSeason", LookMode.Value);
             Scribe_Collections.Look(ref allFirsts, "allFirsts", LookMode.Value);
             Scribe_Collections.Look(ref keptFirst, "keptFirst", LookMode.Value);
+            Scribe_Collections.Look(ref fireworkKids, "fireworkKids", LookMode.Value);
+            Scribe_Values.Look(ref fireworkKidsDay, "fireworkKidsDay", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && fireworkKids == null) fireworkKids = new List<int>();
             Scribe_Collections.Look(ref usualSince, "usualSince", LookMode.Value);
             Scribe_Collections.Look(ref keptYear, "keptYear", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && usualSince == null) usualSince = new List<string>();

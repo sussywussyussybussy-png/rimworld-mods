@@ -8529,4 +8529,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE CHILDREN'S FIREWORKS (Building_SushiBar.WatchFireworks; BarWorld.KidSaw): a child of the colony watched them. -->
+  <ThoughtDef>
+    <defName>OS_WatchedFireworksChild</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the fireworks!</label>
+        <description>Green ones and gold ones and one that went bang and then crackled all the way down. I could see them with my eyes shut after. I want to see them again.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

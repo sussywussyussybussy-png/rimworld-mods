@@ -6019,6 +6019,15 @@ line directly. ErrorOnce 81241034 and 81241035.
 Files: Source/SushiBar.cs (KeptForNextYear), Source/BarProgress.cs (Regulars.SetUsual, UsualSince), Source/GuestBook.cs,
 Defs Cooking.xml (OS_KeptForNextYear)
 
+### Cloud bar round (13 Dec), the children's fireworks
+A child of the colony who watches the fireworks over a bar gets "saw the fireworks!" (+6 mood for four days) in place
+of the ordinary "watched the fireworks" (+3, two days), and is noted. At the next day's turn, each noted child still
+about gains 3 growth points, and a message says they have talked of nothing else. Growth points are Biotech's age
+tracker field, found by name; without it nothing happens. fireworkKids and fireworkKidsDay are saved in BarWorld.
+ErrorOnce 81241037 and 81241038.
+Files: Source/SushiBar.cs (WatchFireworks), Source/BarProgress.cs (KidSaw, KidsTalk), Defs Cooking.xml
+(OS_WatchedFireworksChild)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6066,7 +6075,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 30. ~~**Kept for next year.**~~ Done 13 Dec (cloud). A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.
 31. **The wedding photograph.** After a wedding under fireworks the couple leave a small framed picture: a wall item for the bar, worth a little beauty, whose inspect text names them and the day.
 32. **Fireworks to order.** A crate of fireworks can be made at the crafting spot; with one in the bar's stock on a festival or wedding night the bursts go up at four stars in place of four and a half, and the crate is used.
-33. **The children's fireworks.** A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.
+33. ~~**The children's fireworks.**~~ Done 13 Dec (cloud). A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.
 34. **Fireworks seen from the sea.** Crew on a boat within sight of the bar when the fireworks go up get the memory too, and a visiting ship that saw them sends its people ashore to the bar the next evening.
 35. **Somebody at the stall.** With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
 36. **Stall on market day.** When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
