@@ -26,7 +26,16 @@
 //  - ITS OPERCULUM AT A BAR (Operculum, in the review chain): the door of its shell (OS_PitIronfootOperculum) in a
 //    bar's reach: OperculumStars better, OperculumRound on the day of the Ironfoot's round, when the scraping can
 //    almost be heard through the floor, and the review says so.
-// ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs). Not tested in game. C# 5.
+//  - THE AMBER SLEEPER: amber-cured sashimi (OS_Dish_Signature_AmberSleeper, raw: thin slices of meat the amber has kept
+//    since before the seas, on a sliver of the amber itself) and first-sea soup (OS_Dish_Signature_FirstSeaSoup, cooked,
+//    also on a stove). Whoever eats the sashimi has a calm older than the sea for a day (OS_PitOlderCalm: much harder to
+//    break); whoever eats the soup has the first sea's health in them for a day (OS_PitFirstSeaHale: their body fights
+//    off sickness faster, and is a little quicker to mend).
+//  - ITS AMBER AT A BAR (LivingAmber, in the review chain): the lump of living amber (OS_PitLivingAmber) in a bar's
+//    reach: AmberStars better, AmberLamplit after dark (18h to 6h), when the lamps shine through it and every diner
+//    swears the small thing in it moved, and the review says so.
+// ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs). Not tested in
+// game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -43,6 +52,8 @@ namespace OpenSeas
         public const float TuskStars = 0.2f, TuskWinter = 0.4f;
         public const string EscargotDef = "OS_Dish_Signature_Ironfoot", SmokedFootDef = "OS_Dish_Signature_VentSmokedFoot", IronBloodDef = "OS_PitIronBlood", FirmDef = "OS_PitIronfootFirm", OperculumDef = "OS_PitIronfootOperculum";
         public const float EscargotBlood = 0.25f, IronMend = 0.006f, OperculumStars = 0.2f, OperculumRound = 0.4f;
+        public const string AmberSashimiDef = "OS_Dish_Signature_AmberSleeper", FirstSeaSoupDef = "OS_Dish_Signature_FirstSeaSoup", OlderCalmDef = "OS_PitOlderCalm", HaleDef = "OS_PitFirstSeaHale", LivingAmberDef = "OS_PitLivingAmber";
+        public const float AmberStars = 0.2f, AmberLamplit = 0.4f;
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
@@ -51,6 +62,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_IceHoleStew", "GrottoBull" },
             { "OS_Dish_Signature_Ironfoot", "Ironfoot" },
             { "OS_Dish_Signature_VentSmokedFoot", "Ironfoot" },
+            { "OS_Dish_Signature_AmberSleeper", "AmberSleeper" },
+            { "OS_Dish_Signature_FirstSeaSoup", "AmberSleeper" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -94,6 +107,7 @@ namespace OpenSeas
             if (p == null || eaten == null || p.health == null) return;
             if (eaten.def.defName == StewDef) { Warmed(p); return; }
             if (eaten.def.defName == EscargotDef || eaten.def.defName == SmokedFootDef) { IronfootAte(p, eaten.def.defName == EscargotDef); return; }
+            if (eaten.def.defName == AmberSashimiDef || eaten.def.defName == FirstSeaSoupDef) { SleeperAte(p, eaten.def.defName == AmberSashimiDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -140,6 +154,39 @@ namespace OpenSeas
                 if (p.Spawned) Messages.Message(p.LabelShort + " has eaten ironfoot escargot, and the iron the Ironfoot grazed off the vents is in their blood: for a day what blood they lose comes back fast" + (lost != null ? ", and they are less pale already." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's dishes: " + e, 81241086); }
+        }
+
+        // the Amber Sleeper's dishes: the sashimi's calm, the soup's health
+        static void SleeperAte(Pawn p, bool sashimi)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(sashimi ? OlderCalmDef : HaleDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned) return;
+                if (sashimi) Messages.Message(p.LabelShort + " has eaten amber-cured sashimi, meat kept since before the seas, and for a day there is a calm in them older than the sea: it will take a great deal to break them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has drunk first-sea soup, and for a day the health of a sea that had no sickness in it yet is in them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Amber Sleeper's dishes: " + e, 81241094); }
+        }
+
+        public static bool Lamplit(Map map)
+        {
+            if (map == null) return false;
+            int h = GenLocalDate.HourOfDay(map);
+            return h >= 18 || h < 6;
+        }
+
+        // the Amber Sleeper's living amber by the counter: every diner looks, and after dark, with the lamps behind it, more
+        public static float LivingAmber(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(LivingAmberDef) == null) return stars;
+            bool lit = Lamplit(bar.Map);
+            why += lit ? ", and the living amber by the counter with the lamps shining through it, and the small thing in it that moved" : ", and the living amber by the counter";
+            return stars + (lit ? AmberLamplit : AmberStars);
         }
 
         // the Ironfoot's operculum by the counter: every diner looks, and on the day of its round the story is better

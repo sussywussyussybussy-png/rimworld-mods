@@ -15261,6 +15261,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
             try { if (!feast) stars = PitLeviathanDishes.Operculum(this, stars, ref why); }      // THE IRONFOOT'S OPERCULUM (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's operculum by the counter: " + e, 81241087); }
+            try { if (!feast) stars = PitLeviathanDishes.LivingAmber(this, stars, ref why); }      // THE AMBER SLEEPER'S LIVING AMBER (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the living amber by the counter: " + e, 81241095); }
             try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
@@ -16190,6 +16192,8 @@ namespace OpenSeas
             try { if (InReach(PitLeviathanDishes.TusksDef) != null) sb.AppendLine(PitLeviathanDishes.Winter(Map) ? "The Grotto Bull's tusks are over the counter, and it is winter: every diner hears the story (+" + PitLeviathanDishes.TuskWinter.ToString("0.0#") + " stars)." : "The Grotto Bull's tusks are over the counter: every diner looks (+" + PitLeviathanDishes.TuskStars.ToString("0.0#") + " stars; more in winter)."); }
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.OperculumDef) != null) sb.AppendLine(Ironfoot.OnItsDay ? "The Ironfoot's door stands by the counter, and today is the day of its round: every diner hears the story (+" + PitLeviathanDishes.OperculumRound.ToString("0.0#") + " stars)." : "The Ironfoot's door stands by the counter: every diner looks (+" + PitLeviathanDishes.OperculumStars.ToString("0.0#") + " stars; more on the day of its round)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.LivingAmberDef) != null) sb.AppendLine(PitLeviathanDishes.Lamplit(Map) ? "The living amber stands by the counter with the lamps shining through it: every diner swears the small thing in it moved (+" + PitLeviathanDishes.AmberLamplit.ToString("0.0#") + " stars)." : "The living amber stands by the counter: every diner looks into it (+" + PitLeviathanDishes.AmberStars.ToString("0.0#") + " stars; more after dark, with the lamps behind it)."); }
             catch (Exception) { }
             try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
             catch (Exception) { }
