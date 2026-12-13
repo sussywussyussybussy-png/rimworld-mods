@@ -2453,6 +2453,37 @@ namespace OpenSeas
                     stakes.Add(p.V(c));
                 }
             }
+            // (round 369) whatever comes up out of a pit walks the pitch off on its feet: trails of black prints going away
+            // across the dry ground from the pit edges, a beast's, a boot and a dog's, a wading bird's, thinning as they go;
+            // out on the dry only, near a pit, clear of the stakes, the camps, the mounds, the carts and the dens
+            ThingDef tracks = F("TarTracks");
+            int gotTr = 0;
+            for (int tz = 6; tracks != null && tz < p.H - 6; tz += 10)
+                for (int tx = 6; tx < p.W - 6; tx += 10)
+                {
+                    IntVec3 c = new IntVec3(tx + Rand.RangeInclusive(-3, 3), 0, tz + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == tar || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 v = p.V(c);
+                    float edge = 1e9f;
+                    for (int q = 0; q < pits.Count; q++) edge = Mathf.Min(edge, (pits[q] - v).magnitude - radii[q]);
+                    if (edge < 3f || edge > 25f || !Chance(edge < 12f ? 0.75f : 0.45f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in stakes) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in camps) if ((o - v).magnitude < 8f) ok = false;
+                    foreach (Vector3 o in mounds) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in carts) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in dens) if ((o - v).magnitude < 5f) ok = false;
+                    if (!ok) continue;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(n) && n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, tracks, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, tracks, c.x, c.z);
+                    gotTr++;
+                }
         }
 
         // ---------------------------------------------------------------- the sulphur springs

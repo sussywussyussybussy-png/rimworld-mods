@@ -314,4 +314,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 369: tarry tracks walking away from the pit edges (PitPlacesG.TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarTracks</defName>
+    <label>tarry tracks</label>
+    <description>A trail of black prints going away from the pit across the dry ground, where something came up out of the pitch, or went in to the knees and got out again, and walked it off on its feet: the three-toed prints of something heavy, a skimmer's boots with a dog beside them, the arrow prints of a wading bird. They start from a smear and go fainter at each step until the ground has the last of it. The skimmers read them every morning. Taken apart: a scraping of the pitch, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarTracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

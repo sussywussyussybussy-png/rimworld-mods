@@ -534,6 +534,7 @@ namespace OpenSeas
             { "TravertineLit", new[] { Y("BlocksLimestone", 2, 3) } },                            // round 335: its night twin
             { "WarningStake",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 333: the tar skimmers' warning stakes
             { "WarningStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 335: its night twin
+            { "TarTracks",      new[] { Y("Chemfuel", 0, 1) } },                                 // round 369: tarry tracks across the flats
             { "Knitbone",       new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },           // round 334: knitbone in the bone sand
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
