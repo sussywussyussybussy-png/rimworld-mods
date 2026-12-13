@@ -9510,6 +9510,58 @@ namespace OpenSeas
         }
 
         // SCROLL IN THE QUEUE: the scrolls of names on this map with anything written on them, near the bar.
+        // ADMIRING THE TROPHY (backlog 73, cloud bar round, 13 Dec). Diners waiting in the queue within six cells and sight of
+        // a mounted trophy board pass the time looking at it: they wait a third as long again before giving up (not on top
+        // of the scroll). The first look each sitting, one in ten asks who caught it, and if that colonist is on the map
+        // they are pleased (OS_TrophyAskedAbout), once a day.
+        public const float TrophyPatience = 1.35f;
+        HashSet<int> trophySeen = new HashSet<int>();
+        int trophyAskedDay = -1;
+        List<Building_TrophyBoard> TrophiesInSight()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_TrophyBoard.DefName);
+            if (def == null) return null;
+            List<Building_TrophyBoard> found = null;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Building_TrophyBoard b = all[i] as Building_TrophyBoard;
+                if (b == null || !b.Spawned || !b.Mounted || !b.Position.InHorDistOf(Position, 20f)) continue;
+                if (found == null) found = new List<Building_TrophyBoard>();
+                found.Add(b);
+            }
+            return found;
+        }
+        bool AdmiresTrophy(Pawn p, List<Building_TrophyBoard> trophies)
+        {
+            if (p == null || !p.Spawned || trophies == null) return false;
+            if (trophySeen == null) trophySeen = new HashSet<int>();
+            for (int i = 0; i < trophies.Count; i++)
+            {
+                Building_TrophyBoard b = trophies[i];
+                if (!p.Position.InHorDistOf(b.Position, 6f) || !GenSight.LineOfSight(p.Position, b.Position, Map, true)) continue;
+                if (trophySeen.Add(p.thingIDNumber))
+                {
+                    MoteMaker.ThrowText(p.DrawPos, Map, "Admiring the " + b.fish.label, new Color(0.95f, 0.9f, 0.75f), 3.5f);
+                    if (!b.caughtBy.NullOrEmpty() && trophyAskedDay != GenDate.DaysPassed && Rand.Chance(0.1f))
+                    {
+                        Pawn by = null;
+                        foreach (Pawn c in Map.mapPawns.FreeColonistsSpawned) if (c.LabelShortCap == b.caughtBy) { by = c; break; }
+                        if (by != null && by.needs != null && by.needs.mood != null)
+                        {
+                            trophyAskedDay = GenDate.DaysPassed;
+                            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TrophyAskedAbout");
+                            if (td != null) by.needs.mood.thoughts.memories.TryGainMemory(td);
+                            MoteMaker.ThrowText(by.DrawPos, Map, "Asked who caught it", new Color(0.8f, 1f, 0.8f), 4f);
+                            Messages.Message(p.LabelShort + ", waiting for a seat at " + Label + ", asked who caught the " + b.fish.label + " on the board. Word got back to " + by.LabelShort + ".", new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+
         List<Thing> ScrollsInSight()
         {
             BarWorld w = BarWorld.Get;
@@ -10482,6 +10534,10 @@ namespace OpenSeas
             List<Thing> scrolls = null;
             try { scrolls = queue.Count > 0 ? ScrollsInSight() : null; }       // SCROLL IN THE QUEUE
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the scroll in the queue: " + e, 81223925); }
+            List<Building_TrophyBoard> trophies = null;
+            try { trophies = queue.Count > 0 ? TrophiesInSight() : null; }       // ADMIRING THE TROPHY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy in the queue: " + e, 81241057); }
+            if (queue.Count == 0 && trophySeen.Count > 0) trophySeen.Clear();
             bool bowl = false;
             try { bowl = queue.Count > 0 && !BanquetOn && HostAvailable && BarProgress.SnackBowlNear(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl: " + e, 81223730); }
@@ -10533,6 +10589,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl in the queue: " + e, 81223731); }
                 bool ticketed = tickets && bench != null && i >= 2;         // NUMBERED TICKETS
                 float reads = ReadsScroll(p, scrolls) ? 1.5f : 1f;         // SCROLL IN THE QUEUE: half as long again
+                if (reads == 1f && AdmiresTrophy(p, trophies)) reads = TrophyPatience;      // ADMIRING THE TROPHY
                 if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1) * reads)
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);

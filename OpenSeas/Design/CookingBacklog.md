@@ -6097,6 +6097,10 @@ Backlog 71. When a colonist lands a catch (FisherEye.Catches_Post) and their Ani
 
 Backlog 72. When a colonist lands a catch with a prize fish in it (FishGrade.Prize or better; FisherEye.TeachEye, from Catches_Post), they gain 600 Animals experience, the skill fishing goes by here (1200 for a legendary), with a mote ("Learned what to look for"); one other colonist within six cells, awake and on their feet, learns a third as much ("Watched it landed"). ErrorOnce 81241056. Not tested in game.
 
+### Cloud bar round (13 Dec), admiring the trophy
+
+Backlog 73. A diner waiting in the queue within six cells and in sight of a mounted trophy board (one within twenty cells of the bar; TrophiesInSight, AdmiresTrophy, in QueueTidy) passes the time looking at it: they wait a third as long again before giving up (TrophyPatience 1.35, not on top of the scroll's half), with a mote the first time each sitting ("Admiring the ..."). At that first look, one in ten asks who caught it: if the colonist named on the board is on the map they are pleased (OS_TrophyAskedAbout, +3 for two days), with a mote and a message, at most once a day for the bar. ErrorOnce 81241057. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6184,7 +6188,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 70. **The friend's thanks.** A friend made a regular by their first order leaves a small gift of silver for the gold-card regular's tab, and says who it is for.
 71. **The one that got away.** Now and then a skilled fisher hooks something better than they land: a mote and a memory, and the catch board notes the day's near miss. ~~**X**~~ Done 13 Dec (cloud).
 72. **Teaching the eye.** A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too. ~~**X**~~ Done 13 Dec (cloud).
-73. **Admiring the trophy.** Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map.
+73. **Admiring the trophy.** Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map. ~~**X**~~ Done 13 Dec (cloud).
 74. **The fisher's wall.** Three trophy boards mounted by one bar, each a different look, make a set: the ledger names it and visiting parties come a little more often.
 75. **Chalked on the sign.** While a specimen of the day is in store the signboard chalks a star beside the price, and wealthy guests are drawn to that bar first. ~~**X**~~ Done 13 Dec (cloud).
 76. **Shown at the counter.** The host carries the specimen of the day to the counter before cutting it: a short job, and every seated diner who sees it thinks a quarter star better of their own plate.

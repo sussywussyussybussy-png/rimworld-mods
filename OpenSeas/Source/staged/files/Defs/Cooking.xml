@@ -8530,6 +8530,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- ADMIRING THE TROPHY (Building_SushiBar.AdmiresTrophy): a diner in the queue asked who caught the fish. -->
+  <ThoughtDef>
+    <defName>OS_TrophyAskedAbout</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked about my trophy</label>
+        <description>Somebody waiting at the bar looked at the fish on the board and asked who caught it. I did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE ONE THAT GOT AWAY (GotAway, CatchBoard.cs): a skilled fisher lost something bigger. -->
   <ThoughtDef>
     <defName>OS_TheOneThatGotAway</defName>
