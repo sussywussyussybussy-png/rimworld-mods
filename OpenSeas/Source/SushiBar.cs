@@ -1110,6 +1110,11 @@
 // If the couple became the bar's regulars that night they remember it: on their anniversary visits the tip is
 // two and a half times in place of double, and the review says they still talk about the fireworks.
 //
+// FIREWORKS TO ORDER (backlog 32; CrateForFireworks, UseCrate; OS_FireworksCrate, made at the crafting spot). With a
+// crate of fireworks in the bar's reach the fireworks after a festival or a wedding go up at four stars in place of
+// four and a half, and one crate is used; at four and a half the crate is not needed and is kept. The letter says
+// which it was, and the inspect text says when one is in stock.
+//
 // LAST OF THE SEASON (in Finished before the tip; BarProgress.SeasonEnding, Regulars.SetUsual). In the last three
 // days of a season, a dish of a fish that is at its best now and about to go out is a farewell plate: half a
 // star more (to five at most), and the review says so. A regular who gets one takes it as their usual from then
@@ -6706,6 +6711,24 @@ namespace OpenSeas
                 if (t != null && t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(Position, StockRadius)) n += t.stackCount;
             }
             return n;
+        }
+
+        // FIREWORKS TO ORDER (backlog 32, cloud bar round, 13 Dec; OS_FireworksCrate, made at the crafting spot). With a
+        // crate of fireworks in the bar's reach, the fireworks after a festival or a wedding go up at four stars in place
+        // of four and a half, and the crate is used. A night of four and a half needs no crate and leaves it alone.
+        public const string FireworksCrate = "OS_FireworksCrate";
+        public const float CrateFireworkStars = 4f;
+        Thing CrateForFireworks(float stars)
+        {
+            if (stars >= 4.5f || stars < CrateFireworkStars) return null;
+            return InReach(FireworksCrate);
+        }
+
+        static void UseCrate(Thing c)
+        {
+            if (c == null || c.Destroyed) return;
+            Thing one = c.stackCount > 1 ? c.SplitOff(1) : c;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
         }
 
         public Thing InReach(string defName)
@@ -12540,16 +12563,20 @@ namespace OpenSeas
             if (!held) return;
             if (stallSold > 0) Messages.Message("The stall outside " + Label + " sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " to passers-by tonight, for " + stallSilver + " silver.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             float avg = festivalPlates > 0 ? festivalStars / festivalPlates : 0f;
-            if (festivalPlates >= 4 && avg >= 4.5f)
+            Thing festCrate = null;
+            try { if (festivalPlates >= 4) festCrate = CrateForFireworks(avg); }      // FIREWORKS TO ORDER
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate of fireworks on a festival night: " + e, 81241106); }
+            if (festivalPlates >= 4 && (avg >= 4.5f || festCrate != null))
             {
+                if (festCrate != null) UseCrate(festCrate);
                 fireworks = 10; whiteWorks = false;
                 reputation = Mathf.Min(100f, reputation + 4f);
                 Sound("OS_Bar_Gong");
-                Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. Somebody has brought fireworks, and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. " + (festCrate != null ? "It was not quite a perfect night, but there was a crate of fireworks in the bar's stock, and up it went" : "Somebody has brought fireworks") + ", and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
                 try { if (BarWorld.Get != null) BarWorld.Get.FestivalFireworks(Map, FestivalKind, this); }      // THE FESTIVAL YEAR (BarProgress.cs)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
             }
-            else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted, or 4 stars with a crate of fireworks in the bar's stock).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // LIGHTS ON THE LANTERNS (backlog 37, cloud bar round, 13 Dec): every paper lantern within six cells takes the
@@ -12869,11 +12896,17 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the couple: " + e, 81223536); }
                 reputation = Mathf.Min(100f, reputation + 8f);
-                if (mean >= 4.5f)
+                Thing wedCrate = null;
+                try { wedCrate = CrateForFireworks(mean); }      // FIREWORKS TO ORDER
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate of fireworks at a wedding: " + e, 81241107); }
+                if (mean >= 4.5f || wedCrate != null)
                 {
                     // FIREWORKS FOR A WEDDING
+                    if (wedCrate != null) UseCrate(wedCrate);
                     fireworks = 10; whiteWorks = true;
-                    tally += " At " + mean.ToString("0.0") + " stars the families sent up fireworks over the bar, white and gold.";
+                    tally += wedCrate != null
+                        ? " At " + mean.ToString("0.0") + " stars the bar's own crate of fireworks went up for them, white and gold."
+                        : " At " + mean.ToString("0.0") + " stars the families sent up fireworks over the bar, white and gold.";
                     try
                     {
                         BarWorld fw = BarWorld.Get;
@@ -16206,6 +16239,8 @@ namespace OpenSeas
             try { if (InReach(PitLeviathanDishes.LivingAmberDef) != null) sb.AppendLine(PitLeviathanDishes.Lamplit(Map) ? "The living amber stands by the counter with the lamps shining through it: every diner swears the small thing in it moved (+" + PitLeviathanDishes.AmberLamplit.ToString("0.0#") + " stars)." : "The living amber stands by the counter: every diner looks into it (+" + PitLeviathanDishes.AmberStars.ToString("0.0#") + " stars; more after dark, with the lamps behind it)."); }
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.BladesDef) != null) sb.AppendLine("The Wreck-Borer's shell-blades stand by the counter: every diner asks about them, and tips more for the story (x" + PitLeviathanDishes.BladesTip.ToString("0.00") + ")."); }
+            catch (Exception) { }
+            try { if (InReach(FireworksCrate) != null) sb.AppendLine("A crate of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5."); }      // FIREWORKS TO ORDER
             catch (Exception) { }
             try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
             catch (Exception) { }

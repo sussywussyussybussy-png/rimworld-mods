@@ -8658,6 +8658,78 @@
     </stages>
   </ThoughtDef>
 
+  <!-- FIREWORKS TO ORDER (backlog 32, SushiBar.cs): a crate of fireworks in the bar's stock lets them go up at four stars. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_FireworksCrate</defName>
+    <label>crate of fireworks</label>
+    <description>A small slatted crate packed in straw with a dozen paper rockets standing up in it, red and gold and white and blue, each on its stick with its fuse twisted at the top, and a red burst stencilled on the side. Kept in a sushi bar's stock, it goes up over the bar at the end of a festival or a wedding night that was good, if not quite perfect: four stars will do in place of four and a half. Keep it away from fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FireworksCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>45</MarketValue>
+      <Mass>3</Mass>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_FireworksCrate_Make</defName>
+    <label>make a crate of fireworks</label>
+    <description>Roll paper rockets, pack them with chemfuel powder, set them on sticks and crate them in straw.</description>
+    <jobString>Making fireworks.</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Chemfuel</li>
+        <li>Cloth</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_FireworksCrate>1</OS_FireworksCrate>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs): left by a couple after a wedding at the bar under fireworks -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_WeddingPhotograph</defName>
