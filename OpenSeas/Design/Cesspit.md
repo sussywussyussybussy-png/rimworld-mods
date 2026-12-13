@@ -7652,3 +7652,7 @@ Files: Source/PitWaterLanterns.cs (new), Source/SushiBar.cs (Finished), PitArt_S
 ### Cloud bar round (13 Dec), record night
 When the colony sets a new depth record while a pit sushi bar stands, the sign is repainted as before, and the message adds that it is a record night at the bar until the end of the next day. Every diner served at the pit bar in that time (not at banquets) drinks to the divers and thinks half a star better of it ("drinking to Okoro on the night they reached the twilight shelf"). The pit bar's inspect pane shows the record night while it lasts, and afterwards counts the record nights kept and the plates served on them. ErrorOnce 81241007.
 Files: Source/PitBar.cs (RecordNight, NewRecord, RecordLine; saved), Source/PitBarSign.cs (Repainted, Inspect_Post), Source/SushiBar.cs (Finished)
+
+### Cloud bar round (13 Dec), divers in sight
+A diner at the pit sushi bar who can see one of the colony's people in the crystal water within 16 cells while they eat (line of sight from their seat) thinks a quarter star better of it ("watching Okoro in the crystal water"), or half a star if the diver is out over the deep, with nothing but crystal water for three cells all round ("watching Okoro swim out over the deep crystal water"). Not at banquets. The inspect pane counts the plates. ErrorOnce 81241009.
+Files: Source/PitBar.cs (DiverSeen; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished)

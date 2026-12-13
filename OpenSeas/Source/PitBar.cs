@@ -45,6 +45,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref recordBy, "osPitBarRecordBy");
             Scribe_Values.Look(ref recordNights, "osPitBarRecordNights", 0);
             Scribe_Values.Look(ref recordPlates, "osPitBarRecordPlates", 0);
+            Scribe_Values.Look(ref diverPlates, "osPitBarDiverPlates", 0);
         }
 
         public override void GameComponentTick()
@@ -114,6 +115,41 @@ namespace OpenSeas
             if (p == null || p.recordNights == 0) return null;
             return RecordNightOn ? "Record night: the bar drinks to " + (p.recordBy.NullOrEmpty() ? "the divers" : p.recordBy) + " until the end of tomorrow (" + p.recordPlates + " plates on record nights so far)."
                 : "Record nights kept: " + p.recordNights + ", " + p.recordPlates + " plates served on them.";
+        }
+
+        // DIVERS IN SIGHT (cloud bar round, 13 Dec). A diner at the pit sushi bar who can see one of the colony's people in
+        // the crystal water within DiverSight cells while they eat (going down, coming up, or swimming in the shallows)
+        // has watched the thing people come to the edge of the sea to see: a quarter star better ("watched Okoro go into
+        // the crystal water"), a half if the diver was out past the shallows, DiverDeep cells or more from dry ground.
+        // Not at banquets. The bar counts the plates.
+        public const float DiverSight = 16f, DiverStars = 0.25f, DiverDeepStars = 0.5f;
+        public const int DiverDeep = 4;
+        public int diverPlates;
+        public static float DiverSeen(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            if (bar == null || diner == null || bar.def.defName != BarDef || !bar.Spawned || !diner.Spawned || diner.Map != bar.Map) return stars;
+            Map map = bar.Map;
+            Pawn seen = null; bool deep = false;
+            IReadOnlyList<Pawn> all = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn c = all[i];
+                if (c == null || c == diner || c.Dead || !c.Position.InHorDistOf(bar.Position, DiverSight) || !CesspitFish.IsCrystal(c.Position, map)) continue;
+                if (!GenSight.LineOfSight(diner.Position, c.Position, map, true)) continue;
+                bool d = true;
+                for (int dx = -DiverDeep + 1; dx < DiverDeep && d; dx++)
+                    for (int dz = -DiverDeep + 1; dz < DiverDeep && d; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.Position.x + dx, 0, c.Position.z + dz);
+                        if (q.InBounds(map) && !CesspitFish.IsCrystal(q, map)) d = false;
+                    }
+                if (seen == null || (d && !deep)) { seen = c; deep = d; }
+            }
+            if (seen == null) return stars;
+            PitBar p = Get;
+            if (p != null) p.diverPlates++;
+            why += deep ? ", watching " + seen.LabelShort + " swim out over the deep crystal water" : ", watching " + seen.LabelShort + " in the crystal water";
+            return stars + (deep ? DiverDeepStars : DiverStars);
         }
 
         // How far along the ordinary bar is: a line for the catch board or a tooltip.

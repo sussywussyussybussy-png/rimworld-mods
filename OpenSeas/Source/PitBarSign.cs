@@ -43,6 +43,8 @@ namespace OpenSeas
                     float deep = PitBar.DepthFactor(__instance);                // THE PRICE OF THE DEEP
                     string rec = PitBar.RecordLine();                           // RECORD NIGHT
                     if (rec != null) add += "\n" + rec;
+                    PitBar pb = PitBar.Get;                                      // DIVERS IN SIGHT
+                    if (pb != null && pb.diverPlates > 0) add += "\nPlates eaten watching a diver in the crystal water: " + pb.diverPlates + ".";
                     add += deep > 1.001f ? "\nThe price of the deep: plates cost " + UnityEngine.Mathf.RoundToInt((deep - 1f) * 100f) + "% more for how far down the colony has been." : "\nThe price of the deep: dive past the second layer and diners will pay more to eat at the top of the hole.";
                 }
                 else if (!PitBar.Unlocked) add = PitBar.Progress();
