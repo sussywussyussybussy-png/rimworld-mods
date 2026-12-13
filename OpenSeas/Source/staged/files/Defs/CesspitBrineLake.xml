@@ -132,4 +132,24 @@
     <pathCost>20</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 279: the CrockFloat's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrockFloatLit</defName>
+    <label>crock float, a lamp on it</label>
+    <description>A pickler's float riding on the brine at night with a little lamp on a stick stuck into it, so the crocks can be found again after dark; strung out from the jetty, the lamps make a line of small lights across the lake, each doubled in the black brine under it. Taken apart: what is in the crock below, and the float.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrockFloatLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -397,6 +397,7 @@ namespace OpenSeas
             { "SaltRakingsLit",  new[] { Y("OS_SeaSalt", 15, 25) } },   // round 237: its night twin
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
             { "CrockFloat",     new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                    // round 276: the brine lake's picklers' floats
+            { "CrockFloatLit", new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                      // round 279: its night twin
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
             { "MusselClump",    new[] { Y("OS_SeaPearl", 0, 1) } },
@@ -478,6 +479,7 @@ namespace OpenSeas
             { "LeechCluster",   new[] { Y("MedicineHerbal", 1, 2) } },                           // round 231: the beating heart's veins
             { "TinHearts",      new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } },   // round 262: the pilgrims' hearts
             { "SleepingRoll",   new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 278: where the pilgrims slept
+            { "SleepingRollLit", new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 279: its night twin
             { "TinHeartsLit", new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } }, // round 263: its night twin
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
             { "LeechJarLit",     new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 237: its night twin
@@ -609,6 +611,7 @@ namespace OpenSeas
             { "WellStones",    new[] { Y("BlocksGranite", 4, 10) } },
             { "WellDoll",      new[] { Y("Cloth", 1, 3) } },
             { "DroppedKeepsakes", new[] { Y("Silver", 3, 8), Y("Steel", 1, 2), Y("Gold", 0, 1) } },   // round 240: the wishing floor
+            { "DroppedKeepsakesLit", new[] { Y("Silver", 3, 8), Y("Steel", 1, 2), Y("Gold", 0, 1) } }, // round 279: its night twin
             { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
             { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },

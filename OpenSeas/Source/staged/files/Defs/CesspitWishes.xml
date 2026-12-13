@@ -122,4 +122,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 279: the DroppedKeepsakes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DroppedKeepsakesLit</defName>
+    <label>dropped keepsakes, a candle among them</label>
+    <description>The things dropped down the wells, lying on the plain at night with a candle stood among them, set there by someone who came down to look for what they had lost and did not find it, or found it and could not bring themselves to take it back up. Taken apart: the silver, and the gold, and the iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DroppedKeepsakesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

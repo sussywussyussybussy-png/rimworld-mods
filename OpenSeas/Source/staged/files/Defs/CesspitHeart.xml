@@ -131,4 +131,24 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <!-- Round 279: the SleepingRoll's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SleepingRollLit</defName>
+    <label>sleeping roll, a candle by it</label>
+    <description>A pilgrim's sleeping roll on the warm floor of the heart at night, a candle stub burning on a saucer by its pillow, left lit for whoever sleeps there to find the way back to it in the dark of the chamber. The light shakes a little on every beat. Taken apart: the wool and the straw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SleepingRollLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
