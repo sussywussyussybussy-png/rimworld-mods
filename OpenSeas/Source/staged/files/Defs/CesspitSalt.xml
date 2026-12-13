@@ -29,4 +29,22 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 236: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltCartLit</defName>
+    <label>salt cart, a lamp on it</label>
+    <description>The miners' salt cart at night, with a lamp hung on a post at its corner as if the shift were still on, and the squared blocks of the load shining rose and white in it like something lit from inside. The shovel throws a long shadow up the gallery wall. Taken apart: the salt, and the cart.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltCartLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

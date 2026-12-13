@@ -410,6 +410,7 @@ namespace OpenSeas
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin
             { "SampleCase",     new[] { Y("OS_PitGlass", 3, 6), Y("Gold", 0, 1), Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },
+            { "SampleCaseLit", new[] { Y("OS_PitGlass", 3, 6), Y("Gold", 0, 1), Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },   // round 236: its night twin
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
             { "ToothTackle",    new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },
             { "ToothTackleLit", new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },   // round 204: its night twin
@@ -426,6 +427,7 @@ namespace OpenSeas
             { "HungAnchor",     new[] { Y("Steel", 25, 40) } },                                // round 198: the upside-down sea
             { "TrailingNet",    new[] { Y("Cloth", 8, 14), Y("WoodLog", 2, 3) } },
             { "SaltCart",       new[] { Y("OS_SeaSalt", 20, 35), Y("WoodLog", 6, 10), Y("Steel", 2, 4) } },   // round 199: the salt cathedral
+            { "SaltCartLit", new[] { Y("OS_SeaSalt", 20, 35), Y("WoodLog", 6, 10), Y("Steel", 2, 4) } },   // round 236: its night twin
             { "SaltLamp",       new[] { Y("OS_SeaSalt", 5, 10) } },
             { "BoardedDoor",    new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 155: the planks, the nails, the knocker
             { "BoardedDoorLit", new[] { Y("WoodLog", 3, 6), Y("Steel", 0, 1) } },              // round 159: its night twin

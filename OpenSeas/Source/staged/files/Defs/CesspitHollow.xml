@@ -41,4 +41,22 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 236: its night twin (PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SampleCaseLit</defName>
+    <label>sample case, a candle in it</label>
+    <description>The walkers' sample case at night, with a stub of candle stood in the lid, lighting the labels on the jars one row at a time, as if somebody had come back to read them over. The prints still go out and do not come back. Taken apart: the jars, the brass, and the case.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SampleCaseLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
