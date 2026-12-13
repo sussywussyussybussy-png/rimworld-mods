@@ -1176,6 +1176,9 @@
 // can set one bottle of sake from its stock aside as the house's own: ten cups. A diner who gives five
 // stars is poured a cup from it, with the host's compliments, and tips a fifth more. When the ten cups are
 // gone the order comes back and another bottle can be set aside. The inspect pane counts the cups left.
+// AGED FOR THE HOUSE (houseAged; cloud bar round, 13 Dec). With a bottle of aged sake (OS_AgedSake, from the sake
+// rack) in the stock, that is the one set aside, before a plain one: fifteen cups (HouseCupsAged), and the diner it
+// is poured for tips a quarter more instead of a fifth. It stands on the shelf darker, the colour of old sake.
 //
 // TEN THOUSAND PLATES (milestoneTold, MilestoneAt, Milestone in Finished; StatPart_FameScroll; Regulars.MostNow).
 // A bar keeps count of the plates it has served, and four numbers matter: 100, 500, 1000 and 5000. Passing
@@ -5842,6 +5845,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref noCandleDay, "osNoCandleDay", -1);
             Scribe_Values.Look(ref milestoneTold, "milestoneTold");
             Scribe_Values.Look(ref houseCups, "houseCups");
+            Scribe_Values.Look(ref houseAged, "houseAged", false);
             Scribe_Values.Look(ref inspectorDue, "inspectorDue");
             Scribe_Values.Look(ref mopAt, "mopAt");
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
@@ -11226,17 +11230,24 @@ namespace OpenSeas
         // ---- the house bottle
         public int houseCups;                       // THE HOUSE BOTTLE: cups left in the bottle set aside (0: none)
         public const int HouseCupsFull = 10;
+        public const int HouseCupsAged = 15;        // AGED FOR THE HOUSE
+        public bool houseAged;                      // the bottle set aside is aged sake
+        public int HouseFull { get { return houseAged ? HouseCupsAged : HouseCupsFull; } }
 
         void SetHouseBottle()
         {
             if (houseCups > 0) return;
-            Thing sake = InReach("OS_Sake");
+            Thing sake = InReach(Building_SakeRack.AgedSakeName);         // AGED FOR THE HOUSE: the aged bottle first
+            bool aged = sake != null;
+            if (sake == null) sake = InReach("OS_Sake");
             if (sake == null) { Messages.Message("There is no sake in " + Label + "'s stock to set aside.", new LookTargets(this), MessageTypeDefOf.RejectInput, false); return; }
             UseNote(sake);
             Thing one = sake.stackCount > 1 ? sake.SplitOff(1) : sake;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
-            houseCups = HouseCupsFull;
-            Messages.Message("A bottle of sake has been set aside at " + Label + " as the house's own: " + HouseCupsFull + " cups, for those who give five stars.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            houseAged = aged;
+            houseCups = HouseFull;
+            if (aged) Messages.Message("A bottle of aged sake has been set aside at " + Label + " as the house's own: " + HouseCupsAged + " cups of the good stuff, for those who give five stars, and they will tip a quarter more for it.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            else Messages.Message("A bottle of sake has been set aside at " + Label + " as the house's own: " + HouseCupsFull + " cups, for those who give five stars.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // ---- ten thousand plates
@@ -14880,8 +14891,10 @@ namespace OpenSeas
             {
                 // THE HOUSE BOTTLE
                 houseCups--;
-                tip *= 1.2f;
-                why += houseCups == 0 ? ", and was poured the last cup of the house's own bottle" : ", and was poured a cup from the house's own bottle";
+                tip *= houseAged ? 1.25f : 1.2f;            // AGED FOR THE HOUSE: a quarter more
+                string whose = houseAged ? "the house's own aged bottle" : "the house's own bottle";
+                why += houseCups == 0 ? ", and was poured the last cup of " + whose : ", and was poured a cup from " + whose;
+                if (houseCups == 0) houseAged = false;
                 try { Sound("OS_Bar_Pour"); } catch (Exception) { }
                 if (houseCups == 0) Messages.Message("The house's own bottle at " + Label + " is finished. Another can be set aside.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
@@ -15492,7 +15505,7 @@ namespace OpenSeas
             if (queue.Count > 0) sb.AppendLine("Queue: " + queue.Count + " of " + QueueRoom + " waiting for a seat" + (QueueRoom > QueueMost ? ", on two benches" : "") + ". The last of them has about " + Mathf.CeilToInt(QueueWaitTold(queue.Count - 1) / 41.67f) + " minutes to wait.");
             if (milestoneTold < MilestoneAt.Length) sb.AppendLine("The next mark is " + MilestoneAt[milestoneTold] + " plates served" + (milestoneTold > 0 ? " (beauty +" + (5 * milestoneTold) + " from marks passed)." : "."));
             else sb.AppendLine("Every mark in plates served is passed (beauty +" + (5 * milestoneTold) + ").");
-            if (houseCups > 0) sb.AppendLine("The house's own bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip a fifth more).");
+            if (houseCups > 0) sb.AppendLine("The house's own " + (houseAged ? "aged " : "") + "bottle: " + houseCups + (houseCups == 1 ? " cup" : " cups") + " left, for five-star diners (they tip " + (houseAged ? "a quarter" : "a fifth") + " more).");
             try { if (AnnivYears > 0 && BarProgress.SignNear(this)) sb.AppendLine("The sign is chalked for the anniversary: " + AnnivYears + (AnnivYears == 1 ? " year" : " years") + (AnnivDish != null ? ", and the first dish, " + AnnivDish.label + ", in place of the fish of the day." : ".")); }      // ANNIVERSARY MENU CARD
             catch (Exception) { }
             try { Thing relic = BarProgress.WhaleRelicBehind(this); if (relic != null) sb.AppendLine("Behind the counter hangs " + Find.ActiveLanguageWorker.WithIndefiniteArticle(relic.def.label) + ": a diner in three orders the house dish in front of it, to be brave."); }      // THE TOOTH ON THE NET
@@ -15741,7 +15754,7 @@ if (BarProgress.FishOfDay != null)
                 yield return new Command_Action
                 {
                     defaultLabel = "Set aside a house bottle",
-                    defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle.",
+                    defaultDesc = "Take one bottle of sake from the bar's stock and stand it on the shelf as the house's own. A diner who gives five stars is poured a cup from it and tips a fifth more. Ten cups to the bottle. A bottle of aged sake in the stock is taken first: fifteen cups, and a quarter more on the tip.",
                     icon = familyIcon,
                     action = delegate { SetHouseBottle(); }
                 };
@@ -18259,30 +18272,31 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), lean, new Vector3(0.22f, 1f, 0.36f)), bm, 0);
                 }
                 Building_SushiBar house = Building_BottleShelf.HouseBar(t);
-                if (house != null) DrawHouseBottle(at, y + 0.012f, house.houseCups);
+                if (house != null) DrawHouseBottle(at, y + 0.012f, house.houseCups, house.HouseFull, house.houseAged);
             }
         }
 
         // THE HOUSE BOTTLE ON THE SHELF: the house's own bottle stands at the front of the shelf, bigger than the
         // regulars' and sealed with paper and a red cord, its sake drawn to the level of the cups still in it.
-        static Material houseGlassMat, houseSakeMat, houseFrontMat;
+        static Material houseGlassMat, houseSakeMat, houseFrontMat, houseAgedMat;
         const float HouseW = 0.3f, HouseH = 0.6f;
         const float SakeBottom = -0.383f * HouseH, SakeTop = 0.109f * HouseH, SakeW = 0.5625f * HouseW;
-        static void DrawHouseBottle(Vector3 at, float y, int cups)
+        static void DrawHouseBottle(Vector3 at, float y, int cups, int fullCups, bool aged)
         {
             if (houseGlassMat == null)
             {
                 houseGlassMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleGlass", ShaderDatabase.Transparent);
                 houseSakeMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleSake", ShaderDatabase.Transparent);
                 houseFrontMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleFront", ShaderDatabase.Transparent);
+                houseAgedMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleSake", ShaderDatabase.Transparent, new Color(0.86f, 0.62f, 0.36f));   // AGED FOR THE HOUSE: the colour of old sake
             }
             float x = at.x + 0.26f, z = at.z - 0.14f;
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.identity, new Vector3(HouseW, 1f, HouseH)), houseGlassMat, 0);
-            float full = Mathf.Clamp01(cups / (float)Building_SushiBar.HouseCupsFull);
+            float full = Mathf.Clamp01(cups / (float)Mathf.Max(1, fullCups));
             if (full > 0f)
             {
                 float h = (SakeTop - SakeBottom) * full;
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.002f, z + SakeBottom + h / 2f), Quaternion.identity, new Vector3(SakeW, 1f, h)), houseSakeMat, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.002f, z + SakeBottom + h / 2f), Quaternion.identity, new Vector3(SakeW, 1f, h)), aged ? houseAgedMat : houseSakeMat, 0);
             }
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.004f, z), Quaternion.identity, new Vector3(HouseW, 1f, HouseH)), houseFrontMat, 0);
         }

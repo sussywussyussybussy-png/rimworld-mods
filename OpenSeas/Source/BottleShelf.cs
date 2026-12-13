@@ -74,7 +74,7 @@ namespace OpenSeas
                 // THE HOUSE BOTTLE (SushiBar.cs): the bars in reach that keep one
                 foreach (Building_SushiBar bar in Map.listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
                     if (bar != null && bar.Spawned && bar.houseCups > 0 && bar.Position.InHorDistOf(Position, BarProgress.DecorRadius))
-                        sb.AppendLine("The house's own bottle of " + bar.Label + ": " + bar.houseCups + (bar.houseCups == 1 ? " cup" : " cups") + " left.");
+                        sb.AppendLine("The house's own " + (bar.houseAged ? "aged " : "") + "bottle of " + bar.Label + ": " + bar.houseCups + (bar.houseCups == 1 ? " cup" : " cups") + " left.");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the house bottle on the shelf: " + e, 81223597); }
             return sb.ToString().TrimEndNewlines();

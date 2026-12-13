@@ -5835,6 +5835,13 @@ sake drawn to the level of the cups left (a tenth lower with each cup). Three la
 Files: Source/SushiBar.cs, Source/BottleShelf.cs, Source/AudioGen/cloud/PitArt_SushiBar.py (housebottle),
 Textures/OpenSeas/Cooking/HouseBottleGlass.png, HouseBottleSake.png, HouseBottleFront.png
 
+### Cloud bar round (13 Dec), aged for the house
+Setting aside a house bottle takes a bottle of aged sake (OS_AgedSake) from the stock before a plain one: fifteen
+cups instead of ten, and the five-star diner it is poured for tips a quarter more instead of a fifth. The review,
+the bar's and shelf's inspect lines and the gizmo say so, and on the shelf its sake is drawn darker. Saved as
+houseAged; reset when the bottle is finished.
+Files: Source/SushiBar.cs, Source/BottleShelf.cs
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5842,7 +5849,7 @@ Textures/OpenSeas/Cooking/HouseBottleGlass.png, HouseBottleSake.png, HouseBottle
 Ranked. Build the top one fully, strike it, add new ones each round.
 1. ~~**The house bottle on the shelf.**~~ Done 13 Dec (cloud). The house's own bottle is drawn on the shelf, larger and with a paper
     seal, its level falling as the cups go.
-2. **Aged for the house.** A vintage or aged bottle set aside as the house's own gives fifteen cups and a
+2. ~~**Aged for the house.**~~ Done 13 Dec (cloud). A vintage or aged bottle set aside as the house's own gives fifteen cups and a
     quarter more on the tip instead of a fifth.
 3. **A toast to the cook.** If the cook of the pourer's plate is the cook of the month, the toast is to them:
     the cook gets the mood as well, wherever they are.
