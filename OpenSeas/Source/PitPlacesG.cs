@@ -1098,6 +1098,33 @@ namespace OpenSeas
                     if (!ok || shingle < 14 || !G_Room(p, anchorIce, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, anchorIce, c.x, c.z);
                 }
+            // (round 444) the flat was still a sixth bare: out on the salt flat, rafts of pancake ice where slush froze in
+            // the swell before the flat set, plate knocked against plate till each has a rim; on the white ice, the
+            // breathing holes the seals keep open all winter by sawing at them with their teeth, chips of ice lying round
+            // them, and now and then a whiskered nose up in one. Never under a shelf, on the brine, near the middle or
+            // crowding what is down
+            ThingDef pancakeD = F("PancakeIce"), sealD = F("SealHoles");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || p.map.roofGrid.Roofed(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.main) { if (Chance(0.22f)) what = pancakeD; }
+                    else if (under == p.hi) { if (Chance(0.4f)) what = sealD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine || p.map.roofGrid.Roofed(q)) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the twilight shelf

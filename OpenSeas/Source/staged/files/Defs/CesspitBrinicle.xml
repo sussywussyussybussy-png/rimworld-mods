@@ -204,4 +204,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 444: the open flat and the white ice (PitPlacesG.cs, the end of BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PancakeIce</defName>
+    <label>pancake ice</label>
+    <description>A raft of pancake ice frozen into the salt flat: round plates of grey-white ice a stride across, jostled together, each with a raised white rim where it knocked against its neighbours in the swell while the slush was still setting, and the slush frozen grey in the gaps between them. They are set fast now. Taken apart: blocks of the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PancakeIce</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SealHoles</defName>
+    <label>seal's breathing hole</label>
+    <description>A breathing hole in the white ice, kept open all winter by a seal that saws at the rim with its teeth every time it freezes over: a round of black water in a low mound of chipped ice, the chips lying about where it threw them, and the tooth marks scored into the rim. Now and then a grey whiskered nose comes up in it, takes a breath that clouds in the cold, looks at you and goes down again. Seals that keep holes like this wear their teeth down to the gums. Taken apart: a few chips of ice, and the seal will only make another.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SealHoles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
