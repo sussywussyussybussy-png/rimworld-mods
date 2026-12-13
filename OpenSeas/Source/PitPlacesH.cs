@@ -335,6 +335,36 @@ namespace OpenSeas
                 }
                 if (got > 0) rows.Add(at);
             }
+            // (round 306) on the mud back from the lake, the salt marsh: beds of glasswort where no fresh water reaches, never
+            // on the white crust and never in the brine; off the jetty's line, clear of the seeps, groves, colonies and hides
+            ThingDef wort = F("Glasswort");
+            List<Vector3> beds = new List<Vector3>();
+            int nbed = Mathf.RoundToInt(p.Reach * 0.22f);
+            for (int t = 0; t < nbed * 30 && wort != null && beds.Count < nbed; t++)
+            {
+                Vector3 g = lake + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (R + Rand.Range(6f, 90f));
+                IntVec3 gc = g.ToIntVec3();
+                if (!p.In(gc) || gc.DistanceToEdge(p.map) < 8 || gc.InHorDistOf(p.mid, p.keep + 10f)) continue;
+                Vector3 off = g - p.MidV;
+                if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 9f) continue;
+                bool near = false;
+                foreach (Vector3 o in beds) if ((o - g).magnitude < 13f) near = true;
+                foreach (Vector3 o in groves) if ((o - g).magnitude < 9f) near = true;
+                foreach (Vector3 o in colonies) if ((o - g).magnitude < 16f) near = true;
+                foreach (Vector3 o in rows) if ((o - g).magnitude < 8f) near = true;
+                foreach (IntVec3 o in seeps) if (o.InHorDistOf(gc, 9f)) near = true;
+                if (near) continue;
+                int want = Rand.RangeInclusive(3, 6), got = 0;
+                for (int k = 0; k < 30 && got < want; k++)
+                {
+                    IntVec3 c = (g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4.5f)).ToIntVec3();
+                    if (!c.InBounds(p.map)) continue;
+                    TerrainDef tc = c.GetTerrain(p.map);
+                    if (tc == brine || tc == p.hi || !G_Room(p, wort, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, wort, c.x, c.z); got++;
+                }
+                if (got > 0) beds.Add(g);
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden

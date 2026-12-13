@@ -204,4 +204,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Glasswort</defName>
+    <label>glasswort</label>
+    <description>A bed of glasswort on the mud back from the lake: little jointed stems, fat and glassy, branching like candlesticks, green in the spring and red as the salt gets into them. It grows nowhere fresh water can reach it. Picked young it is eaten raw or pickled and tastes of the sea; and the old stems were once burned in heaps for their ash, which melted with sand makes glass, and so the plant got its name. Taken apart: the green stems, and the salt dried out of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Glasswort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+  </ThingDef>
 </Defs>

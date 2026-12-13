@@ -416,6 +416,7 @@ namespace OpenSeas
             { "CrockFloat",     new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                    // round 276: the brine lake's picklers' floats
             { "PeggedHide",     new[] { Y("Leather_Plain", 4, 8), Y("OS_SeaSalt", 0, 2) } },          // round 290: the tanners' hides
             { "PeggedHideLit", new[] { Y("Leather_Plain", 4, 8), Y("OS_SeaSalt", 0, 2) } },            // round 295: its night twin
+            { "Glasswort",      new[] { Y("Hay", 2, 4), Y("OS_SeaSalt", 0, 2) } },                    // round 306: the salt marsh's samphire
             { "CrockFloatLit", new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                      // round 279: its night twin
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
