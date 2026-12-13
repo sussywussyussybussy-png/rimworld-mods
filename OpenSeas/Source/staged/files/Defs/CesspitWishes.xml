@@ -141,4 +141,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 293: hart's-tongue ferns in the damp silt of the wishing floor (PitPlaces14.cs WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WellFern</defName>
+    <label>hart's-tongue ferns</label>
+    <description>Ferns with long glossy tongues for leaves, the weed that grows down every well in the world where the drip keeps the stone wet, and that grows here in clumps wherever the silt lies damp, the coins half sunk under them and greening. Turn a leaf over and the spores are laid along it in brown stripes like the rungs of a ladder. Taken apart: a handful of leaves fit to bind on a cut, and the rest good only for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WellFern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

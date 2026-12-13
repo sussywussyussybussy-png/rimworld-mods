@@ -633,6 +633,7 @@ namespace OpenSeas
             { "DroppedKeepsakesLit", new[] { Y("Silver", 3, 8), Y("Steel", 1, 2), Y("Gold", 0, 1) } }, // round 279: its night twin
             { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
             { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
+            { "WellFern", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } },   // round 293: the wishing floor's hart's-tongue ferns
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },
             // the drowned garden and the glass garden

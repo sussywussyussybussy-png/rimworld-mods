@@ -157,6 +157,39 @@ namespace OpenSeas
                     break;
                 }
             }
+            // (round 293) and something living: hart's-tongue ferns, the wells' own weed, come up in clumps out on the
+            // plain between the wells, each on its own patch of damp silt
+            ThingDef fern = F("WellFern");
+            List<Vector3> ferns = new List<Vector3>();
+            int nfern = Mathf.RoundToInt(p.Reach * 0.4f);
+            for (int t = 0; t < nfern * 20 && fern != null && ferns.Count < nfern; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 14f).ToIntVec3();
+                if (!p.In(c)) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                foreach (Vector3 o in ferns) if ((o - v).magnitude < 11f) { ok = false; break; }
+                foreach (Vector3 o in wells) if ((o - v).magnitude < 10f) ok = false;
+                if (!ok) continue;
+                ferns.Add(v);
+                // out on the dry coins a clump keeps its own damp: a seep of silt the size of a hearthrug under it
+                if (c.GetTerrain(p.map) != silt)
+                    p.Disc(v, Rand.Range(2.2f, 3.2f), delegate(IntVec3 d) { if (d.GetTerrain(p.map) == coins && Chance(0.85f)) p.Floor(d, silt); });
+                int n = Rand.RangeInclusive(2, 4);
+                for (int k = 0; k < n * 4 && n > 0; k++)
+                {
+                    IntVec3 q = (v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3f)).ToIntVec3();
+                    if (!p.In(q) || q.GetTerrain(p.map) != silt) continue;
+                    Vector3 qv = p.V(q);
+                    bool qok = true;
+                    foreach (Vector3 o in wells) if ((o - qv).magnitude < 6f) qok = false;
+                    foreach (Vector3 o in lost) if ((o - qv).magnitude < 3f) qok = false;
+                    foreach (Vector3 o in fallen) if ((o - qv).magnitude < 3f) qok = false;
+                    if (!qok || !G_Room(p, fern, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, fern, q.x, q.z);
+                    n--;
+                }
+            }
         }
 
         // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,
