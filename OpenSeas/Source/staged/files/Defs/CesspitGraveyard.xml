@@ -87,4 +87,43 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 461: the graveyard's silt (PitPlacesE.cs, the end of GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WeedTangles</defName>
+    <label>weed tangle</label>
+    <description>What the weed beds catch as they grow: torn wrack and kelp balled up round a length of old rope, the bladders still on it, and in the middle whatever else drifted down into the graveyard, a cork float with the red worn off it or a gull's feather from a sky a long way up. Taken apart: the rope, still good for something.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WeedTangles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 461: the graveyard's silt (PitPlacesE.cs, the end of GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Portholes</defName>
+    <label>fallen portholes</label>
+    <description>Brass portholes fallen out of a hull as the wood round them rotted, lying a little way off from the wreck they came from. Green and brown with the sea, the glass still in some and starred across in others, and the bolts that held them lying by. Taken apart: the brass, and the glass if it held.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Portholes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 461: the graveyard's silt (PitPlacesE.cs, the end of GraveyardLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Ballast</defName>
+    <label>spilled ballast</label>
+    <description>Ballast stones spilled from a hold as the ship broke up: round grey river stones carried a long way to keep her upright, worn smooth, lying half sunk in the silt with the weed starting on the tops of them. Taken apart: stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Ballast</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

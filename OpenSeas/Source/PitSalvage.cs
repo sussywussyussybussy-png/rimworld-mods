@@ -965,6 +965,9 @@ namespace OpenSeas
             { "DomeSheets",    new[] { Y("Steel", 2, 5) } },
             { "SaltVotives",   new[] { Y("Silver", 1, 4) } },
             { "SaltVotivesLit", new[] { Y("Silver", 1, 4) } }, // round 459: its night twin
+            { "WeedTangles",   new[] { Y("Cloth", 2, 5) } },               // round 461: the graveyard's silt
+            { "Portholes",     new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },
+            { "Ballast",       new[] { Y("BlocksGranite", 4, 9) } },
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal

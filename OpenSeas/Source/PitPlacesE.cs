@@ -577,6 +577,44 @@ namespace OpenSeas
                         Put(p, t, c.x, c.z);
                     }
             }
+            // (round 461) the silt between the wrecks was bare: now the weed beds have what the weed has caught balled up in
+            // them, wrack round a length of rope with a float or a feather in it; a little out from the hulls, the brass
+            // portholes that fell out of them as they rotted, a bolt or two by; and out on the open silt, ballast stones
+            // spilled from a hold as she broke up, worn round, half sunk
+            {
+                ThingDef tangle = F("WeedTangles"), port = F("Portholes"), stones = F("Ballast");
+                for (int gx = 5; gx < p.map.Size.x - 5; gx += 6)
+                    for (int gz = 5; gz < p.map.Size.z - 5; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;
+                        float near = 99f;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 9f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            Building e = o.GetEdifice(p.map);
+                            if (e != null && e.def == ThingDefOf.Wall) { float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z)); if (dd < near) near = dd; }
+                        }
+                        ThingDef t; float ch;
+                        if (tt == p.lo) { t = tangle; ch = 0.5f; }
+                        else if (near > 5f && near <= 9f) { t = port; ch = 0.4f; }
+                        else if (near > 9f) { t = stones; ch = 0.35f; }
+                        else continue;
+                        if (!Chance(ch)) continue;
+                        bool clear = true;
+                        for (int dx = -1; dx <= 1 && clear; dx++)
+                            for (int dz = -1; dz <= 1; dz++)
+                            {
+                                IntVec3 o = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!o.InBounds(p.map) || o.GetEdifice(p.map) != null) { clear = false; break; }
+                            }
+                        if (!clear || !G_Room(p, t, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
 
         // a hull: pointed at the bow, square at the stern, open in places; timbers in her, and her bits about her
