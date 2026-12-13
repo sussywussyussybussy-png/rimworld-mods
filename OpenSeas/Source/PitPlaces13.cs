@@ -104,6 +104,41 @@ namespace OpenSeas
                     HallCourt(p, r, (Mathf.Abs(gx * 7 + gz * 13) + Rand.Range(0, 2)) % 4, Fallen);
                 }
             p.Rim(4f);
+
+            // Round 452: the floor between. Round every brazier, what it drops: ash trodden about, charcoal, unburnt
+            // ends. In the court of the hole and down the avenues, the wreaths laid for the drowned (most on the bands). And
+            // everywhere else, the chips knocked off the stone divers and the columns, more of them the further out,
+            // where more has fallen. After the rim, so the rim is as it was; never near the middle or crowding what is up
+            ThingDef chipsD = F("MarbleChips"), wreathD = F("HallWreaths"), ashD = F("BrazierAsh"), brazier = F("Brazier");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool byFire = false;
+                    for (int dx = -4; dx <= 4 && !byFire; dx++)
+                        for (int dz = -4; dz <= 4 && !byFire; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null && q.GetEdifice(p.map).def == brazier) byFire = true;
+                        }
+                    float far = Mathf.Clamp01(D(c) / maxD);
+                    ThingDef what = null;
+                    if (byFire) { if (Chance(0.6f)) what = ashD; }
+                    else if (D(c) < a0 + 4 || InAvenue(c)) { if (Chance(c.GetTerrain(p.map) == p.lo ? 0.5f : 0.22f)) what = wreathD; }
+                    else if (Chance(0.1f + 0.35f * far * far)) what = chipsD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         static void HallCourt(PitPlan p, CellRect r, int kind, Func<IntVec3, bool> Fallen)

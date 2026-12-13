@@ -90,4 +90,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 452: the hall's floor between (PitPlaces13.cs, the end of HallLayout; art_hallfloor.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarbleChips</defName>
+    <label>marble chips</label>
+    <description>Flakes and chips of white marble, knocked off the stone divers and the columns of the drowned hall when they came down, lying in their own dust: the white gone the grey of old teeth. Here and there a piece that was carved: a stone finger, a helmet's wing-bolt, the curl of a lip. The further out in the hall, the more of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarbleChips</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HallWreaths</defName>
+    <label>wreaths</label>
+    <description>Wreaths laid for the drowned along the inlaid bands round the hole and down the avenues: kelp and sea lavender bound on a ring, dried brown, the ribbon gone to rags. Nobody has been seen laying them. There are always some fresh ones.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HallWreaths</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrazierAsh</defName>
+    <label>brazier ash</label>
+    <description>What the braziers of the drowned hall drop: grey-white ash spilled and trodden about, black lumps of charcoal cracked like the bark they were, cinders, and a few unburnt ends of sticks. The braziers are laid again every morning. By whom is not known.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrazierAsh</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

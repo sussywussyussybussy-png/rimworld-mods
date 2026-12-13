@@ -955,6 +955,8 @@ namespace OpenSeas
             { "BrazierLit",    new[] { Y("Steel", 3, 6), Y("Chemfuel", 0, 2) } },
             { "StatueHead",    new[] { Y("BlocksMarble", 2, 5) } },
             { "FallenColumn",  new[] { Y("BlocksMarble", 4, 10) } },
+            { "MarbleChips",   new[] { Y("BlocksMarble", 1, 2) } },
+            { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             // the canal
             { "LockSill",      new[] { Y("WoodLog", 4, 8) } },
             { "PaddleGear",    new[] { Y("Steel", 3, 6) } },
