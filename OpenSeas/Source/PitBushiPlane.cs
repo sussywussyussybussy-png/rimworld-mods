@@ -8,7 +8,12 @@
 // the plane passes to the bar's apprentice, if it has one: everyone else's count is wiped and the plane is set fifty
 // plates short of worn (HeirPlates), so it wears to the new hand in fifty plates, not a hundred; a message says so, and
 // the first plate shaved with it after is reviewed in the old cook's name (and shaves HandStars better, as if in the old
-// hand). Not tested in the game. C# 5.
+// hand).
+//
+// THE PLANE'S OWN NAME (13 Dec, backlog 334). A plane that has passed from hand to hand twice (passes) is given a name by
+// the third cook when it wears to their hand, chalked on its side (one of Names, the same for the same plane), and a
+// message says so; the review calls it by name. Now and then (PitLeviathanDishes.Visitor) a visiting cook asks to try a
+// named plane and goes away with a better opinion of the house. Not tested in the game. C# 5.
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -32,6 +37,10 @@ namespace OpenSeas
         Pawn hand;                      // the cook it is worn to, while it is
         string heirFrom;                // THE PLANE LEFT TO THE APPRENTICE: whose it was, until the first plate after
         public const int HeirPlates = 50;
+        int passes;                     // THE PLANE'S OWN NAME: how many times it has passed on
+        string planeName;               // and the name chalked on it, once it has one
+        static readonly string[] Names = { "Old Whisper", "the Widow", "Long Tom", "Patience", "the Abbot", "Curl", "Grandmother", "the Ferryman", "Bonesole", "Quiet Jack", "the Long Night", "Feather" };
+        public string Name { get { return planeName; } }
 
         public override void PostExposeData()
         {
@@ -40,6 +49,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref toldOwner, "osPlaneTold", null);
             Scribe_References.Look(ref hand, "osPlaneHand");
             Scribe_Values.Look(ref heirFrom, "osPlaneHeirFrom", null);
+            Scribe_Values.Look(ref passes, "osPlanePasses", 0);
+            Scribe_Values.Look(ref planeName, "osPlaneName", null);
             Scribe_Collections.Look(ref plates, "osPlaneHands", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref names, "osPlaneNames", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -89,6 +100,14 @@ namespace OpenSeas
             bool first = toldOwner == null;
             toldOwner = owner;
             hand = cook.ThingID == owner ? cook : null;
+            if (passes >= 2 && planeName == null && hand != null)
+            {
+                planeName = Names[(parent != null ? parent.thingIDNumber : 0) % Names.Length];
+                if (parent != null && parent.Spawned)
+                    Messages.Message("The bushi plane has worn to " + OwnerName + "'s hand, the third cook it has been worn to, and " + OwnerName + " has chalked a name on its side, as the third hand does: \"" + planeName + "\". The reviews will call it that from now on.",
+                        new LookTargets(parent), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             if (parent == null || !parent.Spawned) return;
             Messages.Message(first
                 ? "The bushi plane has shaved " + total + " plates, and has worn to " + OwnerName + "'s hand: the bone sole has gone smooth to the shape of their palm, and the iron sits at their angle. It shaves better for them now than for anyone."
@@ -112,6 +131,7 @@ namespace OpenSeas
             toldOwner = null;
             hand = null;
             heirFrom = old;
+            passes++;
             if (parent != null && parent.Spawned)
                 Messages.Message("The bushi plane that was worn to " + old + "'s hand " + (died ? "has nobody to draw it now that they are dead" : "was left behind when they went") + ", and has gone to " + apprentice.LabelShort + ", who learned at their elbow. It knows the way of the work already: it will wear to the new hand in " + HeirPlates + " plates, not a hundred.",
                     new LookTargets(parent), MessageTypeDefOf.NeutralEvent, false);
@@ -131,8 +151,9 @@ namespace OpenSeas
         public override string CompInspectStringExtra()
         {
             if (total <= 0) return null;
-            if (!Worn) return "Plates shaved: " + total + " (worn to a hand at " + WornAt + ")";
-            return "Worn to " + OwnerName + "'s hand (" + total + " plates shaved)";
+            string nm = planeName != null ? "\"" + planeName + "\", chalked on its side. " : "";
+            if (!Worn) return nm + "Plates shaved: " + total + " (worn to a hand at " + WornAt + ")";
+            return nm + "Worn to " + OwnerName + "'s hand (" + total + " plates shaved)";
         }
     }
 }

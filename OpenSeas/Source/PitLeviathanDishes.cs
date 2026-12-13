@@ -768,11 +768,45 @@ namespace OpenSeas
             if (!c.Worn) return 0f;
             if (c.IsOwner(cook))
             {
-                why += ", " + cook.LabelShort + " drawing it, the plane worn to their hand by " + c.total + " plates so that it went over the block like a breath";
+                why += ", " + cook.LabelShort + " drawing it, " + (c.Name != null ? "\"" + c.Name + "\", the plane with its name chalked on its side," : "the plane") + " worn to their hand by " + c.total + " plates so that it went over the block like a breath";
+                try { if (c.Name != null) Visitor(bar, c, cook); }      // THE PLANE'S OWN NAME (backlog 334)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a visiting cook tries the plane: " + e, 81241206); }
                 return CompBushiPlane.HandStars;
             }
             why += ", though the plane was " + c.OwnerName + "'s, worn to " + c.OwnerName + "'s hand and not to " + cook.LabelShort + "'s, and it showed a little in the flakes";
             return 0f;
+        }
+
+        // THE PLANE'S OWN NAME (13 Dec, backlog 334; PitBushiPlane.cs). Now and then, when a named plane is drawn by its own
+        // hand, a visiting cook at the bar (not of the colony, a Cooking of TryCooking or better, within TryReach of the
+        // counter, once each while the game runs) asks to try it, shaves a flake, and goes away with a better opinion of the
+        // house: the bar's name rises TryFame, and they think better of the cook (OS_PitThought_TriedThePlane, social).
+        public const float TryChance = 0.1f, TryFame = 1f, TryReach = 15f;
+        public const int TryCooking = 6;
+        public const string TriedThought = "OS_PitThought_TriedThePlane";
+        static readonly HashSet<int> tried = new HashSet<int>();
+
+        static void Visitor(Building_SushiBar bar, CompBushiPlane c, Pawn cook)
+        {
+            if (bar.Map == null || !Rand.Chance(TryChance)) return;
+            IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
+            Pawn v = null;
+            for (int i = 0; i < all.Count && v == null; i++)
+            {
+                Pawn o = all[i];
+                if (o == null || o.Dead || o.Downed || !o.RaceProps.Humanlike || o.Faction == Faction.OfPlayer || o.HostileTo(Faction.OfPlayer)) continue;
+                if (tried.Contains(o.thingIDNumber) || !o.Position.InHorDistOf(bar.Position, TryReach) || o.skills == null) continue;
+                SkillRecord sk = o.skills.GetSkill(SkillDefOf.Cooking);
+                if (sk == null || sk.TotallyDisabled || sk.Level < TryCooking) continue;
+                v = o;
+            }
+            if (v == null) return;
+            tried.Add(v.thingIDNumber);
+            bar.reputation = Mathf.Min(100f, bar.reputation + TryFame);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(TriedThought);
+            if (t != null && v.needs != null && v.needs.mood != null) v.needs.mood.thoughts.memories.TryGainMemory(t, cook);
+            Messages.Message(v.LabelShort + ", a cook " + (v.Faction != null ? "of " + v.Faction.Name : "from elsewhere") + " visiting " + bar.Label + ", heard the name chalked on the bushi plane, \"" + c.Name + "\", and asked " + cook.LabelShort + " if they might try it. They drew one flake off the block, and looked at it against the light a long time, and gave the plane back with both hands. They will tell people about this house. (+" + TryFame.ToString("0") + " to the bar's name)",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // THE BUSHI PLANE (13 Dec, backlog 324). A plane made at the smithy (OS_PitMake_BushiPlane: steel, oak and a tenth

@@ -6364,6 +6364,16 @@ two at most a night), and the festival message names them. The next plate such a
 half a day has a seat kept for them and half a star more (PitLeviathanDishes.FoundName, from the review). ErrorOnce
 81241202, 81241203. Not tested in the game.
 
+### Cloud bar round (13 Dec), the plane's own name
+
+Backlog 334. The bushi plane now counts how often it has passed on to an apprentice (CompBushiPlane.passes, saved). Once
+it has passed twice, the third cook it wears to chalks a name on its side (one of twelve, the same for the same plane,
+saved), with a message; the inspect string and the reviews call it by name. When a named plane is drawn by its own hand,
+one plate in ten, a visiting cook at the bar (not of the colony, Cooking 6 or better, within fifteen cells, once each)
+asks to try it: the bar's name rises a point and the visitor takes a social memory of the cook
+(OS_PitThought_TriedThePlane, +10 opinion for 30 days), with a message (PitLeviathanDishes.Visitor). ErrorOnce 81241206.
+Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6766,7 +6776,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 331. ~~**The plane left to the apprentice.**~~ Done 13 Dec (cloud). When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
 332. ~~**The fin that went round.**~~ Done 13 Dec (cloud).
 333. ~~**A card for the jar.**~~ Done 13 Dec (cloud).
-334. **The plane's own name.** A plane that has passed from hand to hand twice is given a name by the third cook, chalked on its side, and the review calls it by name; a visiting cook from another bar asks to try it, and goes away with a better opinion of the house.
+334. ~~**The plane's own name.**~~ Done 13 Dec (cloud).
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
