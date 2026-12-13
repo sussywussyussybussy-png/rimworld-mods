@@ -633,6 +633,22 @@ namespace OpenSeas
             return JarStars;
         }
 
+        // THE JAR AT THE FESTIVAL (13 Dec, backlog 330). The jar of stick cards (JarDef), kept in the stock ring on a festival
+        // night, is set out on the stall: when the night is over, if the stall sold anything, the passers-by who stopped
+        // read the cards, and the bar's name rises JarFestivalFame more on a night of fireworks, half that on a night
+        // without, with a message. The festival itself is SushiBar.Festival.
+        public const float JarFestivalFame = 1.5f;
+
+        public static void JarAtFestival(Building_SushiBar bar, bool fireworks)
+        {
+            if (bar == null || !bar.Spawned || bar.stallSold <= 0 || bar.InReach(JarDef) == null) return;
+            float fame = fireworks ? JarFestivalFame : JarFestivalFame * 0.5f;
+            bar.reputation = Mathf.Min(100f, bar.reputation + fame);
+            int cards = Mathf.Max(JarAt, bar.boardsServed), read = Mathf.Min(bar.stallSold, cards);
+            Messages.Message("The jar of stick cards stood on the stall outside " + bar.Label + " all the festival night, and " + (read == 1 ? "one passer-by" : read + " of the passers-by") + " who stopped for a plate took the cards out and read them, the names of the leviathans and of everyone who ate off each board, " + cards + " boards of it, and put them back. " + (fireworks ? "With the fireworks, the bar's name went further than it would have." : "There were no fireworks, but people talked about the jar.") + " (+" + fame.ToString("0.#") + " to the bar's name)",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
         // LEVIATHAN BUSHI (13 Dec). Leviathan meat rots like any other; smoked and dried hard as wood at the sushi counter
         // (OS_PitMake_LeviathanBushi: half a portion of any leviathan makes ten blocks) it keeps all year. A block kept in
         // a bar's stock ring is shaved over a plate, one a plate, never over a leviathan's own dish or a feast: BushiStars on

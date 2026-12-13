@@ -6335,6 +6335,11 @@ Now: the plane keeps count (CompBushiPlane, PitBushiPlane.cs, saved on the plane
 Was: a leviathan fin went into one cup and was done with, whoever was or was not at the bar that night.
 Now: a regular poured hirezake who does not take tsugizake may, one time in two, fish the fin out and ask for it to be kept back dry for a friend who is not there that night (a regular or a colonist, opinion 20 or more each way, not within twelve cells of the bar, no fin already waiting). The bar keeps it, saved (Building_SushiBar.keptFins, osKeptFins, class KeptFin in PitKeptFin.cs), for three days and six fins at most. The next time that friend is poured hot sake at the bar, the fin goes into their cup whether or not there is a fin in stock: hirezake's stars and half a star more, the review naming who kept it back and what leviathan it was, and a memory each (OS_PitThought_FinKeptForMe +3, OS_PitThought_FinPassedOn +2). ErrorOnce 81241194, 81241195. Backlog 328 struck; idea 332 added.
 
+### Cloud bar round (13 Dec), the jar at the festival
+
+Was: the jar of stick cards (the bones of the board) was only something a curious diner was shown at the bar; the festival half of the idea was not done.
+Now: kept in the stock ring on a festival night, the jar is set out on the stall. When the night is over, if the stall sold anything, the passers-by who stopped read the cards (as many as bought, up to the number of boards), and the bar's name rises 1.5 more on a night of fireworks, 0.75 on a night without, with a message (PitLeviathanDishes.JarAtFestival, from the end of SushiBar.Festival). ErrorOnce 81241198. Backlog 330 struck (and with it the rest of 322); idea 333 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6733,9 +6738,10 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 327. ~~**The plane passed down.**~~ Done 13 Dec (cloud). A bushi plane that has shaved a hundred plates is worn to the hand of whoever drew it most: they shave a quarter star better with it, and if the plane passes to another cook the review says whose plane it was.
 328. ~~**The fin saved for a friend.**~~ Done 13 Dec (cloud). A regular given hirezake on a night their friend is not at the bar may ask for the fin to be kept back dry: the next evening the friend comes, it goes into their cup, half a star more for them and a small memory for both.
 329. **The cup handed on.** When an apprentice shown the pour by a steady host reaches a steady hand of their own, the host gives them a cup from the jade set to keep: it hangs by the set with their name, and the first ceremony they make alone is worth half a star more.
-330. **The jar at the festival.** The jar of stick cards can be carried to a festival and set out on the stall: guests at the stall read the cards, and the bar's name rises a little more than it would for the festival alone.
+330. ~~**The jar at the festival.**~~ Done 13 Dec (cloud). The jar of stick cards can be carried to a festival and set out on the stall: guests at the stall read the cards, and the bar's name rises a little more than it would for the festival alone.
 331. **The plane left to the apprentice.** When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
 332. **The fin that went round.** A kept fin whose friend never comes within the three days goes back to the one who kept it, dry and curled, with a note from the host; they may give it to a stranger at the bar instead, who is a friend of theirs from then on (a small opinion of each other, and a quarter star).
+333. **A card for the jar.** A visitor who reads the stick cards at the stall and has eaten a leviathan board at the bar themselves finds their own name on a card, and comes in that night to eat another: a seat kept for them, and half a star for the finding.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

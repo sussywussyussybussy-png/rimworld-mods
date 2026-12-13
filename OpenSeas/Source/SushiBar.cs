@@ -12996,6 +12996,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
             }
             else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted, or 4 stars with a crate of fireworks in the bar's stock).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            try { PitLeviathanDishes.JarAtFestival(this, fireworks > 0); }      // THE JAR AT THE FESTIVAL (PitLeviathanDishes.cs, backlog 330)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar at the festival: " + e, 81241198); }
         }
 
         // LIGHTS ON THE LANTERNS (backlog 37, cloud bar round, 13 Dec): every paper lantern within six cells takes the
