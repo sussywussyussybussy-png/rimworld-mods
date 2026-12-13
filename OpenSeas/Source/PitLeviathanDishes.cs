@@ -760,8 +760,11 @@ namespace OpenSeas
             if (bar == null || !bar.Spawned) return 0f;
             try { float kept = KeptFinFor(bar, diner, ref why); if (kept >= 0f) return kept; }      // THE FIN SAVED FOR A FRIEND
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a fin kept for a friend: " + e, 81241194); }
+            float round = 0f;
+            try { round = FinWentRound(bar, diner, ref why); }                                      // THE FIN THAT WENT ROUND
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a fin that went round: " + e, 81241199); }
             Thing f = bar.InReach(FinDef);
-            if (f == null) return 0f;
+            if (f == null) return round;
             List<PitLeviathan> on = InSlainOrder(OnBoard(f));
             Thing one = f.stackCount > 1 ? f.SplitOff(1) : f;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -782,7 +785,7 @@ namespace OpenSeas
                 try { MaybeKeep(bar, diner, on.Count == 0 ? "a leviathan nobody could name" : Names(on), ref why); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping a fin for a friend: " + e, 81241195); }
             }
-            return HirezakeStars + extra;
+            return HirezakeStars + extra + round;
         }
 
         // THE FIN SAVED FOR A FRIEND (13 Dec, backlog 328; PitKeptFin.cs)
@@ -795,11 +798,11 @@ namespace OpenSeas
         {
             if (diner == null || bar.keptFins == null || bar.keptFins.Count == 0) return -1f;
             int now = Find.TickManager.TicksGame;
+            Tidy(bar);
             for (int i = bar.keptFins.Count - 1; i >= 0; i--)
             {
                 KeptFin k = bar.keptFins[i];
-                if (k == null || k.friend == null || k.friend.Dead || now - k.tick > KeptDays * GenDate.TicksPerDay) { bar.keptFins.RemoveAt(i); continue; }
-                if (k.friend != diner) continue;
+                if (k.back || k.friend != diner) continue;
                 bar.keptFins.RemoveAt(i);
                 string who = k.giver != null ? k.giver.LabelShort : (k.giverName ?? "a friend");
                 why += ", made hirezake with a fin kept back for them: " + who + " had it in their own cup " + (now - k.tick < GenDate.TicksPerDay * 3 / 2 ? "the night before" : "a night or two before") + " and asked for it to be dried and saved, a toasted fin of " + (k.names ?? "a leviathan nobody could name") + ", and it went into the hot cup with " + who + "'s name said over it, and burned off blue";
@@ -808,6 +811,79 @@ namespace OpenSeas
                 return HirezakeStars + KeptStars;
             }
             return -1f;
+        }
+
+        // THE FIN THAT WENT ROUND (13 Dec, backlog 332; PitKeptFin.cs)
+        public const float RoundStars = 0.25f, StrangerReach = 12f;
+        public const string StrangerThought = "OS_PitThought_FinFromStranger";
+
+        // a kept fin whose friend never came, or died, goes back to the one who kept it, if they are still about; a fin that
+        // has come back and waited KeptDays more is thrown out
+        static void Tidy(Building_SushiBar bar)
+        {
+            int now = Find.TickManager.TicksGame, span = KeptDays * GenDate.TicksPerDay;
+            for (int i = bar.keptFins.Count - 1; i >= 0; i--)
+            {
+                KeptFin k = bar.keptFins[i];
+                if (k == null) { bar.keptFins.RemoveAt(i); continue; }
+                if (k.back)
+                {
+                    if (k.giver == null || k.giver.Dead || now - k.tick > span) bar.keptFins.RemoveAt(i);
+                    continue;
+                }
+                if (k.friend != null && !k.friend.Dead && now - k.tick <= span) continue;
+                if (k.giver == null || k.giver.Dead) { bar.keptFins.RemoveAt(i); continue; }
+                k.back = true; k.tick = now;
+            }
+        }
+
+        // the diner's own fin come back to them: given to a stranger at the counter, or pocketed; the stars for it
+        static float FinWentRound(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (diner == null || bar.keptFins == null || bar.keptFins.Count == 0) return 0f;
+            Tidy(bar);
+            KeptFin k = null;
+            for (int i = 0; i < bar.keptFins.Count; i++) if (bar.keptFins[i].back && bar.keptFins[i].giver == diner) { k = bar.keptFins[i]; break; }
+            if (k == null) return 0f;
+            bar.keptFins.Remove(k);
+            string fin = "the fin of " + (k.names ?? "a leviathan nobody could name") + " they had kept back for " + (k.friend != null ? k.friend.LabelShort : "a friend");
+            Pawn s = Stranger(bar, diner);
+            if (s == null)
+            {
+                why += "; and the host gave them back " + fin + ", dry and curled, with a note saying the friend never came, and they put it in their pocket";
+                return 0f;
+            }
+            why += "; and the host gave them back " + fin + ", dry and curled, with a note saying the friend never came, and they dropped it in the cup of " + s.LabelShort + ", a stranger at the counter, instead, and the two of them watched it burn off blue";
+            GainOf(s, StrangerThought, diner);
+            GainOf(diner, StrangerThought, s);
+            return RoundStars;
+        }
+
+        // somebody at the bar the diner neither likes nor dislikes much, nor they the diner: a visitor if there is one
+        static Pawn Stranger(Building_SushiBar bar, Pawn diner)
+        {
+            if (bar.Map == null || diner.relations == null) return null;
+            List<Pawn> near = new List<Pawn>(), visitors = new List<Pawn>();
+            IReadOnlyList<Pawn> all = bar.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn o = all[i];
+                if (o == diner || o.Dead || o.Downed || !o.RaceProps.Humanlike || o.relations == null || o.HostileTo(diner)) continue;
+                if (!o.Position.InHorDistOf(bar.Position, StrangerReach)) continue;
+                int a = diner.relations.OpinionOf(o), b = o.relations.OpinionOf(diner);
+                if (a >= 20 || b >= 20 || a <= -20 || b <= -20) continue;
+                if (PawnRelationUtility.GetMostImportantRelation(diner, o) != null) continue;           // kin and lovers are no strangers
+                near.Add(o);
+                if (o.Faction != Faction.OfPlayer) visitors.Add(o);
+            }
+            if (visitors.Count > 0) return visitors.RandomElement();
+            return near.Count > 0 ? near.RandomElement() : null;
+        }
+
+        static void GainOf(Pawn p, string def, Pawn other)
+        {
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(def);
+            if (t != null && p != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t, other);
         }
 
         static void MaybeKeep(Building_SushiBar bar, Pawn diner, string names, ref string why)

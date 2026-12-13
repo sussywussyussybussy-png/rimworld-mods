@@ -2315,4 +2315,18 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 332: a kept fin that went round, given to a stranger at the bar (PitKeptFin.cs, PitLeviathanDishes.FinWentRound). -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FinFromStranger</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>shared a leviathan fin</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
