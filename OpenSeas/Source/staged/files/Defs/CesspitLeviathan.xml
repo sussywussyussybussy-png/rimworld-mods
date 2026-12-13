@@ -86,4 +86,17 @@
     <pathCost>12</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OssifrageStone</defName>
+    <label>ossifrage's stone</label>
+    <description>A flat stone out on the fields beside the road, worn pale in the middle and littered all round with splinters of bone. It is the ossifrage's: the bone-breaker, the great bearded vulture that follows whatever walks the road and eats what is left after everything else has eaten, which is the bones. It carries them up as high as it can and drops them on its own stone until they split, and then it eats the marrow, and the splinters, and the bone. Taken apart: the stone, and good flat stone it is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OssifrageStone</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>

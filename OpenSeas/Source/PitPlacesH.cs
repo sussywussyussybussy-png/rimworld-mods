@@ -1318,6 +1318,41 @@ namespace OpenSeas
                 Put(p, gizzard, c.x, c.z);
                 drops.Add(at);
             }
+            // (round 320) the ossifrage, the bone-breaker that eats what everything else leaves, drops the bones on its own
+            // flat stones to split them: one near most of the skeletons by the road, more out on the fields, never in the road
+            ThingDef ossi = F("OssifrageStone");
+            List<Vector3> anvils = new List<Vector3>();
+            for (int t = 0; t < skulls.Count * 12 && ossi != null; t++)
+            {
+                Vector3 sk = skulls[t % skulls.Count];
+                bool done = false;
+                foreach (Vector3 o in anvils) if ((o - sk).magnitude < 14f) done = true;
+                if (done || !Chance(0.7f)) continue;
+                Vector3 at = sk + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(6f, 10f);
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || p.Solid(c) || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                bool ok = true;
+                foreach (Thing s2 in spine) if ((p.V(s2.Position) - at).magnitude < 3f) { ok = false; break; }
+                foreach (Vector3 o in pellets) if ((o - at).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, ossi, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, ossi, c.x, c.z);
+                anvils.Add(at);
+            }
+            int nossi = anvils.Count + Mathf.RoundToInt(p.Reach * 0.12f);
+            for (int t = 0; t < nossi * 20 && ossi != null && anvils.Count < nossi; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 12f).ToIntVec3();
+                Vector3 v = p.V(c) - p.MidV;
+                float tt = H_Dot(v, dir), off = H_Dot(v, side) - Mathf.Sin(tt * 0.018f + ph) * 16f + Mathf.Sin(ph) * 16f;
+                if (Mathf.Abs(off) < 22f) continue;
+                bool ok = true;
+                foreach (Vector3 o in anvils) if ((o - p.V(c)).magnitude < 16f) ok = false;
+                foreach (Vector3 o in pellets) if ((o - p.V(c)).magnitude < 5f) ok = false;
+                if (ok) foreach (Thing s2 in spine) if ((p.V(s2.Position) - p.V(c)).magnitude < 5f) { ok = false; break; }
+                if (!ok || !G_Room(p, ossi, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, ossi, c.x, c.z);
+                anvils.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- the hollow moon
