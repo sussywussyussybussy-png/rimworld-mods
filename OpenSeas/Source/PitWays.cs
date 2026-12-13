@@ -483,6 +483,10 @@ namespace OpenSeas
             { "Fish_Pit_SeaPen", Shy },                      // it pulls itself down into the floor, quill and all
             { "Fish_Pit_Ropefish", Shy },                    // into the coils, and there is no telling it from the rope
             { "Fish_Pit_DecoratorCrab", Shy },               // it sits tight and is a heap of pawned things
+            { "Fish_Pit_Archerfish", Shy },                  // the stratum's new life, XI: a spit in the eye, and gone
+            { "Fish_Pit_HarlequinShrimp", Shy },             // into the wings
+            { "Fish_Pit_BalloonPuffer", Shy },               // it blows up round and spiny and nothing will bite it
+            { "Fish_Pit_CandyCrab", Shy },                   // back under the glass among the tubs
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
