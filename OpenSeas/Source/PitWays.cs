@@ -451,6 +451,10 @@ namespace OpenSeas
             { "Fish_Pit_SeaSquirt", Ink },                   // squirts: it shoots its water out at whatever grabs it
             { "Fish_Pit_PaperNautilus", Shy | Ink },         // an octopus, ink and all
             { "Fish_Pit_Drumfish", Alarm },                  // the drumming goes fast, and the others hear it
+            { "Fish_Pit_RinkSkate", Shy },                   // the stratum's new life, III: away round the curve
+            { "Fish_Pit_ProvingPuffer", Spines },            // it rises all at once, crust and spines
+            { "Fish_Pit_EscapementCrab", ShellUp },          // it stops, mid-tick, and shuts
+            { "Fish_Pit_ValveClam", ShellUp },               // it shuts, and the beat goes on without it
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
