@@ -6255,6 +6255,18 @@ the review (Regulars.CardNote; saved in BarWorld.card*). A new visit is a plate 
 Cards of those no longer regulars are thrown away. Regulars from before this have "before the bar kept cards" and
 start counting at their next plate. ErrorOnce 81241158/59. Idea 320. Not tested in game.
 
+### Cloud bar round (13 Dec), the leviathan moriawase
+
+A board of three leviathans (OS_Dish_Signature_Moriawase), made at either sushi counter by a cook of Cooking 12 from
+a quarter of any leviathan's meat in each of three portions. The board keeps which meats went into it
+(CompIngredients), and a board of three different leviathans is the real thing. Whoever eats it gets a taste of
+each leviathan on it: the gift of that leviathan's raw dish, cut to a quarter of a day. A gift of that kind already
+running is left alone, and the single dishes' own messages are held back. They also get a memory scaled by how many
+leviathans there were (+4, +7 or +10 for a day and a half). At a bar, Serve notes the board's leviathans for the diner
+and the review gives 0.35 stars for each, naming them. The first board of three a bar serves raises its name by 6,
+and the Steeple Crab's bell rings once for each leviathan on it. A diner asks for it only once three leviathans have
+been slain. Texture: art_moriawase.py. ErrorOnce 81241162-64. Idea 321. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6644,6 +6656,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 319. **The two of them together.** A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
+321. **The board in order.** A moriawase eaten in the order the leviathans were slain (the card on its stick says which was first) is worth a quarter star more, and a diner who knows the story asks for it that way.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

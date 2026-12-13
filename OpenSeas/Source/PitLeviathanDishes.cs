@@ -74,9 +74,17 @@
 //    hollow moon: EarQuiet stars better, and the review says so. (13 Dec)
 //  - ITS BELL AT A BAR (in Review): the Steeple Crab's bell (OS_PitSteepleBell) in a bar's reach is rung for every dish of
 //    a leviathan served there: BellStars more, and the bar's name rises BellFame each time, and the review says so.
+//  - THE LEVIATHAN MORIAWASE (cloud bar round, 13 Dec): a board of three portions (OS_Dish_Signature_Moriawase, at
+//    either sushi counter, Cooking 12), each any leviathan's meat; the board keeps which went in (CompIngredients), and a
+//    board of three different ones is the thing itself. Whoever eats it has a taste of each leviathan on it: that
+//    leviathan's raw dish's gift for a quarter of a day (TasteTicks; a gift of that kind already running is left as it
+//    was; the dishes' own messages held back, quiet), and a memory by how many (OS_PitThought_Moriawase, +4/+7/+10). At
+//    a bar (Served in Serve, PlatterReview after Review): PlatterStars for each leviathan on the board, named in the
+//    review; the first board of three a bar serves raises its name by PlatterFame; the Steeple Crab's bell is rung for
+//    each. A diner asks for it only once three leviathans have been slain (Known).
 // ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
 // (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20, 81241125, 81241134, 81241135-39 (all in
-// SushiBar.cs). Not tested in game. C# 5.
+// SushiBar.cs), 81241162-63 (in SushiBar.cs), 81241164. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -138,6 +146,12 @@ namespace OpenSeas
 
         public static bool Known(ThingDef dish)
         {
+            if (dish != null && dish.defName == PlatterDef)      // THE LEVIATHAN MORIAWASE: asked for once three of them have been slain
+            {
+                int slain = 0;
+                for (int i = 0; i < PitLeviathan.All.Count; i++) { PitLeviathanRecord rec = PitLeviathans.Rec(PitLeviathan.All[i].Key); if (rec != null && rec.slain > 0) slain++; }
+                return slain >= 3;
+            }
             PitLeviathan l = Of(dish);
             if (l == null) return true;
             PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
@@ -179,21 +193,28 @@ namespace OpenSeas
         public static void Ate(Pawn p, Thing eaten)
         {
             if (p == null || eaten == null || p.health == null) return;
-            if (eaten.def.defName == StewDef) { Warmed(p); return; }
-            if (eaten.def.defName == EscargotDef || eaten.def.defName == SmokedFootDef) { IronfootAte(p, eaten.def.defName == EscargotDef); return; }
-            if (eaten.def.defName == AmberSashimiDef || eaten.def.defName == FirstSeaSoupDef) { SleeperAte(p, eaten.def.defName == AmberSashimiDef); return; }
-            if (eaten.def.defName == BorerSashimiDef || eaten.def.defName == KeelSmokedDef) { BorerAte(p, eaten.def.defName == BorerSashimiDef); return; }
-            if (eaten.def.defName == ViperSashimiDef || eaten.def.defName == HotpotDef) { ViperAte(p, eaten.def.defName == ViperSashimiDef); return; }
-            if (eaten.def.defName == CrabNigiriDef || eaten.def.defName == BellClawDef) { CrabAte(p, eaten.def.defName == CrabNigiriDef); return; }
-            if (eaten.def.defName == JawRawDef || eaten.def.defName == PlateRoastDef) { JawAte(p, eaten.def.defName == JawRawDef); return; }
-            if (eaten.def.defName == SomenDef || eaten.def.defName == EarCrispDef) { ListenerAte(p, eaten.def.defName == SomenDef); return; }
-            if (eaten.def.defName != BrothDef) return;
+            if (eaten.def.defName == PlatterDef) { PlatterAte(p, eaten); return; }      // THE LEVIATHAN MORIAWASE
+            AteDef(p, eaten.def.defName);
+        }
+
+        // what eating a leviathan's dish does, by the dish's defName (the moriawase calls it for each leviathan on it)
+        static void AteDef(Pawn p, string dn)
+        {
+            if (dn == StewDef) { Warmed(p); return; }
+            if (dn == EscargotDef || dn == SmokedFootDef) { IronfootAte(p, dn == EscargotDef); return; }
+            if (dn == AmberSashimiDef || dn == FirstSeaSoupDef) { SleeperAte(p, dn == AmberSashimiDef); return; }
+            if (dn == BorerSashimiDef || dn == KeelSmokedDef) { BorerAte(p, dn == BorerSashimiDef); return; }
+            if (dn == ViperSashimiDef || dn == HotpotDef) { ViperAte(p, dn == ViperSashimiDef); return; }
+            if (dn == CrabNigiriDef || dn == BellClawDef) { CrabAte(p, dn == CrabNigiriDef); return; }
+            if (dn == JawRawDef || dn == PlateRoastDef) { JawAte(p, dn == JawRawDef); return; }
+            if (dn == SomenDef || dn == EarCrispDef) { ListenerAte(p, dn == SomenDef); return; }
+            if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
             Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
             if (had != null) p.health.RemoveHediff(had);
             p.health.AddHediff(h);
-            if (p.Spawned) Messages.Message(p.LabelShort + " has the thief's eyes: for a day the dark is nothing to them, and a Lantern Thief would look straight through them.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+            if (p.Spawned && !quiet) Messages.Message(p.LabelShort + " has the thief's eyes: for a day the dark is nothing to them, and a Lantern Thief would look straight through them.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
         }
 
         // ice-hole stew: the chill goes, and the bull's warmth stays a day
@@ -208,7 +229,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (p.Spawned) Messages.Message(p.LabelShort + " has eaten ice-hole stew and is warm to the bones: for a day the cold will not get into them" + (cold != null ? ", and the chill they had is gone." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (p.Spawned && !quiet) Messages.Message(p.LabelShort + " has eaten ice-hole stew and is warm to the bones: for a day the cold will not get into them" + (cold != null ? ", and the chill they had is gone." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ice-hole stew warming: " + e, 81241077); }
         }
@@ -225,12 +246,12 @@ namespace OpenSeas
                 p.health.AddHediff(h);
                 if (!escargot)
                 {
-                    if (p.Spawned) Messages.Message(p.LabelShort + " has eaten the Ironfoot's smoked foot, and for a day something of its hide is in them: blows land a little softer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    if (p.Spawned && !quiet) Messages.Message(p.LabelShort + " has eaten the Ironfoot's smoked foot, and for a day something of its hide is in them: blows land a little softer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
                 Hediff lost = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
                 if (lost != null) lost.Severity = Mathf.Max(0f, lost.Severity - EscargotBlood);
-                if (p.Spawned) Messages.Message(p.LabelShort + " has eaten ironfoot escargot, and the iron the Ironfoot grazed off the vents is in their blood: for a day what blood they lose comes back fast" + (lost != null ? ", and they are less pale already." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                if (p.Spawned && !quiet) Messages.Message(p.LabelShort + " has eaten ironfoot escargot, and the iron the Ironfoot grazed off the vents is in their blood: for a day what blood they lose comes back fast" + (lost != null ? ", and they are less pale already." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's dishes: " + e, 81241086); }
         }
@@ -246,7 +267,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (!p.Spawned) return;
+                if (!p.Spawned || quiet) return;
                 if (sashimi) Messages.Message(p.LabelShort + " has eaten borer sashimi, and for a day they have the borer's grind in them: rock gives before them as oak gave before it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 else Messages.Message(p.LabelShort + " has eaten keel-smoked borer, smoked over the keel it was boring, and for a day they have a shipwright's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -263,7 +284,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (!p.Spawned) return;
+                if (!p.Spawned || quiet) return;
                 if (sashimi) Messages.Message(p.LabelShort + " has eaten lash viper sashimi, a touch of its venom on every slice, and their lips have gone quiet: for a day they have something of the viper's quickness.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 else Messages.Message(p.LabelShort + " has eaten lash viper hotpot, its venom cooked down to nothing but the numbness, and for a day what hurts hurts much less.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -280,7 +301,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (!p.Spawned) return;
+                if (!p.Spawned || quiet) return;
                 if (nigiri) Messages.Message(p.LabelShort + " has eaten steeple crab nigiri off a slate from its spire, and for a day they could carry a house on their back: they carry half as much again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 else Messages.Message(p.LabelShort + " has eaten the Steeple Crab's claw, cracked at the table with a blow that rang like a bell, and for a day they talk the way it rang: people listen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -297,7 +318,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (!p.Spawned) return;
+                if (!p.Spawned || quiet) return;
                 if (raw) Messages.Message(p.LabelShort + " has eaten old jaw usuzukuri, laid in an ammonite's coil on a slab of the fossil bed, and for a day they think in ages: they learn a quarter as fast again.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 else Messages.Message(p.LabelShort + " has eaten the Old Jaw's flank roasted in a plate of its own helmet, and for a day blows land on them a little softer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -314,7 +335,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (!p.Spawned) return;
+                if (!p.Spawned || quiet) return;
                 if (raw) Messages.Message(p.LabelShort + " has eaten listener ika-somen out of a bowl like a crater, the yolk in the middle for the moon, and for a day they are as quiet as the hollow moon: a Listener would not hear them, and their hands are very steady.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 else Messages.Message(p.LabelShort + " has eaten a crisp of the Listener's ear, pink and crackling, and for a day they hear what people mean, not only what they say.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -353,7 +374,7 @@ namespace OpenSeas
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
                 if (had != null) p.health.RemoveHediff(had);
                 p.health.AddHediff(h);
-                if (!p.Spawned) return;
+                if (!p.Spawned || quiet) return;
                 if (sashimi) Messages.Message(p.LabelShort + " has eaten amber-cured sashimi, meat kept since before the seas, and for a day there is a calm in them older than the sea: it will take a great deal to break them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 else Messages.Message(p.LabelShort + " has drunk first-sea soup, and for a day the health of a sea that had no sickness in it yet is in them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
@@ -438,6 +459,121 @@ namespace OpenSeas
             if (p == null || p.health == null) return false;
             if (eyesDef == null) eyesDef = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             return eyesDef != null && p.health.hediffSet.HasHediff(eyesDef);
+        }
+
+        // ---- THE LEVIATHAN MORIAWASE (cloud bar round, 13 Dec): a board of three portions, each of a leviathan's meat
+        public const string PlatterDef = "OS_Dish_Signature_Moriawase", PlatterThoughtDef = "OS_PitThought_Moriawase";
+        public const float PlatterStars = 0.35f, PlatterFame = 6f;
+        public const int TasteTicks = 15000;
+        static bool quiet;      // the dishes' own messages are held back while the moriawase gives its tastes
+        static readonly Dictionary<string, string> tasteOf = new Dictionary<string, string>
+        {
+            { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
+            { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
+            { "Listener", SomenDef }
+        };
+        static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
+
+        // the leviathans whose meat went into this board, in the order they went in (CompIngredients)
+        public static List<PitLeviathan> OnBoard(Thing dish)
+        {
+            var on = new List<PitLeviathan>();
+            CompIngredients ci = dish == null ? null : dish.TryGetComp<CompIngredients>();
+            if (ci == null || ci.ingredients == null) return on;
+            for (int i = 0; i < ci.ingredients.Count; i++)
+                for (int k = 0; k < PitLeviathan.All.Count; k++)
+                    if (ci.ingredients[i] != null && PitLeviathan.All[k].Fish == ci.ingredients[i].defName && !on.Contains(PitLeviathan.All[k])) on.Add(PitLeviathan.All[k]);
+            return on;
+        }
+
+        public static string Names(List<PitLeviathan> on)
+        {
+            if (on.Count == 0) return "no leviathan anyone could name";
+            if (on.Count == 1) return on[0].Name;
+            string s = "";
+            for (int i = 0; i < on.Count; i++) s += (i == 0 ? "" : i == on.Count - 1 ? " and " : ", ") + on[i].Name;
+            return s;
+        }
+
+        // Eaten: a taste of each leviathan's raw dish, its gift for a quarter of a day (a gift of that kind already running
+        // is left as it was), and a memory by how many leviathans were on the board.
+        static void PlatterAte(Pawn p, Thing eaten)
+        {
+            List<PitLeviathan> on = OnBoard(eaten);
+            var hadDefs = new HashSet<HediffDef>();
+            var before = new HashSet<Hediff>();
+            for (int i = 0; i < p.health.hediffSet.hediffs.Count; i++) { hadDefs.Add(p.health.hediffSet.hediffs[i].def); before.Add(p.health.hediffSet.hediffs[i]); }
+            quiet = true;
+            try
+            {
+                for (int i = 0; i < on.Count; i++)
+                {
+                    string d;
+                    if (tasteOf.TryGetValue(on[i].Key, out d)) AteDef(p, d);
+                }
+            }
+            finally { quiet = false; }
+            List<Hediff> now = p.health.hediffSet.hediffs;
+            for (int i = 0; i < now.Count; i++)
+            {
+                if (before.Contains(now[i]) || hadDefs.Contains(now[i].def)) continue;
+                HediffComp_Disappears gone = now[i].TryGetComp<HediffComp_Disappears>();
+                if (gone != null && gone.ticksToDisappear > TasteTicks) gone.ticksToDisappear = TasteTicks;
+            }
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(PlatterThoughtDef);
+            if (t != null && on.Count > 0 && p.needs != null && p.needs.mood != null)
+            {
+                Thought_Memory m = (Thought_Memory)ThoughtMaker.MakeThought(t, Mathf.Clamp(on.Count, 1, 3) - 1);
+                p.needs.mood.thoughts.memories.TryGainMemory(m);
+            }
+            if (p.Spawned && p.Faction == Faction.OfPlayer)
+                Messages.Message(p.LabelShort + " has eaten a leviathan moriawase, a mouthful each of " + Names(on) + ", and for a few hours something of " + (on.Count == 1 ? "it" : "each of them") + " is in them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // Served at a bar (Building_SushiBar.Serve, before the plate is gone): which leviathans were on the board, for the review.
+        public static void Served(Pawn diner, Thing dish)
+        {
+            if (diner == null || dish == null || dish.def.defName != PlatterDef) return;
+            if (platterFor.Count > 40) platterFor.Clear();
+            platterFor[diner.thingIDNumber] = OnBoard(dish);
+        }
+
+        // In the review: PlatterStars for each leviathan on the board, named; the first board of three a bar serves raises
+        // its name by PlatterFame (saved in PitLeviathans.barServed as "<bar>:Moriawase").
+        public static float PlatterReview(Building_SushiBar bar, Pawn diner, ThingDef dish, float stars, ref string why)
+        {
+            if (bar == null || diner == null || dish == null || dish.defName != PlatterDef) return stars;
+            List<PitLeviathan> on;
+            if (!platterFor.TryGetValue(diner.thingIDNumber, out on)) on = new List<PitLeviathan>();
+            platterFor.Remove(diner.thingIDNumber);
+            why += on.Count == 0 ? ", a leviathan moriawase, though nobody could say of what" : ", a leviathan moriawase of " + Names(on) + ", which nobody alive has eaten all together";
+            stars += PlatterStars * Mathf.Min(3, on.Count);
+            if (on.Count >= 3)
+            {
+                PitLeviathans g = PitLeviathans.Get;
+                if (g != null)
+                {
+                    if (g.barServed == null) g.barServed = new List<string>();
+                    string k = bar.thingIDNumber + ":Moriawase";
+                    if (!g.barServed.Contains(k))
+                    {
+                        g.barServed.Add(k);
+                        bar.reputation = Mathf.Min(100f, bar.reputation + PlatterFame);
+                        Messages.Message(bar.LabelCap + " has served a board of three leviathans at once: " + Names(on) + ". It is talked of up and down the coast, and its name rises by " + PlatterFame.ToString("0") + ".", new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+            }
+            try
+            {
+                if (bar.Spawned && bar.InReach(SteepleBellDef) != null && on.Count > 0)
+                {
+                    why += ", and the Steeple Crab's bell was rung once for each of them";
+                    bar.reputation = Mathf.Min(100f, bar.reputation + BellFame * on.Count);
+                    stars += BellStars;
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's bell for a moriawase: " + e, 81241164); }
+            return stars;
         }
 
         public static float Lure(Building_SushiBar bar)

@@ -14347,6 +14347,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the old plate goes cheap, served: " + e, 81237993); }
             value = pick.MarketValue;
+            try { PitLeviathanDishes.Served(diner, pick); }      // THE LEVIATHAN MORIAWASE: which leviathans are on the board
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase served: " + e, 81241162); }
             UseNote(pick);
             Thing one = pick.stackCount > 1 ? pick.SplitOff(1) : pick;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
@@ -15645,6 +15647,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a sucker ring for a napkin at the pit bar: " + e, 81241055); }
             try { stars = PitLeviathanDishes.Review(this, def, stars, ref why); }      // THE LEVIATHANS AT THE BARS (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
+            try { stars = PitLeviathanDishes.PlatterReview(this, diner, def, stars, ref why); }      // THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase reviewed: " + e, 81241163); }
             try { if (!feast) stars = PitLeviathanDishes.Tusks(this, stars, ref why); }      // THE GROTTO BULL'S TUSKS (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
             try { if (!feast) stars = PitLeviathanDishes.Operculum(this, stars, ref why); }      // THE IRONFOOT'S OPERCULUM (PitLeviathanDishes.cs)

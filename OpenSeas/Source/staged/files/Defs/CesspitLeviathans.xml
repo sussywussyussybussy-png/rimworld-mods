@@ -1970,4 +1970,82 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs, cloud bar round 13 Dec): a board of three leviathans, at either sushi counter -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Moriawase</defName>
+    <label>leviathan moriawase</label>
+    <description>A long board of black lacquer with a thin gold rim, and on it three portions divided by cut green leaves, each the meat of a different leviathan of the cesspit, cut the way that leviathan is best cut: a fan of slices here, a heap of ribbons there. A little card on a stick names the three, in the cook's hand. Nobody alive has eaten them all together but the people at this table. Whoever eats it has a taste of each: for a few hours something of every leviathan on the board is in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureMoriawase</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>620</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Ingredients" />
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Moriawase</defName>
+    <label>make leviathan moriawase</label>
+    <description>Lay out a board of three leviathans, each cut its own way, with leaves between. Any leviathan's meat will do for each portion, but a board of three different ones is the thing itself. Only a cook of real mastery should try.</description>
+    <jobString>Laying out a leviathan moriawase.</jobString>
+    <workAmount>2600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Moriawase>1</OS_Dish_Signature_Moriawase>
+    </products>
+    <skillRequirements>
+      <Cooking>12</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_Moriawase</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate a leviathan</label>
+        <description>A board with a leviathan of the cesspit on it, cut its own way. I have eaten a thing that hunted divers.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>ate two leviathans at one sitting</label>
+        <description>Two leviathans of the cesspit on one board, side by side, and I ate them both. I could taste the depths they came from, and they were not the same depths.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+      <li>
+        <label>ate three leviathans at one sitting</label>
+        <description>Three leviathans of the cesspit on one board, each cut its own way, and I ate them all. Nobody alive has eaten like that. For an hour afterwards I could feel all three of them in me, looking out.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
