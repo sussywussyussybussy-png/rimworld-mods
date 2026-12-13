@@ -443,6 +443,10 @@ namespace OpenSeas
             { "Fish_Pit_CleanerWrasse", Curious },           // it comes to see if a diver needs cleaning
             { "Fish_Pit_TullyMonster", Shy },                // it has kept out of sight for three hundred million years
             { "Fish_Pit_Stargazer", Zap },                   // the electric organ behind its eyes
+            { "Fish_Pit_TorchUsher", Shy | Dazzle },         // the stratum's new life: it turns its torches full on and is gone
+            { "Fish_Pit_Weatherfish", Shy },                 // into the meal
+            { "Fish_Pit_Ponyfish", Alarm },                  // the flash that warns the others
+            { "Fish_Pit_GlassCatfish", Shy | Alarm },        // the whole shoal turns at once
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
