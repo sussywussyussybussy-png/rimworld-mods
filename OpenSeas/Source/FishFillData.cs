@@ -76,7 +76,7 @@ namespace OpenSeas
             { "Fish_Pit_BoneWorm", new[] { 0.563f, 0.563f, 0.299f, 0.554f, 0.179f } },
             { "Fish_Pit_Bookworm", new[] { 0.567f, 0.567f, 0.214f, 0.214f, 0.563f } },
             { "Fish_Pit_BottleKilnWhale", new[] { 0.478f, 0.379f, 0.446f, 0.411f, 0.478f } },
-            { "Fish_Pit_Bowhead", new[] { 0.598f, 0.598f, 0.196f, 0.250f, 0.549f } },
+            { "Fish_Pit_Bowhead", new[] { 0.946f, 0.946f, 0.491f, 0.625f, 0.946f } },
             { "Fish_Pit_BoxJelly", new[] { 0.509f, 0.509f, 0.205f, 0.411f, 0.411f } },
             { "Fish_Pit_BrainFreezeSquid", new[] { 0.777f, 0.777f, 0.308f, 0.259f, 0.772f } },
             { "Fish_Pit_BrassCrab", new[] { 0.786f, 0.670f, 0.621f, 0.384f, 0.786f } },
