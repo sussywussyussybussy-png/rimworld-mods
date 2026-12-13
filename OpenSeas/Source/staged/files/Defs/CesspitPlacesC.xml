@@ -591,4 +591,28 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FairyRings</defName>
+    <label>fairy ring</label>
+    <description>A fairy ring in the headland turf: a circle of darker, lusher grass where the fungus spreading out underneath feeds it, a band of pale starved grass just inside, and the tan toadstools of the fairy ring champignon standing round the edge like people at a dance. It has been getting wider by a hand a year since long before the station was built. It is bad luck to step inside. Taken apart: a handful of toadstools, good fried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FairyRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlownCharts</defName>
+    <label>blown weather charts</label>
+    <description>Weather charts blown out of the station office and across the headland: a sheet or two of printed chart with the coast on it, the isobars drawn round a low in pencil, a cold front with its blue teeth coming in from the west, crumpled and soaked and held down by a stone somebody put on them. The forecast on them was right. Nobody read it out. Taken apart: pulp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlownCharts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

@@ -598,6 +598,33 @@ namespace OpenSeas
             Walls(p, look, boards); Gap(p, new IntVec3(cx + 20, 0, look.maxZ), true, 3);
             Put(p, F("LookoutGlass"), cx + 20, look.minZ + 1); Put(p, F("LedgerDesk"), look.minX + 2, look.CenterCell.z);
             R3_WeatherCountry(p, cx, cz, cliff, down);                                         // the headland round it (PitPlaces4.cs)
+            // (round 441) the headland was still a sixth bare: fairy rings in the turf, the dark lush ring with its tan
+            // toadstools; and on the rough ground the station's charts blown out of the office, held down by a stone, more
+            // of them the nearer the house. Clear of the yard, the buildings, the paths and anything standing
+            ThingDef ringsDef = F("FairyRings"), chartsDef = F("BlownCharts");
+            CellRect yardK = yard.ExpandedBy(3), houseK = house.ExpandedBy(3), shedK = shed.ExpandedBy(3), lookK = look.ExpandedBy(3);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || yardK.Contains(c) || houseK.Contains(c) || shedK.Contains(c) || lookK.Contains(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    float fromHouse = (p.V(c) - p.V(house.CenterCell)).magnitude;
+                    ThingDef what = null;
+                    if (under == p.lo) { if (Chance(fromHouse < 60f ? 0.42f : 0.26f)) what = chartsDef; }
+                    else if (under == turf) { if (Chance(0.3f)) what = ringsDef; else if (fromHouse < 45f && Chance(0.12f)) what = chartsDef; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == gravel) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
