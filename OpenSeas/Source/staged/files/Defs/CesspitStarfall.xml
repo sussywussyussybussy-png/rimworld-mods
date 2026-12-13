@@ -54,4 +54,21 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HaulingSledgeLit</defName>
+    <label>hauling sledge, a lantern on it</label>
+    <description>The star-haulers' sledge at night, with a lantern hung from the pole at its front, and in its light the split faces of the star-iron on the load shining gold. The rope still lies in the dust where they let it go. Taken apart: the star-iron, and the sledge.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HaulingSledgeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

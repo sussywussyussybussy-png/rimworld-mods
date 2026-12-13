@@ -41,4 +41,21 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlasterJacketsLit</defName>
+    <label>plaster jackets, a candle on them</label>
+    <description>The bones in their jackets at night, with a candle stuck on top of the middle one and its wax run down the plaster, lighting the careful tag and the cracked place where the bone shows through. Whoever dug them sat up late beside them. Taken apart: what is inside, the sacking, and the stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlasterJacketsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -42,4 +42,22 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SieveCradleLit</defName>
+    <label>sieve cradle, a lantern on it</label>
+    <description>The amber washers' rocking cradle at night, with a hand lantern stood on the corner of its frame, the lumps still caught on the wire mesh lit through and glowing like coals. Somebody meant to rock out one more shovelful before they slept. Taken apart: its wood, the wire, and what was on the mesh.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SieveCradleLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

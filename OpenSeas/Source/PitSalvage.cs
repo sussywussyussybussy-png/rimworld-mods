@@ -334,6 +334,7 @@ namespace OpenSeas
             { "AmberBasket",    new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 174: the amber trench
             { "AmberBasketLit", new[] { Y("Jade", 6, 12), Y("WoodLog", 0, 1) } },               // round 207: its night twin
             { "SieveCradle",    new[] { Y("WoodLog", 4, 7), Y("Steel", 1, 2), Y("Jade", 1, 3) } },
+            { "SieveCradleLit",  new[] { Y("WoodLog", 4, 7), Y("Steel", 1, 2), Y("Jade", 1, 3) } },   // round 241: its night twin
             { "TallyStone",     new[] { Y("BlocksSlate", 10, 18) } },                       // round 175: the aurora shelf
             { "LightJars",      new[] { Y("OS_PitGlass", 2, 4) } },
             { "SealHole",       new[] { Y("OS_IceBlock", 2, 4) } },                              // round 223: the aurora shelf's floes
@@ -395,9 +396,11 @@ namespace OpenSeas
             { "LensGrinderLit", new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 205: its night twin
             { "PackedLenses",   new[] { Y("OS_PitGlass", 10, 16), Y("WoodLog", 2, 3) } },
             { "PlasterJackets", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 190: the fossil bed
+            { "PlasterJacketsLit", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 241: its night twin
             { "ChiselRack",     new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },
             { "ChiselRackLit", new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },   // round 204: its night twin
             { "HaulingSledge",  new[] { Y("Steel", 18, 30), Y("WoodLog", 5, 8) } },           // round 191: the fallen stars
+            { "HaulingSledgeLit", new[] { Y("Steel", 18, 30), Y("WoodLog", 5, 8) } },   // round 241: its night twin
             { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },
             { "WishCairnLit", new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },   // round 200: its night twin
             { "Tektites",       new[] { Y("OS_PitGlass", 1, 2) } },                              // round 232: the starfall
