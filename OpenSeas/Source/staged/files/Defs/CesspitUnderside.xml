@@ -119,4 +119,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 295: the GooseBarnacles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GooseBarnaclesLit</defName>
+    <label>goose barnacles, a gatherer's lantern by them</label>
+    <description>A clump of goose barnacles on the hull at night with a gatherer's lantern set down beside it, left there by whoever came out to cut them while the feeding plumes are out and the stalks are fat; in the light the white shells turn and click on their dark necks. Taken apart: the stalks, which are good eating, and the iron they had a grip on.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GooseBarnaclesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>12</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

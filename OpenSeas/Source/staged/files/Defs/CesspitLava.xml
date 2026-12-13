@@ -96,4 +96,23 @@
     <fillPercent>0.4</fillPercent>
     <pathCost>40</pathCost>
   </ThingDef>
+  <!-- Round 295: the LavaTree's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LavaTreeLit</defName>
+    <label>lava-tree mould, its heart smouldering</label>
+    <description>A hollow stump of black rock at night with the old heartwood still burning down in it, slow as a banked fire, the way it has burned since the flow came through the wood; the light comes up out of the hole and lies red on the rim, and the glass round about shows the ropes and folds of the melt that the day hides. Taken apart: the black rock of the shell, in blocks, and now and then a stick of the old heartwood not yet burned.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LavaTreeLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>40</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

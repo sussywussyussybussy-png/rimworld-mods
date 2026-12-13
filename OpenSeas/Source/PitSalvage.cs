@@ -372,6 +372,7 @@ namespace OpenSeas
             { "SmokeRack",      new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                // round 268: the lava cooks' smoking racks
             { "SmokeRackLit", new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                   // round 271: its night twin
             { "LavaTree",       new[] { Y("BlocksSlate", 2, 4), Y("WoodLog", 0, 2) } },              // round 294: the lava gardens' tree moulds
+            { "LavaTreeLit", new[] { Y("BlocksSlate", 2, 4), Y("WoodLog", 0, 2) } },                  // round 295: its night twin
             { "PitchBarrels",   new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 178: the tar pits
             { "PitchBarrelsLit", new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 207: its night twin
             { "PitchKettle",    new[] { Y("Steel", 15, 25), Y("WoodLog", 4, 8), Y("Chemfuel", 5, 10) } },   // round 220: the skimmers' camp
@@ -409,6 +410,7 @@ namespace OpenSeas
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
             { "CrockFloat",     new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                    // round 276: the brine lake's picklers' floats
             { "PeggedHide",     new[] { Y("Leather_Plain", 4, 8), Y("OS_SeaSalt", 0, 2) } },          // round 290: the tanners' hides
+            { "PeggedHideLit", new[] { Y("Leather_Plain", 4, 8), Y("OS_SeaSalt", 0, 2) } },            // round 295: its night twin
             { "CrockFloatLit", new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                      // round 279: its night twin
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
@@ -591,6 +593,7 @@ namespace OpenSeas
             { "SurfaceDrift",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("OS_PitGlass", 0, 1) } },             // round 227: the upside-down sea
             { "WeedRaft",       new[] { Y("OS_PitHarvest_BellKelp", 1, 2), Y("Hay", 3, 6) } },  // round 258: the windrows of weed
             { "GooseBarnacles", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                  // round 282: off the ships' bottoms
+            { "GooseBarnaclesLit", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                // round 295: its night twin
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },
