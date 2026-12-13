@@ -188,6 +188,28 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 420) the playground was the barest of it: conkers on their strings, dropped where the game stopped, and
+            // paper darts folded out of exercise-book pages, flown once from the classroom windows and gone soft. Only on the
+            // yard's own tarmac (not the painted lines, the hopscotch or the court), never by the hole, nor beside anything
+            // standing
+            ThingDef conkD = F("Conkers"), dartD = F("PaperDart");
+            for (int sx = 7; conkD != null && dartD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (!yard.Contains(c) || c.InHorDistOf(p.mid, 14f) || c.GetTerrain(p.map) != p.hi || !Chance(0.4f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    ThingDef what = Chance(0.45f) ? conkD : dartD;
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // a classroom: the blackboard on the north wall, the teacher's desk before it, little desks in pairs in rows

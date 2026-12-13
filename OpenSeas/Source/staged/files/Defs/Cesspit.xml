@@ -37207,4 +37207,32 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- (round 420) on the drowned school's playground: PitPlaces3.cs, the end of SchoolLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Conkers</defName>
+    <label>conkers</label>
+    <description>Two or three conkers on the playground, glossy brown horse chestnuts with a hole bored through each and a knotted bootlace through the hole, one of them split where the other hit it. The game stopped when the bell went. A sixer, the scratched one, by the look of it, with its owner's initials cut in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Conkers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaperDart</defName>
+    <label>paper dart</label>
+    <description>A paper dart folded out of a page of an exercise book, sums in pencil on its wings and a red tick on one of them, flown once out of a classroom window and come down on the playground, gone soft and grey in the water. Its nose is still sharp. Somebody wrote their name on it so they'd get it back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaperDart</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
