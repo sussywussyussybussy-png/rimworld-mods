@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, IX (PitStratumLifeIX.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BottleOctopus</defName>
+    <label>bottle octopus</label>
+    <description>A little octopus, sandy brown with pale suckers, that lives in a green glass bottle the way the coconut octopus lives in half a shell: it carries it along the sorting counters with two arms and walks on the rest, and when anything comes near it pulls itself all the way in. There is a letter rolled up in the bottle behind it. It does not seem to mind it being read, if it is put back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BottleOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StarryFlounder</defName>
+    <label>starry flounder</label>
+    <description>A starry flounder, flat on the floor under the planetarium's dome: dark olive-black all over, scattered with white spots, both eyes on the one side of its head and its fins barred orange and black like a warning. Look from its back to the dome and back again: the spots are the dome's stars, in their places, the same sky that never was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarryFlounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LeafSlug</defName>
+    <label>leaf slug</label>
+    <description>A leaf sea slug, green as a lettuce and the shape of a leaf, with a little head like a snail's and the veins of a leaf running out across its wings. What it eats of the weed it does not digest all the way: it keeps the green of it alive in its own skin and lies in the light and lives on that, like a plant. The beds of the drowned greenhouse grow better round it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeafSlug</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PumpCucumber</defName>
+    <label>pump cucumber</label>
+    <description>A great sea cucumber as long as an arm, brick red and knobbed, that lies in the engine bays of the drowned fire station like a hose somebody dropped. It breathes by drawing water in at its back end and letting it out again, and it can let it out all at once, in a jet. It puts out fires with it. Nobody taught it to. In between, it washes the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PumpCucumber</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver read the letter in the bottle octopus's bottle (PitStratumLifeIX.Letter) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_BottleLetter</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the letter in the bottle</label>
+        <description>A little octopus in a bottle let me take out the letter it lives with. It was to somebody I never knew, from somebody I never knew, and it was kind. I put it back.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

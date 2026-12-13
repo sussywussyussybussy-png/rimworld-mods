@@ -475,6 +475,10 @@ namespace OpenSeas
             { "Fish_Pit_Milkfish", Shy | Alarm },            // a flash of silver and the whole dairy knows
             { "Fish_Pit_OperatorOctopus", Shy | Ink },       // a puff of ink over the board and it is under the stool
             { "Fish_Pit_DivingBeetle", Shy },                // down into the inspection pit on its bubble
+            { "Fish_Pit_BottleOctopus", Shy | Ink },         // the stratum's new life, IX: a puff of ink and it is all the way down its bottle
+            { "Fish_Pit_StarryFlounder", Shy },              // it flips sand over itself and the stars go out
+            { "Fish_Pit_LeafSlug", Shy },                    // it folds its wings over its back and is a leaf
+            { "Fish_Pit_PumpCucumber", Shy },                // it squirts itself backwards out of reach
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
