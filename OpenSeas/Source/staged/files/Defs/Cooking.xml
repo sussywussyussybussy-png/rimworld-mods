@@ -8658,4 +8658,36 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs): left by a couple after a wedding at the bar under fireworks -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_WeddingPhotograph</defName>
+    <label>wedding photograph</label>
+    <description>A photograph of a wedding at the sushi bar, in a small frame of black lacquer on a stand: the couple at the counter with their families round them, everybody looking up, and over the bar the fireworks caught white and gold in the moment the shutter opened. Somebody has written the names and the day on the back. The couple left it for the bar; put it where they will see it when they come back.</description>
+    <thingClass>OpenSeas.Building_WeddingPhotograph</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/WeddingPhotograph</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>8</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>10</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>60</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

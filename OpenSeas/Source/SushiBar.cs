@@ -12880,6 +12880,12 @@ namespace OpenSeas
                         if (fw != null && newCouple) { fw.coupleFireworks = true; tally += " The couple will not forget them."; }
                     }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] fireworks for a wedding: " + e, 81223611); }
+                    try      // THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs)
+                    {
+                        BarWorld pw = BarWorld.Get;
+                        WeddingPhoto.Leave(this, newCouple && pw != null ? pw.coupleA : null, newCouple && pw != null ? pw.coupleB : null);
+                    }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding photograph: " + e, 81241096); }
                 }
                 Find.LetterStack.ReceiveLetter("The wedding was a success", "At " + Label + ", " + tally + " The families have paid " + fee + " silver over the price of the plates, and half the county was there to see it.", LetterDefOf.PositiveEvent, new LookTargets(this));
             }
@@ -15444,6 +15450,8 @@ namespace OpenSeas
                 bool lit = cfw != null && cfw.coupleFireworks;         // FIREWORKS FOR A WEDDING
                 tip = Mathf.Max(tip, 0.1f) * (lit ? 2.5f : 2f);
                 why += lit ? ", on their wedding anniversary (they still talk about the fireworks)" : ", on their wedding anniversary";
+                try { tip = WeddingPhoto.Tip(this, diner, tip, ref why); }      // THE WEDDING PHOTOGRAPH (BarWeddingPhoto.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the wedding photograph, the tip: " + e, 81241097); }
             }
             try
             {
