@@ -196,7 +196,40 @@ namespace OpenSeas
                 foreach (IntVec3 c in bg.ExpandedBy(1).EdgeCells) if (!(c.z == bg.maxZ + 1 && Mathf.Abs(c.x - bg.CenterCell.x) <= 1)) Put(p, F("BoxHedge"), c.x, c.z);
                 foreach (IntVec3 c in bg.ExpandedBy(3).EdgeCells) if (!p.Solid(c)) p.Floor(c, gravel);
                 for (int x = bg.minX + 2; x <= bg.maxX - 2; x += 6) Most(p, F("Bench"), x, bg.maxZ + 4, 0.85f);
+                // (round 348) the last game on the green, never finished: down each rink a head of woods round the jack,
+                // a mat at the end with a wood still on it, the measure run out
+                ThingDef bowlsD = F("LawnBowls");
+                if (bowlsD != null)
+                    for (int x = bg.minX + 3; x <= bg.maxX - 3; x += 6)
+                    {
+                        if (Chance(0.8f)) Put(p, bowlsD, x + Rand.RangeInclusive(-1, 1), bg.CenterCell.z + Rand.RangeInclusive(2, 12));
+                        if (Chance(0.55f)) Put(p, bowlsD, x + Rand.RangeInclusive(-1, 1), bg.minZ + Rand.RangeInclusive(3, 8));
+                    }
             }
+            // (round 348 of the perfect cesspit: the open lawns between the avenues were bare) picnics left out on the
+            // grass, well away from the paths and the beds, now and then two together
+            ThingDef rugD = F("PicnicRug");
+            if (rugD != null)
+                for (int z = park.minZ + 8; z <= park.maxZ - 8; z += 10)
+                    for (int x = park.minX + 8; x <= park.maxX - 8; x += 10)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                        if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main || bg.ExpandedBy(4).Contains(c)) continue;
+                        bool near = false;
+                        for (int dx = -4; dx <= 4 && !near; dx++)
+                            for (int dz = -4; dz <= 4 && !near; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == p.hi) near = true;
+                            }
+                        if (near || !Chance(0.4f)) continue;
+                        Put(p, rugD, c.x, c.z);
+                        if (Chance(0.25f))
+                        {
+                            IntVec3 d = new IntVec3(c.x + (Rand.Bool ? 3 : -3), 0, c.z + Rand.RangeInclusive(-1, 1));
+                            if (d.InBounds(p.map) && !p.Solid(d) && d.GetTerrain(p.map) == p.main) Put(p, rugD, d.x, d.z);
+                        }
+                    }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

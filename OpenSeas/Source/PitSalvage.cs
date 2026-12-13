@@ -685,6 +685,8 @@ namespace OpenSeas
             { "GorseBush",     new[] { Y("WoodLog", 1, 2) } },
             { "Hedgerow",      new[] { Y("WoodLog", 1, 3) } },
             { "BoxHedge",      new[] { Y("WoodLog", 1, 3) } },
+            { "LawnBowls",     new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },
+            { "PicnicRug",     new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },
             // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders
             { "SunkDinghyLit", new[] { Y("WoodLog", 6, 12), Y("Steel", 1, 2), Y("Chemfuel", 0, 2) } },
             { "HullRibs",      new[] { Y("WoodLog", 10, 20), Y("Steel", 1, 4) } },

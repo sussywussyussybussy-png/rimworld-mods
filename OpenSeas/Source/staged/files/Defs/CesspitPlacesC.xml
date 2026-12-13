@@ -504,4 +504,28 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnBowls</defName>
+    <label>lawn bowls</label>
+    <description>The woods of a game of bowls nobody finished, lying on the green where they stopped round the little white jack: one chalked to show it touched, one still on the rubber mat at the end of the rink, the brass measure lying with its tape run out between two that were too close to call. Whoever was to bowl next put the wood down to go and look, and did not come back for it. Taken apart: lignum, hard and heavy, and a little brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnBowls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PicnicRug</defName>
+    <label>picnic rug</label>
+    <description>A picnic left out on the grass: a tartan rug spread flat with its fringe in the lawn, the wicker hamper, cups with a ring of cold tea in the bottom, a plate with the corner of a sandwich, a bottle on its side, and once a straw hat with a ribbon, put down to keep the sun off the butter. The band played on the other side of the trees and nobody packed up. Taken apart: the wool, the wicker, and the crockery, of no use to anybody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PicnicRug</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
