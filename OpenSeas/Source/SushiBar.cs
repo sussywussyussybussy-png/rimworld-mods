@@ -1084,6 +1084,13 @@
 // is made with it the name is written on the fame scroll with the bar and the host. A set carved before this
 // round counts as normal.
 //
+// A CHIPPED CUP (backlog 40, cloud bar round, 13 Dec; ChipCup, in Finished with the ceremony; cupsChipped saved). A
+// ceremony made in the jade set by a host whose Artistic is under ChipArt, or whose mood is under FoulMood, may chip a
+// cup: ChipChance for each point of Artistic short of ChipArt (a third of it a point), and ChipFoul more in a foul mood.
+// The set drops a quality (not below awful), with a message. A legendary set chipped loses its name with its
+// quality (the fame scroll keeps it), and the host takes it hard (OS_Bar_ChippedNamedSet, -8, five days). Counted
+// in the inspect pane.
+//
 // SPRING AND AUTUMN (FestivalDate, FestivalStyle, FestivalName, FestivalColour; BarMap.DrawFestivalLights;
 // FestivalGlow.png). Two more festival nights, so every season has one: the spring thaw on the 8th day of the
 // year, whose dish is raw fish, and the harvest on the 38th, whose dish is fried. They run exactly as midsummer
@@ -6215,6 +6222,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
+            Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
             Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
             Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
@@ -11265,6 +11273,35 @@ namespace OpenSeas
             return set.TryGetQuality(out q) ? (int)q : (int)QualityCategory.Normal;
         }
 
+        // A CHIPPED CUP (backlog 40): an unsteady or foul-tempered host may chip the jade set, and it drops a quality
+        public const int ChipArt = 9;
+        public const float ChipChance = 0.12f, ChipFoul = 0.2f, FoulMood = 0.3f;
+        public const string ChippedNamedThought = "OS_Bar_ChippedNamedSet";
+        public int cupsChipped;
+        void ChipCup()
+        {
+            if (host == null || host.skills == null || host.Dead) return;
+            Thing set = InReach(TeaSetName);
+            CompQuality cq = set == null ? null : set.TryGetComp<CompQuality>();
+            if (cq == null || cq.Quality <= QualityCategory.Awful) return;
+            int art = host.skills.GetSkill(SkillDefOf.Artistic).Level;
+            bool foul = host.needs != null && host.needs.mood != null && host.needs.mood.CurLevel < FoulMood;
+            float chance = (art < ChipArt ? ChipChance * (ChipArt - art) / 3f : 0f) + (foul ? ChipFoul : 0f);
+            if (chance <= 0f || !Rand.Chance(chance)) return;
+            QualityCategory was = cq.Quality;
+            string title = was >= QualityCategory.Legendary ? SetTitle(set) : null;
+            cq.SetQuality(was - 1, ArtGenerationContext.Colony);
+            cupsChipped++;
+            string how = foul ? "in a temper" : "with a hand not yet steady enough for it";
+            if (title != null)
+            {
+                ThoughtDef hard = DefDatabase<ThoughtDef>.GetNamedSilentFail(ChippedNamedThought);
+                if (hard != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(hard);
+                Messages.Message(host.LabelShort + " set a cup of " + title + " down " + how + ", and chipped it. The set is " + cq.Quality.GetLabel() + " now and has no name of its own any more, though the fame scroll keeps it. " + host.LabelShort + " takes it hard.", new LookTargets(set), MessageTypeDefOf.NegativeEvent, false);
+            }
+            else Messages.Message(host.LabelShort + " set a cup of the jade tea set down " + how + ", and chipped it: the set is " + cq.Quality.GetLabel() + " now.", new LookTargets(set), MessageTypeDefOf.NegativeEvent, false);
+        }
+
         static readonly string[] setFirst = { "Green", "Still", "Morning", "Quiet", "Thin", "Winter", "Last", "River", "Moon", "Patient" };
         static readonly string[] setSecond = { "Hour", "Water", "Leaf", "Rain", "Mist", "Guest", "Shore", "Lantern", "Snow", "Tide" };
         // A legendary set's own name: the same every time for the same set.
@@ -14466,6 +14503,8 @@ namespace OpenSeas
                 stars += (jadeSet ? 1.5f : 1f) + (whisked ? 0.5f : 0f);
                 why += ", after " + (host != null ? host.LabelShort : "the host") + (whisked ? " had whisked matcha for them" : " had made tea for them") + (setTitle != null ? " in " + setTitle : jadeSet ? (setQuality >= (int)QualityCategory.Excellent ? " in a jade set of rare workmanship" : " in the jade set") : "");
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
+                try { if (jadeSet) ChipCup(); }       // A CHIPPED CUP
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a chipped cup: " + e, 81241114); }
                 if (Rand.Chance(1f / 3f))
                 {
                     try
@@ -16349,6 +16388,7 @@ if (BarProgress.FishOfDay != null)
             if (Collected) sb.AppendLine("The host has had their tea and is collected: the first long wait tonight costs no stars.");
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
+            if (Spawned && teaCeremony && InReach(TeaSetName) != null && cupsChipped > 0) sb.AppendLine("Cups chipped in the jade set here: " + cupsChipped + " (a host under Artistic " + ChipArt + ", or in a foul mood, may chip one).");      // A CHIPPED CUP
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");

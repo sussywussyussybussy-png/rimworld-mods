@@ -3926,6 +3926,20 @@
     </comps>
   </ThingDef>
 
+  <!-- A CHIPPED CUP (backlog 40, SushiBar.ChipCup): the host chipped a cup of a legendary, named jade set -->
+  <ThoughtDef>
+    <defName>OS_Bar_ChippedNamedSet</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>chipped a named tea set</label>
+        <description>A cup of the legendary set, the one with a name, the one on the fame scroll, and I put it down too hard. There is a chip in the rim now that will be there for good. I keep running my thumb over it.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <RecipeDef>
     <defName>OS_CarveTeaSet</defName>
     <label>carve a jade tea set</label>
