@@ -123,7 +123,9 @@ plough.
   its salvage, and chalk tube (`OS_PitBorerTube`, impassable, `Building_BorerTube`) lines both sides of the lane and
   crumbles after 2500 ticks. It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30%. Slain: its
   shell-blades (`OS_PitBorerBlades`, a trophy), 40-80 steel, 3-6 components and 60-160 silver spilled where it died.
-  Art `tools/cesspit-art/art_wreckborer.py`. Dishes still to come.
+  Art `tools/cesspit-art/art_wreckborer.py`. Dishes (13 Dec): borer sashimi gives `OS_PitBorerGrind` (mining
+  ×1.3 for a day); keel-smoked borer (two logs besides the meat; counter or stove) gives `OS_PitShipwrightHands`
+  (construction ×1.25 for a day); the shell-blades in a bar's reach make every tip ×1.15 (`PitLeviathanDishes.cs`).
 
 ## At the sushi bars
 

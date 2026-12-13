@@ -1018,4 +1018,149 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- the Wreck-Borer's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the smoked borer on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_WreckBorer</defName>
+    <label>borer sashimi</label>
+    <description>The Wreck-Borer's long white flesh cut lengthwise into ribbons as wide as a thumb and as long as the plank they lie on, folded back and forth on a plank of old ship's oak with the wormholes still in it, a little shaved radish beside them. It is clean and sweet and very slightly of the sea and of wood at once, and it is firm the way nothing soft should be. Whoever eats it has the borer's grind in them for a day: rock gives before them as oak gave before it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureWreckBorer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>370</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_KeelSmoked</defName>
+    <label>keel-smoked borer</label>
+    <description>Thick rounds of the Wreck-Borer smoked for a night over the wood of the very keel it was boring, salt-cured oak that burns slow and blue, until the white flesh is gold at the edges and smells of tar and the sea. It comes on a split board with a twist of rope round it and a wedge of lemon. Whoever eats it has a shipwright's hands for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureKeelSmoked</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitBorerGrind</defName>
+    <label>the borer's grind</label>
+    <description>A plate of borer sashimi, and for a day the eater has the Wreck-Borer's grind in them: rock gives before them as oak gave before it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.9, 0.84)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MiningSpeed>1.3</MiningSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitShipwrightHands</defName>
+    <label>a shipwright's hands</label>
+    <description>A plate of keel-smoked borer, smoked over the keel it was boring, and for a day the eater has a shipwright's hands: they build faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.7, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <ConstructionSpeed>1.25</ConstructionSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_WreckBorer</defName>
+    <label>make borer sashimi</label>
+    <description>Cut the Wreck-Borer's long white flesh lengthwise into ribbons and fold them on a plank of old oak. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making borer sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_WreckBorer</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_WreckBorer</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_WreckBorer>1</OS_Dish_Signature_WreckBorer>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_KeelSmoked</defName>
+    <label>make keel-smoked borer</label>
+    <description>Smoke rounds of the Wreck-Borer for a night over old ship's wood. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making keel-smoked borer.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_WreckBorer</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_WreckBorer</li><li>WoodLog</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_KeelSmoked>1</OS_Dish_Signature_KeelSmoked>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

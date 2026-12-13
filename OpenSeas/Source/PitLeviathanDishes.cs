@@ -34,8 +34,15 @@
 //  - ITS AMBER AT A BAR (LivingAmber, in the review chain): the lump of living amber (OS_PitLivingAmber) in a bar's
 //    reach: AmberStars better, AmberLamplit after dark (18h to 6h), when the lamps shine through it and every diner
 //    swears the small thing in it moved, and the review says so.
-// ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs). Not tested in
-// game. C# 5.
+//  - THE WRECK-BORER: borer sashimi (OS_Dish_Signature_WreckBorer, raw: its long white flesh cut in ribbons and laid
+//    out on a plank of old ship's oak) and keel-smoked borer (OS_Dish_Signature_KeelSmoked, cooked, also on a stove:
+//    smoked over the wood of the keel it was boring, which wants two logs of wood besides the meat). Whoever eats the
+//    sashimi has the borer's grind for a day (OS_PitBorerGrind: they dig through rock faster); whoever eats the smoked
+//    borer has a shipwright's hands for a day (OS_PitShipwrightHands: they build faster).
+//  - ITS SHELL-BLADES AT A BAR (Blades, in the tip): the Wreck-Borer's shell-blades (OS_PitBorerBlades) in a bar's reach:
+//    every diner asks about them, and the story of the wrecks is worth BladesTip more in the tip.
+// ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
+// (103 in SushiBar.cs). Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -54,6 +61,8 @@ namespace OpenSeas
         public const float EscargotBlood = 0.25f, IronMend = 0.006f, OperculumStars = 0.2f, OperculumRound = 0.4f;
         public const string AmberSashimiDef = "OS_Dish_Signature_AmberSleeper", FirstSeaSoupDef = "OS_Dish_Signature_FirstSeaSoup", OlderCalmDef = "OS_PitOlderCalm", HaleDef = "OS_PitFirstSeaHale", LivingAmberDef = "OS_PitLivingAmber";
         public const float AmberStars = 0.2f, AmberLamplit = 0.4f;
+        public const string BorerSashimiDef = "OS_Dish_Signature_WreckBorer", KeelSmokedDef = "OS_Dish_Signature_KeelSmoked", GrindDef = "OS_PitBorerGrind", HandsDef = "OS_PitShipwrightHands", BladesDef = "OS_PitBorerBlades";
+        public const float BladesTip = 1.15f;
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
@@ -64,6 +73,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_VentSmokedFoot", "Ironfoot" },
             { "OS_Dish_Signature_AmberSleeper", "AmberSleeper" },
             { "OS_Dish_Signature_FirstSeaSoup", "AmberSleeper" },
+            { "OS_Dish_Signature_WreckBorer", "WreckBorer" },
+            { "OS_Dish_Signature_KeelSmoked", "WreckBorer" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -108,6 +119,7 @@ namespace OpenSeas
             if (eaten.def.defName == StewDef) { Warmed(p); return; }
             if (eaten.def.defName == EscargotDef || eaten.def.defName == SmokedFootDef) { IronfootAte(p, eaten.def.defName == EscargotDef); return; }
             if (eaten.def.defName == AmberSashimiDef || eaten.def.defName == FirstSeaSoupDef) { SleeperAte(p, eaten.def.defName == AmberSashimiDef); return; }
+            if (eaten.def.defName == BorerSashimiDef || eaten.def.defName == KeelSmokedDef) { BorerAte(p, eaten.def.defName == BorerSashimiDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -157,6 +169,31 @@ namespace OpenSeas
         }
 
         // the Amber Sleeper's dishes: the sashimi's calm, the soup's health
+        // the Wreck-Borer's dishes: the sashimi's grind, the smoked borer's hands
+        static void BorerAte(Pawn p, bool sashimi)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(sashimi ? GrindDef : HandsDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned) return;
+                if (sashimi) Messages.Message(p.LabelShort + " has eaten borer sashimi, and for a day they have the borer's grind in them: rock gives before them as oak gave before it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten keel-smoked borer, smoked over the keel it was boring, and for a day they have a shipwright's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's dishes: " + e, 81241102); }
+        }
+
+        // the Wreck-Borer's shell-blades by the counter: every diner asks, and the story is worth a better tip
+        public static float Blades(Building_SushiBar bar, float tip, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(BladesDef) == null) return tip;
+            why += ", asking about the shell-blades by the counter and the wrecks they came out of";
+            return Mathf.Max(tip, 0.1f) * BladesTip;
+        }
+
         static void SleeperAte(Pawn p, bool sashimi)
         {
             try

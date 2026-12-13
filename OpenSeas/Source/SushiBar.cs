@@ -15472,6 +15472,8 @@ namespace OpenSeas
             tip *= 1f + 0.1f * SocialPassion(host);
             try { tip *= TableTip(diner); }      // TABLE SERVICE (BarTables.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waiter, in the tip: " + e, 81231013); }
+            try { tip = PitLeviathanDishes.Blades(this, tip, ref why); }      // THE WRECK-BORER'S SHELL-BLADES (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the shell-blades by the counter: " + e, 81241103); }
             dining = diner.jobs == null ? null : diner.jobs.curDriver as JobDriver_DineAtBar;
             if (dining != null && dining.envyMet) { tip = Mathf.Max(tip, 0.1f) * 1.25f; why += ", the same as their neighbour's"; }
             else if (dining != null && dining.envyMissed && !feast)      // THE ENVIED PLATE RUNS OUT
@@ -16202,6 +16204,8 @@ namespace OpenSeas
             try { if (InReach(PitLeviathanDishes.OperculumDef) != null) sb.AppendLine(Ironfoot.OnItsDay ? "The Ironfoot's door stands by the counter, and today is the day of its round: every diner hears the story (+" + PitLeviathanDishes.OperculumRound.ToString("0.0#") + " stars)." : "The Ironfoot's door stands by the counter: every diner looks (+" + PitLeviathanDishes.OperculumStars.ToString("0.0#") + " stars; more on the day of its round)."); }
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.LivingAmberDef) != null) sb.AppendLine(PitLeviathanDishes.Lamplit(Map) ? "The living amber stands by the counter with the lamps shining through it: every diner swears the small thing in it moved (+" + PitLeviathanDishes.AmberLamplit.ToString("0.0#") + " stars)." : "The living amber stands by the counter: every diner looks into it (+" + PitLeviathanDishes.AmberStars.ToString("0.0#") + " stars; more after dark, with the lamps behind it)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.BladesDef) != null) sb.AppendLine("The Wreck-Borer's shell-blades stand by the counter: every diner asks about them, and tips more for the story (x" + PitLeviathanDishes.BladesTip.ToString("0.00") + ")."); }
             catch (Exception) { }
             try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
             catch (Exception) { }
