@@ -15216,6 +15216,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate on pit glass at the pit bar: " + e, 81241051); }
             try { if (!feast) stars = PitBar.NapkinRing(this, diner, stars, ref why); }      // A RING FOR THE NAPKIN (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a sucker ring for a napkin at the pit bar: " + e, 81241055); }
+            try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's old menu: " + e, 81241008); }
             try { if (stars >= 5f && !feast && !rival) why += Rival.StyleBeaten(def); }       // THE RIVAL'S MENU (BarProgress.cs)

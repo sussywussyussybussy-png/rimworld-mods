@@ -60,6 +60,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref menuStep, "osPitBarMenuStep", 0);
             Scribe_Values.Look(ref glassPlates, "osPitBarGlassPlates", 0);
             Scribe_Values.Look(ref ringPlates, "osPitBarRingPlates", 0);
+            Scribe_Values.Look(ref wishDef, "osPitBarWishDef");
+            Scribe_Values.Look(ref wishBy, "osPitBarWishBy");
+            Scribe_Values.Look(ref wishDay, "osPitBarWishDay", -1);
+            Scribe_Values.Look(ref wishesGranted, "osPitBarWishesGranted", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && menuServed == null) menuServed = new List<string>();
         }
 
@@ -419,6 +423,8 @@ namespace OpenSeas
             if (pb.menuServed == null) pb.menuServed = new List<string>();
             if (pb.menuServed.Contains(c.defName)) return;
             pb.menuServed.Add(c.defName);
+            try { WishGranted(pb, bar, c); }        // A WISH ON THE BOARD
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish granted at the pit bar: " + e, 81241061); }
             if (pb.menuStep >= MenuMarks.Length || pb.menuServed.Count < MenuMarks[pb.menuStep]) return;
             int mark = MenuMarks[pb.menuStep];
             pb.menuStep++;
@@ -482,6 +488,82 @@ namespace OpenSeas
             if (pb != null) pb.ringPlates++;
             why += ", the napkin brought through a kraken's sucker ring, teeth and all";
             return stars + RingStars;
+        }
+
+        // A WISH ON THE BOARD (cloud bar round, 13 Dec). Under the deep's menu there is room for one wish. A visitor who
+        // rates a plate at a pit bar four stars or more, while no wish is up, one time in WishOdds chalks one there: a
+        // creature of the cesspit that lives in a place the colony has been (CesspitDive.seen, by day or night; never a
+        // place's rare visitor) and that the deep's menu has not yet had. The wish stays up WishDays days. If a pit bar
+        // serves a dish of it before then, the wish is granted: the silver the wisher left against the day is paid out
+        // at that bar (WishSilver), its name rises by WishFame, and a message names them. Otherwise it is wiped off and
+        // the next good plate may bring another. Not at banquets. The inspect pane shows the wish and the wishes granted.
+        public const int WishOdds = 4, WishDays = 20, WishSilver = 40;
+        public const float WishStars = 4f, WishFame = 2f;
+        public string wishDef, wishBy;
+        public int wishDay = -1, wishesGranted;
+        public static void Wish(Building_SushiBar bar, Pawn diner, float stars)
+        {
+            PitBar pb = Get;
+            if (pb == null || bar == null || diner == null || bar.def.defName != BarDef || stars < WishStars) return;
+            if (diner.Faction == Faction.OfPlayer || WishUp(pb) || Rand.Range(0, WishOdds) != 0) return;
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.seen == null) return;
+            var pool = new List<ThingDef>();
+            for (int i = 0; i < d.seen.Count; i++)
+            {
+                PitBiome b = PitBiomes.Named(d.seen[i]);
+                if (b == null) continue;
+                for (int k = 0; k < 2; k++)
+                {
+                    string[] r = k == 0 ? b.day : b.night;
+                    for (int j = 0; j < r.Length; j++)
+                    {
+                        if (PitBiomes.IsRare(r[j]) || (pb.menuServed != null && pb.menuServed.Contains(r[j]))) continue;
+                        ThingDef t = DefDatabase<ThingDef>.GetNamedSilentFail(r[j]);
+                        if (t != null && !pool.Contains(t)) pool.Add(t);
+                    }
+                }
+            }
+            if (pool.Count == 0) return;
+            ThingDef w = pool.RandomElement();
+            pb.wishDef = w.defName;
+            pb.wishBy = diner.LabelShort;
+            pb.wishDay = GenDate.DaysPassed;
+            PitBiome home = PitBiomes.HomeOf(w.defName);
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos + new Vector3(0f, 0f, 0.5f), diner.Map, "a wish on the board", new Color(0.95f, 0.9f, 0.7f), 3.5f);
+            Messages.Message(diner.LabelShort + " has chalked a wish on the board at the pit bar: a dish of the " + w.label + (home != null ? ", which lives " + PitBiomes.WhereWords(home, w.defName) : "") + ". They have left " + WishSilver + " silver against the day, if it is served within " + WishDays + " days.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+        }
+        static bool WishUp(PitBar pb)
+        {
+            if (pb.wishDef.NullOrEmpty()) return false;
+            if (GenDate.DaysPassed - pb.wishDay <= WishDays) return true;
+            pb.wishDef = null; pb.wishBy = null; pb.wishDay = -1;      // wiped off
+            return false;
+        }
+        static void WishGranted(PitBar pb, Building_SushiBar bar, ThingDef c)
+        {
+            if (!WishUp(pb) || pb.wishDef != c.defName || !bar.Spawned) return;
+            string by = pb.wishBy;
+            pb.wishDef = null; pb.wishBy = null; pb.wishDay = -1;
+            pb.wishesGranted++;
+            bar.reputation = Mathf.Min(100f, bar.reputation + WishFame);
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = WishSilver;
+            GenPlace.TryPlaceThing(silver, bar.Position, bar.Map, ThingPlaceMode.Near);
+            Messages.Message("A wish granted at the pit bar: a dish of the " + c.label + ", as " + (by.NullOrEmpty() ? "a diner" : by) + " wished on the board. The " + WishSilver + " silver they left against the day is paid out, and the bar's name rises by " + WishFame.ToString("0") + ".", new LookTargets(silver), MessageTypeDefOf.PositiveEvent, false);
+        }
+        public static string WishLine()
+        {
+            PitBar pb = Get;
+            if (pb == null) return null;
+            string line = null;
+            if (WishUp(pb))
+            {
+                ThingDef w = DefDatabase<ThingDef>.GetNamedSilentFail(pb.wishDef);
+                if (w != null) line = "A wish on the board: a dish of the " + w.label + (pb.wishBy.NullOrEmpty() ? "" : ", from " + pb.wishBy) + ", " + Mathf.Max(1, WishDays - (GenDate.DaysPassed - pb.wishDay)) + " days left (" + WishSilver + " silver).";
+            }
+            if (pb.wishesGranted > 0) line = (line == null ? "" : line + "\n") + "Wishes on the board granted: " + pb.wishesGranted + ".";
+            return line;
         }
 
         // POSTCARDS FROM BELOW (cloud bar round, 13 Dec). Every place in the cesspit the colony has found (CesspitDive.seen)

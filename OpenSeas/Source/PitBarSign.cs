@@ -46,6 +46,8 @@ namespace OpenSeas
                     add += "\n" + PitPilgrims.Line();                            // THE NAME DRAWS THEM
                     string menu = PitBar.MenuLine();                             // THE DEEP'S MENU
                     if (menu != null) add += "\n" + menu;
+                    string wish = PitBar.WishLine();                             // A WISH ON THE BOARD
+                    if (wish != null) add += "\n" + wish;
                     string cards = PitBar.PostcardLine();                        // POSTCARDS FROM BELOW
                     if (cards != null) add += "\n" + cards;
                     PitBar pb = PitBar.Get;                                      // DIVERS IN SIGHT
