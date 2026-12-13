@@ -75,4 +75,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 240: keepsakes dropped down the wells, out on the plain between them, four ways (PitPlaces14.cs, WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DroppedKeepsakes</defName>
+    <label>dropped keepsakes</label>
+    <description>Things that went down the wells besides the coins, slipped from a pocket or a hand by someone leaning over to look, and carried out across the plain between the wells' rings: a ring of iron keys with a wedding band caught on it, a child's shoe and a spinning top, a pair of spectacles beside a pocket watch stopped at the hour it fell, a tin cup and a comb. Nobody wished for these to come down. Taken apart: the silver, and the gold, and the iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DroppedKeepsakes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

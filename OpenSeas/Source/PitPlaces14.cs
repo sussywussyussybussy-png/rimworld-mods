@@ -116,6 +116,21 @@ namespace OpenSeas
                 if (Room(a, 5f)) Put(p, F("EmptyRope"), (int)a.x, (int)a.z);
             }
             p.Rim(4f);
+            // (round 240) what else went down the wells besides the coins: keepsakes dropped leaning over to look, lying
+            // out on the plain between the wells' rings, where the current carried them
+            ThingDef keepsakes = F("DroppedKeepsakes");
+            List<Vector3> lost = new List<Vector3>();
+            int nlost = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nlost * 8 && keepsakes != null && lost.Count < nlost; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                bool ok = true;
+                foreach (Vector3 w in wells) if ((w - p.V(c)).magnitude < 9f) { ok = false; break; }
+                foreach (Vector3 o in lost) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, keepsakes, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, keepsakes, c.x, c.z);
+                lost.Add(p.V(c));
+            }
         }
 
         // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,
