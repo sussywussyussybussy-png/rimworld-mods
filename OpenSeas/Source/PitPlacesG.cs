@@ -2442,6 +2442,33 @@ namespace OpenSeas
                 }
                 if (got > 0) mats.Add(at);
             }
+            // (round 332) beside the runnels from the springs, where the water spills over the yellow and leaves its lime as it
+            // cools: little stairs of travertine, on the sulphur a cell or two from the crust; clear of the springs' own basins
+            // and of what is already down
+            ThingDef trav = F("Travertine");
+            List<Vector3> stairs = new List<Vector3>();
+            int nstair = Mathf.RoundToInt(p.Reach * 0.28f);
+            for (int t = 0; t < nstair * 30 && trav != null && stairs.Count < nstair; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!p.In(c) || c.GetTerrain(p.map) != p.main) continue;
+                bool bank = false;
+                for (int dx = -2; dx <= 2 && !bank; dx++) for (int dz = -2; dz <= 2 && !bank; dz++)
+                {
+                    IntVec3 w = new IntVec3(c.x + dx, 0, c.z + dz);
+                    if (w.InBounds(p.map) && w.GetTerrain(p.map) == crust) bank = true;
+                }
+                if (!bank) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int b = 0; b < bathAt.Count && ok; b++) if ((bathAt[b] - v).magnitude < bathR[b] + 3f) ok = false;
+                foreach (Vector3 o in stairs) if ((o - v).magnitude < 9f) ok = false;
+                foreach (Vector3 o in pots) if ((o - v).magnitude < 5f) ok = false;
+                foreach (Vector3 o in mats) if ((o - v).magnitude < 5f) ok = false;
+                if (!ok || !G_Room(p, trav, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, trav, c.x, c.z);
+                stairs.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the pressing dark

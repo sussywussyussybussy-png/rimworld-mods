@@ -237,4 +237,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 332: travertine by the springs' runnels (PitPlacesG.cs SulphurLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Travertine</defName>
+    <label>travertine</label>
+    <description>A little stair of travertine beside one of the runnels from the springs, where the hot water spills over the yellow and leaves its lime behind as it cools: a mound of cream stone built up into scalloped dams one below another, each holding a step of warm milky water no deeper than a thumb, the faces banded rust where the iron in the water has dripped down them. Some stairs the springs have moved away from, and they stand dry and cracking. Taken apart: blocks of the stone, soft to cut and hard once it has dried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Travertine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>18</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

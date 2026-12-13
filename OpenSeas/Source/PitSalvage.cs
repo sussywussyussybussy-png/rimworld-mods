@@ -512,6 +512,7 @@ namespace OpenSeas
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
+            { "Travertine",     new[] { Y("BlocksLimestone", 2, 3) } },                          // round 332: the sulphur springs' travertine
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin
             { "TearSaltLit", new[] { Y("OS_SeaSalt", 2, 4) } },                                   // round 327: its night twin
             { "CottongrassLit", new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                     // round 323: its night twin
