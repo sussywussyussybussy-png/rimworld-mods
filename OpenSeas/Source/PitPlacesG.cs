@@ -1590,6 +1590,40 @@ namespace OpenSeas
                 Put(p, supper, c.x, c.z);
                 suppers.Add(v);
             }
+            // (round 324) where the rift once overflowed: lobes of pillow lava run out sideways onto the plain, a heap at
+            // the rift's shoulder and then a line of them going off across the silt the way the melt crawled; between the
+            // banks and the fields of ore, clear of the chimney fields, the hole and everything already down
+            ThingDef pillows = F("PillowLava");
+            List<Vector3> flows = new List<Vector3>();
+            int nflow = Mathf.RoundToInt(p.Reach * 0.12f);
+            for (int t = 0; t < nflow * 30 && pillows != null && flows.Count < nflow; t++)
+            {
+                float sgn = Chance(0.5f) ? 1f : -1f;
+                Vector3 start = o + dir * Rand.Range(-p.Reach * 1.3f, p.Reach * 1.3f) + side * sgn * Rand.Range(12f, 14f);
+                if (!p.In(start.ToIntVec3()) || start.ToIntVec3().DistanceToEdge(p.map) < 10) continue;
+                bool apart = true;
+                foreach (Vector3 q in flows) if ((q - start).magnitude < 16f) apart = false;
+                if (!apart) continue;
+                Vector3 run = (side * sgn + dir * Rand.Range(-0.4f, 0.4f)).normalized;
+                int wantPl = Rand.RangeInclusive(3, 6), gotPl = 0;
+                Vector3 at = start;
+                for (int u = 0; u < wantPl * 4 && gotPl < wantPl; u++)
+                {
+                    IntVec3 c = (at + new Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f))).ToIntVec3();
+                    at += run * Rand.Range(2.2f, 3.2f);
+                    run = (run + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 0.25f).normalized;
+                    if (!p.In(c) || p.Middle(c) || c.DistanceToEdge(p.map) < 8 || c.GetTerrain(p.map) == crust || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 q in lumps) if ((q - v).magnitude < 3f) ok = false;
+                    foreach (Vector3 q in nods) if ((q - v).magnitude < 3f) ok = false;
+                    foreach (IntVec3 q in spouts) if (q.InHorDistOf(c, 4f)) ok = false;
+                    if (!ok || !G_Room(p, pillows, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pillows, c.x, c.z);
+                    gotPl++;
+                }
+                if (gotPl > 0) flows.Add(start);
+            }
         }
 
         // ---------------------------------------------------------------- the lava gardens

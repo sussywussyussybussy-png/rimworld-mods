@@ -132,4 +132,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 324: pillow lava spilled out sideways from the rift onto the plain (PitPlacesG.cs VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PillowLava</defName>
+    <label>pillow lava</label>
+    <description>A heap of black pillows of rock lying out on the plain where the rift once overflowed: the melt came up under the water and could not run, so it budded instead, a skin setting glassy on each lobe the moment it showed and the next lobe squeezing out through the crack, one after another like paste from a tube, until it piled up in loaves and bolsters. The skins are scored lengthwise where they stretched, and one or two have broken open to show the grey stone inside with the cracks running in from the rind. Taken apart: blocks of the dark stone, sound under the rind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PillowLava</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>24</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
