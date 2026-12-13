@@ -779,6 +779,31 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 414) the open silt between the drifts was bare: the prints the bells left where they sat and were hauled
+            // up again, and the sounding leads let down ahead of them on their marked lines; and in the soft black hollows,
+            // air still seeping up from bells gone down into them mouth first. Never beside anything standing
+            ThingDef printD = F("BellPrint"), leadD = F("SoundingLead"), seepD = F("AirSeep");
+            for (int sx = 7; printD != null && leadD != null && seepD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 14f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.32f)) continue; what = Chance(0.6f) ? printD : leadD; }
+                    else if (tf == p.lo) { if (!Chance(0.5f)) continue; what = seepD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
