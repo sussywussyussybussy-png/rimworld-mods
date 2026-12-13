@@ -567,7 +567,7 @@ namespace OpenSeas
             if (!platterFor.TryGetValue(diner.thingIDNumber, out on)) on = new List<PitLeviathan>();
             platterFor.Remove(diner.thingIDNumber);
             on = InSlainOrder(on);       // named, and laid out, in the order they fell
-            try { CountBoard(bar); }      // THE BONES OF THE BOARD (backlog 322)
+            try { CountBoard(bar); Remember(bar, diner); }      // THE BONES OF THE BOARD (backlog 322), A CARD FOR THE JAR (333)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar of stick cards: " + e, 81241187); }
             why += on.Count == 0 ? ", a leviathan moriawase, though nobody could say of what" : ", a leviathan moriawase of " + Names(on) + ", which nobody alive has eaten all together";
             stars += PlatterStars * Mathf.Min(3, on.Count);
@@ -645,8 +645,56 @@ namespace OpenSeas
             float fame = fireworks ? JarFestivalFame : JarFestivalFame * 0.5f;
             bar.reputation = Mathf.Min(100f, bar.reputation + fame);
             int cards = Mathf.Max(JarAt, bar.boardsServed), read = Mathf.Min(bar.stallSold, cards);
-            Messages.Message("The jar of stick cards stood on the stall outside " + bar.Label + " all the festival night, and " + (read == 1 ? "one passer-by" : read + " of the passers-by") + " who stopped for a plate took the cards out and read them, the names of the leviathans and of everyone who ate off each board, " + cards + " boards of it, and put them back. " + (fireworks ? "With the fireworks, the bar's name went further than it would have." : "There were no fireworks, but people talked about the jar.") + " (+" + fame.ToString("0.#") + " to the bar's name)",
+            string found = "";
+            try { found = FindNames(bar); }      // A CARD FOR THE JAR (backlog 333)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] names found in the jar: " + e, 81241202); }
+            Messages.Message("The jar of stick cards stood on the stall outside " + bar.Label + " all the festival night, and " + (read == 1 ? "one passer-by" : read + " of the passers-by") + " who stopped for a plate took the cards out and read them, the names of the leviathans and of everyone who ate off each board, " + cards + " boards of it, and put them back. " + (fireworks ? "With the fireworks, the bar's name went further than it would have." : "There were no fireworks, but people talked about the jar.") + found + " (+" + fame.ToString("0.#") + " to the bar's name)",
                 new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // A CARD FOR THE JAR (13 Dec, backlog 333; PitCardInJar.cs)
+        public const int BoardEatersKept = 40, FindMost = 2, FoundTicks = 30000;
+        public const float FindChance = 0.5f, FoundStars = 0.5f;
+        static readonly Dictionary<int, int> foundAt = new Dictionary<int, int>();       // pawn id -> tick they found their name
+
+        static void Remember(Building_SushiBar bar, Pawn diner)
+        {
+            if (diner == null) return;
+            if (bar.boardEaters == null) bar.boardEaters = new List<Pawn>();
+            bar.boardEaters.Remove(diner);
+            bar.boardEaters.Add(diner);
+            while (bar.boardEaters.Count > BoardEatersKept) bar.boardEaters.RemoveAt(0);
+        }
+
+        // visitors on the map tonight who once ate a board here, and find their own name on a card; for the message
+        static string FindNames(Building_SushiBar bar)
+        {
+            if (bar.boardEaters == null || bar.boardEaters.Count == 0 || bar.Map == null) return "";
+            int now = Find.TickManager.TicksGame;
+            List<string> who = new List<string>();
+            for (int i = bar.boardEaters.Count - 1; i >= 0 && who.Count < FindMost; i--)
+            {
+                Pawn p = bar.boardEaters[i];
+                if (p == null || p.Dead || !p.Spawned || p.Map != bar.Map || p.Faction == Faction.OfPlayer || p.HostileTo(Faction.OfPlayer)) continue;
+                if (!Rand.Chance(FindChance)) continue;
+                foundAt[p.thingIDNumber] = now;
+                who.Add(p.LabelShort);
+            }
+            if (who.Count == 0) return "";
+            if (foundAt.Count > 60) foundAt.Clear();
+            return " " + (who.Count == 1 ? who[0] + " found their own name" : who[0] + " and " + who[1] + " found their own names") + " on a card, from the night they ate a board at the bar, and " + (who.Count == 1 ? "is" : "are") + " coming in to eat again.";
+        }
+
+        // the next plate a visitor who found their name is served here, that night: a seat kept, and the stars for it
+        public static float FoundName(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || diner == null || foundAt.Count == 0) return 0f;
+            int at;
+            if (!foundAt.TryGetValue(diner.thingIDNumber, out at)) return 0f;
+            foundAt.Remove(diner.thingIDNumber);
+            if (Find.TickManager.TicksGame - at > FoundTicks) return 0f;
+            why += ", and they had found their own name on a stick card in the jar on the festival stall, from the night they ate a leviathan board here, and came in to eat again, and a seat was kept for them at the counter";
+            return FoundStars;
         }
 
         // LEVIATHAN BUSHI (13 Dec). Leviathan meat rots like any other; smoked and dried hard as wood at the sushi counter

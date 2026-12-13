@@ -6324,6 +6324,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
             Scribe_Values.Look(ref poursShown, "osPoursShown", 0);
             Scribe_Values.Look(ref boardsServed, "osBoardsServed", 0);              // THE BONES OF THE BOARD (backlog 322)                  // THE STEADY HAND'S CUP (backlog 325)
+            Scribe_Collections.Look(ref boardEaters, "osBoardEaters", LookMode.Reference);    // A CARD FOR THE JAR (backlog 333)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (boardEaters == null) boardEaters = new List<Pawn>(); boardEaters.RemoveAll(q => q == null); }
             Scribe_Collections.Look(ref keptFins, "osKeptFins", LookMode.Deep);    // THE FIN SAVED FOR A FRIEND (backlog 328)
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { if (keptFins == null) keptFins = new List<KeptFin>(); keptFins.RemoveAll(k => k == null || (k.back ? k.giver == null : k.friend == null)); }
             Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
@@ -15751,6 +15753,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase reviewed: " + e, 81241163); }
             try { if (!feast) stars += PitLeviathanDishes.Jar(this, diner, ref why); }      // THE BONES OF THE BOARD (PitLeviathanDishes.cs, backlog 322)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar of stick cards at the bar: " + e, 81241188); }
+            try { stars += PitLeviathanDishes.FoundName(this, diner, ref why); }      // A CARD FOR THE JAR (PitCardInJar.cs, backlog 333)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a name found in the jar: " + e, 81241203); }
             try { if (!feast) stars = PitLeviathanDishes.Tusks(this, stars, ref why); }      // THE GROTTO BULL'S TUSKS (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
             try { if (!feast) stars = PitLeviathanDishes.Operculum(this, stars, ref why); }      // THE IRONFOOT'S OPERCULUM (PitLeviathanDishes.cs)

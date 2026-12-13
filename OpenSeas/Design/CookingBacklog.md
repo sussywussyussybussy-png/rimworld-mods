@@ -6355,6 +6355,15 @@ they neither like nor dislike much, no kin or lover, a visitor before a colonist
 two take a social memory of each other (OS_PitThought_FinFromStranger, +8 opinion for 20 days) and the evening is a
 quarter star better. With nobody at the bar to give it to they pocket it. ErrorOnce 81241199. Not tested in the game.
 
+### Cloud bar round (13 Dec), a card for the jar
+
+Backlog 333. The bar now remembers who it has served a leviathan moriawase (Building_SushiBar.boardEaters, saved, the
+last forty; PitCardInJar.cs), since every name goes on the board's stick card. When the jar of stick cards stands on the
+festival stall (330), each visitor on the map who once ate a board there may find their own name on a card (one in two,
+two at most a night), and the festival message names them. The next plate such a visitor is served at that bar within
+half a day has a seat kept for them and half a star more (PitLeviathanDishes.FoundName, from the review). ErrorOnce
+81241202, 81241203. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6756,7 +6765,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 330. ~~**The jar at the festival.**~~ Done 13 Dec (cloud). The jar of stick cards can be carried to a festival and set out on the stall: guests at the stall read the cards, and the bar's name rises a little more than it would for the festival alone.
 331. ~~**The plane left to the apprentice.**~~ Done 13 Dec (cloud). When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
 332. ~~**The fin that went round.**~~ Done 13 Dec (cloud).
-333. **A card for the jar.** A visitor who reads the stick cards at the stall and has eaten a leviathan board at the bar themselves finds their own name on a card, and comes in that night to eat another: a seat kept for them, and half a star for the finding.
+333. ~~**A card for the jar.**~~ Done 13 Dec (cloud).
 334. **The plane's own name.** A plane that has passed from hand to hand twice is given a name by the third cook, chalked on its side, and the review calls it by name; a visiting cook from another bar asks to try it, and goes away with a better opinion of the house.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
