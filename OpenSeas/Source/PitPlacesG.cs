@@ -1670,6 +1670,26 @@ namespace OpenSeas
                     snags.Add(p.V(c)); trees--;
                 }
             }
+            // (round 273) carts that were driven out onto the crust to fetch pitch and went through into the tar, sunk to
+            // their axles out in the pits and left there - worth fetching, if whoever goes out for them can get back
+            ThingDef cart = F("MiredCart");
+            List<Vector3> carts = new List<Vector3>();
+            for (int i = 1; i < pits.Count && cart != null; i++)
+            {
+                if (radii[i] < 5f || !Chance(0.8f)) continue;
+                int want = radii[i] >= 9f ? 2 : 1;
+                for (int t = 0; t < 16 * want && want > 0; t++)
+                {
+                    Vector3 v = pits[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, radii[i] * 0.6f);
+                    IntVec3 c = v.ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || c.GetTerrain(p.map) != tar) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in carts) if ((o - v).magnitude < 7f) ok = false;
+                    if (!ok || !G_Room(p, cart, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, cart, c.x, c.z);
+                    carts.Add(v); want--;
+                }
+            }
             G_End(p, 4f);
         }
 

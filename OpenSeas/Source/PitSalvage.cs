@@ -373,6 +373,7 @@ namespace OpenSeas
             { "AsphaltMound",   new[] { Y("Chemfuel", 3, 6) } },                                 // round 224: the tar flats
             { "PitchedSnag",    new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },              // round 252: the tar flats' drowned wood
             { "PitchedSnagLit", new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },       // round 263: its night twin
+            { "MiredCart",      new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },   // round 273: the tar pits' mired carts
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
