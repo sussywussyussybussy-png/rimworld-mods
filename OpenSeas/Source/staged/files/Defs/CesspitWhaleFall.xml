@@ -71,4 +71,18 @@
     <fillPercent>0.1</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 272: the oil seeping out of the whale's bones, welled up in a halo round the skeleton (PitPlacesG.cs, WhaleFallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoneOilSeep</defName>
+    <label>bone-oil seep</label>
+    <description>The oil is still coming out of the whale's bones, years after the last of the flesh went, soaking out through the silt and welling up a little way off in a brown sheen that throws colours when the light moves, with a lumpy ring of white mat round it. Things crowd it that live on nothing else: pale clams half buried at its edge, red-plumed worms standing up out of the mat, and now and then a bead of oil lets go and rises. Taken apart: the oil, skimmed off in jars, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoneOilSeep</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>25</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

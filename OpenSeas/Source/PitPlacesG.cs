@@ -698,7 +698,32 @@ namespace OpenSeas
                     more--;
                 }
             }
+            // (round 272) the oil still coming out of the bones, years on, soaking through the silt and welling up a little
+            // way off them in a sheen with a ring of white mat round it, where the worms and the clams that live on it
+            // crowd: a halo of seeps round the skeleton, not among the ribs and not far out
+            ThingDef seep = F("BoneOilSeep");
+            List<Vector3> seeps = new List<Vector3>();
+            int nseep = Mathf.RoundToInt(p.Reach * 0.22f);
+            for (int t = 0; t < nseep * 20 && seep != null && ribs.Count > 0 && seeps.Count < nseep; t++)
+            {
+                Thing r0 = ribs[Rand.Range(0, ribs.Count)];
+                Vector3 v = p.V(r0.Position) + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(8f, 22f);
+                IntVec3 c = v.ToIntVec3();
+                if (!p.In(c) || p.Middle(c)) continue;
+                float near = 1e9f;
+                foreach (Thing r in ribs) { float m = (p.V(r.Position) - v).magnitude; if (m < near) near = m; }
+                if (near < 7f) continue;
+                bool ok = true;
+                foreach (Vector3 o in seeps) if ((o - v).magnitude < 8f) ok = false;
+                foreach (Vector3 o in bonesAt) if ((o - v).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, seep, c, 1) || !G_Joined(p, c, 60)) continue;
+                p.Disc(v, 1.6f, delegate(IntVec3 q) { if (!p.Solid(q) && !p.Middle(q) && Chance(0.7f)) p.Floor(q, p.hi); });
+                Put(p, seep, c.x, c.z);
+                seeps.Add(v);
+            }
             G_End(p, 4f);
+            Unshut(p);                                                                          // a last look for a pocket the rim closed
+            for (int i = p.slots.Count - 1; i >= 0; i--) if (G_Pinch(p, p.slots[i])) p.slots.RemoveAt(i);
         }
 
         // ---------------------------------------------------------------- the brinicle field
