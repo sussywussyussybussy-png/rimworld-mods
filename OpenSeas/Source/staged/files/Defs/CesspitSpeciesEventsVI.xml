@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events VI (PitSpeciesEventsVI.cs, 13 Dec). -->
+<Defs>
+
+  <!-- the mimic octopus did its act (PitSpeciesEventsVI.Impressions) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_MimicShow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the mimic octopus's act</label>
+        <description>An octopus did a lionfish for me, and a sea snake, and a sole, and a jellyfish, one after another, and then it was an octopus again. I have never seen anything so clever done so lightly.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a garibaldi saw a diver off its garden (PitSpeciesEventsVI.Scolding) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GaribaldiScold</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told off by a garibaldi</label>
+        <description>A little orange fish came at my mask, thump, thump, because I had stood on its garden. It was right, too. I keep laughing about it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- the snow crabs marched past (PitSpeciesEventsVI.March) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_CrabMarch</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the snow crabs' march</label>
+        <description>Crabs and crabs and crabs, all going the same way in the cold, parting round my boots. Where were they all going? Somewhere they all knew about.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a lumpsucker rode a diver's boot (PitSpeciesEventsVI.Boot) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_LumpsuckerBoot</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a lumpsucker on my boot</label>
+        <description>A little round fish stuck itself to my boot and rode about on it as if I were the ice. It was so pleased with itself. I did not have the heart to pull it off.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
