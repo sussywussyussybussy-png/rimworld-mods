@@ -566,4 +566,29 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 398: lost property by the avenues and lugworm casts on the open lawns (BandstandLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostProperty</defName>
+    <label>lost property</label>
+    <description>Something the audience dropped on the grass beside the avenue on the way to the band and never came back for: a straw boater with a striped ribbon, a parasol with one spoke sprung, a child's red ball, a single white glove, a little beaded purse with the clasp still shut. The grass has grown up round it. Taken apart: the cloth, and whatever was in the purse.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostProperty</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WormCasts</defName>
+    <label>worm casts</label>
+    <description>Out on the open lawn, where nobody walks, the lugworms have come up through the turf: little coiled heaps of silt like squeezed-out rope, a hollow beside each where the worm draws the water down, in rows across the mower's stripes. Here and there a jelly bag of their eggs lies anchored by a thread. The park keeper would have had something to say about it. Taken apart: now and then a bag of eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WormCasts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

@@ -233,6 +233,32 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 398) beside the avenues, on the grass's edge, what the audience dropped and never came back for: a
+            // straw boater, a parasol, a child's ball, a glove, a purse; out on the open lawns, where nobody walks, the
+            // lugworms' casts, coiled heaps of silt in rows across the mower's stripes
+            {
+                ThingDef lost = F("LostProperty"), casts = F("WormCasts");
+                for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                    for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;
+                        float path = 99f; bool crowded = false;
+                        foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 5f, true))
+                        {
+                            if (!o.InBounds(p.map)) continue;
+                            float dd = Mathf.Sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z));
+                            if (o.GetTerrain(p.map) == p.hi && dd < path) path = dd;
+                            if (dd <= 2f && o.GetEdifice(p.map) != null) crowded = true;
+                        }
+                        if (crowded) continue;
+                        ThingDef t = path >= 1.5f && path <= 3f && tt == p.main ? lost : path > 5f ? casts : null;
+                        if (t == null || !Chance(t == lost ? 0.45f : 0.35f) || !G_Room(p, t, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, t, c.x, c.z);
+                    }
+            }
         }
 
         // a line of wax figures on their plinths against a wall at z (dz: into the room), a velvet rope in front of them,

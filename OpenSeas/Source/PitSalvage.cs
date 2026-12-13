@@ -779,6 +779,8 @@ namespace OpenSeas
             { "LawnBowlsLit", new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },  // round 355: its night twin
             { "PicnicRug",     new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },
             { "PicnicRugLit", new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },  // round 351: its night twin
+            { "LostProperty",  new[] { Y("Cloth", 1, 2), Y("Silver", 0, 4) } },   // round 398: the drowned bandstand
+            { "WormCasts",     new[] { Y("OS_PitEggs", 0, 1) } },
             // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders
             { "SunkDinghyLit", new[] { Y("WoodLog", 6, 12), Y("Steel", 1, 2), Y("Chemfuel", 0, 2) } },
             { "HullRibs",      new[] { Y("WoodLog", 10, 20), Y("Steel", 1, 4) } },
