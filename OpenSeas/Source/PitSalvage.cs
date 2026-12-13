@@ -370,6 +370,7 @@ namespace OpenSeas
             { "EggBasket",      new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: the vent cooks
             { "EggBasketLit",   new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: its night twin
             { "BuriedSupper",   new[] { Y("MealSimple", 1, 2), Y("Cloth", 0, 1) } },                  // round 317: the vent cooks' pit supper
+            { "BuriedSupperLit", new[] { Y("MealSimple", 1, 2), Y("Cloth", 0, 1) } },                  // round 319: its night twin
             { "Tubeworms",      new[] { Y("Leather_Plain", 1, 3) } },                            // round 234: the brine vents' rift
             { "SulphideLumps",  new[] { Y("Steel", 2, 4), Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 248: the brine vents
             { "NoduleField",    new[] { Y("Steel", 3, 6), Y("Silver", 0, 2) } },                   // round 285: the far plains' nodules
@@ -456,6 +457,7 @@ namespace OpenSeas
             { "SeedTraysLit",    new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },   // round 245: its night twin
             { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand
             { "PenShells",      new[] { Y("Cloth", 1, 3) } },                                     // round 313: sea silk off the open sand
+            { "PenShellsLit", new[] { Y("Cloth", 1, 3) } },                                        // round 319: its night twin
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
             { "MirrorSlabsLit", new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },      // round 287: its night twin
             { "MirrorShards",   new[] { Y("Silver", 2, 5), Y("OS_PitGlass", 2, 4) } },             // round 261: the cutters' spoiled cuts
@@ -626,6 +628,7 @@ namespace OpenSeas
             { "GooseBarnacles", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                  // round 282: off the ships' bottoms
             { "GooseBarnaclesLit", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                // round 295: its night twin
             { "PumiceRaft",     new[] { Y("Silver", 1, 2) } },                                     // round 316: stone froth from a far eruption
+            { "PumiceRaftLit", new[] { Y("Silver", 1, 2) } },                                       // round 319: its night twin
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },

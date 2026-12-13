@@ -120,4 +120,24 @@
     <passability>Standable</passability>
     <pathCost>14</pathCost>
   </ThingDef>
+  <!-- Round 319: the PenShells's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PenShellsLit</defName>
+    <label>pen shells, a silk gatherer's lantern by them</label>
+    <description>Pen shells standing in the sand at night with a lantern stood by them, for the silk gatherers come out over the sand after dark when the farmers are abed and comb the gold thread from the points of the ones that will not be missed. The light makes the gaping shells look like hands cupped round it. Taken apart: the gold silk, combed out of the points.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PenShellsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -112,4 +112,24 @@
     <passability>Standable</passability>
     <pathCost>20</pathCost>
   </ThingDef>
+  <!-- Round 319: the BuriedSupper's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BuriedSupperLit</defName>
+    <label>buried supper, the cook's lantern by it</label>
+    <description>A supper buried in the warm crust, at night, with the cook's lantern set down beside it: whoever put it down has come back for it at last and gone to fetch the others, and left the light so they can find it again. The steam coming out round the sacking goes gold in the lamplight. Taken apart: the supper, cooked through, and the sacking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BuriedSupperLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -152,4 +152,24 @@
     <passability>Standable</passability>
     <pathCost>12</pathCost>
   </ThingDef>
+  <!-- Round 319: the PumiceRaft's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PumiceRaftLit</defName>
+    <label>pumice raft, a fisher's lamp adrift on it</label>
+    <description>A raft of pumice on the bright surface overhead, at night, with a lamp sitting among the stones, seen from beneath: the night fishers on the other side set lamps adrift on the rafts to draw the fish up to the light, and from down here it hangs in the dark surface like a low star with the stones round it black. Taken apart: the stones, which the polishers and the bath-houses buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PumiceRaftLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>12</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
