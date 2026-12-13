@@ -47,4 +47,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 341: salt stalagmites grown along the walls of the salt cathedral's old workings (PitPlacesF.cs, SaltLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltStalagmites</defName>
+    <label>salt stalagmites</label>
+    <description>Cones of salt grown up out of the floor of the old workings, white and rose, where the brine seeps through the roof and drips: each drop leaves a little of itself on the tip and runs down to leave a little more on the sides, and the cones rise ring by ring, a finger's breadth in a lifetime, with a skin of brine about their feet. In the cathedral the floor is kept swept; out here nobody comes but the miners, who break the straws for luck. Taken apart: a sack of rock salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltStalagmites</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

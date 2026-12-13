@@ -293,6 +293,32 @@ namespace OpenSeas
                     break;
                 }
             }
+            // (round 341) out in the old workings, where nobody sweeps, salt stalagmites grow up against the gallery walls
+            // under the drips, a cone or a cluster every few strides; never in the cathedral itself
+            ThingDef cones = F("SaltStalagmites");
+            List<Vector3> coneAt = new List<Vector3>();
+            List<int> along = new List<int>();
+            for (int i = 0; i < path.Count; i++) along.Add(i);
+            along.Shuffle();
+            int wantC = Mathf.RoundToInt(p.Reach * 0.35f);
+            CellRect kirk = Span(mx - tr - 13, mz - south - 13, mx + tr + 13, mz + north + 19);
+            foreach (int i in along)
+            {
+                if (cones == null || coneAt.Count >= wantC) break;
+                Vector3 v = path[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1f, 2.5f);
+                IntVec3 c = v.ToIntVec3();
+                if (!p.In(c) || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null) continue;
+                if (kirk.Contains(c) && (Mathf.Abs(c.x - mx) <= 23 || Mathf.Abs(c.z - mz) <= 14 || c.z < mz - south)) continue;
+                bool wall = false;
+                foreach (IntVec3 q in GenAdj.AdjacentCells) { IntVec3 e = c + q; if (e.InBounds(p.map) && p.Solid(e)) { wall = true; break; } }
+                if (!wall) continue;
+                bool ok = true;
+                foreach (Vector3 o in coneAt) if ((o - p.V(c)).magnitude < 5f) ok = false;
+                foreach (Vector3 o in rooms) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, cones, c, 0) || !G_Joined(p, c, 60)) continue;
+                Put(p, cones, c.x, c.z);
+                coneAt.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- THE BONE CHOIR
