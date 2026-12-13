@@ -253,6 +253,8 @@ namespace OpenSeas
             { "HoneyExtractorLit", new[] { Y("Steel", 4, 8), Y("OS_PitLimeHoney", 0, 2) } },   // round 218: its night twin
             { "ButterWorker",  new[] { Y("WoodLog", 3, 5) } },
             { "Foghorn",       new[] { Y("Steel", 10, 20), Y("ComponentIndustrial", 1, 2) } },
+            { "ShoreGleanings", new[] { Y("WoodLog", 4, 8), Y("Cloth", 0, 2), Y("Steel", 0, 1) } },   // round 265: the lighthouse keepers' gleanings
+            { "ChannelBuoy",    new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },   // round 265: the lighthouse's buoys
             { "UprightBell",   new[] { Y("Steel", 15, 30), Y("ComponentIndustrial", 1, 2) } },
             { "MillWheel",     new[] { Y("WoodLog", 20, 40), Y("Steel", 2, 5) } },
             { "SpurWheel",     new[] { Y("Steel", 10, 20) } },

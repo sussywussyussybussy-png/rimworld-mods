@@ -288,13 +288,14 @@ namespace OpenSeas
             foreach (IntVec3 c in p.map.AllCells) p.Floor(c, p.lo);
             Perlin coast = new Perlin(0.035, 2.0, 0.5, 3, Rand.Int, QualityMode.Medium), crag = new Perlin(0.09, 2.0, 0.5, 2, Rand.Int, QualityMode.Medium);
             float isle = Mathf.Min(p.Reach - 12f, 64f);
+            List<Vector3> stacks = new List<Vector3>();
             foreach (IntVec3 c in p.map.AllCells)
             {
                 float d = (p.V(c) - p.MidV).magnitude, edge = isle + (float)coast.GetValue(c.x, 0, c.z) * 14f;
                 float g = (float)crag.GetValue(c.x, 0, c.z);
                 if (d < edge) p.Floor(c, g > 0.3f ? p.hi : p.main);
                 if (d < edge && d > edge - 6f && g > 0.05f) p.Rock(c);                              // the rocky shore
-                else if (d >= edge && d < edge + 30f && Chance(0.0025f)) p.Disc(p.V(c), Rand.Range(1f, 2.6f), delegate(IntVec3 o) { p.Rock(o); });   // stacks out in the sea
+                else if (d >= edge && d < edge + 30f && Chance(0.0025f)) { stacks.Add(p.V(c)); p.Disc(p.V(c), Rand.Range(1f, 2.6f), delegate(IntVec3 o) { p.Rock(o); }); }   // stacks out in the sea
             }
             // the tower
             float R = 22f;
@@ -389,6 +390,56 @@ namespace OpenSeas
             Walls(p, oil, p.hi);
             Gap(p, new IntVec3(oil.minX, 0, oil.CenterCell.z), false, 1);
             for (int x = oil.minX + 2; x <= oil.maxX - 1; x++) { Most(p, F("OilCans"), x, oil.maxZ - 1, 0.9f); Most(p, F("OilCans"), x, oil.minZ + 1, 0.9f); }
+            // (round 265) the keepers' gleanings: what the sea brings up on the island they carry above the tide line and
+            // stack against the rocks of the shore to dry - driftwood in ricks, a stove-in barrel with its rope, a nameboard
+            ThingDef glean = F("ShoreGleanings");
+            List<IntVec3> gl = new List<IntVec3>();
+            int want = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < want * 40 && glean != null && gl.Count < want; t++)
+            {
+                IntVec3 c = A_At(p.MidV, Rand.Range(0f, 360f), Rand.Range(R + 10f, isle + 14f));
+                if (!p.In(c) || p.Solid(c) || c.GetTerrain(p.map) == p.lo) continue;
+                if (yard.ExpandedBy(3).Contains(c) || fog.ExpandedBy(4).Contains(c) || oil.ExpandedBy(4).Contains(c)) continue;
+                bool rock = false;
+                for (int dx = -2; dx <= 2 && !rock; dx++)
+                    for (int dz = -2; dz <= 2 && !rock; dz++) { IntVec3 q = c + new IntVec3(dx, 0, dz); if (p.In(q) && p.Solid(q)) rock = true; }
+                if (!rock) continue;
+                bool ok = true;
+                foreach (IntVec3 o in gl) if ((p.V(o) - p.V(c)).magnitude < 7f) { ok = false; break; }
+                if (!ok || !G_Room(p, glean, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, glean, c.x, c.z);
+                gl.Add(c);
+            }
+            // (round 265) the marks the keepers kept as well as the light: a buoyed channel from the jetty's end out to open
+            // water, a pair every ten strides swinging with the way, and a danger mark moored on the seaward side of the stacks
+            ThingDef buoy = F("ChannelBuoy");
+            List<Vector3> buoys = new List<Vector3>();
+            if (buoy != null)
+            {
+                float sway = Rand.Range(0f, 100f);
+                for (float z = jetty.z - 24f; z > 5f; z -= Rand.Range(9f, 12f))
+                {
+                    float cx = jetty.x + Mathf.Sin((z + sway) * 0.06f) * 5f;
+                    for (int sd = -1; sd <= 1; sd += 2)
+                    {
+                        IntVec3 c = new IntVec3(Mathf.RoundToInt(cx + sd * 5f), 0, Mathf.RoundToInt(z));
+                        if (!p.In(c) || p.Solid(c) || c.GetTerrain(p.map) != p.lo || !G_Room(p, buoy, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, buoy, c.x, c.z);
+                        buoys.Add(p.V(c));
+                    }
+                }
+                foreach (Vector3 st in stacks)
+                {
+                    if (!Chance(0.6f)) continue;
+                    Vector3 o = st - p.MidV; o.y = 0f;
+                    IntVec3 c = (st + o.normalized * Rand.Range(4.5f, 6f) + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 1f).ToIntVec3();
+                    bool ok = p.In(c) && !p.Solid(c) && c.GetTerrain(p.map) == p.lo;
+                    foreach (Vector3 q in buoys) if ((q - p.V(c)).magnitude < 8f) ok = false;
+                    if (!ok || !G_Room(p, buoy, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, buoy, c.x, c.z);
+                    buoys.Add(p.V(c));
+                }
+            }
             ClearDoors(p);
             Unshut(p);
             A_ShorePockets(p, 160);
