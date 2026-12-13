@@ -4472,6 +4472,7 @@ namespace OpenSeas
         public bool inspectorDue;                   // THE INSPECTOR EATS: a clean bill, and they have not eaten yet
         public int inspectorPlates;                 // lines the inspector has written on the certificate
         public int usualKept;                       // inspections where the usual let a fault go
+        public int inspectorWordUntil, inspectorSentDay = -1, inspectorSent;   // WORD FROM THE INSPECTOR: until when, the day one last came, how many
         public string inspectorUsual;               // THE INSPECTOR'S USUAL: the dish they ask for, from the third line (defName)
         public bool inspectionWarned, cleanNow;
         public bool readyTold;                      // READY FOR THE VISIT: told on this inspection's eve
@@ -5860,6 +5861,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref inspectorPlates, "inspectorPlates");
             Scribe_Values.Look(ref inspectorUsual, "osInspectorUsual");
             Scribe_Values.Look(ref usualKept, "osUsualKept");
+            Scribe_Values.Look(ref inspectorWordUntil, "osInspectorWordUntil");
+            Scribe_Values.Look(ref inspectorSentDay, "osInspectorSentDay", -1);
+            Scribe_Values.Look(ref inspectorSent, "osInspectorSent");
             Scribe_Values.Look(ref soldStreak, "soldStreak");
             Scribe_Values.Look(ref tickets, "tickets");
             Scribe_Values.Look(ref releaseAtClose, "osReleaseAtClose");
@@ -10527,6 +10531,7 @@ namespace OpenSeas
             float days = Mathf.Lerp(3.2f, 1.1f, reputation / 100f);
             try { BarWorld crowd = BarWorld.Get; if (crowd != null && crowd.CookOffOn) days *= 0.8f; }      // COOK-OFF CROWD: a fifth sooner
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook-off crowd: " + e, 81223917); }
+            if (now < inspectorWordUntil) days *= 0.67f;            // WORD FROM THE INSPECTOR: a third sooner
             nextDiners = now + Mathf.RoundToInt(days * Day * Rand.Range(0.8f, 1.3f));
             if (reputation < 5f && reviews < 3) return;         // nobody has heard of the place yet
             if (BarMap.Of(Map).GuestCount() > 0) return;       // there are people to feed already
@@ -11194,6 +11199,9 @@ namespace OpenSeas
             inspectorPlates++;
             if (nextInspection > 0) { nextInspection += 5 * Day; readyTold = false; }
             Messages.Message(diner.LabelShort + " at " + Label + " was the health inspector, staying for a plate after the clean bill. They have written a line on the certificate, and the next inspection is put back five days.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            // WORD FROM THE INSPECTOR (cloud bar round, 13 Dec): they tell the next bar along, and for five days people come
+            // saying the inspector sent them (diners are called a third sooner; the first each day tips 15% more)
+            inspectorWordUntil = Find.TickManager.TicksGame + 5 * Day;
             // THE INSPECTOR'S USUAL (cloud bar round, 13 Dec): from the third line, the dish they had is the one they ask for
             if (inspectorPlates >= 3 && inspectorUsual.NullOrEmpty() && dish != null && OnTheMenu(dish))
             {
@@ -14860,6 +14868,11 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
+            if (!feast && !rival && diner.Faction != Faction.OfPlayer && Find.TickManager.TicksGame < inspectorWordUntil && GenDate.DaysPassed != inspectorSentDay)
+            {
+                inspectorSentDay = GenDate.DaysPassed; inspectorSent++;                                       // WORD FROM THE INSPECTOR
+                tip += 0.15f; why += ", sent by the inspector, who had a word with them";
+            }
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
             try
             {
