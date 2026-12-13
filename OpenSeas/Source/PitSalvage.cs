@@ -663,6 +663,7 @@ namespace OpenSeas
             { "Heartsease",     new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },              // round 310: the wild pansy by the veins
             { "CandleHeart",    new[] { Y("Hay", 0, 1) } },                                      // round 354: the pilgrims' candle hearts
             { "CandleHeartLit", new[] { Y("Hay", 0, 1) } },                                       // round 355: its night twin
+            { "Clots",          new[] { Y("InsectJelly", 0, 1) } },                               // round 401: the heart's clots
             { "HeartseaseLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },                // round 311: its night twin
             { "TinHeartsLit", new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } }, // round 263: its night twin
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231

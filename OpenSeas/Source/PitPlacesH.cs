@@ -2529,6 +2529,33 @@ namespace OpenSeas
                     if (near || !G_Room(p, candleD, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, candleD, c.x, c.z);
                 }
+            // (round 401) the flesh between was still bare: beside the veins, where one runs close under, the blood that
+            // seeped up and set in clots; and out on the open flesh away from them, rings where the beat comes up through
+            // the floor and the floor holds the shape of it; flat, never on a vein, never crowding anything already down;
+            // laid last, so nothing before them moves
+            ThingDef clot = F("Clots"), ripple = F("PulseRipples");
+            for (int z = 7; z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main) continue;
+                    int veinAt = 99;
+                    bool crowd = false;
+                    for (int dx = -5; dx <= 5; dx++)
+                        for (int dz = -5; dz <= 5; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map)) { crowd = true; continue; }
+                            int dd = Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dz));
+                            if (dd <= 2 && q.GetEdifice(p.map) != null) crowd = true;
+                            if (q.GetTerrain(p.map) == blood && dd < veinAt) veinAt = dd;
+                        }
+                    if (crowd || veinAt < 1) continue;
+                    ThingDef what = veinAt <= 3 ? clot : veinAt > 5 ? ripple : null;
+                    if (what == null || !Chance(what == clot ? 0.5f : 0.35f)) continue;
+                    if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the open eye

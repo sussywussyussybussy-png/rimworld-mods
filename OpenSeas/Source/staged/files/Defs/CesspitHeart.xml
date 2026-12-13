@@ -215,4 +215,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 401: clots beside the veins and pulse ripples out on the open flesh (PitPlacesH.HeartLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Clots</defName>
+    <label>clots</label>
+    <description>Blood that seeped up through the floor where a vein runs close under it and set there: dark glossy lumps of it, almost black, in a web of pale threads, soft to the touch and warm. Where something dragged through one it has smeared out in a long dark streak. They come up a little at every beat, and the floor takes most of them back. Taken apart: a handful of something like jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Clots</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PulseRipples</defName>
+    <label>pulse ripples</label>
+    <description>Rings in the warm red floor, one inside another round a small dimple, like the rings on a pond after a stone: the beat comes up through the flesh in these places, and the floor holds the shape of it a moment too long before it settles. Stand in the middle and the beat comes up through your feet. They move a little if you watch them; most people stop watching.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PulseRipples</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
