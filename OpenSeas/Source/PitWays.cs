@@ -494,7 +494,11 @@ namespace OpenSeas
             { "Fish_Pit_Pinfish", Shy },                     // the stratum's new life, XIII: scattered like pins
             { "Fish_Pit_ThimbleHermit", Shy },               // all of it back inside the thimble
             { "Fish_Pit_PerformingWalrus", Shy },            // back into its cage, and the door pulled to
-            { "Fish_Pit_WindowLobster", Shy },               // back behind the glass among the mannequins
+            { "Fish_Pit_WindowLobster", Shy },
+            { "Fish_Pit_LensSnail", Shy },                   // the stratum's new life, XIV: drawn in under the lens
+            { "Fish_Pit_Weathercock", Shy },                 // up the spindle and round to face away
+            { "Fish_Pit_ModellerOctopus", Shy },             // in among the wax heads, one more face
+            { "Fish_Pit_PincushionUrchin", Shy },            // sits tight on the cutting table, all pins               // back behind the glass among the mannequins
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

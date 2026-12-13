@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XIV (PitStratumLifeXIV.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LensSnail</defName>
+    <label>lens snail</label>
+    <description>A snail of the open eye whose shell is not a shell but a lens: clear as water, domed and bright, grown out of the same living glass as the eye's own. Under it the coil of its body shows, magnified, ringed brown and gold like an iris, so that it seems a little eye itself, crawling across the big one. Looked through, the far side of the eye comes up sharp as if it were at arm's length.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LensSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Weathercock</defName>
+    <label>weathercock</label>
+    <description>A gilt fish shaped like the cockerel on a weathervane: a red comb of a crest fin, a red wattle, scales over the neck like hackle feathers, and a great sweeping tail of sickle fins. It lives on the roof of the drowned weather station where the vane should be, turning slowly on the spindle to face the current, and when the current changes it swings round, throws back its head, and crows.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Weathercock</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ModellerOctopus</defName>
+    <label>modeller octopus</label>
+    <description>A small octopus the soft cream of fresh wax, that lives in the workshop at the back of the drowned waxworks where the heads were made. At night it works there in the dark with a lump of wax in two arms and a modeller's loop tool in a third, pressing faces out of the wax: a nose, the closed eyes, the line of a mouth. The faces are very good. Some of them are of people who have come down to the waxworks lately.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ModellerOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>28.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PincushionUrchin</defName>
+    <label>pincushion urchin</label>
+    <description>An urchin like a red velvet pincushion, plump and segmented and tufted in to a gold button at the middle, and stuck all over not with spines but with dressmaker's pins with coloured glass heads, picked up off the floor of the drowned tailor's shop one by one. It climbs onto divers who come in with something torn and pins and tacks it, quick and neat, and climbs down again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PincushionUrchin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
