@@ -1049,6 +1049,20 @@ namespace OpenSeas
                 PutBig(p, sledge, c); sledges--;
                 if (t < 10) t = 9;   // one by the ring is enough; the rest go to the floes
             }
+            // (round 228) ice hummocks out over the dark floor, come down off the floes and never melted
+            ThingDef hummock = F("IceHummock");
+            List<Vector3> hums = new List<Vector3>();
+            int nhum = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nhum * 8 && hummock != null && hums.Count < nhum; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                Vector3 v = p.V(c);
+                bool ok = (v - ring).magnitude > 10f;
+                foreach (Vector3 o in hums) if ((o - v).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, hummock, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, hummock, c.x, c.z);
+                hums.Add(v);
+            }
             G_End(p, 3f);
         }
 

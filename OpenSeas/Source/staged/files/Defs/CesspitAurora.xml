@@ -57,4 +57,18 @@
     <fillPercent>0.4</fillPercent>
     <size>(2,1)</size>
   </ThingDef>
+  <!-- Round 228: ice hummocks over the dark floor, three ways (PitPlacesG.cs, AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceHummock</defName>
+    <label>ice hummock</label>
+    <description>Ice that came down off the floes and did not melt, the water being colder than ice: a heap of broken blocks shoved up together, a thick slab tipped up on its edge with its layers showing, or a low round hummock gone white with rime. The green of the curtains runs along its edges when they pass over. Taken apart: the ice, in blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceHummock</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+  </ThingDef>
 </Defs>

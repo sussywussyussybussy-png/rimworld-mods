@@ -337,6 +337,7 @@ namespace OpenSeas
             { "LightJars",      new[] { Y("OS_PitGlass", 2, 4) } },
             { "SealHole",       new[] { Y("OS_IceBlock", 2, 4) } },                              // round 223: the aurora shelf's floes
             { "WatchersSledge", new[] { Y("Leather_Plain", 8, 15), Y("WoodLog", 4, 6), Y("Cloth", 1, 2), Y("OS_PitGlass", 1, 2) } },   // round 223
+            { "IceHummock",     new[] { Y("OS_IceBlock", 1, 3) } },                              // round 228: the aurora shelf
             { "ColdChimney",    new[] { Y("Steel", 8, 14), Y("Gold", 0, 2) } },                // round 176: the brine vents
             { "FallenChimney",  new[] { Y("Steel", 14, 24), Y("Gold", 1, 4) } },
             { "EggBasket",      new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: the vent cooks
