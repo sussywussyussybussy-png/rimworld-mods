@@ -472,7 +472,9 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            G_Tidy(p, 4);           // (round 247) a speck the rim leaves against the garden wall: filled
         }
+
         static void F_Parterre(PitPlan p, CellRect q)
         {
             const int Bed = 7, Path = 3;
