@@ -220,4 +220,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 431: the Gossamer's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GossamerLit</defName>
+    <label>gossamer, dewed</label>
+    <description>Gossamer at night: the dew has come down on the ballooning spiders' silk, a bead at every hair's breadth, and every bead holds what light there is, so the whole tangle that was not there by day shines silver-blue on the floor like frost on a web, and the spiders sit in it, beaded too. Taken apart: a pinch of wet silk, too fine to work.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GossamerLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

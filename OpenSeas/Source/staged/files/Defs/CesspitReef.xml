@@ -132,4 +132,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 431: the SeaFans's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaFansLit</defName>
+    <label>sea fans, polyps out</label>
+    <description>Sea fans at night: the polyps have put themselves out all over the lace to feed, a little eight-armed flower at every knot, and the tips of them glow a soft sea-green, so that each fan standing across the current is a lace of green sparks, swaying all one way and back. The cowrie on it is still eating. Taken apart: nothing. They fold up like wet paper.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaFansLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

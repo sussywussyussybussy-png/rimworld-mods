@@ -119,4 +119,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 431: the SmallAmmonites's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SmallAmmonitesLit</defName>
+    <label>small ammonites, showing their fire</label>
+    <description>Small ammonites at night: what is left of the mother-of-pearl on them, a skin of it thinner than paper after all those ages, shows its fire in the dark, flashing red and green and blue across each coil as the eye moves, the way the opal does. By day it is only amber and grey. Taken apart: nothing worth the carrying, though at night everybody pockets one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SmallAmmonitesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
