@@ -129,6 +129,8 @@ namespace OpenSeas
         public int omenTick = -1, comeTick = -1, lastLeft = -1, metTimes, drivenOff, slain;
         public int firstSlainTick = -1;        // when it was first slain (the board in order, PitLeviathanDishes); -1 if never, or before this was kept
         public int lastSlainTick = -1;         // when it was last slain (the night of the slaying, PitLeviathanDishes.Abroad)
+        public int slayerId = -1, slayerTold;  // THE SLAYER AT THE COUNTER (PitSlayer.cs): who struck the last blow, and how often they have told it
+        public string slayerName;
         public Pawn pawn;
         public Thing omenLight;
         public bool provoked, scarred;
@@ -159,6 +161,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref slain, "slain", 0);
             Scribe_Values.Look(ref firstSlainTick, "firstSlainTick", -1);
             Scribe_Values.Look(ref lastSlainTick, "lastSlainTick", -1);
+            Scribe_Values.Look(ref slayerId, "slayerId", -1);
+            Scribe_Values.Look(ref slayerTold, "slayerTold", 0);
+            Scribe_Values.Look(ref slayerName, "slayerName");
             Scribe_Values.Look(ref provoked, "provoked", false);
             Scribe_Values.Look(ref scarred, "scarred", false);
             Scribe_Values.Look(ref lastHp, "lastHp", 1f);
@@ -2115,6 +2120,8 @@ namespace OpenSeas
                     {
                         Corpse body = r.pawn.Corpse;
                         if (r.inside != null) PitLeviathan.Spit(r, false);
+                        try { PitSlayer.Record(r, map, r.pawn, now); }       // THE SLAYER AT THE COUNTER (PitSlayer.cs)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer of a leviathan: " + e, 81241233); }
                         r.slain++; if (r.firstSlainTick < 0) r.firstSlainTick = now; r.lastSlainTick = now; r.pawn = null; r.state = PitLeviathanRecord.Asleep; r.build = 0f; r.move = 0;
                         PitLeviathan.DropLure(r);
                         try { l.Slain(map, r, body); }

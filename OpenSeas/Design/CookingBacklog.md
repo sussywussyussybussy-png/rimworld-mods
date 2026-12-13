@@ -6444,6 +6444,15 @@ mended set (mendedSets, saved) says so at every ceremony after, and a legendary 
 the gold seam in the review. Done at the bar before the pour, as the ash glaze is, not as a crafting job. Inspect
 line. BarGoldMend.cs. ErrorOnce 81241227. Not tested in the game.
 
+### Cloud bar round (13 Dec), the slayer at the counter
+
+Backlog 341. When a cesspit leviathan is slain, the colonist on that layer whose attack at it was the latest (within
+2500 ticks) is remembered as its slayer, by id and name, on its record (slayerId, slayerName, saved). When a dish of
+that leviathan is served at either sushi bar and its slayer is up and about within 8 cells of the bar, the diner asks
+how it was done and the slayer tells them: half a star more, the review says so, the slayer remembers telling it
+(OS_Bar_ToldTheSlaying, +3, a day) and learns a little Social. The first time each slayer tells it, a message
+(slayerTold, saved). PitSlayer.cs. ErrorOnce 81241232, 81241233. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6853,6 +6862,14 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 338. ~~**The cup that waits.**~~ Done 13 Dec (cloud).
 339. ~~**Two cups, one fin.**~~ Done 13 Dec (cloud). Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.
 340. ~~**Spicule glass.**~~ Done 13 Dec (cloud).
+341. ~~**The slayer at the counter.**~~ Done 13 Dec (cloud). The colonist who struck the last blow at a leviathan is its slayer: when its dish is served with them by the bar, the diner asks how it was done and they tell it, half a star more.
+342. **The slayer's toast.** A year to the day from a leviathan's first slaying, the pit bar holds a toast for its slayer: every diner that evening drinks to them, the bar's name rises a point, and the slayer has a great memory of it.
+343. **A hunter of the deep.** A colonist who has slain two different leviathans is known at the bars: diners seated when they come in stand up, the review says so, and traders ask after them by name.
+344. **The place laid.** When a leviathan's slayer dies, the next dish of that leviathan served at the pit bar is served with a place laid for them at the counter, and every diner there that evening remembers it.
+345. **The story bought.** A trader at the bar while a slayer tells their story offers silver for it, to tell at other fires: the slayer may take it, and the leviathan is heard of in that faction's settlements.
+346. **The eye in brine.** The eye of a slain leviathan kept in a jar of brine in the pit bar's reach turns at night to follow the host: a diner who notices it is thrilled or unsettled, by their nature, and says so in the review.
+347. **The night of the deep.** On the night a leviathan is slain the pit bar opens late for the divers who were there: each is seated free and served the best in reach, and the bar's name rises a little for every one of them.
+348. **The bowl of the deep.** A stock from the bones of three different leviathans, simmered a day at the pit counter: one bowl warms, numbs and steadies all at once, and is served at the pit bar only.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

@@ -2370,4 +2370,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 341: the slayer at the counter (PitSlayer.Review). -->
+  <ThoughtDef>
+    <defName>OS_Bar_ToldTheSlaying</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told how I slew it</label>
+        <description>A diner at the bar was served the leviathan I killed and asked who had done it, and I told them, and the whole bar listened. The plate went cold while I talked. Nobody minded.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
