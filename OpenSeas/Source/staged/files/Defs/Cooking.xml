@@ -6043,6 +6043,14 @@
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!-- THE APPRENTICE'S BUCKET (BarApprenticeMop.cs): an idle apprentice mops round the bar by themselves. -->
+  <JobDef>
+    <defName>OS_ApprenticeMop</defName>
+    <driverClass>OpenSeas.JobDriver_ApprenticeMop</driverClass>
+    <reportString>mopping round the bar.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
   <!-- WATCHING THE FIREWORKS (SushiBar.cs, WatchFireworks): out of doors near the bar when the fireworks went up. -->
   <ThoughtDef>
     <defName>OS_WatchedFireworks</defName>

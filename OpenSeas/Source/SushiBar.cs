@@ -11432,6 +11432,8 @@ namespace OpenSeas
         // MOP AND BUCKET: while the bar is open, one piece of filth in the ring goes every two hours.
         void Mop(int now)
         {
+            try { ApprenticeMop.Try(this, now); }        // THE APPRENTICE'S BUCKET (backlog 22)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's bucket: " + e, 81241089); }
             if (now < mopAt) return;
             mopAt = now + 5000;
             if (!open || !BarProgress.MopBucketNear(this)) return;
@@ -16349,7 +16351,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
             if (Spawned && BarProgress.CaseRank(this) > 0) sb.AppendLine("A plate on show in the display case: seats fill " + (BarProgress.CaseRank(this) * 3) + "% faster.");
             if (Spawned && LuckyDraw > 1f) sb.AppendLine("Lucky cat: seats fill " + Mathf.RoundToInt((LuckyDraw - 1f) * 100f) + "% faster" + (LuckyDraw > 1.15f ? " (doubled by the living one)" : " (a living cat would double it)"));
-            if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works.");
+            if (Spawned && BarProgress.MopBucketNear(this)) sb.AppendLine("Mop and bucket: closing up takes half as long, and the ring is mopped as the bar works." + (apprentice != null ? " An idle apprentice mops by themselves, and learns Social from the diners." : ""));
             if (cat != null && BarProgress.CatBowlNear(this)) sb.AppendLine(MouserOn ? "The cat is fed and mousing: food in the ring keeps a tenth longer, and the inspector overlooks one piece of filth." + (catLeftovers > 0 ? " Staff meals that would have spoilt, eaten by the cat: " + catLeftovers + "." : "") : "The cat's bowl is empty (one fish trimming a day from the ring, by the host).");
             if (StoryOn) sb.AppendLine("The one that got away: " + (storyUntil - GenDate.DaysPassed) + " more days of the story of the " + storyFish + ", and a tenth more in tips while the host tells it.");      // THE ONE THAT GOT AWAY
             if (BackInFive) sb.AppendLine("Back in five minutes: " + host.LabelShort + " is away cooking the rushed order, and the diners count their wait at half.");      // BACK IN FIVE MINUTES
