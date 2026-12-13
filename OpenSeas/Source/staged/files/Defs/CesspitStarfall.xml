@@ -119,4 +119,24 @@
     <pathCost>14</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 303: the StarJelly's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarJellyLit</defName>
+    <label>star jelly, a lantern set by it</label>
+    <description>A lump of star jelly at night with a lantern set down beside it, left by one of the watchers who go out on the black after dark to see where the stars come down and mark what they find; the light shines through the jelly and shows the bubbles in it, and the dust round about is printed with boots. Taken apart: the jelly, scooped up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StarJellyLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

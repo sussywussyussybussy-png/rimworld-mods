@@ -360,6 +360,7 @@ namespace OpenSeas
             { "IceHummock",     new[] { Y("OS_IceBlock", 1, 3) } },                              // round 228: the aurora shelf
             { "LichenMat",      new[] { Y("Hay", 4, 8) } },                                      // round 280: lichen fed on the lights
             { "EiderNest",      new[] { Y("Cloth", 2, 4) } },                                   // round 302: the aurora shelf's eider down
+            { "EiderNestLit", new[] { Y("Cloth", 2, 4) } },                                      // round 303: its night twin
             { "Waymark",        new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } },  // round 257: the watchers' waymarks
             { "WaymarkLit",   new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } }, // round 259: its night twin
             { "ColdChimney",    new[] { Y("Steel", 8, 14), Y("Gold", 0, 2) } },                // round 176: the brine vents
@@ -463,6 +464,7 @@ namespace OpenSeas
             { "WishCairnLit", new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },   // round 200: its night twin
             { "Tektites",       new[] { Y("OS_PitGlass", 1, 2) } },                              // round 232: the starfall
             { "StarJelly",      new[] { Y("InsectJelly", 3, 6) } },                              // round 300: the starfall's star jelly
+            { "StarJellyLit", new[] { Y("InsectJelly", 3, 6) } },                                 // round 303: its night twin
             { "ProspectHole",   new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 264: the starfall's test holes
             { "ProspectHoleLit", new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 267: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
@@ -647,6 +649,7 @@ namespace OpenSeas
             { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
             { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
             { "WellFern", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } },   // round 293: the wishing floor's hart's-tongue ferns
+            { "WellFernLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } }, // round 303: its night twin
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },
             // the drowned garden and the glass garden

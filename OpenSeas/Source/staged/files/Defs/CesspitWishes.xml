@@ -155,4 +155,24 @@
     <pathCost>10</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 303: the WellFern's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WellFernLit</defName>
+    <label>hart's-tongue ferns, a candle among them</label>
+    <description>A clump of the wells' ferns at night with a candle stood in the damp silt among them on a flat stone, left by someone who came down to the wishing floor to make a wish of their own and had nothing to throw; the light shines on the wet tongues of the leaves and on the coins half sunk round them. Taken apart: a handful of leaves fit to bind on a cut, and the rest good only for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WellFernLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

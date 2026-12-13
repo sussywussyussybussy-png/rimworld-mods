@@ -170,4 +170,24 @@
     <pathCost>10</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 303: the EiderNest's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EiderNestLit</defName>
+    <label>eider nest, a gatherer's lantern by it</label>
+    <description>An eider nest at night with a down-gatherer's lantern set by it, for the gatherers go round the colony after dark while the hens are off feeding and take a little of the down from each nest and no more; the light makes the down look warmer than it is. Taken apart: the down, gathered.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EiderNestLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
