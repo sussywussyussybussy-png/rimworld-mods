@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XV (PitStratumLifeXV.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClockworkTurtle</defName>
+    <label>clockwork turtle</label>
+    <description>A tin turtle from the shelves of the drowned toyshop: its shell lithographed in red and gold and green, scute by scute, its flippers stamped out of tin and fixed on with pins, and the brass key standing up out of its back. Wound up, it paddles off across the boards with its head going side to side. Run down, it waits. Something in it is alive; nobody has found out what.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClockworkTurtle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PortraitPuffer</defName>
+    <label>portrait puffer</label>
+    <description>A pufferfish of the drowned photographer's studio, sandy and spotted above and white beneath, with big solemn eyes. When anyone comes in it swims up into the velvet chair in front of the cameras, puffs itself round as a ball with every spine out, and sits there quite still, as people used to for the long exposure, waiting for the cap to come off the lens.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PortraitPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bonnethead</defName>
+    <label>bonnethead</label>
+    <description>The smallest of the hammerheads, grey above and white below, its head flattened into a rounded shovel. In the drowned town hall it keeps the council chamber: at night it swims to the mayor's desk and knocks its head on it, once, twice, three times, like a gavel, until everything in the chamber is quiet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bonnethead</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>34.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WishKoi</defName>
+    <label>wish koi</label>
+    <description>A koi of the wishing floor, red-gold and white, with whiskers and fins like trailing silk. It noses over the coins all day, turning them with its mouth as if reading them, and now and then it brings one to a diver balanced on its lip, and waits while they make a wish on it. Some of the wishes come true.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishKoi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PufferPortrait</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sat for a portrait</label>
+        <description>A pufferfish sat in the velvet chair in the drowned studio as if for its portrait, and I stood beside it with my hand on its back and held still too. Somewhere, I like to think, there is a picture of the two of us.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
