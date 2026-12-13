@@ -91,4 +91,18 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 372: the bloom's nursery, polyps on old shells and stones (PitPlacesG.BloomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PolypBed</defName>
+    <label>polyp bed</label>
+    <description>Where the bloom comes from: an old cockle shell or a flat stone lying on the pink silt, furred all over with the jellies' polyps, each a little pale cup with a ring of threads, too small to see one alone. In the cold some of them grow up into stacks of saucers, and the top saucer peels off and swims away pulsing, an eight-armed star the size of a fingernail, and in a season it is a jellyfish. Every jelly in the bloom began on a shell like this one. Taken apart: a scraping of the polyps off the shell, which is jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PolypBed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

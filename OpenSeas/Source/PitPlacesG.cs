@@ -1340,6 +1340,29 @@ namespace OpenSeas
                     fallen.Add(c);
                 }
             }
+            // (round 372) where the bloom comes from: out on the pink silt between the arms, old shells and flat stones
+            // furred over with the jellies' polyps, some grown into stacks of saucers that peel off the top as baby jellies;
+            // flat on the silt, so the bloom stays open, clear of the conchs, the crocks and anything standing
+            ThingDef polyps = F("PolypBed");
+            for (int z = 8; polyps != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 16f || !Chance(0.5f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in cdrifts) if ((o - v).magnitude < 6f) ok = false;
+                    foreach (IntVec3 o in crocks) if ((p.V(o) - v).magnitude < 7f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 pn = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(pn) && pn.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, polyps, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, polyps, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the amber trench
