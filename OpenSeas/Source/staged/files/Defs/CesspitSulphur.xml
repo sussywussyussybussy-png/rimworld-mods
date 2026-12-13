@@ -251,4 +251,24 @@
     <pathCost>18</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 335: the Travertine's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TravertineLit</defName>
+    <label>travertine terraces, candles on their lips</label>
+    <description>The travertine terraces at night with the bathers' candles stood along their lips: those who come down to sit in the warm basins after dark set a stub on every ledge they pass, and the light goes into the still water in each little pool and lies there, so the whole slope shines in steps, one pool above the next. The steam takes the smell of the wax. Taken apart: the stone, good limestone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TravertineLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>18</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

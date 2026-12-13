@@ -71,4 +71,24 @@
     <pathCost>8</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 335: the Knitbone's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KnitboneLit</defName>
+    <label>knitbone, a gatherer's lantern by it</label>
+    <description>Knitbone at night with a gatherer's lantern set down beside it: the old wives say the leaves are best cut with the dew on them, after dark, when the choir is quietest, and leave the lamp on the sand while they work along the clump. The bells hang closed in the lamplight. Taken apart: an armful of leaves and the black root.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KnitboneLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

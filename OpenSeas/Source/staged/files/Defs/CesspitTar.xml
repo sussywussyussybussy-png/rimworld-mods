@@ -294,4 +294,24 @@
     <pathCost>4</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 335: the WarningStake's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WarningStakeLit</defName>
+    <label>warning stake, its rag alight</label>
+    <description>A warning stake at dusk with its rag of pitch set alight, as the skimmers light them all down the safe ways when the light goes, so that two lines of small fires show where the ground has held and the dark between the pits is left to itself. The pitch burns a long while, smoky and sullen, and smells of the flats. Taken apart: the stake and what is left of the rag.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WarningStakeLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>4</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
