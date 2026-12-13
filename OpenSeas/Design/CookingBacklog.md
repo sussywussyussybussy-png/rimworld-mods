@@ -6290,6 +6290,11 @@ What is there now:
 
 Builds clean. Not tested in game.
 
+### Cloud bar round (13 Dec), bushi of the year
+
+Was: leviathan bushi shaved over a plate was the same whichever year its leviathan fell.
+Now: bushi shaved while any leviathan on its board was slain within the year is the year's bushi, chalked up on the menu stand, a quarter star more (PitLeviathanDishes.OfTheYear, inside Shave). A leviathan slain in more than one year (first slaying over a year before its last) gets the diner's verdict on which year's was better, seeded on the slaying so it holds steady. Backlog 323 struck; idea 324 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6681,7 +6686,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
 321. ~~**The board in order.**~~ Done 13 Dec (cloud).
 322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
-323. **Bushi of the year.** The first bushi of a leviathan slain this year is announced on the menu stand as the year's: shaved at the bar it is worth a quarter star more until the next of that leviathan is slain, and a diner who tastes both says which year was better.
+323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).
+324. **The bushi plane.** A proper plane for the bushi, made at the smithy from steel and a scrap of leviathan bone, shaves it thin as paper: a block lasts twice as many plates, and a diner who watches it shaved takes a small memory of the curl of it.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

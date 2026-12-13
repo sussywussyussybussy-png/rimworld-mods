@@ -621,7 +621,32 @@ namespace OpenSeas
             Thing one = b.stackCount > 1 ? b.SplitOff(1) : b;
             if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
             why += ", with leviathan bushi shaved over it, " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " smoked hard as wood, the flakes curling in the heat of the rice, which made it taste of the deep";
-            return BushiStars;
+            return BushiStars + OfTheYear(on, ref why);
+        }
+
+        // BUSHI OF THE YEAR (13 Dec, backlog 323): bushi of a leviathan slain within the year is the year's bushi, chalked up
+        // on the menu stand as such, YearStars more. A leviathan slain in more than one year (its first slaying over a year
+        // before its last) has been tasted in more than one year too, and the diner says which year's was better.
+        public const float YearStars = 0.25f;
+
+        static float OfTheYear(List<PitLeviathan> on, ref string why)
+        {
+            int now = Find.TickManager.TicksGame;
+            for (int i = 0; i < on.Count; i++)
+            {
+                PitLeviathanRecord r = PitLeviathans.Rec(on[i].Key);
+                if (r == null || r.lastSlainTick < 0 || now - r.lastSlainTick >= GenDate.TicksPerYear) continue;
+                why += ", and it was this year's, chalked up on the menu stand as the bushi of the year";
+                if (r.firstSlainTick >= 0 && r.lastSlainTick - r.firstSlainTick >= GenDate.TicksPerYear)
+                {
+                    bool better = Rand.ValueSeeded(r.lastSlainTick ^ 0x5b17) < 0.6f;
+                    why += better
+                        ? " (better than the old year's, the diner said, who had tasted both: rounder, the smoke gone further in)"
+                        : " (not a patch on the old year's, the diner said, who had tasted both, though they ate every flake)";
+                }
+                return YearStars;
+            }
+            return 0f;
         }
 
         // THE LEVIATHAN ABROAD (13 Dec), at a pit sushi bar only, which stands on the cesspit's own beach: while a leviathan
