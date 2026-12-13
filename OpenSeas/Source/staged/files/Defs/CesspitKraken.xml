@@ -101,4 +101,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 409: the kraken's garden's arm drags and spat beaks (PitPlacesH.cs, KrakenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ArmDrags</defName>
+    <label>arm drags</label>
+    <description>Where an arm tip dragged across the silt in the night: a long groove ploughed into the floor, curling the way the arms curl, its lips heaped up on either side and the round prints of the suckers pressed down along one edge, smaller and smaller toward the end, where the tip lifted off and left a little fan of silt. They cross the open floor well away from any arm that is standing, and none of them leads back to a hole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ArmDrags</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidBeaks</defName>
+    <label>spat beaks</label>
+    <description>What the kraken coughs up after a meal, as a sperm whale does: a heap of squid beaks, black and glossy at the hooked points and going brown and clear toward the thin wings the jaw muscles held, a pale amber pen or two lying among them, all on a dull slick of old ink. The beaks are of squid a good deal bigger than any that has been seen down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidBeaks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.04</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

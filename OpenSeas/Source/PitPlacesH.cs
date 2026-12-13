@@ -541,6 +541,41 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, shed, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, shed, c.x, c.z);
                 }
+            // (round 409) out on the open floor, well away from the standing arms, the grooves an arm tip ploughed as it
+            // dragged by in the night; and down on the dark abyss floor, the heaps of beaks the kraken coughs up after a meal
+            ThingDef drags = F("ArmDrags"), beaks = F("SquidBeaks");
+            for (int z = 7; drags != null && beaks != null && z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < holes.Count && ok; i++) if ((holes[i] - v).magnitude < holeR[i] + 2.5f) ok = false;
+                    if (!ok) continue;
+                    bool low = c.GetTerrain(p.map) == p.lo;
+                    ThingDef what = low ? beaks : drags;
+                    if (!low)
+                    {
+                        for (int dx = -4; dx <= 4 && ok; dx++)
+                            for (int dz = -4; dz <= 4 && ok; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (p.In(q) && p.Solid(q)) ok = false;
+                            }
+                        if (!ok) continue;
+                    }
+                    if (!Chance(low ? 0.3f : 0.36f)) continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(q) && q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the pearl beds
