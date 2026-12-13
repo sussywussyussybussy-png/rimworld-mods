@@ -1581,6 +1581,30 @@ namespace OpenSeas
                     if (!ok || wet < 17 || !G_Room(p, xeno, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, xeno, c.x, c.z);
                 }
+            // (round 418) the tops of the great slabs were still the barest floor in the cesspit: the stone is crazed where
+            // the weight of every floor below has come on it, the cracks filled white, and in little cones here and there
+            // the grit that sifts down out of the dark from the floor above, which nobody has seen. Never by a false hole
+            // or the hole, nor beside anything standing
+            ThingDef crazeD = F("StressCracks"), gritD = F("SiftedGrit");
+            for (int sx = 7; crazeD != null && gritD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 8f) || c.GetTerrain(p.map) != p.hi || !Chance(0.4f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 6f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    ThingDef what = Chance(0.6f) ? crazeD : gritD;
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the leviathan's road

@@ -203,4 +203,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 418: on the tops of the great slabs (PitPlacesH.cs UnbottomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StressCracks</defName>
+    <label>stress cracks</label>
+    <description>The black stone of the slab crazed all over in a web of hairline cracks, each one filled white with something that has grown in it, so the stone looks like old glaze. It is the weight: every floor of the unbottom bears on the one below it, all the way down, and the stone is giving, very slowly, a crack at a time. Lay your ear on it and you can hear it tick.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StressCracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SiftedGrit</defName>
+    <label>sifted grit</label>
+    <description>A little cone of grey grit and pebbles on the slab, perfectly round, as if poured out of an egg timer, and a few grains still landing on top of it out of the dark overhead. It is sifting down from the floor above, through some crack in it nobody has found. The pebbles are worn smooth on one side, as if they had lain a long time in running water, somewhere up there.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SiftedGrit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
