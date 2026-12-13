@@ -455,6 +455,10 @@ namespace OpenSeas
             { "Fish_Pit_ProvingPuffer", Spines },            // it rises all at once, crust and spines
             { "Fish_Pit_EscapementCrab", ShellUp },          // it stops, mid-tick, and shuts
             { "Fish_Pit_ValveClam", ShellUp },               // it shuts, and the beat goes on without it
+            { "Fish_Pit_ShantyMidshipman", Alarm },          // the stratum's new life, IV: the hum goes up to a grunt, and they all hear it
+            { "Fish_Pit_RoseShrimp", Shy },                  // the cloud of them comes apart and drifts off
+            { "Fish_Pit_WheelOctopus", Shy | Ink },          // an octopus: a cloud of grey slip, and gone
+            { "Fish_Pit_ShagreenDogfish", Curious },         // a catshark comes nosing at what is new
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
