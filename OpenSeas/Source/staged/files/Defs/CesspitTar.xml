@@ -97,4 +97,18 @@
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
   </ThingDef>
+  <!-- Round 252: the drowned wood out on the flat (PitPlacesG.cs, TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchedSnag</defName>
+    <label>pitched snag</label>
+    <description>A dead tree that was standing here before the pitch came up out of the ground, and is standing still: the pitch climbed it from the roots and soaked through it and kept it, black and shining, every twig whole. It hangs off the branches in slow drops that take a day to fall. Crows sit in them, and the beetles that live on the flat climb the trunks to get above it. Taken apart: the wood, soaked so full of pitch it burns like a torch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchedSnag</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+  </ThingDef>
 </Defs>

@@ -1529,6 +1529,32 @@ namespace OpenSeas
                     mounds.Add(p.V(c));
                 }
             }
+            // (round 252) a drowned wood: dead trees that stood here before the pitch came up, soaked through with it and
+            // kept standing, in little groves out on the flat, and one or two alone; never at a pit's lip nor by a camp
+            ThingDef snag = F("PitchedSnag");
+            List<Vector3> groves = new List<Vector3>(), snags = new List<Vector3>();
+            int ngrove = Mathf.RoundToInt(p.Reach * 0.1f), nlone = Mathf.RoundToInt(p.Reach * 0.1f);
+            for (int t = 0; t < (ngrove + nlone) * 10 && snag != null && groves.Count < ngrove + nlone; t++)
+            {
+                Vector3 at = PlaceSpot(p, 10, 14f);
+                bool ok = true;
+                for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - at).magnitude < radii[i] + 6f) ok = false;
+                foreach (Vector3 o in camps) if ((o - at).magnitude < 12f) ok = false;
+                foreach (Vector3 o in groves) if ((o - at).magnitude < 16f) ok = false;
+                if (!ok) continue;
+                groves.Add(at);
+                int trees = groves.Count <= ngrove ? Rand.RangeInclusive(3, 6) : 1;
+                for (int k = 0; k < trees * 6 && trees > 0; k++)
+                {
+                    IntVec3 c = (at + (k == 0 ? Vector3.zero : Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2.2f, 5f))).ToIntVec3();
+                    bool clear = true;
+                    foreach (Vector3 o in snags) if ((o - p.V(c)).magnitude < 2.2f) clear = false;
+                    foreach (Vector3 o in mounds) if ((o - p.V(c)).magnitude < 3f) clear = false;
+                    if (!clear || !G_Room(p, snag, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, snag, c.x, c.z);
+                    snags.Add(p.V(c)); trees--;
+                }
+            }
             G_End(p, 4f);
         }
 
