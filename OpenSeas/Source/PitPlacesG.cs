@@ -1118,6 +1118,41 @@ namespace OpenSeas
                 PutBig(p, sledge, c); sledges--;
                 if (t < 10) t = 9;   // one by the ring is enough; the rest go to the floes
             }
+            // (round 257) the watchers' waymarks: stone figures with their arms out, stood up a long stride apart in lines that
+            // come in from the edges of the shelf to the ring, so that anyone walking out under the lights can find it; the
+            // lines keep off the hole
+            ThingDef waymark = F("Waymark");
+            List<Vector3> marks = new List<Vector3>();
+            int lines = p.Reach > 85f ? 3 : 2;
+            for (int t = 0; t < 30 && waymark != null && lines > 0; t++)
+            {
+                Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)), side = new Vector3(-dir.z, 0f, dir.x);
+                float far = 12f;
+                bool clear = true;
+                while (true)
+                {
+                    IntVec3 q = (ring + dir * (far + 1f)).ToIntVec3();
+                    if (!q.InBounds(p.map) || q.DistanceToEdge(p.map) < 12) break;
+                    if ((p.V(q) - p.MidV).magnitude < p.keep + 12f) clear = false;
+                    far += 1f;
+                }
+                if (!clear || far < 40f) continue;
+                bool apart = true;
+                foreach (Vector3 o in marks) if ((o - (ring + dir * far)).magnitude < 30f) apart = false;
+                if (!apart) continue;
+                lines--;
+                for (float u = far; u > 12f; u -= Rand.Range(13f, 16f))
+                {
+                    for (int k = 0; k < 4; k++)
+                    {
+                        IntVec3 c = (ring + dir * (u - k * 0.8f) + side * Rand.Range(-1.5f, 1.5f)).ToIntVec3();
+                        if (!G_Room(p, waymark, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, waymark, c.x, c.z);
+                        marks.Add(p.V(c));
+                        break;
+                    }
+                }
+            }
             // (round 228) ice hummocks out over the dark floor, come down off the floes and never melted
             ThingDef hummock = F("IceHummock");
             List<Vector3> hums = new List<Vector3>();
