@@ -487,6 +487,25 @@ namespace OpenSeas
                 if (c.InHorDistOf(p.mid, 16f) || !G_Room(p, mat, c, 1) || !G_Room(p, mat, m, 1) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
                 Put(p, mat, c.x, c.z); Put(p, mat, m.x, m.z); pairs--;
             }
+            // (round 261) out on the glass sand round the oval, where the cutters threw what cracked under the chisel: heaps of
+            // mirror shards, in pairs across the seam like everything else; the oval itself is left clear
+            ThingDef shards = F("MirrorShards");
+            List<Vector3> heaps = new List<Vector3>();
+            int wantHeaps = Mathf.RoundToInt(p.Reach * 0.14f);
+            for (int t = 0; t < wantHeaps * 12 && shards != null && heaps.Count < wantHeaps * 2; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(10, cx - 4), 0, Rand.Range(10, p.H - 10));
+                IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                if (!c.InBounds(p.map) || !m.InBounds(p.map) || c.GetTerrain(p.map) != p.lo || m.GetTerrain(p.map) != p.lo) continue;
+                if (c.DistanceToEdge(p.map) < 8 || m.DistanceToEdge(p.map) < 8) continue;
+                float ex = (c.x - p.MidV.x + 0.5f) / rx, ez = (c.z - p.MidV.z + 0.5f) / rz;
+                if (ex * ex + ez * ez < 1.15f) continue;                                                  // off the oval, out on the sand
+                bool ok = true;
+                foreach (Vector3 o in heaps) if ((o - p.V(c)).magnitude < 10f) ok = false;
+                if (!ok || !G_Room(p, shards, c, 1) || !G_Room(p, shards, m, 1) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                Put(p, shards, c.x, c.z); Put(p, shards, m.x, m.z);
+                heaps.Add(p.V(c)); heaps.Add(p.V(m));
+            }
         }
 
         // ---------------------------------------------------------------- the prism caves

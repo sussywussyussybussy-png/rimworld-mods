@@ -45,4 +45,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 261: the cutters' spoiled cuts, out on the glass sand in pairs (PitPlacesH.cs, MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MirrorShards</defName>
+    <label>mirror shards</label>
+    <description>Where the cutters threw what cracked under the chisel: a heap of broken mirror on the glass sand, every shard showing its own scrap of the dark water above, or a whole slab dropped and cracked across, or a chisel worn down to nothing thrown on top of the rest. Across the seam lies the same heap, cracked the same way. Taken apart: the silvering off the backs, and the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MirrorShards</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
 </Defs>
