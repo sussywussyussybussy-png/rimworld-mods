@@ -170,4 +170,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 384: anchor ice growing on the shingle (PitPlacesG.cs BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AnchorIce</defName>
+    <label>anchor ice</label>
+    <description>Where the water is colder than freezing, ice grows on the floor itself: rosettes of thin clear platelets on the stones of the shingle, each one no thicker than a fingernail, standing out every way like the petals of something. They build up and up until the ice is lighter than the stone it is holding, and then it lets go of the floor and floats up out of the brinicle field, stone and all, with whatever was living on the stone caught in it: an urchin, a sea star, a sponge. A diver can hear it ticking as it grows. Taken apart: a block of clear ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AnchorIce</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

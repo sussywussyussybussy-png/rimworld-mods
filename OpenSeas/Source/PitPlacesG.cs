@@ -1023,6 +1023,28 @@ namespace OpenSeas
                     p.Disc(p.V(c), 1.6f, delegate(IntVec3 q) { if (p.In(q) && !p.Solid(q) && q.GetTerrain(p.map) != brine) p.Floor(q, clearIce); });
                     Put(p, bubD, c.x, c.z);
                 }
+            // (round 384) the shingle patches were still bare: anchor ice growing on their stones, rosettes of platelets that
+            // build until they lift a stone off the floor; only well inside a patch of shingle (not on the thin pressure
+            // cracks), never under a shelf, and clear of what is already down
+            ThingDef anchorIce = F("AnchorIce");
+            for (int z = 8; anchorIce != null && z < p.H - 8; z += 7)
+                for (int x = 8; x < p.W - 8; x += 7)
+                {
+                    if (!Chance(0.6f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || p.map.roofGrid.Roofed(c) || c.GetTerrain(p.map) != p.lo) continue;
+                    int shingle = 0;
+                    bool ok = true;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine) { ok = false; continue; }
+                            if (q.GetTerrain(p.map) == p.lo) shingle++;
+                        }
+                    if (!ok || shingle < 14 || !G_Room(p, anchorIce, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, anchorIce, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the twilight shelf
