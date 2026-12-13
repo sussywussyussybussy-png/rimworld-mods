@@ -71,6 +71,7 @@ namespace OpenSeas
             "Fish_Pit_SeaButterfly", "Fish_Pit_QueueLobster", "Fish_Pit_SalpChain", "Fish_Pit_HorseshoeCrab",
             "Fish_Pit_SandDollar", "Fish_Pit_Cutlassfish", "Fish_Pit_Bristlemouth", "Fish_Pit_FrilledShark",
             "Fish_Pit_VentShrimp", "Fish_Pit_BigfinSquid", "Fish_Pit_GiantAmphipod", "Fish_Pit_SuckerOctopus",
+            "Fish_Pit_WhaleLouse", "Fish_Pit_FlyingFish", "Fish_Pit_HeartUrchin", "Fish_Pit_Stonefish",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -504,6 +505,10 @@ namespace OpenSeas
                 case "Fish_Pit_BigfinSquid": return i == 0 ? "beak" : "elbowed arm";
                 case "Fish_Pit_GiantAmphipod": return i == 0 ? "mandibles" : "legs";
                 case "Fish_Pit_SuckerOctopus": return i == 0 ? "beak" : "lit arm";
+                case "Fish_Pit_WhaleLouse": return i == 0 ? "mouthparts" : "hooked legs";
+                case "Fish_Pit_FlyingFish": return i == 0 ? "mouth" : "wing-fin";
+                case "Fish_Pit_HeartUrchin": return i == 0 ? "mouth" : "spines";
+                case "Fish_Pit_Stonefish": return i == 0 ? "frowning mouth" : "venom spines";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";

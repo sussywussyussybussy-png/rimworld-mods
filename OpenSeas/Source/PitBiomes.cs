@@ -143,7 +143,7 @@ namespace OpenSeas
                 A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel", "Fish_Pit_MeteorSnail", "Fish_Pit_Stargazer"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel", "Fish_Pit_Constellation")),
             // Fish_Pit_BoneScorpion is a bone giant petrel since redesign 67 (9 Dec).
             new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
-                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark")),
+                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora", "Fish_Pit_WhaleLouse"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark")),
             // Fish_Pit_MoonSpider is a silver moonrat and Fish_Pit_CraterCrab a crater lugworm since redesign 68 (9 Dec).
             new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
                 A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab", "Fish_Pit_CirclePuffer"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine")),
@@ -153,13 +153,13 @@ namespace OpenSeas
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
             // Fish_Pit_SkyRay is a sky flying snake, Fish_Pit_CloudWhale a cloud ankylosaurus, Fish_Pit_StormEel a storm deinonychus and Fish_Pit_RainJelly a rain pitohui since redesign 70 (9 Dec).
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
-                A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish", "Fish_Pit_MurmurSprat")),
+                A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale", "Fish_Pit_FlyingFish"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish", "Fish_Pit_MurmurSprat")),
             // Fish_Pit_PulseCrab is a pulse flea, Fish_Pit_Corpuscle a corpuscle water penny, Fish_Pit_HeartJelly a bleeding-heart dove and Fish_Pit_VeinEel a vein Gila monster since redesign 71 (9 Dec).
             new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
-                A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell", "Fish_Pit_ValveClam")),
+                A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle", "Fish_Pit_HeartUrchin"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell", "Fish_Pit_ValveClam")),
             // Fish_Pit_MarbleCrab is a marble fairy tern, Fish_Pit_MosaicFish a mosaic quail, Fish_Pit_HallWarden a hall entelodont, Fish_Pit_PlinthOctopus a plinth baboon and Fish_Pit_Sexton a sexton naked mole-rat since redesign 72 (9 Dec).
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
-                A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton", "Fish_Pit_VigilPinecone")),
+                A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish", "Fish_Pit_Stonefish"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton", "Fish_Pit_VigilPinecone")),
             // Fish_Pit_PageLouse is a page cockroach, Fish_Pit_Archivist an archivist giant anteater (an archivist orangutan since redesign 76), Fish_Pit_ShelfMoray a shelf book scorpion and Fish_Pit_CandleJelly a candle honeyguide since redesign 73 (9 Dec).
             new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",
                 A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist", "Fish_Pit_PaperNautilus"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly")),

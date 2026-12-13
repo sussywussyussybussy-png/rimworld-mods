@@ -531,6 +531,10 @@ namespace OpenSeas
             { "Fish_Pit_BigfinSquid", Shy },                 // it hangs at the edge of the lamp, and is gone
             { "Fish_Pit_GiantAmphipod", Curious },           // it comes to anything that stops moving
             { "Fish_Pit_SuckerOctopus", Shy },               // it closes its hand of lights and drifts off
+            { "Fish_Pit_WhaleLouse", Curious },              // it hooks on to a diver's suit, as it would a whale
+            { "Fish_Pit_FlyingFish", Shy },                  // the shoal takes off and glides away
+            { "Fish_Pit_HeartUrchin", Shy },                 // it burrows back into the red floor
+            { "Fish_Pit_Stonefish", Shy },                   // it shuffles off on its fins, slow, like stone moving
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

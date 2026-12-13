@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXIII (PitStratumLifeXXIII.cs, 13 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WhaleLouse</defName>
+    <label>whale louse</label>
+    <description>A whale louse of the leviathan's road: a flat pale amphipod as big as a hand, its body in wide plates and its legs ending in hooks made for holding on in the scars and creases of a great whale's hide. These ride whatever wore the road, and drop off along it. They still have flakes of that hide on their hooks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WhaleLouse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FlyingFish</defName>
+    <label>flying fish</label>
+    <description>A flying fish of the drowned sky: a slim fish, blue-backed and silver-bellied, with great clear fins it spreads like a swallow's wings, and the lower lobe of its tail long, to flick off the water with. Here there is no surface to fly over, only the white cloud of the floor, and it flies over that.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlyingFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HeartUrchin</defName>
+    <label>heart urchin</label>
+    <description>A heart urchin of the beating heart: a sea potato, shaped like the heart on a playing card and furred with short rose-brown spines combed back, a flower of four petals pricked down its back. It burrows in the warm red floor and, held in the hand, swells and settles in time with the layer.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HeartUrchin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Stonefish</defName>
+    <label>stonefish</label>
+    <description>A stonefish of the drowned hall: a lump of grey-green stone with warts and weed growing on it, a downturned frowning mouth, small red eyes high up, and along its back a row of spines with a venom that kills. It lies at the feet of the statues and is better made than any of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Stonefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HeartUrchin</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held a heart urchin</label>
+        <description>I held a heart urchin in the beating heart, and it swelled and settled in my hand in time with the whole layer, and then with me. I could feel my own heart doing it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
