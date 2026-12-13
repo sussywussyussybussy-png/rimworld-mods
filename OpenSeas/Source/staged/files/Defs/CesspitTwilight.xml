@@ -72,4 +72,18 @@
     <pathCost>20</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 325: squid egg mops in spawning beds on the lower shelves (PitPlacesG.cs TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SquidEggMops</defName>
+    <label>squid egg mops</label>
+    <description>A mop of squid eggs on the lower shelf: dozens of soft capsules as long as a finger, each fixed by its foot to the same scrap of shell and the whole bundle lolling in the current like a wet mop head. The squid come up out of the dark to spawn here all together, each laying her fingers among the others', and then go back down and do not come again. The fresh capsules are clear as jelly with the eggs in them like beads; older ones have gone cloudy, and in them the young can be seen curled up, each with two black eyes too big for it, already flashing now and then with a light of their own. Taken apart: a clutch of the eggs, soft-shelled and still alive.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SquidEggMops</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

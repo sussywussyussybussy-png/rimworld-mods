@@ -1043,6 +1043,33 @@ namespace OpenSeas
                     k++;
                 }
             }
+            // (round 325) the squids' spawning beds out on the lower shelves, below the middle step and above the abyss's
+            // edge: mops of egg capsules close together, each laid among the others'; never on a step or its fall of
+            // stones, and clear of the coral stands and the sponge gardens
+            ThingDef mops = F("SquidEggMops");
+            List<Vector3> beds = new List<Vector3>();
+            int nbed = Mathf.RoundToInt(p.Reach * 0.14f);
+            for (int t = 0; t < nbed * 25 && mops != null && beds.Count < nbed; t++)
+            {
+                Vector3 at = PlaceSpot(p, 9, 12f);
+                float u = G_Dot(at - p.MidV, down);
+                if (u < steps[1] + 7f || u > 86f) continue;
+                bool ok = true;
+                for (int i = 0; i < steps.Length; i++) if (Mathf.Abs(u - steps[i]) < 8f) ok = false;
+                foreach (Vector3 o in beds) if ((o - at).magnitude < 15f) ok = false;
+                foreach (Vector3 o in stands) if ((o - at).magnitude < 7f) ok = false;
+                if (!ok) continue;
+                int wantMo = Rand.RangeInclusive(4, 7), gotMo = 0;
+                for (int u2 = 0; u2 < 40 && gotMo < wantMo; u2++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (!G_Room(p, mops, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, mops, c.x, c.z);
+                    gotMo++;
+                }
+                if (gotMo > 0) beds.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom
