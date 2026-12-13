@@ -1338,6 +1338,38 @@
     <tradeability>Sellable</tradeability>
   </ThingDef>
 
+  <!-- THE RIVAL'S SIGN (Source/RivalSign.cs): not buildable, sent with the purse by a rival seen off. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_RivalSign</defName>
+    <label>rival's signboard</label>
+    <description>A rival bar's signboard, taken down off its door and sent over packed in straw with the purse when the feud was lost: a long board of dark lacquered wood with the bar's name brushed on it in gold and its own sign painted at the end, the paper lantern that hung beside it tied on with string. It is a good board, and whoever hangs it up is saying something by it.</description>
+    <thingClass>OpenSeas.Building_RivalSign</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/RivalSign</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>6</Mass>
+      <MarketValue>150</MarketValue>
+      <WorkToBuild>200</WorkToBuild>
+    </statBases>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
   <!-- Sake: a drink for the bar (Building_SushiBar.Sake). Modelled on the game's beer; brewed straight from rice. -->
   <ThingDef ParentName="DrugBase">
     <defName>OS_Sake</defName>

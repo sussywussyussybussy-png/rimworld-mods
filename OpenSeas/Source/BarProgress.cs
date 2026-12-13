@@ -3039,7 +3039,9 @@ namespace OpenSeas
                 w.beatenRivals.Add(w.rivalName + ", seen off " + w.feudWon + " to " + w.feudLost + " by " + bar.Label);
                 int gift = 400 + 50 * w.feudWon;
                 bar.FeudGift(gift);
-                Find.LetterStack.ReceiveLetter("The feud is over", w.rivalName + " has had enough. " + w.feudWon + " of its people have been shown the door of " + bar.Label + ", and the town now says which of the two is the better bar. A purse of " + gift + " silver has come with a short note: no more will be sent. It lies at the bar.", LetterDefOf.PositiveEvent, new LookTargets(bar));
+                bool signSent = Building_RivalSign.Send(bar, w.rivalName, w.feudWon, w.feudLost);       // THE RIVAL'S SIGN (RivalSign.cs)
+                Find.LetterStack.ReceiveLetter("The feud is over", w.rivalName + " has had enough. " + w.feudWon + " of its people have been shown the door of " + bar.Label + ", and the town now says which of the two is the better bar. A purse of " + gift + " silver has come with a short note: no more will be sent. It lies at the bar."
+                    + (signSent ? "\n\nWith it, packed in straw, is " + w.rivalName + "'s own signboard, taken down off its door. Hang it where you like." : ""), LetterDefOf.PositiveEvent, new LookTargets(bar));
             }
             else if (w.feudLost >= 3 && w.feudLost >= w.feudWon + 2)
             {

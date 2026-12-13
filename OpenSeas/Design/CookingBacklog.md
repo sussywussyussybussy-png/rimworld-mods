@@ -5877,6 +5877,14 @@ any score, is thought a quarter star better ("the stews the town comes here for 
 and the ledger's rival line says how many days are left. A new rival starts afresh. ErrorOnce 81241008.
 Files: Source/BarProgress.cs (Rival: MenuChanged, OldStyle; BarWorld), Source/SushiBar.cs (Finished)
 
+### Cloud bar round (13 Dec), the rival's sign
+When a feud is won, the rival sends its own signboard with the purse: OS_RivalSign (Building_RivalSign, not
+buildable, minified, Beauty 12, 2x1), packed at the bar's interaction cell. It remembers the rival's name, the score
+and the bar that won: its label is "sign of The Jade Carp" and its inspect pane says "Taken down from The Jade Carp,
+seen off 4 to 1 by the sushi bar." The feud letter mentions it. Art: BarArt_RivalSign.py (Cooking/RivalSign.png,
+256x128: dark lacquer, gold brushed name, a carp roundel, a red paper lantern). ErrorOnce 81241010.
+Files: Source/RivalSign.cs (new), Source/BarProgress.cs (feud end), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5898,7 +5906,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     and takes another: a letter says so, and the colony's bar is talked of for the old one for a quadrum.
 8. **Spying on the rival.** A regular can be asked (a gizmo, a little silver) to eat at the rival's and report:
     for five days the ledger shows the rival's standing to a decimal and which dish it is pushing.
-9. **The rival's sign.** A rival seen off sends its old signboard with the purse: a decoration to hang by the
+9. ~~**The rival's sign.**~~ Done 13 Dec (cloud). A rival seen off sends its old signboard with the purse: a decoration to hang by the
     bar, worth beauty, with its name and the score in its description.
 10. **A rival comes to eat.** A quadrum after a feud ends, the old rival's owner comes as an ordinary diner: five
     stars from them is written on the scroll beside their bar's name and doubles its beauty there.
