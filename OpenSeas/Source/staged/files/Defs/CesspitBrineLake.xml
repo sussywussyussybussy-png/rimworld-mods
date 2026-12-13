@@ -303,4 +303,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 413: alkali flies on the shingle and brine shrimp blooming in the lake (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AlkaliFlies</defName>
+    <label>alkali flies</label>
+    <description>A mat of little black flies on the shingle, so thick the stones under them can't be seen, crawling over each other and over the stones and into the brine and out again. They walk down under the water in a bubble of air each, to graze, and come up dry. Walk through and they lift all at once, a hum like a held note, and settle again behind. They don't bite. Nothing much eats them but the birds, and the birds can't keep up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AlkaliFlies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShrimpBloom</defName>
+    <label>brine shrimp bloom</label>
+    <description>A swirl of pink in the brine, just under its skin: brine shrimp, each one smaller than a fingernail, rowing on their backs in their thousands round and round after the scum they eat, so many that the water goes the colour of them. It is the shrimp, and what they eat, that make salt lakes pink. Their eggs lie dry in the crust for years, waiting for the water to come back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShrimpBloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

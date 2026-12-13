@@ -447,6 +447,45 @@ namespace OpenSeas
                     Put(p, poly, c.x, c.z);
                     polys.Add(v);
                 }
+            // (round 413) still bare: the shingle, the beach round the lake and the dark patches back from it, where the alkali
+            // flies lie in mats; and the open brine, where the brine shrimp bloom pink in swirls. Off the jetty's line, never
+            // beside anything standing or floating
+            ThingDef fliesD = F("AlkaliFlies"), bloomD = F("ShrimpBloom");
+            for (int sx = 7; fliesD != null && bloomD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c), off = v - p.MidV;
+                    if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 6f) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    float fromLake = (v - lake).magnitude;
+                    ThingDef what;
+                    if (tf == brine)
+                    {
+                        if (fromLake > R * 0.92f || !Chance(0.4f)) continue;
+                        bool clear = true;
+                        foreach (Vector3 o in floats) if ((o - v).magnitude < 4f) { clear = false; break; }
+                        foreach (Vector3 o in isles) if ((o - v).magnitude < 7f) { clear = false; break; }
+                        if (!clear) continue;
+                        what = bloomD;
+                    }
+                    else if (tf == p.lo)
+                    {
+                        if (!Chance(fromLake < R + 30f ? 0.6f : 0.45f)) continue;
+                        what = fliesD;
+                    }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
