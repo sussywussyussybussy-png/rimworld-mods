@@ -330,4 +330,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 383: the SulphurDruses's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurDrusesLit</defName>
+    <label>sulphur druses, burning blue</label>
+    <description>Sulphur druses at night, burning: something in the vents' breath has set the crystals alight, and sulphur burns with a flame so pale and blue it can only be seen in the dark. Little blue tongues of it lick up off the points, and where it melts it runs down off the crust in drops gone as red as blood. The fumes sting. Taken apart: what has not burned yet, worth refining.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurDrusesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,160,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

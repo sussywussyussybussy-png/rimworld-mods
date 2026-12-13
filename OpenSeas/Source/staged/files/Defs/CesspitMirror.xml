@@ -173,4 +173,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 383: the Quicksilver's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_QuicksilverLit</defName>
+    <label>quicksilver beads, starlit</label>
+    <description>Quicksilver beads at night: what little light comes down the hole lies in every bead and pool as a cold white star, so that the mirror floor is spotted with them, and every star has its twin across the seam. They shiver together when anyone walks near. Taken apart: the quicksilver, rolled up off the glass with a card, carries enough silver to be worth taking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/QuicksilverLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(210,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

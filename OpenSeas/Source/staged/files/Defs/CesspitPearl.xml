@@ -154,4 +154,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 383: the SandCollars's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SandCollarsLit</defName>
+    <label>sand collars, sea fireflies at them</label>
+    <description>Sand collars at night, with sea fireflies at them: specks of crustaceans no bigger than a grain of sand that come out of the sand after dark to eat the moon snails' eggs, and each one lights up blue as it goes. Here and there one rises off the collar to court, leaving a dotted line of blue going up in the water, one dot after another, each a little closer than the last. Taken apart: the sand, which is mostly crushed shell, packs into a block of something like limestone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SandCollarsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

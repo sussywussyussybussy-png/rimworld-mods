@@ -314,6 +314,9 @@ namespace OpenSeas
             new Shift("SpiralTrails", "SpiralTrailsLit", 0.4f, false, null, null),              // round 379: the acorn worms' trails glowing green
             new Shift("ShatterCones", "ShatterConesLit", 0.4f, false, null, null),              // round 379: star-dust shining in the shatter cones' grooves
             new Shift("LavaRopes", "LavaRopesLit", 0.45f, false, null, null),                   // round 379: the lava ropes' folds red-hot in the dark
+            new Shift("SulphurDruses", "SulphurDrusesLit", 0.4f, false, null, null),            // round 383: the druses' sulphur burning blue
+            new Shift("SandCollars", "SandCollarsLit", 0.4f, false, null, null),                // round 383: sea fireflies at the sand collars' eggs
+            new Shift("Quicksilver", "QuicksilverLit", 0.4f, false, null, null),                // round 383: the hole's light lying in every bead of quicksilver
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
