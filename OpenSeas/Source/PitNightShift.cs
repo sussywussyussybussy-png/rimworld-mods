@@ -293,6 +293,9 @@ namespace OpenSeas
             new Shift("PicnicRug", "PicnicRugLit", 0.35f, false, null, null),                   // round 351: a picnic with a lantern on the rug
             new Shift("SaltCairn", "SaltCairnLit", 0.5f, false, null, null),                    // round 351: a storm lantern hung on a salt cairn
             new Shift("SpeakerPost", "SpeakerPostLit", 0.6f, false, null, null),                // round 351: a speaker post with its lamp lit
+            new Shift("CandleHeart", "CandleHeartLit", 0.6f, false, null, null),                // round 355: a candle heart with every stub alight
+            new Shift("BadAirBoard", "BadAirBoardLit", 0.4f, false, null, null),                // round 355: a red lantern hung on a bad air board
+            new Shift("LawnBowls", "LawnBowlsLit", 0.3f, false, null, null),                    // round 355: a lantern set down at the end of the bowls rink
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

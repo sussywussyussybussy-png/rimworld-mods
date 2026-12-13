@@ -296,4 +296,24 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 355: the BadAirBoard's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BadAirBoardLit</defName>
+    <label>bad air board, a red lantern on it</label>
+    <description>A bad air board with a red lantern hung on it for the dark, so the hollow can be seen from a long way off when the skull cannot: the miners go round at dusk and light them, a ring of little red lights out on the flat round each place where nobody should go. Taken apart: the board and the stake, and the paint still bright.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BadAirBoardLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

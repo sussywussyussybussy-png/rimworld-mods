@@ -520,6 +520,7 @@ namespace OpenSeas
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
             { "Travertine",     new[] { Y("BlocksLimestone", 2, 3) } },                          // round 332: the sulphur springs' travertine
             { "BadAirBoard",    new[] { Y("WoodLog", 1, 3) } },                                  // round 353: the sulphur flats' bad air boards
+            { "BadAirBoardLit", new[] { Y("WoodLog", 1, 3) } },                                   // round 355: its night twin
             { "GasDead",        new[] { Y("Cloth", 0, 1) } },                                      // round 353: what died in the hollows
             { "TravertineLit", new[] { Y("BlocksLimestone", 2, 3) } },                            // round 335: its night twin
             { "WarningStake",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 333: the tar skimmers' warning stakes
@@ -587,6 +588,7 @@ namespace OpenSeas
             { "SleepingRollLit", new[] { Y("Cloth", 3, 6), Y("WoodLog", 0, 1) } },                 // round 279: its night twin
             { "Heartsease",     new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },              // round 310: the wild pansy by the veins
             { "CandleHeart",    new[] { Y("Hay", 0, 1) } },                                      // round 354: the pilgrims' candle hearts
+            { "CandleHeartLit", new[] { Y("Hay", 0, 1) } },                                       // round 355: its night twin
             { "HeartseaseLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 2) } },                // round 311: its night twin
             { "TinHeartsLit", new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } }, // round 263: its night twin
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
@@ -696,6 +698,7 @@ namespace OpenSeas
             { "Hedgerow",      new[] { Y("WoodLog", 1, 3) } },
             { "BoxHedge",      new[] { Y("WoodLog", 1, 3) } },
             { "LawnBowls",     new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },
+            { "LawnBowlsLit", new[] { Y("WoodLog", 1, 2), Y("Steel", 0, 1) } },  // round 355: its night twin
             { "PicnicRug",     new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },
             { "PicnicRugLit", new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },  // round 351: its night twin
             // round 75: the ship graveyard: its boats with their riding lights, and the wrecks' ribs and rudders

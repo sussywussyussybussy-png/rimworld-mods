@@ -547,4 +547,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 355: the LawnBowls's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnBowlsLit</defName>
+    <label>lawn bowls, a lantern at the rink's end</label>
+    <description>The unfinished game of bowls with a lantern set down at the end of the rink, as if the players meant to play on into the dark and only went to fetch another: the woods throw long shadows over the green towards the jack, and the brass measure catches the light. Taken apart: lignum, hard and heavy, and a little brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnBowlsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

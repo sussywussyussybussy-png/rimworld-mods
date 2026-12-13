@@ -196,4 +196,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 355: the CandleHeart's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandleHeartLit</defName>
+    <label>candle heart, alight</label>
+    <description>A heart of candle stubs laid on the warm floor by the pilgrims, every stub alight and the petals dark inside it: they light them at what passes for night down here and kneel a while, and go on, and leave them burning. The flames all lean together, and straighten, and lean again, in time with the beat coming up through the floor. Taken apart: the petals, and the wax, which is no use to anyone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandleHeartLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
