@@ -350,4 +350,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 425: the open yellow and the springs' basins were bare (PitPlacesG.cs, the end of SulphurLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurFrost</defName>
+    <label>sulphur frost</label>
+    <description>Where a little gas seeps up through the yellow floor, the sulphur has grown out of the seep in feathery flowers like frost on a window, pale lemon fronds branching and branching again from an orange heart. Breathe near it and the fronds break; by the next day they have grown back, a little different.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurFrost</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpringBubbles</defName>
+    <label>spring bubbles</label>
+    <description>Trains of bubbles going up off the floor of the spring's basin from a few pinholes in the grey, each pinhole rimmed white where the gas has bleached it, the bubbles small and silver at the bottom and bigger as they rise, and smelling of bad eggs when they burst at the top.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpringBubbles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
