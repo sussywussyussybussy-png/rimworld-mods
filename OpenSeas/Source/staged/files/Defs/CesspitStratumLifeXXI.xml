@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXI (PitStratumLifeXXI.cs, 13 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SandDollar</defName>
+    <label>sand dollar</label>
+    <description>A sand dollar of the bone choir: a flat round urchin as wide as a palm, furred with fine purple-brown spines it walks on, a flower of five petals printed on its back. They stand on edge in rows half buried in the bone sand, all leaning the same way. The dead ones lie flat and bleach white, and inside a broken one are five little white teeth shaped like doves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SandDollar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cutlassfish</defName>
+    <label>cutlassfish</label>
+    <description>A cutlassfish of the mirror floor: a ribbon of a fish as long as a man and the colour of a new knife, with a long low fin the length of its back, fangs in a jaw that juts, and no tail fin at all, only a tapering whip. It hangs head up in the water like a blade stood on its point, quite still, and strikes upward from it at whatever passes over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cutlassfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bristlemouth</defName>
+    <label>bristlemouth</label>
+    <description>A bristlemouth of the glowing curtain: a dark little fish as long as a finger, with a mouth that opens back past its eye, lined with fine bristles, and a row of small violet lights down its belly. There are more bristlemouths in the sea than of any other animal with a backbone, more than of anything at all, and almost nobody has heard of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bristlemouth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FrilledShark</defName>
+    <label>frilled shark</label>
+    <description>A frilled shark of the fossil bed: long as an eel and brown, with six gill slits frilled like a ruff, the first right round its throat, and its mouth at the very front of its head rather than under it, full of three hundred teeth, each a little white trident, in rows. Its kind is in the slabs it swims over. It has not changed since they were mud.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FrilledShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FrilledShark</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a frilled shark</label>
+        <description>A shark like an eel opened its mouth at my lamp, three hundred teeth like little tridents, and there were sharks just like it in the stone under it. I saw something older than anything.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

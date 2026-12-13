@@ -523,6 +523,10 @@ namespace OpenSeas
             { "Fish_Pit_QueueLobster", Shy },                // the queue goes round, in good order
             { "Fish_Pit_SalpChain", Shy },                   // the chain drifts on, pulsing
             { "Fish_Pit_HorseshoeCrab", Shy },               // down into the sand, tail and all
+            { "Fish_Pit_SandDollar", Shy },                  // the stratum's new life, XXI: lies down flat, under the sand
+            { "Fish_Pit_Cutlassfish", Curious },             // turns its blade of a body to look, head up
+            { "Fish_Pit_Bristlemouth", Shy },                // the shoal goes off, all of it
+            { "Fish_Pit_FrilledShark", Curious },            // comes slowly round, mouth open
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
