@@ -10146,6 +10146,8 @@ namespace OpenSeas
             if (BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) chance *= 1.1f;
             if (FestivalNow) chance *= 2f;
             if (LeviathanSea.WatchedToday(Map)) chance *= 1.5f;     // WHALE WATCHERS (Leviathan.cs)
+            try { chance *= PitLeviathanDishes.Lure(this); }        // THE LANTERN THIEF'S LURE (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern thief's lure at a bar: " + e, 81241070); }
             bool missed = missLeft > 0 && missDay == GenLocalDate.DayOfYear(Map);
             if (missed) chance = 1f;        // the day after a day off
             try { QueueTidy(now); }
@@ -13525,6 +13527,7 @@ namespace OpenSeas
             {
                 if (!Dishes.IsDish(d)) continue;
                 if (Specialties.Is(d) && !Specialties.Stocked(d, Map)) continue;      // a creature's own dish, only if there is some of it here
+                if (!PitLeviathanDishes.Known(d)) continue;      // a cesspit leviathan's dish, only once one has been slain
                 CompProperties_Dish props = d.GetCompProperties<CompProperties_Dish>();
                 if (props != null && props.signature) signature.Add(d); else plain.Add(d);
             }
@@ -15216,6 +15219,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a plate on pit glass at the pit bar: " + e, 81241051); }
             try { if (!feast) stars = PitBar.NapkinRing(this, diner, stars, ref why); }      // A RING FOR THE NAPKIN (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a sucker ring for a napkin at the pit bar: " + e, 81241055); }
+            try { stars = PitLeviathanDishes.Review(this, def, stars, ref why); }      // THE LEVIATHANS AT THE BARS (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
             try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
@@ -16142,6 +16147,8 @@ namespace OpenSeas
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
+            try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
+            catch (Exception) { }
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");
             sb.AppendLine("Reputation: " + reputation.ToString("0") + " (" + Standing(reputation) + ")" + (reviews > 0 ? ", " + (starSum / reviews).ToString("0.0") + " stars over " + reviews + " reviews" : ""));
             if (starLostFrom > 0 && !barName.NullOrEmpty())         // A STAR LOST (round 1499)

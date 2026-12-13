@@ -127,4 +127,136 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- the Lantern Thief's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LanternThief</defName>
+    <label>thief's lantern nigiri</label>
+    <description>The Lantern Thief's throat, the meat under the light it carried, cut thin over rice with a black rind of its skin left on. It still glows: three small blue lights on a black slate, and they light the face of whoever eats them. It tastes of cold, clean water and, very faintly, of lamp oil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLanternThief</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LanternBroth</defName>
+    <label>black broth</label>
+    <description>The Lantern Thief's bones and black skin simmered all night into a broth as black as ink, with pale slices of its flesh in it and a slick of its blue light turning on top. Whoever drinks it has the thief's eyes for a day: the dark is nothing to them, and the thing it came from would not see them if it lived.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLanternBroth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitThiefsEyes</defName>
+    <label>the thief's eyes</label>
+    <description>A bowl of black broth made of the Lantern Thief, and for a day the eyes have its darkness in them. The dark neither slows them nor troubles them, the hunters of the layers do not see them at night, and a Lantern Thief would look straight through them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.6, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Sight</capacity><offset>0.05</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LanternThief</defName>
+    <label>make thief's lantern nigiri</label>
+    <description>Cut the Lantern Thief's glowing throat thin over rice. Only its meat will do, and only a practised cook should try: cut wrong, the light goes out of it.</description>
+    <jobString>Making thief's lantern nigiri.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LanternThief>1</OS_Dish_Signature_LanternThief>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LanternBroth</defName>
+    <label>make black broth</label>
+    <description>Simmer the Lantern Thief's flesh down into a broth as black as ink. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making black broth.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li></thingDefs></filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LanternBroth>1</OS_Dish_Signature_LanternBroth>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

@@ -92,6 +92,7 @@ namespace OpenSeas
     public class PitLeviathans : GameComponent
     {
         public List<PitLeviathanRecord> records = new List<PitLeviathanRecord>();
+        public List<string> barServed = new List<string>();        // PitLeviathanDishes: "bar id:leviathan", served once
         public PitLeviathans(Game g) { }
         public static PitLeviathans Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitLeviathans>(); } }
 
@@ -110,7 +111,9 @@ namespace OpenSeas
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref records, "osPitLeviathans", LookMode.Deep);
+            Scribe_Collections.Look(ref barServed, "osPitLeviathanBarServed", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && records == null) records = new List<PitLeviathanRecord>();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && barServed == null) barServed = new List<string>();
         }
     }
 
@@ -267,7 +270,7 @@ namespace OpenSeas
         {
             int n = 0;
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
-            for (int i = 0; i < ours.Count; i++) if (PitDiverLamp.Lit(ours[i])) n++;
+            for (int i = 0; i < ours.Count; i++) if (PitDiverLamp.Lit(ours[i]) && !PitLeviathanDishes.ThiefsEyes(ours[i])) n++;
             return n;
         }
         static int Lights(Map map)
@@ -287,7 +290,7 @@ namespace OpenSeas
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < ours.Count; i++)
             {
-                if (!PitDiverLamp.Lit(ours[i]) || ours[i].Dead) continue;
+                if (!PitDiverLamp.Lit(ours[i]) || ours[i].Dead || PitLeviathanDishes.ThiefsEyes(ours[i])) continue;
                 float d = (ours[i].DrawPos - from).magnitude;
                 if (d < bd) { bd = d; best = ours[i]; }
             }
@@ -299,7 +302,7 @@ namespace OpenSeas
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < ours.Count; i++)
             {
-                if (ours[i] == not || ours[i].Dead || ours[i].Downed) continue;
+                if (ours[i] == not || ours[i].Dead || ours[i].Downed || PitLeviathanDishes.ThiefsEyes(ours[i])) continue;
                 float d = (ours[i].DrawPos - from).magnitude;
                 if (d < bd) { bd = d; best = ours[i]; }
             }
@@ -480,7 +483,7 @@ namespace OpenSeas
             for (int i = 0; i < ours.Count; i++)
             {
                 Pawn c = ours[i];
-                if (c.Drafted || c.Downed || c.InMentalState || !c.Awake() || (c.DrawPos - r.moveA).magnitude > LureReach || !Rand.Chance(LureChance)) continue;
+                if (c.Drafted || c.Downed || c.InMentalState || !c.Awake() || PitLeviathanDishes.ThiefsEyes(c) || (c.DrawPos - r.moveA).magnitude > LureReach || !Rand.Chance(LureChance)) continue;
                 if (!c.CanReach(at, PathEndMode.Touch, Danger.Deadly)) continue;
                 Job j = JobMaker.MakeJob(JobDefOf.Goto, at);
                 j.expiryInterval = LureTicks;
@@ -516,7 +519,7 @@ namespace OpenSeas
                 {
                     List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
                     for (int i = 0; i < ours.Count; i++)
-                        if (ours[i] != r.inside && (ours[i].DrawPos - r.moveA).magnitude < LureGulp && r.inside == null)
+                        if (ours[i] != r.inside && !PitLeviathanDishes.ThiefsEyes(ours[i]) && (ours[i].DrawPos - r.moveA).magnitude < LureGulp && r.inside == null)
                         {
                             DropLure(r); r.move = 0;
                             StartGulp(map, r, ours[i]);
@@ -573,7 +576,7 @@ namespace OpenSeas
                         if (v == null || v == p || v == r.inside || v.Dead || m.Hit(v.thingIDNumber, now)) continue;
                         v.TakeDamage(new DamageInfo(DamageDefOf.Bite, Rand.Range(10, 18), 0.4f, -1f, p));
                         if (v.Dead || !v.Spawned) continue;
-                        if (r.inside == null && v.RaceProps.Humanlike && !v.Downed)
+                        if (r.inside == null && v.RaceProps.Humanlike && !v.Downed && !PitLeviathanDishes.ThiefsEyes(v))
                         {
                             r.inside = v; r.insideSince = now; r.insideHp = Hp(p);
                             MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 0.6f), map, "swallowed!", Red, 4f);

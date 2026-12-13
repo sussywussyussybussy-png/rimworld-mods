@@ -182,7 +182,7 @@ namespace OpenSeas
         {
             if (p == null || p.health == null) return false;
             if (eatenDef == null) eatenDef = DefDatabase<HediffDef>.GetNamedSilentFail(Eaten);
-            return eatenDef != null && p.health.hediffSet.HasHediff(eatenDef);
+            return eatenDef != null && p.health.hediffSet.HasHediff(eatenDef) || PitLeviathanDishes.ThiefsEyes(p);      // or the thief's eyes (black broth)
         }
 
         // the light-eater's eyes at night: a hunter on sight does not see the diver (PitHunt.Watch, round 617)
