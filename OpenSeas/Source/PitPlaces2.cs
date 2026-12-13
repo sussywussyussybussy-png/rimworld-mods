@@ -336,6 +336,33 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(3f);
+
+            // (round 456) the brass plate between was still bare: under the wheels, the black oil dripped off the pivots
+            // overhead, a puddle and its splashes with a sheen on it; out on the open plate, the filings and curled
+            // shavings of brass where something was trued and never swept, a lost screw in them; and now and then a
+            // hairspring sprung out of a balance, a tangle of fine blue steel. Never in the spring room, near the middle or
+            // crowding what is down
+            ThingDef oilD = F("PivotOil"), filingsD = F("BrassFilings"), hairD = F("Hairsprings");
+            for (int z = p.mid.z - (int)big; z <= p.mid.z + (int)big; z += 6)
+                for (int x = p.mid.x - (int)big; x <= p.mid.x + (int)big; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null) continue;
+                    if (!c.InHorDistOf(p.mid, big - 5f) || springs.Contains(c) || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    ThingDef what = null;
+                    if (underWheel(p.V(c), 1f)) { if (Chance(0.4f)) what = oilD; }
+                    else { float roll = Rand.Value; if (roll < 0.2f) what = filingsD; else if (roll < 0.3f) what = hairD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED NURSERY. "A long low room with a painted ceiling of ducks and boats, and everywhere cradles, dozens of

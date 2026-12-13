@@ -102,4 +102,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 456: the clockworks' plate between (PitPlaces2.cs, the end of ClockLayout; art_clockplate.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PivotOil</defName>
+    <label>pivot oil</label>
+    <description>Clock oil dripped off the pivots of the great wheels turning overhead in the drowned clockworks: a black puddle on the brass plate with its splashes round it and a sheen of colours on it, and every so often another drop. Somebody kept these pivots oiled once. Somebody still might.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PivotOil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrassFilings</defName>
+    <label>brass filings</label>
+    <description>Filings and curled shavings of brass on the clockworks' plate, where a tooth was trued or a pivot turned down and the swarf never swept up: bright dust, curls like a girl's hair, and in among them, always, a small lost screw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrassFilings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hairsprings</defName>
+    <label>hairsprings</label>
+    <description>A hairspring sprung out of a balance wheel somewhere in the drowned clockworks: a tangle of fine blue steel wire as thin as a hair, still trying to coil, and sometimes the little brass balance it came out of. A clock this size has a great many of them, and they go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hairsprings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

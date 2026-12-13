@@ -599,6 +599,8 @@ namespace OpenSeas
             { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
             { "ShearedTeeth",   new[] { Y("Steel", 2, 4) } },                                    // round 344: the clockworks' fallen teeth
             { "FallenJewel",    new[] { Y("Gold", 1, 2), Y("Jade", 0, 1) } },                   // round 344: a jewel bearing (Jade for the stone)
+            { "BrassFilings",   new[] { Y("Steel", 1, 2) } },                                    // round 456: swept up, the brass and a screw
+            { "Hairsprings",    new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } },  // round 456: a balance, now and then
             { "WindingKey",     new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },             // round 344: the clock's winding crank
             { "WindingKeyLit", new[] { Y("Steel", 15, 25), Y("WoodLog", 1, 2) } },               // round 347: its night twin
             { "LobsterPots",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },               // round 345: the lighthouse keepers' creels
