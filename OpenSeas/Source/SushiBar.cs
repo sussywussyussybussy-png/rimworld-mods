@@ -6165,6 +6165,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref stallAt, "stallAt");
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
+            Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
+            Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
             Scribe_Values.Look(ref stallSold, "stallSold");
             Scribe_Values.Look(ref stallSilver, "stallSilver");
@@ -11076,6 +11078,44 @@ namespace OpenSeas
         // Counted in the inspect pane. Not on a festival night (the stall is busy) or at a banquet or wedding.
         HashSet<int> sweetParties = new HashSet<int>();      // SWEETS FOR THE CHILDREN: lords whose child was given one (not saved)
         public int sweetsGiven;
+        // A BOX TO TAKE HOME (backlog 46, cloud bar round, 13 Dec; boxesSold, boxSeason saved). A magnate who has had a matcha
+        // sweet after their plate buys a box of BoxOf to take away, if the bar has that many more in reach: sold at the
+        // sweet's own price (the bar's price for a thing worth what it is, doubled) each, and the first box each season
+        // carries the bar's name back to the magnate's people: a point of reputation, with a message.
+        public const int BoxOf = 6;
+        public int boxesSold, boxSeason = -1;
+        string SweetBox(Pawn diner, ref float price)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SweetName);
+            if (def == null || !Spawned) return "";
+            List<Thing> have = new List<Thing>();
+            int n = 0;
+            foreach (Thing t in Map.listerThings.ThingsOfDef(def))
+                if (t != null && t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(Position, StockRadius)) { have.Add(t); n += t.stackCount; }
+            if (n < BoxOf) return "";
+            float each = def.BaseMarketValue * 2f * (1.1f + 0.9f * reputation / 100f);
+            int left = BoxOf;
+            for (int i = 0; i < have.Count && left > 0; i++)
+            {
+                Thing t = have[i];
+                UseNote(t);
+                int take = Mathf.Min(left, t.stackCount);
+                Thing part = take < t.stackCount ? t.SplitOff(take) : t;
+                if (!part.Destroyed) part.Destroy(DestroyMode.Vanish);
+                left -= take;
+            }
+            price += each * BoxOf;
+            boxesSold++;
+            int season = GenLocalDate.Year(Map) * 4 + Mathf.Max(0, BarProgress.SeasonIndex(Map));
+            if (season != boxSeason)
+            {
+                boxSeason = season;
+                reputation = Mathf.Min(100f, reputation + 1f);
+                Messages.Message(diner.LabelShort + " bought a box of " + BoxOf + " matcha sweets at " + Label + " to take home, and will hand them round where it counts. The bar's name rises a point.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return ", and bought a box of " + BoxOf + " to take home";
+        }
+
         int marketAt;
         public int marketSold, marketSilver;
         void MarketStall(int now)
@@ -15028,6 +15068,8 @@ namespace OpenSeas
                     if (!oneSweet.Destroyed) oneSweet.Destroy(DestroyMode.Vanish);
                     tip += 0.05f;
                     why += ", and a matcha sweet after";
+                    try { if (purse == Diners.Magnate) why += SweetBox(diner, ref price); }      // A BOX TO TAKE HOME
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a box of sweets to take home: " + e, 81241043); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the matcha sweet: " + e, 81223619); }
@@ -16012,6 +16054,7 @@ if (BarProgress.FishOfDay != null)
             }
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             if (festivalStage == 2 && stallSold > 0) sb.AppendLine("The stall outside has sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " tonight (" + stallSilver + " silver).");
+            if (boxesSold > 0) sb.AppendLine("Boxes of matcha sweets sold to take home: " + boxesSold + ".");      // A BOX TO TAKE HOME
             if (sweetsGiven > 0) sb.AppendLine("Matcha sweets given to children: " + sweetsGiven + ".");      // SWEETS FOR THE CHILDREN
             if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");

@@ -6059,6 +6059,13 @@ finish after tip a tenth more ("and their child was given a sweet"). A child nev
 Which parties had a sweet is kept for the evening only. sweetsGiven is saved and shown in the inspect pane.
 Files: Source/SushiBar.cs (Finished, at the matcha sweets), Defs Cooking.xml (OS_GivenASweet)
 
+### Cloud bar round (13 Dec), a box to take home
+A magnate who is given a matcha sweet after their plate also buys a box of six to take away, if six more are in the
+bar's reach. Each sweet sells at the same doubled price as the one after the plate, and the review says so. The first
+box each season gives the bar a point of reputation, with a message. boxesSold and boxSeason are saved, and the
+inspect pane counts the boxes. ErrorOnce 81241043.
+Files: Source/SushiBar.cs (SweetBox; Finished, at the matcha sweets)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6119,7 +6126,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 43. ~~**Running low.**~~ Done 13 Dec (cloud). When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
 45. ~~**Sweets for the children.**~~ Done 13 Dec (cloud). A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
-46. **A box to take home.** A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
+46. ~~**A box to take home.**~~ Done 13 Dec (cloud). A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
 47. **The cook's cup.** A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
 48. **Tea for the apprentice.** With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
 49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
