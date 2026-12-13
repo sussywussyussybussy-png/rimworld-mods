@@ -73,4 +73,21 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EmptyPlinthLit</defName>
+    <label>empty plinth, a candle on it</label>
+    <description>The empty plinth at night, with a candle left burning at its front edge below the two worn bootprints, its wax run down over the stone, as if for whoever stood there and stepped down. Taken apart: the marble, in blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EmptyPlinthLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

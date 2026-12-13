@@ -272,6 +272,7 @@ namespace OpenSeas
             { "FlowerUrn",     new[] { Y("BlocksLimestone", 3, 6) } },
             { "NameTablet",    new[] { Y("BlocksMarble", 6, 10) } },
             { "EmptyPlinth",   new[] { Y("BlocksMarble", 6, 12) } },
+            { "EmptyPlinthLit",  new[] { Y("BlocksMarble", 6, 12) } },   // round 249: its night twin
             { "NamelessStatue",  new[] { Y("BlocksMarble", 10, 20) } },
             { "Milestone",     new[] { Y("BlocksGranite", 4, 8) } },
             { "ImposingStone",  new[] { Y("BlocksGranite", 10, 20) } },
@@ -399,6 +400,7 @@ namespace OpenSeas
             { "LensGrinder",    new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 189: the prism caves
             { "LensGrinderLit", new[] { Y("WoodLog", 4, 6), Y("Steel", 2, 4), Y("OS_PitGlass", 2, 4) } },   // round 205: its night twin
             { "PackedLenses",   new[] { Y("OS_PitGlass", 10, 16), Y("WoodLog", 2, 3) } },
+            { "PackedLensesLit", new[] { Y("OS_PitGlass", 10, 16), Y("WoodLog", 2, 3) } },   // round 249: its night twin
             { "PlasterJackets", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 190: the fossil bed
             { "PlasterJacketsLit", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 241: its night twin
             { "ChiselRack",     new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },
@@ -750,6 +752,7 @@ namespace OpenSeas
             { "Figurehead",      new[] { Y("WoodLog", 6, 10) } },
             // round 36: the bell field
             { "Bathysphere",     new[] { Y("Steel", 20, 40), Y("ComponentIndustrial", 1, 3) } },
+            { "BathysphereLit",  new[] { Y("Steel", 20, 40), Y("ComponentIndustrial", 1, 3) } },   // round 249: its night twin
             { "BallastWeights",  new[] { Y("Steel", 8, 16) } },
             // round 36: the farms and the mill
             { "Haystack",        new[] { Y("Hay", 10, 20) } },

@@ -365,5 +365,22 @@
     </graphicData>
     <fillPercent>0.4</fillPercent>
   </ThingDef>
-
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BathysphereLit</defName>
+    <label>bathysphere, lit inside</label>
+    <description>The steel ball at night, sunk to its middle in its crater of silt, with a light burning somewhere inside it, showing warm and blurred through all three fogged portholes. The hatch is still bolted shut from the inside. Taken apart: the steel of the shell, and the works inside it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BathysphereLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(2,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
