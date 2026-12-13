@@ -7676,3 +7676,6 @@ Files: Source/PitBar.cs (Surfaced, SurfaceSeen; saved), Source/CesspitDive.cs (S
 ### Cloud bar round (13 Dec), weather on the water
 The weather over the crystal water is part of a meal at the pit sushi bar (only with crystal water within 12 cells of it). In fog, a quarter star better ("with the fog lying on the crystal water"). In rain or snow, a quarter star for a diner whose seat is under a roof ("watching the rain come down on the crystal water from under the roof"), and nothing for one out in it. Not at banquets. The inspect pane counts the plates. ErrorOnce 81241023.
 Files: Source/PitBar.cs (WeatherSeen; saved), Source/SushiBar.cs (Finished), Source/PitBarSign.cs
+
+### Cloud bar round (13 Dec), the diver's tale
+A diver who comes up out of the whirlpool has a story. For six hours afterwards, while they stand within 6 cells of a pit bar, a diner who finishes a plate there hears it and rates the plate a quarter star higher ("and heard Okoro tell of the Drowned Sky"). The closest teller is used, up to three tellings per dive. On a dive's first telling the diver gets 60 Social XP and "told the tale of the deep" (+3 mood for a day). Not at banquets. The bar's inspect pane counts the plates. Code is `PitBar.DiverTale`; `PitBar.Surfaced` records the layer and the time. Not tested in game.

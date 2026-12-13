@@ -52,6 +52,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref surfaceBy, "osPitBarSurfaceBy");
             Scribe_Values.Look(ref surfacePlates, "osPitBarSurfacePlates", 0);
             Scribe_Values.Look(ref weatherPlates, "osPitBarWeatherPlates", 0);
+            Scribe_Values.Look(ref talePlates, "osPitBarTalePlates", 0);
         }
 
         public override void GameComponentTick()
@@ -224,6 +225,12 @@ namespace OpenSeas
         {
             PitBar pb = Get;
             if (pb == null || p == null || map == null || p.Faction != Faction.OfPlayer) return;
+            try                                                     // THE DIVER'S TALE: remember where they came up from
+            {
+                PitBiome from = OpenLayer();
+                if (from != null) { pb.tales[p.thingIDNumber] = from.name; pb.taleTick[p.thingIDNumber] = Find.TickManager.TicksGame; pb.taleTold.Remove(p.thingIDNumber); }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] remembering the diver's tale: " + e, 81241026); }
             ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BarDef);
             if (bd == null) return;
             bool seated = false, any = false;
@@ -279,6 +286,53 @@ namespace OpenSeas
             if (p != null) p.weatherPlates++;
             why += fog ? ", with the fog lying on the crystal water" : snow ? ", watching the snow come down on the crystal water from under the roof" : ", watching the rain come down on the crystal water from under the roof";
             return stars + WeatherStars;
+        }
+
+        // THE DIVER'S TALE (cloud bar round, 13 Dec). A diver who has come up out of the whirlpool has a story, and for six
+        // hours after, if they are standing within TaleReach cells of a pit bar when a diner finishes a plate there, they
+        // tell it: the diner thinks a quarter star better ("and heard Okoro tell of the Drowned Sky"), and the diver, once
+        // for each dive, gets TaleSocial Social experience and the mood "told the tale of the deep" (OS_ToldTheTale, +3 for
+        // a day). Three tellings and they are talked out until the next dive. Not at banquets. The bar counts the plates.
+        // Who came up from where is not saved: six hours is short.
+        public const float TaleStars = 0.25f, TaleReach = 6f, TaleSocial = 60f;
+        public const int TaleHours = 6 * 2500, TaleTellings = 3;
+        public int talePlates;
+        public Dictionary<int, string> tales = new Dictionary<int, string>();
+        public Dictionary<int, int> taleTick = new Dictionary<int, int>();
+        public Dictionary<int, int> taleTold = new Dictionary<int, int>();
+        public static float DiverTale(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            PitBar pb = Get;
+            if (pb == null || bar == null || diner == null || bar.def.defName != BarDef || !bar.Spawned || pb.tales.Count == 0) return stars;
+            int now = Find.TickManager.TicksGame;
+            Pawn teller = null;
+            string layerName = null;
+            float best = TaleReach + 1f;
+            foreach (Pawn c in bar.Map.mapPawns.FreeColonistsSpawned)
+            {
+                string ln;
+                int at, told;
+                if (c == diner || c.Downed || !pb.tales.TryGetValue(c.thingIDNumber, out ln) || !pb.taleTick.TryGetValue(c.thingIDNumber, out at)) continue;
+                if (now - at > TaleHours) continue;
+                if (pb.taleTold.TryGetValue(c.thingIDNumber, out told) && told >= TaleTellings) continue;
+                float dist = c.Position.DistanceTo(bar.Position);
+                if (dist > TaleReach || dist >= best) continue;
+                best = dist; teller = c; layerName = ln;
+            }
+            if (teller == null) return stars;
+            int n;
+            pb.taleTold.TryGetValue(teller.thingIDNumber, out n);
+            pb.taleTold[teller.thingIDNumber] = n + 1;
+            if (n == 0)
+            {
+                if (teller.skills != null) teller.skills.Learn(SkillDefOf.Social, TaleSocial, true);
+                ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_ToldTheTale");
+                if (t != null && teller.needs != null && teller.needs.mood != null) teller.needs.mood.thoughts.memories.TryGainMemory(t);
+                MoteMaker.ThrowText(teller.DrawPos + new Vector3(0f, 0f, 0.6f), teller.Map, "\"...and down there...\"", new Color(0.8f, 0.9f, 1f), 4f);
+            }
+            pb.talePlates++;
+            why += ", and heard " + teller.LabelShort + " tell of " + layerName;
+            return stars + TaleStars;
         }
 
         // is name one of the names in "A", "A and B" or "A, B and C"?

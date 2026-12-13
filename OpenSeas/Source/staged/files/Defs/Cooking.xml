@@ -8501,4 +8501,18 @@
   </ThingDef>
 
 
+  <!-- THE DIVER'S TALE (PitBar.DiverTale): a diver told the pit bar's diners about the layer they came up from. -->
+  <ThoughtDef>
+    <defName>OS_ToldTheTale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the tale of the deep</label>
+        <description>I came up out of the whirlpool and they put down their chopsticks to hear where I had been. I may have made it a little deeper than it was.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
