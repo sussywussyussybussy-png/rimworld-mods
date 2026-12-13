@@ -502,7 +502,11 @@ namespace OpenSeas
             { "Fish_Pit_ClockworkTurtle", Shy },             // the stratum's new life, XV: pulls in its tin head and runs down
             { "Fish_Pit_PortraitPuffer", Shy },              // puffs up harder
             { "Fish_Pit_Bonnethead", Shy },                  // off under the benches
-            { "Fish_Pit_WishKoi", Shy },                     // down among the coins               // back behind the glass among the mannequins
+            { "Fish_Pit_WishKoi", Shy },                     // down among the coins
+            { "Fish_Pit_Velella", Shy },                     // the stratum's new life, XVI: blown off, sail and all
+            { "Fish_Pit_MurmurSprat", Shy },                 // into the ball of the shoal
+            { "Fish_Pit_Clingfish", Shy },                   // stuck flat under a holdfast
+            { "Fish_Pit_EiderDuck", Shy },                   // back to the nests               // back behind the glass among the mannequins
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

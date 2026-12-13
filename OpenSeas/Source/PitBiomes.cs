@@ -67,7 +67,7 @@ namespace OpenSeas
             new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.",
                 A("Fish_Pit_CoralbackCrab", "Fish_Pit_MimicOctopus", "Fish_Pit_ClownTrigger", "Fish_Pit_HairyFrogfish"), A("Fish_Pit_NightMoray", "Fish_Pit_ReefProwler", "Fish_Pit_BobbitWorm")),
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
-                A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion", "Fish_Pit_Garibaldi"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel", "Fish_Pit_HornShark", "Fish_Pit_SunflowerStar")),
+                A("Fish_Pit_KelpSeal", "Fish_Pit_Helicoprion", "Fish_Pit_Garibaldi", "Fish_Pit_Clingfish"), A("Fish_Pit_KelpDragon", "Fish_Pit_WolfEel", "Fish_Pit_HornShark", "Fish_Pit_SunflowerStar")),
             new PitBiome(1, 3, "Ice", "the ice grotto", "A roof of ice over everything, pillars of it down to the floor, and the light coming through blue. The cold is in the bones at once.",
                 A("Fish_Pit_FrostshellTurtle", "Fish_Pit_Tuskwhale" /* a frost muskrat since redesign 90 */, "Fish_Pit_HarpSeal"), A("Fish_Pit_FrostKrill", "Fish_Pit_Dunkleosteus", "Fish_Pit_SnowCrab", "Fish_Pit_Lumpsucker")),
             // ---- layer 2
@@ -90,7 +90,7 @@ namespace OpenSeas
                 A("Fish_Pit_AmberAmmonite", "Fish_Pit_Anomalocaris", "Fish_Pit_Orthocone", "Fish_Pit_Placodus"), A("Fish_Pit_IronclawScorpion", "Fish_Pit_Ichthyosaur", "Fish_Pit_Liopleurodon")),
             // Fish_Pit_GlimmerSquid is a glimmer mayfly since redesign 53 (9 Dec): it was a lit squid shoal like the firefly squid.
             new PitBiome(3, 3, "Aurora", "the aurora shelf", "The floor glows green in moving curtains, like the sky in the far north, and the water is colder than ice.",
-                A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga", "Fish_Pit_Bowhead", "Fish_Pit_Narwhal"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca", "Fish_Pit_GlimmerSquid")),
+                A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga", "Fish_Pit_Bowhead", "Fish_Pit_Narwhal"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca", "Fish_Pit_GlimmerSquid", "Fish_Pit_EiderDuck")),
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
                 A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm", "Fish_Pit_SarcasticFringehead"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab")),
@@ -153,7 +153,7 @@ namespace OpenSeas
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
             // Fish_Pit_SkyRay is a sky flying snake, Fish_Pit_CloudWhale a cloud ankylosaurus, Fish_Pit_StormEel a storm deinonychus and Fish_Pit_RainJelly a rain pitohui since redesign 70 (9 Dec).
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
-                A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish")),
+                A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish", "Fish_Pit_MurmurSprat")),
             // Fish_Pit_PulseCrab is a pulse flea, Fish_Pit_Corpuscle a corpuscle water penny, Fish_Pit_HeartJelly a bleeding-heart dove and Fish_Pit_VeinEel a vein Gila monster since redesign 71 (9 Dec).
             new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
                 A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell", "Fish_Pit_ValveClam")),
@@ -176,7 +176,7 @@ namespace OpenSeas
             // ---- round 597
             // Fish_Pit_KeelShark is a keel ogre-faced spider since redesign 77 (9 Dec).
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",
-                A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer")),
+                A("Fish_Pit_UpsideDownCatfish", "Fish_Pit_BlueDragon", "Fish_Pit_BlueButton", "Fish_Pit_Velella"), A("Fish_Pit_CassiopeaJelly", "Fish_Pit_KeelShark", "Fish_Pit_MoonGazer")),
             // ---- round 606
             // Fish_Pit_PotHermit is a pot vinegaroon, Fish_Pit_LadleEel a ladle shoveler and Fish_Pit_SteamJelly a steam luna moth since redesign 78 (9 Dec).
             new PitBiome(9, -1, "Kitchen", "the drowned kitchen", "A kitchen bigger than a town: cream tiles going on into the dark, shelves of jars, copper pots as big as houses, and black iron stoves in rows with their fires still lit. It smells of something cooking, always, and nobody is cooking it.",

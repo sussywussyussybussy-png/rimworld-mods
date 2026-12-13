@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XVI (PitStratumLifeXVI.cs, 13 Dec): one creature more for each of four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Velella</defName>
+    <label>by-the-wind sailor</label>
+    <description>Velella, the by-the-wind sailor: a float no bigger than a palm, deep blue and ringed with growth lines like a target, with a stiff clear sail standing up across it at a slant and a fringe of short blue stinging tentacles round the edge. In the upside-down sea they drift on the bright underside of the surface by the thousand, wherever the wind sends them. Half of them have their sails set to go left of the wind and half right, so that whatever the wind does, half of them get home.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Velella</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MurmurSprat</defName>
+    <label>murmur sprat</label>
+    <description>A slim silver sprat of the drowned sky, blue-green along the back and bright as foil beneath. Alone it is nothing much. They are never alone: at night they wheel across the pale blue of the drowned sky ten thousand together, pouring into a ball and out into a ribbon and back the way starlings do over a reed bed at dusk, silver and then dark and then silver as they turn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MurmurSprat</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Clingfish</defName>
+    <label>clingfish</label>
+    <description>A little clingfish of the kelp cathedral, no longer than a finger: flat-headed and tadpole-shaped, red with pale spots, with green eyes on top of its head and two blue eyespots behind them. Its belly fins are made into a sucking disc that holds it fast to rock or kelp in any current, and now and then, for reasons of its own, to the back of a diver's hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Clingfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EiderDuck</defName>
+    <label>eider</label>
+    <description>A drake eider from the nests on the aurora's shore: white on the back and breast, black below and on the cap, with a nape of soft green and a rosy flush on the breast, and the long wedge of a bill running up into the forehead. Eiders dive for mussels in water that would kill a man in minutes, and their down is the warmest thing there is; this one settles against cold divers as if they were its own clutch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EiderDuck</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Clingfish</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a clingfish held my hand</label>
+        <description>A little red fish stuck itself to the back of my hand in the kelp and rode along with me a while, looking up. It got off where it wanted to. I keep looking at my hand.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
