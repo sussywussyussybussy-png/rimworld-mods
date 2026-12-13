@@ -444,7 +444,7 @@ namespace OpenSeas
             { "Fish_Pit_NutcrackerShark", new[] { 0.920f, 0.920f, 0.429f, 0.411f, 0.911f } },
             { "Fish_Pit_OakumSnail", new[] { 0.281f, 0.281f, 0.116f, 0.116f, 0.263f } },
             { "Fish_Pit_Oarfish", new[] { 0.670f, 0.121f, 0.670f, 0.107f, 0.634f } },
-            { "Fish_Pit_ObsidianRay", new[] { 0.674f, 0.674f, 0.067f, 0.571f, 0.616f } },
+            { "Fish_Pit_ObsidianRay", new[] { 0.946f, 0.839f, 0.946f, 0.946f, 0.839f } },   // redrawn 13 Dec (art_redraw_obsidianray.py)
             { "Fish_Pit_OddSockCrab", new[] { 0.701f, 0.638f, 0.277f, 0.246f, 0.701f } },
             { "Fish_Pit_OrchidWhale", new[] { 0.893f, 0.866f, 0.353f, 0.509f, 0.893f } },
             { "Fish_Pit_OrganistSnail", new[] { 0.732f, 0.536f, 0.625f, 0.438f, 0.732f } },
