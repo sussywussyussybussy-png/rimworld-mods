@@ -270,6 +270,31 @@ namespace OpenSeas
                 if (Mathf.Abs(c.x - mx) < 18 || maze.ExpandedBy(2).Contains(c)) continue;
                 if (Chance(0.6f)) Put(p, lime, c.x, c.z); else { Put(p, topiary, c.x, c.z); Most(p, bench, c.x, c.z - 2, 0.6f); }
             }
+            // (round 436) the lawns and the floor were still a fifth bare: the lawn gone to daisies and clover since the
+            // last garden party, and on the ballroom's parquet the things dropped on the last night, fans and gloves and
+            // dance cards among the petals; clear of the maze, the middle, and anything standing
+            ThingDef daisiesDef = F("LawnDaisies"), favoursDef = F("DroppedFavours");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || maze.ExpandedBy(2).Contains(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == lawn) { if (Chance(0.42f)) what = daisiesDef; }
+                    else if (under == parquet) { if (Chance(0.3f)) what = favoursDef; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
