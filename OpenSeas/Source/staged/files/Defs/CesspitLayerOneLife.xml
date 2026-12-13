@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer one's new life (PitLayerOneLife.cs, 13 Dec): one creature more for each of the first layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LettuceSlug</defName>
+    <label>lettuce slug</label>
+    <description>A sea slug as big as a cupped hand, frilled all over like a head of lettuce, and as green: it keeps the green of the weed it eats alive inside itself and lives on the light that comes down into the cesspit's drowned garden. It basks on the silt by day, and it will take a diver who stands still long enough for a sunny rock and climb up them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LettuceSlug</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HairyFrogfish</defName>
+    <label>hairy frogfish</label>
+    <description>A fat round fish covered all over in long shaggy fronds, so that it looks like a lump of weed sitting on the cesspit's blazing reef, which is what it wants. It has a lure on its nose that it wags, and a mouth that opens faster than anything else in the sea: a fish that comes to look at the lure is gone before it is seen to go. It walks, slowly, on its fins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HairyFrogfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SunflowerStar</defName>
+    <label>sunflower star</label>
+    <description>A sea star of twenty-four soft arms, orange and purple, as wide as a cartwheel. At night it runs across the floor of the cesspit's kelp cathedral on fifteen thousand tube feet, faster than a diver walks, and every urchin, snail and crab in its way gets up and runs from it. Caught, it lets go of an arm and goes on with the rest.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SunflowerStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lumpsucker</defName>
+    <label>lumpsucker</label>
+    <description>A round little fish no bigger than a fist, blue-green and covered in bumps, with a sucker on its belly that sticks it fast to the ice pillars of the cesspit's ice grotto. It cannot swim well and does not need to. Now and then it mistakes a diver's boot for the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lumpsucker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- the lumpsucker on a boot: a little slower, and when it lets go the diver has it (Hediff_PitLumpsucker) -->
+  <HediffDef>
+    <defName>OS_PitLumpsuckerStuck</defName>
+    <label>lumpsucker on boot</label>
+    <description>A lumpsucker has stuck itself to this boot with the sucker on its belly. It is not heavy, but it drags. It will let go in an hour or so, and then it is theirs.</description>
+    <hediffClass>OpenSeas.Hediff_PitLumpsucker</hediffClass>
+    <defaultLabelColor>(0.7, 0.9, 1)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1500~3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

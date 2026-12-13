@@ -417,6 +417,9 @@ namespace OpenSeas
             { "Fish_Pit_KelpSeal", Curious },                // comes to look at a diver, nose to mask
             { "Fish_Pit_Helicoprion", Grip },                // the whorl rolls a thing in
             { "Fish_Pit_Garibaldi", Alarm },                 // thumps at a diver on its patch, and the others go
+            { "Fish_Pit_HairyFrogfish", Grip },              // layer one's new life: what it gets its mouth round stays there
+            { "Fish_Pit_SunflowerStar", Shed },              // it leaves an arm and runs on the other twenty-three
+            { "Fish_Pit_Lumpsucker", ShellUp },              // it clamps itself flat to the floor
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins
