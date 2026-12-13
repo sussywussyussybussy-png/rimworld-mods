@@ -6109,41 +6109,93 @@
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
     <fillPercent>0.5</fillPercent>
-    <useHitPoints>false</useHitPoints>
-    <destroyable>false</destroyable>
+    <!-- every feature can be broken: deconstructed (nobody owns them, so alwaysDeconstructible) or attacked
+         (the user, 11 Dec); it says what it is when selected (PitFeatureInfo.cs) -->
+    <useHitPoints>true</useHitPoints>
+    <destroyable>true</destroyable>
     <selectable>true</selectable>
     <rotatable>false</rotatable>
     <drawerType>MapMeshOnly</drawerType>
     <statBases>
       <Beauty>6</Beauty>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
     </statBases>
     <building>
       <isInert>true</isInert>
       <claimable>false</claimable>
-      <deconstructible>false</deconstructible>
+      <deconstructible>true</deconstructible>
+      <alwaysDeconstructible>true</alwaysDeconstructible>
     </building>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitFeatureInfo" />
+    </comps>
   </ThingDef>
 
-  <ThingDef ParentName="OS_PitFeatureBase">
+  <!-- coral heads and kelp trunks are plants, so they can be cut (the user, 11 Dec); placed fully grown with the layer -->
+  <ThingDef Name="OS_PitBigPlantBase" ParentName="PlantBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <selectable>true</selectable>
+    <neverMultiSelect>false</neverMultiSelect>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Beauty>6</Beauty>
+      <Flammability>0</Flammability>
+      <Nutrition>0.1</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Tree</foodType>
+      <preferability>RawBad</preferability>
+    </ingestible>
+    <plant>
+      <growDays>20</growDays>
+      <harvestWork>300</harvestWork>
+      <sowTags Inherit="False" />
+      <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
+      <fertilityMin>0</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <wildClusterWeight>0</wildClusterWeight>
+      <dieIfLeafless>false</dieIfLeafless>
+      <dieIfNoSunlight>false</dieIfNoSunlight>
+      <neverBlightable>true</neverBlightable>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <maxMeshCount>1</maxMeshCount>
+      <purpose>Beauty</purpose>
+    </plant>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitFeatureInfo" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitBigPlantBase">
     <defName>OS_PitFeature_CoralHead</defName>
     <label>coral head</label>
     <description>A head of living coral in one bright colour, knobbed and branched, home to a hundred tiny things.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/CoralHead</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <plant>
+      <visualSizeRange>1.35~1.6</visualSizeRange>
+    </plant>
   </ThingDef>
 
-  <ThingDef ParentName="OS_PitFeatureBase">
+  <ThingDef ParentName="OS_PitBigPlantBase">
     <defName>OS_PitFeature_KelpTrunk</defName>
     <label>kelp trunk</label>
     <description>The stem of a giant kelp as thick as a tree trunk, going up out of sight, hung with golden floats.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/KelpTrunk</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(1.7,1.7)</drawSize>
     </graphicData>
+    <plant>
+      <visualSizeRange>1.55~1.85</visualSizeRange>
+    </plant>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -14883,6 +14935,41 @@
     </comps>
   </ThingDef>
 
+  <!-- an old transcript, taken from a drowned bookshelf (PitBookshelf.cs); read once, then it comes apart -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitOldTranscript</defName>
+    <label>old transcript</label>
+    <description>A sheaf of pages from a drowned bookshelf, typed close on thin paper and taken down word for word from something said aloud a very long time ago. The ink has run but it can still be read, once, if it is dried out carefully first; it will not survive a second reading.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitDrownedLetter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>25</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>20</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Dry out and read the transcript</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>OpenSeas.CompUseEffect_PitOldTranscript</compClass>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf" />
+    </comps>
+  </ThingDef>
+
   <!-- round 610: salt chipped from the salt cathedral's pillars (PitSalt) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitSalt</defName>
@@ -16898,7 +16985,7 @@
       <boulders>2</boulders>
       <ruins>10</ruins>
       <feature>OS_PitFeature_Column</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_BellKelp</plant>
       <plantPatches>6</plantPatches>
@@ -17278,11 +17365,21 @@
     <defName>OS_PitFeature_Starstone</defName>
     <label>fallen star</label>
     <description>A stone that fell out of the sky a very long time ago, still faintly lit from inside.</description>
+    <!-- mined like a rock, for its star-iron (the user, 11 Dec) -->
+    <thingClass>Mineable</thingClass>
+    <mineable>true</mineable>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Starstone</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.4,1.4)</drawSize>
     </graphicData>
+    <building>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+      <mineableThing>Steel</mineableThing>
+      <mineableYield>20</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+    </building>
     <comps>
       <li Class="CompProperties_Glower">
         <glowRadius>5</glowRadius>
@@ -17315,7 +17412,7 @@
       <wall>6</wall>
       <boulders>5</boulders>
       <feature>OS_PitFeature_Siphon</feature>
-      <features>45</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_DeepLantern</plant>
       <plantPatches>6</plantPatches>
@@ -17382,7 +17479,7 @@
       <wall>6</wall>
       <boulders>3</boulders>
       <feature>OS_PitFeature_GlassSponge</feature>
-      <features>55</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_GlassKelp</plant>
       <plantPatches>5</plantPatches>
@@ -17416,7 +17513,7 @@
       <boulders>3</boulders>
       <ruins>4</ruins>
       <feature>OS_PitFeature_Wreck</feature>
-      <features>70</features>
+      <features>0</features>
       <featureCluster>5</featureCluster>
       <plant>OS_PitPlant_BellKelp</plant>
       <plantPatches>6</plantPatches>
@@ -17449,7 +17546,7 @@
       <rock>Slate</rock>
       <boulders>4</boulders>
       <feature>OS_PitFeature_Tentacle</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>6</plantPatches>
@@ -17482,7 +17579,7 @@
       <rock>Marble</rock>
       <boulders>3</boulders>
       <feature>OS_PitFeature_Clam</feature>
-      <features>40</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_MirrorPearlweed</plant>
       <plantPatches>6</plantPatches>
@@ -17516,7 +17613,7 @@
       <wall>7</wall>
       <boulders>4</boulders>
       <feature>OS_PitFeature_Prism</feature>
-      <features>60</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
       <plant>OS_PitPlant_GlassKelp</plant>
       <plantPatches>5</plantPatches>
@@ -17550,7 +17647,7 @@
       <boulders>4</boulders>
       <trench>OS_PitDarkSilt</trench>
       <feature>OS_PitFeature_Fossil</feature>
-      <features>40</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>6</plantPatches>
@@ -17583,7 +17680,7 @@
       <rock>Slate</rock>
       <boulders>4</boulders>
       <feature>OS_PitFeature_Starstone</feature>
-      <features>25</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
       <plant>OS_PitPlant_DeepLantern</plant>
       <plantPatches>5</plantPatches>
@@ -17615,7 +17712,6 @@
       <driftLow>OS_PitAbyss</driftLow>
       <rock>Slate</rock>
       <boulders>4</boulders>
-      <trench>OS_PitBoneSand</trench>
       <ribcage>true</ribcage>
       <feature>OS_PitFeature_Rib</feature>
       <features>20</features>
@@ -17689,7 +17785,7 @@
       <pools>6</pools>
       <poolFloor>OS_PitTar</poolFloor>
       <feature>OS_PitFeature_Tooth</feature>
-      <features>35</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_SmokeFern</plant>
       <plantPatches>5</plantPatches>
@@ -17716,12 +17812,15 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Bookshelf</defName>
     <label>drowned bookshelf</label>
-    <description>A toppled shelf of books that have been under water longer than anyone has been alive. The pages still hold together, somehow; nobody can read them.</description>
+    <description>A toppled shelf of books that have been under water longer than anyone has been alive. The pages still hold together, somehow; nobody can read them. Old transcripts are tucked in among them, and now and then a book the water never got into.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Bookshelf</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitBookshelf" />     <!-- old transcripts and dry books to take (PitBookshelf.cs) -->
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="OS_PitFeatureBase">
@@ -17884,10 +17983,14 @@
     <label>bathhouse pool</label>
     <description>A round, deep pool in the drowned bathhouse, tiled green and white, with brass rails and a plughole. By day the water in it is hot and steams, even down here; at night it goes cold.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/HotPool</texPath>
+      <texPath>OpenSeas/Cesspit/Features/HotPoolBasin</texPath>
       <graphicClass>Graphic_Random</graphicClass>
-      <drawSize>(1.8,1.8)</drawSize>
+      <drawSize>(3.3,3.3)</drawSize>
     </graphicData>
+    <size>(3,3)</size>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
     <comps>
       <li Class="CompProperties_Glower">
         <glowRadius>2.5</glowRadius>
@@ -17945,12 +18048,15 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Telescope</defName>
     <label>drowned telescope</label>
-    <description>A long brass telescope on a three-legged stand, green at the joints, pointing straight down at the floor of the drowned observatory, where there are lights like stars.</description>
+    <description>A long brass telescope on a three-legged stand, green at the joints, pointing straight down at the floor, as if there were something down there worth watching. Put your eye to it and there are stars in it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Telescope</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.6,1.6)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="OpenSeas.CompProperties_PitTelescope" />
+    </comps>
   </ThingDef>
 
   <!-- round 680: the drowned nursery's cradles (PitNursery) -->
@@ -18073,7 +18179,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GiltMirror</defName>
     <label>gilt mirror</label>
-    <description>A tall mirror in a gilt frame all scrolls and shells, the glass gone green and spotted at the edges, still hanging on the drowned ballroom's wall. In it the ballroom is a little brighter than it is, and fuller.</description>
+    <description>A tall mirror in a gilt frame all scrolls and shells, the glass gone green and spotted at the edges, still hanging on its wall. In it the room is a little brighter than it is, and fuller.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/GiltMirror</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -18084,7 +18190,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Chandelier</defName>
     <label>chandelier</label>
-    <description>A great chandelier come down from the drowned ballroom's ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.</description>
+    <description>A great chandelier come down from the ceiling on its chain, tier on tier of brass arms and cut-glass drops, still lit somehow, swaying in the slow water and tinkling.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Chandelier</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -18238,7 +18344,7 @@
       <ruins>8</ruins>
       <ruinFloor>OS_PitRuinTile</ruinFloor>
       <feature>OS_PitFeature_Statue</feature>
-      <features>45</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_MirrorPearlweed</plant>
       <plantPatches>5</plantPatches>
@@ -18273,7 +18379,7 @@
       <ruins>6</ruins>
       <ruinFloor>OS_PitRuinTile</ruinFloor>
       <feature>OS_PitFeature_Bookshelf</feature>
-      <features>50</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>5</plantPatches>
@@ -18306,7 +18412,7 @@
       <rock>Marble</rock>
       <boulders>3</boulders>
       <feature>OS_PitFeature_GlassFlower</feature>
-      <features>55</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_GlassKelp</plant>
       <plantPatches>5</plantPatches>
@@ -18339,7 +18445,7 @@
       <rock>Slate</rock>
       <boulders>3</boulders>
       <feature>OS_PitFeature_DivingBell</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_DeepLantern</plant>
       <plantPatches>5</plantPatches>
@@ -18372,7 +18478,7 @@
       <rock>Marble</rock>
       <boulders>2</boulders>
       <feature>OS_PitFeature_EggTree</feature>
-      <features>40</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>4</plantPatches>
@@ -18405,7 +18511,7 @@
       <rock>Limestone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Keel</feature>
-      <features>14</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
       <plant>OS_PitPlant_BellKelp</plant>
       <plantPatches>4</plantPatches>
@@ -18439,7 +18545,7 @@
       <rock>Slate</rock>
       <boulders>0</boulders>
       <feature>OS_PitFeature_Lash</feature>
-      <features>36</features>
+      <features>0</features>
       <featureCluster>6</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>2</plantPatches>
@@ -18472,7 +18578,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Stove</feature>
-      <features>24</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
       <plant>OS_PitPlant_InkMoss</plant>
       <plantPatches>2</plantPatches>
@@ -18506,7 +18612,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_SaltPillar</feature>
-      <features>26</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18538,7 +18644,7 @@
       <rock>Granite</rock>
       <boulders>2</boulders>
       <feature>OS_PitFeature_WellBucket</feature>
-      <features>22</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18570,7 +18676,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_DryTank</feature>
-      <features>24</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18602,7 +18708,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_LostShelf</feature>
-      <features>30</features>
+      <features>0</features>
       <featureCluster>5</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18633,7 +18739,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_HotPool</feature>
-      <features>22</features>
+      <features>0</features>
       <featureCluster>4</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18652,6 +18758,17 @@
     </genSteps>
   </MapGeneratorDef>
 
+  <!-- the drowned theatre's stalls and boxes (PitLayouts.Theatre) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TheatreSeats</defName>
+    <label>theatre seats</label>
+    <description>A row of tip-up seats in the stalls of the drowned theatre, red plush gone black with the water, each with a little brass number on its back and a programme still folded on one of them. They all face the stage. Every so often one of them tips down by itself, as if somebody has sat in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TheatreSeats</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+  </ThingDef>
   <!-- round 650: the drowned theatre -->
   <GenStepDef>
     <defName>OS_CesspitLayer9_Stage</defName>
@@ -18664,7 +18781,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Stage</feature>
-      <features>10</features>
+      <features>0</features>      <!-- the theatre lays out its own stage (PitLayouts.Theatre) -->
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18695,7 +18812,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Mainspring</feature>
-      <features>14</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18726,7 +18843,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Telescope</feature>
-      <features>14</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18757,7 +18874,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Cradle</feature>
-      <features>18</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18788,7 +18905,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Pigeonholes</feature>
-      <features>16</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18819,7 +18936,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Galloper</feature>
-      <features>18</features>
+      <features>0</features>
       <featureCluster>3</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18850,7 +18967,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Cage</feature>
-      <features>16</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18881,7 +18998,7 @@
       <rock>Slate</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Departures</feature>
-      <features>12</features>
+      <features>0</features>
       <featureCluster>2</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18912,7 +19029,7 @@
       <rock>Slate</rock>
       <boulders>2</boulders>
       <feature>OS_PitFeature_SpiralStair</feature>
-      <features>8</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18943,7 +19060,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_DivingBoard</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -18974,7 +19091,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Escalator</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19005,7 +19122,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_StarProjector</feature>
-      <features>5</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19036,7 +19153,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Chandelier</feature>
-      <features>7</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19066,7 +19183,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_WashingMachine</feature>
-      <features>10</features>
+      <features>0</features>
       <featureCluster>5</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19129,7 +19246,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GardenShed</defName>
     <label>gardener's shed</label>
-    <description>A little tarred shed at the far end of the drowned greenhouse, its felt roof gone to moss, smelling of creosote and string. Something lives in it, and somebody lights the lamp in its cobwebbed window every night.</description>
+    <description>A little tarred shed at the far end of the beds, its felt roof gone to moss, smelling of creosote and string. Something lives in it, and somebody lights the lamp in its cobwebbed window every night.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/GardenShed</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -19140,7 +19257,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_Sunflower</defName>
     <label>drowned sunflower</label>
-    <description>A sunflower taller than a diver, grown up out of a bed in the drowned greenhouse towards a sun it has not seen in a very long time. Its great head is heavy with seed and a little bowed, as if it has stopped expecting anything.</description>
+    <description>A sunflower taller than a diver, grown up out of its bed towards a sun it has not seen in a very long time. Its great head is heavy with seed and a little bowed, as if it has stopped expecting anything.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/Sunflower</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -19289,7 +19406,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PottingBench</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19321,6 +19438,76 @@
       <li Class="OpenSeas.CompProperties_PitCinemaScreen" />      <!-- round 1497: what is on, and choosing the next reel -->
     </comps>
   </ThingDef>
+  <!-- a screening room's giant screen (PitCinemaScreens.cs): one of the sixteen films, or static that glows and hisses -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CinemaScreen</defName>
+    <label>cinema screen</label>
+    <description>A giant picture-house screen across the end of a screening room, between red velvet curtains drawn back and tied with gold. It has been under water longer than anyone has been alive and it is still lit: some of them are showing a film nobody made, and some only snow, hissing, as if the reel ran out a moment ago and nobody has gone up to change it.</description>
+    <thingClass>OpenSeas.Building_PitCinemaScreen</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <size>(9,1)</size>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CinemaScreen</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(10,3.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(120,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- the drowned cinema's own giant screen across the end of the great hall (PitLayouts.Auditoria): every new reel goes
+       up on it (PitCinema.Thread) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CinemaScreenGrand</defName>
+    <label>great cinema screen</label>
+    <description>The picture house's great screen, right across the end of the hall, between red velvet curtains as tall as a ship's mast, drawn back and tied with gold. Whatever reel is in the projector at the back plays on it, flickering silver, larger than life.</description>
+    <thingClass>OpenSeas.Building_PitCinemaScreen</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <size>(21,1)</size>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CinemaScreen</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(24,8.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>14</glowRadius>
+        <glowColor>(120,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- a screen of static hissing (PitCinemaScreens.cs; ScreenStatic.wav, made for it) -->
+  <SoundDef>
+    <defName>OS_Pit_ScreenStatic</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>False</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>OpenSeas/Cesspit/ScreenStatic</clipPath></li>
+        </grains>
+        <volumeRange>10~12</volumeRange>
+        <distRange>4~22</distRange>
+        <sustainLoop>True</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
   <!-- round 816: popcorn from beside the seats in the drowned cinema (PitCinema) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitPopcorn</defName>
@@ -19509,7 +19696,7 @@
       <rock>Slate</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_CinemaSeats</feature>
-      <features>8</features>
+      <features>0</features>      <!-- the screening rooms have their own rows (PitLayouts.Auditoria) -->
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19542,7 +19729,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_RockingHorse</defName>
     <label>rocking horse</label>
-    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, rocking, very slowly, by itself, creak, creak, in the drowned toyshop's window or among the drowned nursery's cradles. It is far too small for anyone who comes down here, and it does not mind.</description>
+    <description>A dapple-grey wooden rocking horse on red rockers, with a red saddle and a dark horsehair mane, rocking, very slowly, by itself, creak, creak. It is far too small for anyone who comes down here, and it does not mind.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/RockingHorse</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -19765,6 +19952,13 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,214,130,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThoughtDef>
     <defName>OS_PitThought_DollsHouse</defName>
@@ -19819,7 +20013,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_ToyShelf</feature>
-      <features>9</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -19847,6 +20041,12 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,150,60,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitDrownedLoaf</defName>
@@ -19940,7 +20140,7 @@
       <rock>Limestone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_BakersOven</feature>
-      <features>8</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -20210,7 +20410,7 @@
       <rock>Slate</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PortraitCamera</feature>
-      <features>7</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -20479,7 +20679,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_FrontDesk</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -20777,7 +20977,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_SkateHire</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -21072,7 +21272,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_IceCreamCounter</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -21249,6 +21449,18 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+  </ThingDef>
+  <!-- the barber's shop's mirrors, one behind each chair in the rooms (PitLayouts.BarberRooms) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BarberMirror</defName>
+    <label>barber's mirror</label>
+    <description>A square mirror in a chrome frame over a little shelf, with a jar of blue disinfectant on it and the combs still standing in the jar. The glass has gone green at the edges. In it there is another mirror, and in that one another, and somewhere far down the row of them a chair with somebody in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BarberMirror</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
   </ThingDef>
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitLollipop</defName>
@@ -21517,7 +21729,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_DispensingCounter</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -21698,7 +21910,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_CuttingTable</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -21916,7 +22128,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Bandstand</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22196,7 +22408,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_BowlingLane</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22293,7 +22505,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_WardBed</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22379,7 +22591,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_InstrumentScreen</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22510,7 +22722,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Anvil</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22678,7 +22890,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_BottleKiln</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22754,7 +22966,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Millstones</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -22937,7 +23149,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Slipway</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -23059,7 +23271,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PetrolPump</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -23213,7 +23425,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Noticeboard</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -23570,7 +23782,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_CheesePress</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -23818,7 +24030,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_RopeCoil</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -24000,7 +24212,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Skep</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -24193,7 +24405,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_LockGate</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -24323,7 +24535,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Dovecote</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25256,7 +25468,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PawnCounter</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25434,7 +25646,7 @@
       <rock>Granite</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_FireEngine</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25584,7 +25796,7 @@
       <rock>Marble</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_WaxFigure</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25707,7 +25919,7 @@
       <rock>Slate</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_PrintingPress</feature>
-      <features>3</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -25877,7 +26089,7 @@
       <rock>Sandstone</rock>
       <boulders>1</boulders>
       <feature>OS_PitFeature_Switchboard</feature>
-      <features>6</features>
+      <features>0</features>
       <featureCluster>1</featureCluster>
     </genStep>
   </GenStepDef>
@@ -26124,6 +26336,14 @@
     <defName>OS_PitOpenClam</defName>
     <driverClass>OpenSeas.JobDriver_PitOpenClam</driverClass>
     <reportString>opening a giant clam.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- taking an old transcript or the dry books from a drowned bookshelf (PitBookshelf.cs) -->
+  <JobDef>
+    <defName>OS_PitTakeFromShelf</defName>
+    <driverClass>OpenSeas.JobDriver_PitTakeFromShelf</driverClass>
+    <reportString>searching a drowned bookshelf.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
@@ -30184,6 +30404,12 @@
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
 
@@ -32062,7 +32288,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GoldChair</defName>
     <label>little gold chair</label>
-    <description>A little gilt chair with a red plush seat gone dark with the water, one of a row along the drowned ballroom's wall, for sitting out the dances. Nobody has sat on it for a long time, and it still looks hopeful.</description>
+    <description>A little gilt chair with a red plush seat gone dark with the water, one of a row along the wall, for sitting out the dances or the interval. Nobody has sat on it for a long time, and it still looks hopeful.</description>
     <passability>Standable</passability>
     <fillPercent>0.2</fillPercent>
     <statBases>
@@ -32095,7 +32321,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_DrownedBand</defName>
     <label>drowned band</label>
-    <description>The band of the drowned ballroom, come out from behind the last mirror with its music stands: a double bass, a drum with a gilt rim, music gone soft as lettuce, and a few small silver fish who have been playing all this time and are a little shy of the light.</description>
+    <description>A drowned band with its music stands: a double bass, a drum with a gilt rim, music gone soft as lettuce, and a few small silver fish who have been playing all this time and are a little shy of the light.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/DrownedBand</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -35495,6 +35721,1345 @@
     </stages>
   </ThoughtDef>
 
+  <!-- the furnished places (the user, 11 Dec: the drowned school, launderette, fire station and dairy; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Locker</defName>
+    <label>locker</label>
+    <description>A bank of three steel lockers, painted a school blue gone grey, with slots at the top for air and a name card on each door in a hand nobody knows. One door hangs open. There is a PE bag inside, and a letter that was never handed in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Locker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SchoolDesk</defName>
+    <label>school desk</label>
+    <description>A wooden desk with a lid that lifts, an inkwell sunk in the corner and a chair behind it on iron legs. Somebody has carved their initials in the lid, very carefully, and an exercise book is still open on it at a sum that was never finished.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SchoolDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LaunderetteBench</defName>
+    <label>launderette seats</label>
+    <description>Three moulded plastic seats on a steel rail, orange and teal and orange, for waiting on the wash. Somebody has left a single sock on the middle one, folded over, as if they meant to come back for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LaunderetteBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FoldingTable</defName>
+    <label>folding table</label>
+    <description>A long white table for folding on, with a wicker basket of washing tipped over at one end and a stack of towels folded at the other, perfectly square. Nobody came to collect them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FoldingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GearRack</defName>
+    <label>turnout gear rack</label>
+    <description>A rack of firefighters' coats with yellow bands, red helmets on the pegs above them and boots standing ready underneath, legs and all, so that whoever was on watch could step straight into them. Nobody did.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GearRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HoseReel</defName>
+    <label>hose reel</label>
+    <description>A red hose reel on a wall bracket with a brass nozzle, the canvas hose wound on tight and still wet, which down here means nothing at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HoseReel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BunkBed</defName>
+    <label>bunk bed</label>
+    <description>A steel bunk in the station's dormitory, two thin mattresses, grey blankets folded back at the corner the way they were taught, and a ladder up the side. The beds are still warm, somehow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BunkBed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SlateShelf</defName>
+    <label>slate shelf</label>
+    <description>A cool slate shelf in the drowned dairy with the shallow milk pans still standing on it, the cream risen thick and yellow on each one, waiting to be skimmed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SlateShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ButterChurn</defName>
+    <label>barrel churn</label>
+    <description>A wooden barrel churn on its stand, hooped in iron, with the crank on the side. Somewhere in the dairy one of them is still being turned, very slowly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ButterChurn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ButterWorker</defName>
+    <label>butter-worker</label>
+    <description>A slanted wooden table with a fluted roller for pressing the buttermilk out of the butter, and a slab of butter on it, still pale and sweet, patted square.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ButterWorker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Separator</defName>
+    <label>cream separator</label>
+    <description>A cream separator on a red iron stand, a tin bowl on top and two spouts, one for the skim and one for the cream, and a crank to spin it. The handle still turns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Separator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PailRack</defName>
+    <label>pails on their hooks</label>
+    <description>Tin milking pails hung up on their hooks to dry, a churn underneath and a scrubbing brush on the stool beside it, scrubbed and put away as they ought to be.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PailRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CheeseShelf</defName>
+    <label>cheese shelf</label>
+    <description>A shelf in the cheese room of wheels of cheese wrapped in cloth, each one with a name on a paper label tied on with string. They were made for somebody and never fetched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CheeseShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MilkChurn</defName>
+    <label>milk churns</label>
+    <description>Two tall tin milk churns with their lids on, standing ready by the door to go out on the cart. They are full.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MilkChurn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <!-- they are full: taking them apart gives the milk (the user, 11 Dec) -->
+    <costList>
+      <Milk>60</Milk>
+    </costList>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+  </ThingDef>
+  <!-- more furnished places (the user, 11 Dec: the pigeon loft, brewery and bowling alley; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NestBoxes</defName>
+    <label>nest boxes</label>
+    <description>A wall of nest boxes in the pigeon loft, painted the green of an allotment shed, each one with a perch and a bowl of grit. A few of them are occupied by birds that are not quite pigeons and were never quite in the race.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NestBoxes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CornBin</defName>
+    <label>corn bin</label>
+    <description>A galvanised corn bin with the scoop on the lid, and beside it a shallow pan of grit and oyster shell. It is full. Whoever fed the birds meant to be back to feed them again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CornBin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RaceBasket</defName>
+    <label>race basket</label>
+    <description>A wicker race basket with a label on it for the train: the station, the race, the number of birds, and a fancier's name in pencil. The birds were let out of it a long way from here and it was sent home empty.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RaceBasket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RaceClock</defName>
+    <label>racing clock</label>
+    <description>The racing clock in its wooden case on the shelf, still set, with the race book on its nail beside it. Sixteen rings to be struck when sixteen birds came home. None of them have been.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RaceClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Copper</defName>
+    <label>brewing copper</label>
+    <description>The brewery's great copper over its firebox, green at the seams, the lid on and the flue still warm to the touch, as if the wort had only just come off the boil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Copper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MashTun</defName>
+    <label>mash tun</label>
+    <description>A great wooden tun hooped in iron, still full of mash gone soft and sweet, with the rake standing in it where the brewer left it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MashTun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoolingTray</defName>
+    <label>cooling tray</label>
+    <description>A long shallow copper-lined tray on trestles for cooling the wort, a skin of it still lying in the bottom, gold under the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoolingTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CaskRack</defName>
+    <label>stillage</label>
+    <description>A stillage in the cellar, casks laid down on it in rows with chalk on their heads, laid down for an occasion and never tapped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CaskRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dray</defName>
+    <label>dray</label>
+    <description>A dray in the yard, loaded with barrels for delivery, its shafts down on the flags. There is no horse.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PinDeck</defName>
+    <label>pin deck</label>
+    <description>The far end of a lane in the drowned bowling alley, the ten pins still standing in their triangle where nobody ever came to reset them, waiting for the last ball.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PinDeck</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BallReturn</defName>
+    <label>ball return</label>
+    <description>A ball return between two lanes, a hooded hump of steel with the balls sitting in its tray, rolled back up from the end a very long time ago.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BallReturn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BallRack</defName>
+    <label>ball rack</label>
+    <description>A rack of house balls, every colour, every weight, three holes in each, polished by a great many hands and then by the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BallRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShoeRack</defName>
+    <label>shoe pigeonholes</label>
+    <description>The hire counter's pigeonholes of bowling shoes, two-tone and numbered by size, a pair in nearly every one. The pairs that are missing were never brought back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShoeRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <!-- the town hall, the post office and the grand hotel furnished (the user, 11 Dec; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CouncilBench</defName>
+    <label>council bench</label>
+    <description>One of the oak benches in the horseshoe round the council chamber, green leather on the seat worn through to the horsehair where the same councillors sat for the same arguments, meeting after meeting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CouncilBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MayorChair</defName>
+    <label>mayor's chair</label>
+    <description>The mayor's chair at the head of the council chamber, high-backed and carved, red velvet gone dark, the town's crest in gilt at the top. Nobody has dared sit in it since.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MayorChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Counter</defName>
+    <label>counter</label>
+    <description>A mahogany counter with a brass grille along it and a little window to speak through, a pad of forms on the ledge and a pen on a chain. Nobody is behind it to serve.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Counter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TownClock</defName>
+    <label>town clock</label>
+    <description>The town clock's works, in a tall oak case up in the tower room, stopped at the minute the water came in. Somebody wound it the day before.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TownClock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ParcelScales</defName>
+    <label>parcel scales</label>
+    <description>Brass parcel scales with the weights in a row beside them, a parcel still on the plate waiting to be weighed and stamped and sent.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ParcelScales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SortingTable</defName>
+    <label>sorting table</label>
+    <description>A long table heaped with letters half sorted into the frame of little slots along its back. They were going somewhere.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SortingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MailSacks</defName>
+    <label>mail sacks</label>
+    <description>Canvas mail sacks, tied and labelled for the morning's train, one split and spilling letters across the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MailSacks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HotelBed</defName>
+    <label>hotel bed</label>
+    <description>A grand hotel's double bed, turned down for the night, with a chocolate still on the pillow. Nobody came up to sleep in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HotelBed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Wardrobe</defName>
+    <label>wardrobe</label>
+    <description>A mahogany wardrobe in a hotel room, its doors not quite shut, somebody's evening clothes still hanging inside for a dinner they never went down to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Wardrobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Nightstand</defName>
+    <label>nightstand</label>
+    <description>A bedside table with a lamp on it and a brass room key lying where it was dropped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Nightstand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PottedPalm</defName>
+    <label>potted palm</label>
+    <description>A potted palm in a brass pot, the kind that stood in every corner of every grand hotel. It is still green, somehow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PottedPalm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Armchair</defName>
+    <label>armchair</label>
+    <description>A red velvet wing chair, the seat sunk in the shape of whoever sat in it last.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Armchair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <!-- the telephone exchange furnished (the user, 11 Dec: "still no telephones on the wall"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WallPhone</defName>
+    <label>wall telephone</label>
+    <description>A wooden wall telephone in the drowned exchange, two brass bells on top, the earpiece hanging on its hook and the crank at the side. Now and then one of them gives a single ring, and stops.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WallPhone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HighStool</defName>
+    <label>operator's stool</label>
+    <description>A high wooden stool in front of the switchboards, a headset hanging off its back where its operator put it down for a moment.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HighStool</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SupervisorDesk</defName>
+    <label>supervisor's desk</label>
+    <description>The supervisor's desk on its dais, where she could see the whole room of boards: the ledger of calls open on it, a green lamp and a brass bell to call an operator over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SupervisorDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DirectoryShelf</defName>
+    <label>directories</label>
+    <description>A wall of telephone directories swollen to twice their size, every number in every town the exchange ever connected, every one of them still listed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DirectoryShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <JobDef>
+    <defName>OS_PitGaze</defName>
+    <driverClass>OpenSeas.JobDriver_PitGaze</driverClass>
+    <reportString>looking through the drowned telescope.</reportString>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+  <!-- the smithy furnished (the user, 11 Dec: smithery furniture inside the structures; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Forge</defName>
+    <label>forge</label>
+    <description>The drowned smithy's forge, a brick hearth under an iron hood, the fire banked for the night and somehow still glowing at the heart, under all this water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Forge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,140,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bellows</defName>
+    <label>bellows</label>
+    <description>The forge's great leather bellows on their frame, the lever left up at the top of a stroke, the leather cracked and the nozzle still pointing into the fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bellows</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_QuenchTrough</defName>
+    <label>quenching trough</label>
+    <description>A stone trough of black water by the anvil for quenching hot iron, a pair of tongs still standing in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/QuenchTrough</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ToolRack</defName>
+    <label>tool rack</label>
+    <description>Tongs and hammers hung on their pegs along the wall, each in its place, and over them a horseshoe nailed up for luck, ends up so the luck does not run out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ToolRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <!-- the bakery furnished (the user, 11 Dec: "two bread ovens thrown randomly"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BreadShelf</defName>
+    <label>bread shelves</label>
+    <description>Shelves of loaves and bread tins behind the bakery counter, the loaves still warm somehow, crusts split along the top the way they split coming out of the oven.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BreadShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KneadingTrough</defName>
+    <label>kneading trough</label>
+    <description>A wooden kneading trough on legs, a mound of dough in it that rises under the water and is knocked back by nobody, a rolling pin beside it, all dusted white with flour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KneadingTrough</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlourSacks</defName>
+    <label>flour sacks</label>
+    <description>Sacks of flour stacked against the bakehouse wall, one of them open and spilling a slow white cloud into the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlourSacks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BakeryScales</defName>
+    <label>bakery scales</label>
+    <description>Brass scales on the counter for weighing the dough, the weights stood in a row beside them, a lump of dough still in the pan.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BakeryScales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <!-- the lido and the toyshop furnished (the user, 11 Dec; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClockPole</defName>
+    <label>lido clock</label>
+    <description>The lido's clock on its iron pole above the terraces, where everyone could see how long they had left in the water. It stopped at a quarter past three on a summer afternoon.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClockPole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Turnstile</defName>
+    <label>turnstile</label>
+    <description>An iron turnstile at the gate with its little till box beside it. It still turns, with a click, for anybody who pushes it, and nobody has paid.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Turnstile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CafeTable</defName>
+    <label>café table</label>
+    <description>A café table under a striped parasol, two chairs pulled up to it, a cup and saucer still on it, the tea in the cup still warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CafeTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunLounger</defName>
+    <label>sun lounger</label>
+    <description>A sun lounger on the lido's white terrace, striped canvas on a painted frame, tilted back for a sun that is a very long way up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunLounger</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrainTable</defName>
+    <label>train table</label>
+    <description>A table laid out as the countryside, with a little station and an oval of track round it, and on the track a clockwork engine and its carriages still going round, very slowly, under the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrainTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <!-- the cottage hospital furnished (the user, 11 Dec: "super empty, no reception"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DripStand</defName>
+    <label>drip stand</label>
+    <description>A drip stand beside a bed in the drowned cottage hospital, the bottle still hung on its hook, the tube still running down to nobody.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DripStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WardScreen</defName>
+    <label>ward screen</label>
+    <description>A folding screen of green cloth on a wheeled frame, pulled round a bed for privacy the night the water came, and never pulled back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WardScreen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DispensaryShelf</defName>
+    <label>dispensary shelves</label>
+    <description>The dispensary's shelves of brown bottles, each with its handwritten label: tinctures, tonics, syrups, salts, the medicines of a small country hospital, all of them long past their date.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DispensaryShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MatronDesk</defName>
+    <label>matron's desk</label>
+    <description>The matron's desk at the head of the ward, a green lamp still lit on it, the register of patients open at the last night, a brass bell to call a nurse.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MatronDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(170,240,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Trolley</defName>
+    <label>hospital trolley</label>
+    <description>A steel trolley with an enamel basin and instruments laid out on a cloth, one wheel squeaking very faintly whenever the water moves it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Trolley</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <!-- the printing works furnished (the user, 11 Dec: "super empty"; PitLayouts) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TypeCase</defName>
+    <label>type case</label>
+    <description>A cabinet of shallow drawers in the composing room, the top case pulled out and propped up, every one of its little compartments full of tiny lead letters, the e's and t's worn shiny, the q's hardly touched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TypeCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_InkSlab</defName>
+    <label>ink slab</label>
+    <description>A stone slab with ink rolled out across it and the brayer laid down in the middle of a stroke. The ink has never dried; it never will, down here.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/InkSlab</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Guillotine</defName>
+    <label>paper guillotine</label>
+    <description>The paper guillotine with its blade up and a stack of sheets squared under it, waiting to be cut to size for an edition that did not go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Guillotine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaperBales</defName>
+    <label>paper bales</label>
+    <description>Bales of newsprint, strapped, soaked through and swollen, waiting for the presses.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaperBales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ImposingStone</defName>
+    <label>imposing stone</label>
+    <description>The imposing stone, where the pages were made up: in the iron chase on it, the last edition, half set, its headline in lead upside down and backwards, waiting for the rest of the news.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ImposingStone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StockPot</defName>
+    <label>great stockpot</label>
+    <description>A copper stockpot as big as a cottage, on a ring of fire bricks that are still warm, with a ladle you would need both arms to lift hooked over its rim. Something brown and slow turns in it. It has been reducing for a very long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StockPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,3)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,140,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PantryShelf</defName>
+    <label>pantry shelves</label>
+    <description>Floor-to-ceiling shelves of jars and crocks: pickled things, preserved things, things in brine that were in brine before the sea got to them. Every label is in the same careful hand, and the ink has run on all of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PantryShelf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Sink</defName>
+    <label>scullery sink</label>
+    <description>A deep stone sink on two brick piers, its brass tap gone brown, a scrubbing brush laid ready on the edge. The plug is in. The sink is full, of course; so is everything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Sink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PrepTable</defName>
+    <label>cooks' table</label>
+    <description>A long deal table scrubbed white down the middle by years of salt and sand, with a chopping board and a cleaver left on it, and three onions nobody got round to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PrepTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlateRack</defName>
+    <label>plate rack</label>
+    <description>A wooden rack of white plates standing on edge to drain, two rows of them, enough for a dining room nobody can find. They chink against each other when the water moves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlateRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BoatFrame</defName>
+    <label>boat's frame</label>
+    <description>A pair of sawn oak ribs standing up from the keel of a half-built boat, held to shape by a spall nailed across their tops. The next frame is chalked on the floor beside it, and was never cut.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BoatFrame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NameBoard</defName>
+    <label>board of boats' names</label>
+    <description>A long blue board on the shed wall with boats' names painted down it in white: names for boats that were ordered and paid for and never launched. Some are crossed through. Most are not.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NameBoard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarPot</defName>
+    <label>tar pot</label>
+    <description>A black iron pot of pitch on a little three-legged brazier, a brush stood in it. The pitch has gone hard on top, and is soft underneath, and warm, the way it was the morning the water came in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,120,50,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlockRack</defName>
+    <label>ropes and blocks</label>
+    <description>A rack of pegs along the wall with coils of new rope hung on them and wooden blocks on hooks between, sheaves greased, ready to be rove. Everything a boat needs to be hauled down a slip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlockRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TimberStack</defName>
+    <label>seasoning timber</label>
+    <description>Oak planks stacked to season, sticks laid between every layer so the air could get round them. It got round them. So did the sea, which has seasoned them in its own way.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TimberStack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SawHorse</defName>
+    <label>saw horses</label>
+    <description>A pair of saw horses with a plank across them and the saw lying on it half way through the cut. The sawdust under them has never washed away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SawHorse</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarbleTable</defName>
+    <label>marble table</label>
+    <description>A little round table of white marble on a twisted iron foot, with a glass dish on it and a long spoon. There is a pink scoop in the dish. It has not melted, and it is not going to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarbleTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WireChair</defName>
+    <label>wire chair</label>
+    <description>A little ice-cream-parlour chair, its back a wire heart, its red seat gone soft. It is pulled out from the table at an angle, as if somebody had just got up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WireChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SodaFountain</defName>
+    <label>soda fountain</label>
+    <description>A block of marble with a row of brass taps gone green along its top and jars of syrup above them, every one a colour you could not name. Turn a tap and it gives a little sigh of bubbles, and nothing else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SodaFountain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Booth</defName>
+    <label>booth</label>
+    <description>A high-backed bench of buttoned red leather along the parlour wall, for courting couples and children who had been good. The buttons have rusted through and left brown stars on it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Booth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceTubs</defName>
+    <label>freezer chest</label>
+    <description>A white chest freezer in the back room with its lid propped open, and in the frost inside, row on row of tubs of ice cream waiting to go out front: colours nobody has a name for, all of them hard as the day they were made.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceTubs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Capstan</defName>
+    <label>capstan</label>
+    <description>An iron capstan at the head of the slip, its bars still in their sockets and a turn of cable round its drum. Somebody walked round and round it to haul each boat up. The pawl clicks now and then, by itself, one notch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Capstan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LaidUpBoat</defName>
+    <label>boat laid up</label>
+    <description>A fishing boat hauled out on the hard for the winter, chocked up on blocks with shores along her sides, her paint half scraped. Her owner meant to come back for her in the spring.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LaidUpBoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,5.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,5)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JoinersBench</defName>
+    <label>joiner's bench</label>
+    <description>A heavy bench in the joiners' shop with a wooden vice at one end, two planes laid on their sides as a good joiner leaves them, and a mallet. The shavings under it curl as if they were cut this morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JoinersBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SparRack</defName>
+    <label>spars on trestles</label>
+    <description>Long masts and yards laid across trestles to season, each one chalked with the name of the boat it was for. The chalk has stayed. Nobody knows how.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SparRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ReadingDesk</defName>
+    <label>reading desk</label>
+    <description>A reading desk, its leather top gone soft, a green-shaded lamp still lit and a book left open at a page nobody can read. The chair has been pushed back as if the reader had only gone to fetch another.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ReadingDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(120,220,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CardCatalogue</defName>
+    <label>card catalogue</label>
+    <description>A cabinet of a hundred small drawers, each with a brass pull and a card in a slot. Pull one out and the cards are all there, swollen together into a single block, every book in the library catalogued in a hand that has run.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CardCatalogue</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenBooks</defName>
+    <label>toppled bookcase</label>
+    <description>A bookcase gone over on its face, and its books fanned out across the floor where they slid. They are swollen but whole. Somebody has started to pick them up and stack them, and stopped.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenBooks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LibraryLadder</defName>
+    <label>library ladder</label>
+    <description>A tall oak ladder on a brass rail, for the shelves nobody can reach. It has been pushed along to the end of the aisle, and it rolls back a little on its own when the water moves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LibraryLadder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CounterBell</defName>
+    <label>counter bell</label>
+    <description>A brass bell on the long counter of the lost property office, and a card beside it: PLEASE RING FOR ATTENTION. It rings very clearly, even down here. Nobody comes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CounterBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bench</defName>
+    <label>bench</label>
+    <description>A plain wooden bench with a slatted back, the varnish worn pale where people sat and waited. They waited a long time, by the look of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostHeap</defName>
+    <label>heap of lost things</label>
+    <description>A heap of things the sea took and nobody has come for: a suitcase, an umbrella, one boot, a hat, a teddy bear, each with a brown paper tag tied on with string, each tag written up in the same patient hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostHeap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_UmbrellaStand</defName>
+    <label>umbrella stand</label>
+    <description>An iron stand crammed with lost umbrellas and walking sticks, every one tagged. The tags say where each was found: a tram, a pier, a funeral, the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/UmbrellaStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LedgerDesk</defName>
+    <label>clerk's desk</label>
+    <description>A clerk's high desk with a sloping top, a fat ledger open on it in columns of small writing, an inkwell and a dipped pen laid in the gutter. The last line is half written.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LedgerDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GearWheel</defName>
+    <label>great wheel</label>
+    <description>A brass gear wheel as broad as a barn, lying on its arbor, its teeth worn bright where they bit. It turns, very slowly, a tooth an hour, and everything else turns with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GearWheel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.6,5.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(5,5)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Escapement</defName>
+    <label>escapement</label>
+    <description>The escape wheel and the anchor rocking over it, tick and tock, one pallet and then the other, letting the whole great clock go one tooth at a time. Stand close and it ticks in your teeth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Escapement</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(3,3)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PendulumBob</defName>
+    <label>pendulum bob</label>
+    <description>The bob of a pendulum as long as a street: a brass disc taller than a man on the end of its rod, swinging so slowly that you only see it has moved when you look away and look back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PendulumBob</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,3)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cog</defName>
+    <label>loose cog</label>
+    <description>A cog wheel that came out of the clockworks somewhere and was never put back. It lies on the brass floor, its teeth clean, waiting for whatever it was taken out of to notice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RockingChair</defName>
+    <label>nursing chair</label>
+    <description>A low nursing chair on rockers with a shawl over one arm, set where the nursemaid could see every cradle. It rocks a little when nobody is in it, in time with them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RockingChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ToyChest</defName>
+    <label>toy chest</label>
+    <description>A painted toy chest with its lid up: a teddy bear, a drum, wooden blocks with letters on them. Everything is put away tidily, as if somebody had been told to before bed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ToyChest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NurseryFire</defName>
+    <label>nursery fire</label>
+    <description>A small coal fire in a tiled fireplace, with a brass fireguard round it that a child could not climb. The coals are still red under all that water, and there are little socks drying on the guard.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NurseryFire</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,140,70,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClothesHorse</defName>
+    <label>clothes horse</label>
+    <description>A wooden clothes horse hung with little vests and nappies and a christening gown, airing. They have been airing for a very long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClothesHorse</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TinBath</defName>
+    <label>tin bath</label>
+    <description>A tin bath set out on the nursery floor with a jug and a folded towel beside it, the water in it the same as the water everywhere else, and still, somehow, just warm enough.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TinBath</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BigWheel</defName>
+    <label>big wheel</label>
+    <description>The big wheel of the drowned fairground, its lights all on, its little painted gondolas swinging empty, turning in the current so slowly that it seems to stop at the top, every time, to let somebody look out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BigWheel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(10,10)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(7,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(255,230,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PrizeStall</defName>
+    <label>prize stall</label>
+    <description>A stall under a red and white striped canopy, its shelves full of prizes: goldfish in bowls, plaster dogs, teddy bears, china ladies. Three throws a penny. The pennies are still in the tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PrizeStall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(3,2)</size>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FairOrgan</defName>
+    <label>fairground organ</label>
+    <description>A gilded fairground organ with its pipes and drums and little carved figures that strike the bells, playing three notes over and over, very softly, as if it had forgotten the rest of the tune.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FairOrgan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dodgem</defName>
+    <label>dodgem car</label>
+    <description>A dodgem car with its pole up to the dark, its rubber bumper perished, the steering wheel turned hard over. It moves an inch now and then, as if somebody were still trying to get out of a corner.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dodgem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TicketBooth</defName>
+    <label>ticket booth</label>
+    <description>A little striped kiosk with a window and a roll of pink tickets on the sill, ADMIT ONE. The ticket seller's stool is still warm. There is no ticket seller.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TicketBooth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShowmansWagon</defName>
+    <label>showman's wagon</label>
+    <description>The showman's living van, painted green and gold, with its chimney and its little steps and lace at the windows. The lamp inside is lit. Through the window you can see a table laid for one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShowmansWagon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,3.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.9</fillPercent>
+    <size>(3,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,210,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StrawBale</defName>
+    <label>straw bale</label>
+    <description>A bale of straw for the cages, its strings cut and half of it spread already. It has not rotted. Nothing down here rots the way it should.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StrawBale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaterTrough</defName>
+    <label>water trough</label>
+    <description>A long wooden trough for the animals, full of green water that is somehow not the sea, though the sea is all around it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaterTrough</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <!-- Round 59: the library's returns trolley (art_booktrolley.py) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BookTrolley</defName>
+    <label>returns trolley</label>
+    <description>A wooden book trolley with a card on the end that says RETURNS, both its sloping shelves full of books lying spine up, waiting to be put back. Every one of them is overdue. Some of them were taken out by people who are still down here, and want them back on the shelf before anybody notices.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BookTrolley</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+  </ThingDef>
   <!-- from batch 10: Creatures2 -->
 
   <!-- THE LEEDSICHTHYS GOES OVER (round 1669, PitFossils.cs; Source/AudioGen/cloud/PitAudio_Creatures2.py) -->
