@@ -1232,6 +1232,21 @@ namespace OpenSeas
                 Put(p, worms, c.x, c.z);
                 bushes.Add(at);
             }
+            // (round 248) lumps of sulphide ore out on the plains, broken off chimneys that grew and fell before the heat
+            // moved on: brassy, sooty, the metal of the deep in them; never in the rift nor close by it
+            ThingDef ore = F("SulphideLumps");
+            List<Vector3> lumps = new List<Vector3>();
+            int nlump = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nlump * 8 && ore != null && lumps.Count < nlump; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (Mathf.Abs(G_Dot(p.V(c) - o, side)) < 15f) continue;
+                bool ok = true;
+                foreach (Vector3 l in lumps) if ((l - p.V(c)).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, ore, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, ore, c.x, c.z);
+                lumps.Add(p.V(c));
+            }
             G_End(p, 4f);
         }
 
