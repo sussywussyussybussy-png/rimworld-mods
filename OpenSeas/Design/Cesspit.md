@@ -7644,3 +7644,7 @@ Files: Source/PitScraps.cs (new), Defs Cesspit.xml (OS_PitThought_ScrapsTaker), 
 ### Cloud bar round (13 Dec), the price of the deep
 Every plate at a pit sushi bar (not at a banquet or wedding) costs 3% more for each layer the colony has reached past the second, up to 45% more from layer 17 down (PitBar.DepthFactor, after the hour's price in the bill). The pit bar's inspect pane says how much beside its sign, or what diving deeper would do. Ordinary bars are not touched.
 Files: Source/PitBar.cs, Source/PitBarSign.cs, Source/SushiBar.cs
+
+### Cloud bar round (13 Dec), lanterns on the water
+Once the pit sushi bar has a reputation of 30, its host floats paper lanterns on the crystal water in front of it for the evening trade (19h until 4h, while it is open and in its hours, with crystal water within 9 cells): up to seven little lanterns on wooden floats, bobbing, each with a warm flickering glow (drawn only, nothing spawned). Every diner served there while they float thinks a quarter star better of the bar ("eaten with the lanterns floating on the crystal water"); not at banquets. ErrorOnce 81241003, 81241004.
+Files: Source/PitWaterLanterns.cs (new), Source/SushiBar.cs (Finished), PitArt_SushiBar.py (waterlantern), Textures/OpenSeas/Cesspit/PitWaterLantern.png

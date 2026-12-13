@@ -14651,6 +14651,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the season: " + e, 81223610); }
+            try { if (!feast) stars = PitWaterLanterns.Review(this, stars, ref why); }      // LANTERNS ON THE WATER (PitWaterLanterns.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns on the pit bar's water: " + e, 81241004); }
             try { if (stars >= 5f && !feast && !rival) why += Rival.StyleBeaten(def); }       // THE RIVAL'S MENU (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rival's menu: " + e, 81223600); }
             try { if (setDriver != null && !setDriver.roundFrom.NullOrEmpty() && stars >= 5f && !feast) why += ReturnRound(diner, setDriver.roundFrom); }

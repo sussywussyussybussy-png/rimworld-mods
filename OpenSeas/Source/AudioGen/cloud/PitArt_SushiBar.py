@@ -273,6 +273,27 @@ def scrapstaker():
     Image.fromarray(arr.astype('uint8'), 'RGBA').resize((512, 256), Image.LANCZOS).save('Textures/OpenSeas/Cesspit/PitScrapsTaker.png')
 
 
+def waterlantern():
+    # LANTERNS ON THE WATER (PitWaterLanterns.cs): a round paper lantern on a little wooden float, seen from above, lit
+    # from inside: the float's rim, the paper glowing warm in rings where the ribs are, the dark wire hoop on top. 256 -> 64.
+    W = 256
+    im = Image.new('RGBA', (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([46, 52, 230, 236], fill=(0, 0, 0, 60))                                    # its shadow on the water
+    d.rounded_rectangle([34, 34, 222, 222], 40, fill=(132, 92, 54, 255), outline=OUTLINE, width=10)   # the float
+    d.arc([46, 46, 210, 210], 200, 290, fill=(176, 130, 82, 255), width=8)
+    d.ellipse([58, 58, 198, 198], fill=(255, 200, 120, 255), outline=OUTLINE, width=9)  # the paper, lit
+    glow = Image.new('RGBA', (W, W), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([86, 86, 170, 170], fill=(255, 250, 220, 255))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(16)))
+    d = ImageDraw.Draw(im)
+    for r in (52, 34):
+        d.ellipse([128 - r, 128 - r, 128 + r, 128 + r], outline=(214, 140, 70, 200), width=5)   # the ribs
+    d.ellipse([110, 110, 146, 146], outline=OUTLINE, width=7)                             # the wire hoop on top
+    d.ellipse([58, 58, 198, 198], outline=OUTLINE, width=9)
+    d.ellipse([150, 74, 176, 100], fill=(200, 50, 40, 230))                              # a red seal painted on it
+    im.resize((64, 64), Image.LANCZOS).save('Textures/OpenSeas/Cesspit/PitWaterLantern.png')
+
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['mopbucketwet']:
         globals()[n]()
