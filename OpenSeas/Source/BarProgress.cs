@@ -1930,6 +1930,7 @@ namespace OpenSeas
                 Pawn r = w.regulars[i];
                 if (r == null || r.Spawned) continue;          // one who is here now may yet settle
                 if (Reminded(r)) continue;                     // THE REMINDER: the note is out; give it its five days
+                if (Posting(r)) continue;                      // PAID BY POST: the silver is on its way by their next trader
                 int gone = w.regularTab[i];
                 w.regularTab[i] = 0;
                 w.writtenOff += gone;
@@ -2170,6 +2171,44 @@ namespace OpenSeas
                 if (i >= w.remTicks.Count || Find.TickManager.TicksGame - w.remTicks[i] > 30 * 60000) { w.remIds.RemoveAt(i); if (i < w.remTicks.Count) w.remTicks.RemoveAt(i); }
             w.remIds.Add(r.thingIDNumber); w.remTicks.Add(Find.TickManager.TicksGame);
             Messages.Message("A runner has gone to " + r.LabelShort + " with a polite note from " + bar.Label + " about the tab. They will come with the next of their people to visit, in the next " + ReminderDays + " days, and settle. No offence is taken.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // PAID BY POST (backlog 58, cloud bar round, 13 Dec; Posting, PostFor; the bar's PostTick and postPaid,
+        // postSilver). A regular who was sent the note and could not come in its five days sends the silver instead, by
+        // the next trader of their people: for PostDays more the tab is not written off, and if a trade caravan of their
+        // faction comes to a map with an open bar in that time, the tab is settled from it, less a tenth for the trader's
+        // trouble, with a message. The note is then spent. If no trader comes, the tab goes the way of any other.
+        public const int PostDays = 10;
+
+        public static bool Posting(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.remIds == null) return false;
+            int at = w.remIds.IndexOf(p.thingIDNumber);
+            if (at < 0 || at >= w.remTicks.Count) return false;
+            int age = Find.TickManager.TicksGame - w.remTicks[at];
+            return age >= ReminderDays * 60000 && age < (ReminderDays + PostDays) * 60000 && Tab(p) > 0;
+        }
+
+        // the posting regular whose people have a trade caravan on this map now, or null; the note is spent on them
+        public static Pawn PostFor(Map map)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || map == null || w.remIds == null) return null;
+            Tidy(w);
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn r = w.regulars[i];
+                if (r == null || r.Spawned || r.Faction == null || !Posting(r)) continue;
+                foreach (Lord lord in map.lordManager.lords)
+                {
+                    if (lord == null || !(lord.LordJob is LordJob_TradeWithColony) || lord.faction != r.Faction || lord.ownedPawns.Count == 0) continue;
+                    int at = w.remIds.IndexOf(r.thingIDNumber);
+                    if (at >= 0) { w.remIds.RemoveAt(at); if (at < w.remTicks.Count) w.remTicks.RemoveAt(at); }
+                    return r;
+                }
+            }
+            return null;
         }
 
         // MAKING IT RIGHT (rightIds, rightRuns, debtIds, debtAmts, houseFriends; MakingRight from the bar's Finished;
@@ -2440,6 +2479,15 @@ namespace OpenSeas
             // one who watched a regular met at the door wants to be one: less will do, and it is certain
             bool keen = bar != null && bar.SawGreeting(diner);
             bool friendOrder = bar != null && bar.FriendOrdered(diner, dish);       // A FRIEND'S FIRST ORDER: five stars for the usual is enough
+            bool brought = bar != null && bar.HouseGuestDone(diner);                // THE FRIEND BRINGS A GUEST: four stars is enough, and certain
+            if (brought && stars >= 4f && w.regulars.Count < MostNow)
+            {
+                w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
+                Keep(diner, true);
+                bar.houseGuestsWon++;
+                Messages.Message(diner.LabelShort + " came as the guest of a friend of the house, and liked it: the bar has a new regular (" + Diners.Describe(diner) + ")." + (dish == null ? "" : " The " + dish.label + " is their usual, as it is their friend's."), new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
             if (stars < (keen ? 4.5f : 5f) || w.regulars.Count >= MostNow || (!keen && !friendOrder && !Rand.Chance(0.5f))) return;
             w.regulars.Add(diner); w.regularSeen.Add(Find.TickManager.TicksGame); w.regularUsual.Add(dish == null ? "" : dish.defName); w.regularTab.Add(0);
             Keep(diner, true);

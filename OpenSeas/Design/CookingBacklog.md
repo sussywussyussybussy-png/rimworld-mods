@@ -6183,6 +6183,30 @@ banquet or a wedding. A note over the stall says what it took; the pane counts t
 (iceBellSold and iceBellSilver, saved as osIceBellSold and osIceBellSilver). ErrorOnce 81241142. New idea 313 (the
 ice for the children). Not tested in game.
 
+### Cloud bar round (13 Dec), paid by post
+
+Backlog 58. A regular sent the polite note who did not come in its five days had their tab written off with
+everybody else's at the next day's check. Now the note buys ten days more (Regulars.PostDays): the tab is not written
+off while the silver may be on its way (Regulars.Posting, checked in BadDebts). If a trade caravan of the regular's
+own faction comes to a map with an open bar in that time, the tab is settled from it (Regulars.PostFor, from the
+bar's PostTick once an hour): nine tenths of it is paid into the bar, a tenth kept by the trader for the carrying,
+and a message says so. The note is then spent. If no trader of theirs comes, the tab is written off as before. The
+pane counts tabs paid by post and the silver (postPaid and postSilver, saved as osPostPaid and osPostSilver).
+ErrorOnce 81241143. New idea 314 (the trader's letter). Not tested in game.
+
+### Cloud bar round (13 Dec), the friend brings a guest
+
+Backlog 56. A friend of the house (one who offered to make a written-off tab right) was worth a fifth more on their
+tips and a line in their reviews, and nothing else. Now, once a season at each bar, when a friend of the house sits
+down with somebody new in their party (not a regular, not a critic, not the gold card's own guest), that somebody is
+their guest. They are put first in the queue, with a message, and when seated they order whatever the friend's usual
+is, if it is in stock ("whatever they're having"). If the guest gives four stars or more they are a regular at once,
+without the five stars and the toss of a coin anybody else needs, and their usual is their friend's
+(Building_SushiBar.HouseFriendSeated after GoldSeated; HouseGuestDone, called from Regulars where regulars are made).
+Not at a banquet. The pane counts the guests who stayed on. Saved: osHouseGuest, osHouseGuestDish,
+osHouseGuestSeason, osHouseGuestsWon. ErrorOnce 81241144-45. New idea 315 (the guest's own guest). Not tested in
+game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6253,9 +6277,9 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 53. ~~**Syrup on the ice.**~~ Done 13 Dec (cloud). With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
 54. ~~**The ice seller's bell.**~~ Done 13 Dec (cloud).
 55. ~~**Friends at the door.**~~ Done in part 13 Dec (cloud): the queue, not the stool. A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
-56. **The friend brings a guest.** Once a season a friend of the house brings somebody new, who orders what the friend orders and becomes a regular after one good visit in place of the usual run.
+56. ~~**The friend brings a guest.**~~ Done 13 Dec (cloud).
 57. **The runner's news.** The runner who carries a note comes back with word of the town: the catch board gains a line for a day naming which kind of diner is most likely tomorrow.
-58. **Paid by post.** A regular reminded who cannot come within the five days sends the silver by the next trader of their people: the tab is settled without a visit, less a tenth for the trader.
+58. ~~**Paid by post.**~~ Done 13 Dec (cloud).
 59. **The slate on the wall.** A small chalk slate building by the bar lists the running tabs by name; guests who read it tip a little more, and a regular whose name is top of it for a season is embarrassed into settling.
 60. **Interest waived.** A button in the ledger waives a season's interest for one regular: they come back sooner for a season and say so in their next review.
 61. ~~**The clean slate drink.**~~ Done in round 1627. A regular who clears their slate on settling up day is stood a cup of sake if one is in reach: a good memory for them, and they come back sooner next quadrum.
@@ -6565,6 +6589,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 311. **The pot for a guest.** A regular who comes in cold (out of doors under freezing on the way) is sat nearest the warming pot and given the first flask out of it: a quarter star, and they remember the bar on a cold night.
 312. **Warm stones.** On a winter evening the host may set stones in the warming pot's fire and wrap them in cloth for the outdoor seats: diners seated outside do not mind the cold for the evening, two logs extra.
 313. **The ice for the children.** When a party with children passes the stall on a summer afternoon, the bell rings for them first: a cup each given free, and their parents think better of the bar (a small reputation rise, once a season).
+314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
+315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

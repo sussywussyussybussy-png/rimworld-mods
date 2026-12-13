@@ -974,6 +974,11 @@
 // BarMap.DrawTrophies). See there: a mounted legendary fish within six cells adds a tenth of a point of
 // reputation for every plate of four stars or better, and is drawn on its board in the colours of its look.
 //
+// THE FRIEND BRINGS A GUEST (backlog 56; houseGuest, houseGuestDish, houseGuestSeason, houseGuestsWon saved as
+// osHouseGuest...; HouseFriendSeated after GoldSeated, HouseGuestDone from Regulars where regulars are made). Once a
+// season a bar, a friend of the house who sits down with somebody new in their party has them put first in the queue;
+// seated, they order the friend's usual; four stars and they are a regular at once. See there.
+//
 // A FRIEND'S FIRST ORDER (goldFriend, goldFriendDish; set in GoldSeated, read where the order is picked;
 // FriendOrdered, called from Regulars where a regular is made). The friend of means a gold-card regular brings
 // orders whatever that regular's usual is, if it is in stock, with a mote saying so. If that plate is worth
@@ -1015,6 +1020,11 @@
 //
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
+//
+// PAID BY POST (backlog 58; Regulars.Posting, PostFor in BarProgress.cs; PostTick from the bar's tick; postPaid and
+// postSilver saved as osPostPaid and osPostSilver). A regular sent the note who does not come in its five days sends
+// the silver by the next trader of their people within ten days more: the tab is settled at nine tenths, with a
+// message, and is not written off meanwhile. See there.
 //
 // MAKING IT RIGHT (Regulars.MakingRight, HouseFriend, in BarProgress.cs; called in Finished where a regular who
 // pays in advance is charged, and at the tip). See there: three five-star visits running, an offer to pay back
@@ -6026,6 +6036,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref cutRun, "cutRun");
             Scribe_Values.Look(ref priceDay, "priceDay", -1);
             Scribe_References.Look(ref goldFriend, "goldFriend");
+            Scribe_References.Look(ref houseGuest, "osHouseGuest");
+            Scribe_Defs.Look(ref houseGuestDish, "osHouseGuestDish");
+            Scribe_Values.Look(ref houseGuestSeason, "osHouseGuestSeason", -1);
+            Scribe_Values.Look(ref houseGuestsWon, "osHouseGuestsWon", 0);
             Scribe_Values.Look(ref specimenDay, "specimenDay", -1);
             Scribe_References.Look(ref apologyHost, "apologyHost");
             Scribe_Collections.Look(ref complaints, "complaints", LookMode.Value);
@@ -6259,6 +6273,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
             Scribe_Values.Look(ref iceBellSold, "osIceBellSold", 0);
             Scribe_Values.Look(ref iceBellSilver, "osIceBellSilver", 0);
+            Scribe_Values.Look(ref postPaid, "osPostPaid", 0);
+            Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
@@ -10167,6 +10183,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stall on market day: " + e, 81241041); }
             try { IceBell(now); }          // THE ICE SELLER'S BELL
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice seller's bell: " + e, 81241142); }
+            try { PostTick(now); }         // PAID BY POST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a tab paid by post: " + e, 81241143); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
             try { WhaleTable(); }      // THE WHALE'S OWN TABLE
@@ -10410,6 +10428,8 @@ namespace OpenSeas
                         }
                         try { GoldSeated(first, now); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223490); }
+                        try { HouseFriendSeated(first, now); }      // THE FRIEND BRINGS A GUEST
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house's guest: " + e, 81241144); }
                         continue;
                     }
                 }
@@ -10423,6 +10443,8 @@ namespace OpenSeas
                 Seat(guest, guestAt);
                 try { GoldSeated(guest, now); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223491); }
+                try { HouseFriendSeated(guest, now); }      // THE FRIEND BRINGS A GUEST
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house's guest: " + e, 81241145); }
                 if (missed)
                 {
                     MoteMaker.ThrowText(guest.DrawPos, Map, "Missed the place", new Color(1f, 0.9f, 0.6f), 3.5f);
@@ -10588,6 +10610,48 @@ namespace OpenSeas
             bool same = dish != null && dish == goldFriendDish;
             goldFriend = null; goldFriendDish = null;
             return same;
+        }
+
+        // THE FRIEND BRINGS A GUEST (backlog 56, cloud bar round, 13 Dec; houseGuest, houseGuestDish, houseGuestSeason,
+        // houseGuestsWon saved). Once a season at each bar, when a friend of the house (Regulars.HouseFriend: one who
+        // offered to make a written-off tab right) sits down with somebody new in their party, that somebody is their
+        // guest: put at the head of the queue, and when seated orders whatever the friend's usual is, if it is in stock
+        // ("whatever they're having"). If the guest gives four stars or more they are a regular at once, without the five
+        // stars and the toss of a coin anybody else needs (HouseGuestDone, called where regulars are made). One guest at
+        // a time a bar; not at a banquet, and never the gold card's own guest.
+        Pawn houseGuest;
+        ThingDef houseGuestDish;
+        public int houseGuestSeason = -1, houseGuestsWon;
+        void HouseFriendSeated(Pawn diner, int now)
+        {
+            if (BanquetOn || diner == null || !Regulars.HouseFriend(diner) || (houseGuest != null && houseGuest.Spawned)) return;
+            int season = GenLocalDate.Year(Map) * 4 + Mathf.Max(0, BarProgress.SeasonIndex(Map));
+            if (season == houseGuestSeason) return;
+            Lord lord = diner.GetLord();
+            if (lord == null) return;
+            Pawn guest = null;
+            for (int k = 0; k < lord.ownedPawns.Count; k++)
+            {
+                Pawn f = lord.ownedPawns[k];
+                if (f == null || f == diner || f == goldFriend || !f.Spawned || f.Downed || !f.RaceProps.Humanlike || !BarMap.IsGuest(f)) continue;
+                if (Regulars.Is(f) || Critic.Is(f) || f.jobs == null || f.jobs.curDriver is JobDriver_DineAtBar) continue;
+                guest = f;
+                break;
+            }
+            if (guest == null) return;
+            houseGuestSeason = season;
+            houseGuest = guest; houseGuestDish = Regulars.Usual(diner);
+            if (!queue.Contains(guest)) { queue.Insert(0, guest); queued.Insert(0, now); }
+            MoteMaker.ThrowText(guest.DrawPos, Map, "Brought by " + diner.LabelShort, new Color(0.85f, 1f, 0.75f), 3.5f);
+            Messages.Message(diner.LabelShort + ", a friend of the house at " + Label + ", has brought somebody new along: " + guest.LabelShort + ", who has the next seat" + (houseGuestDish == null ? "." : " and will have what " + diner.LabelShort + " has.") + " Treat them well, and they will be back.", new LookTargets(guest), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // the guest a friend of the house brought has finished: true if it was them (and they are forgotten either way)
+        public bool HouseGuestDone(Pawn diner)
+        {
+            if (diner == null || diner != houseGuest) return false;
+            houseGuest = null; houseGuestDish = null;
+            return true;
         }
 
         void GoldSeated(Pawn diner, int now)
@@ -11577,6 +11641,27 @@ namespace OpenSeas
             iceBellSold++; iceBellSilver += silver;
             Sound("OS_Bar_Bell");
             MoteMaker.ThrowText(stall.DrawPos, Map, "*ting* shaved ice" + (syrup != null ? ", red" : "") + ": " + silver + " silver", new Color(0.75f, 0.9f, 1f), 3.5f);
+        }
+
+        // PAID BY POST (backlog 58, cloud bar round, 13 Dec; postAt not saved, postPaid and postSilver saved; see
+        // Regulars.Posting in BarProgress.cs). Once an hour, while the bar is open, a regular who was sent the note and
+        // did not come may have sent the silver with a trader of their people now on the map: the tab is settled at nine
+        // tenths, paid into this bar, and a message says so. Counted in the inspect pane.
+        int postAt;
+        public int postPaid, postSilver;
+        void PostTick(int now)
+        {
+            if (now < postAt || !Spawned || !open) return;
+            postAt = now + 2500;
+            Pawn r = Regulars.PostFor(Map);
+            if (r == null) return;
+            int tab = Regulars.Tab(r);
+            if (tab <= 0) return;
+            int silver = Mathf.Max(1, tab * 9 / 10);
+            Regulars.AddTab(r, -tab);
+            Pay(silver);
+            postPaid++; postSilver += silver;
+            Messages.Message(r.LabelShort + " could not come to " + Label + ", but has sent the " + tab + " silver they owed with a trader of their people: " + silver + " of it reaches the bar, a tenth kept for the carrying. The tab is settled.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // SOMEBODY AT THE STALL (backlog 35, cloud bar round, 13 Dec). On a festival night, an apprentice who is free (not
@@ -13985,6 +14070,12 @@ namespace OpenSeas
                 // A FRIEND'S FIRST ORDER: whatever the regular who brought them always has
                 for (int i = 0; i < stock.Count; i++) if (stock[i].def == goldFriendDish) { pick = stock[i]; break; }
                 if (pick != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "\"I'll have what they have\"", new Color(1f, 0.88f, 0.4f), 3.5f);
+            }
+            if (pick == null && !BanquetOn && diner != null && diner == houseGuest && houseGuestDish != null)
+            {
+                // THE FRIEND BRINGS A GUEST: whatever the friend of the house always has
+                for (int i = 0; i < stock.Count; i++) if (stock[i].def == houseGuestDish) { pick = stock[i]; break; }
+                if (pick != null && diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "\"Whatever they're having\"", new Color(0.85f, 1f, 0.75f), 3.5f);
             }
             if (pick == null && !BanquetOn)
             {
@@ -16639,6 +16730,8 @@ if (BarProgress.FishOfDay != null)
             if (boxesSold > 0) sb.AppendLine("Boxes of matcha sweets sold to take home: " + boxesSold + ".");      // A BOX TO TAKE HOME
             if (sweetsGiven > 0) sb.AppendLine("Matcha sweets given to children: " + sweetsGiven + ".");      // SWEETS FOR THE CHILDREN
             if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
+            if (houseGuestsWon > 0) sb.AppendLine("Guests brought by friends of the house who stayed on as regulars: " + houseGuestsWon + ".");      // THE FRIEND BRINGS A GUEST
+            if (postPaid > 0) sb.AppendLine("Tabs paid by post, with traders: " + postPaid + " (" + postSilver + " silver).");      // PAID BY POST
             if (iceBellSold > 0) sb.AppendLine("Shaved ice sold from the stall on summer afternoons, to the bell: " + iceBellSold + (iceBellSold == 1 ? " cup" : " cups") + " (" + iceBellSilver + " silver).");      // THE ICE SELLER'S BELL
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
