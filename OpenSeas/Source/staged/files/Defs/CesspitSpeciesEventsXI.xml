@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, XI (PitSpeciesEventsXI.cs, 13 Dec): the look up, the bite that holds, the dance, the swallowing. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BarreleyeLook</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a barreleye looked at me</label>
+        <description>Its head was clear as glass and its eyes were inside it, looking up. Then they turned, inside its head, and looked at me. I keep seeing them turn.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FangtoothBit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bitten by a fangtooth</label>
+        <description>A fish the size of my finger bit my suit and would not let go. All teeth. I had to prise it off, and it was still biting.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SpanishDance</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched a Spanish dancer</label>
+        <description>A red sea slug let go of a doorstep and danced up the street, its whole body opening and closing like a skirt. Down there, in the dark, dancing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SwallowerSeen</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a black swallower feed</label>
+        <description>A fish no longer than my hand swallowed one ten times its size, whole, and swam off with it folded up inside. I did not think anything could. I am still not sure I believe it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
