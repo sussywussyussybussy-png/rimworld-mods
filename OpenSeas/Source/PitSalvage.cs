@@ -371,6 +371,7 @@ namespace OpenSeas
             { "Hornito",        new[] { Y("BlocksSlate", 3, 6) } },                              // round 233: the lava gardens
             { "SmokeRack",      new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                // round 268: the lava cooks' smoking racks
             { "SmokeRackLit", new[] { Y("Pemmican", 3, 6), Y("WoodLog", 2, 4) } },                   // round 271: its night twin
+            { "LavaTree",       new[] { Y("BlocksSlate", 2, 4), Y("WoodLog", 0, 2) } },              // round 294: the lava gardens' tree moulds
             { "PitchBarrels",   new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 178: the tar pits
             { "PitchBarrelsLit", new[] { Y("Chemfuel", 15, 30), Y("WoodLog", 3, 5) } },          // round 207: its night twin
             { "PitchKettle",    new[] { Y("Steel", 15, 25), Y("WoodLog", 4, 8), Y("Chemfuel", 5, 10) } },   // round 220: the skimmers' camp

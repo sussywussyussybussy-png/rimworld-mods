@@ -1582,6 +1582,40 @@ namespace OpenSeas
                 Put(p, rack, c.x, c.z);
                 racks.Add(v);
             }
+            // (round 294) and where the flows went through a wood: groves of lava-tree moulds, the hollow stumps of
+            // rock the melt set round each trunk before the tree burned out of it, standing out on the black glass
+            // in their old spacing, some fallen, away from the cone and off the hot cracks and the deeps
+            ThingDef mould = F("LavaTree");
+            List<Vector3> groves = new List<Vector3>();
+            int ngrove = Mathf.Max(2, Mathf.RoundToInt(p.Reach * 0.1f));
+            for (int t = 0; t < ngrove * 20 && mould != null && groves.Count < ngrove; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 12, 18f).ToIntVec3();
+                Vector3 v = p.V(c);
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != glass || (v - cone).magnitude < 24f) continue;
+                bool ok = true;
+                foreach (Vector3 o in groves) if ((o - v).magnitude < 16f) ok = false;
+                foreach (Vector3 o in horns) if ((o - v).magnitude < 7f) ok = false;
+                foreach (Vector3 o in potAt) if ((o - v).magnitude < 10f) ok = false;
+                if (!ok) continue;
+                groves.Add(v);
+                List<Vector3> trunks = new List<Vector3>();
+                int ntrunk = Rand.RangeInclusive(4, 8);
+                for (int k = 0; k < ntrunk * 6 && trunks.Count < ntrunk; k++)
+                {
+                    Vector3 qv0 = v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 7.5f);
+                    IntVec3 q = qv0.ToIntVec3();
+                    if (!q.InBounds(p.map) || q.GetTerrain(p.map) != glass || p.Solid(q)) continue;
+                    Vector3 qv = p.V(q);
+                    bool qok = true;
+                    foreach (Vector3 o in trunks) if ((o - qv).magnitude < 2.6f) qok = false;
+                    foreach (Vector3 o in racks) if ((o - qv).magnitude < 3f) qok = false;
+                    foreach (Vector3 o in horns) if ((o - qv).magnitude < 3f) qok = false;
+                    if (!qok || !G_Room(p, mould, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, mould, q.x, q.z);
+                    trunks.Add(qv);
+                }
+            }
             G_End(p, 4f);
             // the glass shards go into the slots after all this: give up any slot where a shard would close off the cell beside it
             for (int i = p.slots.Count - 1; i >= 0; i--) if (G_Pinch(p, p.slots[i])) p.slots.RemoveAt(i);
