@@ -7692,3 +7692,7 @@ The pit bar keeps a list of every kind of cesspit creature it has served a dish 
 ### Cloud bar round (13 Dec), postcards from below
 
 Every place in the cesspit the colony has found (CesspitDive.seen) has a postcard of it pinned up behind the counter of every pit sushi bar: +1 beauty to the bar for each, up to 24 (StatPart_FameScroll, beside the ten-thousand-plates bonus; PitBar.PostcardsBeauty). Places found before the bar was built count too. When a new place is found while the pit bar is unlocked and one stands, a message says its postcard has gone up (PitBar.Postcard, from CesspitDive.Entered). The inspect pane counts them and names the newest (PitBar.PostcardLine, in PitBarSign). ErrorOnce 81241047. Not tested in game.
+
+### Cloud bar round (13 Dec), served on pit glass
+
+Pit glass never quite warms up. A raw dish (Diners.StyleOf is raw) served at a pit sushi bar with pit glass in its reach is laid on a slab of it and stays cold to the last bite: a quarter star better, and the review says so (PitBar.OnGlass, in the review chain after A DIVER BEHIND THE COUNTER; not at banquets). Every eighth plate on glass a slab chips and one shard of the stock is used, with a mote. The inspect pane counts the plates (glassPlates, saved). The bar's InReach is now public for it. ErrorOnce 81241051. Not tested in game.

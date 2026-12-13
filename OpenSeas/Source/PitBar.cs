@@ -58,6 +58,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref diverHostPlates, "osPitBarDiverHostPlates", 0);
             Scribe_Collections.Look(ref menuServed, "osPitBarMenuServed", LookMode.Value);
             Scribe_Values.Look(ref menuStep, "osPitBarMenuStep", 0);
+            Scribe_Values.Look(ref glassPlates, "osPitBarGlassPlates", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && menuServed == null) menuServed = new List<string>();
         }
 
@@ -439,6 +440,31 @@ namespace OpenSeas
             int n = pb == null || pb.menuServed == null ? 0 : pb.menuServed.Count;
             if (n == 0) return null;
             return "The deep's menu: " + n + " kinds of cesspit creature served" + (pb.menuStep < MenuMarks.Length ? " (next mark " + MenuMarks[pb.menuStep] + ")" : "") + ".";
+        }
+
+        // SERVED ON PIT GLASS (cloud bar round, 13 Dec). Pit glass never quite warms up. A raw dish served at a pit bar with
+        // pit glass in its reach is laid on a slab of it and stays cold to the last bite: a quarter star better. Every
+        // GlassPerShard plates on glass a slab chips and one shard of the stock is used. The inspect pane counts them.
+        public const float GlassStars = 0.25f;
+        public const int GlassPerShard = 8;
+        public int glassPlates;
+        public static float OnGlass(Building_SushiBar bar, ThingDef dish, float stars, ref string why)
+        {
+            if (bar == null || dish == null || bar.def.defName != BarDef || Diners.StyleOf(dish) != Diners.Raw) return stars;
+            Thing glass = bar.InReach("OS_PitGlass");
+            if (glass == null) return stars;
+            PitBar pb = Get;
+            if (pb != null)
+            {
+                pb.glassPlates++;
+                if (pb.glassPlates % GlassPerShard == 0)
+                {
+                    if (glass.stackCount > 1) glass.SplitOff(1).Destroy(); else glass.Destroy();
+                    if (bar.Spawned) MoteMaker.ThrowText(bar.DrawPos, bar.Map, "A glass slab chipped", new Color(0.8f, 0.95f, 1f), 3.5f);
+                }
+            }
+            why += ", laid on a slab of pit glass that kept it cold to the last bite";
+            return stars + GlassStars;
         }
 
         // POSTCARDS FROM BELOW (cloud bar round, 13 Dec). Every place in the cesspit the colony has found (CesspitDive.seen)
