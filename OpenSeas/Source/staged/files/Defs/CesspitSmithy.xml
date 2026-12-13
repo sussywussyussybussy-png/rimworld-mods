@@ -77,4 +77,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 443: the ClinkerHeaps's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClinkerHeapsLit</defName>
+    <label>clinker heap, still hot</label>
+    <description>A clinker heap at night: the newest slag raked out of the forge is not cold yet, and dull red shows in its cracks and pits, and the poker left lying in it has a red tip. Do not pick it up bare-handed. Taken apart: a few lumps of iron-heavy slag.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClinkerHeapsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,80,25,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

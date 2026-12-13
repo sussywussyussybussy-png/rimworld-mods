@@ -149,4 +149,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 443: the SalpChains's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SalpChainsLit</defName>
+    <label>salp chain, lit</label>
+    <description>A salp chain at night: each clear barrel of the chain lights up in its turn, a soft cold blue-green along the walls round the little orange gut, so that the chain seems to breathe light from one end to the other. Taken apart: a handful of cold jelly that goes dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SalpChainsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,255,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -615,4 +615,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 443: the FairyRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FairyRingsLit</defName>
+    <label>fairy ring, foxfire</label>
+    <description>A fairy ring at night: the mushrooms of the ring glow with foxfire, a pale green ring of little lamps in the dark turf of the headland, exactly where the old stories said you should not step. Taken apart: a few soft caps and a glow on the fingers that fades.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FairyRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(160,255,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
