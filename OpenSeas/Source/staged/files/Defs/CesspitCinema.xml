@@ -159,4 +159,29 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 393: the waste ground round the picture house. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FilmReels</defName>
+    <label>loose film</label>
+    <description>Film the current has pulled out of the projection booths and carried off across the waste ground: a steel reel lying on its side with its film unspooled in long brown loops over the slate, sprocket holes down both edges and a picture in every frame, too small and too dark to make out; an open film can, the lid knocked off with its label still on it, the reel half out; a tangle of loose film the size of a cart wheel, caught on itself. Old film is made of something that burns like nothing else. Taken apart: the reels, and the film, carefully, for what it will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FilmReels</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MarqueeLetters</defName>
+    <label>marquee letters</label>
+    <description>Letters fallen off the picture house's marquee and lying where the water put them: a red E as tall as a man, still ringed with bulbs, most of them broken; a T and an H that might have been part of the same word, lying apart; a broken length of the marquee board itself, its bulbs smashed, reading END in red. Nobody can say what was showing. Taken apart: the sheet steel of the letters.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MarqueeLetters</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

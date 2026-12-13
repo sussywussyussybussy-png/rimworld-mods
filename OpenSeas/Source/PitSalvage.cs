@@ -600,6 +600,8 @@ namespace OpenSeas
             { "DriveInCarLit", new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1), Y("Cloth", 0, 2) } },     // round 347: its night twin
             { "SpeakerPost",    new[] { Y("Steel", 2, 4) } },                                    // round 346: the drive-in's speaker posts
             { "SpeakerPostLit", new[] { Y("Steel", 2, 4) } },                                     // round 351: its night twin
+            { "FilmReels",      new[] { Y("Steel", 0, 1), Y("Chemfuel", 1, 3) } },                         // round 393: the cinema's loose film
+            { "MarqueeLetters", new[] { Y("Steel", 2, 4) } },                                                // round 393: its fallen marquee letters
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin
