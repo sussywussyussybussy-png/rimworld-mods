@@ -2474,6 +2474,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, down, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, down, c.x, c.z);
                 }
+            // (round 430) the pale blue was still bare between the banks and the drifts: gossamer where ballooning spiders
+            // came down, and leaves the storms took up off far forests, in patches of each as the wind laid them; off the
+            // cloudbanks, clear of the lichen rows, the strikes, the hail and the lost things, nor by the hole, nor beside
+            // anything standing
+            ThingDef gossD = F("Gossamer"), leafD = F("StormLeaves");
+            Perlin patch = new Perlin(0.05, 2.0, 0.5, 2, Rand.Int, QualityMode.Medium);
+            for (int sx = 7; gossD != null && leafD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || c.GetTerrain(p.map) != p.main || !Chance(0.42f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in windrows) if ((o - v).magnitude < 4f) { ok = false; break; }
+                    foreach (Vector3 o in strikes) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in drifts) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in losts) if ((o - v).magnitude < 3f) ok = false;
+                    ThingDef what = patch.GetValue(c.x, 0, c.z) > 0.0 ? gossD : leafD;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the beating heart
