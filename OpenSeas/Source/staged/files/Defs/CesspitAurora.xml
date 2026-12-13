@@ -31,4 +31,30 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 223: seals at their breathing holes in the floes, and the light-watchers' sledges (PitPlacesG.cs, AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SealHole</defName>
+    <label>seal's breathing hole</label>
+    <description>A round hole kept open in the floe, ringed with ice broken and heaped where it has been kept from closing, and up out of the black water a speckled grey seal's head, whiskers dripping, watching whoever comes. It goes down without a splash and comes up again a moment later to see if they are still there. The curtains of light go over it green. Taken apart: the ice round the hole, cut out in blocks. The seal finds another.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SealHole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersSledge</defName>
+    <label>watchers' sledge</label>
+    <description>A sledge of the people who come out onto the shelf to watch the lights and bottle them, its runners curled up at the front and its slatted bed loaded with a heap of furs lashed down with rope. Two corked jars of the glow are tied on behind, still shining, and the hauling rope lies looped on the ice in front where it was dropped. Taken apart: the furs, the slats and runners, the rope, and the jars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersSledge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <size>(2,1)</size>
+  </ThingDef>
 </Defs>

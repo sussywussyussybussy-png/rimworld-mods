@@ -1006,10 +1006,13 @@ namespace OpenSeas
                 }
             }
             List<IntVec3> ice_jars = new List<IntVec3>();
+            List<Vector3> floes = new List<Vector3>(); List<float> floeR = new List<float>();
             for (int k = 0; k < 7; k++)
             {
                 Vector3 at = PlaceSpot(p, 14, 20f);
-                G_Blob(p, at, Rand.Range(3f, 6.5f), 0.35f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, ice); });
+                float fr = Rand.Range(3f, 6.5f);
+                floes.Add(at); floeR.Add(fr);
+                G_Blob(p, at, fr, 0.35f, delegate(IntVec3 c) { if (!p.Middle(c)) p.Floor(c, ice); });
                 if (Chance(0.7f)) ice_jars.Add((at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 1.5f)).ToIntVec3());   // someone's jars of the glow, set out on the ice
             }
             Vector3 ring = p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * p.Reach * 0.55f;
@@ -1023,6 +1026,29 @@ namespace OpenSeas
             }
             p.Slot(ring.ToIntVec3());
             foreach (IntVec3 c in ice_jars) Put(p, F("LightJars"), c.x, c.z);
+            // (round 223) a seal keeping a breathing hole open in most of the floes; the watchers' sledges, one drawn up by
+            // the ring and one or two left at the edges of floes
+            ThingDef seal = F("SealHole"), sledge = F("WatchersSledge");
+            for (int i = 0; i < floes.Count && seal != null; i++)
+            {
+                if (!Chance(0.7f)) continue;
+                for (int t = 0; t < 8; t++)
+                {
+                    IntVec3 c = (floes[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0.5f, floeR[i] * 0.6f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != ice || !G_Room(p, seal, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, seal, c.x, c.z); break;
+                }
+            }
+            int sledges = Rand.RangeInclusive(2, 3);
+            for (int t = 0; t < 40 && sledge != null && sledges > 0; t++)
+            {
+                Vector3 at = t < 10 ? ring + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(9f, 12f)
+                                    : floes[Rand.Range(0, floes.Count)] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(4f, 8f);
+                IntVec3 c = at.ToIntVec3();
+                if (!G_Room(p, sledge, c, 1) || !G_Joined(p, c, 60)) continue;
+                PutBig(p, sledge, c); sledges--;
+                if (t < 10) t = 9;   // one by the ring is enough; the rest go to the floes
+            }
             G_End(p, 3f);
         }
 
