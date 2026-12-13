@@ -37235,4 +37235,32 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- (round 421) on the wishing floor's open coins: PitPlaces14.cs, the end of WishesLayout -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoinRipple</defName>
+    <label>coin ripples</label>
+    <description>The coins drifted by the current into ripples, like sand on a beach, ridge after ridge, the old green copper sunk in the troughs and the new brass on every crest catching what light there is. Step on it and the coins slide and chink for a long time after, settling, wish on wish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoinRipple</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WishNotes</defName>
+    <label>wish notes</label>
+    <description>A note folded small, and another, weighted down on the coins with a pebble each: wishes written out by people who had no coin to throw, or thought a coin wasn't enough. The ink has run. One of them still says, quite clearly, PLEASE.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WishNotes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
