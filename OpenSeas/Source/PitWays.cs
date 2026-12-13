@@ -420,6 +420,9 @@ namespace OpenSeas
             { "Fish_Pit_HairyFrogfish", Grip },              // layer one's new life: what it gets its mouth round stays there
             { "Fish_Pit_SunflowerStar", Shed },              // it leaves an arm and runs on the other twenty-three
             { "Fish_Pit_Lumpsucker", ShellUp },              // it clamps itself flat to the floor
+            { "Fish_Pit_PistolShrimp", Shy },                // layer two's new life: back into its burrow under a glass root
+            { "Fish_Pit_GiantIsopod", ShellUp },             // it rolls up into a ball of plates
+            { "Fish_Pit_EmperorPenguin", Alarm },            // one is hurt and they are all gone, flying
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins

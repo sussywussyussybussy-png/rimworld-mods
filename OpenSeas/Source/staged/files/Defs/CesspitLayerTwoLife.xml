@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer two's new life (PitLayerTwoLife.cs, 13 Dec): one creature more for each of the second layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PistolShrimp</defName>
+    <label>pistol shrimp</label>
+    <description>A shrimp no longer than a thumb, banded orange and white, with one claw as big as the rest of it put together: red, white-tipped, with a hammer on it that it cocks open. It lives in a burrow under the roots of the glass forest's spires and comes out by day. When it snaps the claw shut, it does it so fast that the water boils into a bubble and the bubble bursts with a crack, a flash and a heat like the sun's for an instant, and every small fish near it is knocked senseless. Glass spires have been heard to ring with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PistolShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CleanerShrimp</defName>
+    <label>cleaner shrimp</label>
+    <description>A yellow shrimp the length of a finger with a red stripe down each side of its back and a white one between, and long white feelers it waves from a doorway of the sunken city to say that it is open. Fish queue at its station and hold still while it picks them clean of lice and dead skin. It treats a diver who stands still beside it the same way: it climbs onto a glove and goes to work on their cuts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CleanerShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GiantIsopod</defName>
+    <label>giant isopod</label>
+    <description>A woodlouse as long as a dog, lilac-grey, in plates of armour, with great dark eyes made of a thousand facets that see in the faintest glow. It comes out of the dark at night to the whale fall's dead and eats them, and eats until it is so full it cannot walk, and then lies there for hours like a stone, which it can afford: it can go five years without another meal. Hurt, it rolls up into a ball.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GiantIsopod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EmperorPenguin</defName>
+    <label>emperor penguin</label>
+    <description>The biggest penguin, black-backed and white-bellied with gold at its ears, that flies through the dark water of the brinicle field at night on stiff flippers, trailing bubbles from its feathers. Its kind live through the worst cold in the world by standing pressed together, turning slowly, each taking its turn at the edge. They will do the same round a diver who has the cold in them and stands still.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmperorPenguin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
