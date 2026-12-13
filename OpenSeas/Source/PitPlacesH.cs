@@ -2004,6 +2004,37 @@ namespace OpenSeas
                 Put(p, oars, c.x, c.z);
                 oarAt.Add(at);
             }
+            // (round 408) the open lanes between the rows were bare black floor: the horn caps the teeth shed, lying in the
+            // lanes close beside the rows; and out in the middle of the lanes, away from any tooth, the pores the maw
+            // breathes its warm water through; on the lanes' own floor only, never on a ridge, nor beside anything standing;
+            // laid last, so nothing before them moves
+            ThingDef capsD = F("ShedToothCaps"), pore = F("BreathPores");
+            for (int z = 6; z < p.H - 6; z += 5)
+                for (int x = 6; x < p.W - 6; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, 20f)) continue;
+                    int toothNear = 99;
+                    for (int dx = -4; dx <= 4; dx++)
+                        for (int dz = -4; dz <= 4; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n)) continue;
+                            Building e = n.GetEdifice(p.map);
+                            if (e != null && e.def == tooth) toothNear = Mathf.Min(toothNear, Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dz)));
+                        }
+                    ThingDef what = toothNear <= 3 ? capsD : toothNear > 4 ? pore : null;
+                    if (what == null || !Chance(what == capsD ? 0.45f : 0.22f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the drowned sky

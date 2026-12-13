@@ -72,6 +72,33 @@
     <pathCost>6</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- round 408: the black maw's lanes -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShedToothCaps</defName>
+    <label>shed tooth caps</label>
+    <description>The hollow caps of horn the maw's teeth shed as the new ones push up underneath, the way a lamprey's do, lying in the lanes beside the rows where they fell: pale cones as long as a hand, ridged round with growth lines, some whole and some split, the tips of the newest still sharp enough to cut a glove. The rows nearest the throat drop the most. Taken apart: nothing anyone wants. They are only horn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShedToothCaps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BreathPores</defName>
+    <label>breath pores</label>
+    <description>Pores in the black floor of the open lanes, each in a puckered ring of dull pink tissue, that breathe: slowly, all together, out and then in. What comes out is warm, and the water shimmers over each one with it and a string of bubbles goes up. This is why the maw's water is warm. Nobody has put a hand over one to see what it does. Taken apart: nothing. It is the floor, and it flinches.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BreathPores</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <!-- Round 343: the BittenOars's night twin (PitNightShift.cs). -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BittenOarsLit</defName>
