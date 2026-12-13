@@ -15232,6 +15232,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a sucker ring for a napkin at the pit bar: " + e, 81241055); }
             try { stars = PitLeviathanDishes.Review(this, def, stars, ref why); }      // THE LEVIATHANS AT THE BARS (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
+            try { if (!feast) stars = PitLeviathanDishes.Tusks(this, stars, ref why); }      // THE GROTTO BULL'S TUSKS (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
             try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
@@ -16158,6 +16160,8 @@ namespace OpenSeas
             if (candleDay == GenDate.DaysPassed) sb.AppendLine("A birthday candle was lit at the counter today: everyone else's plate is a quarter of a star better.");
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
+            try { if (InReach(PitLeviathanDishes.TusksDef) != null) sb.AppendLine(PitLeviathanDishes.Winter(Map) ? "The Grotto Bull's tusks are over the counter, and it is winter: every diner hears the story (+" + PitLeviathanDishes.TuskWinter.ToString("0.0#") + " stars)." : "The Grotto Bull's tusks are over the counter: every diner looks (+" + PitLeviathanDishes.TuskStars.ToString("0.0#") + " stars; more in winter)."); }
+            catch (Exception) { }
             try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
             catch (Exception) { }
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");

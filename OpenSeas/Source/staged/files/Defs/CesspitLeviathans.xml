@@ -304,4 +304,132 @@
       <li>ElectricStove</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- the Grotto Bull's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes) -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_GrottoBull</defName>
+    <label>grotto bull tartare</label>
+    <description>The Grotto Bull's dark meat chopped fine by hand and heaped on a block of clear ice, a raw yolk in a hollow on top, curls of its blubber fried crisp round it. The meat is so red it is nearly black, sweet and cold and dense, and it tastes, a little, the way the sea smells on a winter morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGrottoBull</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_IceHoleStew</defName>
+    <label>ice-hole stew</label>
+    <description>The Grotto Bull's meat cut in fist-sized pieces and stewed all day in an iron pot with roots and a great deal of its own blubber, until it is red-brown and thick enough to stand a spoon in. What the bull had against the cold, whoever eats this has for a day: the chill goes out of the bones and stays out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureIceHoleStew</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>340</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitIceHoleWarmth</defName>
+    <label>the bull's warmth</label>
+    <description>A bowl of ice-hole stew made of the Grotto Bull, and for a day its blubber is in the blood: the cold does not get into the bones.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.65, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_GrottoBull</defName>
+    <label>make grotto bull tartare</label>
+    <description>Chop the Grotto Bull's dark meat fine by hand and heap it on ice with a raw yolk and its blubber fried crisp. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making grotto bull tartare.</jobString>
+    <workAmount>1400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_GrottoBull>1</OS_Dish_Signature_GrottoBull>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_IceHoleStew</defName>
+    <label>make ice-hole stew</label>
+    <description>Stew the Grotto Bull's meat all day with roots and its own blubber until a spoon will stand in it. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making ice-hole stew.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs></filter>
+        <count>0.6</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_GrottoBull</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_IceHoleStew>1</OS_Dish_Signature_IceHoleStew>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

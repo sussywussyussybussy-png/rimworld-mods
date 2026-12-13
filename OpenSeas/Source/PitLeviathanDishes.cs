@@ -11,7 +11,14 @@
 //  - ITS LURE AT A BAR (LureDraw, in the seating chance): the Lantern Thief's lure (OS_PitLanternLure) in a bar's
 //    reach after dark (18h to 6h) draws diners in as it drew divers: seats fill LureDraw times as fast.
 //  - A diner's special request asks for a leviathan's dish only once that leviathan has been slain (Known).
-// ErrorOnce 81241068-70. Not tested in game. C# 5.
+//  - THE GROTTO BULL: grotto bull tartare (OS_Dish_Signature_GrottoBull, raw, on a block of ice) and ice-hole stew
+//    (OS_Dish_Signature_IceHoleStew, cooked, also on a stove). Whoever eats the stew is warmed through: any chill
+//    (hypothermia) goes, and for a day they have the bull's warmth (OS_PitIceHoleWarmth, comfortable 25 degrees
+//    colder).
+//  - ITS TUSKS AT A BAR (Tusks, in the review chain): the Grotto Bull's tusks (OS_PitGrottoTusks) in a bar's reach are
+//    looked at by every diner: TuskStars better, TuskWinter in winter, when the story is told with the snow outside,
+//    and the review says so.
+// ErrorOnce 81241068-70, 81241077-78. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -24,10 +31,14 @@ namespace OpenSeas
     {
         public const float DishStars = 0.75f, FirstFame = 4f, LureDraw = 1.4f;
         public const string ThiefsEyesDef = "OS_PitThiefsEyes", BrothDef = "OS_Dish_Signature_LanternBroth", LureDef = "OS_PitLanternLure";
+        public const string StewDef = "OS_Dish_Signature_IceHoleStew", WarmthDef = "OS_PitIceHoleWarmth", TusksDef = "OS_PitGrottoTusks";
+        public const float TuskStars = 0.2f, TuskWinter = 0.4f;
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
             { "OS_Dish_Signature_LanternBroth", "LanternThief" },
+            { "OS_Dish_Signature_GrottoBull", "GrottoBull" },
+            { "OS_Dish_Signature_IceHoleStew", "GrottoBull" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -68,13 +79,48 @@ namespace OpenSeas
 
         public static void Ate(Pawn p, Thing eaten)
         {
-            if (p == null || eaten == null || eaten.def.defName != BrothDef || p.health == null) return;
+            if (p == null || eaten == null || p.health == null) return;
+            if (eaten.def.defName == StewDef) { Warmed(p); return; }
+            if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
             Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
             if (had != null) p.health.RemoveHediff(had);
             p.health.AddHediff(h);
             if (p.Spawned) Messages.Message(p.LabelShort + " has the thief's eyes: for a day the dark is nothing to them, and a Lantern Thief would look straight through them.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // ice-hole stew: the chill goes, and the bull's warmth stays a day
+        static void Warmed(Pawn p)
+        {
+            try
+            {
+                Hediff cold = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
+                if (cold != null) p.health.RemoveHediff(cold);
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(WarmthDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (p.Spawned) Messages.Message(p.LabelShort + " has eaten ice-hole stew and is warm to the bones: for a day the cold will not get into them" + (cold != null ? ", and the chill they had is gone." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] ice-hole stew warming: " + e, 81241077); }
+        }
+
+        // the Grotto Bull's tusks over the counter: every diner looks, and in winter the story is better
+        public static bool Winter(Map map)
+        {
+            if (map == null) return false;
+            Season s = GenLocalDate.Season(map);
+            return s == Season.Winter || s == Season.PermanentWinter;
+        }
+
+        public static float Tusks(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(TusksDef) == null) return stars;
+            bool winter = Winter(bar.Map);
+            why += winter ? ", and the Grotto Bull's tusks over the counter, with the snow outside and the story told" : ", and the Grotto Bull's tusks over the counter";
+            return stars + (winter ? TuskWinter : TuskStars);
         }
 
         static HediffDef eyesDef;
