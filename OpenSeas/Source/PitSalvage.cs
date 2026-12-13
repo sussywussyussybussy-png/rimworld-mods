@@ -43,6 +43,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's graveyard: " + e, 81241100); }
             try { LashViper.Disturbed(previousMap, parent.Position, parent.def.defName); }      // the Lash Viper's lashes disturbed (PitLashViper.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's lashes: " + e, 81241108); }
+            try { SteepleCrab.Taken(previousMap, parent.Position); }      // a shell the Steeple Crab might have moved into (PitSteepleCrab.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's city: " + e, 81241118); }
             try
             {
                 IntVec3 at = parent.Position;

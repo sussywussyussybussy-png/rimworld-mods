@@ -154,6 +154,31 @@ suit. It lives coiled among the open eye's lash fans and cannot be told from the
   as long (`PitLeviathanDishes.ViperStare`, in `PatienceAt`). Art `tools/cesspit-art/art_viperdishes.py`.
 - **Built (13 Dec, cloud):** `LashViper` in `PitLashViper.cs`. Art `tools/cesspit-art/art_lashviper.py`.
 
+### 7. The Steeple Crab — the sunken city (layer 2)
+
+A hermit crab as big as a house that carries the drowned town's church steeple on its back as its shell: the whole
+tower, slates, weathercock and a clock stopped at a quarter to something, with the bell still in the belfry, ringing
+when it walks. A claw as long as a cart, banded red and cream; legs like the town's lamp posts.
+
+- **Why it comes:** the city is being taken apart. Every piece of the sunken city taken apart is a shell it might have
+  moved into (+1, `SteepleCrab.Taken` from `CompPitSalvage`). It forgets 0.004 every 250 ticks. Omen at 7 (5 once
+  driven off).
+- **Omen:** the bell rings once by itself somewhere out in the streets, and every doorway in the city creaks. It comes
+  an hour later, out of the streets away from the divers.
+- **The shell:** when it has lost 15% of its health since it last came out, it pulls itself up into the steeple
+  (`OS_PitSteepleWithdrawn`, takes 15% of the harm) for 600 ticks, and the first thing it does when it comes out is
+  toll the bell. Burst it down or wait it out.
+- **Moves:** *Claw* (a lane 5 long, warned 120: cut 16-24, stun 40, and it steps to the end of it), *Toll* (a ring of
+  5 round itself, warned 180, when a diver is within 5 or when it comes out of the steeple: blunt 3-6 and a long stun
+  of 200, deafened), *Settle* (a disc of 2.4 on a diver 6 to 14 cells off, warned 200: it heaves the steeple up and
+  comes down there, blunt 14-22, stun 120, and stays where it lands). Moves every 860 ticks or so (500 enraged),
+  warnings three fifths as long enraged.
+- **Leaves:** the bell out of its belfry (`OS_PitSteepleBell`, a trophy), the steeple's dressed stone (sandstone blocks
+  40-80) and the church plate still in the tower (gold 10-30). It leaves if no diver is within 24 for 3000 ticks, and
+  is driven off at 30% the first time.
+- **Dishes:** to come.
+- **Built (13 Dec, cloud):** `SteepleCrab` in `PitSteepleCrab.cs`. Art `tools/cesspit-art/art_steeplecrab.py`.
+
 ## At the sushi bars
 
 - Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
@@ -169,3 +194,5 @@ suit. It lives coiled among the open eye's lash fans and cannot be told from the
 2. Its dishes and lure at the bars.
 3. The Grotto Bull, the Ironfoot, the Amber Sleeper, the Wreck-Borer in turn, each with its dishes.
 4. Later: leviathans for the strata below the unbottom. The first is the Lash Viper of the open eye (13 Dec).
+5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh and
+   eighth are still to come.

@@ -1392,4 +1392,68 @@
       <li>ElectricStove</li>
     </recipeUsers>
   </RecipeDef>
+
+  <!-- ============================================================ the Steeple Crab (the sunken city, roused by its houses being taken apart; PitSteepleCrab.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SteepleCrab</defName>
+    <label>Steeple Crab</label>
+    <description>A hermit crab as big as a house, that lives in the sunken city's church steeple and carries it on its back the way a little one carries a whelk: the whole tower, slates and weathercock and the clock face stopped at a quarter to something, and the bell still hanging in the belfry, ringing when it walks. Out from under it come a claw as long as a cart, banded red and cream, and legs like the town's lamp posts. Every house in the city is a shell it has looked at, and it does not like them taken. Its meat is white and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SteepleCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- pulled up into the steeple, it can hardly be hurt (PitSteepleCrab.cs) -->
+  <HediffDef>
+    <defName>OS_PitSteepleWithdrawn</defName>
+    <label>up in the steeple</label>
+    <description>Pulled right up into the steeple it carries, with only the tip of the great claw blocking the way in. Blows land on stone.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.75, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.15</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- what it leaves: the bell out of its belfry, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSteepleBell</defName>
+    <label>Steeple Crab's bell</label>
+    <description>The bell out of the steeple the Steeple Crab carried, hung in a frame of black oak: bronze gone green, barnacled round the lip, with a crack down one side and the name of a saint nobody has heard of cast round the shoulder. It still rings, a deep cracked note that goes on a long time. Struck, it can be heard across a whole colony.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSteepleBell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>18</Beauty>
+      <Mass>40</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>
