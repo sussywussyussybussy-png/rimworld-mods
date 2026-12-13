@@ -123,4 +123,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 424: the open bone sand was bare between the plates and the outcrops (PitPlacesF.cs, the end of BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HumRings</defName>
+    <label>hum rings</label>
+    <description>The bone sand combed into rings, three or four or five low ridges one inside the next round a chip of bone, as if somebody had raked it with great care: the hum from the choir does it, shaking the sand a hair at a time until it lies in the shape of the sound. Scuff it flat and by the next day the rings are back, the same size, round the same chip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HumRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Ossicles</defName>
+    <label>ossicles</label>
+    <description>A little drift of the ear bones of the great dead, washed together in the silt: hammers, anvils and stirrups, ivory, each the size of a thumb joint, the bones that did the hearing in skulls as big as a cart. The listeners say that if you hold one to your own ear you can hear the choir in it from anywhere in the pit, and some of them carry one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Ossicles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

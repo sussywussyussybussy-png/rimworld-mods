@@ -525,6 +525,33 @@ namespace OpenSeas
                         Put(p, plateD, c.x, c.z);
                     }
                 }
+            // (round 424) the open bone sand was still bare between the plates and the outcrops: out on the sand, rings the hum
+            // has combed round a chip of bone; on the silt, drifts of the ear bones of the great dead. Never in the choir,
+            // nor by the hole, nor beside anything standing
+            ThingDef ringsD = F("HumRings"), ossD = F("Ossicles");
+            for (int sx = 7; ringsD != null && ossD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    if (Mathf.Abs(c.x - mx) < 36 && Mathf.Abs(c.z - mz) < half + 8) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(0.4f)) continue; what = ringsD; }
+                    else if (tf == p.hi) { if (!Chance(0.42f)) continue; what = ossD; }
+                    else continue;
+                    bool ok = true;
+                    foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN
