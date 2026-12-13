@@ -4487,6 +4487,17 @@ namespace OpenSeas
         public Pawn cat;
         public int catDay = -1, nextCat;
         public int nextInspection, cleanBills;
+        // THE CERTIFICATE TRAVELS (BarCertificate.cs): its own clean bills and half a travelled gilt certificate's
+        public int CleanBillsCounted
+        {
+            get
+            {
+                int b = 0;
+                try { b = Building_BarCertificate.Borrowed(this); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] borrowed clean bills: " + e, 81241075); }
+                return cleanBills + b;
+            }
+        }
         public int mopAt;                           // MOP AND BUCKET: the tick of the next pass with the mop
         public int wetUntil;                        // WET FLOOR (round 1500): the floor is wet until this tick (not saved)
         public const int WetFor = 2500;
@@ -12582,7 +12593,7 @@ namespace OpenSeas
         {
             if (nextInspection == 0) { nextInspection = now + Rand.Range(10 * Day, 15 * Day); return; }
             if (!open || reputation < 30f) { if (now > nextInspection - Day) nextInspection = now + Day; inspectionWarned = false; return; }
-            bool gilt = cleanBills >= Building_BarCertificate.GiltAt;      // TEN CLEAN BILLS: word a week ahead
+            bool gilt = CleanBillsCounted >= Building_BarCertificate.GiltAt;      // TEN CLEAN BILLS: word a week ahead (with a travelled certificate's half)
             if (!inspectionWarned && now >= nextInspection - (gilt ? 7 * Day : Day))
             {
                 inspectionWarned = true;
@@ -18897,7 +18908,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                 if (t == null || !t.Spawned || !view.Contains(t.Position) || t.Position.Fogged(map)) continue;
                 Vector3 at = t.DrawPos;
                 Building_SushiBar certBar = Building_BarCertificate.BarOf(t);
-                if (certBar != null && certBar.cleanBills >= Building_BarCertificate.GiltAt)
+                if (certBar != null && certBar.CleanBillsCounted >= Building_BarCertificate.GiltAt)
                 {
                     // TEN CLEAN BILLS: the gilt frame, under the seal
                     if (giltMat == null) giltMat = MaterialPool.MatFrom("OpenSeas/Cooking/CertificateGilt", ShaderDatabase.Transparent);

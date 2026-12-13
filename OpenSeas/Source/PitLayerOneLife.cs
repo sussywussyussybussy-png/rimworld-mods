@@ -18,7 +18,7 @@
 //    the ice. Beside a diver who stands still it now and then sticks itself to their boot instead
 //    (OS_PitLumpsuckerStuck: a little slower) and stays there for an hour or so; then it lets go, and they have it.
 //
-// ErrorOnce 81241071 to 81241074. Not tested in the game. C# 5.
+// ErrorOnce 81241071 to 81241073. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;

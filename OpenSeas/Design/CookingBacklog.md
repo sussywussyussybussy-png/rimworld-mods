@@ -6105,6 +6105,9 @@ Backlog 73. A diner waiting in the queue within six cells and in sight of a moun
 
 Backlog 91. A bar that is sold out while a cook is at work on its bills at a bench in the ring now says "more coming" under its name instead of "sold out", and the inspect pane says the stock is out but more plates are on the way. While it does, seated diners and those queueing wait half as long again (1.5x) before they give up. When the cook stops and the ring is still empty it goes back to "sold out". In ClosedWhy, PatienceAt and QueueTidy; ErrorOnce 81241058-60. Not tested in game.
 
+### Cloud bar round (13 Dec), the certificate travels
+Backlog 17. A certificate now remembers the bar it was first hung by. A gilt one (ten clean bills at home), installed within six cells of a second bar, counts half its home's clean bills there for a season (fifteen days), with a message when it goes up. The bar's CleanBillsCounted (its own bills plus the borrowed half) is what the gilt frame and the inspector's week of warning go by, so a new bar can open with the old one's name. The certificate's text says how many it brings and for how long. Taken home it is only home's again. Fields homeBar, homeBills, carriedTo, carriedUntil (saved); set on installing (SpawnSetup). ErrorOnce 81241074-75. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6136,7 +6139,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 14. ~~**The loyal cook vouches.**~~ Done 13 Dec (cloud). While a loyal cook works the bar, a new colonist cook with less skill learns Cooking a little faster there, and is never the one the rival picks.
 15. ~~**The inspector's usual.**~~ Done 13 Dec (cloud). An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
 16. ~~**Word from the inspector.**~~ Done 13 Dec (cloud). After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
-17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector.
+17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector. ~~**X**~~ Done 13 Dec (cloud).
 18. ~~**The spotless year.**~~ Done in round 1662. Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
 19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
 20. ~~**Ready for the visit.**~~ Done 13 Dec (cloud). When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
