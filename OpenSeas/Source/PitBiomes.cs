@@ -168,7 +168,7 @@ namespace OpenSeas
                 A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish", "Fish_Pit_GlassCatfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),   // PetalAngel: a petal hoverfly since redesign 89; ShardMantis: a shard lancetfish since redesign 87
             // Fish_Pit_BrassCrab is a brass ostrich, Fish_Pit_RustStar a rust okapi, Fish_Pit_Clapper a clapper oropendola, Fish_Pit_HelmetEel a helmet giant water bug and Fish_Pit_PortholeOctopus a porthole jumping spider since redesign 75 (9 Dec).
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
-                A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus", "Fish_Pit_BellSpider")),
+                A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper", "Fish_Pit_Midshipman"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus", "Fish_Pit_BellSpider")),
             // ---- round 595
             // Fish_Pit_PrunerCrab is a pruner crossbill, Fish_Pit_BroodEel a brood oviraptor and Fish_Pit_EggWarden an egg warden bush dog since redesign 76 (9 Dec).
             new PitBiome(9, -1, "Orchard", "the egg orchard", "Pale trees with no leaves stand in rows on pink silt, and from every branch hangs an egg in a skin of jelly, some as small as peas and some as big as a diver. Some of them are moving. It is warm, like a nest.",
@@ -194,17 +194,17 @@ namespace OpenSeas
                 A("Fish_Pit_Gawper", "Fish_Pit_GlassLicker", "Fish_Pit_Docent", "Fish_Pit_Archerfish"), A("Fish_Pit_TankJelly", "Fish_Pit_Turnkey", "Fish_Pit_Snorer")),
             // ---- round 630
             new PitBiome(9, -1, "Lost", "the lost property office", "Shelves go up out of sight, and on them is everything the sea ever took: odd shoes, umbrellas, spectacles, anchors, a rocking horse, ten thousand single gloves, each with a brown paper tag tied on with string. A long counter with a brass bell on it runs off into the dark. Nobody is behind it.",
-                A("Fish_Pit_Tagfish", "Fish_Pit_SockEel", "Fish_Pit_ClerkCrab"), A("Fish_Pit_MothJelly", "Fish_Pit_NightPorter", "Fish_Pit_WatchSnail", "Fish_Pit_ThimbleHermit")),
+                A("Fish_Pit_Tagfish", "Fish_Pit_SockEel", "Fish_Pit_ClerkCrab", "Fish_Pit_SeaMouse"), A("Fish_Pit_MothJelly", "Fish_Pit_NightPorter", "Fish_Pit_WatchSnail", "Fish_Pit_ThimbleHermit")),
             // ---- round 640
             new PitBiome(9, -1, "Bath", "the drowned bathhouse", "A bathhouse bigger than a town, tiled green and white in a pattern of waves, with round deep pools in rows going off into the dark. By day the water in the pools is hot, and steams, even down here, and the creatures of the place soak in it. At night the pools go cold and the pipes knock.",
                 A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay", "Fish_Pit_DoctorFish"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail")),
             // ---- round 650
             // Fish_Pit_CurtainJelly is a curtain golden pheasant, Fish_Pit_PromptCrab a prompt mockingbird, Fish_Pit_GhostLightJelly a ghost-light fennec, Fish_Pit_Understudy an understudy margay and Fish_Pit_FootlightSnail a footlight firefly since redesign 81 (9 Dec).
             new PitBiome(9, -1, "Stage", "the drowned theatre", "A theatre, sunk whole: rows and rows of red velvet seats going back and up into the dark, gilt boxes, a painted ceiling of clouds and cherubs, and, at the front, under a great hanging curtain, the stage. By day the creatures of the place come in and take their seats, as if waiting for something to start. At night the stage is empty but for one light.",
-                A("Fish_Pit_Usherfish", "Fish_Pit_CurtainJelly", "Fish_Pit_PromptCrab"), A("Fish_Pit_GhostLightJelly", "Fish_Pit_Understudy", "Fish_Pit_FootlightSnail", "Fish_Pit_HarlequinShrimp")),
+                A("Fish_Pit_Usherfish", "Fish_Pit_CurtainJelly", "Fish_Pit_PromptCrab", "Fish_Pit_FlashlightFish"), A("Fish_Pit_GhostLightJelly", "Fish_Pit_Understudy", "Fish_Pit_FootlightSnail", "Fish_Pit_HarlequinShrimp")),
             // ---- round 660
             new PitBiome(9, -1, "Clock", "the drowned clockworks", "The inside of a clock the size of a cathedral: brass wheels taller than a house turning slowly overhead, escapements rocking, mainsprings coiled in rows, and somewhere in the dark a pendulum as long as a street, swinging. It is still going. Nobody knows what time it keeps.",
-                A("Fish_Pit_Cogfish", "Fish_Pit_TickCrab", "Fish_Pit_PendulumRay"), A("Fish_Pit_CuckooEel", "Fish_Pit_RatchetShark", "Fish_Pit_HourglassSnail", "Fish_Pit_EscapementCrab")),
+                A("Fish_Pit_Cogfish", "Fish_Pit_TickCrab", "Fish_Pit_PendulumRay", "Fish_Pit_Wentletrap"), A("Fish_Pit_CuckooEel", "Fish_Pit_RatchetShark", "Fish_Pit_HourglassSnail", "Fish_Pit_EscapementCrab")),
             // ---- round 670
             new PitBiome(9, -1, "Stars", "the drowned observatory", "A great round hall under a dome that opens on nothing, and everywhere brass telescopes on tripods, all of them pointing down, at the floor: dark slate set with points of light, in patterns, like a night sky seen from above. Nobody knows what they were looking for, down there. The lights are brighter at night.",
                 A("Fish_Pit_Lensfish", "Fish_Pit_OrreryCrab", "Fish_Pit_ChartRay"), A("Fish_Pit_CometEel", "Fish_Pit_EclipseShark", "Fish_Pit_MoonSnail", "Fish_Pit_StargazerSquid")),

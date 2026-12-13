@@ -539,6 +539,10 @@ namespace OpenSeas
             { "Fish_Pit_SeaSapphire", Shy },                 // it turns edge on, and is not there
             { "Fish_Pit_SeaFirefly", Shy },                  // the cloud puffs out blue and is somewhere else
             { "Fish_Pit_Flounder", Shy },                    // it lifts off the sand in a ripple and settles again further off
+            { "Fish_Pit_Midshipman", Shy },                  // it stops humming and backs in under its bell
+            { "Fish_Pit_SeaMouse", Shy },                    // it hunches up and lies still, a mitten again
+            { "Fish_Pit_FlashlightFish", Curious },          // it follows a diver with its light
+            { "Fish_Pit_Wentletrap", Shy },                  // it draws into its shell and is a turned part
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
