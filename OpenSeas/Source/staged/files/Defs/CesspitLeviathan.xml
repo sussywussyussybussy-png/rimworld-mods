@@ -156,4 +156,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 435: the SnotFlowers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnotFlowersLit</defName>
+    <label>snot flowers, glowing</label>
+    <description>Snot flowers at night: the bone worms' plumes are full of the bacteria they live by, and in the dark they glow a faint coral-pink, a red haze furred over the broken rib like a coal blown on, waving. Taken apart: crumbling bone and a red smear that glows on the fingers for a while.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnotFlowersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
