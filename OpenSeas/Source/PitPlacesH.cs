@@ -2674,6 +2674,43 @@ namespace OpenSeas
                 }
                 if (gotR > 0) patches.Add(g);
             }
+            // (round 370) it is raining up there, on the far side of the surface: a squall or two going over in a broad
+            // band, every drop striking through as a set of spreading rings, thick under the squall and a stray few
+            // outside it; out on the open surface, clear of the hulls, the drift and the pumice
+            ThingDef rain = F("RainRings");
+            if (rain != null)
+            {
+                Vector3 rd = Vector3Utility.FromAngleFlat(Rand.Range(0f, 180f)), rs = new Vector3(-rd.z, 0f, rd.x);
+                int nsq = Rand.RangeInclusive(1, 2);
+                float[] sqOff = new float[nsq], sqW = new float[nsq];
+                for (int i = 0; i < nsq; i++) { sqOff[i] = Rand.Range(-p.Reach * 0.6f, p.Reach * 0.6f); sqW[i] = Rand.Range(16f, 24f); }
+                for (int z = 7; z < p.H - 7; z += 9)
+                    for (int x = 7; x < p.W - 7; x += 9)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                        if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                        Vector3 v = p.V(c);
+                        float under = 0f;
+                        for (int i = 0; i < nsq; i++)
+                        {
+                            float off = Mathf.Abs(H_Dot(v - p.MidV, rs) - sqOff[i]);
+                            if (off < sqW[i]) under = Mathf.Max(under, 1f - off / sqW[i]);
+                        }
+                        if (!Chance(0.22f + 0.63f * Mathf.Sqrt(under))) continue;
+                        bool ok = true;
+                        for (int i = 0; i < hullAt.Count && ok; i++) if ((hullAt[i] - v).magnitude < hullR[i] + 2f) ok = false;
+                        foreach (Vector3 o in drifts) if ((o - v).magnitude < 5f) ok = false;
+                        foreach (Vector3 o in patches) if ((o - v).magnitude < 7f) ok = false;
+                        for (int dx = -2; dx <= 2 && ok; dx++)
+                            for (int dz = -2; dz <= 2 && ok; dz++)
+                            {
+                                IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (p.In(n) && n.GetEdifice(p.map) != null) ok = false;
+                            }
+                        if (!ok || !G_Room(p, rain, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, rain, c.x, c.z);
+                    }
+            }
         }
     }
 }

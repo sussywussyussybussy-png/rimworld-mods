@@ -705,6 +705,7 @@ namespace OpenSeas
             { "GooseBarnaclesLit", new[] { Y("@snack", 2, 4), Y("Steel", 0, 1) } },                // round 295: its night twin
             { "PumiceRaft",     new[] { Y("Silver", 1, 2) } },                                     // round 316: stone froth from a far eruption
             { "PumiceRaftLit", new[] { Y("Silver", 1, 2) } },                                       // round 319: its night twin
+            { "RainRings",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 370: rain on the far side of the surface
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },

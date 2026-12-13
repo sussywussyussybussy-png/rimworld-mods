@@ -172,4 +172,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 370: rain on the far side of the surface (PitPlacesH.UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainRings</defName>
+    <label>rain rings</label>
+    <description>It is raining up there, on the far side of the sea, wherever that is: every drop that strikes the surface comes through it as a set of rings spreading out across the bright floor, a crest of light and a shadow inside it and a fainter ring behind, and a little dimple where the drop went in, and then another beside it, and another. Under a squall the floor is all rings, crossing. The divers stand under it with their heads back. Taken apart: the drops still caught in the middle, which are fresh and not salt, and now and then one that struck harder than rain, a bead of glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
