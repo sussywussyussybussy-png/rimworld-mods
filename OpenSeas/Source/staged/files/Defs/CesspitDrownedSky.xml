@@ -141,4 +141,24 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <!-- Round 315: the MannaLichen's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MannaLichenLit</defName>
+    <label>manna lichen, a gleaner's lantern by it</label>
+    <description>A windrow of manna lichen at night with a gleaner's lantern set down by it, for in a hungry year the gleaners go out after it by lantern and fill their sacks before the wind gets up again and takes it on; the light makes the grey lumps look like new bread. Taken apart: the lichen, which grinds and bakes, and does for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MannaLichenLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

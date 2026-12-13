@@ -260,4 +260,24 @@
     <passability>Standable</passability>
     <pathCost>20</pathCost>
   </ThingDef>
+  <!-- Round 315: the TarBlisters's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarBlistersLit</defName>
+    <label>tar blisters, one burning</label>
+    <description>Domes of pitch at night, one of them burning: the skimmers lance the big ones and hold a light to the gas as it comes out, to burn it off before it can choke anyone, and now and then it does not go out but stands up out of the pitch in a tall soft flame, blue at the root, that burns all night and shows the whole pit shining. Taken apart: the pitch, which renders down for fuel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarBlistersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>20</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

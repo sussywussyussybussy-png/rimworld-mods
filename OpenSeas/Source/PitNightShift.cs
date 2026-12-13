@@ -263,6 +263,9 @@ namespace OpenSeas
             new Shift("Heartsease", "HeartseaseLit", 0.4f, false, null, null),                  // round 311: a pilgrim's candle by the heartsease
             new Shift("SteamMoss", "SteamMossLit", 0.4f, false, null, null),                    // round 311: a sulphur miner's lantern by the steam moss
             new Shift("Honesty", "HonestyLit", 0.4f, false, null, null),                        // round 311: a lantern shining through the honesty's pods
+            new Shift("TarBlisters", "TarBlistersLit", 0.35f, false, null, null),               // round 315: a gas flame burning out of a lanced tar blister
+            new Shift("Baleen", "BaleenLit", 0.4f, false, null, null),                          // round 315: a whalebone picker's lantern by the baleen
+            new Shift("MannaLichen", "MannaLichenLit", 0.4f, false, null, null),                // round 315: a gleaner's lantern by the manna lichen
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

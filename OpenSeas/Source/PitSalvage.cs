@@ -336,6 +336,7 @@ namespace OpenSeas
             { "StrewnBones",    new[] { Y("Chemfuel", 2, 4) } },                               // round 238: the whale fall's strewn bones
             { "BoneOilSeep",    new[] { Y("Chemfuel", 3, 6) } },                                // round 272: the whale fall's oil seeps
             { "Baleen",         new[] { Y("Silver", 2, 4) } },                                    // round 312: whalebone, carried off the jaw
+            { "BaleenLit", new[] { Y("Silver", 2, 4) } },                                          // round 315: its night twin
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
             { "IceFishingHole", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },              // round 210: the ice fisher's hole
             { "IceFishingHoleLit", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },           // round 210: its night twin
@@ -391,6 +392,7 @@ namespace OpenSeas
             { "TarRushes",      new[] { Y("Hay", 2, 4) } },                                     // round 304: the tar pits' rushes
             { "TarRushesLit", new[] { Y("Hay", 2, 4) } },                                        // round 307: its night twin
             { "TarBlisters",    new[] { Y("Chemfuel", 1, 3) } },                                 // round 314: the pits' gas domes
+            { "TarBlistersLit", new[] { Y("Chemfuel", 1, 3) } },                                  // round 315: its night twin
             { "ScavengerDen",   new[] { Y("Leather_Plain", 2, 4), Y("ElephantTusk", 0, 1) } },       // round 292: what the scavengers dragged home
             { "SkimmingRaftLit", new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 291: its night twin
             { "MiredCartLit", new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },      // round 275: its night twin
@@ -516,6 +518,7 @@ namespace OpenSeas
             { "CloudberryPatch", new[] { Y("RawBerries", 4, 8) } },                               // round 286: berries on the clouds
             { "CloudberryPatchLit", new[] { Y("RawBerries", 4, 8) } },                             // round 299: its night twin
             { "MannaLichen",    new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                    // round 309: what the wind lets fall
+            { "MannaLichenLit", new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                     // round 315: its night twin
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },
