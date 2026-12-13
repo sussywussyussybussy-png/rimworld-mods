@@ -1163,4 +1163,89 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- ============================================================ the Lash Viper (the open eye, roused by its lashes being cut and the eye being picked at) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LashViper</defName>
+    <label>Lash Viper</label>
+    <description>An eyelash viper grown as long as a river barge and as thick as a barrel: yellow as the open eye's iris, freckled with black, with a broad flat head, pits on its face between eye and nostril that feel the warmth of a diver through any suit, and over each eye a crest of stiff pointed scales that stand up like lashes. It lives coiled among the lash fans of the open eye, and cannot be told from them until it moves, and it does not like them cut. Its flesh is pale gold and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LashViper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- among the lashes it can hardly be hurt (PitLashViper.cs) -->
+  <HediffDef>
+    <defName>OS_PitViperHidden</defName>
+    <label>among the lashes</label>
+    <description>Coiled among the lash fans, yellow among black, where blows catch on the lashes and glance off. Out on the open white of the eye it is bare.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.86, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.3</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- what it leaves: its head, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitViperHead</defName>
+    <label>Lash Viper's head</label>
+    <description>The Lash Viper's head, mounted on a block of dark wood: as broad as a cart's tailboard, yellow freckled with black, the crests of stiff scales still standing over its eyes like lashes and the long fangs folded back along the roof of the open mouth. The heat-pits on its face are dark. People stand in front of it longer than they mean to, and come away rubbing their eyes.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitViperHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>16</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its venom, drawn off into glass -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitViperVenom</defName>
+    <label>Lash Viper venom</label>
+    <description>A dose of the Lash Viper's venom, drawn off its glands into a little stoppered glass vial: pale yellow, thick as honey, enough in one to stop a horse. Apothecaries and poisoners pay well for it, and there are cooks who use the faintest trace of it, very carefully, to make a dish tingle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitViperVenom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>20</MaxHitPoints>
+      <MarketValue>120</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
 </Defs>

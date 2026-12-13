@@ -604,6 +604,7 @@ namespace OpenSeas
             { "Fish_Pit_Ironfoot", new[] { 0.964f, 0.955f, 0.835f, 0.554f, 0.964f } },
             { "Fish_Pit_AmberSleeper", new[] { 0.955f, 0.955f, 0.621f, 0.549f, 0.955f } },
             { "Fish_Pit_WreckBorer", new[] { 0.955f, 0.955f, 0.397f, 0.491f, 0.946f } },
+            { "Fish_Pit_LashViper", new[] { 0.955f, 0.955f, 0.607f, 0.661f, 0.946f } },
             { "Fish_Pit_LanternThief", new[] { 0.946f, 0.938f, 0.598f, 0.420f, 0.946f } },
             { "Fish_Pit_SteamEel", new[] { 0.799f, 0.799f, 0.411f, 0.531f, 0.799f } },
             { "Fish_Pit_SteamJelly", new[] { 0.545f, 0.496f, 0.304f, 0.545f, 0.545f } },

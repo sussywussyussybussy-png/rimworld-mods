@@ -41,6 +41,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Amber Sleeper's trench: " + e, 81241092); }
             try { WreckBorer.Heard(previousMap, parent.Position); }      // heard on the Wreck-Borer's ship graveyard (PitLeviathans.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's graveyard: " + e, 81241100); }
+            try { LashViper.Disturbed(previousMap, parent.Position, parent.def.defName); }      // the Lash Viper's lashes disturbed (PitLashViper.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's lashes: " + e, 81241108); }
             try
             {
                 IntVec3 at = parent.Position;

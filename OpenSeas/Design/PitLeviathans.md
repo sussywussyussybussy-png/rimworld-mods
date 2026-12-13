@@ -127,6 +127,30 @@ plough.
   ×1.3 for a day); keel-smoked borer (two logs besides the meat; counter or stove) gives `OS_PitShipwrightHands`
   (construction ×1.25 for a day); the shell-blades in a bar's reach make every tip ×1.15 (`PitLeviathanDishes.cs`).
 
+### 6. The Lash Viper — the open eye (layer 9, the Eye stratum)
+
+The first leviathan below the unbottom. An eyelash viper grown as long as a river barge, yellow as the eye's iris,
+freckled black, with crests of stiff scales over its eyes like lashes and heat pits that feel a diver through any
+suit. It lives coiled among the open eye's lash fans and cannot be told from them until it moves.
+
+- **Why it comes:** its lashes are disturbed. Every lash cut down on the open eye counts 1, every stye lanced 1.5,
+  anything else of the eye taken apart 0.5 (`LashViper.Disturbed` from `CompPitSalvage`). It forgets 0.004 every 250
+  ticks. Omen at 6 (4 once driven off).
+- **Omen:** the lashes twitch one fan after another all along the lids, and something yellow shows among them. It
+  comes an hour later, out of a lash fan away from the divers.
+- **On the layer:** while it is within 2.2 of a lash and not striking it is hidden among them (`OS_PitViperHidden`,
+  takes three tenths of the harm). Out on the open white of the eye it is bare: the fight is about drawing it out.
+- **Moves:** *Strike* (a narrow lane 9 long, warned 110: stab 14-20 and toxic buildup +0.12, and it ends at the far
+  end), *Coil* (when two divers or more are within 3: a ring round itself, 2.6, warned 150: blunt 8-12, stun 220),
+  *The Blink* (when its diver stands on the eye's own floor, now and then: the eye blinks, a band 36 long and 2.4 either
+  side through that diver, warned 260; everyone under it is knocked flat, blunt 5-9 and stun 240, and the viper too if
+  it is caught, blunt 30). Moves every 820 ticks or so (480 enraged), warnings three fifths as long enraged.
+- **Leaves:** its head (`OS_PitViperHead`, a trophy), its venom (`OS_PitViperVenom`, 2-4 vials), and the eye's tears
+  (sea salt 20-40). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
+- **Dishes (to come):** *lash viper sashimi* (raw, pale gold and sweet) and a dish with the faintest trace of its
+  venom, which tingles.
+- **Built (13 Dec, cloud):** `LashViper` in `PitLashViper.cs`. Art `tools/cesspit-art/art_lashviper.py`.
+
 ## At the sushi bars
 
 - Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
@@ -141,4 +165,4 @@ plough.
 1. The framework and the Lantern Thief.
 2. Its dishes and lure at the bars.
 3. The Grotto Bull, the Ironfoot, the Amber Sleeper, the Wreck-Borer in turn, each with its dishes.
-4. Later: leviathans for the strata below the unbottom.
+4. Later: leviathans for the strata below the unbottom. The first is the Lash Viper of the open eye (13 Dec).
