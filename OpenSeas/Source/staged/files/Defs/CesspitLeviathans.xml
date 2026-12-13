@@ -432,4 +432,67 @@
       <li>ElectricStove</li>
     </recipeUsers>
   </RecipeDef>
+  <!-- ============================================================ the Ironfoot (the brine vents, on its round) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ironfoot</defName>
+    <label>Ironfoot</label>
+    <description>A scaly-foot snail as big as a house: a black shell that smokes in the hot water of the cesspit's brine vents, and a foot plated all over in overlapping scales of iron that grind on the stone. Every few days it comes over the vents on its round, grazing the mats of bacteria off the chimneys, and pays divers no mind unless they hurt it or take from the vents beside it. Its shell turns most blows; its foot is soft only when it rears. Under the scales its meat is pale and firm, like a scallop the size of a cart.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ironfoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- its shell: off only while it rears for the shell slam (PitLeviathans.cs, Ironfoot) -->
+  <HediffDef>
+    <defName>OS_PitIronfootShell</defName>
+    <label>iron-scaled shell</label>
+    <description>A black shell over a foot plated in scales of iron. Most blows glance off it. When it rears up to slam the floor, the soft underside of its foot is bare for a moment.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.3</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- what it leaves: its operculum, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitIronfootOperculum</defName>
+    <label>Ironfoot's operculum</label>
+    <description>The door the Ironfoot shut its shell with: a round plate of dark horn as wide as a cartwheel, grown in rings like a tree, and studded with scales of iron that still smell of the vents. It stands on its edge in an iron cradle. Whoever sees it knows somebody here went down to the brine vents on the day of the Ironfoot's round and came back up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitIronfootOperculum</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>25</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

@@ -52,7 +52,28 @@
 //  - HAUL UNDER: it goes under the ice and the water slops over under a diver (a disc, HaulWarn ticks); it bursts up
 //    there, knocking down all in it.
 //  - SLAIN: its tusks (OS_PitGrottoTusks, a trophy), and its meat in its carcass.
-// ErrorOnce 81241063-66, 81241076. Not tested in game. C# 5.
+//
+// THE IRONFOOT (Ironfoot; the brine vents, layer 4). A scaly-foot snail as big as a house, its foot plated with scales of
+// iron sulphide, its shell black and smoking. It grazes the bacterial mats on the vents' chimneys.
+//  - WHY IT COMES: it keeps a round. One day in RoundDays (colony time) is its day on the vents, and a dive on that day
+//    builds RoundBuild every 250 ticks; each piece of the vents taken apart builds SalvageBuild on any day (Taken, from
+//    CompPitSalvage). It fades by Fade. At OmenBuild (half for one driven off before) the omen.
+//  - OMEN: the vents' flow falters, the water tastes of iron, and a slow scraping comes through the floor. It comes an
+//    hour later, whatever is done.
+//  - ON THE LAYER: it grazes from chimney to chimney (the vents' pieces: chimneys, tubeworms, sulphide lumps), slowly,
+//    and pays the divers no mind. After GrazeFor ticks of grazing it has done its round and goes. Hurt, or a piece of the
+//    vents taken apart within TakeNear cells of it: it turns on them.
+//  - THE SHELL: OS_PitIronfootShell (it takes a third of the damage again) is off only while it rears for the shell slam
+//    and for BareAfter ticks after it lands: the foot is bare ("*its foot is bare!*"), and that is when to hit it.
+//  - SHELL SLAM: it rears (the foot bare), a ring SlamR round itself for SlamWarn ticks; it drops, and everyone in it is
+//    knocked down.
+//  - VENT CALL: it presses down, and a disc of the floor under each diver within VentReach (up to three) wells up for
+//    VentWarn ticks, then bursts with scalding water (burns).
+//  - SCALE SHED: three lanes fanned out towards a diver for ShedWarn ticks; then iron scales fly down them like shot
+//    (cuts).
+//  - SLAIN: its operculum (OS_PitIronfootOperculum, a trophy) and a heap of its iron scales (steel), and its meat in its
+//    carcass.
+// ErrorOnce 81241063-66, 81241076, 81241085. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -83,6 +104,8 @@ namespace OpenSeas
         public float insideHp;
         public int darkTicks;
         public int warned, calmTicks;          // the Grotto Bull: warnings given, and how long the divers have kept back
+        public int bareUntil = -1, grazeUntil = -1, grazedTicks;     // the Ironfoot: its foot bare until, at this chimney until, time spent grazing
+        public Thing grazing;
 
         public void ExposeData()
         {
@@ -105,6 +128,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref insideHp, "insideHp", 0f);
             Scribe_Values.Look(ref warned, "warned", 0);
             Scribe_Values.Look(ref calmTicks, "calmTicks", 0);
+            Scribe_Values.Look(ref bareUntil, "bareUntil", -1);
+            Scribe_Values.Look(ref grazeUntil, "grazeUntil", -1);
+            Scribe_Values.Look(ref grazedTicks, "grazedTicks", 0);
+            Scribe_References.Look(ref grazing, "grazing");
         }
     }
 
@@ -150,7 +177,7 @@ namespace OpenSeas
     {
         public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -198,6 +225,7 @@ namespace OpenSeas
             r.pawn = p; r.state = PitLeviathanRecord.Here; r.comeTick = Find.TickManager.TicksGame; r.metTimes++;
             r.provoked = false; r.lastHp = 1f; r.move = 0; r.moveFire = -1; r.nextMove = Find.TickManager.TicksGame + 900; r.darkTicks = 0;
             r.inside = null; r.insideSince = -1; r.warned = 0; r.calmTicks = 0;
+            r.bareUntil = -1; r.grazeUntil = -1; r.grazedTicks = 0; r.grazing = null;
             return p;
         }
 
@@ -654,7 +682,7 @@ namespace OpenSeas
             r.build += amount;
         }
 
-        static Pawn Nearest(Map map, Vector3 from)
+        internal static Pawn Nearest(Map map, Vector3 from)
         {
             Pawn best = null; float bd = 9999f;
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
@@ -848,7 +876,7 @@ namespace OpenSeas
         }
 
         // Knocked flat (a stun) and hurt; the ice slam chills as well.
-        static void Knock(Pawn v, Pawn by, DamageDef how, int dmin, int dmax, int stun, float chill)
+        internal static void Knock(Pawn v, Pawn by, DamageDef how, int dmin, int dmax, int stun, float chill)
         {
             v.TakeDamage(new DamageInfo(how, Rand.Range(dmin, dmax), 0.3f, -1f, by));
             if (v.Dead || !v.Spawned) return;
@@ -927,7 +955,7 @@ namespace OpenSeas
             }
         }
 
-        static List<Pawn> Victims(Map map, Vector3 at, float rad, Pawn not)
+        internal static List<Pawn> Victims(Map map, Vector3 at, float rad, Pawn not)
         {
             List<Pawn> got = new List<Pawn>();
             foreach (IntVec3 q in GenRadial.RadialCellsAround(at.ToIntVec3(), rad, true))
@@ -959,6 +987,333 @@ namespace OpenSeas
                 + (tusks != null ? "Its tusks came away whole, as long as a man is tall and white as the ice. Set them up somewhere they will be seen." : "Its tusks were lost.")
                 + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
                 LetterDefOf.PositiveEvent, tusks != null ? new LookTargets(tusks) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
+        }
+    }
+
+    public class Ironfoot : PitLeviathan
+    {
+        public override string Key { get { return "Ironfoot"; } }
+        public override string Biome { get { return "Vents"; } }
+        public override string Fish { get { return "Fish_Pit_Ironfoot"; } }
+        public override string Name { get { return "the Ironfoot"; } }
+
+        public const string ShellDef = "OS_PitIronfootShell";
+        public const int RoundDays = 4, RoundDay = 1;
+        public const float OmenBuild = 8f, RoundBuild = 1f, SalvageBuild = 3f, Fade = 0.05f, TakeNear = 14f;
+        public const int GrazeFor = 7500, GrazeStay = 900, BareAfter = 150;
+        public const int SlamWarn = 180, VentWarn = 200, ShedWarn = 160, MoveGap = 780, MoveGapEnraged = 480;
+        public const float SlamR = 5f, VentR = 2.2f, VentReach = 18f, ShedLen = 11f, ShedHalf = 0.9f, ShedFan = 22f;
+        const int MoveSlam = 1, MoveVent = 2, MoveShed = 3;
+        static readonly Color Rust = new Color(0.85f, 0.45f, 0.25f), Steam = new Color(0.9f, 0.92f, 0.95f), Iron = new Color(0.55f, 0.6f, 0.7f), Red = new Color(1f, 0.35f, 0.3f);
+        static readonly string[] Pasture = { "ColdChimney", "FallenChimney", "Tubeworms", "SulphideLumps", "NoduleField" };
+
+        public static bool OnItsDay { get { return GenDate.DaysPassed % RoundDays == RoundDay; } }
+
+        // A piece of the vents was taken apart at `at`.
+        public static void Taken(Map map, IntVec3 at)
+        {
+            if (map == null) return;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth < 1) return;
+            PitBiome b = PitBiomes.Of(depth);
+            if (b == null || b.key != "Vents") return;
+            PitLeviathanRecord r = PitLeviathans.Rec("Ironfoot");
+            if (r == null || r.slain > 0) return;
+            if (r.state == PitLeviathanRecord.Here)
+            {
+                if (r.pawn != null && r.pawn.Spawned && r.pawn.Map == map && at.IsValid && at.InHorDistOf(r.pawn.Position, TakeNear) && !r.provoked)
+                {
+                    Provoke(r);
+                    Messages.Message("Something was taken from the vents under the Ironfoot's very foot, and it has turned.", new LookTargets(r.pawn), MessageTypeDefOf.ThreatBig, false);
+                }
+                return;
+            }
+            r.build += SalvageBuild;
+        }
+
+        public override void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (r.state == PitLeviathanRecord.Asleep)
+            {
+                if (OnItsDay && now - m.visitStart >= GraceTicks) r.build += RoundBuild;
+                else r.build = Mathf.Max(0f, r.build - Fade);
+                float mark = r.drivenOff > 0 ? OmenBuild * 0.5f : OmenBuild;
+                if (r.build < mark || now - m.visitStart < GraceTicks) return;
+                r.state = PitLeviathanRecord.Omen; r.omenTick = now;
+                List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < ours.Count; i++) if (Rand.Chance(0.5f)) MoteMaker.ThrowText(ours[i].DrawPos + new Vector3(0f, 0f, 0.6f), map, "*scraping, under the floor*", Rust, 3.5f);
+                Messages.Message("The vents' breath falters and the water tastes of iron. A slow scraping is coming through the floor, the sound of something very heavy dragging itself over stone." + (OnItsDay ? " It is the day of its round." : " It has heard the vents being taken apart.") + (r.drivenOff > 0 ? " It has come before." : ""),
+                    MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+            if (r.state == PitLeviathanRecord.Omen)
+            {
+                if (now - r.omenTick < OmenTicks) return;
+                Pawn p = Spawn(map, r);
+                if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
+                Give(p, ShellDef);
+                r.build = 0f;
+                Find.LetterStack.ReceiveLetter(r.scarred ? "The Ironfoot returns" : "The Ironfoot",
+                    (r.scarred
+                        ? "It has come back over the floor of the vents, its shell still cracked where your divers broke it. It is not grazing this time.\n\n"
+                        : "A snail as big as a house has come up onto the vents: a black shell that smokes in the hot water, and a foot plated all over in scales of iron that grind on the stone as it goes. It has come to graze the chimneys, as it does every few days, and it pays your divers no mind.\n\n"
+                          + "Leave it be and it will graze its round and go. Hurt it, or take anything from the vents near it, and it will turn.\n\n")
+                    + "Its shell turns most blows. Only its foot is soft, and the foot only shows when it rears up to slam the floor: that is the time to hit it.\n\n"
+                    + "Watch the floor. A ring round it means it is rearing to slam down. A disc welling up under a diver means scalding water is about to burst out there. Three lanes fanned out mean it is about to fling its scales.",
+                    LetterDefOf.ThreatBig, new LookTargets(p));
+                if (r.scarred) Provoke(r);
+            }
+        }
+
+        static void Provoke(PitLeviathanRecord r)
+        {
+            if (r.provoked || r.pawn == null) return;
+            r.provoked = true;
+            Pawn p = r.pawn;
+            if (p.mindState != null && p.mindState.mentalStateHandler != null)
+                p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            if (p.Spawned)
+            {
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), p.Map, "*it lifts its head from the chimney*", Red, 4f);
+                Messages.Message("The Ironfoot has stopped grazing and turned towards your divers.", new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+            }
+        }
+
+        Thing NextPasture(Map map, Pawn p, Thing not)
+        {
+            Thing best = null; float bd = 1e9f;
+            List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == not || !t.Spawned || t.def.defName.IndexOf("OS_PitFeature_", StringComparison.Ordinal) != 0) continue;
+                bool food = false;
+                for (int k = 0; k < Pasture.Length; k++) if (t.def.defName.IndexOf(Pasture[k], StringComparison.Ordinal) >= 0) food = true;
+                if (!food) continue;
+                float d = (t.Position - p.Position).LengthHorizontal;
+                if (d < 6f || d > 45f) continue;
+                d += Rand.Range(0f, 12f);
+                if (d < bd && p.CanReach(t, PathEndMode.Touch, Danger.Deadly)) { best = t; bd = d; }
+            }
+            return best;
+        }
+
+        public override void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            float hp = Hp(p);
+            if (hp < r.lastHp - 0.0005f && !r.provoked) Provoke(r);
+            r.lastHp = hp;
+            // the shell, back on once the foot is covered again
+            if (now >= r.bareUntil && r.move != MoveSlam) Give(p, ShellDef);
+            if (r.state == PitLeviathanRecord.Fleeing || r.state == PitLeviathanRecord.Leaving)
+            {
+                if (p.Position.InHorDistOf(r.moveA.ToIntVec3(), 3f) || now > r.moveEnd)
+                {
+                    bool fled = r.state == PitLeviathanRecord.Fleeing;
+                    FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 3f, Rust);
+                    p.Destroy();
+                    r.pawn = null; r.lastLeft = now; r.grazing = null;
+                    r.state = PitLeviathanRecord.Asleep; r.build = 0f;
+                    if (fled)
+                    {
+                        r.drivenOff++;
+                        Find.LetterStack.ReceiveLetter("The Ironfoot is driven off", "It has dragged itself away over the vents and down into the dark, its shell cracked and its foot torn, leaving a trail of black blood and loose scales. It is badly hurt, and it will remember. The next time it comes, it will not graze.", LetterDefOf.PositiveEvent);
+                    }
+                    else Messages.Message("The Ironfoot has finished its round of the chimneys and dragged itself off into the dark, scraping. The vents breathe easier.", MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
+            if (r.move != 0) return;
+            if (!r.provoked)
+            {
+                // grazing: chimney to chimney, slowly
+                if (now - r.comeTick > GrazeFor * 2) { Leave(r, false); return; }      // however its round went, it is done
+                if (r.grazing != null && (!r.grazing.Spawned || r.grazing.Destroyed)) { r.grazing = null; r.grazeUntil = -1; }
+                if (r.grazing != null && p.Position.AdjacentTo8WayOrInside(r.grazing))
+                {
+                    if (r.grazeUntil < 0) r.grazeUntil = now + GrazeStay;
+                    r.grazedTicks += 30;
+                    if (now % 150 < 30) FleckMaker.ThrowDustPuffThick(r.grazing.DrawPos, map, 1.4f, Rust);
+                    if (now % 600 < 30) MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*grazing*", Rust, 2.5f);
+                    if (r.grazedTicks > GrazeFor) { Leave(r, false); return; }
+                    if (now < r.grazeUntil) return;
+                    r.grazing = NextPasture(map, p, r.grazing); r.grazeUntil = -1;
+                }
+                else if (r.grazing == null) { r.grazing = NextPasture(map, p, null); r.grazeUntil = -1; r.grazedTicks += 30; if (r.grazedTicks > GrazeFor) { Leave(r, false); return; } }
+                if (r.grazing != null && (p.CurJobDef != JobDefOf.Goto || now % 600 < 30))
+                {
+                    Job j = JobMaker.MakeJob(JobDefOf.Goto, r.grazing.Position);
+                    j.locomotionUrgency = LocomotionUrgency.Walk;
+                    p.jobs.StartJob(j, JobCondition.InterruptForced);
+                }
+                return;
+            }
+            Pawn target = GrottoBull.Nearest(map, p.DrawPos);
+            if (target == null) return;
+            float dist = (target.DrawPos - p.DrawPos).magnitude;
+            if (now < r.nextMove || dist > 26f) return;
+            bool rage = Enraged(r);
+            float roll = Rand.Value;
+            if (dist < SlamR + 0.5f && roll < 0.55f) StartSlam(map, r);
+            else if (dist < ShedLen + 1f && roll < 0.6f) StartShed(map, r, target);
+            else StartVent(map, r);
+            r.nextMove = now + (rage ? MoveGapEnraged : MoveGap) + Rand.Range(0, 240);
+        }
+
+        void StartSlam(Map map, PitLeviathanRecord r)
+        {
+            Pawn p = r.pawn;
+            r.move = MoveSlam;
+            int warn = Enraged(r) ? SlamWarn * 3 / 5 : SlamWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.bareUntil = r.moveFire + BareAfter;
+            r.moveA = p.DrawPos; r.moveA.y = 0f;
+            HediffDef shell = DefDatabase<HediffDef>.GetNamedSilentFail(ShellDef);
+            Hediff h = shell == null ? null : p.health.hediffSet.GetFirstHediffOfDef(shell);
+            if (h != null) p.health.RemoveHediff(h);
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + BareAfter), JobCondition.InterruptForced);
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Ring, r.moveA, r.moveA, SlamR, r.moveFire, Iron);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*it rears: its foot is bare!*", new Color(1f, 0.85f, 0.5f), 4f);
+        }
+
+        void StartVent(Map map, PitLeviathanRecord r)
+        {
+            Pawn p = r.pawn;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            List<Pawn> near = new List<Pawn>();
+            for (int i = 0; i < ours.Count; i++)
+                if (!ours[i].Dead && !ours[i].Downed && ours[i].Position.InHorDistOf(p.Position, VentReach)) near.Add(ours[i]);
+            if (near.Count == 0) return;
+            near.Shuffle();
+            r.move = MoveVent;
+            int warn = Enraged(r) ? VentWarn * 3 / 5 : VentWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            PitLeviathanMap pm = map.GetComponent<PitLeviathanMap>();
+            // up to three wells; their places are kept in the marks, and in moveA/moveB for the first two
+            for (int i = 0; i < near.Count && i < 3; i++)
+            {
+                Vector3 at = near[i].DrawPos; at.y = 0f;
+                if (i == 0) r.moveA = at; else if (i == 1) r.moveB = at; else r.moveB = (r.moveB + at) * 0.5f;
+                pm.Warn(PitLeviathanMark.Disc, at, at, VentR, r.moveFire, Steam);
+                MoteMaker.ThrowText(at + new Vector3(0f, 0f, 0.6f), map, "*the floor wells up*", Steam, 3f);
+                vents.Add(at);
+            }
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*it presses down on the vents*", Rust, 3.5f);
+        }
+        readonly List<Vector3> vents = new List<Vector3>();
+
+        void StartShed(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            Vector3 from = p.DrawPos; from.y = 0f;
+            Vector3 dir = target.DrawPos - from; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return;
+            r.move = MoveShed;
+            int warn = Enraged(r) ? ShedWarn * 3 / 5 : ShedWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = from; r.moveB = from + dir.normalized * ShedLen;
+            PitLeviathanMap pm = map.GetComponent<PitLeviathanMap>();
+            for (int k = -1; k <= 1; k++)
+            {
+                Vector3 d = Quaternion.AngleAxis(k * ShedFan, Vector3.up) * dir.normalized;
+                pm.Warn(PitLeviathanMark.Lane, from, from + d * ShedLen, ShedHalf, r.moveFire, Iron);
+            }
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*its scales lift*", Iron, 3.5f);
+        }
+
+        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            if (r.move == 0 || now < r.moveFire) return;
+            int move = r.move;
+            r.move = 0;
+            if (move == MoveSlam)
+            {
+                for (int i = 0; i < 10; i++) FleckMaker.ThrowDustPuffThick(r.moveA + Vector3Utility.FromAngleFlat(i * 36f) * SlamR * 0.7f, map, 2f, Rust);
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*it drops*", Rust, 3f);
+                foreach (Pawn v in GrottoBull.Victims(map, r.moveA, SlamR, p)) GrottoBull.Knock(v, p, DamageDefOf.Blunt, 9, 15, 200, 0f);
+                return;
+            }
+            if (move == MoveVent)
+            {
+                DamageDef burn = DamageDefOf.Burn;
+                for (int k = 0; k < vents.Count; k++)
+                {
+                    Vector3 at = vents[k];
+                    for (int i = 0; i < 6; i++) FleckMaker.ThrowDustPuffThick(at + Vector3Utility.FromAngleFlat(i * 60f) * 1.1f, map, 2.2f, Steam);
+                    MoteMaker.ThrowText(at + new Vector3(0f, 0f, 0.8f), map, "*scalding*", Steam, 2.5f);
+                    foreach (Pawn v in GrottoBull.Victims(map, at, VentR, p))
+                    {
+                        if (m.Hit(v.thingIDNumber, now)) continue;
+                        v.TakeDamage(new DamageInfo(burn, Rand.Range(7, 13), 0.2f, -1f, p));
+                    }
+                }
+                vents.Clear();
+                return;
+            }
+            if (move == MoveShed)
+            {
+                Vector3 dir = r.moveB - r.moveA; dir.y = 0f;
+                if (dir.sqrMagnitude < 0.01f) return;
+                dir.Normalize();
+                List<Pawn> got = new List<Pawn>();
+                for (int k = -1; k <= 1; k++)
+                {
+                    Vector3 d = Quaternion.AngleAxis(k * ShedFan, Vector3.up) * dir;
+                    for (float s = 1f; s <= ShedLen; s += 0.5f)
+                    {
+                        Vector3 at = r.moveA + d * s;
+                        if (s % 2f < 0.5f) FleckMaker.ThrowDustPuffThick(at, map, 0.8f, Iron);
+                        foreach (IntVec3 q in GenRadial.RadialCellsAround(at.ToIntVec3(), ShedHalf, true))
+                        {
+                            if (!q.InBounds(map)) continue;
+                            List<Thing> here = q.GetThingList(map);
+                            for (int i = 0; i < here.Count; i++)
+                            {
+                                Pawn v = here[i] as Pawn;
+                                if (v != null && v != p && !v.Dead && !got.Contains(v)) got.Add(v);
+                            }
+                        }
+                    }
+                }
+                for (int i = 0; i < got.Count; i++) got[i].TakeDamage(new DamageInfo(DamageDefOf.Cut, Rand.Range(7, 12), 0.4f, -1f, p));
+                // the scales lie where they fell
+                ThingDef steel = ThingDefOf.Steel;
+                IntVec3 drop = (r.moveA + dir * ShedLen * 0.6f).ToIntVec3();
+                if (drop.InBounds(map) && drop.Standable(map)) { Thing s = ThingMaker.MakeThing(steel); s.stackCount = Rand.RangeInclusive(3, 6); GenPlace.TryPlaceThing(s, drop, map, ThingPlaceMode.Near); }
+            }
+        }
+
+        public override void Slain(Map map, PitLeviathanRecord r, Corpse body)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitIronfootOperculum");
+            IntVec3 at = body != null && body.Spawned ? body.Position : IntVec3.Invalid;
+            Thing door = null;
+            if (td != null && at.IsValid)
+            {
+                Thing made = ThingMaker.MakeThing(td);
+                door = td.Minifiable ? (Thing)MinifyUtility.MakeMinified(made) : made;
+                if (door == null || !GenPlace.TryPlaceThing(door, at, map, ThingPlaceMode.Near)) door = null;
+            }
+            if (at.IsValid)
+            {
+                Thing scales = ThingMaker.MakeThing(ThingDefOf.Steel);
+                scales.stackCount = Rand.RangeInclusive(70, 95);
+                GenPlace.TryPlaceThing(scales, at, map, ThingPlaceMode.Near);
+            }
+            Find.LetterStack.ReceiveLetter("The Ironfoot is dead",
+                "It has settled down on the vents for the last time, and the scraping has stopped. Its foot is plated in scales of iron that come away in handfuls (there is a heap of them beside it, good steel), and under them is pale meat, firm as a scallop's and as much of it as a whale's.\n\n"
+                + (door != null ? "The door it shut its shell with came away whole: a round plate of horn and iron as wide as a cartwheel. Set it up somewhere it will be seen." : "The door it shut its shell with was lost.")
+                + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
+                LetterDefOf.PositiveEvent, door != null ? new LookTargets(door) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
         }
     }
 

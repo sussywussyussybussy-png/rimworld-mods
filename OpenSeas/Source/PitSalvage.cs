@@ -35,6 +35,8 @@ namespace OpenSeas
             if (mode != DestroyMode.Deconstruct || previousMap == null) return;
             try { GrottoBull.Taken(previousMap, GrottoBull.SalvageBuild); }      // taken from the Grotto Bull's grotto (PitLeviathans.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's grotto: " + e, 81241076); }
+            try { Ironfoot.Taken(previousMap, parent.Position); }      // taken from the Ironfoot's vents (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's vents: " + e, 81241085); }
             try
             {
                 IntVec3 at = parent.Position;
