@@ -6129,6 +6129,10 @@ Backlog 32. A crate of fireworks (`OS_FireworksCrate`, stack of 5, worth 45, fla
 
 Backlog 40. A tea ceremony made in the jade set (`OS_TeaSet` in the bar's reach) by a host whose Artistic is under 9, or whose mood is under three tenths, may chip a cup (`ChipCup` in `SushiBar.cs`, called in `Finished` with the ceremony). The chance is 4% for each point of Artistic short of 9 (12% at the ceremony's least, Artistic 6), and 20% more in a foul mood. The set drops one quality (never below awful), with a message naming the host and how ("in a temper", or "with a hand not yet steady enough for it"). A legendary set chipped loses its name with its quality. The fame scroll keeps the old entry, and the host takes it hard: `OS_Bar_ChippedNamedSet`, -8 for five days (`Cooking.xml`). Chipped cups are counted (`cupsChipped`, saved) and shown in the inspect pane beside the tea set line. ErrorOnce 81241114. Two new ideas added to the backlog: 303 (mended with gold) and 304 (the steady hand). Build: compilation succeeded, 8 warnings. Not tested in game.
 
+### Cloud bar round (13 Dec), their own cup
+
+Backlog 41. A regular who has been given the tea ceremony (`Regulars.TeaHonoured`) now has a cup of their own in the jade set. On each later visit the host pours them tea from the pot unasked. This happens when tea is in reach, a jade set (`OS_TeaSet`) is in the bar's ring and they have no bottle of their own behind the bar. Ordinary tea comes by the usual chance; this tea always comes, worth what the tea is worth plus half a star (`OwnCupStars`), and the review says it was "poured unasked into their own cup in the jade set" (in `Finished`, `SushiBar.cs`). The regulars' list marks them "(own cup)" after their name (`Regulars.Cards`, `BarProgress.cs`). Cups poured are counted (`ownCups`, saved) and shown in the inspect pane. ErrorOnce 81241117. Two new ideas added to the backlog: 305 (the cup on its hook) and 306 (a cup for the friend). Build: compilation succeeded, 8 warnings. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6184,7 +6188,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 38. ~~**The festival year.**~~ Done 13 Dec (cloud). Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
 39. **The set is asked for.** Once a legendary tea set is on the scroll, now and then a visitor comes for the ceremony alone, asking for the set by name: no dish, a good fee, and a point of reputation.
 40. ~~**A chipped cup.**~~ Done 13 Dec (cloud). A ceremony made by a host with low Art or in a foul mood may chip a cup: the set drops a quality, with a message, and a host who chips a named set takes it hard.
-41. **Their own cup.** A regular who has had the ceremony has a cup of their own in the jade set: the regulars list marks them, and on each later visit the host pours them tea from the pot unasked, half a star, if there is tea.
+41. ~~**Their own cup.**~~ Done 13 Dec (cloud). A regular who has had the ceremony has a cup of their own in the jade set: the regulars list marks them, and on each later visit the host pours them tea from the pot unasked, half a star, if there is tea.
 42. **Ceremony day.** Once a season the host may hold the ceremony for all honoured regulars at once (a gizmo): they are invited for one evening, the tea is poured for each, and the bar's name rises a point for every one who came.
 43. ~~**Running low.**~~ Done 13 Dec (cloud). When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
@@ -6502,6 +6506,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 302. **A crate gone up.** A crate of fireworks caught by fire goes off where it lies: bursts and a scare for anyone within three cells, and the bar's next festival is talked of as "the one where the crate went up".
 303. **Mended with gold.** A chipped jade set can be mended at the crafting spot with a little gold (a short job, Artistic 8): it gets its quality back, and a legendary set mended so is worth half a star more at the ceremony than before, the gold seam in the review.
 304. **The steady hand.** A host who has made fifty ceremonies without chipping a cup has a steady hand for good: no more chips, and a line in the inspect pane says so.
+305. **The cup on its hook.** The honoured regulars' own cups hang on a little rack drawn beside the jade set, one hook each; a regular who lapses has their cup turned down on its hook until they come back.
+306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

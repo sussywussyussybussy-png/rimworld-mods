@@ -2493,7 +2493,7 @@ namespace OpenSeas
                 int born = BirthdayOf(p);
                 rows.Add(new string[]
                 {
-                    p.LabelShortCap + (Curious(p) ? " (written to)" : Lapsed(p) ? " (lapsed)" : ""),
+                    p.LabelShortCap + (Curious(p) ? " (written to)" : Lapsed(p) ? " (lapsed)" : TeaHonoured(p) ? " (own cup)" : ""),      // THEIR OWN CUP (backlog 41)
                     usual != null ? usual.label : "none yet",
                     Gold(p) ? "gold, " + StampsOn(p) : StampsOn(p) + " of " + CardFull,
                     CashOnly(p) ? "pays first" : (tab > 0 ? tab + " silver" : "clear"),

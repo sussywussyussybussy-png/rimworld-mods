@@ -1091,6 +1091,12 @@
 // quality (the fame scroll keeps it), and the host takes it hard (OS_Bar_ChippedNamedSet, -8, five days). Counted
 // in the inspect pane.
 //
+// THEIR OWN CUP (backlog 41, cloud bar round, 13 Dec; in Finished, ownCups saved). A regular who has been given the
+// ceremony (Regulars.TeaHonoured) has a cup of their own in the jade set from then on. On each later visit, if there
+// is tea in reach and a jade set to pour into, and they have not their own bottle, the host pours them tea unasked
+// in their own cup: half a star more (OwnCupStars) on top of what the tea is worth. The regulars' list marks them
+// ("own cup"), and the inspect pane counts the cups poured.
+//
 // SPRING AND AUTUMN (FestivalDate, FestivalStyle, FestivalName, FestivalColour; BarMap.DrawFestivalLights;
 // FestivalGlow.png). Two more festival nights, so every season has one: the spring thaw on the 8th day of the
 // year, whose dish is raw fish, and the harvest on the 38th, whose dish is fried. They run exactly as midsummer
@@ -6223,6 +6229,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
+            Scribe_Values.Look(ref ownCups, "ownCups", 0);
             Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
             Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
@@ -11278,6 +11285,8 @@ namespace OpenSeas
         public const float ChipChance = 0.12f, ChipFoul = 0.2f, FoulMood = 0.3f;
         public const string ChippedNamedThought = "OS_Bar_ChippedNamedSet";
         public int cupsChipped;
+        public int ownCups;                          // THEIR OWN CUP (backlog 41): tea poured unasked into a regular's own cup
+        public const float OwnCupStars = 0.5f;
         void ChipCup()
         {
             if (host == null || host.skills == null || host.Dead) return;
@@ -14523,7 +14532,10 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a second dish after tea: " + e, 81223420); }
                 }
             }
-            bool tea = pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || (Sake() == null && BarDrinks.Pick(this, diner, Diners.StyleOf(def), purse) == null) || Rand.Chance(0.5f));
+            bool ownCup = false;
+            try { ownCup = pot != null && !ownBottle && !hadCeremony && regular && Regulars.TeaHonoured(diner) && InReach(TeaSetName) != null; }     // THEIR OWN CUP (backlog 41)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] their own cup: " + e, 81241117); }
+            bool tea = ownCup || pot != null && !ownBottle && !hadCeremony && (purse == Diners.Pauper || (Sake() == null && BarDrinks.Pick(this, diner, Diners.StyleOf(def), purse) == null) || Rand.Chance(0.5f));
             if (ownBottle)
             {
                 ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
@@ -14635,6 +14647,12 @@ namespace OpenSeas
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tea pairing: " + e, 81223866); }
                 why += iced ? ", with tea poured over ice" : ", with a pot of tea";
+                if (ownCup)
+                {
+                    stars += OwnCupStars;
+                    ownCups++;
+                    why += ", poured unasked into their own cup in the jade set";
+                }
                 if (!iced) warmWith = true;
             }
             else if (purse != Diners.Pauper || Rand.Chance(0.4f))
@@ -16389,6 +16407,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null && cupsChipped > 0) sb.AppendLine("Cups chipped in the jade set here: " + cupsChipped + " (a host under Artistic " + ChipArt + ", or in a foul mood, may chip one).");      // A CHIPPED CUP
+            if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
             if (Spawned && BarProgress.ScrollNear(this)) sb.AppendLine("The scroll of names is in sight: every diner starts half a star up.");
             if (Spawned && BarProgress.NorenNear(this)) sb.AppendLine(NorenUp ? "Noren hung: the first " + (NorenGrace / 60) + " seconds of every diner's wait do not count." : "Noren inside: it is hung when the counter is set out at opening, and does nothing until then.");
