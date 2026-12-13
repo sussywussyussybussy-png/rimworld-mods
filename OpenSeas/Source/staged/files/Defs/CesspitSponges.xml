@@ -101,4 +101,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 439: the SpiculeMats's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiculeMatsLit</defName>
+    <label>spicule drift, lit</label>
+    <description>A spicule drift at night: the glass needles a sponge is made of carry light the way a fibre does, and what faint glow there is in the cathedral, from the hydroids and the worms on the sponges, runs along them and comes out cold blue at their broken ends, so the drift is a heap of little blue points, criss-crossed. Taken apart: splinters that go dark in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiculeMatsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

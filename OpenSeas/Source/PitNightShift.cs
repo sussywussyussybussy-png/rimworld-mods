@@ -356,6 +356,9 @@ namespace OpenSeas
             new Shift("SeaGlass", "SeaGlassLit", 0.45f, false, null, null),                     // round 435: the sea glass holds the mirror hall's faint light and glows
             new Shift("PeleTears", "PeleTearsLit", 0.45f, false, null, null),                   // round 435: Pele's tears show an ember-red core
             new Shift("SnotFlowers", "SnotFlowersLit", 0.45f, false, null, null),               // round 435: the bone worms' plumes glow coral-pink
+            new Shift("SpiculeMats", "SpiculeMatsLit", 0.45f, false, null, null),               // round 439: the spicule drifts carry the faint light along them and shine cold blue at the ends
+            new Shift("AshDrifts", "AshDriftsLit", 0.45f, false, null, null),                   // round 439: the cinders in the ash drifts are not all out, and glow
+            new Shift("LawnDaisies", "LawnDaisiesLit", 0.45f, false, null, null),               // round 439: glow-worms climb the shut daisies and light up
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

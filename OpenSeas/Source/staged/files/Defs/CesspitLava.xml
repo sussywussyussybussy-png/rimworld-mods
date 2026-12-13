@@ -226,4 +226,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 439: the AshDrifts's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AshDriftsLit</defName>
+    <label>ash drift, smouldering</label>
+    <description>An ash drift at night: the cinders in it are not all out, and in the dark each shows a dull red coal, and a faint red runs in the deepest cracks of the ripples where the ash is thinnest over something still warm. Do not sit on it. Taken apart: grey ash and a burnt hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AshDriftsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,90,30,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

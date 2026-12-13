@@ -146,4 +146,23 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 439: the LawnDaisies's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LawnDaisiesLit</defName>
+    <label>lawn daisies, glow-worms</label>
+    <description>Lawn daisies at night: the daisies have shut, and the glow-worms have climbed the grass stems among them and lit up, little green-gold lamps in the clover, the way they did on the lawns above on a summer night before the ballroom went down. Taken apart: a handful of grass and a few cross worms.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LawnDaisiesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(190,255,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
