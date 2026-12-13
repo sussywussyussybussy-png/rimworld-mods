@@ -1021,6 +1021,10 @@
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
 //
+// THE SLATE ON THE WALL (backlog 59; OS_TabSlate, CompTabSlate and Regulars.TopTabs in BarProgress.cs; SlateTick and
+// the tip here). A chalk slate by the bar lists the running tabs by name: guests who are not regulars tip a little more
+// for reading it, and a regular whose name stands at the top for a season settles the lot, embarrassed.
+//
 // THE RUNNER'S NEWS (backlog 57; Regulars.RunnerNews, NewsTaste, NewsLine in BarProgress.cs; Diners.Taste; the catch
 // board; newsTaste and newsDay saved on BarWorld). The runner who takes the note brings back word of what the town is
 // hungry for: the next day the diners who would eat anything want that, and the catch board says so a day ahead.
@@ -6279,6 +6283,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref iceBellSilver, "osIceBellSilver", 0);
             Scribe_Values.Look(ref postPaid, "osPostPaid", 0);
             Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
+            Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
+            Scribe_Values.Look(ref slateTopSince, "osSlateTopSince", -1);
+            Scribe_Values.Look(ref slateShamed, "osSlateShamed", 0);
+            Scribe_Values.Look(ref slateSilver, "osSlateSilver", 0);
+            Scribe_Values.Look(ref slateTips, "osSlateTips", 0);
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
@@ -10189,6 +10198,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice seller's bell: " + e, 81241142); }
             try { PostTick(now); }         // PAID BY POST
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a tab paid by post: " + e, 81241143); }
+            try { SlateTick(now); }        // THE SLATE ON THE WALL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slate on the wall: " + e, 81241151); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
             try { WhaleTable(); }      // THE WHALE'S OWN TABLE
@@ -11653,6 +11664,33 @@ namespace OpenSeas
         // tenths, paid into this bar, and a message says so. Counted in the inspect pane.
         int postAt;
         public int postPaid, postSilver;
+
+        // THE SLATE ON THE WALL (backlog 59, cloud bar round, 13 Dec; OS_TabSlate within the bar's six cells; Regulars.TopTabs;
+        // slateTopId, slateTopSince, slateShamed, slateSilver, slateTips saved as osSlate...). A guest who is not a regular
+        // reads the tabs chalked up by the bar and tips SlateTip times as much, not wanting to see their own name there. And
+        // a regular whose name has stood at the top of the slate for a whole season, unchanged, hears of it, and is
+        // embarrassed into settling: the whole tab is paid, wherever they are, with a message. Checked once an hour.
+        public const float SlateTip = 1.15f;
+        public int slateTopId = -1, slateTopSince = -1, slateShamed, slateSilver, slateTips;
+        int slateAt;
+        void SlateTick(int now)
+        {
+            if (now < slateAt || !Spawned) return;
+            slateAt = now + 2500;
+            if (!BarProgress.TabSlateNear(this)) { slateTopId = -1; return; }
+            List<Pawn> top = Regulars.TopTabs(1);
+            if (top.Count == 0) { slateTopId = -1; return; }
+            Pawn r = top[0];
+            if (r.thingIDNumber != slateTopId) { slateTopId = r.thingIDNumber; slateTopSince = now; return; }
+            if (now - slateTopSince < GenDate.TicksPerSeason) return;
+            slateTopId = -1;
+            int tab = Regulars.Tab(r);
+            if (tab <= 0) return;
+            Regulars.AddTab(r, -tab);
+            Pay(tab);
+            slateShamed++; slateSilver += tab;
+            Messages.Message(r.LabelShort + "'s name has been at the top of the slate by " + Label + " for a whole season, and word of it has reached them. Embarrassed, they have settled the lot: " + tab + " silver. The slate is wiped and chalked up again without them.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
         void PostTick(int now)
         {
             if (now < postAt || !Spawned || !open) return;
@@ -15740,6 +15778,8 @@ namespace OpenSeas
             if (paired) tip = Mathf.Max(tip, 0.1f) * 2f;                       // PAIRING
             if (teaPaired) tip = Mathf.Max(tip, 0.1f) * 1.5f;                  // TEA PAIRING: half the pairing's bonus
             if (regular) tip *= 1.5f;
+            try { if (!feast && !regular && BarProgress.TabSlateNear(this)) { tip = Mathf.Max(tip, 0.1f) * SlateTip; slateTips++; } }      // THE SLATE ON THE WALL
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slate on the wall's tip: " + e, 81241150); }
             if (pickledPauper) tip = Mathf.Max(tip, 0.1f) * 2f;
             if (!feast && lateOn && LateShiftNow && Diners.NightOwl(diner))
             {
@@ -16736,6 +16776,7 @@ if (BarProgress.FishOfDay != null)
             if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
             if (houseGuestsWon > 0) sb.AppendLine("Guests brought by friends of the house who stayed on as regulars: " + houseGuestsWon + ".");      // THE FRIEND BRINGS A GUEST
             if (postPaid > 0) sb.AppendLine("Tabs paid by post, with traders: " + postPaid + " (" + postSilver + " silver).");      // PAID BY POST
+            if (slateTips > 0 || slateShamed > 0) sb.AppendLine("The slate on the wall: " + slateTips + " guests tipped more for reading it" + (slateShamed > 0 ? "; " + slateShamed + " regulars shamed into settling (" + slateSilver + " silver)" : "") + ".");      // THE SLATE ON THE WALL
             if (iceBellSold > 0) sb.AppendLine("Shaved ice sold from the stall on summer afternoons, to the bell: " + iceBellSold + (iceBellSold == 1 ? " cup" : " cups") + " (" + iceBellSilver + " silver).");      // THE ICE SELLER'S BELL
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());

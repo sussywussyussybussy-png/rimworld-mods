@@ -1556,6 +1556,7 @@ namespace OpenSeas
             return null;
         }
         public static bool SignNear(Building_SushiBar bar) { return Near(bar, "OS_BarSign"); }
+        public static bool TabSlateNear(Building_SushiBar bar) { return Near(bar, "OS_TabSlate"); }      // THE SLATE ON THE WALL (backlog 59)
         // TWO SIGNS: how many signboards stand within the six cells.
         public static int SignsNear(Building_SushiBar bar)
         {
@@ -2333,6 +2334,21 @@ namespace OpenSeas
             Tidy(w);
             int at = w.regulars.IndexOf(p);
             return at < 0 ? 0 : w.regularTab[at];
+        }
+
+        // THE SLATE ON THE WALL (backlog 59, cloud bar round, 13 Dec; OS_TabSlate, CompTabSlate; the bar's SlateTick and
+        // its tip). The running tabs, largest first, as the slate shows them: up to n of them, those owing nothing left off.
+        public static List<Pawn> TopTabs(int n)
+        {
+            var list = new List<Pawn>();
+            BarWorld w = BarWorld.Get;
+            if (w == null) return list;
+            Tidy(w);
+            var idx = new List<int>();
+            for (int i = 0; i < w.regulars.Count; i++) if (w.regulars[i] != null && i < w.regularTab.Count && w.regularTab[i] > 0) idx.Add(i);
+            idx.Sort(delegate(int a, int b) { return w.regularTab[b].CompareTo(w.regularTab[a]); });
+            for (int k = 0; k < idx.Count && k < n; k++) list.Add(w.regulars[idx[k]]);
+            return list;
         }
 
         public static void AddTab(Pawn p, int silver)
@@ -3748,6 +3764,23 @@ namespace OpenSeas
             for (int i = 0; i < all.Count; i++)
                 if (all[i].Position.InHorDistOf(bar.Position, BarProgress.DecorRadius)) n++;
             return Math.Min(3, n);
+        }
+    }
+
+    // THE SLATE ON THE WALL (backlog 59): what is chalked up on it, for its inspect pane.
+    public class CompTabSlate : ThingComp
+    {
+        public override string CompInspectStringExtra()
+        {
+            try
+            {
+                List<Pawn> top = Regulars.TopTabs(5);
+                if (top.Count == 0) return "Chalked up: nothing. Every tab is settled.";
+                var sb = new System.Text.StringBuilder("Chalked up:");
+                for (int i = 0; i < top.Count; i++) sb.Append((i == 0 ? " " : "; ") + top[i].LabelShort + " " + Regulars.Tab(top[i]));
+                return sb.ToString() + ".";
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slate on the wall's lines: " + e, 81241152); return null; }
         }
     }
 }

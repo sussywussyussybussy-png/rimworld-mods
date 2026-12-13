@@ -6217,6 +6217,16 @@ a plate of it is "just what they wanted" for them. The catch board shows it the 
 RunnerNews, NewsTaste and NewsLine are in BarProgress.cs; Diners.Taste reads NewsTaste. ErrorOnce 81241146 (the news)
 and 81241147 (the board line). Idea 316. Not tested in game.
 
+### Cloud bar round (13 Dec), the slate on the wall
+
+Backlog 59. A tab slate (OS_TabSlate, a chalk slate on a little easel, 20 wood, furniture) within six cells of a bar
+chalks up the running tabs by name, largest first; its inspect pane lists the top five (CompTabSlate). A guest who is
+not a regular tips 1.15 times as much (SlateTip), not wanting their own name up there. Once an hour the bar looks at the
+top name (SlateTick): if the same regular has stood at the top for a whole season, they hear of it and settle the
+lot, wherever they are, with a message. Saved on the bar: osSlateTopId, osSlateTopSince, osSlateShamed, osSlateSilver,
+osSlateTips; a pane line. Regulars.TopTabs and TabSlateNear in BarProgress.cs. ErrorOnce 81241150 (the tip), 81241151
+(the tick), 81241152 (the inspect lines). Idea 317. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6290,7 +6300,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 56. ~~**The friend brings a guest.**~~ Done 13 Dec (cloud).
 57. ~~**The runner's news.**~~ Done 13 Dec (cloud).
 58. ~~**Paid by post.**~~ Done 13 Dec (cloud).
-59. **The slate on the wall.** A small chalk slate building by the bar lists the running tabs by name; guests who read it tip a little more, and a regular whose name is top of it for a season is embarrassed into settling.
+59. ~~**The slate on the wall.**~~ Done 13 Dec (cloud).
 60. **Interest waived.** A button in the ledger waives a season's interest for one regular: they come back sooner for a season and say so in their next review.
 61. ~~**The clean slate drink.**~~ Done in round 1627. A regular who clears their slate on settling up day is stood a cup of sake if one is in reach: a good memory for them, and they come back sooner next quadrum.
 62. **Settling up lanterns.** If festival lanterns are up on settling up day the evening counts as a small festival: guests stay an hour longer and the stall, if there is one, sells to them.
@@ -6602,6 +6612,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
 316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
+317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

@@ -4417,6 +4417,40 @@
     </comps>
   </ThingDef>
 
+  <!-- THE SLATE ON THE WALL (backlog 59; BarProgress.TabSlateNear, CompTabSlate; SushiBar.cs, SlateTick and the tip): the running tabs chalked up by name. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_TabSlate</defName>
+    <label>tab slate</label>
+    <description>A chalk slate in a wooden frame on a little easel by the bar, with the running tabs chalked up on it by name and the sums against them, the biggest at the top and underlined. Guests who read it tip a little more, not wanting to see their own name there; and a regular whose name has stood at the top of it for a whole season hears about it, and comes to settle, red in the face.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/TabSlate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <costList>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>350</WorkToBuild>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <designationCategory>Furniture</designationCategory>
+    <comps>
+      <li>
+        <compClass>OpenSeas.CompTabSlate</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- HERB SHELF (BarProgress.HerbShelfNear; SushiBar.cs: WaterHerbs, HerbsFresh): a sprig on every plate while the herbs are watered. -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_HerbShelf</defName>
