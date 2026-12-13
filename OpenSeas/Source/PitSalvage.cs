@@ -450,6 +450,7 @@ namespace OpenSeas
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
             { "SeedTraysLit",    new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },   // round 245: its night twin
             { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand
+            { "PenShells",      new[] { Y("Cloth", 1, 3) } },                                     // round 313: sea silk off the open sand
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
             { "MirrorSlabsLit", new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },      // round 287: its night twin
             { "MirrorShards",   new[] { Y("Silver", 2, 5), Y("OS_PitGlass", 2, 4) } },             // round 261: the cutters' spoiled cuts

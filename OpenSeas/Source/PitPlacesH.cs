@@ -548,6 +548,34 @@ namespace OpenSeas
                 Put(p, stone, c.x, c.z);
                 dives.Add(p.V(c)); wild--;
             }
+            // (round 313) out on the open sand between the beds, in the troughs of the ripples, stands of pen shells upright
+            // in the sand, two to four together, each held by its tuft of gold silk; the farmers leave them be
+            ThingDef pens = F("PenShells");
+            List<Vector3> stands = new List<Vector3>();
+            int nstand = Mathf.RoundToInt(p.Reach * 0.25f);
+            for (int t = 0; t < nstand * 12 && pens != null && stands.Count < nstand; t++)
+            {
+                Vector3 g = PlaceSpot(p, 10, 14f);
+                IntVec3 gc = g.ToIntVec3();
+                if (!p.In(gc)) continue;
+                bool ok = true;
+                foreach (CellRect r in beds) if (r.ExpandedBy(4).Contains(gc)) ok = false;
+                foreach (Vector3 o in stands) if ((o - g).magnitude < 12f) ok = false;
+                foreach (Vector3 o in drifts) if ((o - g).magnitude < 5f) ok = false;
+                foreach (Vector3 o in dives) if ((o - g).magnitude < 5f) ok = false;
+                if (!ok) continue;
+                int wantP = Rand.RangeInclusive(2, 4), gotP = 0;
+                for (int u = 0; u < 20 && gotP < wantP; u++)
+                {
+                    IntVec3 c = (g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3.5f)).ToIntVec3();
+                    if (!p.In(c) || c.GetTerrain(p.map) != p.main) continue;
+                    bool inBed = false;
+                    foreach (CellRect r in beds) if (r.ExpandedBy(3).Contains(c)) inBed = true;
+                    if (inBed || !G_Room(p, pens, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pens, c.x, c.z); gotP++;
+                }
+                if (gotP > 0) stands.Add(g);
+            }
         }
 
         // ---------------------------------------------------------------- the mirror floor

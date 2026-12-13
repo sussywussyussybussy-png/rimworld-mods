@@ -107,4 +107,17 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PenShells</defName>
+    <label>pen shells</label>
+    <description>Pen shells standing point-down in the sand between the beds, the great fan mussels as long as a forearm, ridged and brown, gaping a little at the broad end. Each is held upright by a tuft of fine gold thread it spins out of its point and fastens to the grit below, and that thread, combed and washed in lemon and spun, is sea silk: lighter than any silk, the colour of old gold, and it does not fade. The farmers leave them be for the sake of the beds. Taken apart: the gold silk, combed out of the points.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PenShells</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+  </ThingDef>
 </Defs>
