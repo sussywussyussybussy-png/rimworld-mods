@@ -88,4 +88,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 226: brimstone grown up out of the flats, three ways (PitPlacesG.cs, SulphurLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Brimstone</defName>
+    <label>brimstone</label>
+    <description>Sulphur grown up out of the floor where a little breath of the springs comes through it: knobbly yellow mounds round a pinhole still fuming, fans of yellow needles out of a crack with the orange showing at their roots, or a crusted ring gone white with bloom round a hole that has stopped breathing. It crunches underfoot and the smell of it is worse when it breaks. Taken apart: the brimstone, which burns blue.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Brimstone</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>

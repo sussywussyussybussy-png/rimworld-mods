@@ -356,6 +356,7 @@ namespace OpenSeas
             { "BathingSteps",   new[] { Y("WoodLog", 3, 6), Y("Cloth", 1, 2) } },                // round 222: bathing in the springs
             { "RobeBench",      new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222
             { "RobeBenchLit",   new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222: its night twin
+            { "Brimstone",      new[] { Y("Chemfuel", 2, 4) } },                                 // round 226: the sulphur flats
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain

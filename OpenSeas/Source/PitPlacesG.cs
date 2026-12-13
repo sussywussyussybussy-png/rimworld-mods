@@ -1484,6 +1484,22 @@ namespace OpenSeas
                 Put(p, bench, bc.x, bc.z);
                 bathers--;
             }
+            // (round 226) brimstone grown up out of the flats wherever a breath of the springs comes through
+            ThingDef brim = F("Brimstone");
+            List<Vector3> brims = new List<Vector3>();
+            int nbrim = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nbrim * 8 && brim != null && brims.Count < nbrim; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!c.InBounds(p.map)) continue;
+                TerrainDef under = c.GetTerrain(p.map);
+                if (under == basin || under == throat) continue;
+                bool ok = true;
+                foreach (Vector3 o in brims) if ((o - p.V(c)).magnitude < 8f) ok = false;
+                if (!ok || !G_Room(p, brim, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, brim, c.x, c.z);
+                brims.Add(p.V(c));
+            }
             G_End(p, 4f);
         }
 
