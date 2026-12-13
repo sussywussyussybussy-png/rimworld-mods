@@ -709,7 +709,14 @@ namespace OpenSeas
             CompBushiPlane c = pl != null ? pl.TryGetComp<CompBushiPlane>() : null;
             Pawn cook = bar.host;
             if (c == null || cook == null) return 0f;
+            c.PassOn(bar.apprentice);                                                      // THE PLANE LEFT TO THE APPRENTICE (backlog 331)
+            string from = c.TakeHeirFrom();
             c.Drew(cook);
+            if (from != null)
+            {
+                why += ", the plane drawn for the first time since it was " + from + "'s, and " + cook.LabelShort + " said " + from + "'s name over the first flake, the way " + from + " had taught them";
+                return CompBushiPlane.HandStars;
+            }
             if (!c.Worn) return 0f;
             if (c.IsOwner(cook))
             {

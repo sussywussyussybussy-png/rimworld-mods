@@ -6340,6 +6340,11 @@ Now: a regular poured hirezake who does not take tsugizake may, one time in two,
 Was: the jar of stick cards (the bones of the board) was only something a curious diner was shown at the bar; the festival half of the idea was not done.
 Now: kept in the stock ring on a festival night, the jar is set out on the stall. When the night is over, if the stall sold anything, the passers-by who stopped read the cards (as many as bought, up to the number of boards), and the bar's name rises 1.5 more on a night of fireworks, 0.75 on a night without, with a message (PitLeviathanDishes.JarAtFestival, from the end of SushiBar.Festival). ErrorOnce 81241198. Backlog 330 struck (and with it the rest of 322); idea 333 added.
 
+### Cloud bar round (13 Dec), the plane left to the apprentice
+
+Was: a bushi plane worn to a cook's hand stayed theirs after they died or left, and nobody else could ever shave as well with it.
+Now: the plane remembers the cook it is worn to (saved, osPlaneHand). When that cook has died or left the colony, the next plate shaved with it passes it to the bar's apprentice, if there is one: everyone else's count is wiped, and the plane is set fifty plates short of worn, so it wears to the new hand in fifty plates, not a hundred (CompBushiPlane.PassOn, HeirPlates). A message says so. The first plate shaved after is reviewed in the old cook's name and shaves a quarter star better, as if in the old hand (TakeHeirFrom, osPlaneHeirFrom). Backlog 331 struck; idea 334 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6739,9 +6744,10 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 328. ~~**The fin saved for a friend.**~~ Done 13 Dec (cloud). A regular given hirezake on a night their friend is not at the bar may ask for the fin to be kept back dry: the next evening the friend comes, it goes into their cup, half a star more for them and a small memory for both.
 329. **The cup handed on.** When an apprentice shown the pour by a steady host reaches a steady hand of their own, the host gives them a cup from the jade set to keep: it hangs by the set with their name, and the first ceremony they make alone is worth half a star more.
 330. ~~**The jar at the festival.**~~ Done 13 Dec (cloud). The jar of stick cards can be carried to a festival and set out on the stall: guests at the stall read the cards, and the bar's name rises a little more than it would for the festival alone.
-331. **The plane left to the apprentice.** When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
+331. ~~**The plane left to the apprentice.**~~ Done 13 Dec (cloud). When the cook a bushi plane is worn to leaves the colony or dies, the plane passes to their apprentice if they have one: it is worn to the new hand in fifty plates, not a hundred, and the first plate shaved with it is reviewed in the old cook's name.
 332. **The fin that went round.** A kept fin whose friend never comes within the three days goes back to the one who kept it, dry and curled, with a note from the host; they may give it to a stranger at the bar instead, who is a friend of theirs from then on (a small opinion of each other, and a quarter star).
 333. **A card for the jar.** A visitor who reads the stick cards at the stall and has eaten a leviathan board at the bar themselves finds their own name on a card, and comes in that night to eat another: a seat kept for them, and half a star for the finding.
+334. **The plane's own name.** A plane that has passed from hand to hand twice is given a name by the third cook, chalked on its side, and the review calls it by name; a visiting cook from another bar asks to try it, and goes away with a better opinion of the house.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
