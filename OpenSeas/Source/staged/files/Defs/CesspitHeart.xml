@@ -97,4 +97,24 @@
     <passability>PassThroughOnly</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <!-- Round 263: the TinHearts's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TinHeartsLit</defName>
+    <label>tin hearts, a candle among them</label>
+    <description>The pinned tin hearts at night, and somebody has lit a candle among them and gone: every little heart catches the flame and holds it, and the ribbons hang still in the warm air. The wall goes on beating under the pins, slower in the dark. Taken apart: the silver and the tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TinHeartsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

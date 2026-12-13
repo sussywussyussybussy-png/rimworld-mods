@@ -85,4 +85,22 @@
     </graphicData>
     <fillPercent>0.3</fillPercent>
   </ThingDef>
+  <!-- Round 263: the TowelStack's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TowelStackLit</defName>
+    <label>towel shelves, a lamp on them</label>
+    <description>The bathhouse's towel shelves at night, an oil lamp set on the top shelf by whoever comes round to fold them, its light warm on the white towels and their green stripes. They are wet through, of course, and still folded. Taken apart: the towels, and the shelves' wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TowelStackLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -366,6 +366,7 @@ namespace OpenSeas
             { "SkimmersShelter", new[] { Y("Cloth", 10, 18), Y("WoodLog", 3, 6) } },                         // round 220
             { "AsphaltMound",   new[] { Y("Chemfuel", 3, 6) } },                                 // round 224: the tar flats
             { "PitchedSnag",    new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },              // round 252: the tar flats' drowned wood
+            { "PitchedSnagLit", new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },       // round 263: its night twin
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
@@ -456,6 +457,7 @@ namespace OpenSeas
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },
             { "LeechCluster",   new[] { Y("MedicineHerbal", 1, 2) } },                           // round 231: the beating heart's veins
             { "TinHearts",      new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } },   // round 262: the pilgrims' hearts
+            { "TinHeartsLit", new[] { Y("Silver", 3, 8), Y("Steel", 0, 1), Y("Cloth", 0, 1) } }, // round 263: its night twin
             { "LeechJar",       new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 231
             { "LeechJarLit",     new[] { Y("MedicineHerbal", 3, 5), Y("OS_PitGlass", 1, 2) } },   // round 237: its night twin
             { "HungAnchor",     new[] { Y("Steel", 25, 40) } },                                // round 198: the upside-down sea
@@ -885,6 +887,7 @@ namespace OpenSeas
             // the bathhouse: what was left in the lockers, and the bathhouse's own towels
             { "BathLockers",    new[] { Y("Silver", 3, 12), Y("Steel", 1, 3) } },
             { "TowelStack",     new[] { Y("Cloth", 4, 9) } },
+            { "TowelStackLit", new[] { Y("Cloth", 4, 9) } },                                // round 263: its night twin
             { "SlipperBath",    new[] { Y("Steel", 8, 14) } },
             { "MassageSlab",    new[] { Y("BlocksMarble", 10, 20) } },
         };

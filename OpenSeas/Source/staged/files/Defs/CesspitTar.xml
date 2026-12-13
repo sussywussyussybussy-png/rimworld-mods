@@ -111,4 +111,24 @@
     <passability>PassThroughOnly</passability>
     <pathCost>35</pathCost>
   </ThingDef>
+  <!-- Round 263: the PitchedSnag's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PitchedSnagLit</defName>
+    <label>pitched snag, a lantern in it</label>
+    <description>One of the drowned wood's black snags at night, a skimmer's lantern hung on a branch, so that whoever crosses the flats in the dark can steer from light to light and keep off the soft places. The pitch on the trunk shines in it, and a drop falls through the light now and then. Taken apart: the wood, soaked so full of pitch it burns like a torch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PitchedSnagLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
