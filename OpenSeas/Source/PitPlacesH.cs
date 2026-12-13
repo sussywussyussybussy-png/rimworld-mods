@@ -1109,6 +1109,36 @@ namespace OpenSeas
                 Put(p, risen, c.x, c.z);
                 leads.Add(v);
             }
+            // (round 305) and up out of the cracks, the drift seeds of the hot countries' rivers that cross whole oceans
+            // without drowning: sea beans, fetched up in little strands along the slab edges, two to four together
+            ThingDef beans = F("SeaBeans");
+            List<Vector3> strands = new List<Vector3>();
+            int nstrand = Mathf.RoundToInt(p.Reach * 0.2f);
+            for (int t = 0; t < nstrand * 20 && beans != null && strands.Count < nstrand; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.hi) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 5f) ok = false;
+                foreach (Vector3 o in strands) if ((o - v).magnitude < 12f) ok = false;
+                if (!ok) continue;
+                int want = Rand.RangeInclusive(2, 4), got = 0;
+                for (int k = 0; k < 24 && got < want; k++)
+                {
+                    IntVec3 q = new IntVec3(c.x + Rand.Range(-4, 5), 0, c.z + Rand.Range(-4, 5));
+                    if (!q.InBounds(p.map) || q.GetTerrain(p.map) != p.hi) continue;
+                    bool wet = false;                                                                       // on the slab, a cell from the water
+                    for (int dx = -1; dx <= 1 && !wet; dx++) for (int dz = -1; dz <= 1 && !wet; dz++)
+                    {
+                        IntVec3 w = new IntVec3(q.x + dx, 0, q.z + dz);
+                        if (w.InBounds(p.map) && w.GetTerrain(p.map) == p.lo) wet = true;
+                    }
+                    if (!wet || !G_Room(p, beans, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, beans, q.x, q.z); got++;
+                }
+                if (got > 0) strands.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the leviathan's road

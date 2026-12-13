@@ -474,6 +474,7 @@ namespace OpenSeas
             { "SurveyStake",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: the unbottom's surveyors
             { "LiftedSlab",     new[] { Y("BlocksSlate", 6, 12) } },                             // round 260: the unbottom's broken floor
             { "RisenLead",      new[] { Y("Steel", 3, 6), Y("Cloth", 0, 2) } },                    // round 284: the leads that found no bottom
+            { "SeaBeans",       new[] { Y("Silver", 1, 3) } },                                       // round 305: drift seeds sold as charms
             { "SurveyStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: its night twin
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
             { "ChainedHookLit",  new[] { Y("Steel", 25, 40) } },   // round 245: its night twin

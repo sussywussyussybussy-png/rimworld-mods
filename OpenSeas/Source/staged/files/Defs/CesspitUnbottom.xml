@@ -102,4 +102,17 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaBeans</defName>
+    <label>sea beans</label>
+    <description>Drift seeds come ashore at the edge of a slab: a sea heart, flat and brown and polished as a chestnut, grey nickernuts, banded hamburger beans, now and then the length of woody pod they grew in. They are the seeds of vines that hang over rivers in hot countries, and they float for years across whole oceans, and sailors carry them as charms, because a bean that crossed the sea without drowning will keep its owner from it. These came up out of the cracks. Taken apart: the beans, which charm-sellers still buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaBeans</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
 </Defs>
