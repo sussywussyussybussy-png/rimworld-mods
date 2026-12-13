@@ -135,6 +135,7 @@ namespace OpenSeas
         public bool stayAsked;          // ASKED TO STAY: the guest cook has been offered a place for good
         public bool stayRefused;        // and the offer was turned down: they go home with a kind word
         public int cooksKept;           // guest cooks who stayed
+        public int vouchedPlates;       // THE LOYAL COOK VOUCHES: plates by a newer cook taught beside a loyal one
         public int guestStyle = -1;     // THE COOK'S OLD RECIPE: the rival's style the guest cook brought (-1: none)
         public string guestFrom;        // and the rival they brought it from
         public List<string> taughtCooks = new List<string>();   // colony cooks who learnt it beside them
@@ -847,6 +848,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref stayAsked, "osStayAsked");
             Scribe_Values.Look(ref stayRefused, "osStayRefused");
             Scribe_Values.Look(ref cooksKept, "osCooksKept");
+            Scribe_Values.Look(ref vouchedPlates, "osVouchedPlates");
             Scribe_Values.Look(ref guestStyle, "osGuestStyle", -1);
             Scribe_Values.Look(ref guestFrom, "osGuestFrom");
             Scribe_Collections.Look(ref taughtCooks, "osTaughtCooks", LookMode.Value);
@@ -2851,6 +2853,8 @@ namespace OpenSeas
                 if (best == null || sk.Level > bestLevel) { best = p; bestLevel = sk.Level; }
             }
             if (best == null) return;
+            Pawn vouch = LoyalOn(bar.Map);                     // THE LOYAL COOK VOUCHES: the offer goes past the newer cooks to them
+            if (vouch != null && !w.loyalCooks.Contains(best.thingIDNumber)) best = vouch;
             // LOYAL TO THE HOUSE: a cook paid a bonus twice answers for themselves. The rival hears it once a feud
             // and does not ask anybody here again until a new rival tries its luck.
             if (w.loyalCooks != null && w.loyalCooks.Contains(best.thingIDNumber))
@@ -3071,6 +3075,51 @@ namespace OpenSeas
                         return stars + RecipeKeptStars;
                     }
             return stars;
+        }
+
+        // THE LOYAL COOK VOUCHES (cloud bar round, 13 Dec; BarWorld.vouchedPlates). While a cook loyal to the house (paid a
+        // bonus twice) is on the bar's map, a colony cook with less Cooking than them who sends out a plate there learns
+        // from them: VouchXp more Cooking experience a plate, and the loyal cook puts in a word for them, so the rival's
+        // offers go past them to the loyal cook, who turns them down (Poach). The ledger counts the plates.
+        public const float VouchXp = 120f;
+
+        static Pawn LoyalOn(Map map)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || map == null || w.loyalCooks == null || w.loyalCooks.Count == 0) return null;
+            Pawn best = null; int lv = -1;
+            foreach (Pawn c in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (c.skills == null || !w.loyalCooks.Contains(c.thingIDNumber)) continue;
+                int l = c.skills.GetSkill(SkillDefOf.Cooking).Level;
+                if (l > lv) { best = c; lv = l; }
+            }
+            return best;
+        }
+
+        public static string Vouch(Building_SushiBar bar, string cookName)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || bar == null || !bar.Spawned || cookName.NullOrEmpty()) return "";
+            Pawn loyal = LoyalOn(bar.Map);
+            if (loyal == null || loyal.LabelShort == cookName) return "";
+            Pawn cook = null;
+            foreach (Pawn c in bar.Map.mapPawns.FreeColonistsSpawned) if (c.LabelShort == cookName) { cook = c; break; }
+            if (cook == null || cook.skills == null) return "";
+            SkillRecord sk = cook.skills.GetSkill(SkillDefOf.Cooking);
+            if (sk == null || sk.TotallyDisabled || sk.Level >= loyal.skills.GetSkill(SkillDefOf.Cooking).Level) return "";
+            sk.Learn(VouchXp, true);
+            w.vouchedPlates++;
+            return "";
+        }
+
+        // For the ledger: the loyal cook teaching, or null.
+        public static string VouchLine(Building_SushiBar bar)
+        {
+            BarWorld w = BarWorld.Get;
+            Pawn loyal = bar == null || !bar.Spawned ? null : LoyalOn(bar.Map);
+            if (w == null || (loyal == null && w.vouchedPlates <= 0)) return null;
+            return (loyal != null ? loyal.LabelShort + ", loyal to the house, vouches for the newer cooks: they learn faster beside them, and the rival's offers go to " + loyal.LabelShort + " first. " : "") + (w.vouchedPlates > 0 ? "Plates sent out by a cook learning beside a loyal one: " + w.vouchedPlates + "." : "");
         }
 
         // For the ledger: the rival's cook on loan, or null.

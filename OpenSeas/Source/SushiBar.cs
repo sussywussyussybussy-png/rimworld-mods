@@ -14801,6 +14801,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the kitchen's name: " + e, 81241012); }
             try { if (!feast && !rival && setDriver != null) stars = Rival.OldRecipe(setDriver.cookName, def, stars, ref why); }      // THE COOK'S OLD RECIPE (BarProgress.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the guest cook's old recipe: " + e, 81241017); }
+            try { if (!feast && setDriver != null) why += Rival.Vouch(this, setDriver.cookName); }      // THE LOYAL COOK VOUCHES (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the loyal cook vouching: " + e, 81241020); }
             try { Poisoned(diner, def, ref stars, ref why); }       // FOOD POISONING (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] food poisoning at the bar: " + e, 81233007); }
             try { if (inspectorDue && !feast && !rival && diner.Faction != Faction.OfPlayer && !Critic.Is(diner)) why += InspectorAte(diner, stars); }
@@ -17739,6 +17741,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (Rival.LedgerLine() != null) rivalLines.Add(Rival.LedgerLine());
             string poachLine = Rival.PoachLine();
             if (Rival.GuestCookLine() != null) rivalLines.Add(Rival.GuestCookLine());
+            if (Rival.VouchLine(bar) != null) rivalLines.Add(Rival.VouchLine(bar));      // THE LOYAL COOK VOUCHES
             if (rivalLines.Count > 0 || poachLine != null)
             {
                 Section(l, "The rival", rivalLines);
