@@ -108,6 +108,8 @@ namespace OpenSeas
         public int rivalsPraised;                   // owners of beaten rivals who gave five stars here (each doubles their line's beauty)
         public List<string> seasonBills = new List<string>();   // SEASON FILTER ON BILLS (SeasonBills.cs): load ids of ticked bills
         public HashSet<Bill> seasonKnown, seasonOn;             // looked up this session (not saved)
+        public List<string> finestBills = new List<string>();   // BEST OF THE TANK (SeasonBills.cs): load ids of bills ticked "finest fish first"
+        public HashSet<Bill> finestKnown, finestOn;             // looked up this session (not saved)
         public List<int> bonusOnce = new List<int>();   // LOYAL TO THE HOUSE: cooks paid one bonus (thingIDNumber)
         public List<int> loyalCooks = new List<int>();  // cooks paid two: they turn offers down by themselves
         public bool loyalTold;                          // the rival has been laughed at once this feud
@@ -813,6 +815,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref rivalsBeaten, "rivalsBeaten");
             Scribe_Collections.Look(ref seasonBills, "seasonBills", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && seasonBills == null) seasonBills = new List<string>();
+            Scribe_Collections.Look(ref finestBills, "finestBills", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && finestBills == null) finestBills = new List<string>();
             Scribe_Collections.Look(ref bonusOnce, "bonusOnce", LookMode.Value);
             Scribe_Collections.Look(ref loyalCooks, "loyalCooks", LookMode.Value);
             Scribe_Values.Look(ref loyalTold, "loyalTold");

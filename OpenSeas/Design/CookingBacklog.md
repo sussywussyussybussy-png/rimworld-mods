@@ -5986,6 +5986,14 @@ one till the season turns): ..." naming each fish now at its best that will not 
 are in store. Shown beside the next season's notice. No new ErrorOnce; it sits inside the season block's try.
 Files: Source/CatchBoard.cs (Lines)
 
+### Cloud bar round (13 Dec), best of the tank
+A dish bill's window has a second tick box under "Fish in season only": "Finest fish first". With it on, the bill's
+ingredient check passes over any fish below the best grade in stock that the bill would take. That is the best grade
+lying unforbidden on the map, allowed by the bill's filter (and in season, if that box is ticked too) and not spoken
+for by a waiting diner. It is worked out again every 250 ticks per bill. Legendary fish count; untick them in the
+bill's filter to keep them back. finestBills is saved in BarWorld. ErrorOnce 81241028.
+Files: Source/SeasonBills.cs, Source/BarProgress.cs (BarWorld fields)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6024,7 +6032,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 21. ~~**Wet floor.**~~ Done in round 1500. For an hour after the mop has been round, a diner walking in may slip (a small stumble and a laugh from the bar, no injury): a short good memory for those who saw it and a short bad one for the one who slipped.
 22. **The apprentice's bucket.** With a mop and bucket by the bar, an apprentice with nothing to do mops by themselves and learns a little Social from the regulars who talk to them as they work.
 23. ~~**Season box on the prep list.**~~ Done 13 Dec (cloud). Bills the catch board's prep list writes are ticked "fish in season only" by themselves when the board's own toggle says so, and the list notes which plates wait for a fish to come into season.
-24. **Best of the tank.** A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
+24. ~~**Best of the tank.**~~ Done 13 Dec (cloud). A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
 25. ~~**In store on the calendar.**~~ Done 13 Dec (cloud). On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
 26. ~~**Next season's notice.**~~ Done 13 Dec (cloud). Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
 27. **All the firsts.** Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
