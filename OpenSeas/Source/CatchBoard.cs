@@ -196,6 +196,8 @@ namespace OpenSeas
         static Texture2D readIcon;
         public bool alert;                                      // send a letter when a new fish is wanted
         public bool dawnPrep;                                   // PREP AT DAWN: press Prep list by itself each morning at five
+        public bool prepSeason;                                 // SEASON BOX ON THE PREP LIST: its bills ticked "fish in season only"
+        int seasonTicked; List<string> seasonWait = new List<string>();     // this press: bills ticked, and plates waiting on a fish (not saved)
         int dawnDay = -1;
         public bool cookAlert;                                  // COOK ALERT: a letter when a new line is on the "to cook" list
         int lowDay = -1;                                        // RUNNING LOW: the day the sides were last looked over
@@ -213,6 +215,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref cookAlert, "osBoardCookAlert", false);
             Scribe_Values.Look(ref lowDay, "osBoardLowDay", -1);
             Scribe_Values.Look(ref dawnPrep, "osBoardDawnPrep", false);
+            Scribe_Values.Look(ref prepSeason, "osBoardPrepSeason", false);
             Scribe_Values.Look(ref dawnDay, "osBoardDawnDay", -1);
             Scribe_Collections.Look(ref cookSeen, "osBoardCookSeen", LookMode.Value);
             Scribe_Collections.Look(ref alertSeen, "osBoardAlertSeen", LookMode.Value);
@@ -254,7 +257,35 @@ namespace OpenSeas
             int at = table.billStack.IndexOf(bill);
             if (at > 0) table.billStack.Reorder(bill, -at);
             prepBills.Add(bill);
+            try { SeasonBox(bill); }       // SEASON BOX ON THE PREP LIST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list's season box: " + e, 81241024); }
             return true;
+        }
+
+        // SEASON BOX ON THE PREP LIST (cloud bar round, 13 Dec; prepSeason, saved). A tick box beside Prep list. With it on,
+        // every dish bill the prep list writes on a map with seasons is ticked "fish in season only" (SeasonBills) as it is
+        // written, and the press's message says so, and names the plates that will wait for a fish to come into season:
+        // those for which no fish lying on the map is allowed (in season and fit for the recipe).
+        void SeasonBox(Bill bill)
+        {
+            if (!prepSeason || bill == null || bill.recipe == null || bill.recipe.defName == null || !bill.recipe.defName.StartsWith("OS_")) return;
+            if (BarProgress.SeasonIndex(Map) < 0) return;
+            SeasonBills.Set(bill, true);
+            seasonTicked++;
+            bool fish = false, any = false;
+            foreach (Thing t in Map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver))
+            {
+                if (t == null || !t.Spawned || FishTiers.BestSeason(t.def) < 0) continue;
+                if (!bill.recipe.IsIngredient(t.def)) continue;
+                any = true;
+                if (bill.IsFixedOrAllowedIngredient(t)) { fish = true; break; }
+            }
+            if (any && !fish)
+            {
+                ThingDef made = bill.recipe.ProducedThingDef;
+                string n = made != null ? made.label : bill.recipe.label;
+                if (!seasonWait.Contains(n)) seasonWait.Add(n);
+            }
         }
 
         // PREP AT DAWN: plates of our dishes lying on the map that are in no bar's stock ring yet (cooked, not
@@ -312,6 +343,7 @@ namespace OpenSeas
                 return;
             }
             int plates = 0, cannot = 0, waiting = 0, sentUp = 0;
+            seasonTicked = 0; if (seasonWait == null) seasonWait = new List<string>(); seasonWait.Clear();
             try
             {
                 // PREP AT DAWN: what is cooked and not yet carried up is not ordered again
@@ -378,6 +410,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the prep list: " + e, 81223462); }
             string carried = sentUp > 0 ? " " + sentUp + (sentUp == 1 ? " plate is" : " plates are") + " being carried up now." : "";
+            if (seasonTicked > 0)
+                Messages.Message("The prep list's " + (seasonTicked == 1 ? "bill is" : seasonTicked + " bills are") + " ticked \"fish in season only\"." + (seasonWait.Count > 0 ? " Waiting for a fish to come into season, with none in season on the map: " + string.Join(", ", seasonWait.ToArray()) + "." : ""), new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             if (only != null)
             {
                 if (plates > 0 || sentUp > 0) Messages.Message("The banquet at " + only.Label + " is booked, and the board has not waited for dawn: " + (plates > 0 ? plates + (plates == 1 ? " plate" : " plates") + " of its courses are on the bills" : "nothing more needs cooking") + (waiting > 0 ? " (" + waiting + " already cooked and waiting)" : "") + (cannot > 0 ? " (" + cannot + " of the courses no counter or stove here can make)" : "") + "." + carried, new LookTargets(this), MessageTypeDefOf.TaskCompletion, false);
@@ -1242,6 +1276,14 @@ namespace OpenSeas
                 icon = prepIcon,
                 isActive = () => dawnPrep,
                 toggleAction = delegate { dawnPrep = !dawnPrep; }
+            };
+            yield return new Command_Toggle
+            {
+                defaultLabel = "Season box",
+                defaultDesc = "Bills the prep list writes are ticked \"fish in season only\" as they are written (on a map with seasons). When it presses, the board says which plates will wait for a fish to come into season, with none in season lying on the map.",
+                icon = prepIcon,
+                isActive = () => prepSeason,
+                toggleAction = delegate { prepSeason = !prepSeason; }
             };
             yield return new Command_Toggle
             {
