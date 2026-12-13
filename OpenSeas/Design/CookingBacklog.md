@@ -6278,6 +6278,18 @@ What is there now:
 
 Builds clean. Not tested in game.
 
+### Cloud bar round (13 Dec), leviathan bushi
+
+What was wrong: leviathan meat rots like any other, and a leviathan comes up rarely, so most of the year the bar had nothing of one to show.
+
+What is there now:
+- `OS_PitLeviathanBushi`: any leviathan, filleted, simmered, smoked and left to bloom until it is hard as wood. It keeps all year (no rot; it deteriorates slowly if left outside).
+- `OS_PitMake_LeviathanBushi` at the sushi counter: half a portion of any leviathan makes ten blocks. Cooking 10, 4000 work. The block keeps which leviathan it was (CompIngredients).
+- At the bar (PitLeviathanDishes.Shave, in Finished beside the honey): a block in the stock ring is shaved over a plate, one block a plate, never over a leviathan's own dish, the moriawase or a feast. Worth 0.2 stars (`BushiStars`), and the review names the leviathan.
+- Texture Cooking/LeviathanBushi.png (art_bushi.py). ErrorOnce 81241169.
+
+Builds clean. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6669,6 +6681,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
 321. ~~**The board in order.**~~ Done 13 Dec (cloud).
 322. **The bones of the board.** The stick cards of a hundred moriawase, kept in a jar behind the bar, are a thing a curious guest asks to see: a quarter star for one who is shown, and the jar itself can be carried to a festival and set out on the stall.
+323. **Bushi of the year.** The first bushi of a leviathan slain this year is announced on the menu stand as the year's: shaved at the bar it is worth a quarter star more until the next of that leviathan is slain, and a diner who tastes both says which year was better.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

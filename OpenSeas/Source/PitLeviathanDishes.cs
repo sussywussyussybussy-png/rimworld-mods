@@ -604,6 +604,26 @@ namespace OpenSeas
             return stars;
         }
 
+        // LEVIATHAN BUSHI (13 Dec). Leviathan meat rots like any other; smoked and dried hard as wood at the sushi counter
+        // (OS_PitMake_LeviathanBushi: half a portion of any leviathan makes ten blocks) it keeps all year. A block kept in
+        // a bar's stock ring is shaved over a plate, one a plate, never over a leviathan's own dish or a feast: BushiStars on
+        // the review, which names the leviathan it was (CompIngredients, as the moriawase).
+        public const string BushiDef = "OS_PitLeviathanBushi";
+        public const float BushiStars = 0.2f;
+
+        public static float Shave(Building_SushiBar bar, ThingDef dish, ref string why)
+        {
+            if (bar == null || !bar.Spawned || dish == null) return 0f;
+            if (Of(dish) != null || dish.defName == PlatterDef) return 0f;          // a leviathan's own dish needs none
+            Thing b = bar.InReach(BushiDef);
+            if (b == null) return 0f;
+            List<PitLeviathan> on = InSlainOrder(OnBoard(b));
+            Thing one = b.stackCount > 1 ? b.SplitOff(1) : b;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            why += ", with leviathan bushi shaved over it, " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " smoked hard as wood, the flakes curling in the heat of the rice, which made it taste of the deep";
+            return BushiStars;
+        }
+
         public static float Lure(Building_SushiBar bar)
         {
             if (bar == null || !bar.Spawned) return 1f;

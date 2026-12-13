@@ -2048,4 +2048,65 @@
     </stages>
   </ThoughtDef>
 
+  <!-- LEVIATHAN BUSHI (PitLeviathanDishes.Shave, 13 Dec): any leviathan, smoked and dried hard as wood, keeps all year and is
+       shaved over the plates at a sushi bar from its stock ring. -->
+  <ThingDef>
+    <defName>OS_PitLeviathanBushi</defName>
+    <label>leviathan bushi</label>
+    <description>A block of leviathan, filleted, simmered, smoked over hardwood for days and left to grow a grey-blue bloom until it is as hard and dry as a piece of wood and rings when two blocks are knocked together. It keeps all year. Kept in a sushi bar's stock ring it is shaved over the plates with a plane, flakes as thin as paper that curl and move in the heat of the rice, and every dish it goes over tastes a little of the deep: which leviathan it was, the review will say.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/LeviathanBushi</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Ingredients" />
+    </comps>
+  </ThingDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_PitMake_LeviathanBushi</defName>
+    <label>make leviathan bushi</label>
+    <description>Fillet a leviathan, simmer it, smoke it over hardwood for days and leave it to bloom until it is as hard as wood: ten blocks of bushi that keep all year, to be shaved over the plates at the bar.</description>
+    <jobString>Smoking leviathan bushi.</jobString>
+    <workAmount>4000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitLeviathanBushi>10</OS_PitLeviathanBushi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>
