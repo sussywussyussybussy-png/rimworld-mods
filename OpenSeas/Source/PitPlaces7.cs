@@ -256,6 +256,34 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 448) the lawns were still a sixth bare: round the laundry, sheets and pillowcases blown off the lines
+            // and lying crumpled on the grass; round the isolation pavilion, the bottles thrown out of its window; and on
+            // all the lawns what came down off the limes, and daisies. After the rim, so the rim is as it was. Never in
+            // the kitchen garden, near the middle, or crowding what is down
+            ThingDef sheetsD = F("BlownSheets"), bottlesD = F("MedicineBottles"), litterD = F("LimeLitter"), daisyD = F("LawnDaisies");
+            bool haveLau = lau.minX > site.minX + 4, haveIso = iso.minX > kg.maxX + 4;
+            Vector3 lauAt = p.V(lau.CenterCell), isoAt = p.V(iso.CenterCell);
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || c.GetTerrain(p.map) != lawn || kg.ExpandedBy(1).Contains(c)) continue;
+                    ThingDef what = null;
+                    if (haveLau && (p.V(c) - lauAt).magnitude < 30f && Chance(0.45f)) what = sheetsD;
+                    else if (haveIso && (p.V(c) - isoAt).magnitude < 24f && Chance(0.45f)) what = bottlesD;
+                    else { float r = Rand.Value; if (r < 0.17f) what = litterD; else if (r < 0.26f) what = daisyD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
