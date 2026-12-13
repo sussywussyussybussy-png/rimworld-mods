@@ -3130,6 +3130,35 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 465) the iris was the barest part of the eye: in its middle band the crypts, dark almond hollows
+            // bridged by a thread or two; out toward its rim the freckles; and in close round the pupil, rarely, the light
+            // caught in the wet of it, a window reflected where there is no window. Never on the rings or the dark edge
+            ThingDef cryptD = F("IrisCrypts"), freckD = F("IrisFreckles"), glintD = F("CatchLights");
+            int glints = 0;
+            for (int sx = 10; cryptD != null && freckD != null && glintD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 10; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    float rc = local(p.V(c)).magnitude;
+                    if (rc > iris - 3f) continue;                                                           // the iris only
+                    ThingDef what;
+                    if (rc > iris * 0.45f + 2f && rc < iris * 0.7f - 1.5f) { what = cryptD; if (!Chance(0.55f)) continue; }
+                    else if (rc > iris * 0.7f + 1.5f) { what = freckD; if (!Chance(0.5f)) continue; }
+                    else if (rc < iris * 0.45f - 2f) { what = glintD; if (glints >= 2 || !Chance(0.3f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                    if (what == glintD) glints++;
+                }
         }
 
         // ---------------------------------------------------------------- the upside-down sea

@@ -118,4 +118,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 465: the open eye's iris, its crypts, its freckles and the light caught in it (PitPlacesH.cs, EyeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IrisCrypts</defName>
+    <label>iris crypts</label>
+    <description>Almond hollows in the brown of the iris, rimmed with gold and going down dark, so deep a lamp shone in finds no bottom, with a fine pale thread of the iris here and there still bridging one across. They widen when the pupil narrows, and narrow again when it opens. Something lives down them; the threads are worn smooth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IrisCrypts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IrisFreckles</defName>
+    <label>iris freckles</label>
+    <description>Freckles on the outer band of the iris, flat spots of chestnut and dark brown and a little gold, one bigger than the rest and speckled darker. They are not on the surface but under it, a hand's depth down in the wet, and a diver who kneels to scrape one gets only a little stain on the blade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IrisFreckles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CatchLights</defName>
+    <label>catch light</label>
+    <description>The light caught in the wet of the eye close by the pupil: the bright reflection of a window, four panes or an arch, glowing, with a small round glint beside it. There is no window anywhere in the cesspit. Divers have stood where it would have to be and found nothing, and the reflection does not show them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CatchLights</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
