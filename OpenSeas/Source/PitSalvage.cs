@@ -736,6 +736,7 @@ namespace OpenSeas
             { "FallenWindlass", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } },   // round 270: the wishing floor's fallen windlasses
             { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
             { "WellFern", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } },   // round 293: the wishing floor's hart's-tongue ferns
+            { "ClootieThorn", new[] { Y("WoodLog", 2, 4), Y("Cloth", 2, 5) } },   // round 357: the wishing floor's clootie thorns
             { "WellFernLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } }, // round 303: its night twin
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },

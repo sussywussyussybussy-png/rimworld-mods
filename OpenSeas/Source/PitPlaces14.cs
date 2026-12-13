@@ -190,6 +190,31 @@ namespace OpenSeas
                     n--;
                 }
             }
+            // (round 357) the open plain between the wells was bare: hawthorns that grew by the wells above, hung with the
+            // clouties, the rags people tie on for a wish, came down with the well-sides and stand out on the coins where
+            // they came to rest; never in a well's rings, clear of the keepsakes, the windlasses and the ferns
+            ThingDef thorn = F("ClootieThorn");
+            for (int z = 12; thorn != null && z < p.H - 12; z += 12)
+                for (int x = 12; x < p.W - 12; x += 12)
+                {
+                    if (!Chance(0.5f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Solid(c) || p.Middle(c)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in wells) if ((o - v).magnitude < 9f) { ok = false; break; }
+                    foreach (Vector3 o in lost) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in fallen) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in ferns) if ((o - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, thorn, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, thorn, c.x, c.z);
+                }
         }
 
         // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,

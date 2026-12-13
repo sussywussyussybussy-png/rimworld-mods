@@ -175,4 +175,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 357: the clootie thorns out on the wishing floor (PitPlaces14.cs WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClootieThorn</defName>
+    <label>clootie thorn</label>
+    <description>A hawthorn that grew by a well somewhere above, come down with the well-sides and standing out on the coins where it came to rest, black and crooked, a few grey leaves still on it. It is hung all over with clouties: strips of rag and ribbon tied on by people who came to the well to wish, one strip for one wish, faded every colour, the oldest gone to threads. They all stream the one way in the slow water. Nobody unties one; it is said the wish comes undone with it. Taken apart: the thorn wood, and the rags.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClootieThorn</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
