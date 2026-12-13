@@ -149,7 +149,7 @@ namespace OpenSeas
                 A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab", "Fish_Pit_CirclePuffer"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine", "Fish_Pit_Flounder")),
             // Fish_Pit_MawNewt is a maw solifuge and Fish_Pit_ToothHermit a tooth fangblenny since redesign 69 (9 Dec).
             new PitBiome(8, 3, "Maw", "the black maw", "Teeth as tall as people stand out of the floor in rows, curving inwards, and the water is warm, as if something were breathing it.",
-                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner", "Fish_Pit_TongueBiter", "Fish_Pit_Mouthbrooder"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish", "Fish_Pit_ToothHermit")),
+                A("Fish_Pit_MawNewt", "Fish_Pit_ToothCleaner", "Fish_Pit_TongueBiter", "Fish_Pit_Mouthbrooder"), A("Fish_Pit_Gulper", "Fish_Pit_Viperfish", "Fish_Pit_ToothHermit", "Fish_Pit_PelicanEel")),
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
             // Fish_Pit_SkyRay is a sky flying snake, Fish_Pit_CloudWhale a cloud ankylosaurus, Fish_Pit_StormEel a storm deinonychus and Fish_Pit_RainJelly a rain pitohui since redesign 70 (9 Dec).
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
@@ -162,17 +162,17 @@ namespace OpenSeas
                 A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish", "Fish_Pit_Stonefish"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton", "Fish_Pit_VigilPinecone")),
             // Fish_Pit_PageLouse is a page cockroach, Fish_Pit_Archivist an archivist giant anteater (an archivist orangutan since redesign 76), Fish_Pit_ShelfMoray a shelf book scorpion and Fish_Pit_CandleJelly a candle honeyguide since redesign 73 (9 Dec).
             new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",
-                A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist", "Fish_Pit_PaperNautilus"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly")),
+                A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist", "Fish_Pit_PaperNautilus"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly", "Fish_Pit_TelescopeOctopus")),
             // Fish_Pit_GlassSnail is a glass kakapo, Fish_Pit_Jewelfish a jewel treehopper and Fish_Pit_Lighteater a light-eater aye-aye since redesign 74 (9 Dec).
             new PitBiome(9, -1, "GlassGarden", "the glass garden", "A garden of flowers made of glass on a floor of glass sand, each flower with a small light in its cup. It tinkles when the water moves.",
-                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish", "Fish_Pit_GlassCatfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel")),   // PetalAngel: a petal hoverfly since redesign 89; ShardMantis: a shard lancetfish since redesign 87
+                A("Fish_Pit_PetalAngel", "Fish_Pit_GlassSnail", "Fish_Pit_Jewelfish", "Fish_Pit_GlassCatfish"), A("Fish_Pit_ShardMantis", "Fish_Pit_Lighteater", "Fish_Pit_GlassEel", "Fish_Pit_CockatooSquid")),   // PetalAngel: a petal hoverfly since redesign 89; ShardMantis: a shard lancetfish since redesign 87
             // Fish_Pit_BrassCrab is a brass ostrich, Fish_Pit_RustStar a rust okapi, Fish_Pit_Clapper a clapper oropendola, Fish_Pit_HelmetEel a helmet giant water bug and Fish_Pit_PortholeOctopus a porthole jumping spider since redesign 75 (9 Dec).
             new PitBiome(9, -1, "BellField", "the field of bells", "Old brass diving bells lie everywhere on the dark silt, hundreds of them, their chains going up into the black. None of them came up again.",
                 A("Fish_Pit_BrassCrab", "Fish_Pit_RustStar", "Fish_Pit_Clapper", "Fish_Pit_Midshipman"), A("Fish_Pit_HelmetEel", "Fish_Pit_BellRinger", "Fish_Pit_PortholeOctopus", "Fish_Pit_BellSpider")),
             // ---- round 595
             // Fish_Pit_PrunerCrab is a pruner crossbill, Fish_Pit_BroodEel a brood oviraptor and Fish_Pit_EggWarden an egg warden bush dog since redesign 76 (9 Dec).
             new PitBiome(9, -1, "Orchard", "the egg orchard", "Pale trees with no leaves stand in rows on pink silt, and from every branch hangs an egg in a skin of jelly, some as small as peas and some as big as a diver. Some of them are moving. It is warm, like a nest.",
-                A("Fish_Pit_EggThief", "Fish_Pit_NursemaidShrimp", "Fish_Pit_PrunerCrab", "Fish_Pit_OrchardArcher"), A("Fish_Pit_Hatchling", "Fish_Pit_BroodEel", "Fish_Pit_EggWarden")),
+                A("Fish_Pit_EggThief", "Fish_Pit_NursemaidShrimp", "Fish_Pit_PrunerCrab", "Fish_Pit_OrchardArcher"), A("Fish_Pit_Hatchling", "Fish_Pit_BroodEel", "Fish_Pit_EggWarden", "Fish_Pit_Bloodbelly")),
             // ---- round 597
             // Fish_Pit_KeelShark is a keel ogre-faced spider since redesign 77 (9 Dec).
             new PitBiome(9, -1, "Underside", "the upside-down sea", "Here the sea is upside down. The floor is the underside of the sea's own surface, bright and rippling, and the keels of boats float on it; above the divers' heads, or below, is the dark where the bottom should be. The bubbles fall.",

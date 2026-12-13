@@ -543,6 +543,10 @@ namespace OpenSeas
             { "Fish_Pit_SeaMouse", Shy },                    // it hunches up and lies still, a mitten again
             { "Fish_Pit_FlashlightFish", Curious },          // it follows a diver with its light
             { "Fish_Pit_Wentletrap", Shy },                  // it draws into its shell and is a turned part
+            { "Fish_Pit_PelicanEel", Curious },              // it comes gaping out at a lamp, and keeps coming
+            { "Fish_Pit_TelescopeOctopus", Shy },            // it turns its eyes up from the page and drifts off the shelf
+            { "Fish_Pit_CockatooSquid", Shy },               // it pulls its head down into its mantle and is a glass ball
+            { "Fish_Pit_Bloodbelly", Shy },                  // it beats its combs and drifts off among the eggs
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
