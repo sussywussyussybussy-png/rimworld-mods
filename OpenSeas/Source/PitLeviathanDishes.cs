@@ -613,16 +613,54 @@ namespace OpenSeas
 
         public static float Shave(Building_SushiBar bar, ThingDef dish, ref string why)
         {
+            return Shave(bar, dish, null, ref why);
+        }
+
+        public static float Shave(Building_SushiBar bar, ThingDef dish, Pawn diner, ref string why)
+        {
             if (bar == null || !bar.Spawned || dish == null) return 0f;
             if (Of(dish) != null || dish.defName == PlatterDef) return 0f;          // a leviathan's own dish needs none
             Thing b = bar.InReach(BushiDef);
             if (b == null) return 0f;
             List<PitLeviathan> on = InSlainOrder(OnBoard(b));
-            Thing one = b.stackCount > 1 ? b.SplitOff(1) : b;
-            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
-            why += ", with leviathan bushi shaved over it, " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " smoked hard as wood, the flakes curling in the heat of the rice, which made it taste of the deep";
+            bool planed = bar.InReach(PlaneDef) != null;
+            // with the plane a block goes twice as far: every other plate leaves the block where it was
+            bool spare = false;
+            if (planed)
+            {
+                bool half;
+                halfShaved.TryGetValue(bar.thingIDNumber, out half);
+                spare = !half;
+                halfShaved[bar.thingIDNumber] = !half;
+            }
+            if (!spare)
+            {
+                Thing one = b.stackCount > 1 ? b.SplitOff(1) : b;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            }
+            if (planed)
+            {
+                why += ", with leviathan bushi planed over it, " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " smoked hard as wood and shaved so thin the lamp showed through the flakes, which curled up on the rice like something alive and made it taste of the deep";
+                try
+                {
+                    ThoughtDef curl = DefDatabase<ThoughtDef>.GetNamedSilentFail(CurlThought);
+                    if (curl != null && diner != null && !diner.Dead && diner.needs != null && diner.needs.mood != null)
+                        diner.needs.mood.thoughts.memories.TryGainMemory(curl);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the curl of the bushi: " + e, 81241180); }
+            }
+            else why += ", with leviathan bushi shaved over it, " + (on.Count == 0 ? "a leviathan nobody could name" : Names(on)) + " smoked hard as wood, the flakes curling in the heat of the rice, which made it taste of the deep";
             return BushiStars + OfTheYear(on, ref why);
         }
+
+        // THE BUSHI PLANE (13 Dec, backlog 324). A plane made at the smithy (OS_PitMake_BushiPlane: steel, oak and a tenth
+        // of a portion of any leviathan for the bone of its knob and sole) and kept in a bar's stock ring with the bushi:
+        // a block shaved with it lasts two plates in place of one (the bar remembers which plate is the second, not saved:
+        // a reload costs at most one flake), the review says it was planed, and the diner who watched takes
+        // OS_PitThought_BushiCurl.
+        public const string PlaneDef = "OS_PitBushiPlane";
+        public const string CurlThought = "OS_PitThought_BushiCurl";
+        static readonly Dictionary<int, bool> halfShaved = new Dictionary<int, bool>();
 
         // LEVIATHAN HIREZAKE (13 Dec). The way a fugu's fin is done: a leviathan's fin, cut and dried and toasted over the
         // coals until it curls and goes amber (OS_PitMake_LeviathanFin: a quarter portion of any leviathan makes eight), is

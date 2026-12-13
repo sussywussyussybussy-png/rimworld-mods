@@ -2169,4 +2169,90 @@
       <li>OS_SushiCounter</li>
     </recipeUsers>
   </RecipeDef>
+  <!-- THE BUSHI PLANE (PitLeviathanDishes.Shave, backlog 324, 13 Dec): a plane for the bushi, made at the smithy. -->
+  <ThingDef>
+    <defName>OS_PitBushiPlane</defName>
+    <label>bushi plane</label>
+    <description>A squat plane of dark oak, its sole shod and its nose knobbed with a fist of leviathan bone pegged on, the bone ground flat and true as glass, and a steel iron wedged through its mouth at a slant and honed until it shaves a hair. Kept in a sushi bar's stock ring with leviathan bushi, it is drawn over the block instead of a knife: the flakes come off as thin as paper and curl up on themselves, and a block goes twice as far. A diner who watches it done remembers the curl.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BushiPlane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>1.2</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>0.4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+  <RecipeDef>
+    <defName>OS_PitMake_BushiPlane</defName>
+    <label>make bushi plane</label>
+    <description>Make a plane for shaving leviathan bushi: a block of oak, a steel iron forged and honed, and a knob and sole of leviathan bone, ground flat and true.</description>
+    <jobString>Making a bushi plane.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <workAmount>3000</workAmount>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>WoodLog</li><li>Fish_Pit_LanternThief</li><li>Fish_Pit_GrottoBull</li><li>Fish_Pit_Ironfoot</li><li>Fish_Pit_AmberSleeper</li><li>Fish_Pit_WreckBorer</li><li>Fish_Pit_LashViper</li><li>Fish_Pit_SteepleCrab</li><li>Fish_Pit_OldJaw</li><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitBushiPlane>1</OS_PitBushiPlane>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <researchPrerequisite>Smithing</researchPrerequisite>
+    <recipeUsers>
+      <li>FueledSmithy</li>
+      <li>ElectricSmithy</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_BushiCurl</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the curl of the bushi</label>
+        <description>They drew a plane over a block of leviathan as hard as wood and a flake came off it so thin I could see the lamp through it, and it curled up on my rice like something alive. I could have watched that all night.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
