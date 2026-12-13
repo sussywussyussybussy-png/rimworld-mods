@@ -140,6 +140,46 @@ namespace OpenSeas
             G_Tidy(p, 80);
         }
 
+        // (round 285) G_Tidy leaves a small shut pocket alone where a piece stands in it, and the piece is then shut in
+        // with it; this fills such pockets too, taking away the pieces in them that may go (only the given ones: never a
+        // piece something else depends on)
+        static void G_TidyWith(PitPlan p, int small, List<ThingDef> may)
+        {
+            int w = p.W;
+            bool[] seen = new bool[w * p.H];
+            foreach (IntVec3 s in p.map.AllCells)
+            {
+                if (seen[s.z * w + s.x] || !s.Standable(p.map)) continue;
+                List<IntVec3> cells = new List<IntVec3>();
+                Queue<IntVec3> q = new Queue<IntVec3>();
+                q.Enqueue(s); seen[s.z * w + s.x] = true;
+                bool middle = false;
+                while (q.Count > 0)
+                {
+                    IntVec3 c = q.Dequeue();
+                    cells.Add(c);
+                    if (c == p.mid) middle = true;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[k];
+                        if (!n.InBounds(p.map) || seen[n.z * w + n.x] || !n.Standable(p.map)) continue;
+                        seen[n.z * w + n.x] = true;
+                        q.Enqueue(n);
+                    }
+                }
+                if (middle || cells.Count >= small) continue;
+                bool ok = true;
+                foreach (IntVec3 c in cells) { Building b = c.GetEdifice(p.map); if (b != null && !may.Contains(b.def)) ok = false; }
+                if (!ok) continue;
+                foreach (IntVec3 c in cells)
+                {
+                    Building b = c.GetEdifice(p.map);
+                    if (b != null) b.Destroy(DestroyMode.Vanish);
+                    p.Rock(c);
+                }
+            }
+        }
+
         // (round 268) would a solid thing at s cut its open neighbours off from each other, looking no further than 5 cells?
         static bool G_Pinch(PitPlan p, IntVec3 s)
         {
@@ -1373,7 +1413,26 @@ namespace OpenSeas
                 Put(p, ore, c.x, c.z);
                 lumps.Add(p.V(c));
             }
+            // (round 285) and furthest out on the plains, where no heat has come for longer than anything remembers, the
+            // floor is strewn with nodules: black knobbly lumps that grew a ring of metal at a time round a grain of shell
+            // or a shark's tooth, slower than anything else grows, half sunk in the silt
+            ThingDef nod = F("NoduleField");
+            List<Vector3> nods = new List<Vector3>();
+            int nnod = Mathf.RoundToInt(p.Reach * 0.35f);
+            for (int t = 0; t < nnod * 10 && nod != null && nods.Count < nnod; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 10f).ToIntVec3();
+                Vector3 v = p.V(c);
+                if (Mathf.Abs(G_Dot(v - o, side)) < 26f) continue;
+                bool ok = true;
+                foreach (Vector3 l in nods) if ((l - v).magnitude < 8f) ok = false;
+                foreach (Vector3 l in lumps) if ((l - v).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, nod, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, nod, c.x, c.z);
+                nods.Add(v);
+            }
             G_End(p, 4f);
+            G_TidyWith(p, 80, new List<ThingDef> { worms, ore, nod, cold });                              // the rim can close a corner off
         }
 
         // ---------------------------------------------------------------- the lava gardens
