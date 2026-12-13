@@ -398,6 +398,8 @@ namespace OpenSeas
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin
             { "RopeCoils",      new[] { Y("Cloth", 10, 18), Y("Steel", 3, 6), Y("WoodLog", 1, 1) } },
+            { "SurveyStake",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: the unbottom's surveyors
+            { "SurveyStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: its night twin
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
             { "HuntersBlind",   new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin

@@ -769,6 +769,31 @@ namespace OpenSeas
                     break;
                 }
             }
+            // (round 230) the surveyors' lines: stakes every nine or so cells from one false hole to another a long way off,
+            // one or two lines, each nudged aside where a slab stands up in the way
+            ThingDef stake = F("SurveyStake");
+            int lines = 0;
+            for (int t = 0; t < 30 && stake != null && lines < 2 && holes.Count > 1; t++)
+            {
+                int i = Rand.Range(0, holes.Count), j = Rand.Range(0, holes.Count);
+                if (i == j || (holes[i] - holes[j]).magnitude < 50f) continue;
+                Vector3 dirL = (holes[j] - holes[i]).normalized, sideL = new Vector3(-dirL.z, 0f, dirL.x);
+                float from = holeR[i] + 6f, to = (holes[j] - holes[i]).magnitude - holeR[j] - 6f;
+                int put = 0;
+                for (float u = from; u <= to; u += Rand.Range(8f, 10f))
+                {
+                    for (int k = 0; k < 5; k++)
+                    {
+                        float nudge = k == 0 ? 0f : (k % 2 == 0 ? 1f : -1f) * ((k + 1) / 2) * 1.5f;
+                        IntVec3 c = (holes[i] + dirL * u + sideL * nudge).ToIntVec3();
+                        bool inHole = false;
+                        for (int h = 0; h < holes.Count; h++) if ((holes[h] - p.V(c)).magnitude < holeR[h] + 2.5f) inHole = true;
+                        if (inHole || !G_Room(p, stake, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, stake, c.x, c.z); put++; break;
+                    }
+                }
+                if (put > 2) lines++;
+            }
         }
 
         // ---------------------------------------------------------------- the leviathan's road

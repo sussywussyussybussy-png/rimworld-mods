@@ -41,4 +41,37 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 230: the surveyors' stakes, and their night twin (PitPlacesH.cs, UnbottomLayout; PitNightShift). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SurveyStake</defName>
+    <label>survey stake</label>
+    <description>A stake painted in red and white bands, driven into a crack between two slabs and wedged with three stones, a rag of red cloth tied at the top. A tin plate is nailed on it with fathom marks scratched in rows and then scored through, and new rows scratched under them. Somebody set out to measure the unbottom with a line of these from one false hole to the next, and the line goes on. Taken apart: the stake, the rag, and the tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SurveyStake</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SurveyStakeLit</defName>
+    <label>survey stake, a lantern on it</label>
+    <description>A surveyor's stake at night, with a lantern hung on a nail driven in below the tin plate, so that the next stake can be sighted from this one in the dark. Down the line the other lanterns stand in a row, smaller and smaller, and the last of them seems lower than it should be. Taken apart: the stake, the rag, and the tin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SurveyStakeLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
