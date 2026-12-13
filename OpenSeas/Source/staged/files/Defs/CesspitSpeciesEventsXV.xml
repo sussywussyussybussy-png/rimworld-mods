@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XV (PitSpeciesEventsXV.cs, 13 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_UnderTheBelly</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something went over</label>
+        <description>Whale lice came down round me on the leviathan's road like snow, and I looked up, and something was going over, grey and scarred, and it took a long time to go by. I have never felt so small, and it was not unpleasant.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
