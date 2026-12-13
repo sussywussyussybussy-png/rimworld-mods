@@ -343,6 +343,7 @@ namespace OpenSeas
             { "TrawlDoor",      new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 6) } },
             { "TrawlDoorLit", new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 6) } },            // round 259: its night twin
             { "SeaLilies",      new[] { Y("Silver", 2, 4) } },                                  // round 244: the twilight shelf
+            { "BlackCoral",     new[] { Y("Silver", 3, 6), Y("Gold", 0, 1) } },                 // round 297: the twilight shelf's black coral
             { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
             { "JellyCrock",     new[] { Y("@snack", 3, 6), Y("Cloth", 1, 2), Y("WoodLog", 1, 1) } },   // round 213: the jelly-catcher's crock
             { "GlassFloatsLit", new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // and its night twin

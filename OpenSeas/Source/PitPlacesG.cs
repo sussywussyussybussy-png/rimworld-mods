@@ -889,10 +889,13 @@ namespace OpenSeas
                 for (int i = 0; i < steps.Length; i++) { float d = u - steps[i]; if (d > 2f && d < 6f && Chance(0.025f)) p.Rock(c); }    // fallen from the step
             }
             // ledges of slate on the upper shelf
+            List<Vector3> ledgeAt = new List<Vector3>();
+            List<float> ledgeLen = new List<float>();
             for (int k = 0; k < 12; k++)
             {
                 Vector3 at = p.MidV + down * Rand.Range(-p.Reach * 1.1f, steps[0] - 8f) + side * Rand.Range(-p.Reach, p.Reach);
                 float len = Rand.Range(7f, 16f);
+                ledgeAt.Add(at); ledgeLen.Add(len);
                 p.Line(at - side * len / 2f, at + side * len / 2f, Rand.Range(1.5f, 2.5f), delegate(IntVec3 c) { if (Chance(0.85f)) p.Rock(c); });
             }
             // standing stones and their long shadows
@@ -972,6 +975,48 @@ namespace OpenSeas
                 }
             }
             G_End(p, 3f);
+            // (round 297) black coral: stands of it at the foot of each step and each slate ledge, just down from the edge
+            // where the current comes up over it and brings the food, never in a ramp's mouth or among the lilies; laid
+            // after the rim is drawn, so the rim cannot shut a stand in
+            ThingDef coral = F("BlackCoral");
+            List<Vector3> stands = new List<Vector3>();
+            Func<IntVec3, int> Under = delegate(IntVec3 c)
+            {
+                Vector3 v = p.V(c) - p.MidV;
+                float u = G_Dot(v, down) + (float)wob.GetValue(c.x, 0, c.z) * 7f, sv = G_Dot(v, side);
+                for (int i = 0; i < steps.Length; i++)
+                {
+                    float d = u - steps[i];
+                    if (d < 2.2f || d > 6.5f) continue;
+                    for (int r = 0; r < ramps[i].Count; r++) if (Mathf.Abs(sv - ramps[i][r]) < 6.5f) return -1;
+                    return i;
+                }
+                return -1;
+            };
+            int nstand = Mathf.RoundToInt(p.Reach * 0.2f) + ledgeAt.Count;
+            for (int t = 0; t < nstand * 40 && coral != null && stands.Count < nstand; t++)
+            {
+                // the first tries go to the slate ledges on the upper shelf, a stand at the down-slope foot of each
+                int li = t < ledgeAt.Count * 6 ? t % ledgeAt.Count : -1;
+                IntVec3 c = li >= 0
+                    ? (ledgeAt[li] + down * Rand.Range(2.6f, 3.6f) + side * Rand.Range(-ledgeLen[li] * 0.4f, ledgeLen[li] * 0.4f)).ToIntVec3()
+                    : PlaceSpot(p, 6, 10f).ToIntVec3();
+                if (!p.In(c) || p.Middle(c) || (li < 0 && Under(c) < 0)) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                foreach (Vector3 o in stands) if ((o - v).magnitude < 10f) ok = false;
+                foreach (Vector3 o in meadows) if ((o - v).magnitude < 8f) ok = false;
+                if (!ok) continue;
+                stands.Add(v);
+                for (int k = 0, n = Rand.RangeInclusive(2, 4), tries = 0; k < n && tries < 24; tries++)
+                {
+                    IntVec3 q = (v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3f)).ToIntVec3();
+                    if (!p.In(q) || p.Middle(q) || p.Solid(q) || (li < 0 && Under(q) < 0) || q.GetEdifice(p.map) != null) continue;
+                    if (!G_Room(p, coral, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, coral, q.x, q.z);
+                    k++;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom

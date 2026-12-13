@@ -58,4 +58,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 297: black coral at the foot of the twilight shelf's steps (PitPlacesG.cs, TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlackCoral</defName>
+    <label>black coral</label>
+    <description>Stands of coral grown at the foot of the steps, just down from the edge where the cold current comes up over it carrying what it carries; alive, they are pale orange, furred all over with little polyps like the bristles of a brush, some branched like a small fir and some standing up in single whips that coil like corkscrews. It is only when a colony breaks and the flesh is gone from it that you see why it has its name: the skeleton is black as jet and takes a polish like it, ringed inside like a tree, and it grew here a finger's breadth in a lifetime. Taken apart: the black skeleton, which jewellers will pay for as they pay for silver.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlackCoral</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
