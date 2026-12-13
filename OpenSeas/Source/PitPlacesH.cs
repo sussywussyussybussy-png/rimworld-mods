@@ -845,6 +845,33 @@ namespace OpenSeas
                 Put(p, silverweed, c.x, c.z); weeds.Add(p.V(c));
                 if (!seam) { Put(p, silverweed, m.x, m.z); weeds.Add(p.V(m)); }
             }
+            // (round 382) out on the oval past the ripples, where the floor's backing of tin and quicksilver has sweated up
+            // through the cracks: beads and pools of quicksilver on the glass, in pairs across the seam like everything else;
+            // clear of the blisters and the silverweed, the columns and the seam itself
+            ThingDef quick = F("Quicksilver");
+            for (int z = 8; quick != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < cx - 4; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (c.x >= cx - 3) continue;
+                    IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                    if (!p.In(c) || !p.In(m) || p.Middle(c) || p.Solid(c) || p.Solid(m)) continue;
+                    if (c.GetTerrain(p.map) != p.main || m.GetTerrain(p.map) != p.main) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 40f || !Chance(0.6f)) continue;                        // off the ripples
+                    bool ok = true;
+                    foreach (Vector3 q in blisters) if ((q - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 q in weeds) if ((q - v).magnitude < 3f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz), wm = new IntVec3(m.x - dx, 0, m.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                            if (p.In(wm) && wm.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, quick, c, 0) || !G_Room(p, quick, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                    Put(p, quick, c.x, c.z); Put(p, quick, m.x, m.z);
+                }
         }
 
         // ---------------------------------------------------------------- the prism caves

@@ -159,4 +159,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 382: quicksilver sweated up through the mirror floor (PitPlacesH.cs MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Quicksilver</defName>
+    <label>quicksilver beads</label>
+    <description>The old looking-glasses were backed with tin and quicksilver, and so is this floor. Where the backing has sweated up through a crack, the quicksilver lies out on the glass in beads and pools. Each one is a little round mirror of its own with the dark water above in it, and they shiver together when anyone walks near. Some run along a crack in a string, the biggest at the low end. Some well up out of a star of cracks with beads thrown out along every arm. Whatever beads on one side of the seam beads on the other, drop for drop. Taken apart: the quicksilver, rolled up off the glass with a card, carries enough silver to be worth taking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Quicksilver</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
