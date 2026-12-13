@@ -6044,6 +6044,14 @@ of the stall, it sells every 20 minutes in place of every half hour, and they le
 ErrorOnce 81241040.
 Files: Source/SushiBar.cs (StallManned, Festival)
 
+### Cloud bar round (13 Dec), stall on market day
+While a trade caravan is on the map, the festival stall sells to its people, festival or not. That's one plate an hour:
+the cheapest dish in the bar's stock that is not a grand one, at the bar's plain price, without the festival's quarter.
+Only while the bar is open and in its hours, and not on a festival, banquet or wedding night. Nobody is seated or
+reviews it. There is a mote at the stall, and the inspect pane counts plates and silver. marketSold and marketSilver
+are saved. ErrorOnce 81241041.
+Files: Source/SushiBar.cs (MarketStall)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6094,7 +6102,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 33. ~~**The children's fireworks.**~~ Done 13 Dec (cloud). A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.
 34. **Fireworks seen from the sea.** Crew on a boat within sight of the bar when the fireworks go up get the memory too, and a visiting ship that saw them sends its people ashore to the bar the next evening.
 35. ~~**Somebody at the stall.**~~ Done 13 Dec (cloud). With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
-36. **Stall on market day.** When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
+36. ~~**Stall on market day.**~~ Done 13 Dec (cloud). When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
 37. **Lights on the lanterns.** On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing.
 38. ~~**The festival year.**~~ Done 13 Dec (cloud). Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
 39. **The set is asked for.** Once a legendary tea set is on the scroll, now and then a visitor comes for the ceremony alone, asking for the set by name: no dish, a good fee, and a point of reputation.

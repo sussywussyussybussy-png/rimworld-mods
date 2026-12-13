@@ -6163,6 +6163,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref fireworks, "fireworks");
             Scribe_Values.Look(ref whiteWorks, "whiteWorks");
             Scribe_Values.Look(ref stallAt, "stallAt");
+            Scribe_Values.Look(ref marketSold, "marketSold", 0);
+            Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
             Scribe_Values.Look(ref stallSold, "stallSold");
             Scribe_Values.Look(ref stallSilver, "stallSilver");
             Scribe_Values.Look(ref festivalStars, "festivalStars");
@@ -9871,6 +9873,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the clock strikes: " + e, 81237671); }
             try { Festival(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
+            try { MarketStall(now); }      // STALL ON MARKET DAY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stall on market day: " + e, 81241041); }
             try { ReturnVisit(now); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pupil returns the visit: " + e, 81223693); }
             try { WhaleTable(); }      // THE WHALE'S OWN TABLE
@@ -11062,6 +11066,42 @@ namespace OpenSeas
             Pay(silver);
             stallSold++; stallSilver += silver;
             MoteMaker.ThrowText(stall.DrawPos, Map, what + " sold: " + silver + " silver", new Color(1f, 0.9f, 0.6f), 3.5f);
+        }
+
+        // STALL ON MARKET DAY (backlog 36, cloud bar round, 13 Dec; marketAt not saved, marketSold and marketSilver saved).
+        // While a trade caravan is on the map, the festival stall in the yard sells to its people, festival or not: one
+        // ordinary plate an hour (the cheapest dish in the bar's stock that is not a grand one) at the bar's plain price,
+        // no festival quarter on it, while the bar is open and in its hours. Nobody is seated and nobody reviews it.
+        // Counted in the inspect pane. Not on a festival night (the stall is busy) or at a banquet or wedding.
+        int marketAt;
+        public int marketSold, marketSilver;
+        void MarketStall(int now)
+        {
+            if (now < marketAt || !Spawned || !open || !Hours || FestivalNow || BanquetOn || WeddingNow) return;
+            marketAt = now + 2500;
+            Thing stall = BarProgress.StallNear(this);
+            if (stall == null) return;
+            bool traders = false;
+            foreach (Lord lord in Map.lordManager.lords)
+                if (lord != null && lord.LordJob is LordJob_TradeWithColony && lord.ownedPawns.Count > 0) { traders = true; break; }
+            if (!traders) return;
+            List<Thing> stock = Stock();
+            Thing plate = null;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                Thing t = stock[i];
+                if (t == null || t.Destroyed || !Dishes.IsDish(t.def) || Diners.StyleOf(t.def) == Diners.Grand) continue;
+                if (plate == null || t.MarketValue < plate.MarketValue) plate = t;
+            }
+            if (plate == null) return;
+            int silver = Mathf.Max(1, Mathf.RoundToInt(plate.MarketValue * (1.1f + 0.9f * reputation / 100f)));
+            string what = plate.def.label;
+            UseNote(plate);
+            Thing one = plate.stackCount > 1 ? plate.SplitOff(1) : plate;
+            if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+            Pay(silver);
+            marketSold++; marketSilver += silver;
+            MoteMaker.ThrowText(stall.DrawPos, Map, "market day: " + what + ", " + silver + " silver", new Color(1f, 0.9f, 0.6f), 3.5f);
         }
 
         // SOMEBODY AT THE STALL (backlog 35, cloud bar round, 13 Dec). On a festival night, an apprentice who is free (not
@@ -15948,6 +15988,7 @@ if (BarProgress.FishOfDay != null)
             }
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             if (festivalStage == 2 && stallSold > 0) sb.AppendLine("The stall outside has sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " tonight (" + stallSilver + " silver).");
+            if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
             if (festivalStage == 2) sb.AppendLine("FESTIVAL NIGHT (the dish: " + Diners.TasteLabel(FestivalStyle) + ", counted twice): " + festivalPlates + " plates, " + (festivalPlates > 0 ? (festivalStars / festivalPlates).ToString("0.0") : "no") + " stars on average (4 plates and 4.5 for fireworks)");
             if (Regulars.Bottles() > 0) sb.AppendLine("Bottles kept behind the bar for regulars: " + Regulars.Bottles());
             if (Spawned && BarProgress.ShelfBottlesNear(this) >= Building_BottleShelf.Following) sb.AppendLine("Bottle shelf: the place has a following, and seats fill 10% faster.");
