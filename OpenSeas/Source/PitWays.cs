@@ -535,6 +535,10 @@ namespace OpenSeas
             { "Fish_Pit_FlyingFish", Shy },                  // the shoal takes off and glides away
             { "Fish_Pit_HeartUrchin", Shy },                 // it burrows back into the red floor
             { "Fish_Pit_Stonefish", Shy },                   // it shuffles off on its fins, slow, like stone moving
+            { "Fish_Pit_SeaToad", Shy },                     // it blows itself up and waddles off on its hand-fins
+            { "Fish_Pit_SeaSapphire", Shy },                 // it turns edge on, and is not there
+            { "Fish_Pit_SeaFirefly", Shy },                  // the cloud puffs out blue and is somewhere else
+            { "Fish_Pit_Flounder", Shy },                    // it lifts off the sand in a ripple and settles again further off
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
