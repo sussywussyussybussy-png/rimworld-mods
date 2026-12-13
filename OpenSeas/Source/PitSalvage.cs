@@ -511,6 +511,7 @@ namespace OpenSeas
             { "Cottongrass",    new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                    // round 322: the aurora shelf's cottongrass
             { "PillowLava",     new[] { Y("BlocksGranite", 2, 4) } },                            // round 324: the vents' pillow lava
             { "SulphurPool",    new[] { Y("Chemfuel", 2, 3) } },                                  // round 368: the vents' sulphur pools
+            { "SulphurPoolLit", new[] { Y("Chemfuel", 2, 3) } },                                   // round 371: its night twin
             { "PillowLavaLit", new[] { Y("BlocksGranite", 2, 4) } },                              // round 327: its night twin
             { "SquidEggMops",   new[] { Y("OS_PitEggs", 1, 2) } },                               // round 325: the twilight shelves' squid spawn
             { "SquidEggMopsLit", new[] { Y("OS_PitEggs", 1, 2) } },                               // round 327: its night twin
@@ -535,6 +536,7 @@ namespace OpenSeas
             { "WarningStake",   new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 333: the tar skimmers' warning stakes
             { "WarningStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 335: its night twin
             { "TarTracks",      new[] { Y("Chemfuel", 0, 1) } },                                 // round 369: tarry tracks across the flats
+            { "TarTracksLit", new[] { Y("Chemfuel", 0, 1) } },                                    // round 371: its night twin
             { "Knitbone",       new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },           // round 334: knitbone in the bone sand
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
@@ -706,6 +708,7 @@ namespace OpenSeas
             { "PumiceRaft",     new[] { Y("Silver", 1, 2) } },                                     // round 316: stone froth from a far eruption
             { "PumiceRaftLit", new[] { Y("Silver", 1, 2) } },                                       // round 319: its night twin
             { "RainRings",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 370: rain on the far side of the surface
+            { "RainRingsLit", new[] { Y("OS_PitGlass", 0, 1) } },                                 // round 371: its night twin
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },
             { "GreatEggGlow",  new[] { Y("OS_PitEggs", 2, 5) } },

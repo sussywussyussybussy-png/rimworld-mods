@@ -179,4 +179,23 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 371: the SulphurPool's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurPoolLit</defName>
+    <label>sulphur pool, burning blue</label>
+    <description>A pool of molten sulphur at night, burning: the sulphur catches where it wells up hottest, and low blue flames stand over the black of the pool, ghostly, hardly giving any heat you can feel from a step away, and showing the yellow crust round it gone blue in their light. The fumes are worse at night. Taken apart: lumps of the yellow crust, which burn with a blue flame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurPoolLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,140,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

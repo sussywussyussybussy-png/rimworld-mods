@@ -186,4 +186,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 371: the RainRings's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainRingsLit</defName>
+    <label>rain rings, glowing</label>
+    <description>Rain on the far side of the surface at night: every drop that strikes it sets the sea-light going, and the rings come spreading across the floor glowing blue-white, crossing and fading and striking again, so the whole squall shows as a drift of cold light going over. The divers turn their lamps off to watch it. Taken apart: the drops still caught in the middle, which are fresh and not salt, and now and then one that struck harder than rain, a bead of glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainRingsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,225,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
