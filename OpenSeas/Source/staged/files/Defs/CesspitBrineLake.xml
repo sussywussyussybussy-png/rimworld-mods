@@ -72,4 +72,16 @@
     <passability>PassThroughOnly</passability>
     <pathCost>25</pathCost>
   </ThingDef>
+  <!-- Round 229: tufa towers in groves on the shore, three ways (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TufaTower</defName>
+    <label>tufa tower</label>
+    <description>A tower of grey stone taller than a man, knobbled and pocked all over with holes, standing up out of the shore where a spring of fresh water once came up through the brine and the brine turned it to stone round itself, grain by grain. The lake was higher then. Now they stand in groves along the old tide-lines, some leaning, some split into two heads, a rime of salt round their feet. Taken apart: the tufa, a soft grey stone full of holes, in blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TufaTower</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
 </Defs>

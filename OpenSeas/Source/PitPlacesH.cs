@@ -219,6 +219,31 @@ namespace OpenSeas
                     Put(p, mussels, m.x, m.z); clumps--;
                 }
             }
+            // (round 229) tufa towers in groves along the old tide-lines and back up the shore from them, where fresh springs
+            // came up through the brine when the lake was higher; off the jetty's line, clear of the seeps
+            ThingDef tufa = F("TufaTower");
+            var groves = new List<Vector3>();
+            int wantGroves = Mathf.RoundToInt(p.Reach * 0.06f);
+            for (int t = 0; t < 300 && tufa != null && groves.Count < wantGroves; t++)
+            {
+                Vector3 g = lake + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (R + Rand.Range(14f, 40f));
+                IntVec3 gc = g.ToIntVec3();
+                if (!p.In(gc) || gc.DistanceToEdge(p.map) < 10 || gc.InHorDistOf(p.mid, p.keep + 16f)) continue;
+                Vector3 off = g - p.MidV;
+                if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 10f) continue;
+                bool near = false;
+                foreach (Vector3 o in groves) if ((o - g).magnitude < 24f) near = true;
+                foreach (IntVec3 o in seeps) if (o.InHorDistOf(gc, 10f)) near = true;
+                if (near) continue;
+                groves.Add(g);
+                int towers = Rand.RangeInclusive(3, 6);
+                for (int u = 0; u < 30 && towers > 0; u++)
+                {
+                    IntVec3 c = (g + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 5f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) == brine || !G_Room(p, tufa, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, tufa, c.x, c.z); towers--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
