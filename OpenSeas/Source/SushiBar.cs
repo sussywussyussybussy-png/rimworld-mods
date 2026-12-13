@@ -15257,6 +15257,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
             try { if (!feast) stars = PitLeviathanDishes.Tusks(this, stars, ref why); }      // THE GROTTO BULL'S TUSKS (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
+            try { if (!feast) stars = PitLeviathanDishes.Operculum(this, stars, ref why); }      // THE IRONFOOT'S OPERCULUM (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's operculum by the counter: " + e, 81241087); }
             try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a wish chalked at the pit bar: " + e, 81241062); }
             try { if (!feast && !rival) stars = Rival.OldStyle(def, stars, ref why); }       // THE RIVAL CHANGES ITS MENU (BarProgress.cs)
@@ -16184,6 +16186,8 @@ namespace OpenSeas
             if (BarProgress.OldIronNear(this) != null) sb.AppendLine("An old iron hangs in sight of the bar: the whale's flesh is half a star better here, and the first diner of the day is told its story" + (ironDay == GenDate.DaysPassed ? " (told today)." : "."));
             if (LeviathanSea.WatchedToday(Map)) sb.AppendLine("The Devil Whale went by today and people came out to watch: seats fill half as fast again.");
             try { if (InReach(PitLeviathanDishes.TusksDef) != null) sb.AppendLine(PitLeviathanDishes.Winter(Map) ? "The Grotto Bull's tusks are over the counter, and it is winter: every diner hears the story (+" + PitLeviathanDishes.TuskWinter.ToString("0.0#") + " stars)." : "The Grotto Bull's tusks are over the counter: every diner looks (+" + PitLeviathanDishes.TuskStars.ToString("0.0#") + " stars; more in winter)."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.OperculumDef) != null) sb.AppendLine(Ironfoot.OnItsDay ? "The Ironfoot's door stands by the counter, and today is the day of its round: every diner hears the story (+" + PitLeviathanDishes.OperculumRound.ToString("0.0#") + " stars)." : "The Ironfoot's door stands by the counter: every diner looks (+" + PitLeviathanDishes.OperculumStars.ToString("0.0#") + " stars; more on the day of its round)."); }
             catch (Exception) { }
             try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
             catch (Exception) { }

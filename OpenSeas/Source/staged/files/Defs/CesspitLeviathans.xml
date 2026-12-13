@@ -495,4 +495,145 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- the Ironfoot's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Ironfoot</defName>
+    <label>ironfoot escargot</label>
+    <description>Rounds cut across the Ironfoot's foot, each one baked in its own hollow of an iron dish under garlic butter until the butter bubbles green round it. The meat is pale and firm as a scallop's, and there is iron in it from everything the Ironfoot grazed off the vents: it tastes faintly of blood and of the sea's floor. It is said to put back what a wound took out, and it does.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureIronfoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_VentSmokedFoot</defName>
+    <label>vent-smoked foot</label>
+    <description>A block of the Ironfoot's foot hung for a day and a night in the smoke of a fire banked with old ship's timber, until the outside is dark amber and shines and the inside is still pale and sweet. It is served cut, on a black slate, with a pinch of red salt and two of the foot's own iron scales beside it to show what it was. Whoever eats it has something of the Ironfoot's hide for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureVentSmokedFoot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>360</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitIronBlood</defName>
+    <label>iron in the blood</label>
+    <description>A dish of ironfoot escargot, and the iron the Ironfoot grazed off the vents is in the blood: for a day, what blood is lost comes back fast.</description>
+    <hediffClass>OpenSeas.Hediff_PitIronBlood</hediffClass>
+    <defaultLabelColor>(0.8, 0.45, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitIronfootFirm</defName>
+    <label>the Ironfoot's hide</label>
+    <description>A plate of the Ironfoot's smoked foot, and for a day something of its hide is in the eater: blows land a little softer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.9</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Ironfoot</defName>
+    <label>make ironfoot escargot</label>
+    <description>Cut the Ironfoot's foot into rounds and bake each one in an iron dish under garlic butter until it bubbles green. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making ironfoot escargot.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><categories><li>PlantFoodRaw</li></categories></filter>
+        <count>0.25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs>
+      <categories><li>PlantFoodRaw</li></categories>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Ironfoot>1</OS_Dish_Signature_Ironfoot>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_VentSmokedFoot</defName>
+    <label>make vent-smoked foot</label>
+    <description>Hang a block of the Ironfoot's foot in the smoke of a banked fire until it is dark amber outside and still pale within. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Smoking the Ironfoot's foot.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs></filter>
+        <count>0.6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Ironfoot</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_VentSmokedFoot>1</OS_Dish_Signature_VentSmokedFoot>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

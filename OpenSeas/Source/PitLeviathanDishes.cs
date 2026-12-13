@@ -18,7 +18,15 @@
 //  - ITS TUSKS AT A BAR (Tusks, in the review chain): the Grotto Bull's tusks (OS_PitGrottoTusks) in a bar's reach are
 //    looked at by every diner: TuskStars better, TuskWinter in winter, when the story is told with the snow outside,
 //    and the review says so.
-// ErrorOnce 81241068-70, 81241077-78. Not tested in game. C# 5.
+//  - THE IRONFOOT: ironfoot escargot (OS_Dish_Signature_Ironfoot, cooked, also on a stove: rounds of the foot in garlic
+//    butter in an iron dish) and vent-smoked foot (OS_Dish_Signature_VentSmokedFoot, cooked, also on a stove). The
+//    escargot is full of the iron the Ironfoot grazed off the vents: blood loss eases at once by EscargotBlood, and for a
+//    day (OS_PitIronBlood, Hediff_PitIronBlood) the blood comes back IronMend faster every 250 ticks. Whoever eats the
+//    smoked foot has the Ironfoot's hide for a day (OS_PitIronfootFirm: it takes a little less damage).
+//  - ITS OPERCULUM AT A BAR (Operculum, in the review chain): the door of its shell (OS_PitIronfootOperculum) in a
+//    bar's reach: OperculumStars better, OperculumRound on the day of the Ironfoot's round, when the scraping can
+//    almost be heard through the floor, and the review says so.
+// ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs). Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -33,12 +41,16 @@ namespace OpenSeas
         public const string ThiefsEyesDef = "OS_PitThiefsEyes", BrothDef = "OS_Dish_Signature_LanternBroth", LureDef = "OS_PitLanternLure";
         public const string StewDef = "OS_Dish_Signature_IceHoleStew", WarmthDef = "OS_PitIceHoleWarmth", TusksDef = "OS_PitGrottoTusks";
         public const float TuskStars = 0.2f, TuskWinter = 0.4f;
+        public const string EscargotDef = "OS_Dish_Signature_Ironfoot", SmokedFootDef = "OS_Dish_Signature_VentSmokedFoot", IronBloodDef = "OS_PitIronBlood", FirmDef = "OS_PitIronfootFirm", OperculumDef = "OS_PitIronfootOperculum";
+        public const float EscargotBlood = 0.25f, IronMend = 0.006f, OperculumStars = 0.2f, OperculumRound = 0.4f;
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
             { "OS_Dish_Signature_LanternBroth", "LanternThief" },
             { "OS_Dish_Signature_GrottoBull", "GrottoBull" },
             { "OS_Dish_Signature_IceHoleStew", "GrottoBull" },
+            { "OS_Dish_Signature_Ironfoot", "Ironfoot" },
+            { "OS_Dish_Signature_VentSmokedFoot", "Ironfoot" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -81,6 +93,7 @@ namespace OpenSeas
         {
             if (p == null || eaten == null || p.health == null) return;
             if (eaten.def.defName == StewDef) { Warmed(p); return; }
+            if (eaten.def.defName == EscargotDef || eaten.def.defName == SmokedFootDef) { IronfootAte(p, eaten.def.defName == EscargotDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -105,6 +118,37 @@ namespace OpenSeas
                 if (p.Spawned) Messages.Message(p.LabelShort + " has eaten ice-hole stew and is warm to the bones: for a day the cold will not get into them" + (cold != null ? ", and the chill they had is gone." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ice-hole stew warming: " + e, 81241077); }
+        }
+
+        // the Ironfoot's dishes: the escargot's iron for the blood, the smoked foot's firmness
+        static void IronfootAte(Pawn p, bool escargot)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(escargot ? IronBloodDef : FirmDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!escargot)
+                {
+                    if (p.Spawned) Messages.Message(p.LabelShort + " has eaten the Ironfoot's smoked foot, and for a day something of its hide is in them: blows land a little softer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                Hediff lost = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+                if (lost != null) lost.Severity = Mathf.Max(0f, lost.Severity - EscargotBlood);
+                if (p.Spawned) Messages.Message(p.LabelShort + " has eaten ironfoot escargot, and the iron the Ironfoot grazed off the vents is in their blood: for a day what blood they lose comes back fast" + (lost != null ? ", and they are less pale already." : "."), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Ironfoot's dishes: " + e, 81241086); }
+        }
+
+        // the Ironfoot's operculum by the counter: every diner looks, and on the day of its round the story is better
+        public static float Operculum(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(OperculumDef) == null) return stars;
+            bool round = Ironfoot.OnItsDay;
+            why += round ? ", and the Ironfoot's door by the counter, on the very day of its round, with the story told" : ", and the Ironfoot's door by the counter";
+            return stars + (round ? OperculumRound : OperculumStars);
         }
 
         // the Grotto Bull's tusks over the counter: every diner looks, and in winter the story is better
@@ -137,6 +181,18 @@ namespace OpenSeas
             int h = GenLocalDate.HourOfDay(bar.Map);
             if (h >= 6 && h < 18) return 1f;
             return bar.InReach(LureDef) != null ? LureDraw : 1f;
+        }
+    }
+
+    // IRON IN THE BLOOD (ironfoot escargot): for a day, blood loss eases IronMend faster every 250 ticks.
+    public class Hediff_PitIronBlood : HediffWithComps
+    {
+        public override void Tick()
+        {
+            base.Tick();
+            if (pawn == null || pawn.health == null || !pawn.IsHashIntervalTick(250)) return;
+            Hediff lost = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+            if (lost != null) lost.Severity = Mathf.Max(0f, lost.Severity - PitLeviathanDishes.IronMend);
         }
     }
 }
