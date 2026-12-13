@@ -471,6 +471,10 @@ namespace OpenSeas
             { "Fish_Pit_CellarOlm", Shy },                   // back into the dark between two casks
             { "Fish_Pit_CourtingSeahorse", Shy },            // the pair grip a chair leg with their tails and go brown
             { "Fish_Pit_NeonGoby", Shy | Alarm },            // into the drum of a machine, blue stripe and all
+            { "Fish_Pit_CanalCrayfish", Shy },               // the stratum's new life, VIII: backwards into its chink, claws up
+            { "Fish_Pit_Milkfish", Shy | Alarm },            // a flash of silver and the whole dairy knows
+            { "Fish_Pit_OperatorOctopus", Shy | Ink },       // a puff of ink over the board and it is under the stool
+            { "Fish_Pit_DivingBeetle", Shy },                // down into the inspection pit on its bubble
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

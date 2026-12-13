@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, VIII (PitStratumLifeVIII.cs, 13 Dec): one creature more for each of four more places of the ninth layer. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CanalCrayfish</defName>
+    <label>canal crayfish</label>
+    <description>A signal crayfish as long as a hand, blue-grey all over except under its claws, which are red, with a white spot at each hinge like a signal lamp. It lives in the chinks between the stones of the lock walls and comes out at night to pick over whatever has fallen in off the boats, which over a hundred years is a good deal. Sometimes it brings something out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CanalCrayfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Milkfish</defName>
+    <label>milkfish</label>
+    <description>A milkfish: long and silver as a big herring, with a small soft mouth and a tail forked deep as a swallow's, a pale yellow sheen on its fins. It goes along the dairy's slate shelves past the milk pans one after another and knows, somehow, which are soured and which are still sweet, and has a little of the cream off the sweet ones.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Milkfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OperatorOctopus</defName>
+    <label>operator octopus</label>
+    <description>A small brown octopus that sits on a high stool at one of the exchange's switchboards with a telephone cord in every arm, plugging them in and pulling them out, the little lamps going on and off under it all night long, connecting nobody to nobody. It seems to know what it is doing. Sit by it a while and you start to as well.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OperatorOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DivingBeetle</defName>
+    <label>diving beetle</label>
+    <description>A great diving beetle, as big as a fist, oval and glossy black-green with a yellow rim round its wing-cases and its back legs flattened into hairy oars. It carries its own air in a silver bubble under the tip of its wing-cases and noses about the bottom of the garage's inspection pit, turning things over. It has found most of what was ever dropped down there.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DivingBeetle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
