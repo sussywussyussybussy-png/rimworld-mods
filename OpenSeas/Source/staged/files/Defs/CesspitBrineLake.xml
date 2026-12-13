@@ -330,4 +330,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 415: the ShrimpBloom's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShrimpBloomLit</defName>
+    <label>brine shrimp bloom, sparkling</label>
+    <description>A brine shrimp bloom at night: wherever they row, the brine sparkles blue-white in their wake, so the whole swirl of them is drawn out in little lights, turning slowly, with the shrimp dark pink in the middle of it. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShrimpBloomLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.8,2.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

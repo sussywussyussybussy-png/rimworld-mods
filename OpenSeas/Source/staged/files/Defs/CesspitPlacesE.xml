@@ -423,4 +423,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 415: the AirSeep's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AirSeepLit</defName>
+    <label>air seep, sparkling</label>
+    <description>An air seep at night: each bubble that comes up out of the hole carries a little green sparkle with it, stirred out of the silt where something small and lit lives, so the string of them wobbling up and away is a string of green lights. Put an ear near it and it still tick-tick-ticks. Taken apart: nothing. It is a hole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AirSeepLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,255,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

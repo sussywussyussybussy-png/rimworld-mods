@@ -98,4 +98,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 415: the Capillaries's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CapillariesLit</defName>
+    <label>capillaries, glowing</label>
+    <description>The eye's capillaries at night: the vessels in the white are lit red from within, like a lamp held behind a hand, every branch of them down to the finest, and the white round them dim. Something behind the eye is awake. Taken apart: nothing. It is the eye.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CapillariesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,90,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
