@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events IV (PitSpeciesEventsIV.cs, 13 Dec): what divers remember of them. -->
+<Defs>
+
+  <!-- a diver saw an oarfish rise (PitSpeciesEventsIV.King) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_SawOarfish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the king of herrings</label>
+        <description>An oarfish rose up out of the dark over the pearl beds, longer than a street, silver, with a red mane, and just hung there upright. The old sailors called them sea serpents, and I see why. I saw one.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a diver saw a goblin shark's jaws shoot out (PitSpeciesEventsIV.Jaws) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_GoblinJaws</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the goblin shark's jaws</label>
+        <description>A pink shark went by me in the brine and its whole jaw came out of its face, on hinges, and took something and went back in. I keep seeing it. I keep thinking about my hands.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a diver saw a pair of wolf eels at their den (PitSpeciesEventsIV.Pair) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_WolfEelPair</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the old wolf eels</label>
+        <description>Two wolf eels at the mouth of their den under the kelp, twined together, with the same grumpy old faces. They pair for life, wolf eels. These two have been at it longer than I've been alive.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- a diver was shown a flamboyant cuttlefish's colours (PitSpeciesEventsIV.Show) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_FlamboyantShow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the cuttlefish's colours</label>
+        <description>A little cuttlefish walked up to me on its arms and went purple and yellow and white, in waves, rippling over it. It was telling me it's poison. It was also, I'm fairly sure, showing off.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
