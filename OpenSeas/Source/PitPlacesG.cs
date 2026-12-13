@@ -309,6 +309,31 @@ namespace OpenSeas
                 bushesR.Add(p.V(c));
             }
             G_End(p, 4f);
+            // (round 386) the lagoon's wide pink sand between the towers was bare: garden eels, a colony of them standing up
+            // out of their burrows like a field of grass and all leaning one way into the current; only on open sand (most
+            // of the cells round about the lagoon's sand, nothing standing in them), never on the crest nor past it, and
+            // never where a coral head is still to come. Laid after the rim and the tidying: a colony laid before them in a
+            // cell the rim then shut off kept that pocket from being filled (G_Tidy leaves a pocket with a piece in it)
+            ThingDef eels = F("GardenEels");
+            for (int z = 8; eels != null && z < p.H - 8; z += 7)
+                for (int x = 8; x < p.W - 8; x += 7)
+                {
+                    if (!Chance(0.45f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main) continue;
+                    if (G_Dot(p.V(c) - p.MidV, outward) > crest - 8f) continue;
+                    bool ok = !p.slots.Contains(c);
+                    int sand = 0;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) { ok = false; continue; }
+                            if (q.GetTerrain(p.map) == p.main) sand++;
+                        }
+                    if (!ok || sand < 18 || !G_Room(p, eels, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, eels, c.x, c.z);
+                }
         }
 
         // room for d at c (as PutBig places it) and m cells of open floor all round it, off the middle

@@ -58,4 +58,18 @@
     <passability>PassThroughOnly</passability>
     <pathCost>25</pathCost>
   </ThingDef>
+  <!-- Round 386: garden eels on the lagoon's open sand (PitPlacesG.cs, ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GardenEels</defName>
+    <label>garden eels</label>
+    <description>A colony of garden eels on the lagoon's open sand: a few dozen thin spotted eels, each standing straight up out of its own burrow like a stalk of grass, all bent the same way into the current and snapping at the specks it brings them. Walk towards them and the nearest sink back into the sand tail first, one after another, until there is nothing but a field of little holes; stand still long enough and they come up again. A moray lies up among them by day, hunting them. Taken apart: the moray.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GardenEels</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
