@@ -6434,6 +6434,16 @@ set rises a quality (not past legendary), one jar is used, a message. A glazed s
 osGlazedSets, by thing id), and each ceremony in it after says the green came from the pit's lava field.
 PitAshGlaze.cs. ErrorOnce 81241226. Not tested in the game.
 
+### Cloud bar round (13 Dec), mended with gold
+
+Backlog 303. A chipped cup in the jade set is remembered with the quality the set fell from (chipSetIds, chipSetWas,
+saved, by thing id; the best of it if chipped twice). At the next ceremony in that set, before the pour, a host of
+Artistic 8 or more with 5 gold in the bar's reach mends it with lacquer and gold: the gold is used, the set has its
+quality back (and a legendary set its name, which is always the same for the set), a message, a little Artistic. A
+mended set (mendedSets, saved) says so at every ceremony after, and a legendary one mended is worth half a star more,
+the gold seam in the review. Done at the bar before the pour, as the ash glaze is, not as a crafting job. Inspect
+line. BarGoldMend.cs. ErrorOnce 81241227. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6805,7 +6815,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 300. **The ink fight.** A frenzied or ferocious inky creature hurt in melee squirts ink: everyone next to it is blinded for a few seconds (a short hediff that cuts sight).
 301. **The finale.** Two crates of fireworks in stock on a festival night of four and a half stars make a finale: twenty bursts in place of ten, the last all at once, and the bar's name rises by six in place of four.
 302. **A crate gone up.** A crate of fireworks caught by fire goes off where it lies: bursts and a scare for anyone within three cells, and the bar's next festival is talked of as "the one where the crate went up".
-303. **Mended with gold.** A chipped jade set can be mended at the crafting spot with a little gold (a short job, Artistic 8): it gets its quality back, and a legendary set mended so is worth half a star more at the ceremony than before, the gold seam in the review.
+303. ~~**Mended with gold.**~~ Done 13 Dec (cloud).
 304. ~~**The steady hand.**~~ Done 13 Dec (cloud).
 305. **The cup on its hook.** The honoured regulars' own cups hang on a little rack drawn beside the jade set, one hook each; a regular who lapses has their cup turned down on its hook until they come back.
 306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.

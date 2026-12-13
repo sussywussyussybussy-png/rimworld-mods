@@ -6337,6 +6337,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref firstAlone, "osFirstAlone", LookMode.Value);
             ExposeFinCups();                                                       // THE FIN'S OWN CUP (backlog 335)
             ExposeAshGlaze();                                                      // THE ASH GLAZE (backlog 336)
+            ExposeGoldMend();                                                      // MENDED WITH GOLD (backlog 303)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (shownIds == null || shownBy == null || shownIds.Count != shownBy.Count) { shownIds = new List<int>(); shownBy = new List<string>(); }
@@ -11574,6 +11575,7 @@ namespace OpenSeas
             string title = was >= QualityCategory.Legendary ? SetTitle(set) : null;
             cq.SetQuality(was - 1, ArtGenerationContext.Colony);
             cupsChipped++;
+            RememberChip(set, was);                                                       // MENDED WITH GOLD (BarGoldMend.cs)
             string how = foul ? "in a temper" : "with a hand not yet steady enough for it";
             if (title != null)
             {
@@ -14910,6 +14912,8 @@ namespace OpenSeas
                 stars += (jadeSet ? 1.5f : 1f) + (whisked ? 0.5f : 0f);
                 why += ", after " + (host != null ? host.LabelShort : "the host") + (whisked ? " had whisked matcha for them" : " had made tea for them") + (setTitle != null ? " in " + setTitle : jadeSet ? (setQuality >= (int)QualityCategory.Excellent ? " in a jade set of rare workmanship" : " in the jade set") : "");
                 if (jadeSet && host != null && host.skills != null) host.skills.Learn(SkillDefOf.Artistic, 300f);
+                try { if (jadeSet) stars += BarGoldMend.Ceremony(this, host, ref why); }      // MENDED WITH GOLD (BarGoldMend.cs, backlog 303): before the pour
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] mended with gold: " + e, 81241227); }
                 try { if (jadeSet) ChipCup(); }       // A CHIPPED CUP
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a chipped cup: " + e, 81241114); }
                 try { if (jadeSet) PitAshGlaze.Ceremony(this, host, ref why); }      // THE ASH GLAZE (PitAshGlaze.cs, backlog 336)
@@ -16867,6 +16871,7 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && steadyCook != null && steadyDay == GenDate.DaysPassed && !steadyUsed) sb.AppendLine(steadyCook.LabelShort + " has had tea and is collected: their first dish today cannot come out below good.");
             if (Spawned && keepMatcha && InReach(MatchaName) != null) sb.AppendLine("The matcha is kept for the tea ceremony: raw dishes are not dusted with it.");
             if (Spawned && teaCeremony && InReach(TeaSetName) != null && cupsChipped > 0) sb.AppendLine("Cups chipped in the jade set here: " + cupsChipped + " (a host under Artistic " + ChipArt + ", or in a foul mood, may chip one).");      // A CHIPPED CUP
+            if (Spawned && teaCeremony && InReach(TeaSetName) != null && (setsMended > 0 || (chipSetIds != null && chipSetIds.Count > 0))) sb.AppendLine("Mended with gold here: " + setsMended + (chipSetIds != null && chipSetIds.Count > 0 ? "; a chipped set waits for a host of Artistic " + BarGoldMend.MendArt + " and " + BarGoldMend.MendGold + " gold in reach" : "") + ".");      // MENDED WITH GOLD
             if (Spawned && teaCeremony && steadyHands != null && steadyHands.Count > 0)      // THE STEADY HAND
             {
                 var names = new List<string>();
