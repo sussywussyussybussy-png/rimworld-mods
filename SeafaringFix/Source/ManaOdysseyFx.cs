@@ -650,14 +650,14 @@ namespace SeafaringFix.DeckWeapons
             {
                 bool homeDeck = home != root;
                 Vector3 at = (Vector3)momentPosF.GetValue(moment);
-                if (homeDeck && Floor(at).InBounds(home)) return null;
+                if (homeDeck && DeckCell(home, Floor(at))) return null;
                 Vector3 sea = SeaOf(home, at);
                 List<Map> near = OtherMaps(home, root);
                 for (int i = 0; i < near.Count; i++)
                 {
                     Map d = near[i];
                     if (d == root) continue;
-                    if (Floor(OnMap(sea, d)).InBounds(d)) { land = d; break; }
+                    if (DeckCell(d, Floor(OnMap(sea, d)))) { land = d; break; }
                 }
                 if (land == null && homeDeck) land = root;
             }
@@ -667,12 +667,77 @@ namespace SeafaringFix.DeckWeapons
             return r;
         }
 
+        // A cell that is really part of a ship's deck, not merely inside its map: a deck map is often far bigger than its
+        // ship (As Above, So Below made a raft's 27 x 27 deck 27 x 128), and every spot of the sea over the empty rest of
+        // it was taken for the deck - spells cast near a ship landed in nothing (the user, 12 Dec: gap step "doesnt work at
+        // all and not even in normal circumstance", "many AOE spell dont work"). The deck is where something is built or
+        // lies, or the ground is not the empty ground the rest of the map is laid with.
+        static bool DeckCell(Map d, IntVec3 c)
+        {
+            if (d == null || !c.InBounds(d)) return false;
+            if (!Vmf.IsDeck(d)) return true;
+            List<Thing> l = d.thingGrid.ThingsListAtFast(c);
+            for (int i = 0; i < l.Count; i++)
+            {
+                ThingCategory k = l[i].def.category;
+                if (k != ThingCategory.Pawn && k != ThingCategory.Mote && k != ThingCategory.Filth && k != ThingCategory.Ethereal && k != ThingCategory.Projectile) return true;
+            }
+            TerrainDef empty = d.terrainGrid.TerrainAt(new IntVec3(d.Size.x - 1, 0, d.Size.z - 1));
+            return d.terrainGrid.TerrainAt(c) != empty;
+        }
+
+        // Gap step and the like between a ship and the sea (or another ship): Mana Odyssey's teleport will only move the
+        // caster about the map they are on, so when the spot is on another map the move is made here - the caster taken
+        // up off their map and put down on the other, at the spot aimed at (or the nearest place to stand by it).
+        static bool leapTold;
+        static void Leap(ManaOdyssey.SpellEffect_Teleport tp, Rehome r)
+        {
+            Pawn caster = r.run.caster;
+            if (caster == null || !caster.Spawned || caster.Map != r.home) return;
+            Map land = r.land;
+            Vector3 at = r.moment != null ? (Vector3)momentPosF.GetValue(r.moment) : r.run.target.CenterVector3;
+            IntVec3 dest = Floor(To(at, r));
+            r.run.Later(Mathf.Max(0, Mathf.RoundToInt(tp.delay * 60f)), delegate
+            {
+                try
+                {
+                    if (!caster.Spawned || caster.Dead || caster.Map != r.home || land == null || !Find.Maps.Contains(land)) return;
+                    IntVec3 to = dest;
+                    if (!to.InBounds(land) || !to.Standable(land) || to.Fogged(land))
+                    {
+                        IntVec3 near;
+                        if (!CellFinder.TryFindRandomCellNear(dest, land, 2, delegate(IntVec3 c) { return c.Standable(land) && !c.Fogged(land) && DeckCell(land, c); }, out near)) return;
+                        to = near;
+                    }
+                    bool drafted = caster.Drafted, selected = Find.Selector.IsSelected(caster);
+                    if (caster.pather != null) caster.pather.StopDead();
+                    caster.DeSpawn(DestroyMode.Vanish);
+                    GenSpawn.Spawn(caster, to, land, caster.Rotation);
+                    if (caster.drafter != null && drafted && !caster.Drafted) caster.drafter.Drafted = true;
+                    caster.Notify_Teleported(true, true);
+                    if (selected && Find.CurrentMap == land) Find.Selector.Select(caster, false, false);
+                    if (!leapTold)
+                    {
+                        leapTold = true;
+                        Log.Message("[Seafaring Fix] Mana Odyssey: " + caster.LabelShort + " stepped from " + r.home + " to " + land + " at " + to + " (a teleport between ship and sea).");
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Seafaring Fix] Mana Odyssey teleport between ship and sea: " + e, 0x5EAF6A9); }
+            });
+        }
+
         // Stands in for SpellEffect.Apply wherever Mana Odyssey calls it.
         public static void ApplyAt(ManaOdyssey.SpellEffect e, ManaOdyssey.SpellRun run, ManaOdyssey.SpellMoment moment)
         {
             Rehome r = null;
             try { if (active == null || active.run != run) r = Landing(e, run, moment); } catch { r = null; }
             if (r == null) { e.Apply(run, moment); return; }
+            ManaOdyssey.SpellEffect_Teleport tp = e as ManaOdyssey.SpellEffect_Teleport;
+            if (tp != null && !tp.swap && !tp.toMark && run.caster != null && run.caster.Map == r.home)
+            {
+                try { Leap(tp, r); } catch (Exception ex) { Log.ErrorOnce("[Seafaring Fix] Mana Odyssey teleport between ship and sea: " + ex, 0x5EAF6AA); }
+                return;
+            }
             if (!landedTold)
             {
                 landedTold = true;
