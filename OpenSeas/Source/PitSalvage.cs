@@ -501,6 +501,7 @@ namespace OpenSeas
             { "CastPellet",     new[] { Y("Steel", 2, 5), Y("Leather_Plain", 1, 2), Y("Silver", 0, 6) } },   // round 242: the leviathan's road
             { "Gastroliths",    new[] { Y("BlocksSlate", 2, 4), Y("Silver", 1, 3) } },              // round 301: the leviathan's gizzard stones
             { "OssifrageStone", new[] { Y("BlocksSlate", 3, 5) } },                                // round 320: the bone-breaker's stone
+            { "SeaPigHerd",     new[] { Y("InsectJelly", 1, 2) } },                              // round 362: the abyss's sea pigs
             { "Silverweed",     new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },             // round 321: the mirror floor's silverweed
             { "SilverweedLit", new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },               // round 323: its night twin
             { "Cottongrass",    new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                    // round 322: the aurora shelf's cottongrass

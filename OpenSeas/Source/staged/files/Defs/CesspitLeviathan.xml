@@ -99,4 +99,17 @@
     <passability>Standable</passability>
     <pathCost>20</pathCost>
   </ThingDef>
+  <!-- Round 362: sea pig herds out on the abyss beside the leviathan's road (PitPlacesH.cs LeviathanLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaPigHerd</defName>
+    <label>sea pig herd</label>
+    <description>A herd of sea pigs out on the abyss: plump pink sea cucumbers the length of a hand, so clear the gut shows through, walking on fat stubby tube legs with two pairs of feelers held up at the front like ears. They all face the same way, into the current, so the smell of food comes to them, and graze the ooze the leviathan stirs up as it passes, leaving tracks behind them two by two. When the road shakes they stop, and wait, and walk on. Taken apart: a little of the jelly they are made of, and nothing else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaPigHerd</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

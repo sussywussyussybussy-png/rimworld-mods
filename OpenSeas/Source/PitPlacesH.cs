@@ -1475,6 +1475,31 @@ namespace OpenSeas
                 Put(p, ossi, c.x, c.z);
                 anvils.Add(p.V(c));
             }
+            // (round 362) the abyss either side of the road was bare: herds of sea pigs out on it, grazing the ooze the
+            // leviathan stirs up as it passes, all facing into the current; never in the road or its gullies, clear of the
+            // skeletons' stones and pellets
+            ThingDef pigs = F("SeaPigHerd");
+            for (int z = 10; pigs != null && z < p.H - 10; z += 12)
+                for (int x = 10; x < p.W - 10; x += 12)
+                {
+                    if (!Chance(0.6f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                    Vector3 v = p.V(c) - p.MidV;
+                    float tt = H_Dot(v, dir), off = H_Dot(v, side) - Mathf.Sin(tt * 0.018f + ph) * 16f + Mathf.Sin(ph) * 16f;
+                    if (Mathf.Abs(off) < 18f) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in anvils) if ((o - p.V(c)).magnitude < 4f) { ok = false; break; }
+                    foreach (Vector3 o in pellets) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, pigs, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, pigs, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the hollow moon
