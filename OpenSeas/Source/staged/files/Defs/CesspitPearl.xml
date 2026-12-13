@@ -140,4 +140,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 381: moon snails' sand collars on the open sand (PitPlacesH.cs PearlLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SandCollars</defName>
+    <label>sand collars</label>
+    <description>A moon snail lays its eggs in a collar of sand glued with its own jelly: a ribbon of sand curled round into a ring like the collar off a shirt, one end lapped over the other, thin as card and a hand high, and stiff enough to stand on its edge on the open sand between the beds. Held to the light it is full of eggs, in rows. The pearl farmers step round them; the snails eat their clams. Taken apart: the sand, which is mostly crushed shell, packs into a block of something like limestone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SandCollars</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

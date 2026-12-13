@@ -585,6 +585,7 @@ namespace OpenSeas
             { "ShatterConesLit", new[] { Y("BlocksGranite", 0, 1) } },                            // round 379: its night twin
             { "LavaRopes",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 378: the lava gardens' ropy skin
             { "SulphurDruses",  new[] { Y("Chemfuel", 0, 1) } },                                 // round 380: the sulphur flats' crystals
+            { "SandCollars",    new[] { Y("BlocksLimestone", 0, 1) } },                          // round 381: the moon snails' sand collars
             { "LavaRopesLit", new[] { Y("OS_PitGlass", 0, 1) } },                                 // round 379: its night twin
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon

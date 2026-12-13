@@ -667,6 +667,31 @@ namespace OpenSeas
                 }
                 if (gotP > 0) stands.Add(g);
             }
+            // (round 381) out on the open sand between the beds: the moon snails' sand collars, rings of sand glued with jelly
+            // and full of eggs, standing on their edges; clear of the beds and their lanes, the sand dollars, the divers'
+            // stones and the pen shells
+            ThingDef collars = F("SandCollars");
+            for (int z = 8; collars != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == p.lo || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 16f || !Chance(0.55f)) continue;
+                    bool ok = true;
+                    foreach (CellRect r in beds) if (r.ExpandedBy(4).Contains(c)) ok = false;
+                    foreach (Vector3 q in drifts) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in dives) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in stands) if ((q - v).magnitude < 6f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, collars, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, collars, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the mirror floor
