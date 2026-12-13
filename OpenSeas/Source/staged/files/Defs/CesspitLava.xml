@@ -162,4 +162,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 379: the LavaRopes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LavaRopesLit</defName>
+    <label>lava ropes, red-hot underneath</label>
+    <description>Lava ropes at night: in the dark it shows that the black skin is only a crust, and every fold of the ropes is still glowing orange underneath, so a lobe of them lies on the glass like a coil of hot wire. Do not step on one barefoot. Taken apart: a shard of the black glass skin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LavaRopesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,130,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

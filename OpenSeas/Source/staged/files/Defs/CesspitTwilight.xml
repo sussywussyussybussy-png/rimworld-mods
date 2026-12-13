@@ -120,4 +120,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 379: the SpiralTrails's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiralTrailsLit</defName>
+    <label>spiral trails, glowing</label>
+    <description>Spiral trails at night, glowing: acorn worms make light, and the slime they leave in their coils holds it a while after the worm has gone, so the floor of the twilight is written over with pale green spirals that fade from the far end, and where the worm still is the line ends in a bright green bead. Taken apart: a pinch of the salt crusted along the trail.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiralTrailsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

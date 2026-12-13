@@ -153,4 +153,24 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 379: the ShatterCones's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShatterConesLit</defName>
+    <label>shatter cones, star-dusted</label>
+    <description>Shatter cones at night, full of star-dust: the fine dust of the fallen stars settles into the grooves the impact cut, and in the dark it gives back what light there is, pale violet, so each cone shows up as a sheaf of lit lines and the specks in the slab twinkle. Taken apart: a block of the shocked stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShatterConesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

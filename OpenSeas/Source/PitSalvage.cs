@@ -578,8 +578,11 @@ namespace OpenSeas
             { "WatchersChart",  new[] { Y("BlocksSlate", 0, 1) } },                              // round 373: the watchers' charts in the silt
             { "WatchersChartLit", new[] { Y("BlocksSlate", 0, 1) } },                             // round 375: its night twin
             { "SpiralTrails",   new[] { Y("OS_SeaSalt", 0, 1) } },                               // round 376: the acorn worms' trails
+            { "SpiralTrailsLit", new[] { Y("OS_SeaSalt", 0, 1) } },                               // round 379: its night twin
             { "ShatterCones",   new[] { Y("BlocksGranite", 0, 1) } },                            // round 377: the fallen stars' shatter cones
+            { "ShatterConesLit", new[] { Y("BlocksGranite", 0, 1) } },                            // round 379: its night twin
             { "LavaRopes",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 378: the lava gardens' ropy skin
+            { "LavaRopesLit", new[] { Y("OS_PitGlass", 0, 1) } },                                 // round 379: its night twin
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin
