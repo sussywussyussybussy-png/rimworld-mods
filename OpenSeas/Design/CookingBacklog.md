@@ -6491,6 +6491,10 @@ in the game.
 
 Backlog 346. The first time each cesspit leviathan is slain, one of its eyes is put up in a jar of brine where it fell (OS_PitLeviathanEyeJar, a PitEyeJar that keeps the leviathan's name, so it reads "eye of the Lantern Thief in brine"), with a message to keep it by the pit bar. At the pit bar between 20h and 5h, with the jar in the bar's reach, a diner notices it turn to follow the host (0.3): diners of a hard nature (psychopath, bloodlust, steadfast or iron-willed) are thrilled, +0.2 stars and OS_Bar_EyeThrilled (+3); soft ones (nervous, volatile, kind, wimp) are unsettled, -0.1 and OS_Bar_EyeUnsettled (-3); anyone else goes by their id, so a diner always takes it the same way. PitEyeInBrine.cs; art_eyejar.py; ErrorOnce 81241247 (PitLeviathans.cs), 81241248 (SushiBar.cs). Not tested in game.
 
+### Cloud bar round (13 Dec), the bowl of the deep
+
+Backlog 348. OS_PitMake_DeepBowl at the pit counter: three helpings of leviathan (0.1 each, any of the nine), work 6000, Cooking 10, make six OS_PitDeepBowl (with CompIngredients). At the pit bar only, not at a feast, with a bowl in reach a diner is brought one (0.4) and it is used up. If three or more different leviathans went in, it is the bowl of the deep: +0.6 stars, and OS_PitDeepBowlWarmth for a day (pain x0.7, ComfyTemperatureMin -10, MentalBreakThreshold -0.04), with a message the first time. With fewer it is only a good stock: +0.15, and the review says it wants three. The review names the leviathans in the order they fell. PitDeepBowl.cs; art_deepbowl.py; ErrorOnce 81241253 (SushiBar.cs). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6907,7 +6911,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 345. ~~**The story bought.**~~ Done 13 Dec (cloud).
 346. ~~**The eye in brine.**~~ Done 13 Dec (cloud).
 347. **The night of the deep.** On the night a leviathan is slain the pit bar opens late for the divers who were there: each is seated free and served the best in reach, and the bar's name rises a little for every one of them.
-348. **The bowl of the deep.** A stock from the bones of three different leviathans, simmered a day at the pit counter: one bowl warms, numbs and steadies all at once, and is served at the pit bar only.
+348. ~~**The bowl of the deep.**~~ Done 13 Dec (cloud).
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
