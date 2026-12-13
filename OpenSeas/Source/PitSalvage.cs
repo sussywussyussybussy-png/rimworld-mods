@@ -768,6 +768,7 @@ namespace OpenSeas
             { "PumiceRaft",     new[] { Y("Silver", 1, 2) } },                                     // round 316: stone froth from a far eruption
             { "PumiceRaftLit", new[] { Y("Silver", 1, 2) } },                                       // round 319: its night twin
             { "RainRings",      new[] { Y("OS_PitGlass", 0, 1) } },                              // round 370: rain on the far side of the surface
+            { "BilgeSlick",     new[] { Y("Chemfuel", 0, 1) } },                                 // round 405: the calm beside the ships
             { "RainRingsLit", new[] { Y("OS_PitGlass", 0, 1) } },                                 // round 371: its night twin
             { "RaceBasket",    new[] { Y("WoodLog", 1, 3) } },
             { "GreatEgg",      new[] { Y("OS_PitEggs", 2, 5) } },

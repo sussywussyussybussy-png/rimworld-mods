@@ -206,4 +206,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 405: the calm beside the ships, and the open surface -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BilgeSlick</defName>
+    <label>bilge slick</label>
+    <description>What the ships' pumps put over the side, spread out thin on the calm beside them and seen from underneath: a sheen of every colour there is, in bands, violet into green into gold, round a darker brown heart where it lies thickest, and ragged at its edges where the swell has pulled it about. The light coming through it is the colour of a pigeon's neck. Taken apart: a skim of it that will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BilgeSlick</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallingBubbles</defName>
+    <label>falling bubbles</label>
+    <description>In this sea the bubbles fall. They gather on the underside of the surface, clinging, the big ones first, and then come loose one after another and go away from the bright floor into the dark, smaller and smaller, each with a little crescent of light on it, until they are gone. Where they go nobody has followed far enough to say. Taken apart: nothing. They burst.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallingBubbles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>

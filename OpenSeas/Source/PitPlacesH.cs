@@ -2921,6 +2921,42 @@ namespace OpenSeas
                         Put(p, rain, c.x, c.z);
                     }
             }
+            // (round 405) the calm beside the two ships was bare, and so was much of the open surface between the drift:
+            // the ships' bilges pumped out on the calm round each, a sheen of every colour, never on the hull's own
+            // shadow; and out on the open surface, clear of every hull, bubbles coming loose and falling away into the
+            // dark; laid last, so nothing before them moves
+            ThingDef slick = F("BilgeSlick"), fall = F("FallingBubbles");
+            for (int z = 6; z < p.H - 6; z += 5)
+                for (int x = 6; x < p.W - 6; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 v = p.V(c);
+                    bool byShip = false, onHull = false, nearHull = false;
+                    for (int i = 0; i < shipAt.Count; i++)
+                    {
+                        Vector3 r = v - shipAt[i];
+                        if (r.magnitude > shipLen[i] * 0.5f + 5f) continue;
+                        byShip = true;
+                        Vector3 sd = new Vector3(shipD[i].z, 0f, -shipD[i].x);
+                        float u = H_Dot(r, shipD[i]) / (shipLen[i] * 0.5f), w = H_Dot(r, sd);
+                        if (Mathf.Abs(u) < 1.1f && Mathf.Abs(w) < shipBeam[i] * 0.5f + 2.5f) onHull = true;
+                    }
+                    if (onHull) continue;
+                    if (!byShip) for (int i = 0; i < hullAt.Count; i++) if ((hullAt[i] - v).magnitude < hullR[i] + 2f) nearHull = true;
+                    if (nearHull) continue;
+                    ThingDef what = byShip ? slick : fall;
+                    if (what == null || !Chance(byShip ? 0.6f : 0.3f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
