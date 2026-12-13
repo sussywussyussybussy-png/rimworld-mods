@@ -140,6 +140,30 @@ namespace OpenSeas
             G_Tidy(p, 80);
         }
 
+        // (round 268) would a solid thing at s cut its open neighbours off from each other, looking no further than 5 cells?
+        static bool G_Pinch(PitPlan p, IntVec3 s)
+        {
+            List<IntVec3> open = new List<IntVec3>();
+            for (int i = 0; i < 4; i++) { IntVec3 n = s + GenAdj.CardinalDirections[i]; if (n.InBounds(p.map) && n.Standable(p.map)) open.Add(n); }
+            if (open.Count < 2) return false;
+            HashSet<IntVec3> seen = new HashSet<IntVec3>();
+            Queue<IntVec3> q = new Queue<IntVec3>();
+            seen.Add(open[0]); q.Enqueue(open[0]);
+            while (q.Count > 0)
+            {
+                IntVec3 c = q.Dequeue();
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[i];
+                    if (n == s || seen.Contains(n) || Mathf.Abs(n.x - s.x) > 5 || Mathf.Abs(n.z - s.z) > 5) continue;
+                    if (!n.InBounds(p.map) || !n.Standable(p.map)) continue;
+                    seen.Add(n); q.Enqueue(n);
+                }
+            }
+            foreach (IntVec3 n in open) if (!seen.Contains(n)) return true;
+            return false;
+        }
+
         // ---------------------------------------------------------------- the blazing reef
         // "Coral in every colour there is, heaped into towers and arches over pink sand." A lagoon of pink sand round the
         // hole with coral towers standing in it (heaps of rock, a halo of pale sand, coral heads all round their feet) and
@@ -1390,6 +1414,7 @@ namespace OpenSeas
             }
             // and two or three pots of eggs left boiling on the hot cracks, away from the cone
             int pots = Rand.RangeInclusive(2, 3);
+            List<Vector3> potAt = new List<Vector3>();
             for (int k = 0; k < 40 && pots > 0; k++)
             {
                 IntVec3 c = PlaceSpot(p, 12, 18f).ToIntVec3();
@@ -1399,6 +1424,7 @@ namespace OpenSeas
                     IntVec3 q = c + new IntVec3(Rand.RangeInclusive(-5, 5), 0, Rand.RangeInclusive(-5, 5));
                     if (!q.InBounds(p.map) || q.GetTerrain(p.map) != ember || !G_Room(p, pot, q, 1)) continue;
                     Put(p, pot, q.x, q.z);
+                    potAt.Add(p.V(q));
                     pots--;
                     break;
                 }
@@ -1418,7 +1444,36 @@ namespace OpenSeas
                 Put(p, hornito, c.x, c.z);
                 horns.Add(v);
             }
+            // (round 268) the cooks who boil their eggs on the cracks smoke their fish over them too: a rack or two of
+            // split fish hung over the hot crack by each pot, and more racks out along the cracks on their own, at the
+            // crack's edge where the heat is gentle, never on the cone's flows near the cone
+            ThingDef rack = F("SmokeRack");
+            List<Vector3> racks = new List<Vector3>();
+            int nrack = Mathf.RoundToInt(p.Reach * 0.16f) + potAt.Count * 2;
+            for (int t = 0; t < nrack * 30 && rack != null && racks.Count < nrack; t++)
+            {
+                bool byPot = racks.Count < potAt.Count * 2 && t < potAt.Count * 60;
+                IntVec3 c = byPot
+                    ? (potAt[racks.Count % potAt.Count] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2.5f, 6f)).ToIntVec3()
+                    : PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != ember || p.Solid(c)) continue;
+                Vector3 v = p.V(c);
+                if ((v - cone).magnitude < 22f) continue;
+                bool edge = false;
+                for (int dx = -2; dx <= 2 && !edge; dx++)
+                    for (int dz = -2; dz <= 2 && !edge; dz++) { IntVec3 q = c + new IntVec3(dx, 0, dz); if (q.InBounds(p.map) && q.GetTerrain(p.map) != ember) edge = true; }
+                if (!edge) continue;
+                bool ok = true;
+                foreach (Vector3 o in racks) if ((o - v).magnitude < (byPot ? 2.5f : 10f)) ok = false;
+                foreach (Vector3 o in horns) if ((o - v).magnitude < 4f) ok = false;
+                if (!byPot) foreach (Vector3 o in potAt) if ((o - v).magnitude < 10f) ok = false;
+                if (!ok || !G_Room(p, rack, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, rack, c.x, c.z);
+                racks.Add(v);
+            }
             G_End(p, 4f);
+            // the glass shards go into the slots after all this: give up any slot where a shard would close off the cell beside it
+            for (int i = p.slots.Count - 1; i >= 0; i--) if (G_Pinch(p, p.slots[i])) p.slots.RemoveAt(i);
         }
 
         // ---------------------------------------------------------------- the tar pits
