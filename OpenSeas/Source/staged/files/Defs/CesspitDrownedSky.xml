@@ -67,4 +67,18 @@
     <fillPercent>0.15</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 254: fulgurites where the lightning came down (PitPlacesH.cs, DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Fulgurite</defName>
+    <label>fulgurite</label>
+    <description>Where the lightning out of a drowned thunderhead came down and went into the floor, it melted the floor along its path and left the path standing: a branching tube of fused sand, knobbly and rough outside, lined with green glass within, standing up out of a black scorch with its arms forked the way the bolt forked. Some are still warm. Some still tick. Taken apart: the glass of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Fulgurite</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+  </ThingDef>
 </Defs>

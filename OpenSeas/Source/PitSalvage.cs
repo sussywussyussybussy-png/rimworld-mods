@@ -440,6 +440,7 @@ namespace OpenSeas
             { "BalloonBasketLit", new[] { Y("Cloth", 12, 22), Y("WoodLog", 3, 5), Y("Steel", 1, 2) } },   // round 221: its night twin
             { "CloudNest",      new[] { Y("WoodLog", 2, 4), Y("Silver", 6, 18), Y("Gold", 0, 2) } },  // round 221: the bird's hoard
             { "WindLost",       new[] { Y("Cloth", 1, 3), Y("Steel", 0, 1) } },                  // round 225: what the wind took
+            { "Fulgurite",      new[] { Y("OS_PitGlass", 2, 5), Y("Silver", 0, 2) } },           // round 254: where the lightning struck
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
             { "DoctorsBag",     new[] { Y("MedicineHerbal", 3, 6), Y("MedicineIndustrial", 0, 2), Y("Leather_Plain", 2, 4) } },

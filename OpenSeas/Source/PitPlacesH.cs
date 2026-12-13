@@ -1170,6 +1170,71 @@ namespace OpenSeas
                 Put(p, lost, c.x, c.z);
                 losts.Add(p.V(c));
             }
+            // (round 254) two or three of the banks are thunderheads: forked scorches run out across the floor from under
+            // them where the lightning came down, and where each struck it fused the floor into a branching tube of glass;
+            // older ones stand alone out in the pale blue, their storms long gone
+            ThingDef fulg = F("Fulgurite");
+            List<Vector3> strikes = new List<Vector3>();
+            List<Vector3> heads = new List<Vector3>(clouds);
+            heads.Shuffle();
+            int nheads = p.Reach > 85f ? 3 : 2;
+            for (int hI = 0; hI < heads.Count && hI < nheads && fulg != null; hI++)
+            {
+                Vector3 cl = heads[hI];
+                // the thunderhead itself goes dark inside, keeping a pale rim
+                List<IntVec3> core = new List<IntVec3>();
+                p.Disc(cl, 17f, delegate(IntVec3 cell)
+                {
+                    if (!cell.InBounds(p.map) || cell.GetTerrain(p.map) != p.hi) return;
+                    for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+                    {
+                        IntVec3 nb = new IntVec3(cell.x + dx, 0, cell.z + dz);
+                        if (!nb.InBounds(p.map) || (nb.GetTerrain(p.map) != p.hi && nb.GetTerrain(p.map) != p.lo)) return;
+                    }
+                    core.Add(cell);
+                });
+                foreach (IntVec3 cell in core) H_Floor(p, cell, p.lo);
+                int bolts = Rand.RangeInclusive(2, 4);
+                for (int b = 0; b < bolts; b++)
+                {
+                    Vector3 at = cl + new Vector3(Rand.Range(-6f, 6f), 0f, -3f);
+                    Vector3 dir = Vector3Utility.FromAngleFlat(rainDir.AngleFlat() + Rand.Range(-55f, 55f));
+                    float len = Rand.Range(16f, 26f);
+                    bool fell = true;
+                    for (float u = 0f; u < len; u += 2.5f)
+                    {
+                        Vector3 nxt = at + dir * 2.5f + new Vector3(-dir.z, 0f, dir.x) * Rand.Range(-1.6f, 1.6f);
+                        if (!p.In(nxt.ToIntVec3()) || nxt.ToIntVec3().DistanceToEdge(p.map) < 9) { fell = false; break; }
+                        p.Line(at, nxt, 0.7f, delegate(IntVec3 cell) { if (cell.InBounds(p.map) && cell.GetTerrain(p.map) == p.main) H_Floor(p, cell, p.hi); });
+                        if (u > 4f && Chance(0.3f))
+                        {
+                            Vector3 fork = nxt + Vector3Utility.FromAngleFlat(dir.AngleFlat() + (Chance(0.5f) ? 40f : -40f)) * Rand.Range(2.5f, 4f);
+                            if (fork.ToIntVec3().DistanceToEdge(p.map) > 8) p.Line(nxt, fork, 0.5f, delegate(IntVec3 cell) { if (cell.InBounds(p.map) && cell.GetTerrain(p.map) == p.main) H_Floor(p, cell, p.hi); });
+                        }
+                        at = nxt;
+                    }
+                    if (!fell) continue;
+                    p.Disc(at, 1.6f, delegate(IntVec3 cell) { if (Chance(0.6f)) H_Floor(p, cell, p.lo); });
+                    IntVec3 c = at.ToIntVec3();
+                    bool ok = true;
+                    foreach (Vector3 o in strikes) if ((o - at).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in losts) if ((o - at).magnitude < 4f) ok = false;
+                    if (!ok || !G_Room(p, fulg, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, fulg, c.x, c.z);
+                    strikes.Add(at);
+                }
+            }
+            int nold = Mathf.RoundToInt(p.Reach * 0.12f), old = 0;
+            for (int t = 0; t < nold * 8 && fulg != null && old < nold; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 14f).ToIntVec3();
+                bool ok = c.InBounds(p.map) && c.GetTerrain(p.map) == p.main;
+                foreach (Vector3 o in strikes) if ((o - p.V(c)).magnitude < 10f) ok = false;
+                foreach (Vector3 o in losts) if ((o - p.V(c)).magnitude < 5f) ok = false;
+                if (!ok || !G_Room(p, fulg, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, fulg, c.x, c.z);
+                strikes.Add(p.V(c)); old++;
+            }
         }
 
         // ---------------------------------------------------------------- the beating heart
