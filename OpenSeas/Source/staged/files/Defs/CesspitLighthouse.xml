@@ -86,4 +86,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 345: the keepers' lobster pots off the island (PitPlacesA.cs, LighthouseLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LobsterPots</defName>
+    <label>lobster pots</label>
+    <description>The keepers' lobster pots, set in strings on the sea floor off the island: domed willow creels with a funnel in the top, a stone in each to keep it down, and a rope from one to the next to a cork float painted red and white like the tower. The keepers lifted them every morning after they put out the light, and some of the pots still have something in them, walking round and round inside. Taken apart: the willow and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LobsterPots</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
