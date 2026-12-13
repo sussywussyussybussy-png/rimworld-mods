@@ -583,6 +583,45 @@ namespace OpenSeas
                 }
             }
             G_End(p, 4f);
+
+            // (round 462) the grotto's floor was bare between the pillars. On the salt flats the brinicles laid down, the
+            // web where one touched: a lump of brine-ice with its frozen fingers run out over the floor, and a starfish or
+            // an urchin caught in one; on the shingle, icicles come down off the roof and broken; out on the old blue ice,
+            // a fish frozen in a clear lens of it. Never near the middle or crowding what is up
+            ThingDef webD = F("BrinicleWebs"), fallD = F("FallenIcicles"), fishD = F("FrozenFish");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    string tn = c.GetTerrain(p.map).defName;
+                    ThingDef what = null;
+                    if (tn == "OS_PitSaltFlat") { if (Chance(0.45f)) what = webD; }
+                    else if (tn == "OS_PitShingle") { if (Chance(0.4f)) what = fallD; }
+                    else
+                    {
+                        bool salt = false;                                                     // the web runs off the salt on to the ice
+                        for (int dx = -2; dx <= 2 && !salt; dx++)
+                            for (int dz = -2; dz <= 2 && !salt; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (q.InBounds(p.map) && q.GetTerrain(p.map).defName == "OS_PitSaltFlat") salt = true;
+                            }
+                        if (salt) { if (Chance(0.45f)) what = webD; }
+                        else if (Chance(0.22f)) what = fishD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the glass forest

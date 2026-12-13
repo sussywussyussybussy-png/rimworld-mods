@@ -46,4 +46,43 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 462: the ice grotto's floor (PitPlacesG.cs, the end of IceLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrinicleWebs</defName>
+    <label>brinicle web</label>
+    <description>Where a brinicle touched down: the finger of freezing brine that grows down from the sea ice reached the floor here and spread, and froze everything it ran over. A lump of white brine-ice with its fingers run out across the salt in a web, and caught in one, glazed in, a starfish or an urchin that was too slow. Taken apart: the salt in the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrinicleWebs</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 462: the ice grotto's floor (PitPlacesG.cs, the end of IceLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenIcicles</defName>
+    <label>fallen icicles</label>
+    <description>Icicles come down off the grotto's roof and broken on the shingle, lying every way, blue in the thick of them and ringed where they grew a winter at a time, with the shards and the ice-dust round. More will come down. Taken apart: nothing but cold water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenIcicles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 462: the ice grotto's floor (PitPlacesG.cs, the end of IceLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenFish</defName>
+    <label>fish in the ice</label>
+    <description>A fish frozen in a clear lens of the old blue ice of the grotto's floor, seen through it as through a window: a polar cod, or a red rockfish, or three sprats together, mouth open, eye still bright, caught mid-stroke whenever it was this froze. Cut out of the ice: a polar cod, as fresh as the day it froze.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenFish</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
