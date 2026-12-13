@@ -72,4 +72,24 @@
     <pathCost>10</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 339: the Thunderbolts's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThunderboltsLit</defName>
+    <label>thunderbolts, a collector's lamp on the scree</label>
+    <description>Thunderbolts in the scree at night with a collector's lamp left burning on the stones: the collectors work the fans after dark, when the lamp shows up the amber in a thunderbolt from far off and the plain stone stays dull, and leave the lamp where the picking was good. The scree clinks as something small moves through it. Taken apart: a barrow of the scree, buff sandstone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThunderboltsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

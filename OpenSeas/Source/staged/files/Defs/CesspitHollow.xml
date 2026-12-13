@@ -166,4 +166,24 @@
     <pathCost>4</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 339: the Moonwort's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MoonwortLit</defName>
+    <label>moonwort, its spikes glowing</label>
+    <description>Moonwort on a crater's rim at night, its spore spikes giving back a soft gold light: they drink the light all day, the walkers say, and let it go again after dark, which is why the old herbals say to gather it by moonlight, when it can be found. Each spike stands lit over its frond like a little lamp on a post. Taken apart: the fronds, dried, and the bead spikes, which go out in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MoonwortLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>4</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,230,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -251,4 +251,24 @@
     <pathCost>6</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 339: the HopperSalt's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HopperSaltLit</defName>
+    <label>hopper salt, lamps floated in it</label>
+    <description>Hopper salt on the brine at night, and lamps among it: the picklers' children put a drop of oil and a twist of wick into the hollow of a big crystal, light it and push it off from the shore, and the little square funnels go out over the lake one after another, each with its flame standing up in it, until they grow too heavy and go down. The whole lee shore twinkles. Taken apart: a crock's worth of the finest salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HopperSaltLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
