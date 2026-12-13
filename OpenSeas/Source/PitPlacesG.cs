@@ -2181,6 +2181,31 @@ namespace OpenSeas
                 if (got > 0) { pots.Add(at); groups++; }
             }
             G_End(p, 4f);
+            // (round 308) out on the open yellow, where the ground is warm and a thin steam comes up through it, cushions of
+            // moss three to six together, the only green on the flats; clear of the mud pots, the drying grounds and the caps
+            ThingDef moss = F("SteamMoss");
+            List<Vector3> mats = new List<Vector3>();
+            int nmat = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nmat * 12 && moss != null && mats.Count < nmat; t++)
+            {
+                Vector3 at = PlaceSpot(p, 10, 14f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!p.In(c0) || c0.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                foreach (Vector3 o in mats) if ((o - at).magnitude < 12f) ok = false;
+                foreach (Vector3 o in pots) if ((o - at).magnitude < 7f) ok = false;
+                foreach (Vector3 o in laid) if ((o - at).magnitude < 7f) ok = false;
+                foreach (Vector3 o in capAt) if ((o - at).magnitude < 8f) ok = false;
+                if (!ok) continue;
+                int want = Rand.RangeInclusive(3, 6), got = 0;
+                for (int u = 0; u < 24 && got < want; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3.5f)).ToIntVec3();
+                    if (!p.In(c) || c.GetTerrain(p.map) != p.main || !G_Room(p, moss, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, moss, c.x, c.z); got++;
+                }
+                if (got > 0) mats.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the pressing dark

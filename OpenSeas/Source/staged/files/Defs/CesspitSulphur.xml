@@ -204,4 +204,17 @@
     <passability>Standable</passability>
     <pathCost>40</pathCost>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SteamMoss</defName>
+    <label>steam moss</label>
+    <description>Cushions of moss, a startling green against the yellow, grown up where the ground is warm and a thin steam comes through it day and night. Nothing else will live so near the springs; the moss lives on the damp and the heat and does not mind the smell, and it fruits all year round on little brown stalks because it has never had a winter. Put your hand on it and it is warm as a sleeping animal. Taken apart: a handful of moss fit to pack a wound, and the rest good only for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SteamMoss</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>12</pathCost>
+  </ThingDef>
 </Defs>
