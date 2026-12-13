@@ -93,7 +93,7 @@ namespace OpenSeas
                 A("Fish_Pit_AuroraStar", "Fish_Pit_Beluga", "Fish_Pit_Bowhead", "Fish_Pit_Narwhal"), A("Fish_Pit_AuroraLongneck", "Fish_Pit_AuroraOrca", "Fish_Pit_GlimmerSquid", "Fish_Pit_EiderDuck")),
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
-                A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm", "Fish_Pit_SarcasticFringehead"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab")),
+                A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm", "Fish_Pit_SarcasticFringehead"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab", "Fish_Pit_VentShrimp")),
             // Fish_Pit_CinderCrab is a cinder bombardier beetle and Fish_Pit_MagmaWyrm a magma giant centipede since redesign 54 (9 Dec).
             new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.",
                 A("Fish_Pit_CinderCrab", "Fish_Pit_EmberIsopod", "Fish_Pit_PumiceFish", "Fish_Pit_MarineIguana"), A("Fish_Pit_LavaNewt", "Fish_Pit_MagmaWyrm", "Fish_Pit_ObsidianRay", "Fish_Pit_Hammerhead")),
@@ -104,7 +104,7 @@ namespace OpenSeas
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus", "Fish_Pit_GiantTubeworm"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
-                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish")),
+                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish", "Fish_Pit_BigfinSquid")),
             // Fish_Pit_ChoirSpider is a choir tuatara since redesign 56 (9 Dec): it was a sea spider like the giant sea spider.
             new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm", "Fish_Pit_SandDollar"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera", "Fish_Pit_BlackDrum")),
@@ -113,7 +113,7 @@ namespace OpenSeas
                 A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony")),
             // Fish_Pit_UnbottomWyrm is an unbottom gorgonopsid since redesign 58 (9 Dec): it was a sea serpent like the rime serpent.
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
-                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid")),
+                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod")),
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
@@ -129,7 +129,7 @@ namespace OpenSeas
                 A("Fish_Pit_BarnacleTurtle", "Fish_Pit_GoliathGrouper", "Fish_Pit_Shipworm", "Fish_Pit_Wreckfish"), A("Fish_Pit_WreckConger", "Fish_Pit_WreckWraith", "Fish_Pit_GhostNet", "Fish_Pit_WreckLobster")),
             // the kraken's garden kept all its creatures in the redesign; they got their ways in redesign 63 (9 Dec).
             new PitBiome(6, 2, "Kraken", "the kraken's garden", "Tentacles as thick as trees curl up out of the floor, and none of them seems to belong to anything that can be seen.",
-                A("Fish_Pit_Krakenling", "Fish_Pit_SpermWhale", "Fish_Pit_FlamboyantCuttle", "Fish_Pit_Cockeye"), A("Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_HumboldtSquid")),
+                A("Fish_Pit_Krakenling", "Fish_Pit_SpermWhale", "Fish_Pit_FlamboyantCuttle", "Fish_Pit_Cockeye"), A("Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_HumboldtSquid", "Fish_Pit_SuckerOctopus")),
             // Fish_Pit_PearlStar is a pearl oystercatcher since redesign 64 (9 Dec).
             new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.",
                 A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish", "Fish_Pit_EagleRay"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie", "Fish_Pit_PeaCrab")),

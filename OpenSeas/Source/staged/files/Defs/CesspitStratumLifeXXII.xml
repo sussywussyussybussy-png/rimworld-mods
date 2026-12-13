@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXII (PitStratumLifeXXII.cs, 13 Dec): one creature more by night for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VentShrimp</defName>
+    <label>vent shrimp</label>
+    <description>A vent shrimp of the brine vents: pale pink-white, as long as a finger, packed so thick on the black chimneys that the rock seems to move. It has no eyes on stalks. Instead, across its back, it has a wide pale-orange patch that sees the vents' heat as light, and every patch in the swarm is turned to the vent. They crowd where the mineral is freshest.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VentShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BigfinSquid</defName>
+    <label>bigfin squid</label>
+    <description>A bigfin squid of the pressing dark: a small red mantle with two great round fins at its end like ears, and arms held straight out from it that bend down sharp at the elbow, all together, and go on below in threads further than any lamp reaches, many times its own length. It has been seen a handful of times, ever. It hangs still, and then it is not there.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BigfinSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GiantAmphipod</defName>
+    <label>supergiant amphipod</label>
+    <description>A supergiant amphipod of the unbottom: a sandhopper as long as a forearm, pale and pinkish, curled, all plates and legs, with a dark kidney of an eye. It comes to anything down here that stops moving, and strips it, and the floor where it has been is picked clean.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GiantAmphipod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SuckerOctopus</defName>
+    <label>glowing sucker octopus</label>
+    <description>A glowing sucker octopus of the kraken's garden: a little red-violet octopus soft as jelly, no bigger than a hand, with two fins like ears and a web between its arms. Every sucker on every arm has turned into a blue-green light. It opens its arms like a hand of lights, and closes them, and drifts off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SuckerOctopus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BigfinSquid</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a bigfin squid</label>
+        <description>A squid with fins like ears hung at the edge of my lamp, its arms out straight and bent down at the elbow, trailing on below further than I could see. Hardly anybody has ever seen one. I have.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

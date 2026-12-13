@@ -527,6 +527,10 @@ namespace OpenSeas
             { "Fish_Pit_Cutlassfish", Curious },             // turns its blade of a body to look, head up
             { "Fish_Pit_Bristlemouth", Shy },                // the shoal goes off, all of it
             { "Fish_Pit_FrilledShark", Curious },            // comes slowly round, mouth open
+            { "Fish_Pit_VentShrimp", Shy },                  // the swarm parts round a diver and closes again
+            { "Fish_Pit_BigfinSquid", Shy },                 // it hangs at the edge of the lamp, and is gone
+            { "Fish_Pit_GiantAmphipod", Curious },           // it comes to anything that stops moving
+            { "Fish_Pit_SuckerOctopus", Shy },               // it closes its hand of lights and drifts off
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
