@@ -41,6 +41,8 @@ namespace OpenSeas
                     string n = Name();
                     add = n == null ? "Over the door: nothing yet. It will be named for the deepest the colony has dived." : "Over the door: " + n + ".";
                     float deep = PitBar.DepthFactor(__instance);                // THE PRICE OF THE DEEP
+                    string rec = PitBar.RecordLine();                           // RECORD NIGHT
+                    if (rec != null) add += "\n" + rec;
                     add += deep > 1.001f ? "\nThe price of the deep: plates cost " + UnityEngine.Mathf.RoundToInt((deep - 1f) * 100f) + "% more for how far down the colony has been." : "\nThe price of the deep: dive past the second layer and diners will pay more to eat at the top of the hole.";
                 }
                 else if (!PitBar.Unlocked) add = PitBar.Progress();
@@ -59,7 +61,9 @@ namespace OpenSeas
             {
                 List<Thing> l = maps[i].listerThings.ThingsOfDef(bar);
                 if (l.Count == 0) continue;
-                Messages.Message("The pit sushi bar's sign has been repainted: " + Name() + ".", new LookTargets(l[0]), MessageTypeDefOf.PositiveEvent, false);
+                CesspitDive d = CesspitDive.Get;
+                if (d != null) PitBar.NewRecord(d.deepest, d.deepestBy);                // RECORD NIGHT
+                Messages.Message("The pit sushi bar's sign has been repainted: " + Name() + ". It is a record night at the bar until the end of tomorrow: everyone who eats there will drink to the divers.", new LookTargets(l[0]), MessageTypeDefOf.PositiveEvent, false);
                 return;
             }
         }

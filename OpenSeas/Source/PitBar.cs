@@ -28,6 +28,10 @@ namespace OpenSeas
 
         public bool unlocked;
         public bool firstPlate;          // the pit bar's first plate has been served (round 1222)
+        public int recordDay = -1;       // RECORD NIGHT: the day a new depth record was set (with a pit bar standing)
+        public int recordLayer;          // and the layer
+        public string recordBy;          // and who set it
+        public int recordNights, recordPlates;   // for the inspect pane
         public PitBar(Game g) { }
         public static PitBar Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitBar>(); } }
         public static bool Unlocked { get { PitBar p = Get; return p != null && p.unlocked; } }
@@ -36,6 +40,11 @@ namespace OpenSeas
         {
             Scribe_Values.Look(ref unlocked, "osPitBarUnlocked", false);
             Scribe_Values.Look(ref firstPlate, "osPitBarFirstPlate", false);
+            Scribe_Values.Look(ref recordDay, "osPitBarRecordDay", -1);
+            Scribe_Values.Look(ref recordLayer, "osPitBarRecordLayer", 0);
+            Scribe_Values.Look(ref recordBy, "osPitBarRecordBy");
+            Scribe_Values.Look(ref recordNights, "osPitBarRecordNights", 0);
+            Scribe_Values.Look(ref recordPlates, "osPitBarRecordPlates", 0);
         }
 
         public override void GameComponentTick()
@@ -72,6 +81,39 @@ namespace OpenSeas
             CesspitDive d = CesspitDive.Get;
             int deepest = d == null ? 0 : d.deepest;
             return 1f + Mathf.Clamp(DepthStep * (deepest - 2), 0f, DepthMost);
+        }
+
+        // RECORD NIGHT (cloud bar round, 13 Dec). When the colony sets a new depth record while a pit sushi bar stands
+        // (PitBarSign.Repainted), the bar keeps a record night for the rest of that day and all the next: everyone who
+        // eats there drinks to the divers, and thinks half a star better of the bar ("on the night Okoro reached the
+        // Twilight Shelf"); not at banquets. The inspect pane counts the record nights and the plates served on them.
+        public const float RecordStars = 0.5f;
+        public static bool RecordNightOn
+        {
+            get { PitBar p = Get; return p != null && p.recordDay >= 0 && GenDate.DaysPassed - p.recordDay <= 1; }
+        }
+        public static void NewRecord(int layer, string by)
+        {
+            PitBar p = Get;
+            if (p == null) return;
+            if (!RecordNightOn) p.recordNights++;
+            p.recordDay = GenDate.DaysPassed; p.recordLayer = layer; p.recordBy = by;
+        }
+        public static float RecordNight(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || bar.def.defName != BarDef || !RecordNightOn) return stars;
+            PitBar p = Get;
+            p.recordPlates++;
+            string where = CesspitLayers.BaseName(p.recordLayer);
+            why += ", drinking to " + (p.recordBy.NullOrEmpty() ? "the divers" : p.recordBy) + " on the night they reached " + (where.NullOrEmpty() ? "a new depth" : where);
+            return stars + RecordStars;
+        }
+        public static string RecordLine()
+        {
+            PitBar p = Get;
+            if (p == null || p.recordNights == 0) return null;
+            return RecordNightOn ? "Record night: the bar drinks to " + (p.recordBy.NullOrEmpty() ? "the divers" : p.recordBy) + " until the end of tomorrow (" + p.recordPlates + " plates on record nights so far)."
+                : "Record nights kept: " + p.recordNights + ", " + p.recordPlates + " plates served on them.";
         }
 
         // How far along the ordinary bar is: a line for the catch board or a tooltip.

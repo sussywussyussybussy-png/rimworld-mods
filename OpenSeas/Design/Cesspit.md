@@ -7648,3 +7648,7 @@ Files: Source/PitBar.cs, Source/PitBarSign.cs, Source/SushiBar.cs
 ### Cloud bar round (13 Dec), lanterns on the water
 Once the pit sushi bar has a reputation of 30, its host floats paper lanterns on the crystal water in front of it for the evening trade (19h until 4h, while it is open and in its hours, with crystal water within 9 cells): up to seven little lanterns on wooden floats, bobbing, each with a warm flickering glow (drawn only, nothing spawned). Every diner served there while they float thinks a quarter star better of the bar ("eaten with the lanterns floating on the crystal water"); not at banquets. ErrorOnce 81241003, 81241004.
 Files: Source/PitWaterLanterns.cs (new), Source/SushiBar.cs (Finished), PitArt_SushiBar.py (waterlantern), Textures/OpenSeas/Cesspit/PitWaterLantern.png
+
+### Cloud bar round (13 Dec), record night
+When the colony sets a new depth record while a pit sushi bar stands, the sign is repainted as before, and the message adds that it is a record night at the bar until the end of the next day. Every diner served at the pit bar in that time (not at banquets) drinks to the divers and thinks half a star better of it ("drinking to Okoro on the night they reached the twilight shelf"). The pit bar's inspect pane shows the record night while it lasts, and afterwards counts the record nights kept and the plates served on them. ErrorOnce 81241007.
+Files: Source/PitBar.cs (RecordNight, NewRecord, RecordLine; saved), Source/PitBarSign.cs (Repainted, Inspect_Post), Source/SushiBar.cs (Finished)
