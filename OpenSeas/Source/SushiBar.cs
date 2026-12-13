@@ -3741,6 +3741,10 @@ namespace OpenSeas
         public List<int> dayCookN = new List<int>();           // and the plates of each that were eaten here
         public int dayCooksOf = -1;                 // the day (days passed) those are counted for
         public string topCook;                      // who made most of yesterday's
+        // THE COOK'S CUP (backlog 47): whose cup it is, the run of days they were collected, the last opening looked at
+        public string cookCup, cupStreakName;
+        public int cupStreak, cupStreakDay = -1, cookCupDay = -1;
+        public bool cookCupMissed;
         public int cookTeaDay = -1, steadyDay = -1; // the day the cook was last sent for tea; the day they are collected for
         public Pawn cookTeaPending, steadyCook;     // sent and not yet calm; collected
         public bool steadyUsed;                     // their one sure dish is made
@@ -5902,6 +5906,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref dayCooksOf, "dayCooksOf", -1);
             Scribe_Values.Look(ref topCook, "topCook");
             Scribe_Values.Look(ref cookTeaDay, "cookTeaDay", -1);
+            Scribe_Values.Look(ref cookCup, "osCookCup");
+            Scribe_Values.Look(ref cupStreakName, "osCupStreakName");
+            Scribe_Values.Look(ref cupStreak, "osCupStreak", 0);
+            Scribe_Values.Look(ref cupStreakDay, "osCupStreakDay", -1);
+            Scribe_Values.Look(ref cookCupDay, "osCookCupDay", -1);
+            Scribe_Values.Look(ref cookCupMissed, "osCookCupMissed", false);
             Scribe_Values.Look(ref steadyDay, "steadyDay", -1);
             Scribe_Values.Look(ref steadyUsed, "steadyUsed");
             Scribe_References.Look(ref cookTeaPending, "cookTeaPending");
@@ -9140,10 +9150,45 @@ namespace OpenSeas
             dayCooksOf = today;
         }
 
+        // THE COOK'S CUP (backlog 47, cloud bar round, 13 Dec). A cook who has had their tea before opening five days
+        // running asks for a cup of their own. From then on, at each opening, if there is tea in the ring they are glad of
+        // it (OS_CooksCup, a day); the first opening there is none they mind (OS_CooksCupMissed), once until it is back.
+        // A new cook who makes their own run of five takes the cup over.
+        public const int CupStreakDays = 5;
+        void CupStreak(Pawn c, int today)
+        {
+            if (c == null) return;
+            string n = c.LabelShort;
+            if (cupStreakName == n && cupStreakDay == today) return;
+            cupStreak = cupStreakName == n && cupStreakDay == today - 1 ? cupStreak + 1 : 1;
+            cupStreakName = n; cupStreakDay = today;
+            if (cupStreak < CupStreakDays || cookCup == n) return;
+            cookCup = n; cookCupMissed = false;
+            Messages.Message(n + " has had tea before opening at " + Label + " " + CupStreakDays + " days running and has asked for a cup of their own. They will be glad of it at every opening with tea in the ring, and put out the first day there is none.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+        }
+        void CooksCup(int today)
+        {
+            if (cookCup.NullOrEmpty() || cookCupDay == today || GenLocalDate.HourOfDay(Map) != openHour) return;
+            cookCupDay = today;
+            Pawn c = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p != null && p.LabelShort == cookCup) { c = p; break; }
+            if (c == null || c.needs == null || c.needs.mood == null) return;
+            bool tea = InReachAll("OS_TeaCup").Count > 0;
+            ThoughtDef td = DefDatabase<ThoughtDef>.GetNamedSilentFail(tea ? "OS_CooksCup" : "OS_CooksCupMissed");
+            if (tea) { cookCupMissed = false; if (td != null) c.needs.mood.thoughts.memories.TryGainMemory(td); return; }
+            if (cookCupMissed) return;
+            cookCupMissed = true;
+            if (td != null) c.needs.mood.thoughts.memories.TryGainMemory(td);
+            Messages.Message(c.LabelShort + "'s cup is on its hook at " + Label + " and there is no tea in the ring this opening. They notice.", new LookTargets(c), MessageTypeDefOf.NegativeEvent, false);
+        }
+
         void CookTea()
         {
             if (!open || !Spawned) return;
             int today = GenDate.DaysPassed;
+            try { CooksCup(today); }      // THE COOK'S CUP
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's own cup: " + e, 81241048); }
             if (dayCooks == null) { dayCooks = new List<string>(); dayCookN = new List<int>(); }
             if (dayCooksOf != today) RollCooks(today);
             if (cookTeaPending != null)
@@ -9157,6 +9202,7 @@ namespace OpenSeas
                     steadyCook = c; steadyDay = today; steadyUsed = false;
                     MoteMaker.ThrowText(c.DrawPos, Map, "Collected", new Color(0.8f, 1f, 0.8f), 3.5f);
                     Messages.Message(c.LabelShort + ", who cooked most of yesterday's plates at " + Label + ", has had a cup of tea before opening. Their first dish today will not come out below good.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                    CupStreak(c, today);
                 }
                 return;
             }
@@ -9169,7 +9215,7 @@ namespace OpenSeas
             if (cook == host)
             {
                 // host and cook in one: their own tea break serves for both
-                if (collectedDay == GenLocalDate.DayOfYear(Map)) { cookTeaDay = today; steadyCook = cook; steadyDay = today; steadyUsed = false; }
+                if (collectedDay == GenLocalDate.DayOfYear(Map)) { cookTeaDay = today; steadyCook = cook; steadyDay = today; steadyUsed = false; CupStreak(cook, today); }
                 return;
             }
             if (GenLocalDate.HourOfDay(Map) != openHour - 1) return;

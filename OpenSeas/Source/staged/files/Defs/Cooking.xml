@@ -8530,6 +8530,32 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE COOK'S CUP (Building_SushiBar.CooksCup): the cook with a cup of their own, at opening. -->
+  <ThoughtDef>
+    <defName>OS_CooksCup</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my own cup</label>
+        <description>My cup was on its hook and the tea was hot. A good way to start a shift.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_CooksCupMissed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>no tea for my cup</label>
+        <description>My cup was on its hook and there was no tea to put in it. Nobody thought.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CHILDREN'S FIREWORKS (Building_SushiBar.WatchFireworks; BarWorld.KidSaw): a child of the colony watched them. -->
   <ThoughtDef>
     <defName>OS_WatchedFireworksChild</defName>

@@ -6077,6 +6077,10 @@ Files: Source/SushiBar.cs (ChilledSake; Finished, at the pour and the tip)
 
 Backlog 37. While a festival night is on, the bar asks every paper lantern within six cells to take the night's colour (FestiveLanterns, from Festival every 250 ticks): the lantern's real glower turns pale green, red, amber or ice blue (Building_BarLantern.Festive and Relight; festiveUntil, festiveKind saved), a soft glow of the same colour breathes over it (BarMap.DrawFestiveLanterns, drawn with the string of festival lights), and it is worth +4 beauty while lit (StatPart_FameScroll, "Lit for the festival"), so the room is finer until closing. The lantern now ticks rarely; at the first rare tick after the festival lets it go it goes back to its own warm light. The first time each night a message counts the lanterns lit. The festival letter says so. ErrorOnce 81241045 and 81241046. Not tested in game.
 
+### Cloud bar round (13 Dec), the cook's cup
+
+Backlog 47. Each day the top cook is collected by their tea before opening (both ways: sent for a cup, or host and cook in one), the bar counts the run (CupStreak; cupStreakName, cupStreak, cupStreakDay, saved). At five days running the cook asks for a cup of their own (cookCup, with a message); a different cook who makes their own run of five takes it over. At every opening after that (CooksCup, from CookTea, once a day at the opening hour) the cook, if on the map, is glad of it when there is tea in the ring (OS_CooksCup, +3 for a day), and the first opening there is none they mind (OS_CooksCupMissed, -2 for a day, with a message), once until the tea is back. ErrorOnce 81241048. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6138,7 +6142,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
 45. ~~**Sweets for the children.**~~ Done 13 Dec (cloud). A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
 46. ~~**A box to take home.**~~ Done 13 Dec (cloud). A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
-47. **The cook's cup.** A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
+47. **The cook's cup.** A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not. ~~**X**~~ Done 13 Dec (cloud).
 48. **Tea for the apprentice.** With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
 49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
 50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
