@@ -126,6 +126,7 @@ namespace OpenSeas
         public List<int> slateIds = new List<int>(), slateTill = new List<int>();    // THE CLEAN SLATE DRINK (round 1627): stood a cup, by id, and until when
         public int interestDay;                                    // the day interest was last added to those
         public List<int> remIds = new List<int>(), remTicks = new List<int>();      // THE REMINDER: regulars sent a note, and when
+        public int newsTaste = -1, newsDay = -1;                   // THE RUNNER'S NEWS (backlog 57): what the town is hungry for, and on which day
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
         public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
         public List<int> houseFriends = new List<int>();                            // friends of the house, by id
@@ -1021,6 +1022,8 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit && carryIds == null) carryIds = new List<int>();
             Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
             Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
+            Scribe_Values.Look(ref newsTaste, "newsTaste", -1);
+            Scribe_Values.Look(ref newsDay, "newsDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (remIds == null) remIds = new List<int>();
@@ -2170,7 +2173,47 @@ namespace OpenSeas
             for (int i = w.remIds.Count - 1; i >= 0; i--)
                 if (i >= w.remTicks.Count || Find.TickManager.TicksGame - w.remTicks[i] > 30 * 60000) { w.remIds.RemoveAt(i); if (i < w.remTicks.Count) w.remTicks.RemoveAt(i); }
             w.remIds.Add(r.thingIDNumber); w.remTicks.Add(Find.TickManager.TicksGame);
-            Messages.Message("A runner has gone to " + r.LabelShort + " with a polite note from " + bar.Label + " about the tab. They will come with the next of their people to visit, in the next " + ReminderDays + " days, and settle. No offence is taken.", new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+            string news = null;
+            try { news = RunnerNews(w); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's news: " + e, 81241146); }
+            Messages.Message("A runner has gone to " + r.LabelShort + " with a polite note from " + bar.Label + " about the tab. They will come with the next of their people to visit, in the next " + ReminderDays + " days, and settle. No offence is taken." + (news != null ? " " + news : ""), new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // THE RUNNER'S NEWS (backlog 57, cloud bar round, 13 Dec; newsTaste, newsDay; NewsTaste, NewsLine; Diners.Taste;
+        // the catch board's Lines). The runner who carries the note comes back with word of the town: everyone is talking
+        // of one kind of dish, and tomorrow the diners who would eat anything will want that, so it is the likeliest order
+        // of the day. It goes up on the catch board until the day is over, so the kitchen has the night to make it. One
+        // piece of news at a time: a second note before the day replaces it.
+        static readonly int[] newsKinds = { Diners.Raw, Diners.Fried, Diners.Grilled, Diners.Stew, Diners.Grand };
+        static readonly float[] newsWeights = { 3f, 2f, 2f, 2f, 1f };
+
+        static string RunnerNews(BarWorld w)
+        {
+            float sum = 0f; for (int i = 0; i < newsWeights.Length; i++) sum += newsWeights[i];
+            float roll = Rand.Value * sum; int pick = newsKinds[0];
+            for (int i = 0; i < newsKinds.Length; i++) { roll -= newsWeights[i]; if (roll <= 0f) { pick = newsKinds[i]; break; } }
+            w.newsTaste = pick;
+            w.newsDay = GenDate.DaysPassed + 1;
+            return "The runner came back with word of the town: everybody is talking of " + Diners.TasteLabel(pick) + ", and tomorrow those who would eat anything will want it. It is on the catch board.";
+        }
+
+        // The kind the town is hungry for today, or -1.
+        public static int NewsTaste()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.newsTaste <= Diners.Any || w.newsDay != GenDate.DaysPassed) return -1;
+            return w.newsTaste;
+        }
+
+        // For the catch board, the day before and the day itself; null otherwise.
+        public static string NewsLine()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.newsTaste <= Diners.Any) return null;
+            int today = GenDate.DaysPassed;
+            if (w.newsDay == today + 1) return "WORD OF THE TOWN (the runner's): tomorrow everybody wants " + Diners.TasteLabel(w.newsTaste) + "; the diners who would eat anything will ask for it.";
+            if (w.newsDay == today) return "WORD OF THE TOWN (the runner's): today everybody wants " + Diners.TasteLabel(w.newsTaste) + "; the diners who would eat anything are asking for it.";
+            return null;
         }
 
         // PAID BY POST (backlog 58, cloud bar round, 13 Dec; Posting, PostFor; the bar's PostTick and postPaid,

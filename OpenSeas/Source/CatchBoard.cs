@@ -968,6 +968,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ticked off the board: " + e, 81223904); }
             try { string miss = GotAway.Line(); if (miss != null) lines.Add(miss); }      // THE ONE THAT GOT AWAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the near miss on the board: " + e, 81241054); }
+            try { string news = Regulars.NewsLine(); if (news != null) lines.Add(news); }      // THE RUNNER'S NEWS (BarProgress.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's news on the board: " + e, 81241147); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {

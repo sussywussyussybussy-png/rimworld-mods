@@ -1021,6 +1021,10 @@
 // THE REMINDER (Regulars.ReminderLine, SendReminder, in BarProgress.cs; a button in the ledger under the
 // regulars). See there: a polite note to a regular ten days into an unpaid tab, ten silver for the runner.
 //
+// THE RUNNER'S NEWS (backlog 57; Regulars.RunnerNews, NewsTaste, NewsLine in BarProgress.cs; Diners.Taste; the catch
+// board; newsTaste and newsDay saved on BarWorld). The runner who takes the note brings back word of what the town is
+// hungry for: the next day the diners who would eat anything want that, and the catch board says so a day ahead.
+//
 // PAID BY POST (backlog 58; Regulars.Posting, PostFor in BarProgress.cs; PostTick from the bar's tick; postPaid and
 // postSilver saved as osPostPaid and osPostSilver). A regular sent the note who does not come in its five days sends
 // the silver by the next trader of their people within ten days more: the tab is settled at nine tenths, with a
@@ -20744,7 +20748,8 @@ if (!DrawStars(bar, screen))
             int walkIn = NightTrade.TasteOf(p);       // WALK-INS (NightTrade.cs)
             if (walkIn >= 0) return walkIn;
             int h = Hash(p, 1);
-            return h < 250 ? Any : h < 520 ? Raw : h < 660 ? Fried : h < 800 ? Grilled : h < 920 ? Stew : Grand;
+            if (h < 250) { int news = Regulars.NewsTaste(); return news > Any ? news : Any; }      // THE RUNNER'S NEWS (BarProgress.cs)
+            return h < 520 ? Raw : h < 660 ? Fried : h < 800 ? Grilled : h < 920 ? Stew : Grand;
         }
 
         // One in fifty is a magnate. Whoever does a caravan's trading is at least wealthy.

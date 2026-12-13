@@ -6207,6 +6207,16 @@ Not at a banquet. The pane counts the guests who stayed on. Saved: osHouseGuest,
 osHouseGuestSeason, osHouseGuestsWon. ErrorOnce 81241144-45. New idea 315 (the guest's own guest). Not tested in
 game.
 
+### Cloud bar round (13 Dec), the runner's news
+
+Backlog 57. The runner who takes a polite note about a tab now comes back with word of the town. Everybody is talking
+of one kind of dish: raw fish, something fried, grilled, a stew or a grand dish, weighted 3:2:2:2:1. The next day the
+diners who would eat anything (a quarter of them) want that kind, so it really is the likeliest order of the day, and
+a plate of it is "just what they wanted" for them. The catch board shows it the day before ("tomorrow everybody wants
+...") and on the day. A second note before then replaces the news. Saved on BarWorld as newsTaste and newsDay.
+RunnerNews, NewsTaste and NewsLine are in BarProgress.cs; Diners.Taste reads NewsTaste. ErrorOnce 81241146 (the news)
+and 81241147 (the board line). Idea 316. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6278,7 +6288,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 54. ~~**The ice seller's bell.**~~ Done 13 Dec (cloud).
 55. ~~**Friends at the door.**~~ Done in part 13 Dec (cloud): the queue, not the stool. A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
 56. ~~**The friend brings a guest.**~~ Done 13 Dec (cloud).
-57. **The runner's news.** The runner who carries a note comes back with word of the town: the catch board gains a line for a day naming which kind of diner is most likely tomorrow.
+57. ~~**The runner's news.**~~ Done 13 Dec (cloud).
 58. ~~**Paid by post.**~~ Done 13 Dec (cloud).
 59. **The slate on the wall.** A small chalk slate building by the bar lists the running tabs by name; guests who read it tip a little more, and a regular whose name is top of it for a season is embarrassed into settling.
 60. **Interest waived.** A button in the ledger waives a season's interest for one regular: they come back sooner for a season and say so in their next review.
@@ -6591,6 +6601,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 313. **The ice for the children.** When a party with children passes the stall on a summer afternoon, the bell rings for them first: a cup each given free, and their parents think better of the bar (a small reputation rise, once a season).
 314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
+316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
