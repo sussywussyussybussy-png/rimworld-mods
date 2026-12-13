@@ -15787,6 +15787,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the eye in brine at the pit bar: " + e, 81241248); }
             try { if (!feast) stars = PitDeepBowl.Serve(this, diner, stars, ref why); }      // THE BOWL OF THE DEEP (PitDeepBowl.cs, backlog 348)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bowl of the deep at the pit bar: " + e, 81241253); }
+            try { if (!feast) stars = BarPotForGuest.FirstFlask(this, diner, stars, ref why); }      // THE POT FOR A GUEST (BarPotForGuest.cs, backlog 311)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the first flask for a cold regular: " + e, 81241254); }
             try { stars = PitLeviathanDishes.PlatterReview(this, diner, def, stars, ref why); }      // THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase reviewed: " + e, 81241163); }
             try { if (!feast) stars += PitLeviathanDishes.Jar(this, diner, ref why); }      // THE BONES OF THE BOARD (PitLeviathanDishes.cs, backlog 322)

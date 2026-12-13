@@ -8940,4 +8940,17 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- THE POT FOR A GUEST (BarPotForGuest.cs, backlog 311, 13 Dec). -->
+  <ThoughtDef>
+    <defName>OS_Bar_PotForAGuest</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the first flask on a cold night</label>
+        <description>I came in out of the frost and they sat me nearest the warming pot and gave me the first flask out of it, before anyone. I will think of that bar on every cold night.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
