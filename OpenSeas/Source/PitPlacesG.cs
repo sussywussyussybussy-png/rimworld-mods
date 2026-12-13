@@ -1380,6 +1380,27 @@ namespace OpenSeas
                     Put(p, barrels, bc.x, bc.z); nbar--;
                 }
             }
+            // (round 224) low domes of set pitch welled up out of the flat between the pits, alone or two or three together
+            ThingDef mound = F("AsphaltMound");
+            List<Vector3> mounds = new List<Vector3>();
+            int nmound = Mathf.RoundToInt(p.Reach * 0.28f);
+            for (int t = 0; t < nmound * 8 && mound != null && mounds.Count < nmound; t++)
+            {
+                Vector3 at = PlaceSpot(p, 8, 14f);
+                bool ok = true;
+                for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - at).magnitude < radii[i] + 4f) ok = false;
+                foreach (Vector3 o in camps) if ((o - at).magnitude < 9f) ok = false;
+                foreach (Vector3 o in mounds) if ((o - at).magnitude < 8f) ok = false;
+                if (!ok) continue;
+                int group = Chance(0.3f) ? Rand.RangeInclusive(2, 3) : 1;
+                for (int g = 0; g < group; g++)
+                {
+                    IntVec3 c = (at + (g == 0 ? Vector3.zero : Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2f, 3f))).ToIntVec3();
+                    if (!G_Room(p, mound, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, mound, c.x, c.z);
+                    mounds.Add(p.V(c));
+                }
+            }
             G_End(p, 4f);
         }
 

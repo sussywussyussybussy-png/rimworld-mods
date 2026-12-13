@@ -348,6 +348,7 @@ namespace OpenSeas
             { "PitchKettle",    new[] { Y("Steel", 15, 25), Y("WoodLog", 4, 8), Y("Chemfuel", 5, 10) } },   // round 220: the skimmers' camp
             { "PitchKettleLit", new[] { Y("Steel", 15, 25), Y("WoodLog", 4, 8), Y("Chemfuel", 5, 10) } },   // round 220: its night twin
             { "SkimmersShelter", new[] { Y("Cloth", 10, 18), Y("WoodLog", 3, 6) } },                         // round 220
+            { "AsphaltMound",   new[] { Y("Chemfuel", 3, 6) } },                                 // round 224: the tar flats
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
