@@ -387,6 +387,23 @@ namespace OpenSeas
                 IntVec3 c = new IntVec3(mx - hand * dx, 0, mz + half - 7);
                 if (G_Room(p, F("TuningForks"), c, 1) && G_Joined(p, c, 60)) { Put(p, F("TuningForks"), c.x, c.z); break; }
             }
+            // (round 246) great shells half sunk in the bone sand out round the choir, mouths up, each humming along with
+            // the organ; never in the choir, nor among the old ribcages
+            ThingDef shells = F("HummingShells");
+            List<Thing> ribsOut = rib == null ? new List<Thing>() : new List<Thing>(p.map.listerThings.ThingsOfDef(rib));
+            List<Vector3> shellAt = new List<Vector3>();
+            int nshell = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nshell * 8 && shells != null && shellAt.Count < nshell; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (Mathf.Abs(c.x - mx) < 36 && Mathf.Abs(c.z - mz) < half + 8) continue;
+                bool ok = true;
+                foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (ok) foreach (Thing r in ribsOut) if ((p.V(r.Position) - p.V(c)).magnitude < 6f) { ok = false; break; }
+                if (!ok || !G_Room(p, shells, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, shells, c.x, c.z);
+                shellAt.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN

@@ -25,4 +25,18 @@
     <pathCost>10</pathCost>
     <fillPercent>0.2</fillPercent>
   </ThingDef>
+  <!-- Round 246: great shells in the bone sand round the choir, humming, three ways (PitPlacesF.cs, BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HummingShells</defName>
+    <label>humming shells</label>
+    <description>Great shells lying half sunk in the bone sand out round the choir, whelks as long as an arm with their pink mouths turned up, and banded turbans on their sides: each one hums the organ's one note back, a little late and a little higher, and the sand lies in faint rings round it. Put an ear to one and the whole choir is singing in it. A hermit crab lives in some. Taken apart: the mother-of-pearl, in plates.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HummingShells</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
 </Defs>
