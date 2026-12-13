@@ -50,6 +50,7 @@ namespace OpenSeas
             "Fish_Pit_Moony", "Fish_Pit_CleanerWrasse", "Fish_Pit_TullyMonster", "Fish_Pit_Stargazer",
             "Fish_Pit_Snailfish", "Fish_Pit_BaskingShark", "Fish_Pit_CirclePuffer", "Fish_Pit_Mouthbrooder",
             "Fish_Pit_TorchUsher", "Fish_Pit_Weatherfish", "Fish_Pit_Ponyfish", "Fish_Pit_GlassCatfish",
+            "Fish_Pit_BarberShrimp", "Fish_Pit_SeaSquirt", "Fish_Pit_PaperNautilus", "Fish_Pit_Drumfish",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -399,6 +400,10 @@ namespace OpenSeas
                 case "Fish_Pit_Weatherfish": return i == 0 ? "barbels" : "tail";
                 case "Fish_Pit_Ponyfish": return i == 0 ? "tube mouth" : "fins";
                 case "Fish_Pit_GlassCatfish": return i == 0 ? "whiskers" : "fins";
+                case "Fish_Pit_BarberShrimp": return i == 0 ? "picking claws" : "feelers";
+                case "Fish_Pit_SeaSquirt": return i == 0 ? "siphon" : "tunic";
+                case "Fish_Pit_PaperNautilus": return i == 0 ? "beak" : "arms";
+                case "Fish_Pit_Drumfish": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";

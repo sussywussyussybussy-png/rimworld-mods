@@ -198,6 +198,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] layer eight's new life: " + e, 81241122); }
             try { PitStratumLife.Tick(map); }       // the usher, the weatherfish, the ponyfish, the glass catfish (PitStratumLife.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life: " + e, 81241127); }
+            try { PitStratumLifeII.Tick(map); }     // the barber shrimp, the sea squirts, the paper nautilus, the drumfish (PitStratumLifeII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, II: " + e, 81241132); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)

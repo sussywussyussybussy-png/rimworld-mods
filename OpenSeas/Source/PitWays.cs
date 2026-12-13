@@ -447,6 +447,10 @@ namespace OpenSeas
             { "Fish_Pit_Weatherfish", Shy },                 // into the meal
             { "Fish_Pit_Ponyfish", Alarm },                  // the flash that warns the others
             { "Fish_Pit_GlassCatfish", Shy | Alarm },        // the whole shoal turns at once
+            { "Fish_Pit_BarberShrimp", Shy },                // the stratum's new life, II: back under the chair
+            { "Fish_Pit_SeaSquirt", Ink },                   // squirts: it shoots its water out at whatever grabs it
+            { "Fish_Pit_PaperNautilus", Shy | Ink },         // an octopus, ink and all
+            { "Fish_Pit_Drumfish", Alarm },                  // the drumming goes fast, and the others hear it
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
