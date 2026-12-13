@@ -1027,6 +1027,12 @@
 // temper too: a star lost to a long wait comes back, or the half lost to a wait. The review says so. Not at a
 // feast, and never for the rival's diner.
 //
+// SYRUP ON THE ICE (backlog 53; OS_BerrySyrup, OS_BoilBerrySyrup; SyrupName, syrupCups saved as osSyrupCups; in
+// the shaved ice in Finished; a line in the pane and the ledger). Berries boiled down with a little sugar of their
+// own at a stove or the counter: ten berries make four jars, which keep a season. With a jar in the bar's reach
+// beside the ice, a summer cup goes out red: it is offered to every purse, not only plain tastes, and sells for
+// twice the price; one jar to a cup. The review says it was red with syrup; the pane says when there is syrup.
+//
 // HOT SAKE (HotSake; in Finished at the wait and at the pour). In winter, a bar with a lit campfire or a stove
 // that is burning or powered within its stock ring warms its sake. While it pours sake and has a bottle in
 // reach, a diner's wait counts a quarter shorter (the warm cup comes out first), the review says the sake was
@@ -5901,6 +5907,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref garnishPicked, "garnishPicked", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) GarnishFix();
             Scribe_Values.Look(ref iceCups, "iceCups");
+            Scribe_Values.Look(ref syrupCups, "osSyrupCups", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -12546,6 +12553,8 @@ namespace OpenSeas
         }
         public const string SweetName = "OS_MatchaSweet";
         public const string IceName = "OS_ShavedIce";
+        public const string SyrupName = "OS_BerrySyrup";        // SYRUP ON THE ICE: one jar reddens one cup
+        public int syrupCups;                                   // cups of shaved ice gone out red, all told
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
         public bool CeremonyHost
         {
@@ -15445,16 +15454,30 @@ namespace OpenSeas
             try
             {
                 // SHAVED ICE
-                Thing ice = !feast && !rival && purse <= Diners.Ordinary && BarProgress.SeasonIndex(Map) == 1 ? InReach(IceName) : null;
+                // SYRUP ON THE ICE (backlog 53, cloud bar round, 13 Dec): with a jar of berry syrup in reach the ice goes out
+                // red, is offered to every purse, and sells for double; one jar to a cup.
+                bool summer = !feast && !rival && BarProgress.SeasonIndex(Map) == 1;
+                Thing syrup = summer ? InReach(SyrupName) : null;
+                Thing ice = summer && (purse <= Diners.Ordinary || syrup != null) ? InReach(IceName) : null;
+                if (ice == null) syrup = null;
                 if (ice != null)
                 {
-                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f);
+                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
+                    string cup = "a cup of shaved ice after";
+                    if (syrup != null)
+                    {
+                        UseNote(syrup);
+                        Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
+                        if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+                        syrupCups++;
+                        cup = "a cup of shaved ice after, red with berry syrup";
+                    }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
-                    if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and a cup of shaved ice after, which cooled their temper over the wait"; }
-                    else why += ", and a cup of shaved ice after";
+                    if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
+                    else why += ", and " + cup;
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
@@ -16456,6 +16479,8 @@ if (BarProgress.FishOfDay != null)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
+            try { if (Spawned && BarProgress.SeasonIndex(Map) == 1 && InReach(IceName) != null && InReach(SyrupName) != null) sb.AppendLine("Summer, ice and syrup in reach: the shaved ice goes out red, to every purse, at double."); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the syrup line: " + e, 81241128); }
             if (Spawned && pourSake && HotSake) sb.AppendLine("Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
             Building_TrophyBoard trophy = BarProgress.TrophyNear(this);
             if (trophy != null) sb.AppendLine("On the trophy board: " + trophy.What + ". Good plates lift the bar's name a little more.");
@@ -18396,6 +18421,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.owlCorners > 0) houseLines.Add("Night owls who took the far end of the bar: " + bar.owlCorners + (bar.owlShares > 0 ? "; " + bar.owlShares + (bar.owlShares == 1 ? " bottle" : " bottles") + " shared between two of them." : "."));       // THE OWL'S CORNER (round 1619)
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
+            if (bar.syrupCups > 0) houseLines.Add("Cups of shaved ice gone out red with berry syrup: " + bar.syrupCups + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);

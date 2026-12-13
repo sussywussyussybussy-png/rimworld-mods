@@ -6137,6 +6137,18 @@ Backlog 41. A regular who has been given the tea ceremony (`Regulars.TeaHonoured
 
 Backlog 48. In the hour before opening, after the host's tea break and the day's cook's cup, the apprentice is sent for a third cup if one is in the bar's reach (`ApprenticeTea`, called from `CookTea`, `SushiBar.cs`). Once the tea has them calm (`OS_TeaCalm`), they learn from the host half as fast again for the rest of the day: the Social they take from every plate the host serves goes from 25 to 37.5 (`ApprenticeTeaLearn`, `ApprenticeTaught`). An apprentice who is also the day's top cook drinks the cook's cup once and has both. Not while the apprentice is standing in for the host. A message, an "All ears" note over them, and the apprentice's inspect line says they have had their tea and counts the cups (`apprenticeTeas`). Saved: `apprenticeTeaDay`, `apprenticeTaughtDay`, `apprenticeTeas`, `apprenticeTeaPending`. ErrorOnce 81241123. Also fixed thirteen struck items whose strike read "~~**X**~~" in place of their own names. Two new ideas added: 307 (the apprentice pours) and 308 (a cup left out). Build: compilation succeeded, 8 warnings. Not tested in game.
 
+### Cloud bar round (13 Dec), syrup on the ice
+
+Backlog 53. The shaved ice was a citron cup for plain tastes only. Now there is berry syrup (OS_BerrySyrup), boiled from
+ten berries into four jars at the counter, a stove or a campfire, which keeps fifteen days. In summer, with a jar
+in the bar's reach beside the ice, the cup goes out red: it is offered to every purse, the well-off too, and it sells
+for twice the price; one jar to a cup. The review says it was red with berry syrup, the bar's pane says when the
+ice will go out red, and the ledger counts the red cups (syrupCups, saved as osSyrupCups). The rest of the ice is as
+before: the temper cooled over a long wait, not at a feast, not for the rival's diner. New art: BerrySyrup.png (a
+stoppered jar under a paper cap tied with string, a drip down the side, berries at its foot;
+art_berrysyrup.py). ErrorOnce 81241128 (the pane line). New ideas 309 (the syrup of the season) and 310 (the
+child's red cup). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6204,7 +6216,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
 51. **The warming pot.** A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
 52. ~~**Cold sake in summer.**~~ Done 13 Dec (cloud). In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
-53. **Syrup on the ice.** With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
+53. ~~**Syrup on the ice.**~~ Done 13 Dec (cloud). With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
 54. **The ice seller's bell.** With the festival stall in the yard, shaved ice is sold from it on any summer afternoon to passers-by, a cup an hour, with a small bell sound.
 55. ~~**Friends at the door.**~~ Done in part 13 Dec (cloud): the queue, not the stool. A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
 56. **The friend brings a guest.** Once a season a friend of the house brings somebody new, who orders what the friend orders and becomes a regular after one good visit in place of the usual run.
@@ -6514,6 +6526,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.
 307. **The apprentice pours.** An apprentice who has had tea before opening ten days running may pour the ceremony themselves on a night the host is away: the same as the host's, less a quarter star, and a good deal of Social for them.
 308. **A cup left out.** On the night after a regular with their own cup dies or leaves for good, the host sets their cup out on the counter, full, by their empty stool: every regular who sees it that evening takes a small sad memory together, and the bar's regulars are a little closer.
+309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
+310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

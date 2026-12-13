@@ -6334,6 +6334,71 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- SYRUP ON THE ICE (Building_SushiBar.SyrupName; backlog 53): a jar beside the ice turns a summer cup red, sold to every purse at double. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_BerrySyrup</defName>
+    <label>berry syrup</label>
+    <description>A little stoppered jar of berries boiled down until they are thick and dark red. Poured over a cup of shaved ice it turns the whole cup red, and it sells for twice the price; even the well-off will have one on a summer evening.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BerrySyrup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>15</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BoilBerrySyrup</defName>
+    <label>boil berry syrup</label>
+    <description>Boil berries down slowly until they are thick and dark red, and jar the syrup. Ten berries make four jars, enough to turn four cups of shaved ice red.</description>
+    <jobString>Boiling berry syrup.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawBerries</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawBerries</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_BerrySyrup>4</OS_BerrySyrup>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- THE TROPHY BOARD (TrophyBoard.cs): a legendary specimen mounted instead of cooked; lifts a bar's name. -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_TrophyBoard</defName>
