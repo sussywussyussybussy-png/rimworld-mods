@@ -41,4 +41,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 232: tektites thrown out over the dust, three ways (PitPlacesH.cs, StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Tektites</defName>
+    <label>tektites</label>
+    <description>Drops of black-green glass lying in the silver dust, each in its own little splash of it: the floor itself, melted when the stars came down and flung up and out, and cooled in the water before it landed. Some are beads, some drawn out into teardrops by the way they flew, some pulled into two and joined by a neck; now and then one has cracked and shows gold-green glass inside, clear as a bottle. Taken apart: the glass, picked up drop by drop.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Tektites</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

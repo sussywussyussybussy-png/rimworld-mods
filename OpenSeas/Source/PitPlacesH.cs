@@ -702,6 +702,21 @@ namespace OpenSeas
                 if (!G_Room(p, cairn, c, 1) || !G_Joined(p, c, 60)) continue;
                 Put(p, cairn, c.x, c.z); cairns--;
             }
+            // (round 232) tektites, the floor melted and flung out by the falls, lying in the dust out beyond the craters
+            ThingDef tek = F("Tektites");
+            List<Vector3> teks = new List<Vector3>();
+            int ntek = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < ntek * 8 && tek != null && teks.Count < ntek; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int i = 0; i < craters.Count && ok; i++) if ((craters[i] - v).magnitude < craterR[i] + 3f) ok = false;
+                foreach (Vector3 o in teks) if ((o - v).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, tek, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, tek, c.x, c.z);
+                teks.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the unbottom
