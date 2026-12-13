@@ -27,6 +27,7 @@
 //  It is driven off at three tenths the first time.
 //  SLAIN: one of its ears (OS_PitListenerEar, a trophy), and the beads of silver in its gizzard, the moon dust it
 //    swallowed with its prey rolled smooth (silver 40-80).
+//  ITS DISHES (PitLeviathanDishes): a diver who has eaten listener ika-somen today makes no sound it can hear.
 //
 // ErrorOnce 81241129 (the build-up), 81241130 (Armour, in FishPawn.PreApplyDamage). Not tested in the game. C# 5.
 using System;
@@ -63,7 +64,7 @@ namespace OpenSeas
         // how much noise a diver is making just now
         public static float Noise(Pawn c)
         {
-            if (c == null || !c.Spawned || c.Downed) return 0f;
+            if (c == null || !c.Spawned || c.Downed || PitLeviathanDishes.Hushed(c)) return 0f;      // the somen's hush: it cannot hear them
             float n = 0f;
             Stance_Busy busy = c.stances == null ? null : c.stances.curStance as Stance_Busy;
             if (busy != null && busy.verb != null && !busy.verb.IsMeleeAttack) n += 0.6f;

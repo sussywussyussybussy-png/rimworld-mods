@@ -244,8 +244,17 @@ before it. The leviathan's road was not given one, because it already has its ow
   - It moves every 650 ticks or so (400 enraged), with warnings three fifths as long when enraged.
 - **Leaves:** one of its ears (`OS_PitListenerEar`, a trophy stretched on driftwood like a sail) and the beads of
   silver in its gizzard (silver 40-80). It is driven off at 30% the first time.
-- **Built (13 Dec, cloud):** `Listener` in `PitListener.cs`. Art: `tools/cesspit-art/art_listener.py`. Its dishes, and
-  the ear's use at a bar, are still to come.
+- **Built (13 Dec, cloud):** `Listener` in `PitListener.cs`. Art: `tools/cesspit-art/art_listener.py`.
+- **Dishes (13 Dec):**
+  - *Listener ika-somen* (raw): its white flesh cut into threads as fine as noodles, piled in a grey stoneware bowl
+    shaped like a crater, a raw yolk in the middle for the moon. It gives `OS_PitHushed` for a day: a Listener cannot
+    hear the eater make a sound (`Listener.Noise` returns nothing for them), and their aim is steadier (+0.03). So a
+    diver who has eaten it can mine or shoot on the hollow moon without the noise building, and without being heard
+    once it is up.
+  - *Ear crisp* (a fan of its ear fried into a crackling pink crisp with one sea salt; counter or stove). It gives
+    `OS_PitGoodListener` for a day: social impact +0.15, trade prices +0.06.
+  - Both count as its own in `PitLeviathanDishes`. Art: `tools/cesspit-art/art_listenerdishes.py`. The ear's use at a
+    bar is still to come.
 
 ## At the sushi bars
 

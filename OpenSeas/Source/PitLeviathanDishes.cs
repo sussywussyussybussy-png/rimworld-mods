@@ -58,10 +58,16 @@
 //    a stove: a piece of the flank roasted in a plate of its own helmet, with one of sea salt). Whoever eats the usuzukuri
 //    has deep time for a day (OS_PitDeepTime: learning +0.25); whoever eats the roast a hide like a helmet for a day
 //    (OS_PitBoneHide: sharp and blunt armour +0.12).
+//  - THE LISTENER (13 Dec): listener ika-somen (OS_Dish_Signature_Listener, raw: its white flesh cut into threads as fine as
+//    noodles and piled in a grey stoneware bowl shaped like a crater, a yolk in the middle for the moon) and the ear
+//    crisp (OS_Dish_Signature_EarCrisp, cooked, also on a stove: a fan of its ear fried into a crackling pink crisp with
+//    one of sea salt). Whoever eats the somen is hushed for a day (OS_PitHushed: a Listener cannot hear them make a
+//    sound, Listener.Noise, and their hands are steadier, aim +0.03); whoever eats the crisp is a good listener for a day
+//    (OS_PitGoodListener: social impact +0.15, trade prices +0.06).
 //  - ITS BELL AT A BAR (in Review): the Steeple Crab's bell (OS_PitSteepleBell) in a bar's reach is rung for every dish of
 //    a leviathan served there: BellStars more, and the bar's name rises BellFame each time, and the review says so.
 // ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
-// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20, 81241125. Not tested in game. C# 5.
+// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs), 81241119-20, 81241125, 81241134. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -88,6 +94,7 @@ namespace OpenSeas
         public const string CrabNigiriDef = "OS_Dish_Signature_SteepleCrab", BellClawDef = "OS_Dish_Signature_BellClaw", HouseDef = "OS_PitHouseOnBack", BellVoiceDef = "OS_PitBellVoice", SteepleBellDef = "OS_PitSteepleBell";
         public const float BellStars = 0.3f, BellFame = 0.25f;
         public const string JawRawDef = "OS_Dish_Signature_OldJaw", PlateRoastDef = "OS_Dish_Signature_PlateRoast", DeepTimeDef = "OS_PitDeepTime", BoneHideDef = "OS_PitBoneHide";
+        public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
@@ -106,6 +113,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_BellClaw", "SteepleCrab" },
             { "OS_Dish_Signature_OldJaw", "OldJaw" },
             { "OS_Dish_Signature_PlateRoast", "OldJaw" },
+            { "OS_Dish_Signature_Listener", "Listener" },
+            { "OS_Dish_Signature_EarCrisp", "Listener" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -166,6 +175,7 @@ namespace OpenSeas
             if (eaten.def.defName == ViperSashimiDef || eaten.def.defName == HotpotDef) { ViperAte(p, eaten.def.defName == ViperSashimiDef); return; }
             if (eaten.def.defName == CrabNigiriDef || eaten.def.defName == BellClawDef) { CrabAte(p, eaten.def.defName == CrabNigiriDef); return; }
             if (eaten.def.defName == JawRawDef || eaten.def.defName == PlateRoastDef) { JawAte(p, eaten.def.defName == JawRawDef); return; }
+            if (eaten.def.defName == SomenDef || eaten.def.defName == EarCrispDef) { ListenerAte(p, eaten.def.defName == SomenDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -281,6 +291,31 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Old Jaw's flank roasted in a plate of its own helmet, and for a day blows land on them a little softer.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's dishes: " + e, 81241125); }
+        }
+
+        // the Listener's dishes: the somen's hush, the ear crisp's good ear
+        static void ListenerAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? HushedDef : GoodListenerDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten listener ika-somen out of a bowl like a crater, the yolk in the middle for the moon, and for a day they are as quiet as the hollow moon: a Listener would not hear them, and their hands are very steady.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten a crisp of the Listener's ear, pink and crackling, and for a day they hear what people mean, not only what they say.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's dishes: " + e, 81241134); }
+        }
+
+        // whoever has eaten the somen today: a Listener cannot hear them (Listener.Noise)
+        static HediffDef hushed;
+        public static bool Hushed(Pawn p)
+        {
+            if (hushed == null) hushed = DefDatabase<HediffDef>.GetNamedSilentFail(HushedDef);
+            return hushed != null && p != null && p.health != null && p.health.hediffSet.HasHediff(hushed);
         }
 
         // the Lash Viper's head by the counter: the seated diners stand and stare at it, and wait the longer for it

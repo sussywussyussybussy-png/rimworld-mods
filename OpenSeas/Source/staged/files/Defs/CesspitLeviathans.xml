@@ -1828,4 +1828,146 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- the Listener's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the ear crisp on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Listener</defName>
+    <label>listener ika-somen</label>
+    <description>The Listener's white flesh, soft as a squid's, cut into threads as fine as noodles and piled in a wide grey stoneware bowl made in the shape of a crater, its rim raised and pitted, with a raw yolk set in the middle of the pile for the moon and a scatter of black sesame, and a little cup of cold dashi to dip in. It is very quiet to eat. Whoever eats it is as quiet as the hollow moon for a day: a Listener could not hear them, and their hands are very steady.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureListener</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_EarCrisp</defName>
+    <label>Listener's ear crisp</label>
+    <description>A fan of the Listener's ear, dried and then fried hot until it puffs into a crisp as big as a hand fan, pink and translucent, blistered all over, the veins showing through it like a leaf held up to the light, dusted with sea salt and served standing up in the slot of a little black lacquer stand. It crackles loud enough to stop a conversation. Whoever eats it hears for a day what people mean, not only what they say.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureEarCrisp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitHushed</defName>
+    <label>hushed</label>
+    <description>A bowl of listener ika-somen, and for a day the eater is as quiet as the hollow moon: a Listener cannot hear a thing they do, and their hands are very steady.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.85, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.03</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitGoodListener</defName>
+    <label>a good listener</label>
+    <description>A crisp of the Listener's ear, and for a day the eater hears what people mean, not only what they say. People find themselves telling them things, and agreeing with them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.7, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.15</SocialImpact>
+          <TradePriceImprovement>0.06</TradePriceImprovement>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Listener</defName>
+    <label>make listener ika-somen</label>
+    <description>Cut the Listener's white flesh into threads as fine as noodles and pile them in a crater of a bowl with a yolk for the moon. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making listener ika-somen.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Listener</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Listener>1</OS_Dish_Signature_Listener>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_EarCrisp</defName>
+    <label>make Listener's ear crisp</label>
+    <description>Dry a fan of the Listener's ear and fry it hot until it puffs into a crisp, and salt it. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Frying the Listener's ear.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Listener</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Listener</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_EarCrisp>1</OS_Dish_Signature_EarCrisp>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
