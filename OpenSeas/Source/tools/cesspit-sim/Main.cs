@@ -20,7 +20,18 @@ public static class Program
         // them a layout's G_T("OS_PitBrine", p.lo) fell back to its own drift-low terrain and read the shingle as brine
         if (dir.EndsWith(".cs"))
         {
-            if (File.Exists(dir)) foreach (Match m in Regex.Matches(File.ReadAllText(dir), "Clone\\(\"\\w+\", \"(\\w+)\"")) DefDatabase<TerrainDef>.Add(m.Groups[1].Value);
+            if (File.Exists(dir))
+            {
+                string src = File.ReadAllText(dir);
+                foreach (Match m in Regex.Matches(src, "Clone\\(\"\\w+\", \"(\\w+)\"")) DefDatabase<TerrainDef>.Add(m.Groups[1].Value);
+                // (round 425) and those named by a constant (Clone("Gravel", Abyss, ...), Abyss = "OS_PitAbyss"): without them
+                // G_T("OS_PitAbyss", p.lo) fell back to the drift-low terrain, and the sulphur springs' throats read as basin
+                foreach (Match m in Regex.Matches(src, "Clone\\(\"\\w+\", ([A-Za-z_]\\w*),"))
+                {
+                    Match c = Regex.Match(src, "\\b" + m.Groups[1].Value + " = \"(\\w+)\"");
+                    if (c.Success) DefDatabase<TerrainDef>.Add(c.Groups[1].Value);
+                }
+            }
             return;
         }
         foreach (string f in Directory.GetFiles(dir, "*.xml", SearchOption.AllDirectories))
