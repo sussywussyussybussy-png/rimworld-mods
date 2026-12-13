@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, X (PitSpeciesEventsX.cs, 13 Dec): the click, the picking, the boom, the red flash. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SpermWhaleClick</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a sperm whale clicked at me</label>
+        <description>A sperm whale turned its head on me and clicked, once, and it went right through me, bones and all. It was looking at me with sound. I could not move. I have never felt so seen.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MolaPicked</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cleaned a sunfish</label>
+        <description>An ocean sunfish lay down flat on its side in front of me to be cleaned, and I picked the parasites off it one by one, and it waited, looking up at me with one round eye, until I had done.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GrouperBoom</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a grouper boomed at me</label>
+        <description>I looked into a hole in a wreck and a grouper the size of a car looked back at me and went BOOM. I nearly came out of my suit. It is the funniest thing that has happened to me down here.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RedDevils</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bitten by a red devil</label>
+        <description>The Humboldt squid came round me flashing red and white, all of them, talking, and then one of them bit me. I keep seeing the flashing when I close my eyes.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
