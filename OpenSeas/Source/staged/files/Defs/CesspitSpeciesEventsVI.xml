@@ -32,7 +32,7 @@
 
   <!-- the snow crabs marched past (PitSpeciesEventsVI.March) -->
   <ThoughtDef>
-    <defName>OS_PitThought_CrabMarch</defName>
+    <defName>OS_PitThought_SnowCrabMarch</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

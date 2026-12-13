@@ -1,7 +1,7 @@
 # Round 460 of the perfect cesspit: the glass forest's floor (PitPlacesG.cs, the end of GlassLayout).
 #   GlassLitter A/B/C   under the spires: what they shed, like a wood sheds leaves: thin curved flakes of pale glass,
 #                       some clear, some frosted, lying over each other, each with a line of light along its edge
-#   SeaGlass A/B/C      along the cold stream: pebbles of glass rolled smooth and frosted by the water, pale green,
+#   StreamGlass A/B/C      along the cold stream: pebbles of glass rolled smooth and frosted by the water, pale green,
 #                       white, the odd one blue or brown, in a little drift
 #   SpireShoots A/B/C   in the clearings: new spires coming up out of the glass sand, finger-tall, in a clump, clear
 #                       at the tips and milky at the root, a ring of disturbed sand round each
@@ -162,5 +162,5 @@ def shoots(seed):
 
 for i, L in enumerate('ABC'):
     save(litter(4600 + i), 'GlassLitter', 'GlassLitter' + L)
-    save(pebbles(46000 + i), 'SeaGlass', 'SeaGlass' + L)
+    save(pebbles(46000 + i), 'StreamGlass', 'StreamGlass' + L)
     save(shoots(460000 + i), 'SpireShoots', 'SpireShoots' + L)

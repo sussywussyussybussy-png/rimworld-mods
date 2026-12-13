@@ -15,7 +15,7 @@
 //    half a day; recreation +FlockJoy). A message.
 //  - THE OLD ONE (the frostshell turtle, the brinicle field, by day): a frostshell turtle within four cells of a diver,
 //    one check in fifteen: it comes up and looks at the diver a long while, and on its shell under the rime, scratched
-//    in long ago, are somebody's initials and a year nobody can read. The diver remembers it (OS_PitThought_OldTurtle,
+//    in long ago, are somebody's initials and a year nobody can read. The diver remembers it (OS_PitThought_FrostshellTurtle,
 //    +4, two days). A message.
 //
 // ErrorOnce 81241220 (81241222 in PitHunt.cs). Not tested in the game. C# 5.
@@ -30,7 +30,7 @@ namespace OpenSeas
     public static class PitSpeciesEventsIX
     {
         public const string Beluga = "Fish_Pit_Beluga", Seal = "Fish_Pit_KelpSeal", Feather = "Fish_Pit_Featherfin", Turtle = "Fish_Pit_FrostshellTurtle";
-        public const string SongThought = "OS_PitThought_BelugaSong", NoseThought = "OS_PitThought_KelpSealNose", FlockThought = "OS_PitThought_FeatherfinFlock", OldThought = "OS_PitThought_OldTurtle";
+        public const string SongThought = "OS_PitThought_BelugaSong", NoseThought = "OS_PitThought_KelpSealNose", FlockThought = "OS_PitThought_FeatherfinFlock", OldThought = "OS_PitThought_FrostshellTurtle";
         public const float SongJoy = 0.06f, FlockJoy = 0.05f;
         public const int Every = 2500;
         static readonly HashSet<string> seen = new HashSet<string>();

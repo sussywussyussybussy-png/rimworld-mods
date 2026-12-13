@@ -717,7 +717,7 @@ namespace OpenSeas
             // (round 460) the floor between. Along the cold stream, the glass the water has rolled smooth and frosted; under the
             // spires, what they shed like a wood sheds leaves; out in the clearings, new spires coming up out of the sand, finger
             // tall. Never near the middle or crowding what is up
-            ThingDef litterD = F("GlassLitter"), peblD = F("SeaGlass"), shootD = F("SpireShoots");
+            ThingDef litterD = F("GlassLitter"), peblD = F("StreamGlass"), shootD = F("SpireShoots");
             TerrainDef stream = G_T("OS_PitDarkSilt", p.lo);
             for (int z = 8; z < p.H - 8; z += 6)
                 for (int x = 8; x < p.W - 8; x += 6)

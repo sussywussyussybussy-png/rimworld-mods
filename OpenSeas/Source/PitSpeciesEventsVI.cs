@@ -13,7 +13,7 @@
 //  - THE MARCH (the snow crab, the ice grotto, at night): four snow crabs within six cells of each other and a diver
 //    within ten, one check in twenty: the march goes by, crabs and crabs and crabs, all walking slowly the same way in
 //    the cold, and the diver stands among them while they part round their boots. Every diver within ten cells
-//    remembers it (OS_PitThought_CrabMarch, +3, half a day) and is the better for the wonder of it (recreation
+//    remembers it (OS_PitThought_SnowCrabMarch, +3, half a day) and is the better for the wonder of it (recreation
 //    +MarchJoy). A message.
 //  - THE BOOT (the lumpsucker, the ice grotto, at night): a lumpsucker within two cells of a diver, one check in
 //    fifteen: it takes the diver's boot for the ice and sticks itself to it with its sucker, and will not come off, and
@@ -32,7 +32,7 @@ namespace OpenSeas
     public static class PitSpeciesEventsVI
     {
         public const string Mimic = "Fish_Pit_MimicOctopus", Garibaldi = "Fish_Pit_Garibaldi", SnowCrab = "Fish_Pit_SnowCrab", Lumpsucker = "Fish_Pit_Lumpsucker";
-        public const string ShowThought = "OS_PitThought_MimicShow", ScoldThought = "OS_PitThought_GaribaldiScold", MarchThought = "OS_PitThought_CrabMarch", BootThought = "OS_PitThought_LumpsuckerBoot";
+        public const string ShowThought = "OS_PitThought_MimicShow", ScoldThought = "OS_PitThought_GaribaldiScold", MarchThought = "OS_PitThought_SnowCrabMarch", BootThought = "OS_PitThought_LumpsuckerBoot";
         public const float ImpressionXp = 200f, MarchJoy = 0.08f;
         public const int Every = 2500;
         static readonly HashSet<string> seen = new HashSet<string>();
