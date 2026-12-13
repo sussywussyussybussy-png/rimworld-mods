@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer seven's new life (PitLayerSevenLife.cs, 13 Dec): one creature more for each of the seventh layer's seasons. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Moony</defName>
+    <label>silver moony</label>
+    <description>A fish shaped like a diamond and about the size of a hand, so flat it almost disappears end on, and so bright a silver that it is mostly whatever is around it: on the mirror floor it is mostly the floor. Two dark bands cross its head, one through the eye, and its high sickle fins, one up and one down, are tipped with yellow. They shoal at night over the mirror, hundreds turning at once. A hunter that goes for a diver among them sees too many divers, in the floor and in the fish and in the water, and bites the wrong one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Moony</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CleanerWrasse</defName>
+    <label>cleaner wrasse</label>
+    <description>A slim pointed fish no longer than a finger, white below with a black stripe from its snout to its tail, and above the stripe its back splits the prism caves' light into every colour, red at the snout through to violet at the tail. It keeps a cleaning station: the big fish come and hang still with their mouths open and it picks the parasites and the dead skin off them, even out of their teeth. It does the same for divers, and a hurt one who stays near it has their wounds picked clean.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CleanerWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TullyMonster</defName>
+    <label>Tully monster</label>
+    <description>A soft grey-lilac thing as long as a forearm, its body in bands like a worm's, a diamond fin at its tail, a long thin trunk in front that ends in a little claw lined with teeth, and across its back a stiff bar as wide as a hand with an eye at each end. Half the slabs of the fossil bed have one pressed into them, and for as long as anyone has split the stone nobody could say what it was: a worm, a snail, a fish, none of them. Down here it is alive, and swims, and a diver who watches it for a while works out how it all fits.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TullyMonster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Stargazer</defName>
+    <label>stargazer</label>
+    <description>A stout grey fish with a head like a box, speckled all over with white like a clear night, its eyes on the very top of its head and its fringed mouth turned straight up. It buries itself in the black and silver dust of the fallen stars with only its eyes showing, looking up, and it chooses where: on the lumps of star-iron, which are still a little warm. Behind its eyes is an organ that gives a jolt, and behind its gills a spine with venom on it. When a diver comes too near it bursts out of the dust and away, and leaves its bed uncovered.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Stargazer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- a diver saw a Tully monster alive (PitLayerSevenLife.Riddle) -->
+  <ThoughtDef>
+    <defName>OS_PitTullySeen</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a Tully monster alive</label>
+        <description>The thing in the stones. Everybody has split a slab and found one and argued about it, and I watched one swim, and now I know what the bar is for and what the claw is for. Nobody up there is going to believe me.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -439,6 +439,10 @@ namespace OpenSeas
             { "Fish_Pit_Wreckfish", Grip },                  // the great jaw shuts and holds
             { "Fish_Pit_Cockeye", Ink | Dazzle },            // every light at once, then the ink
             { "Fish_Pit_PeaCrab", ShellUp },                 // back into its clam
+            { "Fish_Pit_Moony", Shy | Alarm },               // layer seven's new life: a shoal of mirrors that turns away all at once
+            { "Fish_Pit_CleanerWrasse", Curious },           // it comes to see if a diver needs cleaning
+            { "Fish_Pit_TullyMonster", Shy },                // it has kept out of sight for three hundred million years
+            { "Fish_Pit_Stargazer", Zap },                   // the electric organ behind its eyes
             { "Fish_Pit_KelpDragon", Shy },                  // goes back into the kelp
             { "Fish_Pit_WolfEel", Mend },                    // wolf eels pair for life and tend each other
             { "Fish_Pit_HornShark", Spines },                // the horns on its fins
