@@ -92,4 +92,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 428: the lagoon's grey shingle and the grooves past the crest were bare (PitPlacesG.cs, the end of ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoralRubble</defName>
+    <label>coral rubble</label>
+    <description>The rubble of old storms, washed back over the crest into the lagoon and left on the shingle: broken fingers of staghorn and branch coral lying crossed every way, most bleached as white as bone and the rest faded to a tired pink, each snapped off clean at one end. It clinks underfoot. Here and there a little crust of live coral, yellow-green, has started again on a piece. Taken apart: nothing worth carrying. It is limestone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoralRubble</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaFans</defName>
+    <label>sea fans</label>
+    <description>Gorgonian sea fans standing up out of the grooves past the crest, two or three together, each a flat lace of purple or red or gold as wide as a parasol, held up on a short black stalk and turned square across the current so it combs the water for what the water brings. They sway all one way and back, all together, like a crowd listening. A little cowrie with a spotted mantle is always on one of them, eating it, slowly. Taken apart: nothing. They fold up like wet paper.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaFans</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ConchTrails</defName>
+    <label>queen conchs</label>
+    <description>Queen conchs on the white silt and pink sand of the lagoon, each as big as two fists, the spire knobbed and coiled and tawny and the great lip flared out pink underneath. They go about on a single claw-tipped foot, heaving the shell forward a hand's breadth at a time, and each drags a furrow behind it across the floor that goes back further than anyone would think it could have come. Two eyes on stalks look out from under the lip. Taken apart: nothing. They pull in and shut the door.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ConchTrails</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

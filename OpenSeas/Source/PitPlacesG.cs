@@ -334,6 +334,34 @@ namespace OpenSeas
                     if (!ok || sand < 18 || !G_Room(p, eels, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, eels, c.x, c.z);
                 }
+            // (round 428) the lagoon's grey shingle, its white silt drifts and the grooves out past the crest were still bare:
+            // on the shingle, coral rubble the storms threw back over the crest; on the silt and the sand the eels left, queen
+            // conchs dragging their furrows; in the grooves, sea fans standing across the current. Never on the crest itself, nor out over the
+            // deep, nor by the hole, nor beside anything standing
+            ThingDef rubbleD = F("CoralRubble"), fanD = F("SeaFans"), conchD = F("ConchTrails");
+            for (int sx = 7; rubbleD != null && fanD != null && conchD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || p.slots.Contains(c)) continue;
+                    float u = G_Dot(p.V(c) - p.MidV, outward) + (float)wob.GetValue(c.x, 0, c.z) * 9f;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (u > crest + 5f && u < crest + 42f && (tf == p.hi || tf == p.main)) { if (!Chance(0.45f)) continue; what = fanD; }
+                    else if (u < crest - 6f && tf == p.lo) { if (!Chance(0.42f)) continue; what = rubbleD; }
+                    else if (u < crest - 6f && (tf == p.hi || tf == p.main)) { if (!Chance(tf == p.hi ? 0.4f : 0.3f)) continue; what = conchD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // room for d at c (as PutBig places it) and m cells of open floor all round it, off the middle
