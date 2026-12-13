@@ -14622,6 +14622,7 @@ namespace OpenSeas
             price += drink + sides;
             price *= Diners.PriceFactor(purse) * charged;
             if (!feast) price *= HourPrice;
+            if (!feast) price *= PitBar.DepthFactor(this);          // THE PRICE OF THE DEEP (PitBar.cs)
             try
             {
                 // LAST OF THE SEASON

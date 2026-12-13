@@ -40,6 +40,8 @@ namespace OpenSeas
                 {
                     string n = Name();
                     add = n == null ? "Over the door: nothing yet. It will be named for the deepest the colony has dived." : "Over the door: " + n + ".";
+                    float deep = PitBar.DepthFactor(__instance);                // THE PRICE OF THE DEEP
+                    add += deep > 1.001f ? "\nThe price of the deep: plates cost " + UnityEngine.Mathf.RoundToInt((deep - 1f) * 100f) + "% more for how far down the colony has been." : "\nThe price of the deep: dive past the second layer and diners will pay more to eat at the top of the hole.";
                 }
                 else if (!PitBar.Unlocked) add = PitBar.Progress();
                 if (add != null) __result = string.IsNullOrEmpty(__result) ? add : __result + "\n" + add;

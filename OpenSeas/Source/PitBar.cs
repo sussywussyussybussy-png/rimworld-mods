@@ -61,6 +61,19 @@ namespace OpenSeas
                 LetterDefOf.PositiveEvent, new LookTargets(bar));
         }
 
+        // THE PRICE OF THE DEEP (cloud bar round, 13 Dec). People pay for the story as much as the plate: every plate at
+        // a pit sushi bar (not at a banquet or wedding) costs DepthStep more for each layer the colony has reached past
+        // the second, up to DepthMost more (layer 17 and deeper). The bar's inspect pane says so beside its sign
+        // (PitBarSign), and the price shows in the ledger like any other. Ordinary bars are not touched.
+        public const float DepthStep = 0.03f, DepthMost = 0.45f;
+        public static float DepthFactor(Building_SushiBar bar)
+        {
+            if (bar == null || bar.def.defName != BarDef) return 1f;
+            CesspitDive d = CesspitDive.Get;
+            int deepest = d == null ? 0 : d.deepest;
+            return 1f + Mathf.Clamp(DepthStep * (deepest - 2), 0f, DepthMost);
+        }
+
         // How far along the ordinary bar is: a line for the catch board or a tooltip.
         public static string Progress()
         {
