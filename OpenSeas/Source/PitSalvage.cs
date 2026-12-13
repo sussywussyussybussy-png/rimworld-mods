@@ -532,6 +532,7 @@ namespace OpenSeas
             { "FrozenBubbles",  new[] { Y("OS_IceBlock", 1, 3) } },                              // round 360: the brinicle field's frozen bubbles
             { "FrozenBubblesLit", new[] { Y("OS_IceBlock", 1, 3) } },                             // round 363: its night twin
             { "AnchorIce",      new[] { Y("OS_IceBlock", 1, 2) } },                              // round 384: the brinicle shingle's anchor ice
+            { "Xenophyophores", new[] { Y("Uranium", 1, 1) } },                                  // round 385: the unbottom's sunk slabs
             { "TrailCanes",     new[] { Y("WoodLog", 1, 1), Y("Cloth", 0, 1) } },                 // round 350: the brinicle flat's route canes
             { "SaltCairn",      new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },          // round 350: the brinicle flat's salt cairns
             { "SaltCairnLit", new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },             // round 351: its night twin

@@ -1461,6 +1461,30 @@ namespace OpenSeas
                     if (q.InBounds(p.map) && q.GetTerrain(p.map) == p.hi && q.GetEdifice(p.map) == null && G_Room(p, dendr, q, 1) && G_Joined(p, q, 60)) Put(p, dendr, q.x, q.z);
                 }
             }
+            // (round 385) the slabs sunk under the dark water were still bare: xenophyophores on them, single cells as big as a
+            // fist in lumps of mud lace, creeping over the sunk stone; only well out on a sunk slab or a wide crack (most of
+            // the cells round about dark water), never by a false hole, and clear of what is already down
+            ThingDef xeno = F("Xenophyophores");
+            for (int z = 8; xeno != null && z < p.H - 8; z += 7)
+                for (int x = 8; x < p.W - 8; x += 7)
+                {
+                    if (!Chance(0.65f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.lo) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 5f) ok = false;
+                    int wet = 0;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) { ok = false; continue; }
+                            if (q.GetTerrain(p.map) == p.lo) wet++;
+                        }
+                    if (!ok || wet < 17 || !G_Room(p, xeno, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, xeno, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the leviathan's road

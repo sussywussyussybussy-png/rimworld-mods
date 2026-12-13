@@ -169,4 +169,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 385: xenophyophores on the sunk slabs (PitPlacesH.cs UnbottomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Xenophyophores</defName>
+    <label>xenophyophores</label>
+    <description>Lumps of pale mud as big as a fist, riddled with holes like lace, lying about the slabs that have sunk under the dark water. Each one is a single living cell, one of the biggest there are, that has built itself a body of mud and its own leavings to live in, and creeps over the slab feeding on what drifts down, a hair's breadth a day. Some stand up on edge in fans. They are so fragile a touch breaks them, and small things live in the holes: a brittle star has made its home in a broken one. They gather the heavy metals out of the water, lead and worse. Taken apart: a little uranium, sifted out of the mud.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Xenophyophores</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
