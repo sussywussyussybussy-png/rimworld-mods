@@ -510,6 +510,7 @@ namespace OpenSeas
             { "SilverweedLit", new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },               // round 323: its night twin
             { "Cottongrass",    new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                    // round 322: the aurora shelf's cottongrass
             { "PillowLava",     new[] { Y("BlocksGranite", 2, 4) } },                            // round 324: the vents' pillow lava
+            { "SulphurPool",    new[] { Y("Chemfuel", 2, 3) } },                                  // round 368: the vents' sulphur pools
             { "PillowLavaLit", new[] { Y("BlocksGranite", 2, 4) } },                              // round 327: its night twin
             { "SquidEggMops",   new[] { Y("OS_PitEggs", 1, 2) } },                               // round 325: the twilight shelves' squid spawn
             { "SquidEggMopsLit", new[] { Y("OS_PitEggs", 1, 2) } },                               // round 327: its night twin

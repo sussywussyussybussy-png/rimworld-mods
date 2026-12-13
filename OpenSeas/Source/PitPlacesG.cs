@@ -1890,6 +1890,36 @@ namespace OpenSeas
                 }
                 if (gotPl > 0) flows.Add(start);
             }
+            // (round 368) the silt plains either side of the rift were bare: pools of molten sulphur welled up through it,
+            // black in the middle and skinned over yellow, out on the plain away from the rift's banks; clear of the hole,
+            // the ore fields, the suppers, the geysers and the pillow lava's flows
+            ThingDef sulph = F("SulphurPool");
+            List<Vector3> pools = new List<Vector3>();
+            for (int z = 8; sulph != null && z < p.H - 8; z += 11)
+                for (int x = 8; x < p.W - 8; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == crust || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    if (Mathf.Abs(G_Dot(v - o, side)) < 17f) continue;
+                    if (!Chance(0.55f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 q in pools) if ((q - v).magnitude < 7f) { ok = false; break; }
+                    foreach (Vector3 q in lumps) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in nods) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in suppers) if ((q - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 q in flows) if ((q - v).magnitude < 8f) ok = false;
+                    foreach (IntVec3 q in spouts) if (q.InHorDistOf(c, 5f)) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, sulph, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, sulph, c.x, c.z);
+                    pools.Add(v);
+                }
         }
 
         // ---------------------------------------------------------------- the lava gardens

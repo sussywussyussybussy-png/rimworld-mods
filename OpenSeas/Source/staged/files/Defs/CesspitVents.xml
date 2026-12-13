@@ -166,4 +166,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 368: pools of molten sulphur out on the silt plains beside the rift (PitPlacesG.cs VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurPool</defName>
+    <label>sulphur pool</label>
+    <description>A shallow pool of molten sulphur welled up through the silt from somewhere hot below: black and glossy in the middle where it is still liquid, a bubble rising now and then and bursting slow, and skinned over all round in a wrinkled yellow crust, cracked here and there to show the dark beneath, with a rim of lemon-bright crystals where it meets the silt. The crust will bear a careful foot. The smell is of struck matches. Taken apart: lumps of the yellow crust, which burn with a blue flame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurPool</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
