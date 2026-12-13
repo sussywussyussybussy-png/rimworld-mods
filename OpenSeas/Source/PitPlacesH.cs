@@ -428,6 +428,39 @@ namespace OpenSeas
                 Put(p, dollars, c.x, c.z);
                 drifts.Add(p.V(c));
             }
+            // (round 269) the divers' stones: the weighted stone each diver rides down on, left on the bottom at the end of its
+            // rope with the net bag of clams beside it while the diver goes up for air - one or two on the lane round each
+            // bed still being picked, a few more out on the sand where somebody tried for wild ones
+            ThingDef stone = F("DiveStone");
+            List<Vector3> dives = new List<Vector3>();
+            for (int b = 0; b < beds.Count && stone != null; b++)
+            {
+                if (workedBeds[b]) continue;
+                CellRect r = beds[b].ExpandedBy(1);
+                int n = Rand.RangeInclusive(1, 2);
+                for (int t = 0; t < 20 && n > 0; t++)
+                {
+                    List<IntVec3> rim = new List<IntVec3>(r.EdgeCells);
+                    IntVec3 c = rim[Rand.Range(0, rim.Count)];
+                    bool ok = p.In(c);
+                    foreach (Vector3 o in dives) if ((o - p.V(c)).magnitude < 8f) ok = false;
+                    if (!ok || !G_Room(p, stone, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, stone, c.x, c.z);
+                    dives.Add(p.V(c)); n--;
+                }
+            }
+            int wild = Mathf.RoundToInt(p.Reach * 0.08f);
+            for (int t = 0; t < wild * 20 && stone != null && wild > 0; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 14f).ToIntVec3();
+                bool ok = true;
+                foreach (CellRect r in beds) if (r.ExpandedBy(4).Contains(c)) ok = false;
+                foreach (Vector3 o in dives) if ((o - p.V(c)).magnitude < 10f) ok = false;
+                foreach (Vector3 o in drifts) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, stone, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, stone, c.x, c.z);
+                dives.Add(p.V(c)); wild--;
+            }
         }
 
         // ---------------------------------------------------------------- the mirror floor
