@@ -6101,6 +6101,10 @@ Backlog 72. When a colonist lands a catch with a prize fish in it (FishGrade.Pri
 
 Backlog 73. A diner waiting in the queue within six cells and in sight of a mounted trophy board (one within twenty cells of the bar; TrophiesInSight, AdmiresTrophy, in QueueTidy) passes the time looking at it: they wait a third as long again before giving up (TrophyPatience 1.35, not on top of the scroll's half), with a mote the first time each sitting ("Admiring the ..."). At that first look, one in ten asks who caught it: if the colonist named on the board is on the map they are pleased (OS_TrophyAskedAbout, +3 for two days), with a mote and a message, at most once a day for the bar. ErrorOnce 81241057. Not tested in game.
 
+### Cloud bar round (13 Dec), back in an hour
+
+Backlog 91. A bar that is sold out while a cook is at work on its bills at a bench in the ring now says "more coming" under its name instead of "sold out", and the inspect pane says the stock is out but more plates are on the way. While it does, seated diners and those queueing wait half as long again (1.5x) before they give up. When the cook stops and the ring is still empty it goes back to "sold out". In ClosedWhy, PatienceAt and QueueTidy; ErrorOnce 81241058-60. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6206,7 +6210,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 88. ~~**Reading together.**~~ Done in round 1595. Two chairs by the guest book let two colonists read at once; doing so they talk about what is written and think better of each other.
 89. ~~**A star lost.**~~ Done in round 1499. Losing a whole star is marked too: a quiet message, the staff are a little low for a day, and winning it back within a season is remembered gladly.
 90. ~~**Stars on the ledger.**~~ Done in round 1514. The ledger's heading draws the same gold stars beside the reputation number, with the points still needed for the next half star.
-91. **Back in an hour.** A bar that is sold out with a cook at work on its bills shows "more coming" instead, and queueing guests wait half as long again before giving up.
+91. **Back in an hour.** A bar that is sold out with a cook at work on its bills shows "more coming" instead, and queueing guests wait half as long again before giving up. ~~**X**~~ Done 13 Dec (cloud).
 92. ~~**The shutters.**~~ Done in round 1567. A bar that is shut or on its day off is drawn with wooden shutters across the counter instead of only the small closed sign.
 93. **A truce on prices.** After a price war the ledger offers a truce: both bars hold their markup for five days, and if they do the lost reputation comes back.
 94. **The dearest in town.** A bar whose markup has risen three days running while its reviews stayed at four stars or better is talked of as worth it: wealthy guests come first to that bar.

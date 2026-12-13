@@ -1742,6 +1742,12 @@
 // and it gets bigger every time it is told. For seven days after, a diner served while the host is at the post tips
 // a tenth more for hearing it, and one review in four says they were told it. The inspect pane counts the days.
 //
+// BACK IN AN HOUR (MoreComing, MoreComingWord; in ClosedWhy, PatienceAt and QueueTidy). A bar sold out (nothing
+// left in its stock ring) while a cook is at work on its bills at a bench in the ring (THE KNIFE ON THE TICKET)
+// does not chalk "sold out" under its name but "more coming", and the inspect pane says so. Seated diners and
+// those queueing wait half as long again before they give up. When the cook stops and the ring is still empty it
+// goes back to "sold out".
+//
 // BACK IN FIVE MINUTES (BackInFive; BarMap.DrawBackInFive; in the diner's wait). While the host is away rushing an
 // order (RUSH THE ORDER) with nobody to cover for them, a little chalk slate with a clock on it hangs on the counter
 // in place of the host, and the diners waiting at the bar count their wait at half: they can see somebody means to
@@ -2752,6 +2758,11 @@ namespace OpenSeas
         // THE CLOSED SIGN: why nobody is being served just now, in a word or two; null if somebody could be.
         string closedWhy;
         int closedWhyAt = -9999;
+        // BACK IN AN HOUR: sold out, but a cook is at work on the next plates.
+        public const string MoreComingWord = "more coming";
+        public const float MoreComingPatience = 1.5f;
+        public bool MoreComing { get { return ClosedWhy() == MoreComingWord; } }
+
         public string ClosedWhy()
         {
             int now = Find.TickManager.TicksGame;
@@ -2764,7 +2775,12 @@ namespace OpenSeas
             else if (!Hours) closedWhy = "opens at " + openHour + "h";
             else if (apologyHost != null && host == null) closedWhy = "host away";
             else if (host == null) closedWhy = "no host";
-            else if (Stock().Count == 0) closedWhy = "sold out";
+            else if (Stock().Count == 0)
+            {
+                closedWhy = "sold out";
+                try { if (CookAtWork) closedWhy = MoreComingWord; }        // BACK IN AN HOUR
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour: " + e, 81241058); }
+            }
             return closedWhy;
         }
 
@@ -6451,6 +6467,8 @@ namespace OpenSeas
             catch (Exception) { }
             try { if (FollowedToday() != null) p = p * 5 / 4; }       // THE COOK'S FOLLOWING
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
+            try { if (MoreComing) p = Mathf.RoundToInt(p * MoreComingPatience); }        // BACK IN AN HOUR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour, seated: " + e, 81241059); }
             return p;
         }
 
@@ -10538,6 +10556,9 @@ namespace OpenSeas
             try { trophies = queue.Count > 0 ? TrophiesInSight() : null; }       // ADMIRING THE TROPHY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the trophy in the queue: " + e, 81241057); }
             if (queue.Count == 0 && trophySeen.Count > 0) trophySeen.Clear();
+            float coming = 1f;
+            try { if (queue.Count > 0 && MoreComing) coming = MoreComingPatience; }       // BACK IN AN HOUR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour, queueing: " + e, 81241060); }
             bool bowl = false;
             try { bowl = queue.Count > 0 && !BanquetOn && HostAvailable && BarProgress.SnackBowlNear(this); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the snack bowl: " + e, 81223730); }
@@ -10590,7 +10611,7 @@ namespace OpenSeas
                 bool ticketed = tickets && bench != null && i >= 2;         // NUMBERED TICKETS
                 float reads = ReadsScroll(p, scrolls) ? 1.5f : 1f;         // SCROLL IN THE QUEUE: half as long again
                 if (reads == 1f && AdmiresTrophy(p, trophies)) reads = TrophyPatience;      // ADMIRING THE TROPHY
-                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1) * reads)
+                if (now - queued[i] > QueueFor * (ticketed ? 3 : bench != null ? 2 : 1) * reads * coming)
                 {
                     queue.RemoveAt(i); queued.RemoveAt(i);
                     Building_SushiBar over = Sister;        // SISTER BARS
@@ -16154,6 +16175,8 @@ if (BarProgress.FishOfDay != null)
                 if (spoken[i] != null && spokenBy[i] != null) sb.AppendLine("Spoken for in the tank: the " + spoken[i].def.label + ", for " + spokenBy[i].LabelShort + ".");
             if (cutRun >= 2) sb.AppendLine("Prices cut " + cutRun + " days running. If another bar here does the same for three days, the town will call it a price war.");
             if (!barName.NullOrEmpty() && ClosedWhy() != null) sb.AppendLine("Under the name: " + ClosedWhy() + ".");
+            try { if (MoreComing) sb.AppendLine("More coming: the stock is out, but a cook is at work on the next plates, and the diners wait half as long again."); }      // BACK IN AN HOUR
+            catch (Exception) { }
             if (apologyHost != null) sb.AppendLine(apologyHost.LabelShort + " is away apologising in person: back in " + Mathf.Max(1, Mathf.CeilToInt((apologyUntil - Find.TickManager.TicksGame) / 2500f)) + " hours.");
             if (IllTalk) sb.AppendLine("A one-star review is being repeated in town: seats fill slower for " + Mathf.Max(1, Mathf.CeilToInt((illUntil - Find.TickManager.TicksGame) / 2500f)) + " more hours" + (illFaction != null ? " (a plate on the house for one of " + illFaction.Name + " would end it)." : "."));
             if (heldUntil > Find.TickManager.TicksGame) sb.AppendLine("A seat is being held for a party that booked." + (PartyRead ? " The host reads it: " + ReadWord + "." : ""));
