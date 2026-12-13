@@ -10411,6 +10411,32 @@ namespace OpenSeas
             return true;
         }
 
+        // FRIENDS AT THE DOOR (backlog 55, in part; cloud bar round, 13 Dec). A friend of the house (Regulars.HouseFriend:
+        // one whose tab was waved away) is never kept waiting behind strangers: at each tidy of the queue, a friend who has
+        // a stranger ahead of them is brought up to stand before the first stranger, behind any regulars already at the
+        // front. Once a visit (friendWaved, by the diner). Not the stool found for them in a full bar: that is to do.
+        HashSet<int> friendWaved = new HashSet<int>();
+        void FriendsFirst()
+        {
+            if (queue.Count < 2) return;
+            if (friendWaved == null) friendWaved = new HashSet<int>();
+            int firstStranger = -1;
+            for (int i = 0; i < queue.Count; i++)
+                if (queue[i] != null && !Regulars.Is(queue[i]) && !Regulars.HouseFriend(queue[i])) { firstStranger = i; break; }
+            if (firstStranger < 0) return;
+            for (int i = firstStranger + 1; i < queue.Count && i < queued.Count; i++)
+            {
+                Pawn p = queue[i];
+                if (p == null || friendWaved.Contains(p.thingIDNumber) || !Regulars.HouseFriend(p)) continue;
+                friendWaved.Add(p.thingIDNumber);
+                int since = queued[i];
+                queue.RemoveAt(i); queued.RemoveAt(i);
+                queue.Insert(firstStranger, p); queued.Insert(firstStranger, since);
+                if (p.Spawned) MoteMaker.ThrowText(p.DrawPos, Map, "A friend of the house: waved up the queue", new Color(0.8f, 1f, 0.75f), 3.5f);
+                return;
+            }
+        }
+
         // CHALKED ON THE SIGN (backlog 75, cloud bar round, 13 Dec). While a specimen of the day is in store and not yet
         // served, a signboard by the bar chalks a star beside the price (BarMap.MapComponentOnGUI). Wealthy guests and
         // magnates are drawn by it: one of them waiting in the queue, not at its head, is brought to the front, once each
@@ -10444,6 +10470,8 @@ namespace OpenSeas
             while (queued.Count < queue.Count) queued.Add(now);
             try { if (specimenChalked && specimenDay != GenDate.DaysPassed) StarDraws(); }      // CHALKED ON THE SIGN
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the star on the sign drawing the wealthy: " + e, 81241050); }
+            try { FriendsFirst(); }      // FRIENDS AT THE DOOR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house at the door: " + e, 81241052); }
             Thing bench = queue.Count > 0 ? BarProgress.BenchNear(this) : null;
             Thing bench2 = queue.Count > 3 && bench != null ? BarProgress.SecondBenchNear(this) : null;      // A LONGER BENCH (round 1654): the fourth and after wait at the other
             Thing menuStand = queue.Count > 0 ? BarProgress.MenuStand(this) : null;        // READING THE MENU

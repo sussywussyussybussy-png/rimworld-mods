@@ -6085,6 +6085,10 @@ Backlog 47. Each day the top cook is collected by their tea before opening (both
 
 Backlog 75. Every fourth bar tick the bar looks whether a specimen of the day is in store and not yet served with a signboard by it (specimenChalked). While it is, the signboard's chalked price has a star in front of it ("* 24 silver"), and the fish of the day's line in the inspect pane says so. Wealthy guests and magnates are drawn to it: at each tidy of the queue, the first of them who is waiting, not at its head, and has not been moved for it before is brought to the front ("Saw the star on the sign"), so the first to have the specimen is likeliest one of them. ErrorOnce 81241049 and 81241050. Not tested in game.
 
+### Cloud bar round (13 Dec), friends at the door
+
+Backlog 55, in part. A friend of the house (Regulars.HouseFriend, whose tab was waved away) is no longer kept waiting behind strangers: at each tidy of the queue (FriendsFirst, in QueueTidy), a friend with a stranger ahead of them is brought up to stand before the first stranger, behind any regulars and friends already at the front, with a mote ("A friend of the house: waved up the queue"). Once a visit for each (friendWaved). Not done: the stool found for them anywhere in reach when the bar is full, which wants the seating itself changed. ErrorOnce 81241052. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6154,7 +6158,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 52. ~~**Cold sake in summer.**~~ Done 13 Dec (cloud). In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
 53. **Syrup on the ice.** With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
 54. **The ice seller's bell.** With the festival stall in the yard, shaved ice is sold from it on any summer afternoon to passers-by, a cup an hour, with a small bell sound.
-55. **Friends at the door.** A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.
+55. **Friends at the door.** A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach. ~~**X**~~ Done in part 13 Dec (cloud): the queue, not the stool.
 56. **The friend brings a guest.** Once a season a friend of the house brings somebody new, who orders what the friend orders and becomes a regular after one good visit in place of the usual run.
 57. **The runner's news.** The runner who carries a note comes back with word of the town: the catch board gains a line for a day naming which kind of diner is most likely tomorrow.
 58. **Paid by post.** A regular reminded who cannot come within the five days sends the silver by the next trader of their people: the tab is settled without a visit, less a tenth for the trader.
