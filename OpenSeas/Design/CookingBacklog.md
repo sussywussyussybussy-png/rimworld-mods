@@ -6066,6 +6066,13 @@ box each season gives the bar a point of reputation, with a message. boxesSold a
 inspect pane counts the boxes. ErrorOnce 81241043.
 Files: Source/SushiBar.cs (SweetBox; Finished, at the matcha sweets)
 
+### Cloud bar round (13 Dec), cold sake in summer
+In summer, a bar with an iced ice box (one holding a block of ice) in its reach serves its sake chilled, unless the
+sake went over ice for a hot day. The review says "with the sake chilled in the ice box, the summer way", and a
+wealthy or magnate diner tips a tenth more for it. chilledSakes is saved and counted in the inspect pane.
+ErrorOnce 81241044.
+Files: Source/SushiBar.cs (ChilledSake; Finished, at the pour and the tip)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6132,7 +6139,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
 50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
 51. **The warming pot.** A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
-52. **Cold sake in summer.** In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
+52. ~~**Cold sake in summer.**~~ Done 13 Dec (cloud). In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
 53. **Syrup on the ice.** With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
 54. **The ice seller's bell.** With the festival stall in the yard, shaved ice is sold from it on any summer afternoon to passers-by, a cup an hour, with a small bell sound.
 55. **Friends at the door.** A friend of the house is never kept in the queue: they are seated before strangers, and a full bar finds them a stool at the end if there is one free anywhere within reach.

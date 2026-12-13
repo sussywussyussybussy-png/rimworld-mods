@@ -6166,6 +6166,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
+            Scribe_Values.Look(ref chilledSakes, "chilledSakes", 0);
             Scribe_Values.Look(ref boxSeason, "boxSeason", -1);
             Scribe_Values.Look(ref marketSilver, "marketSilver", 0);
             Scribe_Values.Look(ref stallSold, "stallSold");
@@ -11116,6 +11117,21 @@ namespace OpenSeas
             return ", and bought a box of " + BoxOf + " to take home";
         }
 
+        // COLD SAKE IN SUMMER (backlog 52, cloud bar round, 13 Dec). In summer, a bar with an ice box in its reach that has
+        // a block of ice in it (BarProgress.Iced) serves its sake chilled (unless it went over ice for a hot day): the
+        // review says so, and a wealthy or a magnate diner tips a tenth more for it. Counted in the inspect pane.
+        Pawn chilledFor;                    // not saved: from the pour to the tip of the same plate
+        public int chilledSakes;
+        bool ChilledSake()
+        {
+            if (!Spawned || BarProgress.SeasonIndex(Map) != 1) return false;
+            ThingDef box = DefDatabase<ThingDef>.GetNamedSilentFail("OS_IceBox");
+            if (box == null) return false;
+            foreach (Thing b in Map.listerThings.ThingsOfDef(box))
+                if (b != null && b.Spawned && b.Position.InHorDistOf(Position, StockRadius) && BarProgress.Iced(b)) { chilledSakes++; return true; }
+            return false;
+        }
+
         int marketAt;
         public int marketSold, marketSilver;
         void MarketStall(int now)
@@ -14364,7 +14380,10 @@ namespace OpenSeas
                         bool overIce = false;
                         try { overIce = SakeOverIce(); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] ice for the drinks: " + e, 81223659); }
+                        bool chilled = false;
+                        if (!overIce) { try { chilled = ChilledSake(); } catch (Exception e) { Log.ErrorOnce("[Open Seas] cold sake in summer: " + e, 81241044); } }
                         if (overIce) { stars += 0.25f; why += ", with sake over ice on a hot day"; }
+                        else if (chilled) { chilledFor = diner; why += ", with the sake chilled in the ice box, the summer way"; }      // COLD SAKE IN SUMMER
                         else why += ", with sake";
                     }
                     if (paired) { }
@@ -15036,6 +15055,7 @@ namespace OpenSeas
                 inspectorSentDay = GenDate.DaysPassed; inspectorSent++;                                       // WORD FROM THE INSPECTOR
                 tip += 0.15f; why += ", sent by the inspector, who had a word with them";
             }
+            if (chilledFor == diner) { chilledFor = null; if (purse >= Diners.Wealthy && !feast) tip += 0.1f; }      // COLD SAKE IN SUMMER: the well-off know to tip for it
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
             try
             {
@@ -16054,6 +16074,7 @@ if (BarProgress.FishOfDay != null)
             }
             if (festivalStage == 1) sb.AppendLine("Festival night tonight, from " + FestivalHour + "h.");
             if (festivalStage == 2 && stallSold > 0) sb.AppendLine("The stall outside has sold " + stallSold + (stallSold == 1 ? " plate" : " plates") + " tonight (" + stallSilver + " silver).");
+            if (chilledSakes > 0) sb.AppendLine("Cups of sake served chilled from the ice box: " + chilledSakes + ".");      // COLD SAKE IN SUMMER
             if (boxesSold > 0) sb.AppendLine("Boxes of matcha sweets sold to take home: " + boxesSold + ".");      // A BOX TO TAKE HOME
             if (sweetsGiven > 0) sb.AppendLine("Matcha sweets given to children: " + sweetsGiven + ".");      // SWEETS FOR THE CHILDREN
             if (marketSold > 0) sb.AppendLine("Sold from the stall on market days: " + marketSold + (marketSold == 1 ? " plate" : " plates") + " (" + marketSilver + " silver).");      // STALL ON MARKET DAY
