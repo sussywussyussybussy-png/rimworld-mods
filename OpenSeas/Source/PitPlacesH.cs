@@ -1643,6 +1643,64 @@ namespace OpenSeas
                     }
                 }
             }
+            // (round 278) and the pilgrims who stayed the night: in most of the chambers a ring of sleeping rolls on the
+            // warm floor, heads out to the beating wall, toes in to where their fire would have been if fire were let burn
+            // in a heart; a straggler or two laid down apart from the ring
+            ThingDef roll = F("SleepingRoll");
+            for (int i = 0; i < 4 && roll != null; i++)
+            {
+                if (!Chance(0.8f)) continue;
+                Vector3 outDir = (cs[i] - p.MidV).normalized, sd = new Vector3(outDir.z, 0f, -outDir.x);
+                Vector3 camp = cs[i] + sd * (Rand.Value < 0.5f ? -1f : 1f) * rs[i] * Rand.Range(0.2f, 0.35f) + outDir * rs[i] * Rand.Range(0f, 0.2f);
+                float ring = Rand.Range(4.5f, 6.5f), a0 = Rand.Range(0f, 360f);
+                int n = Rand.RangeInclusive(4, 7);
+                List<Vector3> laid = new List<Vector3>();
+                for (int k = 0; k < n + 2; k++)
+                {
+                    Vector3 v = k < n ? camp + Vector3Utility.FromAngleFlat(a0 + k * 360f / n + Rand.Range(-10f, 10f)) * ring
+                                      : cs[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(rs[i] * 0.3f, rs[i] * 0.7f);
+                    bool ok = (v - cs[i]).magnitude < rs[i] - 3f;
+                    foreach (Vector3 o in laid) if ((o - v).magnitude < 3.2f) ok = false;
+                    foreach (Vector3 o in pinned) if ((o - v).magnitude < 3f) ok = false;
+                    IntVec3 c = v.ToIntVec3();
+                    if (!ok || !c.InBounds(p.map) || !G_Room(p, roll, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, roll, c.x, c.z);
+                    laid.Add(p.V(c));
+                }
+            }
+            // those who found no room in the chambers lay down out on the flesh in twos and threes, close beside a vein
+            // for the warmth of it
+            List<Vector3> camps = new List<Vector3>();
+            int ncamp = Rand.RangeInclusive(4, 6);
+            for (int t = 0; t < 400 && roll != null && camps.Count < ncamp; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                Vector3 v = p.V(c);
+                if (c.GetTerrain(p.map) == blood || (v - p.MidV).magnitude < 66f) continue;
+                bool byVein = false;
+                for (int dx = -2; dx <= 2; dx++)
+                    for (int dz = -2; dz <= 2; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (q.InBounds(p.map) && q.GetTerrain(p.map) == blood) byVein = true;
+                    }
+                bool ok = byVein;
+                foreach (Vector3 o in camps) if ((o - v).magnitude < 24f) ok = false;
+                foreach (Vector3 o in knots) if ((o - v).magnitude < 5f) ok = false;
+                if (!ok) continue;
+                int got = 0, want3 = Rand.RangeInclusive(2, 3);
+                List<Vector3> here = new List<Vector3>();
+                for (int u = 0; u < 20 && got < want3; u++)
+                {
+                    IntVec3 b2 = (v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3.5f)).ToIntVec3();
+                    bool ok2 = b2.InBounds(p.map) && b2.GetTerrain(p.map) != blood;
+                    foreach (Vector3 o in here) if ((o - p.V(b2)).magnitude < 2.2f) ok2 = false;
+                    if (!ok2 || !G_Room(p, roll, b2, 1) || !G_Joined(p, b2, 60)) continue;
+                    Put(p, roll, b2.x, b2.z);
+                    here.Add(p.V(b2)); got++;
+                }
+                if (got > 0) camps.Add(v);
+            }
         }
 
         // ---------------------------------------------------------------- the open eye

@@ -117,4 +117,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 278: the pilgrims' sleeping rolls in the chambers (PitPlacesH.cs, HeartLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SleepingRoll</defName>
+    <label>sleeping roll</label>
+    <description>A blanket roll laid out on the warm red floor of the chamber, a pillow at its head and the blanket turned back as if its sleeper only got up a moment ago. Those who came down to the heart did not hurry back up: they lay in rings in its chambers and slept to the sound of it, the way a child sleeps on a mother, and some say they slept better there than they ever had. Boots stand at the foot of one; another is tied up tight for a morning that never came. Taken apart: the wool and the straw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SleepingRoll</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
 </Defs>
