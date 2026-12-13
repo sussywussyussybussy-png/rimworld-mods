@@ -334,6 +334,7 @@ namespace OpenSeas
             { "BrineCrystals",  new[] { Y("OS_SeaSalt", 8, 16) } },
             { "GhostNet",       new[] { Y("Cloth", 3, 6) } },                                   // round 172: the twilight shelf
             { "TrawlDoor",      new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 6) } },
+            { "TrawlDoorLit", new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 6) } },            // round 259: its night twin
             { "SeaLilies",      new[] { Y("Silver", 2, 4) } },                                  // round 244: the twilight shelf
             { "GlassFloats",    new[] { Y("OS_PitGlass", 3, 6), Y("Cloth", 1, 2) } },          // round 173: the jellyfish bloom
             { "JellyCrock",     new[] { Y("@snack", 3, 6), Y("Cloth", 1, 2), Y("WoodLog", 1, 1) } },   // round 213: the jelly-catcher's crock
@@ -348,6 +349,7 @@ namespace OpenSeas
             { "WatchersSledge", new[] { Y("Leather_Plain", 8, 15), Y("WoodLog", 4, 6), Y("Cloth", 1, 2), Y("OS_PitGlass", 1, 2) } },   // round 223
             { "IceHummock",     new[] { Y("OS_IceBlock", 1, 3) } },                              // round 228: the aurora shelf
             { "Waymark",        new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } },  // round 257: the watchers' waymarks
+            { "WaymarkLit",   new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } }, // round 259: its night twin
             { "ColdChimney",    new[] { Y("Steel", 8, 14), Y("Gold", 0, 2) } },                // round 176: the brine vents
             { "FallenChimney",  new[] { Y("Steel", 14, 24), Y("Gold", 1, 4) } },
             { "EggBasket",      new[] { Y("OS_PitEggs", 1, 3), Y("WoodLog", 1, 2), Y("Cloth", 1, 2) } },   // round 211: the vent cooks
@@ -373,6 +375,7 @@ namespace OpenSeas
             { "RobeBenchLit",   new[] { Y("WoodLog", 3, 5), Y("Cloth", 8, 14) } },               // round 222: its night twin
             { "Brimstone",      new[] { Y("Chemfuel", 2, 4) } },                                 // round 226: the sulphur flats
             { "SulphurBarrow",  new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 253: the miners' tracks
+            { "SulphurBarrowLit", new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 259: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain

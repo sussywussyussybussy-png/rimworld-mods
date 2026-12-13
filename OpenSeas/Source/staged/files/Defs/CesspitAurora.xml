@@ -85,4 +85,24 @@
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
   </ThingDef>
+  <!-- Round 259: the Waymark's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaymarkLit</defName>
+    <label>waymark, a light by it</label>
+    <description>One of the watchers' stone figures at night, a lamp set at its foot or a lantern hung from its arm, so that the line of them coming in to the ring can be walked in the dark from one light to the next, under the lights in the sky. Taken apart: its slates.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaymarkLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

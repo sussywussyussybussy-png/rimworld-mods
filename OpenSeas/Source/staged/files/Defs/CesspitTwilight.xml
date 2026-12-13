@@ -39,4 +39,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 259: the TrawlDoor's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrawlDoorLit</defName>
+    <label>trawl door, a lamp on it</label>
+    <description>The torn-loose trawl door on the shelf at night, and a diver's lamp stood on its top edge, still burning: somebody came down to it in the dark to find where the net went, and left the lamp to find the door again. The planks and the iron bands take the light; out past it the twilight is black. Taken apart: its iron, and its planks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrawlDoorLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <size>(2,1)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -116,4 +116,24 @@
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
   </ThingDef>
+  <!-- Round 259: the SulphurBarrow's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurBarrowLit</defName>
+    <label>sulphur barrow, a lantern by it</label>
+    <description>A miners' barrow beside the track at night, a lantern hung off one of its handles or stood on the crust beside it, where a miner left it to mark the barrow and walked on in the dark. The yellow lumps in the barrow take the light and seem to glow back. Taken apart: the sulphur, which burns, and the barrow's boards and iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurBarrowLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
