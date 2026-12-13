@@ -1317,6 +1317,39 @@ namespace OpenSeas
                     }
                 }
             }
+            // (round 296) and up on the bright highlands, clear of the craters, the moon thorn: low thickets of the pale
+            // blackthorn the man in the moon was sent up there for cutting, sloes on them, some in flower, some cut back
+            // and his bundle of sticks left bound at the foot
+            ThingDef thorn = F("MoonThorn");
+            List<Vector3> thickets = new List<Vector3>(), bushes = new List<Vector3>();
+            int nthick = Mathf.RoundToInt(p.Reach * 0.22f);
+            for (int t = 0; t < nthick * 20 && thorn != null && thickets.Count < nthick; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 14f).ToIntVec3();
+                Vector3 v = p.V(c);
+                if (!p.In(c) || c.GetTerrain(p.map) != p.main) continue;
+                bool ok = true;
+                for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < pitR[i] + 4f) ok = false;
+                foreach (Vector3 o in thickets) if ((o - v).magnitude < 12f) ok = false;
+                foreach (Vector3 o in mortars) if ((o - v).magnitude < 8f) ok = false;
+                if (!ok) continue;
+                thickets.Add(v);
+                int want = Rand.RangeInclusive(2, 5), got = 0;
+                for (int k = 0; k < want * 6 && got < want; k++)
+                {
+                    IntVec3 q = (v + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4f)).ToIntVec3();
+                    if (!p.In(q) || p.Middle(q) || p.Solid(q) || q.GetTerrain(p.map) != p.main) continue;
+                    Vector3 qv = p.V(q);
+                    bool qok = true;
+                    foreach (Vector3 o in bushes) if ((o - qv).magnitude < 1.9f) qok = false;
+                    foreach (Vector3 o in stones) if ((o - qv).magnitude < 3f) qok = false;
+                    foreach (IntVec3 o in cases) if ((p.V(o) - qv).magnitude < 3f) qok = false;
+                    foreach (IntVec3 o in flags) if ((p.V(o) - qv).magnitude < 3f) qok = false;
+                    if (!qok || !G_Room(p, thorn, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, thorn, q.x, q.z);
+                    bushes.Add(qv); got++;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the black maw

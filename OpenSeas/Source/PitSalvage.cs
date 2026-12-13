@@ -480,6 +480,7 @@ namespace OpenSeas
             { "ShadowFrost",    new[] { Y("OS_IceBlock", 1, 3) } },                              // round 266: the hollow moon's frost
             { "HareMortar",     new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },         // round 266: the moon hare's mortar
             { "HareMortarLit", new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },           // round 267: its night twin
+            { "MoonThorn",      new[] { Y("WoodLog", 2, 4), Y("RawBerries", 2, 5) } },               // round 296: the hollow moon's thorn thickets
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
             { "SwallowedSkiffLit", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },   // round 245: its night twin
             { "ToothTackle",    new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },
