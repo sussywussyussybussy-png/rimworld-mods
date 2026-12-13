@@ -1804,6 +1804,7 @@ namespace OpenSeas
             List<Vector3> boats = new List<Vector3>();
             List<Vector3> bows = new List<Vector3>(), sterns = new List<Vector3>();
             List<Vector3> hullAt = new List<Vector3>(); List<float> hullR = new List<float>();
+            List<Vector3> shipAt = new List<Vector3>(), shipD = new List<Vector3>(); List<float> shipLen = new List<float>(), shipBeam = new List<float>();
             // the bottoms of boats floating on it, seen from beneath: each hull's planking, its keel, oars dipping through
             // beside the rowing boats, a ring of ripples round each; and the long shadow-hull of two ships
             for (int i = 0; i < 26; i++)
@@ -1827,6 +1828,7 @@ namespace OpenSeas
                     if (Mathf.Abs(w) > half) return;
                     H_Floor(p, cell, Mathf.Abs(w) > half - 1f || Mathf.Abs(w) < 0.6f ? p.lo : p.hi);
                 });
+                if (ship) { shipAt.Add(c); shipD.Add(d); shipLen.Add(len); shipBeam.Add(beam); }
                 if (ship) { for (int sg = -1; sg <= 1; sg += 2) bows.Add(c + d * (len * 0.3f) + s * (sg * (beam * 0.5f + 3f))); continue; }
                 sterns.Add(c - d * (len * 0.5f + 3f));
                 H_Put(p, keel, c);
@@ -1895,6 +1897,39 @@ namespace OpenSeas
                         Put(p, weed, c.x, c.z);
                         rafts.Add(v);
                     }
+                }
+            }
+            // (round 282) goose barnacles grown thick on the ships' bottoms, worst at the waterline and astern where the
+            // hull is slowest through the water; and a clump or two on the odd rowing boat that has lain too long
+            ThingDef goose = F("GooseBarnacles");
+            List<Vector3> geese = new List<Vector3>();
+            for (int i = 0; i < shipAt.Count && goose != null; i++)
+            {
+                Vector3 d = shipD[i], s = new Vector3(d.z, 0f, -d.x);
+                int want6 = Rand.RangeInclusive(9, 14), put = 0;
+                for (int t = 0; t < want6 * 12 && put < want6; t++)
+                {
+                    float u = Rand.Range(-0.85f, 0.75f);
+                    if (u > 0f && Chance(0.5f)) u = -u;                                                         // more astern
+                    float half = shipBeam[i] * 0.5f * Mathf.Sqrt(1f - u * u) * (u > 0f ? 1f - u * 0.3f : 1f);
+                    float w = (Rand.Value < 0.5f ? -1f : 1f) * half * Mathf.Sqrt(Rand.Range(0.05f, 1f)) * 0.85f;   // more toward the sides
+                    Vector3 v = shipAt[i] + d * (u * shipLen[i] * 0.5f) + s * w;
+                    bool ok = true;
+                    foreach (Vector3 o in geese) if ((o - v).magnitude < 3.6f) ok = false;
+                    IntVec3 c = v.ToIntVec3();
+                    if (!ok || !p.In(c) || !G_Room(p, goose, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, goose, c.x, c.z);
+                    geese.Add(p.V(c)); put++;
+                }
+            }
+            for (int i = 0; i < hullAt.Count && goose != null; i++)
+            {
+                if (shipAt.Contains(hullAt[i]) || !Chance(0.3f)) continue;
+                for (int t = 0; t < 8; t++)
+                {
+                    IntVec3 c = (hullAt[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1f, hullR[i] - 4f)).ToIntVec3();
+                    if (!p.In(c) || !G_Room(p, goose, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, goose, c.x, c.z); break;
                 }
             }
         }
