@@ -332,6 +332,33 @@ namespace OpenSeas
         // the season is still to be served can be marked "keep for the first plate" (a button on any stack of it): while
         // its first is pending, no bill takes it but one of the bars' own dishes (SeasonBills), so the triple tip does not
         // go into somebody's lunch. Once the first is served the mark lapses by itself.
+        // THE FESTIVAL YEAR (backlog 38, cloud bar round, 13 Dec; festYear, festMask, festivalYears, saved). Fireworks at all
+        // four festivals of one year (spring thaw, midsummer, harvest, midwinter), at any of the colony's bars, is a feat:
+        // at the fourth, a letter, the bar that set off the fourth's name rises by FestivalYearFame, and the year goes on
+        // the fame scroll ("The festival year 5503: fireworks at all four"), each worth FestivalYearBeauty. From the bar's
+        // Festival, where the fireworks are won.
+        public const float FestivalYearFame = 5f;
+        public const int FestivalYearBeauty = 3;
+        public int festYear = -1, festMask;
+        public List<string> festivalYears = new List<string>();
+        public void FestivalFireworks(Map map, int kind, Building_SushiBar at)
+        {
+            if (map == null || kind < 0 || kind > 3) return;
+            int year = GenLocalDate.Year(map);
+            if (festYear != year) { festYear = year; festMask = 0; }
+            festMask |= 1 << kind;
+            if (festMask != 15) return;
+            if (festivalYears == null) festivalYears = new List<string>();
+            string line = "The festival year " + year + ": fireworks at all four";
+            if (festivalYears.Contains(line)) return;
+            festivalYears.Add(line);
+            if (at != null) at.reputation = Mathf.Min(100f, at.reputation + FestivalYearFame);
+            Find.LetterStack.ReceiveLetter("The festival year",
+                "Fireworks at the spring thaw, at midsummer, at the harvest and now at midwinter: every festival of the year has been kept with fireworks over the colony's bars.\n\n"
+                + "People along the shore have started to reckon the year by them. " + (at != null ? at.Label + "'s name rises by five, " : "") + "and the year is written on the fame scroll.",
+                LetterDefOf.PositiveEvent, at != null ? new LookTargets(at) : LookTargets.Invalid);
+        }
+
         // THE CHILDREN'S FIREWORKS (backlog 33, cloud bar round, 13 Dec). A child of the colony who watches the fireworks
         // (Building_SushiBar.WatchFireworks) takes the stronger memory OS_WatchedFireworksChild (+6, four days) and is noted
         // here; the next day they talk of nothing else, and each grows a little: KidsGrowth growth points (Biotech's growth
@@ -835,6 +862,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref allFirsts, "allFirsts", LookMode.Value);
             Scribe_Collections.Look(ref keptFirst, "keptFirst", LookMode.Value);
             Scribe_Collections.Look(ref fireworkKids, "fireworkKids", LookMode.Value);
+            Scribe_Values.Look(ref festYear, "festYear", -1);
+            Scribe_Values.Look(ref festMask, "festMask", 0);
+            Scribe_Collections.Look(ref festivalYears, "festivalYears", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && festivalYears == null) festivalYears = new List<string>();
             Scribe_Values.Look(ref fireworkKidsDay, "fireworkKidsDay", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && fireworkKids == null) fireworkKids = new List<int>();
             Scribe_Collections.Look(ref usualSince, "usualSince", LookMode.Value);

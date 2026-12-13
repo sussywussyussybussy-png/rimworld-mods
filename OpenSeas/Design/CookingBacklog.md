@@ -6028,6 +6028,14 @@ ErrorOnce 81241037 and 81241038.
 Files: Source/SushiBar.cs (WatchFireworks), Source/BarProgress.cs (KidSaw, KidsTalk), Defs Cooking.xml
 (OS_WatchedFireworksChild)
 
+### Cloud bar round (13 Dec), the festival year
+Each festival's fireworks (won at four plates and 4.5 stars) are noted against the year, at any of the colony's bars.
+When all four of one year have had fireworks (spring thaw, midsummer, harvest, midwinter), the colony gets a letter.
+The bar that set off the fourth gains 5 reputation, and the fame scroll gets "The festival year 5503: fireworks at
+all four", worth 3 beauty. The scroll's inspect pane counts these lines and its Read window lists them. festYear,
+festMask and festivalYears are saved. ErrorOnce 81241039.
+Files: Source/BarProgress.cs (FestivalFireworks), Source/SushiBar.cs (Festival), Source/FameScroll.cs
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6080,7 +6088,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 35. **Somebody at the stall.** With the apprentice free on a festival night they stand at the stall: sales come every twenty minutes in place of thirty and the apprentice learns a little Social from each.
 36. **Stall on market day.** When a trade caravan is on the map the stall sells one ordinary plate an hour to its people at the plain price, festival or not.
 37. **Lights on the lanterns.** On a festival night every bar lantern within six cells glows in the night's colour too, and each one lit adds a little to the beauty of the room until closing.
-38. **The festival year.** Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
+38. ~~**The festival year.**~~ Done 13 Dec (cloud). Keeping all four festivals in one year with fireworks at each is a feat: a letter at the fourth, a line on the fame scroll, and the bar's name rises by five.
 39. **The set is asked for.** Once a legendary tea set is on the scroll, now and then a visitor comes for the ceremony alone, asking for the set by name: no dish, a good fee, and a point of reputation.
 40. **A chipped cup.** A ceremony made by a host with low Art or in a foul mood may chip a cup: the set drops a quality, with a message, and a host who chips a named set takes it hard.
 41. **Their own cup.** A regular who has had the ceremony has a cup of their own in the jade set: the regulars list marks them, and on each later visit the host pours them tea from the pot unasked, half a star, if there is tea.

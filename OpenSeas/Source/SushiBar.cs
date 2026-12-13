@@ -12190,6 +12190,8 @@ namespace OpenSeas
                 reputation = Mathf.Min(100f, reputation + 4f);
                 Sound("OS_Bar_Gong");
                 Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. Somebody has brought fireworks, and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                try { if (BarWorld.Get != null) BarWorld.Get.FestivalFireworks(Map, FestivalKind, this); }      // THE FESTIVAL YEAR (BarProgress.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
             }
             else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
         }

@@ -131,6 +131,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
             BarWorld lw = BarWorld.Get;
             if (lw != null && lw.lostCount > 0) sb.AppendLine("Named dishes never served: " + lw.lostCount);
+            if (lw != null && lw.festivalYears != null && lw.festivalYears.Count > 0) sb.AppendLine("Festival years, fireworks at all four: " + lw.festivalYears.Count + " (beauty +" + BarWorld.FestivalYearBeauty * lw.festivalYears.Count + ")");      // THE FESTIVAL YEAR
             if (lw != null && lw.allFirsts != null && lw.allFirsts.Count > 0) sb.AppendLine("Seasons with every first served: " + lw.allFirsts.Count + " (beauty +" + BarWorld.AllFirstsBeauty * lw.allFirsts.Count + ")");      // ALL THE FIRSTS
             if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count + 3 * lw.rivalsPraised) + (lw.rivalsPraised > 0 ? ", " + lw.rivalsPraised + " with five stars from the owner" : "") + ")");
             return sb.ToString().TrimEndNewlines();
@@ -183,6 +184,13 @@ namespace OpenSeas
                         text.AppendLine("The tea sets with a name:");
                         for (int i = 0; i < w.namedSets.Count; i++) text.AppendLine("- " + w.namedSets[i] + ".");
                     }
+                    if (w != null && w.festivalYears != null && w.festivalYears.Count > 0)
+                    {
+                        // THE FESTIVAL YEAR (BarProgress.cs)
+                        text.AppendLine();
+                        text.AppendLine("Festival years:");
+                        for (int i = 0; i < w.festivalYears.Count; i++) text.AppendLine("- " + w.festivalYears[i] + ".");
+                    }
                     if (w != null && w.allFirsts != null && w.allFirsts.Count > 0)
                     {
                         // ALL THE FIRSTS (BarProgress.cs)
@@ -216,7 +224,8 @@ namespace OpenSeas
             return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned())       // THE DINER SIGNS TOO
                 + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count)                        // RIVALS ON THE SCROLL
                 + (sw == null ? 0 : 3 * sw.rivalsPraised)                                                         // A RIVAL COMES TO EAT
-                + (sw == null || sw.allFirsts == null ? 0 : BarWorld.AllFirstsBeauty * sw.allFirsts.Count);          // ALL THE FIRSTS
+                + (sw == null || sw.allFirsts == null ? 0 : BarWorld.AllFirstsBeauty * sw.allFirsts.Count)           // ALL THE FIRSTS
+                + (sw == null || sw.festivalYears == null ? 0 : BarWorld.FestivalYearBeauty * sw.festivalYears.Count);   // THE FESTIVAL YEAR
         }
 
         public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }
