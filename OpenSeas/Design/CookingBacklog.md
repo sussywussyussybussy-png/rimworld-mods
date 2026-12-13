@@ -5994,6 +5994,14 @@ for by a waiting diner. It is worked out again every 250 ticks per bill. Legenda
 bill's filter to keep them back. finestBills is saved in BarWorld. ErrorOnce 81241028.
 Files: Source/SeasonBills.cs, Source/BarProgress.cs (BarWorld fields)
 
+### Cloud bar round (13 Dec), all the firsts
+When the first plate of the last fish still waiting for its first this season is served, so that every fish at its
+best that season has had one, the colony gets a letter. Every bar on the colony's maps gains a point of reputation,
+and the fame scroll gets a line, "Every first of the summer, year 5503 (6 fish)". Each line is worth 2 beauty to the
+scroll. The inspect pane counts the lines, and the Read window lists them. Once a season; seasons with fewer than two
+such fish do not count. BarWorld.allFirsts is saved. ErrorOnce 81241029.
+Files: Source/BarProgress.cs (CheckAllFirsts), Source/SushiBar.cs (after the first of the season), Source/FameScroll.cs
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6035,7 +6043,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 24. ~~**Best of the tank.**~~ Done 13 Dec (cloud). A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
 25. ~~**In store on the calendar.**~~ Done 13 Dec (cloud). On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
 26. ~~**Next season's notice.**~~ Done 13 Dec (cloud). Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
-27. **All the firsts.** Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
+27. ~~**All the firsts.**~~ Done 13 Dec (cloud). Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
 28. **The first is saved.** A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.
 29. ~~**Farewell on the board.**~~ Done 13 Dec (cloud). In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
 30. **Kept for next year.** A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.

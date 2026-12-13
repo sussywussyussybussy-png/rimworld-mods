@@ -131,6 +131,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] reading the scroll of names: " + e, 81223409); }
             BarWorld lw = BarWorld.Get;
             if (lw != null && lw.lostCount > 0) sb.AppendLine("Named dishes never served: " + lw.lostCount);
+            if (lw != null && lw.allFirsts != null && lw.allFirsts.Count > 0) sb.AppendLine("Seasons with every first served: " + lw.allFirsts.Count + " (beauty +" + BarWorld.AllFirstsBeauty * lw.allFirsts.Count + ")");      // ALL THE FIRSTS
             if (lw != null && lw.beatenRivals != null && lw.beatenRivals.Count > 0) sb.AppendLine("Rivals seen off, written at the foot: " + lw.beatenRivals.Count + " (beauty +" + (3 * lw.beatenRivals.Count + 3 * lw.rivalsPraised) + (lw.rivalsPraised > 0 ? ", " + lw.rivalsPraised + " with five stars from the owner" : "") + ")");
             return sb.ToString().TrimEndNewlines();
         }
@@ -182,6 +183,13 @@ namespace OpenSeas
                         text.AppendLine("The tea sets with a name:");
                         for (int i = 0; i < w.namedSets.Count; i++) text.AppendLine("- " + w.namedSets[i] + ".");
                     }
+                    if (w != null && w.allFirsts != null && w.allFirsts.Count > 0)
+                    {
+                        // ALL THE FIRSTS (BarProgress.cs)
+                        text.AppendLine();
+                        text.AppendLine("Seasons with every first served:");
+                        for (int i = 0; i < w.allFirsts.Count; i++) text.AppendLine("- " + w.allFirsts[i] + ".");
+                    }
                     if (w != null && w.beatenRivals != null && w.beatenRivals.Count > 0)
                     {
                         text.AppendLine();
@@ -207,7 +215,8 @@ namespace OpenSeas
             BarWorld sw = BarWorld.Get;
             return Mathf.Min(30, Building_FameScroll.Names().Count) + (sw == null ? 0 : sw.FameSigned())       // THE DINER SIGNS TOO
                 + (sw == null || sw.beatenRivals == null ? 0 : 3 * sw.beatenRivals.Count)                        // RIVALS ON THE SCROLL
-                + (sw == null ? 0 : 3 * sw.rivalsPraised);                                                        // A RIVAL COMES TO EAT
+                + (sw == null ? 0 : 3 * sw.rivalsPraised)                                                         // A RIVAL COMES TO EAT
+                + (sw == null || sw.allFirsts == null ? 0 : BarWorld.AllFirstsBeauty * sw.allFirsts.Count);          // ALL THE FIRSTS
         }
 
         public override void TransformValue(StatRequest req, ref float val) { val += Bonus(req); }

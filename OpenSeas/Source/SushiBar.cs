@@ -14992,6 +14992,8 @@ namespace OpenSeas
                     reputation = Mathf.Min(100f, reputation + 1f);
                     why += ", the first " + fish.label + " of the season";
                     Messages.Message(diner.LabelShort + " had the first " + fish.label + " of the season at " + Label + ". That is news: they tip triple, and the bar's name rises a point.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                    try { firstWorld.CheckAllFirsts(Map, this); }      // ALL THE FIRSTS (BarProgress.cs)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] all the firsts of the season: " + e, 81241029); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the first of the season: " + e, 81223483); }

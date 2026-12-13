@@ -285,6 +285,49 @@ namespace OpenSeas
             return true;
         }
 
+        // ALL THE FIRSTS (backlog 27, cloud bar round, 13 Dec; allFirsts, saved). When the first plate of the last fish of a
+        // season still waiting for one is served (every fish at its best that season has had its first), that is a feat:
+        // a letter, a point of reputation at every bar on the colony's maps, and a line on the fame scroll, "Every first
+        // of the summer, year 5503", each worth AllFirstsBeauty to the scroll. Once a season. From the bar's Finished.
+        public const int AllFirstsBeauty = 2;
+        public List<string> allFirsts = new List<string>();
+        static readonly string[] SeasonNames = { "spring", "summer", "autumn", "winter" };
+        public void CheckAllFirsts(Map map, Building_SushiBar at)
+        {
+            if (map == null) return;
+            int season = BarProgress.SeasonIndex(map);
+            if (season < 0) return;
+            List<ThingDef> kinds = FishTiers.AllFish;
+            int count = 0;
+            for (int i = 0; i < kinds.Count; i++)
+            {
+                if (kinds[i] == null || FishTiers.InSeason(kinds[i], season) <= 0) continue;
+                if (FirstPending(map, kinds[i])) return;
+                count++;
+            }
+            if (count < 2) return;
+            if (allFirsts == null) allFirsts = new List<string>();
+            string line = "Every first of the " + SeasonNames[season] + ", year " + GenLocalDate.Year(map) + " (" + count + " fish)";
+            if (allFirsts.Contains(line)) return;
+            allFirsts.Add(line);
+            int bars = 0;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                if (!maps[i].IsPlayerHome) continue;
+                foreach (Building_SushiBar b in maps[i].listerBuildings.AllBuildingsColonistOfClass<Building_SushiBar>())
+                {
+                    if (b == null || !b.Spawned) continue;
+                    b.reputation = Mathf.Min(100f, b.reputation + 1f);
+                    bars++;
+                }
+            }
+            Find.LetterStack.ReceiveLetter("Every first of the " + SeasonNames[season],
+                "With that plate" + (at != null ? " at " + at.Label : "") + ", every one of the " + count + " fish at its best this " + SeasonNames[season] + " has had its first plate served at the colony's bars, before the season turned.\n\n"
+                + "It is the kind of thing people in the trade keep count of. Each bar's name rises a point" + (bars > 1 ? " (" + bars + " bars)" : "") + ", and the season is written on the fame scroll.",
+                LetterDefOf.PositiveEvent, at != null ? new LookTargets(at) : LookTargets.Invalid);
+        }
+
         // FIRSTS ON THE BOARD (CatchBoard.cs, Lines): is this fish's first of the season still to be served?
         public bool FirstPending(Map map, ThingDef fish)
         {
@@ -732,6 +775,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref famedNote, "famedNote", LookMode.Value);
             Scribe_Collections.Look(ref lost, "lostDishes", LookMode.Value);
             Scribe_Collections.Look(ref firstOf, "firstOfSeason", LookMode.Value);
+            Scribe_Collections.Look(ref allFirsts, "allFirsts", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && allFirsts == null) allFirsts = new List<string>();
             Scribe_Collections.Look(ref lostNote, "lostDishNotes", LookMode.Value);
             Scribe_Values.Look(ref lostCount, "lostDishCount");
             Scribe_Collections.Look(ref guestBook, "guestBook", LookMode.Value);
