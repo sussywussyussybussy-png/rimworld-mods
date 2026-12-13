@@ -37,4 +37,16 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 233: hornitos out on the black glass, three ways (PitPlacesG.cs, LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hornito</defName>
+    <label>hornito</label>
+    <description>A little cone of welded black clots built up over a crack where the melt underneath found a way up and spat, gob by gob, until it had made itself a chimney waist-high or shoulder-high. The mouth still glows, and now and then it spits again; down the side of one a red dribble is still running. Some have two mouths, one of them gone cold. Taken apart: the black rock of it, in blocks, once it has cooled.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hornito</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
 </Defs>

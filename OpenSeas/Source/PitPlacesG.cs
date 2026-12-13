@@ -1269,6 +1269,21 @@ namespace OpenSeas
                     break;
                 }
             }
+            // (round 233) hornitos spat up over cracks out on the black glass, away from the cone and off the flows
+            ThingDef hornito = F("Hornito");
+            List<Vector3> horns = new List<Vector3>();
+            int nhorn = Mathf.RoundToInt(p.Reach * 0.25f);
+            for (int t = 0; t < nhorn * 8 && hornito != null && horns.Count < nhorn; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 14f).ToIntVec3();
+                Vector3 v = p.V(c);
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) == ember || (v - cone).magnitude < 16f) continue;
+                bool ok = true;
+                foreach (Vector3 o in horns) if ((o - v).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, hornito, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, hornito, c.x, c.z);
+                horns.Add(v);
+            }
             G_End(p, 4f);
         }
 
