@@ -8515,4 +8515,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- KEPT FOR NEXT YEAR (Building_SushiBar.KeptForNextYear): a regular served their seasonal usual on its first day, a year on. -->
+  <ThoughtDef>
+    <defName>OS_KeptForNextYear</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>kept for next year</label>
+        <description>A whole year I waited for that plate, and it was just as I remembered. Some things in the world can be counted on.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

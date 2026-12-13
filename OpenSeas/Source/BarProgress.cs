@@ -333,6 +333,8 @@ namespace OpenSeas
         // its first is pending, no bill takes it but one of the bars' own dishes (SeasonBills), so the triple tip does not
         // go into somebody's lunch. Once the first is served the mark lapses by itself.
         public List<string> keptFirst = new List<string>();
+        public List<string> usualSince = new List<string>();      // KEPT FOR NEXT YEAR: "pawnId:year" the usual was last set
+        public List<string> keptYear = new List<string>();        // and "pawnId:year" the date was kept
         public bool KeptFirst(Map map, ThingDef fish)
         {
             if (keptFirst == null || keptFirst.Count == 0 || !FirstPending(map, fish)) return false;
@@ -796,6 +798,10 @@ namespace OpenSeas
             Scribe_Collections.Look(ref firstOf, "firstOfSeason", LookMode.Value);
             Scribe_Collections.Look(ref allFirsts, "allFirsts", LookMode.Value);
             Scribe_Collections.Look(ref keptFirst, "keptFirst", LookMode.Value);
+            Scribe_Collections.Look(ref usualSince, "usualSince", LookMode.Value);
+            Scribe_Collections.Look(ref keptYear, "keptYear", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && usualSince == null) usualSince = new List<string>();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && keptYear == null) keptYear = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && keptFirst == null) keptFirst = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && allFirsts == null) allFirsts = new List<string>();
             Scribe_Collections.Look(ref lostNote, "lostDishNotes", LookMode.Value);
@@ -2286,7 +2292,32 @@ namespace OpenSeas
             while (w.regularUsual.Count <= at) w.regularUsual.Add("");
             if (w.regularUsual[at] == dish.defName) return false;
             w.regularUsual[at] = dish.defName;
+            try                                                     // KEPT FOR NEXT YEAR: when it was set
+            {
+                if (w.usualSince == null) w.usualSince = new List<string>();
+                string pre = p.thingIDNumber + ":";
+                w.usualSince.RemoveAll(delegate(string e) { return e != null && e.StartsWith(pre); });
+                Map m = p.MapHeld ?? Find.AnyPlayerHomeMap;
+                if (m != null) w.usualSince.Add(pre + GenLocalDate.Year(m));
+                while (w.usualSince.Count > 80) w.usualSince.RemoveAt(0);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] noting when a usual was set: " + e, 81241034); }
             return true;
+        }
+
+        // KEPT FOR NEXT YEAR (backlog 30, cloud bar round, 13 Dec): the year this regular's usual was set, or -1 if not noted
+        // (a usual set before this was kept counts as set long ago).
+        public static int UsualSince(Pawn p)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || p == null || w.usualSince == null) return -1;
+            string pre = p.thingIDNumber + ":";
+            for (int i = 0; i < w.usualSince.Count; i++)
+            {
+                int y;
+                if (w.usualSince[i] != null && w.usualSince[i].StartsWith(pre) && int.TryParse(w.usualSince[i].Substring(pre.Length), out y)) return y;
+            }
+            return -1;
         }
 
         // The world is asked to keep this person whatever happens (by name, so that a game without the list still builds).

@@ -6009,6 +6009,16 @@ does not use it up. The mark is per fish, season and year, and lapses by itself 
 BarWorld.keptFirst is saved. ErrorOnce 81241032 and 81241033.
 Files: Source/SeasonBills.cs (Gizmos_Post on ThingWithComps.GetGizmos; Allowed_Post), Source/BarProgress.cs
 
+### Cloud bar round (13 Dec), kept for next year
+A regular whose usual is a dish of a seasonal fish can come back for it. If the usual was set in an earlier year (the
+last of the season sets one), and they are served it on the first day of that fish's season, the review gives half a
+star more. They also get "kept for next year" (+8 mood for six days), a line in the guest book in their own words, a
+"Same as last year" mote and a message. Once a year per regular. When each usual was set is now noted
+(BarWorld.usualSince); usuals set before this count as old. usualSince and keptYear are saved. GuestBook.Note writes a
+line directly. ErrorOnce 81241034 and 81241035.
+Files: Source/SushiBar.cs (KeptForNextYear), Source/BarProgress.cs (Regulars.SetUsual, UsualSince), Source/GuestBook.cs,
+Defs Cooking.xml (OS_KeptForNextYear)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6053,7 +6063,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 27. ~~**All the firsts.**~~ Done 13 Dec (cloud). Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
 28. ~~**The first is saved.**~~ Done 13 Dec (cloud). A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.
 29. ~~**Farewell on the board.**~~ Done 13 Dec (cloud). In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
-30. **Kept for next year.** A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.
+30. ~~**Kept for next year.**~~ Done 13 Dec (cloud). A regular whose usual is a seasonal fish and who is served it on the first day of its season the year after says so: a strong good memory and a note in the guest book.
 31. **The wedding photograph.** After a wedding under fireworks the couple leave a small framed picture: a wall item for the bar, worth a little beauty, whose inspect text names them and the day.
 32. **Fireworks to order.** A crate of fireworks can be made at the crafting spot; with one in the bar's stock on a festival or wedding night the bursts go up at four stars in place of four and a half, and the crate is used.
 33. **The children's fireworks.** A child of the colony who watches the fireworks takes a stronger memory and, the next day, a little growth: they talk of nothing else.

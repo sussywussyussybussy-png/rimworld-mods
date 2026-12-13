@@ -7264,6 +7264,33 @@ namespace OpenSeas
         // SEASONAL REGULAR
         public List<Pawn> seasonRegs = new List<Pawn>();
         public List<int> seasonFrom = new List<int>();
+        // KEPT FOR NEXT YEAR (backlog 30, cloud bar round, 13 Dec). A regular whose usual is a dish of a seasonal fish, set in
+        // an earlier year (by the last of the season, say), who is served it on the first day of that fish's season comes
+        // back to it like an old promise: half a star, a strong good memory (OS_KeptForNextYear, +8 for six days), a line in
+        // the guest book in their own words, and a message. Once a year for each regular.
+        float KeptForNextYear(Pawn diner, ThingDef def, ThingDef fish, float stars, ref string why)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || Regulars.Usual(diner) != def || !BarProgress.FirstDayOfSeason(Map)) return stars;
+            int idx = BarProgress.SeasonIndex(Map), year = GenLocalDate.Year(Map);
+            if (idx < 0 || FishTiers.BestSeason(fish) < 0 || FishTiers.InSeason(fish, idx) <= 0) return stars;
+            int since = Regulars.UsualSince(diner);
+            if (since >= year) return stars;
+            if (w.keptYear == null) w.keptYear = new List<string>();
+            string key = diner.thingIDNumber + ":" + year;
+            if (w.keptYear.Contains(key)) return stars;
+            w.keptYear.Add(key);
+            while (w.keptYear.Count > 80) w.keptYear.RemoveAt(0);
+            string season = new[] { "spring", "summer", "autumn", "winter" }[idx];
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_KeptForNextYear");
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            GuestBook.Note(diner.LabelShort + ", the first day of " + season + ", year " + year + ": \"I said I would be back for the first " + fish.label + " of the " + season + ", and here it is, the " + def.label + ", the same as I had it. Same time next year.\"");
+            if (diner.Spawned) MoteMaker.ThrowText(diner.DrawPos, Map, "Same as last year", new Color(1f, 0.92f, 0.7f), 4f);
+            Messages.Message(diner.LabelShort + " came back to " + Label + " for the first " + fish.label + " of the " + season + ", a year on, and was served their usual " + def.label + ". They have written it in the guest book.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            why += ", their usual " + def.label + " on the first day of the " + fish.label + "'s season, a year on";
+            return Mathf.Min(5f, stars + 0.5f);
+        }
+
         void NoteSeasonal(Pawn diner)
         {
             if (seasonRegs == null) seasonRegs = new List<Pawn>();
@@ -14809,6 +14836,8 @@ namespace OpenSeas
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the last of the season: " + e, 81223610); }
+            try { if (!feast && regular && fish != null) stars = KeptForNextYear(diner, def, fish, stars, ref why); }      // KEPT FOR NEXT YEAR
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] kept for next year: " + e, 81241035); }
             try { if (!feast) stars = PitWaterLanterns.Review(this, stars, ref why); }      // LANTERNS ON THE WATER (PitWaterLanterns.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns on the pit bar's water: " + e, 81241004); }
             try { if (!feast) stars = PitBar.RecordNight(this, stars, ref why); }      // RECORD NIGHT (PitBar.cs)
