@@ -6089,6 +6089,10 @@ Backlog 75. Every fourth bar tick the bar looks whether a specimen of the day is
 
 Backlog 55, in part. A friend of the house (Regulars.HouseFriend, whose tab was waved away) is no longer kept waiting behind strangers: at each tidy of the queue (FriendsFirst, in QueueTidy), a friend with a stranger ahead of them is brought up to stand before the first stranger, behind any regulars and friends already at the front, with a mote ("A friend of the house: waved up the queue"). Once a visit for each (friendWaved). Not done: the stool found for them anywhere in reach when the bar is full, which wants the seating itself changed. ErrorOnce 81241052. Not tested in game.
 
+### Cloud bar round (13 Dec), the one that got away
+
+Backlog 71. When a colonist lands a catch (FisherEye.Catches_Post) and their Animals, the skill fishing goes by here, is 8 or more, there is a chance (4% at 8, half a percent more for every level past it) that they had something far better on the line first and lost it (GotAway.Catch, CatchBoard.cs): a mote ("The one that got away"), a memory (OS_TheOneThatGotAway, +1 for two days: it was this big), and for the rest of the day the catch board carries a NEAR MISS line naming the fisher and what they landed instead. Not saved, as the board's ticks are not. ErrorOnce 81241053 and 81241054. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6174,7 +6178,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 68. **Polish the brass.** The brass plates dull over a season; a colonist cleaning near the bar polishes them, and polished plates add a little beauty at each named seat.
 69. **Two at the counter.** A gold-card regular and the friend they brought are seated side by side when two neighbouring seats are free, and each review is a quarter star better for the company.
 70. **The friend's thanks.** A friend made a regular by their first order leaves a small gift of silver for the gold-card regular's tab, and says who it is for.
-71. **The one that got away.** Now and then a skilled fisher hooks something better than they land: a mote and a memory, and the catch board notes the day's near miss.
+71. **The one that got away.** Now and then a skilled fisher hooks something better than they land: a mote and a memory, and the catch board notes the day's near miss. ~~**X**~~ Done 13 Dec (cloud).
 72. **Teaching the eye.** A fisher who lands a prize or legendary fish gains a burst of Animals experience, and one watching from close by a little too.
 73. **Admiring the trophy.** Diners waiting for a seat near a mounted trophy pass the time looking at it: the wait counts for less, and one in ten asks who caught it, which pleases that colonist if they are on the map.
 74. **The fisher's wall.** Three trophy boards mounted by one bar, each a different look, make a set: the ledger names it and visiting parties come a little more often.

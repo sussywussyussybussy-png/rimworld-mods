@@ -102,6 +102,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] following the nose: " + e, 81223819); }
                 try { TickOff.Landed(who, got); }      // TICK IT OFF (CatchBoard.cs)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] ticking off the board: " + e, 81223905); }
+                try { GotAway.Catch(who, got); }      // THE ONE THAT GOT AWAY (CatchBoard.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the one that got away: " + e, 81241053); }
                 for (int i = 0; i < got.Count; i++)
                 {
                     Thing t = got[i];

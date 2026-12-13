@@ -191,6 +191,30 @@ namespace OpenSeas
         }
     }
 
+    // THE ONE THAT GOT AWAY (backlog 71, cloud bar round, 13 Dec). Now and then a skilled fisher (Animals 8 or more, the
+    // skill fishing goes by here) had something better on the line before what they landed, and lost it: one landing in
+    // twenty-five at 8, a half more in a hundred for every level past it. A mote, a memory (OS_TheOneThatGotAway), and
+    // for the rest of the day the catch board carries the near miss. Not saved: a load forgets it, as the board's ticks.
+    public static class GotAway
+    {
+        public const int MinSkill = 8;
+        static int day = -1;
+        static string line;
+        public static void Catch(Pawn who, List<Thing> got)
+        {
+            if (who == null || got == null || got.Count == 0 || got[0] == null || who.skills == null) return;
+            int lvl = who.skills.GetSkill(SkillDefOf.Animals).Level;
+            if (lvl < MinSkill || !Rand.Chance(0.04f + 0.005f * (lvl - MinSkill))) return;
+            string what = got[0].def.label;
+            if (who.Spawned) MoteMaker.ThrowText(who.DrawPos, who.Map, "The one that got away", new Color(0.75f, 0.9f, 1f), 5f);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_TheOneThatGotAway");
+            if (t != null && who.needs != null && who.needs.mood != null) who.needs.mood.thoughts.memories.TryGainMemory(t);
+            day = GenDate.DaysPassed;
+            line = "NEAR MISS: " + who.LabelShortCap + " had something on the line far bigger than the " + what + " they landed, and lost it at the last. They have told everyone how big.";
+        }
+        public static string Line() { return day == GenDate.DaysPassed ? line : null; }
+    }
+
     public class Building_CatchBoard : Building
     {
         static Texture2D readIcon;
@@ -942,6 +966,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the waters on the board: " + e, 81223578); }
             try { string ticked = TickOff.Line(map); if (ticked != null) lines.Add(ticked); }      // TICK IT OFF
             catch (Exception e) { Log.ErrorOnce("[Open Seas] ticked off the board: " + e, 81223904); }
+            try { string miss = GotAway.Line(); if (miss != null) lines.Add(miss); }      // THE ONE THAT GOT AWAY
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the near miss on the board: " + e, 81241054); }
             ThingDef today = BarProgress.FishOfDay;
             if (today != null)
             {
