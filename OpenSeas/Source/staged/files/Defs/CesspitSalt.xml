@@ -61,4 +61,24 @@
     <pathCost>14</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 343: the SaltStalagmites's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltStalagmitesLit</defName>
+    <label>salt stalagmites, candle stubs at their feet</label>
+    <description>Salt cones in the old workings at night, with the miners' candle stubs stood at their feet: a miner going off shift sticks the last of a candle in the brine at the foot of a cone and leaves it, for whoever comes on next, and the salt takes the light into itself and glows white and rose from the inside up to the tip. The wax runs into the brine and sets in little white lids. Taken apart: a sack of rock salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltStalagmitesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

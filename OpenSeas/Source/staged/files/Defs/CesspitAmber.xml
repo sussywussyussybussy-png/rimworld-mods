@@ -74,4 +74,24 @@
     <pathCost>20</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 343: the AmberPineStump's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AmberPineStumpLit</defName>
+    <label>an amber pine stump, a candle on it</label>
+    <description>A pine stump on the trench floor at night, with a candle stood on it: the light gets into the amber beads on the bark and they shine back, gold and orange, all round the roots, like the eyes of small animals that have come to look and will not go. The pickers burn a candle by a stump they mean to work in the morning, to find the beads. Taken apart: the softer wood, which burns, and now and then a bead of amber.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AmberPineStumpLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

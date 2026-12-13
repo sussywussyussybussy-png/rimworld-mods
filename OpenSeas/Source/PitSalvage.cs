@@ -523,8 +523,11 @@ namespace OpenSeas
             { "MoonwortLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },               // round 339: its night twin
             { "Thunderbolts",   new[] { Y("BlocksSandstone", 2, 3) } },                          // round 338: the fossil bed's scree
             { "BittenOars",     new[] { Y("WoodLog", 1, 3) } },                                  // round 340: the black maw's lanes
+            { "BittenOarsLit", new[] { Y("WoodLog", 1, 3) } },                                    // round 343: its night twin
             { "SaltStalagmites", new[] { Y("OS_SeaSalt", 1, 2) } },                              // round 341: the salt cathedral's workings
+            { "SaltStalagmitesLit", new[] { Y("OS_SeaSalt", 1, 2) } },                            // round 343: its night twin
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
+            { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
             { "ThunderboltsLit", new[] { Y("BlocksSandstone", 2, 3) } },                          // round 339: its night twin
             { "KnitboneLit", new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },               // round 335: its night twin
             { "DendritesLit", new[] { Y("BlocksSlate", 2, 3) } },                                 // round 331: its night twin

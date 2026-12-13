@@ -72,4 +72,24 @@
     <pathCost>6</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 343: the BittenOars's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BittenOarsLit</defName>
+    <label>bitten oars, a boat lantern beside them</label>
+    <description>Bitten oars in the maw's lanes at night, and a boat lantern set down among them: people come down from the villages after dark to look for their own colours, a red blade or a blue one, and leave the lantern burning on the stones while they turn the oars over, so as to find the way back out between the teeth. The light runs a little way along the rows and stops. Taken apart: the oars, good ash, for the fire or for mending.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BittenOarsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
