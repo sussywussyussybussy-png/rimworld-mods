@@ -156,4 +156,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 302: eider nests in colonies on the aurora shelf's dark floor (PitPlacesG.cs, AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EiderNest</defName>
+    <label>eider nest</label>
+    <description>A shallow hollow scraped in the dark floor and lined deep with the soft grey down the eider ducks pluck from their own breasts, a few nests to a colony; in some lie four or five olive eggs, on some the brown barred hen sits so tight she can be stepped over, and some have been visited already by the watchers, who take the down and leave the nest to be lined again. Nothing is as warm for its weight. Taken apart: the down, gathered.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EiderNest</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

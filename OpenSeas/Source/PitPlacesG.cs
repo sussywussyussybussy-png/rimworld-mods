@@ -1329,6 +1329,36 @@ namespace OpenSeas
                 if (got > 0) patches.Add(at);
             }
             G_End(p, 3f);
+            // (round 302) eider colonies out on the dark floor: shallow hollows lined with the grey down the ducks pluck from
+            // their own breasts, a few to a colony, some with the eggs in, some with the hen sitting tight, and some the
+            // watchers have already been round and taken the down from; laid after the rim, so it cannot shut a nest in
+            ThingDef eider = F("EiderNest");
+            List<Vector3> colonies = new List<Vector3>();
+            int ncol = Mathf.RoundToInt(p.Reach * 0.2f);
+            for (int t = 0; t < ncol * 15 && eider != null && colonies.Count < ncol; t++)
+            {
+                Vector3 at = PlaceSpot(p, 10, 14f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!c0.InBounds(p.map) || c0.GetTerrain(p.map) == glow || c0.GetTerrain(p.map) == ice || (at - ring).magnitude < 14f) continue;
+                bool ok = true;
+                foreach (Vector3 o in colonies) if ((o - at).magnitude < 12f) ok = false;
+                foreach (Vector3 o in patches) if ((o - at).magnitude < 6f) ok = false;
+                if (!ok) continue;
+                int want = Rand.RangeInclusive(3, 5), got = 0;
+                List<Vector3> here = new List<Vector3>();
+                for (int u = 0; u < 30 && got < want; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 5f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) == glow || c.GetTerrain(p.map) == ice || p.Solid(c)) continue;
+                    bool ok2 = true;
+                    foreach (Vector3 o in here) if ((o - p.V(c)).magnitude < 2.4f) ok2 = false;
+                    foreach (Vector3 o in hums) if ((o - p.V(c)).magnitude < 3f) ok2 = false;
+                    if (!ok2 || !G_Room(p, eider, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, eider, c.x, c.z);
+                    here.Add(p.V(c)); got++;
+                }
+                if (got > 0) colonies.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the brine vents

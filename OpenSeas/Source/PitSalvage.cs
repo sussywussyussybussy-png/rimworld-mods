@@ -359,6 +359,7 @@ namespace OpenSeas
             { "WatchersSledgeLit", new[] { Y("Leather_Plain", 8, 15), Y("WoodLog", 4, 6), Y("Cloth", 1, 2), Y("OS_PitGlass", 1, 2) } }, // round 299: its night twin
             { "IceHummock",     new[] { Y("OS_IceBlock", 1, 3) } },                              // round 228: the aurora shelf
             { "LichenMat",      new[] { Y("Hay", 4, 8) } },                                      // round 280: lichen fed on the lights
+            { "EiderNest",      new[] { Y("Cloth", 2, 4) } },                                   // round 302: the aurora shelf's eider down
             { "Waymark",        new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } },  // round 257: the watchers' waymarks
             { "WaymarkLit",   new[] { Y("BlocksSlate", 6, 12), Y("Leather_Plain", 0, 1) } }, // round 259: its night twin
             { "ColdChimney",    new[] { Y("Steel", 8, 14), Y("Gold", 0, 2) } },                // round 176: the brine vents
