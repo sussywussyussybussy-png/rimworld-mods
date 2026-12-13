@@ -2347,6 +2347,39 @@ namespace OpenSeas
                     more--;
                 }
             }
+            // (round 352) the eye itself was bare: on the white and over the iris, the floaters drift, faint threads knotted
+            // with rings and beads, never on the pupil; and along the inside of the lower lid the tears stand in beads,
+            // big and small, waiting to brim over
+            ThingDef floatD = F("EyeFloaters"), tearD = F("TearBeads");
+            List<Vector3> drifting = new List<Vector3>();
+            for (float fz = -hh; floatD != null && fz <= hh; fz += 8f)
+                for (float fx = -hw; fx <= hw; fx += 8f)
+                {
+                    Vector3 l = new Vector3(fx + Rand.Range(-3f, 3f), 0f, fz + Rand.Range(-3f, 3f));
+                    float uf = l.x / hw;
+                    if (Mathf.Abs(uf) >= 0.92f || Mathf.Abs(l.z) > hh * (1f - uf * uf) - 4f || l.magnitude < 16f) continue;
+                    if (!Chance(0.42f)) continue;
+                    Vector3 v = p.MidV + new Vector3(l.x * cs - l.z * sn, 0f, l.x * sn + l.z * cs);
+                    IntVec3 c = v.ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    bool near = false;
+                    foreach (Vector3 o in drifting) if ((o - v).magnitude < 5f) near = true;
+                    if (near || !G_Room(p, floatD, c, 0)) continue;
+                    Put(p, floatD, c.x, c.z);
+                    drifting.Add(v);
+                }
+            Vector3 lastTear = new Vector3(-999f, 0f, 0f);
+            for (float ut = -0.82f; tearD != null && ut <= 0.82f; ut += 0.02f)
+            {
+                float et = hh * (1f - ut * ut);
+                Vector3 l = new Vector3(ut * hw, 0f, -(et - 2.6f));
+                if (et < 6f || (l - lastTear).magnitude < 4.5f || !Chance(0.55f)) continue;
+                Vector3 v = p.MidV + new Vector3(l.x * cs - l.z * sn, 0f, l.x * sn + l.z * cs);
+                IntVec3 c = v.ToIntVec3();
+                if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || !G_Room(p, tearD, c, 0)) continue;
+                Put(p, tearD, c.x, c.z);
+                lastTear = l;
+            }
         }
 
         // ---------------------------------------------------------------- the upside-down sea

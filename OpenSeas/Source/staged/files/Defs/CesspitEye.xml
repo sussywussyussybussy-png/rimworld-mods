@@ -34,4 +34,28 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EyeFloaters</defName>
+    <label>floaters</label>
+    <description>Faint threads drifting slowly over the white and the coloured part, knotted here and there with little rings and beads, pale and nearly clear: the floaters, the same as anyone sees against a bright sky and cannot look straight at, for they slide away. Here they lie on the floor and can be looked at, and they are bigger than they ought to be. They do not stay where they were. Taken apart: a few strands of something like jelly, and they will not keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EyeFloaters</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TearBeads</defName>
+    <label>tear beads</label>
+    <description>Beads of tear standing on the wet floor along the inside of the lower lid, clear as glass, the biggest the size of a footstool: each has the light caught in a bright point at its top, and the white seen through it bent and swollen. Now and then two touch and run together into one, and the eye shifts, and one goes over the lid and away. Taken apart: salt water, a little of it caught in a pot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TearBeads</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
