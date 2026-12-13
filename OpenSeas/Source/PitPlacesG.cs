@@ -229,6 +229,21 @@ namespace OpenSeas
                 for (int k = 0; k < 3; k++) PitLoot.Items(p, k == 0 ? "Silver" : "Cloth", k == 0 ? 15 : 3, k == 0 ? 40 : 8, new IntVec3(c.x - 1 + k, 0, c.z - 2));
                 break;
             }
+            // (round 250) red coral, the jewellers' kind, growing in bushes out on the lagoon's sand between the towers;
+            // never on the crest nor past it
+            ThingDef red = F("RedCoral");
+            List<Vector3> bushesR = new List<Vector3>();
+            int nred = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nred * 8 && red != null && bushesR.Count < nred; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (G_Dot(p.V(c) - p.MidV, outward) > crest - 7f) continue;
+                bool ok = true;
+                foreach (Vector3 o in bushesR) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, red, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, red, c.x, c.z);
+                bushesR.Add(p.V(c));
+            }
             G_End(p, 4f);
         }
 

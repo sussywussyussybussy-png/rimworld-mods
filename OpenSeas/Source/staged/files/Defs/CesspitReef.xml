@@ -44,4 +44,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 250: red coral bushes out on the lagoon's sand (PitPlacesG.cs, ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RedCoral</defName>
+    <label>red coral</label>
+    <description>A bush of the red coral, the precious kind, standing up off the lagoon's sand in stiff branching twigs no thicker than a finger, the red of a cut lip. Along every twig the polyps open little white stars to the current and fold them shut again when a shadow passes. A goby sits in one of the forks and will not be moved. Taken apart: the red coral, which jewellers pay for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RedCoral</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+  </ThingDef>
 </Defs>

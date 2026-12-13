@@ -309,6 +309,7 @@ namespace OpenSeas
             { "CandyFlossStallLit", new[] { Y("WoodLog", 1, 3), Y("@snack", 2, 5) } },
             { "BrainCoral",     new[] { Y("BlocksLimestone", 8, 16) } },                       // round 164: the reef
             { "ReefSchooner",   new[] { Y("WoodLog", 25, 45), Y("Steel", 6, 12), Y("Cloth", 6, 14) } },
+            { "RedCoral",       new[] { Y("Silver", 4, 8), Y("Gold", 0, 1) } },                 // round 250: the reef's lagoon
             { "BrainCoralSpawning", new[] { Y("BlocksLimestone", 8, 16) } },                // round 165: its night twin
             { "SnaggedAnchor",  new[] { Y("Steel", 12, 25) } },                                // round 166: the kelp cathedral
             { "WrackHeap",      new[] { Y("OS_PitHarvest_BellKelp", 3, 8), Y("Hay", 6, 14) } },
