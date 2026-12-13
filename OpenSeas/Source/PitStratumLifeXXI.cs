@@ -72,7 +72,7 @@ namespace OpenSeas
                     else if (d == Bristle) Taught(f, divers, now, 3, SkillDefOf.Intellectual, BristleXp, "*more of them than anything*", Violet, ref bristleTold, "Little dark fish no longer than a finger went past {0} between the glowing curtain's chains, a row of tiny lights down each belly and a mouth full of fine bristles, and then more of them, and more, until {0} gave up counting. Bristlemouths. There are more of them in the sea than of any other animal with a backbone, more than of anything, and nobody has heard of them. {0} has been trying to work out how many since.");
                     else Frill(f, divers, now);
                 }
-                catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XX (" + d + "): " + e, 81241238); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXI (" + d + "): " + e, 81241243); }
             }
         }
 
