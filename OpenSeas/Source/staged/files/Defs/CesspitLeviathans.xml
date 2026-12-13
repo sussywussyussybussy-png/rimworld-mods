@@ -1597,4 +1597,49 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Old Jaw (the fossil bed, brought by blood in the water; PitOldJaw.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OldJaw</defName>
+    <label>Old Jaw</label>
+    <description>A fish as long as a boat from the seas before the seas, of the kind pressed into half the slabs of the fossil bed: the front third of it a helmet of bone plates, dark bronze and grey, riveted together at the seams, with a small eye looking out of a ring of bone; behind that a long grey body like a shark's, and no teeth at all but two blades of bone that close like shears and sharpen themselves on each other. From in front the helmet turns almost anything. It is the oldest hunter in the pit, and it comes for blood in the water. Behind the helmet its flesh is pale and firm, like a sturgeon's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OldJaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its helmet, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOldJawHelm</defName>
+    <label>Old Jaw's helmet</label>
+    <description>The head of the Old Jaw, come away whole: a helmet of bone plates the size of a rowing boat's bow, dark bronze and grey, still riveted together at their seams like armour, with the empty eye ring staring and the two jaw blades still shut, still sharp enough to cut a rope laid across them. It is older than anything your colony has ever owned, older than the colony's world by the look of it. People stand in front of it and go quiet.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOldJawHelm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>45</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
 </Defs>

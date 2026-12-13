@@ -184,6 +184,31 @@ when it walks. A claw as long as a cart, banded red and cream; legs like the tow
   Art `tools/cesspit-art/art_steepledishes.py`.
 - **Built (13 Dec, cloud):** `SteepleCrab` in `PitSteepleCrab.cs`. Art `tools/cesspit-art/art_steeplecrab.py`.
 
+### 8. The Old Jaw — the fossil bed (layer 7)
+
+A placoderm as long as a boat, from the seas before the seas, of the kind pressed into half the slabs of the fossil
+bed. The front third of it is a helmet of bone plates, dark bronze and grey, riveted together at the seams, with a
+small pale eye in a ring of bone. It has no teeth, but two blades of bone for jaws that close like shears.
+
+- **Why it comes:** blood. Every creature that dies on the fossil bed is blood in the water: +1, or +2 for one of body
+  size 1 or more. It smells fresh bodies (`OldJaw.Smell`, in its build-up) and forgets 0.003 every 250 ticks. The
+  omen comes at 8 (6 once driven off).
+- **Omen:** a slab out on the bed splits from end to end with a crack like a gunshot, and the shape pressed into it is
+  gone. It comes an hour later, from the dark at the layer's edge.
+- **The helmet:** blows from in front (within 60 degrees of its facing) do a quarter of the harm (`OldJaw.Armour`,
+  from `FishPawn.PreApplyDamage`). Blows from the side or behind land on soft hide. So flank it.
+- **Moves:**
+  - *Shear:* a diver close in front of it (within 4) gets a lane 3.5 long, warned only 80 ticks: cut 20-30, stun 30.
+  - *Lunge:* a diver 5 to 12 cells off gets a lane to just past them, warned 160: blunt 10-16, stun 60. It ends at
+    the far end and hangs winded for 240 ticks with its flank open, and side and back blows do half as much again.
+  - *Thrash:* a diver close beside or behind it (within 4, outside its front arc) gets a ring of 4 round it, warned
+    140: blunt 6-10, stun 80. It then turns to face them.
+  - It moves every 700 ticks or so (420 enraged), with warnings three fifths as long when enraged.
+- **Leaves:** its helmet (`OS_PitOldJawHelm`, a trophy) and the gizzard stones it ground its food with, polished green
+  (jade 10-20). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
+- **Built (13 Dec, cloud):** `OldJaw` in `PitOldJaw.cs`. Art: `tools/cesspit-art/art_oldjaw.py`. Its dishes are
+  still to come.
+
 ## At the sushi bars
 
 - Each leviathan's dishes are made at both sushi counters, from its meat only, by a cook of skill 10 or more.
@@ -199,5 +224,5 @@ when it walks. A claw as long as a cart, banded red and cream; legs like the tow
 2. Its dishes and lure at the bars.
 3. The Grotto Bull, the Ironfoot, the Amber Sleeper, the Wreck-Borer in turn, each with its dishes.
 4. Later: leviathans for the strata below the unbottom. The first is the Lash Viper of the open eye (13 Dec).
-5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh and
-   eighth are still to come.
+5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
+   fossil bed (13 Dec); the eighth's is still to come.
