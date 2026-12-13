@@ -6322,7 +6322,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref sweetsGiven, "sweetsGiven", 0);
             Scribe_Values.Look(ref boxesSold, "boxesSold", 0);
             Scribe_Values.Look(ref cupsChipped, "cupsChipped", 0);
-            Scribe_Values.Look(ref poursShown, "osPoursShown", 0);                  // THE STEADY HAND'S CUP (backlog 325)
+            Scribe_Values.Look(ref poursShown, "osPoursShown", 0);
+            Scribe_Values.Look(ref boardsServed, "osBoardsServed", 0);              // THE BONES OF THE BOARD (backlog 322)                  // THE STEADY HAND'S CUP (backlog 325)
             Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
             Scribe_Collections.Look(ref steadyRuns, "osSteadyRuns", LookMode.Value);
             Scribe_Collections.Look(ref steadyHands, "osSteadyHands", LookMode.Value);
@@ -11572,6 +11573,7 @@ namespace OpenSeas
         public const float ApprenticeNear = 12f, ShowPourXp = 150f;
         public const string ShownPourThought = "OS_Bar_ShownThePour";
         public int poursShown;
+        public int boardsServed;                     // THE BONES OF THE BOARD (backlog 322): leviathan moriawase served here
 
         bool ShowPour(ref string why)
         {
@@ -15743,6 +15745,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's dish reviewed: " + e, 81241069); }
             try { stars = PitLeviathanDishes.PlatterReview(this, diner, def, stars, ref why); }      // THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan moriawase reviewed: " + e, 81241163); }
+            try { if (!feast) stars += PitLeviathanDishes.Jar(this, diner, ref why); }      // THE BONES OF THE BOARD (PitLeviathanDishes.cs, backlog 322)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar of stick cards at the bar: " + e, 81241188); }
             try { if (!feast) stars = PitLeviathanDishes.Tusks(this, stars, ref why); }      // THE GROTTO BULL'S TUSKS (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's tusks over the counter: " + e, 81241078); }
             try { if (!feast) stars = PitLeviathanDishes.Operculum(this, stars, ref why); }      // THE IRONFOOT'S OPERCULUM (PitLeviathanDishes.cs)

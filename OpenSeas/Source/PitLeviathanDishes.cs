@@ -567,6 +567,8 @@ namespace OpenSeas
             if (!platterFor.TryGetValue(diner.thingIDNumber, out on)) on = new List<PitLeviathan>();
             platterFor.Remove(diner.thingIDNumber);
             on = InSlainOrder(on);       // named, and laid out, in the order they fell
+            try { CountBoard(bar); }      // THE BONES OF THE BOARD (backlog 322)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar of stick cards: " + e, 81241187); }
             why += on.Count == 0 ? ", a leviathan moriawase, though nobody could say of what" : ", a leviathan moriawase of " + Names(on) + ", which nobody alive has eaten all together";
             stars += PlatterStars * Mathf.Min(3, on.Count);
             // THE BOARD IN ORDER (backlog 321): the card on its stick says which fell first; a regular knows the story and asks
@@ -602,6 +604,33 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's bell for a moriawase: " + e, 81241164); }
             return stars;
+        }
+
+        // THE BONES OF THE BOARD (13 Dec, backlog 322). The stick cards off every leviathan moriawase a bar serves are kept
+        // (Building_SushiBar.boardsServed, saved); at JarAt boards they fill a jar, and the jar (OS_PitBoardJar) is put
+        // down by the bar with a message. Kept in the stock ring, it is a thing a curious guest asks to see: one diner in
+        // five (JarCurious), not at a feast, is shown it, JarStars more, and the review counts the cards.
+        public const string JarDef = "OS_PitBoardJar";
+        public const int JarAt = 25;
+        public const float JarStars = 0.25f, JarCurious = 0.2f;
+
+        static void CountBoard(Building_SushiBar bar)
+        {
+            bar.boardsServed++;
+            if (bar.boardsServed != JarAt || !bar.Spawned) return;
+            ThingDef jd = DefDatabase<ThingDef>.GetNamedSilentFail(JarDef);
+            if (jd == null) return;
+            Thing jar = ThingMaker.MakeThing(jd);
+            GenPlace.TryPlaceThing(jar, bar.InteractionCell, bar.Map, ThingPlaceMode.Near);
+            Messages.Message("The stick cards off " + JarAt + " leviathan boards served at " + bar.LabelCap + ", each with the three names on it in the cook's hand, have filled a jar. Keep it by the bar: the guests will want to see it.", new LookTargets(jar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public static float Jar(Building_SushiBar bar, Pawn diner, ref string why)
+        {
+            if (bar == null || !bar.Spawned || diner == null || !Rand.Chance(JarCurious)) return 0f;
+            if (bar.InReach(JarDef) == null) return 0f;
+            why += ", and shown the jar behind the bar, the stick cards of " + Mathf.Max(JarAt, bar.boardsServed) + " leviathan boards in it, the names on each in the cook's hand";
+            return JarStars;
         }
 
         // LEVIATHAN BUSHI (13 Dec). Leviathan meat rots like any other; smoked and dried hard as wood at the sushi counter

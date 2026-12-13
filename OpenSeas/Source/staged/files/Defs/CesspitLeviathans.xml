@@ -2255,4 +2255,38 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- THE BONES OF THE BOARD (PitLeviathanDishes.Jar, backlog 322, 13 Dec): the stick cards of the moriawase, kept. -->
+  <ThingDef>
+    <defName>OS_PitBoardJar</defName>
+    <label>jar of stick cards</label>
+    <description>A tall glass jar stuffed with the little bamboo sticks that stand in a leviathan moriawase, each with its paper card still on it and the three names written there in the cook's hand, in the order the leviathans fell. Every board the bar has served is in it. Guests ask to see it, and read the cards one by one, and ask which was the worst to fight.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/BoardJar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>0.2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
 </Defs>
