@@ -311,4 +311,29 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 392: the mill yard's leavings and its weeds. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpentMillstones</defName>
+    <label>spent millstones</label>
+    <description>Millstones that wore out, thrown down in the yard grass when the new pair came and never taken away: a runner lying flat with its harp of furrows worn smooth in the middle where the grinding was and the iron still rusting in its eye; two of them, one leaning up against the other where somebody meant to come back with a cart; one broken clean in two along its eye, the halves pulled apart. Moss has come up round their rims, and nettles round that. Taken apart: the stone, cut into blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpentMillstones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MillMeadow</defName>
+    <label>corn weeds</label>
+    <description>The weeds of the corn, that came to the mill in the farmers' sacks with the grain and were shaken out in the yard and came up there: poppies, red as anything down here, and cornflowers bluer; corncockle in magenta and ox-eye daisies; and where a sack split, the spilled wheat itself come up in a green tuft, half of it gone gold, with a poppy or two in it. Taken apart: an armful of hay.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MillMeadow</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

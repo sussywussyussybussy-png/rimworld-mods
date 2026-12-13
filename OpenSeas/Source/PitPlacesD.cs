@@ -140,6 +140,24 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 392) the mill yard round the buildings, kept clear by the country: the millstones that wore out, thrown
+            // down in the grass, and the weeds of the corn come up where the sacks were shaken out
+            ThingDef spent = F("SpentMillstones"), weeds = F("MillMeadow");
+            CellRect yardAll = Span(wx - 24, mill.minZ - 12, gran.maxX + 4, Mathf.Max(gran.maxZ, pondZ + 32) + 3);
+            CellRect[] built = { mill.ExpandedBy(2), house.ExpandedBy(2), gran.ExpandedBy(2), stable.ExpandedBy(2), veg.ExpandedBy(1), office };
+            for (int gx = 4; gx < p.map.Size.x - 4; gx += 6)
+                for (int gz = 4; gz < p.map.Size.z - 4; gz += 6)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-2, 2), 0, gz + Rand.RangeInclusive(-2, 2));
+                    if (!yardAll.Contains(c) || !p.In(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.Middle(c)) continue;
+                    bool inside = false;
+                    for (int k = 0; k < built.Length; k++) if (built[k].Contains(c)) { inside = true; break; }
+                    if (inside || (p.V(c) - pond).magnitude < 19f || Mathf.Abs(c.x - tx) <= 4 && c.z < mill.minZ || Mathf.Abs(c.x - wx) <= 3 || c.z <= river[c.x] + 10) continue;
+                    ThingDef d = Chance(0.22f) ? spent : weeds;
+                    if (d == null || !Chance(d == spent ? 0.9f : 0.6f)) continue;
+                    if (!G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, d, c.x, c.z);
+                }
         }
 
         // THE DROWNED POTTERY. "A country pottery sunk whole: a great bottle kiln, cold, its door bricked up for a firing
