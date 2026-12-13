@@ -56,6 +56,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref coinsIn, "osPitBarCoinsIn", 0);
             Scribe_Values.Look(ref coinsUp, "osPitBarCoinsUp", 0);
             Scribe_Values.Look(ref diverHostPlates, "osPitBarDiverHostPlates", 0);
+            Scribe_Collections.Look(ref menuServed, "osPitBarMenuServed", LookMode.Value);
+            Scribe_Values.Look(ref menuStep, "osPitBarMenuStep", 0);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && menuServed == null) menuServed = new List<string>();
         }
 
         public override void GameComponentTick()
@@ -395,6 +398,47 @@ namespace OpenSeas
             if (h.skills != null) h.skills.Learn(SkillDefOf.Social, DiverHostSocial, true);
             why += ", served by " + h.LabelShort + ", who has been down past the " + PitDiverTitle.Depth + "th layer";
             return stars + DiverHostStars;
+        }
+
+        // THE DEEP'S MENU (cloud bar round, 13 Dec). The pit bar keeps a list, chalked up behind the counter, of every kind of
+        // cesspit creature it has served a dish of (PitFeast.CreatureOf), at any pit bar, banquets included. At 10, 25, 50
+        // and 100 kinds a letter says so and every pit bar's name rises by MenuFame. The inspect pane counts the list and
+        // names the next mark.
+        public static readonly int[] MenuMarks = { 10, 25, 50, 100 };
+        public const float MenuFame = 3f;
+        public List<string> menuServed = new List<string>();
+        public int menuStep;
+        public static void MenuServed(Building_SushiBar bar, ThingDef dish)
+        {
+            PitBar pb = Get;
+            if (pb == null || bar == null || dish == null || bar.def.defName != BarDef) return;
+            ThingDef c = PitFeast.CreatureOf(dish);
+            if (c == null) return;
+            if (pb.menuServed == null) pb.menuServed = new List<string>();
+            if (pb.menuServed.Contains(c.defName)) return;
+            pb.menuServed.Add(c.defName);
+            if (pb.menuStep >= MenuMarks.Length || pb.menuServed.Count < MenuMarks[pb.menuStep]) return;
+            int mark = MenuMarks[pb.menuStep];
+            pb.menuStep++;
+            ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(BarDef);
+            if (bd != null)
+                foreach (Map m in Find.Maps)
+                    foreach (Thing t in m.listerThings.ThingsOfDef(bd))
+                    {
+                        Building_SushiBar b = t as Building_SushiBar;
+                        if (b != null) b.reputation = Mathf.Min(100f, b.reputation + MenuFame);
+                    }
+            Find.LetterStack.ReceiveLetter("The deep's menu: " + mark,
+                "With the " + c.label + " the board behind the counter at the pit bar has " + mark + " creatures of the cesspit chalked on it, each served at least once" + (mark >= 50 ? ": more than most people up top knew were down there." : ".") + "\n\n"
+                + "People come to read the board as much as to eat from it. The pit bar's name rises by " + MenuFame.ToString("0") + (pb.menuStep < MenuMarks.Length ? ". The next mark is " + MenuMarks[pb.menuStep] + "." : ". That is the last mark on the board."),
+                LetterDefOf.PositiveEvent, new LookTargets(bar));
+        }
+        public static string MenuLine()
+        {
+            PitBar pb = Get;
+            int n = pb == null || pb.menuServed == null ? 0 : pb.menuServed.Count;
+            if (n == 0) return null;
+            return "The deep's menu: " + n + " kinds of cesspit creature served" + (pb.menuStep < MenuMarks.Length ? " (next mark " + MenuMarks[pb.menuStep] + ")" : "") + ".";
         }
 
         // is name one of the names in "A", "A and B" or "A, B and C"?

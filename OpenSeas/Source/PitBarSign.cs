@@ -44,6 +44,8 @@ namespace OpenSeas
                     string rec = PitBar.RecordLine();                           // RECORD NIGHT
                     if (rec != null) add += "\n" + rec;
                     add += "\n" + PitPilgrims.Line();                            // THE NAME DRAWS THEM
+                    string menu = PitBar.MenuLine();                             // THE DEEP'S MENU
+                    if (menu != null) add += "\n" + menu;
                     PitBar pb = PitBar.Get;                                      // DIVERS IN SIGHT
                     if (pb != null && pb.diverPlates > 0) add += "\nPlates eaten watching a diver in the crystal water: " + pb.diverPlates + ".";
                     CesspitDive cd = CesspitDive.Get;                            // THE RECORD HOLDER AT THE BAR

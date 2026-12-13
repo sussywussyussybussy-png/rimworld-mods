@@ -14928,6 +14928,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's record night: " + e, 81241007); }
             try { if (!feast) stars = PitBar.DiverSeen(this, diner, stars, ref why); }      // DIVERS IN SIGHT (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] divers in sight of the pit bar: " + e, 81241009); }
+            try { PitBar.MenuServed(this, def); }      // THE DEEP'S MENU (PitBar.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the deep's menu at the pit bar: " + e, 81241042); }
             try { if (!feast) stars = PitBar.TodaysDepth(this, def, stars, ref why); }      // TODAY'S DEPTH (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] today's depth at the pit bar: " + e, 81241015); }
             try { if (!feast) stars = PitBar.SurfaceSeen(this, stars, ref why); }      // UP OUT OF THE WHIRLPOOL (PitBar.cs)

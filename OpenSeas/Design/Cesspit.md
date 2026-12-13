@@ -7685,3 +7685,6 @@ A visiting diner who rates a pit bar plate four stars or more throws a coin into
 
 ### Cloud bar round (13 Dec), a diver behind the counter
 When the pit bar's host carries the "pit diver" title (OS_PitDiverTitle, earned at layer 5) and stands within 8 cells of the bar, every plate is a quarter star better ("served by Okoro, who has been down past the 5th layer"). The host also gains 15 Social XP per plate. It doesn't apply when the host is the depth record holder, who already has the record holder bonus. Not at banquets. The inspect pane counts the plates. Code is `PitBar.DiverHost`; ErrorOnce 81241036. Not tested in game.
+
+### Cloud bar round (13 Dec), the deep's menu
+The pit bar keeps a list of every kind of cesspit creature it has served a dish of (`PitFeast.CreatureOf`), at any pit bar, banquets included. At 10, 25, 50 and 100 kinds, a letter names the creature that made the mark, and every pit bar's reputation rises by 3. The inspect pane shows "The deep's menu: N kinds of cesspit creature served (next mark M)". menuServed and menuStep are saved. Code is `PitBar.MenuServed`; ErrorOnce 81241042. Not tested in game.
