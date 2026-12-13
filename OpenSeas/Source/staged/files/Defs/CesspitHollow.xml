@@ -59,4 +59,16 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 239: boulders, thrown out round the craters or rolled down inside them, three ways (PitPlacesH.cs, HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RolledBoulder</defName>
+    <label>boulder</label>
+    <description>A boulder of the grey moon-stone, thrown out of the ground by whatever struck to make the craters, or come loose from a crater's wall long after and rolled down inside it, ploughing a track behind it that nothing has smoothed since. It sits in a skirt of the dust it shoved up. Some have split where they landed; some still wear a splash of black glass from the strike that threw them. Taken apart: the stone, in blocks, and a bead or two of the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RolledBoulder</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
 </Defs>

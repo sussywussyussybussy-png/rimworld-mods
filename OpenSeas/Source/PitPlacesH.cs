@@ -978,6 +978,35 @@ namespace OpenSeas
                         if (p.In(q) && !p.Middle(q) && !p.Solid(q)) p.Floor(q, p.lo);
                     }
                 }
+            // (round 239) boulders: some thrown out round the craters when they were struck, lying out on the dust, and some
+            // come loose from a crater's wall and rolled down inside it, the track they ploughed running back up to the rim
+            ThingDef boulder = F("RolledBoulder");
+            List<Vector3> pits = new List<Vector3>(great), stones = new List<Vector3>();
+            List<float> pitR = new List<float>(greatR);
+            pits.AddRange(mid);
+            pitR.AddRange(midR);
+            int nstones = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nstones * 10 && boulder != null && pits.Count > 0 && stones.Count < nstones; t++)
+            {
+                int i = Rand.Range(0, pits.Count);
+                bool rolled = Chance(0.45f);
+                Vector3 way = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                Vector3 at = pits[i] + way * (rolled ? pitR[i] * Rand.Range(0.5f, 0.72f) : pitR[i] + Rand.Range(4f, pitR[i] * 1.2f + 5f));
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || p.Middle(c)) continue;
+                bool ok = true;
+                foreach (Vector3 o in stones) if ((o - at).magnitude < 7f) ok = false;
+                if (!ok || !G_Room(p, boulder, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, boulder, c.x, c.z);
+                stones.Add(at);
+                if (!rolled) continue;
+                float back = pitR[i] - (at - pits[i]).magnitude;
+                for (float u = 1.5f; u < back; u += 1f)
+                {
+                    IntVec3 q = (at + way * u).ToIntVec3();
+                    if (Mathf.Repeat(u, 2f) < 1f && p.In(q) && !p.Middle(q) && !p.Solid(q)) p.Floor(q, p.lo);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the black maw
