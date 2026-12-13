@@ -53,4 +53,28 @@
     </graphicData>
   </ThingDef>
 
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClinkerHeaps</defName>
+    <label>clinker heap</label>
+    <description>What the smith swept out of the hearths and left by the door for the road menders: a heap of forge clinker, glassy black slag lumps pitted with bubbles and sheened blue where they cooled fast, with the grey-blue flakes of hammer scale scattered round it, a few bent nails, and a rasp worn smooth and thrown out. Taken apart: a little iron worth having back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClinkerHeaps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CastShoes</defName>
+    <label>cast horseshoe</label>
+    <description>A horseshoe cast by one of the smith's horses on the way in across the fields: a worn iron shoe lying in the poached mud by a gateway among the hoofprints and the buttercups, two of its nails still in it, the rust just coming, the toe worn bright. It would have been nailed over a door for luck, if anybody had found it. Taken apart: a shoe's worth of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CastShoes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
