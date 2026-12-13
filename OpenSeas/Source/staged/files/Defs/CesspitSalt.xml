@@ -120,4 +120,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 459: the SaltVotives's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltVotivesLit</defName>
+    <label>votives, candles lit</label>
+    <description>Votives at night: the pilgrims' candle ends at the feet of the salt pillars are lit after dark, each in its pool of wax, though nobody has been seen lighting them, and the little salt figures and the folded prayers stand warm in the light. Taken apart: a little silver, and wax.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltVotivesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 459: the WindowLight's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindowLightLit</defName>
+    <label>window light, burning</label>
+    <description>Window light at night: after dark the light under the cathedral floor burns stronger and deeper, a rose red, as if whatever is down there had turned up its lamp, and the leading of the window stands out black in it. Standing in it is warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindowLightLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

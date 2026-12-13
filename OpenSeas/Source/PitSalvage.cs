@@ -960,9 +960,11 @@ namespace OpenSeas
             { "FallenColumn",  new[] { Y("BlocksMarble", 4, 10) } },
             { "MarbleChips",   new[] { Y("BlocksMarble", 1, 2) } },
             { "LensShards",    new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } },
+            { "LensShardsLit", new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } }, // round 459: its night twin
             { "StarPlates",    new[] { Y("Silver", 1, 3) } },
             { "DomeSheets",    new[] { Y("Steel", 2, 5) } },
             { "SaltVotives",   new[] { Y("Silver", 1, 4) } },
+            { "SaltVotivesLit", new[] { Y("Silver", 1, 4) } }, // round 459: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal

@@ -125,4 +125,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 459: the LensShards's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LensShardsLit</defName>
+    <label>lens shards, glinting</label>
+    <description>Lens shards at night: the floor's stars are brighter after dark, and every curved shard of lens round the telescopes catches one and glints pale blue, so that the glass on the floor looks like a second, smaller sky. Taken apart: a little steel, perhaps a part.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LensShardsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
