@@ -315,6 +315,10 @@ namespace OpenSeas
                     // A caster on a deck aiming at its own deck: that deck's own cell under the cursor, on that deck
                     // (the framework then draws the aim on the deck, and the cast happens on the caster's own map).
                     // At another ship's deck: the aimed-spot stand-in there (see AimOff).
+                    // A jump at another ship's deck aims at the sea under it, like a jump from the sea, and lands on the
+                    // deck (Decks.Respawn_Post): the deck's own cell, read by the jump as a cell of the sea, sent the
+                    // jumper to the sea's far corner and off the map (the user, 13 Dec).
+                    if (d != map && IsJump(VerbOf(src))) { AimOff(caster, src, root, sea, ref __result); return; }
                     if (d != map) { AimOff(caster, src, d, dc, ref __result); return; }
                     if (__result.IsValid && __result.Cell == dc) return;
                     __result = new LocalTargetInfo(dc);
@@ -363,6 +367,7 @@ namespace OpenSeas
 
         // Jumps (jump packs, jump abilities) are aimed like abilities: at a spot, within range, whatever the hull hides.
         static bool IsJump(Verb v) { return v is Verb_Jump || v is Verb_CastAbilityJump; }
+        static Verb VerbOf(ITargetingSource src) { try { return src == null ? null : src.GetVerb; } catch { return null; } }
 
         static int lineLogged = -9999;
         static void Line_Post(Verb __instance, IntVec3 root, LocalTargetInfo targ, ref ShootLine resultingLine, ref bool __result, bool ignoreRange)
