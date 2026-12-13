@@ -527,6 +527,7 @@ namespace OpenSeas
             { "WarningStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 335: its night twin
             { "Knitbone",       new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },           // round 334: knitbone in the bone sand
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
+            { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "HopperSaltLit", new[] { Y("OS_SeaSalt", 2, 3) } },                                 // round 339: its night twin
             { "Moonwort",       new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },           // round 337: moonwort on the crater rims
@@ -580,6 +581,7 @@ namespace OpenSeas
             { "CloudberryPatchLit", new[] { Y("RawBerries", 4, 8) } },                             // round 299: its night twin
             { "MannaLichen",    new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                    // round 309: what the wind lets fall
             { "ThistledownDrift", new[] { Y("Cloth", 1, 3) } },                                // round 358: the drowned sky's thistledown
+            { "ThistledownDriftLit", new[] { Y("Cloth", 1, 3) } },                              // round 359: its night twin
             { "MannaLichenLit", new[] { Y("RawFungus", 1, 3), Y("Hay", 1, 2) } },                     // round 315: its night twin
             { "ListeningTrumpet", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 197: the beating heart
             { "ListeningTrumpetLit", new[] { Y("Steel", 6, 10), Y("Gold", 0, 1), Y("WoodLog", 3, 5) } },   // round 200: its night twin
@@ -738,6 +740,7 @@ namespace OpenSeas
             { "FallenWindlassLit", new[] { Y("WoodLog", 6, 10), Y("Cloth", 1, 2), Y("Steel", 1, 3) } }, // round 271: its night twin
             { "WellFern", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } },   // round 293: the wishing floor's hart's-tongue ferns
             { "ClootieThorn", new[] { Y("WoodLog", 2, 4), Y("Cloth", 2, 5) } },   // round 357: the wishing floor's clootie thorns
+            { "ClootieThornLit", new[] { Y("WoodLog", 2, 4), Y("Cloth", 2, 5) } }, // round 359: its night twin
             { "WellFernLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 2, 4) } }, // round 303: its night twin
             { "EmptyRope",     new[] { Y("Cloth", 2, 4) } },
             { "RopeLantern",   new[] { Y("Cloth", 2, 4), Y("Steel", 0, 2) } },

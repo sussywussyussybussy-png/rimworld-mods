@@ -104,4 +104,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 359: the SoundingPlate's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoundingPlateLit</defName>
+    <label>sounding plate, a lamp by it</label>
+    <description>A sounding plate with a listener's oil lamp set down on the sand beside it: they come out after dark, when the choir hums loudest, to watch the figures change, and leave the lamp burning for the next one. In its light the brass shines gold and the lines of sand stand up sharp as wire, shivering now and then and settling again. Taken apart: the brass of the plate and the iron peg.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoundingPlateLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

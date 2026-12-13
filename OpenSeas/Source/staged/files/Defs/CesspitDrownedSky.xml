@@ -174,4 +174,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 359: the ThistledownDrift's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ThistledownDriftLit</defName>
+    <label>thistledown drift, fireflies in it</label>
+    <description>A drift of thistledown with fireflies come down into it for the night, dozens of them, green-gold, lighting and going out among the white silk; now and then one lifts off and sails a little way and settles again, and a few parachutes go up with it. Taken apart: a sack of down, which will stuff a pillow.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ThistledownDriftLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,240,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
