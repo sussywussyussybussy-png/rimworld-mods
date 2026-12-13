@@ -7696,3 +7696,7 @@ Every place in the cesspit the colony has found (CesspitDive.seen) has a postcar
 ### Cloud bar round (13 Dec), served on pit glass
 
 Pit glass never quite warms up. A raw dish (Diners.StyleOf is raw) served at a pit sushi bar with pit glass in its reach is laid on a slab of it and stays cold to the last bite: a quarter star better, and the review says so (PitBar.OnGlass, in the review chain after A DIVER BEHIND THE COUNTER; not at banquets). Every eighth plate on glass a slab chips and one shard of the stock is used, with a mote. The inspect pane counts the plates (glassPlates, saved). The bar's InReach is now public for it. ErrorOnce 81241051. Not tested in game.
+
+### Cloud bar round (13 Dec), a ring for the napkin
+
+A kraken's sucker ring (OS_PitSuckerRing, the curio the kraken's arms leave on a diver's sleeve) in a pit sushi bar's reach becomes the napkin ring for its wealthiest guests: a wealthy diner or a magnate there has their napkin brought through it, toothed side in, and thinks a quarter star better of the place ("the napkin brought through a kraken's sucker ring, teeth and all"; PitBar.NapkinRing, in the review chain after SERVED ON PIT GLASS; not at banquets). The ring is kept, not used up. The inspect pane counts them (ringPlates, saved). ErrorOnce 81241055. Not tested in game.

@@ -59,6 +59,7 @@ namespace OpenSeas
             Scribe_Collections.Look(ref menuServed, "osPitBarMenuServed", LookMode.Value);
             Scribe_Values.Look(ref menuStep, "osPitBarMenuStep", 0);
             Scribe_Values.Look(ref glassPlates, "osPitBarGlassPlates", 0);
+            Scribe_Values.Look(ref ringPlates, "osPitBarRingPlates", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && menuServed == null) menuServed = new List<string>();
         }
 
@@ -465,6 +466,22 @@ namespace OpenSeas
             }
             why += ", laid on a slab of pit glass that kept it cold to the last bite";
             return stars + GlassStars;
+        }
+
+        // A RING FOR THE NAPKIN (cloud bar round, 13 Dec). A kraken's sucker ring in a pit bar's reach is the napkin ring
+        // for its wealthiest guests: a wealthy diner or a magnate there has their napkin brought through it, toothed side
+        // in, and thinks a quarter star better of the place for the story. The ring is kept, not used. The inspect pane
+        // counts them.
+        public const float RingStars = 0.25f;
+        public int ringPlates;
+        public static float NapkinRing(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            if (bar == null || diner == null || bar.def.defName != BarDef || Diners.Purse(diner) < Diners.Wealthy) return stars;
+            if (bar.InReach(PitKrakenArms.Ring) == null) return stars;
+            PitBar pb = Get;
+            if (pb != null) pb.ringPlates++;
+            why += ", the napkin brought through a kraken's sucker ring, teeth and all";
+            return stars + RingStars;
         }
 
         // POSTCARDS FROM BELOW (cloud bar round, 13 Dec). Every place in the cesspit the colony has found (CesspitDive.seen)
