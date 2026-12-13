@@ -2221,6 +2221,36 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 464) still bare in places, out on the grey plain and the dark seas: on the grey, the scuffs where a
+            // boot or a sledge opened the dust and the orange soil showed under it, and now and then what the walkers left
+            // behind, a golf ball, a photograph, a hammer and a feather; on the seas, lumps of their black basalt full of
+            // gas holes. On a grid half a step off round 410's, never in a crater nor beside anything standing
+            ThingDef soil = F("OrangeSoil"), basaltD = F("BasaltChunks"), keeps = F("Mementos");
+            for (int z = 10; soil != null && basaltD != null && keeps != null && z < p.H - 7; z += 6)
+                for (int x = 10; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf != p.main && tf != p.lo) continue;
+                    ThingDef what = null;
+                    if (tf == p.lo) { if (Chance(0.4f)) what = basaltD; }
+                    else if (Chance(0.03f)) what = keeps;
+                    else if (Chance(0.18f)) what = soil;
+                    if (what == null) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < pitR[i] + 1.5f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the black maw

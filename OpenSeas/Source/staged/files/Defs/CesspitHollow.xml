@@ -265,4 +265,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 464: the moonlit hollow's dust (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OrangeSoil</defName>
+    <label>orange soil</label>
+    <description>A scuff in the grey dust of the hollow where a boot or a dragged sledge opened it, and under the grey, startling, orange: a soil of fine glass beads, orange and red and a few black, that came up out of a fire fountain when the hollow was young. The grey is pushed up in ridges round it and the bootprints go on past. Taken apart: a handful of the glass beads.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OrangeSoil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 464: the moonlit hollow's dust (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BasaltChunks</defName>
+    <label>basalt chunks</label>
+    <description>Lumps of the dark seas' basalt lying on the floor of the sea they came from: black, heavy, full of round gas holes where the lava frothed as it cooled, and here and there a green glint of olivine. Taken apart: stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BasaltChunks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 464: the moonlit hollow's dust (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Mementos</defName>
+    <label>left behind</label>
+    <description>Something the walkers left behind on the grey dust, among their bootprints: a golf ball and the divot it was hit from, and a second ball further off; or a family photograph in a clear plastic sleeve, face up, everybody in it smiling; or a hammer and a falcon's feather lying side by side, dropped together to see which would land first. Nobody will come back for them. Taken apart: whatever it is, to keep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Mementos</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

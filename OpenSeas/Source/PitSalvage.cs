@@ -972,6 +972,9 @@ namespace OpenSeas
             { "Portholes",     new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },
             { "PortholesLit", new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },  // round 463: its night twin
             { "Ballast",       new[] { Y("BlocksGranite", 4, 9) } },
+            { "OrangeSoil",    new[] { Y("OS_PitGlass", 1, 3) } },         // round 464: the moonlit hollow's dust
+            { "BasaltChunks",  new[] { Y("BlocksSlate", 3, 7) } },
+            { "Mementos",      new[] { Y("Gold", 0, 1), Y("Cloth", 0, 1) } },
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal
