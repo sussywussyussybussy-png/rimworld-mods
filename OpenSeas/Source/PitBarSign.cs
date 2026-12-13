@@ -43,6 +43,7 @@ namespace OpenSeas
                     float deep = PitBar.DepthFactor(__instance);                // THE PRICE OF THE DEEP
                     string rec = PitBar.RecordLine();                           // RECORD NIGHT
                     if (rec != null) add += "\n" + rec;
+                    add += "\n" + PitPilgrims.Line();                            // THE NAME DRAWS THEM
                     PitBar pb = PitBar.Get;                                      // DIVERS IN SIGHT
                     if (pb != null && pb.diverPlates > 0) add += "\nPlates eaten watching a diver in the crystal water: " + pb.diverPlates + ".";
                     CesspitDive cd = CesspitDive.Get;                            // THE RECORD HOLDER AT THE BAR

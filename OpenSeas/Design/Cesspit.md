@@ -7660,3 +7660,7 @@ Files: Source/PitBar.cs (DiverSeen; saved), Source/PitBarSign.cs, Source/SushiBa
 ### Cloud bar round (13 Dec), the record holder at the bar
 Whoever holds the colony's depth record (CesspitDive.deepestBy, once it is past the second layer) is known at the pit sushi bar. A diner who finishes a plate there while one of them is awake within 10 cells, in sight, thinks a quarter star better of it ("and Okoro, who has been deeper than anyone, was at the bar"), and the holder is glad to be known (OS_PitThought_KnownAtTheBar, +3 for half a day). Not at banquets. The inspect pane names the holder and counts the diners who saw them. ErrorOnce 81241011.
 Files: Source/PitBar.cs (RecordHolder; saved), Source/PitBarSign.cs, Source/SushiBar.cs (Finished), Defs Cesspit.xml
+
+### Cloud bar round (13 Dec), the name draws them
+The pit pilgrims come oftener as the pit bar's name grows: every five to nine days as before, every four to seven from a reputation of 50, every three to five from 75 (the best pit bar's name counts), and from 75 one more of them comes each time. A pilgrim who goes home from a plate of four and a half stars or better sends others: the next party comes within a day or two ("and will send others"), and the parties so sent are counted. The pit bar's inspect pane says how often they come.
+Files: Source/PitPilgrims.cs (Interval, BestRep, WordOfMouth, Line; saved), Source/SushiBar.cs (the pilgrim's tip), Source/PitBarSign.cs

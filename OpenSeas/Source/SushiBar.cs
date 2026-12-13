@@ -15167,7 +15167,7 @@ namespace OpenSeas
             try
             {
                 string pilgrim; int pilgrimTip = PitPilgrims.Tip(this, diner, silver, out pilgrim);      // PIT PILGRIMS (PitPilgrims.cs)
-                if (pilgrimTip > 0) { Pay(pilgrimTip); why += pilgrim; }
+                if (pilgrimTip > 0) { Pay(pilgrimTip); why += pilgrim; why += PitPilgrims.WordOfMouth(stars); }       // THE NAME DRAWS THEM
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a pit pilgrim's tip: " + e, 81224453); }
             try { MoneyPlate(diner, def, silver); }       // RUNNING COSTS (BarMoney.cs): the plate's bill against its cost

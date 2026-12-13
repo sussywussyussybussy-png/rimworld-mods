@@ -12,6 +12,10 @@
 // (Reviewers.Column), the next pilgrims come within a day or so and one or two of them are the column's readers, in
 // pit helmets: they tip 40% of the plate, and the pit bar's host, asked all about the hole over supper, has
 // OS_PitThought_ToldTheTourists (+3).
+// THE NAME DRAWS THEM (cloud bar round, 13 Dec; Interval, WordOfMouth, sent). The pit bar's reputation brings them
+// oftener: every four to seven days from a name of 50, every three to five from 75, and from 75 one more of them comes
+// each time. A pilgrim who goes home from a plate of four and a half stars or better sends others: the next party comes
+// within a day or two (sent counts them, for the bar's inspect pane).
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -31,6 +35,7 @@ namespace OpenSeas
         int next = -1;
         int columnDivers;                   // DIVER-TOURISTS: readers of a column on the cesspit still to come
         string columnPaper;                 // the paper that printed it
+        public int sent;                    // THE NAME DRAWS THEM: parties hurried along by a happy pilgrim's word
 
         public PitPilgrims(Game g) { }
         public static PitPilgrims Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitPilgrims>(); } }
@@ -42,6 +47,7 @@ namespace OpenSeas
             if (pilgrims == null) pilgrims = new Dictionary<int, int>();
             Scribe_Values.Look(ref columnDivers, "osPitPilgrimsColumnDivers");
             Scribe_Values.Look(ref columnPaper, "osPitPilgrimsColumnPaper");
+            Scribe_Values.Look(ref sent, "osPitPilgrimsSent");
         }
 
         // A reviewer's column about the cesspit (Reviewers.Column): n readers will come, sooner than pilgrims would.
@@ -61,7 +67,7 @@ namespace OpenSeas
             if (now % 2500 != 77) return;
             try
             {
-                if (next < 0) { next = now + Rand.Range(5, 9) * Day; return; }
+                if (next < 0) { next = now + Interval(); return; }
                 if (next - now > Day)       // TODAY'S CATCH (round 1282): a rare dish on the board brings them sooner
                 {
                     Building_SushiBar b0 = Bar();
@@ -70,10 +76,48 @@ namespace OpenSeas
                 if (now < next) return;
                 Building_SushiBar bar = Bar();
                 if (bar == null) return;
-                if (Come(bar)) next = now + Rand.Range(5, 9) * Day;
+                if (Come(bar)) next = now + Interval();
                 else next = now + Day / 4;
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] pit pilgrims: " + e, 81224451); next = now + Day; }
+        }
+
+        // the best name among the colony's pit bars
+        public static float BestRep()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PitBar.BarDef);
+            float best = 0f;
+            if (def == null) return 0f;
+            foreach (Map m in Find.Maps)
+                foreach (Thing t in m.listerThings.ThingsOfDef(def))
+                {
+                    Building_SushiBar b = t as Building_SushiBar;
+                    if (b != null && b.Faction == Faction.OfPlayer && b.reputation > best) best = b.reputation;
+                }
+            return best;
+        }
+        public static int Interval()
+        {
+            float r = BestRep();
+            return r >= 75f ? Rand.Range(3 * Day, 5 * Day) : r >= 50f ? Rand.Range(4 * Day, 7 * Day) : Rand.Range(5 * Day, 9 * Day);
+        }
+        public static string Line()
+        {
+            PitPilgrims g = Get;
+            float r = BestRep();
+            string every = r >= 75f ? "every three to five days, and more of them" : r >= 50f ? "every four to seven days" : "every five to nine days (oftener once its name is 50)";
+            return "Pilgrims come " + every + "." + (g != null && g.sent > 0 ? " Parties sent by a happy pilgrim's word: " + g.sent + "." : "");
+        }
+        // a pilgrim goes home pleased: the next party comes sooner. What the review adds.
+        public static string WordOfMouth(float stars)
+        {
+            PitPilgrims g = Get;
+            if (g == null || stars < 4.5f) return "";
+            int now = Find.TickManager.TicksGame, soon = now + Rand.Range(Day, 2 * Day);
+            if (g.next >= 0 && g.next <= soon) return "";
+            g.next = soon;
+            g.sent++;
+            return ", and will send others";
         }
 
         static Building_SushiBar Bar()
@@ -112,7 +156,7 @@ namespace OpenSeas
             if (!RCellFinder.TryFindRandomPawnEntryCell(out edge, map, CellFinder.EdgeRoadChance_Neutral) || !map.reachability.CanReach(edge, bar.InteractionCell, PathEndMode.OnCell, walk)) return false;
             string catchLine = PitCatchBoard.Line(map);
             int readers = columnDivers;
-            int n = readers > 0 ? readers + Rand.RangeInclusive(0, 1) : Rand.RangeInclusive(1, 3) + (catchLine != null ? 1 : 0);
+            int n = readers > 0 ? readers + Rand.RangeInclusive(0, 1) : Rand.RangeInclusive(1, 3) + (catchLine != null ? 1 : 0) + (bar.reputation >= 75f ? 1 : 0);
             var party = new List<Pawn>();
             int[] count = new int[4];
             for (int i = 0; i < n; i++)
