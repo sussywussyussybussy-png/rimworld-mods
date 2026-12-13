@@ -227,4 +227,24 @@
     <pathCost>20</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 307: the TarRushes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarRushesLit</defName>
+    <label>tar-pit rushes, a rushlight burning among them</label>
+    <description>A clump of tar-pit rushes at night with a rushlight burning among them in an iron nip on a three-legged foot: a rush peeled to its pith and dipped in the tar, which burns an hour with a smoky yellow flame, and the tar-gatherers cut them where they stand and light their own way home with them. Taken apart: the rushes, cut, which do for thatch or fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarRushesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

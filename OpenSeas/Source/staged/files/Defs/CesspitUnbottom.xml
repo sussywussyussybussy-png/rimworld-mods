@@ -115,4 +115,24 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <!-- Round 307: the SeaBeans's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaBeansLit</defName>
+    <label>sea beans, a beachcomber's lantern by them</label>
+    <description>Sea beans at night with a beachcomber's lantern set down by them, for the beans come up out of the cracks in the dark and the combers walk the slab edges with their lanterns low to catch the shine of a wet sea heart before the water takes it back. Taken apart: the beans, which charm-sellers still buy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaBeansLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

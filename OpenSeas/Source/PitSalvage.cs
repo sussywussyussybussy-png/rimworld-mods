@@ -388,6 +388,7 @@ namespace OpenSeas
             { "MiredCart",      new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },   // round 273: the tar pits' mired carts
             { "SkimmingRaft",   new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 289: the skimmers' rafts
             { "TarRushes",      new[] { Y("Hay", 2, 4) } },                                     // round 304: the tar pits' rushes
+            { "TarRushesLit", new[] { Y("Hay", 2, 4) } },                                        // round 307: its night twin
             { "ScavengerDen",   new[] { Y("Leather_Plain", 2, 4), Y("ElephantTusk", 0, 1) } },       // round 292: what the scavengers dragged home
             { "SkimmingRaftLit", new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 291: its night twin
             { "MiredCartLit", new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },      // round 275: its night twin
@@ -417,6 +418,7 @@ namespace OpenSeas
             { "PeggedHide",     new[] { Y("Leather_Plain", 4, 8), Y("OS_SeaSalt", 0, 2) } },          // round 290: the tanners' hides
             { "PeggedHideLit", new[] { Y("Leather_Plain", 4, 8), Y("OS_SeaSalt", 0, 2) } },            // round 295: its night twin
             { "Glasswort",      new[] { Y("Hay", 2, 4), Y("OS_SeaSalt", 0, 2) } },                    // round 306: the salt marsh's samphire
+            { "GlasswortLit", new[] { Y("Hay", 2, 4), Y("OS_SeaSalt", 0, 2) } },                       // round 307: its night twin
             { "CrockFloatLit", new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                      // round 279: its night twin
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
@@ -476,6 +478,7 @@ namespace OpenSeas
             { "LiftedSlab",     new[] { Y("BlocksSlate", 6, 12) } },                             // round 260: the unbottom's broken floor
             { "RisenLead",      new[] { Y("Steel", 3, 6), Y("Cloth", 0, 2) } },                    // round 284: the leads that found no bottom
             { "SeaBeans",       new[] { Y("Silver", 1, 3) } },                                       // round 305: drift seeds sold as charms
+            { "SeaBeansLit", new[] { Y("Silver", 1, 3) } },                                           // round 307: its night twin
             { "SurveyStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: its night twin
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
             { "ChainedHookLit",  new[] { Y("Steel", 25, 40) } },   // round 245: its night twin

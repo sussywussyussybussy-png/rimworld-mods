@@ -257,6 +257,9 @@ namespace OpenSeas
             new Shift("WellFern", "WellFernLit", 0.4f, false, null, null),                      // round 303: a wisher's candle among the well ferns
             new Shift("StarJelly", "StarJellyLit", 0.4f, false, null, null),                    // round 303: a star-watcher's lantern by the star jelly
             new Shift("EiderNest", "EiderNestLit", 0.4f, false, null, null),                    // round 303: a down-gatherer's lantern by the eider nests
+            new Shift("Glasswort", "GlasswortLit", 0.4f, false, null, null),                    // round 307: a samphire-picker's lantern by the glasswort
+            new Shift("SeaBeans", "SeaBeansLit", 0.4f, false, null, null),                      // round 307: a beachcomber's lantern by the sea beans
+            new Shift("TarRushes", "TarRushesLit", 0.4f, false, null, null),                    // round 307: a tar-gatherer's rushlight among the rushes
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

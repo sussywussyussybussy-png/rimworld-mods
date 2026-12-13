@@ -217,4 +217,24 @@
     <passability>Standable</passability>
     <pathCost>14</pathCost>
   </ThingDef>
+  <!-- Round 307: the Glasswort's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlasswortLit</defName>
+    <label>glasswort, a picker's lantern by it</label>
+    <description>A bed of glasswort at night with a picker's lantern stood in the mud beside it, for the samphire-pickers go out on the marsh after dark when the heat is off the salt and cut the young tips into a basket by its light; the light catches on the glassy stems and makes the red ones redder. Taken apart: the green stems, and the salt dried out of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlasswortLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>14</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
