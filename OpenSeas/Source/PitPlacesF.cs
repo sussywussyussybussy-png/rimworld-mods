@@ -374,6 +374,42 @@ namespace OpenSeas
                 Put(p, cones, c.x, c.z);
                 coneAt.Add(p.V(c));
             }
+
+            // Round 458: the floor between. At the feet of the pillars, what the pilgrims leave: little figures carved out of
+            // the salt, candle ends, prayers folded small. On the window in the floor, the light coming up through the
+            // salt-glass with the dark of the leading across it. Everywhere else, hopper crystals grown where the brine stood.
+            // After the rim, so the rim is as it was; never near the middle or crowding what is up
+            ThingDef votD = F("SaltVotives"), lightD = F("WindowLight"), hopD = F("SaltHoppers");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool byPillar = false;
+                    for (int dx = -3; dx <= 3 && !byPillar; dx++)
+                        for (int dz = -3; dz <= 3 && !byPillar; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null && q.GetEdifice(p.map).def == pillar) byPillar = true;
+                        }
+                    TerrainDef t = c.GetTerrain(p.map);
+                    bool glass = (t == p.hi || t == p.lo) && (c.InHorDistOf(p.mid, 22f) || (Mathf.Abs(c.x - mx) <= 3 && c.z > mz - south && c.z < mz + north - 4));
+                    ThingDef what = null;
+                    if (glass) { if (Chance(0.55f)) what = lightD; }
+                    else if (byPillar) { if (Chance(0.45f)) what = votD; }
+                    else if (Chance(0.3f)) what = hopD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- THE BONE CHOIR

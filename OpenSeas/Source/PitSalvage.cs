@@ -962,6 +962,7 @@ namespace OpenSeas
             { "LensShards",    new[] { Y("Steel", 0, 1), Y("ComponentIndustrial", 0, 1) } },
             { "StarPlates",    new[] { Y("Silver", 1, 3) } },
             { "DomeSheets",    new[] { Y("Steel", 2, 5) } },
+            { "SaltVotives",   new[] { Y("Silver", 1, 4) } },
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal
