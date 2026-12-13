@@ -45,8 +45,10 @@ def fit(im, pad=6):
     return out.resize((W * S, W * S), Image.LANCZOS)
 
 
-def save_all(name, east, north):
+def save_all(name, east, north, flip=False):
+    # east must face right (head to the right); flip=True for a side view drawn head to the left
     e, n = fit(east), fit(north)
+    if flip: e = e.transpose(Image.FLIP_LEFT_RIGHT)
     e.resize((224, 224), Image.LANCZOS).save(os.path.join(T, 'FishAnimal', name + '_east.png'))
     n.resize((224, 224), Image.LANCZOS).save(os.path.join(T, 'FishAnimal', name + '_north.png'))
     n.transpose(Image.FLIP_TOP_BOTTOM).resize((224, 224), Image.LANCZOS).save(os.path.join(T, 'FishAnimal', name + '_south.png'))
@@ -437,8 +439,8 @@ def pea(top_view):
     return outlined(im, 1.2)
 
 
-save_all('Fish_Pit_BlackDrum', drum_side(), drum_top())
-save_all('Fish_Pit_Wreckfish', wreck_side(), wreck_top())
-save_all('Fish_Pit_Cockeye', cockeye_side(), cockeye_top())
+save_all('Fish_Pit_BlackDrum', drum_side(), drum_top(), flip=True)
+save_all('Fish_Pit_Wreckfish', wreck_side(), wreck_top(), flip=True)
+save_all('Fish_Pit_Cockeye', cockeye_side(), cockeye_top(), flip=True)
 save_all('Fish_Pit_PeaCrab', pea(0), pea(1))
 print('ok')

@@ -74,6 +74,9 @@ until the cesspit is "PERFECT".
    file that names it means hands off.
 10. **Leave `Decks.cs` and `PrismAtSea.cs` alone.** They are someone else's work.
 11. Don't push to any branch but `cooking-update`. Don't open a PR unless the player asks.
+12. **Creature art: the `_east` view faces right** (head to the right); `_north` has the head at the top and `_south`
+    is `_north` flipped. Draw the side view head-right, or pass `flip=True` to `save_all`. Check a new creature's
+    east view beside an old one (Bowhead, Garibaldi) before committing.
 
 ## Layout toolkit (PitLayouts.cs / PitPlaces*.cs)
 

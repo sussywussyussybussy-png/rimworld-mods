@@ -45,8 +45,10 @@ def fit(im, pad=6):
     return out.resize((W * S, W * S), Image.LANCZOS)
 
 
-def save_all(name, east, north):
+def save_all(name, east, north, flip=False):
+    # east must face right (head to the right); flip=True for a side view drawn head to the left
     e, n = fit(east), fit(north)
+    if flip: e = e.transpose(Image.FLIP_LEFT_RIGHT)
     e.resize((224, 224), Image.LANCZOS).save(os.path.join(T, 'FishAnimal', name + '_east.png'))
     n.resize((224, 224), Image.LANCZOS).save(os.path.join(T, 'FishAnimal', name + '_north.png'))
     n.transpose(Image.FLIP_TOP_BOTTOM).resize((224, 224), Image.LANCZOS).save(os.path.join(T, 'FishAnimal', name + '_south.png'))
@@ -401,8 +403,8 @@ def pyrosome(top):
     return out.rotate(90, resample=Image.BICUBIC)
 
 
-save_all('Fish_Pit_Daggertooth', dagger_side(), dagger_top())
+save_all('Fish_Pit_Daggertooth', dagger_side(), dagger_top(), flip=True)
 save_all('Fish_Pit_Atolla', atolla_side(), atolla_top())
-save_all('Fish_Pit_Coffinfish', coffin_side(), coffin_top())
+save_all('Fish_Pit_Coffinfish', coffin_side(), coffin_top(), flip=True)
 save_all('Fish_Pit_Pyrosome', pyrosome(False), pyrosome(True))
 print('ok')
