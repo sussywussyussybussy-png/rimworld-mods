@@ -350,4 +350,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 454: the brine lake's flats and silt (PitPlacesH.cs, the round 413 scatter, widened; art_brineflats.py). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltedBirds</defName>
+    <label>pickled birds</label>
+    <description>Birds that came down on the brine lake and were pickled where they lay on the white crust: a grebe, a swallow, a bat, calcified through and white as plaster, wings half open, every feather kept. The brine does it. Nothing rots here; it only goes white.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltedBirds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RedCrust</defName>
+    <label>red crust</label>
+    <description>The red and orange crust on the silt at the brine lake's edge, where the things that love salt more than anything live in the last of the brine as it dries: blotched blood-red and rust and orange, cracked, with a rim of white salt round each patch. From above, the whole shore looks bruised.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RedCrust</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FlamingoFeathers</defName>
+    <label>flamingo feathers</label>
+    <description>Moulted flamingo feathers on the silt round the brine lake, pink, coral and white, curled, now and then a black flight feather among them, and the webbed prints of the birds that dropped them walking on through the mud. The pink is from the brine shrimp they eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FlamingoFeathers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

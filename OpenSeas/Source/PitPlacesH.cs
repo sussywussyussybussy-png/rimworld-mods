@@ -450,7 +450,7 @@ namespace OpenSeas
             // (round 413) still bare: the shingle, the beach round the lake and the dark patches back from it, where the alkali
             // flies lie in mats; and the open brine, where the brine shrimp bloom pink in swirls. Off the jetty's line, never
             // beside anything standing or floating
-            ThingDef fliesD = F("AlkaliFlies"), bloomD = F("ShrimpBloom");
+            ThingDef fliesD = F("AlkaliFlies"), bloomD = F("ShrimpBloom"), birdsD = F("SaltedBirds"), crustD = F("RedCrust"), featherD = F("FlamingoFeathers");
             for (int sx = 7; fliesD != null && bloomD != null && sx < p.W - 7; sx += 6)
                 for (int sz = 7; sz < p.H - 7; sz += 6)
                 {
@@ -475,7 +475,23 @@ namespace OpenSeas
                         if (!Chance(fromLake < R + 30f ? 0.6f : 0.45f)) continue;
                         what = fliesD;
                     }
-                    else continue;
+                    // (round 454) the salt flats and the silt were still bare: on the white crust near the lake, the birds
+                    // that came down on it and were pickled where they lay, white as plaster; on the silt by the shore, the
+                    // red crust of the salt-loving things that live in the brine's edge; and the flamingos' moulted
+                    // feathers everywhere they walk, thicker near the water
+                    else if (tf == p.hi)
+                    {
+                        if (fromLake > R + 60f || !Chance(0.3f)) continue;
+                        what = birdsD;
+                    }
+                    else
+                    {
+                        float roll = Rand.Value;
+                        if (fromLake < R + 40f) { if (roll < 0.35f) what = crustD; else if (roll < 0.52f) what = featherD; else continue; }
+                        else if (roll < 0.26f) what = featherD;
+                        else continue;
+                    }
+                    if (what == null) continue;
                     bool ok = true;
                     for (int dx = -1; dx <= 1 && ok; dx++)
                         for (int dz = -1; dz <= 1 && ok; dz++)
