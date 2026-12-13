@@ -2810,6 +2810,42 @@ namespace OpenSeas
                     if (skin < 19 || !G_Room(p, styeD, c, 1) || !G_Joined(p, c, 60)) continue;
                     Put(p, styeD, c.x, c.z);
                 }
+            // (round 412) still bare: the white of the eye, where fine vessels wander in, finer at every branch; and the
+            // lids' wide skin, come up in goosebumps where something walked on it. Never on the iris, the pupil, a crease or
+            // the lid's rim, nor beside anything standing
+            ThingDef capD = F("Capillaries"), gooseD = F("Goosebumps");
+            for (int sx = 7; capD != null && gooseD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 7; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    Vector3 lc = local(p.V(c));
+                    float uc = Mathf.Clamp(lc.x / hw, -1f, 1f), outC = Mathf.Abs(lc.z) - hh * (1f - uc * uc);
+                    bool inEye = Mathf.Abs(lc.x / hw) < 1f && outC < 0f;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (inEye)
+                    {
+                        if (tf != p.main || lc.magnitude < iris + 2.5f || outC > -3f) continue;        // the white only, off the lid's rim
+                        what = capD;
+                        if (!Chance(0.7f)) continue;
+                    }
+                    else
+                    {
+                        if (tf != lid || (Mathf.Abs(lc.x / hw) < 1f && outC < 8f)) continue;             // the skin, off the rim and its lashes
+                        what = gooseD;
+                        if (!Chance(0.5f)) continue;
+                    }
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the upside-down sea

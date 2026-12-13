@@ -71,4 +71,31 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 412: the open eye's capillaries and goosebumps (PitPlacesH.cs, EyeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Capillaries</defName>
+    <label>capillaries</label>
+    <description>Fine vessels in the white of the eye, red going to purple, wandering and branching and finer at every branch until they are too fine to follow, with a faint flush round them where the eye is tired. They come and go. An eye this size must be very tired indeed, and it has not closed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Capillaries</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Goosebumps</defName>
+    <label>goosebumps</label>
+    <description>A patch of the lid's skin come up in goosebumps, each a raised pale bump with a fine dark hair standing straight up out of it, as tall as a finger. They rise where something has walked on the skin, and go down again slowly after, so a diver's way across the lid can be read behind them for an hour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Goosebumps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
