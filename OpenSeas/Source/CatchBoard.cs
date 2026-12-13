@@ -991,6 +991,17 @@ namespace OpenSeas
                         else if (served > 0) lines.Add("Every fish of the season has had its first plate served.");
                     }
                     if (poor.Count > 0) lines.Add("Poor this season (a step worse): " + Some(poor) + ".");
+                    // NEXT SEASON'S NOTICE (cloud bar round, 13 Dec): three days before the season turns, what comes in with it
+                    int soon = BarProgress.DaysToNextSeason(map);
+                    if (soon > 0)
+                    {
+                        int nx = (idx + 1) % 4;
+                        int[] styleOf = { Diners.Grilled, Diners.Raw, Diners.Fried, Diners.Stew };
+                        var coming = new List<string>();
+                        for (int i = 0; i < kinds.Count; i++)
+                            if (kinds[i] != null && FishTiers.InSeason(kinds[i], nx) > 0 && FishTiers.InSeason(kinds[i], idx) <= 0) coming.Add(kinds[i].label);
+                        lines.Add("Coming " + (soon == 1 ? "tomorrow" : "in " + soon + " days") + ", with " + new[] { "spring", "summer", "autumn", "winter" }[nx] + ": " + Diners.TasteLabel(styleOf[nx]) + " into fashion" + (coming.Count > 0 ? ", and at their best: " + Some(coming) : "") + ".");
+                    }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's fish: " + e, 81223416); }

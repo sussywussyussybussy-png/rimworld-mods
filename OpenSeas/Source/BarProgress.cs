@@ -1058,6 +1058,21 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the season's last day: " + e, 81223872); }
             return false;
         }
+        // NEXT SEASON'S NOTICE (cloud bar round, 13 Dec): how many days until the season turns, if it is three or fewer
+        // (1: tomorrow); else 0. On a map with no season, 0.
+        public static int DaysToNextSeason(Map map)
+        {
+            if (map == null || SeasonIndex(map) < 0) return 0;
+            try
+            {
+                Vector2 at = Find.WorldGrid.LongLatOf(map.Tile);
+                Season now = GenLocalDate.Season(map);
+                for (int k = 1; k <= 3; k++) if (GenDate.Season(Find.TickManager.TicksAbs + k * 60000L, at) != now) return k;
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the days to the next season: " + e, 81241025); }
+            return 0;
+        }
+
         public static string NextSeasonName(Map map)
         {
             try

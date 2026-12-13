@@ -5974,6 +5974,12 @@ many lie on the map (not forbidden) beside its name, "(12 in store)", and those 
 in orange, so the fishers know what to go for.
 Files: Source/CatchBoard.cs (Dialog_CatchBoard.DrawCalendar)
 
+### Cloud bar round (13 Dec), next season's notice
+For the last three days of a season the catch board's reading gains a line: "Coming in 2 days, with summer: raw fish
+into fashion, and at their best: ..." naming the style about to come into fashion and the fish at their best next
+season that are not at their best now (BarProgress.DaysToNextSeason). ErrorOnce 81241025.
+Files: Source/BarProgress.cs (DaysToNextSeason), Source/CatchBoard.cs (Lines)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6014,7 +6020,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 23. ~~**Season box on the prep list.**~~ Done 13 Dec (cloud). Bills the catch board's prep list writes are ticked "fish in season only" by themselves when the board's own toggle says so, and the list notes which plates wait for a fish to come into season.
 24. **Best of the tank.** A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
 25. ~~**In store on the calendar.**~~ Done 13 Dec (cloud). On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
-26. **Next season's notice.** Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
+26. ~~**Next season's notice.**~~ Done 13 Dec (cloud). Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
 27. **All the firsts.** Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
 28. **The first is saved.** A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.
 29. **Farewell on the board.** In a season's last three days the catch board names the fish about to go out and how many of each are in store, under "last of the season".
