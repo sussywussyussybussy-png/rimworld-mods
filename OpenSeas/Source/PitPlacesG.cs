@@ -2388,6 +2388,33 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, ropes, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, ropes, c.x, c.z);
                 }
+            // (round 434) the plates between the ropes were still a fifth bare: Pele's tears on the black glass, drops of
+            // the fountain that froze in the air and fell as glass, and grey ash drifted into the dark hollows; clear of
+            // the middle, the cone and its lake, and everything already standing
+            ThingDef tearsDef = F("PeleTears"), ashDef = F("AshDrifts");
+            for (int z = 8; z < p.H - 8; z += 6)
+                for (int x = 8; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || (v - cone).magnitude < 14f) continue;
+                    TerrainDef ter = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (ter == glass) { if (Chance(0.4f)) what = tearsDef; }
+                    else if (ter == deep) { if (Chance(0.5f)) what = ashDef; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    foreach (Vector3 q in potAt) if ((q - v).magnitude < 3f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the tar pits

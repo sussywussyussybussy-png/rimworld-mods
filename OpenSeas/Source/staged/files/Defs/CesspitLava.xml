@@ -182,4 +182,29 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 434: Pele's tears on the black glass and ash drifts in the hollows (PitPlacesG.cs LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PeleTears</defName>
+    <label>Pele's tears</label>
+    <description>Drops of lava flung up in the fountain that froze in the air before they came down and fell as glass: black teardrops the size of a fingertip, glossy, with a green-gold sheen when the light catches them, each drawn to a little point behind where it was pulled out of the spray. A few still have a whisker of golden glass hair on them. They lie on the black glass where they fell, a handful at a time. Taken apart: the drops themselves, which crack in two with a ping if you squeeze them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PeleTears</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AshDrifts</defName>
+    <label>ash drifts</label>
+    <description>Grey volcanic ash, fine as flour, that settled out of the water after an eruption and drifted into the hollows of the lava field: soft lumpy mounds rippled crosswise by the current, darker in the troughs, a few red-black cinders lying on top. A foot put in it goes in to the ankle and comes out grey. Taken apart: nothing but ash, which makes a good lye and a poor floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AshDrifts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
