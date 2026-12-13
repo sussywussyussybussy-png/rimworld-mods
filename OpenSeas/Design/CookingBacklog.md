@@ -5827,12 +5827,20 @@ Check: with a whale-mended net (round 490) fishing, haul it until a relic comes 
 it behind a bar's counter, on the host's side; with the house dish in stock, about a third of diners take it with
 the note. On the diners' side it does nothing.
 
+### Cloud bar round (13 Dec), the house bottle on the shelf
+While a bar within six cells keeps a house bottle (houseCups), a bottle shelf shows it standing at its front:
+bigger than the regulars' bottles, clear glass with a paper seal tied with red cord over the stopper, and the
+sake drawn to the level of the cups left (a tenth lower with each cup). Three layers (HouseBottleGlass, -Sake,
+-Front), drawn by BarMap.DrawHouseBottle; Building_BottleShelf.HouseBar finds the bar.
+Files: Source/SushiBar.cs, Source/BottleShelf.cs, Source/AudioGen/cloud/PitArt_SushiBar.py (housebottle),
+Textures/OpenSeas/Cooking/HouseBottleGlass.png, HouseBottleSake.png, HouseBottleFront.png
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
 ## Backlog of ideas (Part 6)
 Ranked. Build the top one fully, strike it, add new ones each round.
-1. **The house bottle on the shelf.** The house's own bottle is drawn on the shelf, larger and with a paper
+1. ~~**The house bottle on the shelf.**~~ Done 13 Dec (cloud). The house's own bottle is drawn on the shelf, larger and with a paper
     seal, its level falling as the cups go.
 2. **Aged for the house.** A vintage or aged bottle set aside as the house's own gives fifteen cups and a
     quarter more on the tip instead of a fifth.

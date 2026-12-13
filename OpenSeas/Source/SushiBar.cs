@@ -18224,7 +18224,6 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             List<Thing> shelves = map.listerThings.ThingsOfDef(shelfDef);
             if (shelves.Count == 0) return;
             int n = Building_BottleShelf.Shown();
-            if (n <= 0) return;
             if (bottleMats == null)
                 bottleMats = new Material[]
                 {
@@ -18259,7 +18258,33 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
                     }
                     Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), lean, new Vector3(0.22f, 1f, 0.36f)), bm, 0);
                 }
+                Building_SushiBar house = Building_BottleShelf.HouseBar(t);
+                if (house != null) DrawHouseBottle(at, y + 0.012f, house.houseCups);
             }
+        }
+
+        // THE HOUSE BOTTLE ON THE SHELF: the house's own bottle stands at the front of the shelf, bigger than the
+        // regulars' and sealed with paper and a red cord, its sake drawn to the level of the cups still in it.
+        static Material houseGlassMat, houseSakeMat, houseFrontMat;
+        const float HouseW = 0.3f, HouseH = 0.6f;
+        const float SakeBottom = -0.383f * HouseH, SakeTop = 0.109f * HouseH, SakeW = 0.5625f * HouseW;
+        static void DrawHouseBottle(Vector3 at, float y, int cups)
+        {
+            if (houseGlassMat == null)
+            {
+                houseGlassMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleGlass", ShaderDatabase.Transparent);
+                houseSakeMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleSake", ShaderDatabase.Transparent);
+                houseFrontMat = MaterialPool.MatFrom("OpenSeas/Cooking/HouseBottleFront", ShaderDatabase.Transparent);
+            }
+            float x = at.x + 0.26f, z = at.z - 0.14f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.identity, new Vector3(HouseW, 1f, HouseH)), houseGlassMat, 0);
+            float full = Mathf.Clamp01(cups / (float)Building_SushiBar.HouseCupsFull);
+            if (full > 0f)
+            {
+                float h = (SakeTop - SakeBottom) * full;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.002f, z + SakeBottom + h / 2f), Quaternion.identity, new Vector3(SakeW, 1f, h)), houseSakeMat, 0);
+            }
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(x, y + 0.004f, z), Quaternion.identity, new Vector3(HouseW, 1f, HouseH)), houseFrontMat, 0);
         }
 
         public override void MapComponentUpdate()
