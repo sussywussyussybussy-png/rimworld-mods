@@ -328,6 +328,25 @@ namespace OpenSeas
                 LetterDefOf.PositiveEvent, at != null ? new LookTargets(at) : LookTargets.Invalid);
         }
 
+        // THE FIRST IS SAVED (backlog 28, cloud bar round, 13 Dec; keptFirst, saved as year:season:fish). A fish whose first of
+        // the season is still to be served can be marked "keep for the first plate" (a button on any stack of it): while
+        // its first is pending, no bill takes it but one of the bars' own dishes (SeasonBills), so the triple tip does not
+        // go into somebody's lunch. Once the first is served the mark lapses by itself.
+        public List<string> keptFirst = new List<string>();
+        public bool KeptFirst(Map map, ThingDef fish)
+        {
+            if (keptFirst == null || keptFirst.Count == 0 || !FirstPending(map, fish)) return false;
+            return keptFirst.Contains(GenLocalDate.Year(map) + ":" + BarProgress.SeasonIndex(map) + ":" + fish.defName);
+        }
+        public void SetKeptFirst(Map map, ThingDef fish, bool on)
+        {
+            if (map == null || fish == null) return;
+            if (keptFirst == null) keptFirst = new List<string>();
+            string key = GenLocalDate.Year(map) + ":" + BarProgress.SeasonIndex(map) + ":" + fish.defName;
+            if (on) { if (!keptFirst.Contains(key)) keptFirst.Add(key); while (keptFirst.Count > 60) keptFirst.RemoveAt(0); }
+            else keptFirst.Remove(key);
+        }
+
         // FIRSTS ON THE BOARD (CatchBoard.cs, Lines): is this fish's first of the season still to be served?
         public bool FirstPending(Map map, ThingDef fish)
         {
@@ -776,6 +795,8 @@ namespace OpenSeas
             Scribe_Collections.Look(ref lost, "lostDishes", LookMode.Value);
             Scribe_Collections.Look(ref firstOf, "firstOfSeason", LookMode.Value);
             Scribe_Collections.Look(ref allFirsts, "allFirsts", LookMode.Value);
+            Scribe_Collections.Look(ref keptFirst, "keptFirst", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && keptFirst == null) keptFirst = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && allFirsts == null) allFirsts = new List<string>();
             Scribe_Collections.Look(ref lostNote, "lostDishNotes", LookMode.Value);
             Scribe_Values.Look(ref lostCount, "lostDishCount");

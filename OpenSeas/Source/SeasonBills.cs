@@ -13,6 +13,10 @@
 // before anything else; untick the legendary fish in the bill's own filter to keep them back. The best grade in stock
 // is worked out again every few seconds of game time, per bill.
 //
+// THE FIRST IS SAVED (backlog 28, cloud bar round, 13 Dec; BarWorld.keptFirst). A stack of a fish whose first of the
+// season is still to be served has a button, "Keep for the first plate". With it on, while that first is pending, no
+// bill but one of this mod's dishes may take that fish (here, in Allowed_Post), so a colonist's meal does not use it up.
+//
 // Which bills are ticked is kept in the world's save by the bill's own load id. The lookups are cached per bill
 // because the game asks the question for every candidate stack.
 // C# 5.
@@ -34,6 +38,12 @@ namespace OpenSeas
         {
             MethodInfo allowed = AccessTools.Method(typeof(Bill), "IsFixedOrAllowedIngredient", new[] { typeof(Thing) });
             if (allowed != null) h.Patch(allowed, null, new HarmonyMethod(typeof(SeasonBills), "Allowed_Post"));
+            try
+            {
+                MethodInfo giz = AccessTools.DeclaredMethod(typeof(ThingWithComps), "GetGizmos");
+                if (giz != null) { h.Patch(giz, null, new HarmonyMethod(typeof(SeasonBills), "Gizmos_Post")); notes.Add("cooking: a fish whose first of the season is pending can be kept for the first plate"); }
+            }
+            catch (Exception e) { notes.Add("cooking: keep for the first plate NOT made: " + e.Message); }
             billField = AccessTools.Field(typeof(Dialog_BillConfig), "bill");
             MethodInfo window = AccessTools.Method(typeof(Dialog_BillConfig), "DoWindowContents", new[] { typeof(Rect) });
             if (allowed != null && billField != null && window != null)
@@ -122,6 +132,32 @@ namespace OpenSeas
             return tier;
         }
 
+        static IEnumerable<Gizmo> Gizmos_Post(IEnumerable<Gizmo> __result, ThingWithComps __instance)
+        {
+            foreach (Gizmo g in __result) yield return g;
+            Command_Toggle keep = null;
+            try
+            {
+                BarWorld w = BarWorld.Get;
+                Thing t = __instance;
+                Map map = t == null ? null : t.MapHeld;
+                if (w != null && map != null && !(t is Pawn) && t.def.category == ThingCategory.Item && FishTiers.Of(t.def) >= 0 && w.FirstPending(map, t.def))
+                {
+                    ThingDef fish = t.def;
+                    keep = new Command_Toggle
+                    {
+                        defaultLabel = "Keep for the first plate",
+                        defaultDesc = "Nobody has served the first " + fish.label + " of the season yet, and that plate tips triple. With this on, no bill takes " + fish.label + " but the bars' own dishes until the first is served, so it does not go into somebody's lunch. It lapses by itself once the first plate has gone out.",
+                        icon = fish.uiIcon,
+                        isActive = () => w.KeptFirst(map, fish),
+                        toggleAction = delegate { w.SetKeptFirst(map, fish, !w.KeptFirst(map, fish)); }
+                    };
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the keep-for-the-first-plate button: " + e, 81241033); }
+            if (keep != null) yield return keep;
+        }
+
         // A dish bill: one of this mod's recipes with a fish somewhere in what it may take.
         static bool DishBill(Bill bill)
         {
@@ -135,6 +171,12 @@ namespace OpenSeas
             {
                 // RESERVED IN THE TANK: a fish a waiting diner pointed at goes into no bill but the one ordered for it
                 if (Building_SushiBar.Spoken(__0, __instance)) { __result = false; return; }
+                try                                                     // THE FIRST IS SAVED
+                {
+                    BarWorld kw = BarWorld.Get;
+                    if (kw != null && kw.keptFirst != null && kw.keptFirst.Count > 0 && !DishBill(__instance) && FishTiers.Of(__0.def) >= 0 && __instance.Map != null && kw.KeptFirst(__instance.Map, __0.def)) { __result = false; return; }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] keeping the first plate's fish: " + e, 81241032); }
                 try                                                     // BEST OF THE TANK
                 {
                     int mine = FishTiers.Of(__0.def);
