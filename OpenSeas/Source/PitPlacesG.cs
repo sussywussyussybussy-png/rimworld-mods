@@ -2099,6 +2099,34 @@ namespace OpenSeas
                     Put(p, sulph, c.x, c.z);
                     pools.Add(v);
                 }
+            // (round 422) the black silt away from the chimneys was still bare: near the rift, swarms of the pale vent shrimp
+            // grazing the warm silt, each with the bright patch on its back where its eyes should be; further out, and on
+            // the deep patches, vent snow, the white flakes of the rift's bacteria blown out of the chimneys and settling
+            // like snowfall. Never on the crust or in the rift, nor by the hole, nor beside anything standing
+            ThingDef shrimpD = F("VentShrimp"), snowD = F("VentSnow");
+            for (int sx = 7; shrimpD != null && snowD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    float off = Mathf.Abs(G_Dot(p.V(c) - o, side));
+                    if (off < 13f) continue;
+                    ThingDef what;
+                    if (tf == p.main) { bool nearRift = off < 32f; if (!Chance(nearRift ? 0.45f : 0.4f)) continue; what = nearRift ? shrimpD : snowD; }
+                    else if (tf == deep) { if (!Chance(0.35f)) continue; what = snowD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the lava gardens
