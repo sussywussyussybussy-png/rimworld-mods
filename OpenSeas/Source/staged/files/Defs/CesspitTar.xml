@@ -179,4 +179,24 @@
     <passability>Standable</passability>
     <pathCost>10</pathCost>
   </ThingDef>
+  <!-- Round 291: the SkimmingRaft's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkimmingRaftLit</defName>
+    <label>skimming raft, a lantern on it</label>
+    <description>A skimmer's raft out on the tar at night with a lantern set on its boards, for the pitch lifts cleanest in the cool after dark; the light lies on the black round it in a long shine, and whoever poled out to it is not on it. Taken apart: the planks, and the pitch on them, which burns.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkimmingRaftLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

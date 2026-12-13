@@ -75,4 +75,23 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 291: the RhubarbPots's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RhubarbPotsLit</defName>
+    <label>rhubarb pots, a candle among them</label>
+    <description>The forced rhubarb at night with a candle stood among the pots, for the growers lift the lids and pull the pale stalks by candlelight only, so the light does not turn them green and sour; in the stillness you can hear it growing, a soft creak and pop under the terracotta. Taken apart: the stalks, and the pots.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RhubarbPotsLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

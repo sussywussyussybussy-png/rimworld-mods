@@ -108,6 +108,7 @@ namespace OpenSeas
             { "MarketStall",    new[] { Y("RawPotatoes", 2, 6), Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },   // round 132: the greengrocer's stall
             { "MarketStallLit",    new[] { Y("RawPotatoes", 2, 6), Y("WoodLog", 2, 4), Y("Cloth", 1, 2) } },   // round 145: its night twin
             { "PackingCases",   new[] { Y("WoodLog", 2, 4), Y("@snack", 0, 1) } },             // round 134: the cases, the tea chest
+            { "PackingCasesLit", new[] { Y("WoodLog", 2, 4), Y("@snack", 0, 1) } },             // round 291: its night twin
             { "VacancyCard",    new[] { Y("WoodLog", 1, 2), Y("Cloth", 1, 3) } },              // round 137: the frame, the lace
             { "VacancyCardLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 1, 3) } },              // round 141: its night twin
             { "PlaybillHoarding", new[] { Y("WoodLog", 4, 8) } },                         // round 138: the boards
@@ -380,6 +381,7 @@ namespace OpenSeas
             { "PitchedSnagLit", new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },       // round 263: its night twin
             { "MiredCart",      new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },   // round 273: the tar pits' mired carts
             { "SkimmingRaft",   new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 289: the skimmers' rafts
+            { "SkimmingRaftLit", new[] { Y("WoodLog", 4, 8), Y("Chemfuel", 1, 3), Y("Steel", 0, 1) } },   // round 291: its night twin
             { "MiredCartLit", new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },      // round 275: its night twin
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
@@ -577,6 +579,7 @@ namespace OpenSeas
             { "InkSlab",       new[] { Y("Steel", 1, 2) } },                                       // round 151: the brayer
             { "PaperBales",    new[] { Y("Steel", 1, 2) } },                                       // round 151: the straps
             { "RhubarbPots",   new[] { Y("RawBerries", 2, 5) } },                                  // round 151: the forced stalks
+            { "RhubarbPotsLit", new[] { Y("RawBerries", 2, 5) } },                                  // round 291: its night twin
             { "TomatoVines",   new[] { Y("RawBerries", 2, 6) } },                                  // round 151: the red ones
             { "FallenBooks",   new[] { Y("WoodLog", 3, 6) } },
             { "CharredBeam",   new[] { Y("WoodLog", 2, 5) } },
