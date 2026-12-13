@@ -6489,6 +6489,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's following: " + e, 81223742); }
             try { if (MoreComing) p = Mathf.RoundToInt(p * MoreComingPatience); }        // BACK IN AN HOUR
             catch (Exception e) { Log.ErrorOnce("[Open Seas] back in an hour, seated: " + e, 81241059); }
+            try { p = Mathf.RoundToInt(p * PitLeviathanDishes.ViperStare(this)); }        // THE LASH VIPER'S HEAD (PitLeviathanDishes.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's head: " + e, 81241110); }
             return p;
         }
 
@@ -16239,6 +16241,8 @@ namespace OpenSeas
             try { if (InReach(PitLeviathanDishes.LivingAmberDef) != null) sb.AppendLine(PitLeviathanDishes.Lamplit(Map) ? "The living amber stands by the counter with the lamps shining through it: every diner swears the small thing in it moved (+" + PitLeviathanDishes.AmberLamplit.ToString("0.0#") + " stars)." : "The living amber stands by the counter: every diner looks into it (+" + PitLeviathanDishes.AmberStars.ToString("0.0#") + " stars; more after dark, with the lamps behind it)."); }
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.BladesDef) != null) sb.AppendLine("The Wreck-Borer's shell-blades stand by the counter: every diner asks about them, and tips more for the story (x" + PitLeviathanDishes.BladesTip.ToString("0.00") + ")."); }
+            catch (Exception) { }
+            try { if (InReach(PitLeviathanDishes.ViperHeadDef) != null) sb.AppendLine("The Lash Viper's head stands by the counter: the seated diners stare at it longer than they mean to (patience x" + PitLeviathanDishes.ViperPatience.ToString("0.00") + ")."); }
             catch (Exception) { }
             try { if (InReach(FireworksCrate) != null) sb.AppendLine("A crate of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5."); }      // FIREWORKS TO ORDER
             catch (Exception) { }

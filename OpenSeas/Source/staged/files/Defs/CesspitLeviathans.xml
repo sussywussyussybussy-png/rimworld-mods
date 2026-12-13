@@ -1248,4 +1248,148 @@
       <li>Manufactured</li>
     </thingCategories>
   </ThingDef>
+
+  <!-- the Lash Viper's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the hotpot on a stove -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LashViper</defName>
+    <label>lash viper sashimi</label>
+    <description>The Lash Viper's pale gold flesh cut so thin the slate shows through it, each slice left with a thread of its yellow skin freckled black along one edge, and laid overlapping round and round the plate in a coil, the way it lay among the lashes. In the middle of the coil sits a glass dish the size of a thumbnail with one bead of its venom in it, and a fine brush: the cook touches the brush to the bead and the bead to each slice, and the eater's lips tingle and go quiet. It is sweet and very clean. Whoever eats it has something of the viper's quickness for a day: they strike and they are not where the blow lands.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLashViper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>390</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ViperHotpot</defName>
+    <label>lash viper hotpot</label>
+    <description>Chunks of the Lash Viper, skin and all, simmered in a black iron pot with greens and chillies and one whole vial of its own venom, cooked down for half a day until every bit of the harm has gone out of it and only the numbness is left. The broth is gold and the lips go quiet at the first spoon and the whole mouth by the third. Whoever eats it is numbed for a day: what hurts hurts much less.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureViperHotpot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitViperQuick</defName>
+    <label>the viper's quickness</label>
+    <description>A plate of lash viper sashimi, a touch of its venom on every slice, and for a day the eater has something of the Lash Viper's quickness: they strike surer, and are not where the blow lands.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.86, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>4</MeleeHitChance>
+          <MeleeDodgeChance>8</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitVenomNumb</defName>
+    <label>venom-numbed</label>
+    <description>A bowl of lash viper hotpot, a whole vial of its venom cooked down in it until only the numbness was left, and for a day the eater is numbed through: what hurts hurts much less.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LashViper</defName>
+    <label>make lash viper sashimi</label>
+    <description>Cut the Lash Viper's pale gold flesh thin enough to see through, lay it in a coil, and set a bead of its venom in the middle. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making lash viper sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LashViper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LashViper</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LashViper>1</OS_Dish_Signature_LashViper>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ViperHotpot</defName>
+    <label>make lash viper hotpot</label>
+    <description>Simmer chunks of the Lash Viper with a whole vial of its venom for half a day, until only the numbness is left. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making lash viper hotpot.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LashViper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_PitViperVenom</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LashViper</li><li>OS_PitViperVenom</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ViperHotpot>1</OS_Dish_Signature_ViperHotpot>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
 </Defs>

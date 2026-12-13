@@ -41,8 +41,15 @@
 //    borer has a shipwright's hands for a day (OS_PitShipwrightHands: they build faster).
 //  - ITS SHELL-BLADES AT A BAR (Blades, in the tip): the Wreck-Borer's shell-blades (OS_PitBorerBlades) in a bar's reach:
 //    every diner asks about them, and the story of the wrecks is worth BladesTip more in the tip.
+//  - THE LASH VIPER: lash viper sashimi (OS_Dish_Signature_LashViper, raw: the pale gold flesh cut thin and laid in a
+//    coil, a bead of its venom in the middle touched to every slice) and lash viper hotpot (OS_Dish_Signature_ViperHotpot,
+//    cooked, also on a stove: one vial of its venom, OS_PitViperVenom, cooked down in the pot until only the numbness is
+//    left). Whoever eats the sashimi has the viper's quickness for a day (OS_PitViperQuick: surer in melee, harder to
+//    hit); whoever eats the hotpot is numbed for a day (OS_PitVenomNumb: pain counts half).
+//  - ITS HEAD AT A BAR (ViperStare, in PatienceAt): the Lash Viper's head (OS_PitViperHead) in a bar's reach: seated
+//    diners stand and stare at it longer than they mean to, and their patience runs ViperPatience longer.
 // ErrorOnce 81241068-70, 81241077-78, 81241086-87 (87 in SushiBar.cs), 81241094-95 (95 in SushiBar.cs), 81241102-03
-// (103 in SushiBar.cs). Not tested in game. C# 5.
+// (103 in SushiBar.cs), 81241109-10 (110 in SushiBar.cs). Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -63,6 +70,8 @@ namespace OpenSeas
         public const float AmberStars = 0.2f, AmberLamplit = 0.4f;
         public const string BorerSashimiDef = "OS_Dish_Signature_WreckBorer", KeelSmokedDef = "OS_Dish_Signature_KeelSmoked", GrindDef = "OS_PitBorerGrind", HandsDef = "OS_PitShipwrightHands", BladesDef = "OS_PitBorerBlades";
         public const float BladesTip = 1.15f;
+        public const string ViperSashimiDef = "OS_Dish_Signature_LashViper", HotpotDef = "OS_Dish_Signature_ViperHotpot", QuickDef = "OS_PitViperQuick", NumbDef = "OS_PitVenomNumb", ViperHeadDef = "OS_PitViperHead";
+        public const float ViperPatience = 1.25f;
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
             { "OS_Dish_Signature_LanternThief", "LanternThief" },
@@ -75,6 +84,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_FirstSeaSoup", "AmberSleeper" },
             { "OS_Dish_Signature_WreckBorer", "WreckBorer" },
             { "OS_Dish_Signature_KeelSmoked", "WreckBorer" },
+            { "OS_Dish_Signature_LashViper", "LashViper" },
+            { "OS_Dish_Signature_ViperHotpot", "LashViper" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -120,6 +131,7 @@ namespace OpenSeas
             if (eaten.def.defName == EscargotDef || eaten.def.defName == SmokedFootDef) { IronfootAte(p, eaten.def.defName == EscargotDef); return; }
             if (eaten.def.defName == AmberSashimiDef || eaten.def.defName == FirstSeaSoupDef) { SleeperAte(p, eaten.def.defName == AmberSashimiDef); return; }
             if (eaten.def.defName == BorerSashimiDef || eaten.def.defName == KeelSmokedDef) { BorerAte(p, eaten.def.defName == BorerSashimiDef); return; }
+            if (eaten.def.defName == ViperSashimiDef || eaten.def.defName == HotpotDef) { ViperAte(p, eaten.def.defName == ViperSashimiDef); return; }
             if (eaten.def.defName != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -184,6 +196,30 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten keel-smoked borer, smoked over the keel it was boring, and for a day they have a shipwright's hands.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Wreck-Borer's dishes: " + e, 81241102); }
+        }
+
+        // the Lash Viper's dishes: the sashimi's quickness, the hotpot's numbness
+        static void ViperAte(Pawn p, bool sashimi)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(sashimi ? QuickDef : NumbDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned) return;
+                if (sashimi) Messages.Message(p.LabelShort + " has eaten lash viper sashimi, a touch of its venom on every slice, and their lips have gone quiet: for a day they have something of the viper's quickness.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten lash viper hotpot, its venom cooked down to nothing but the numbness, and for a day what hurts hurts much less.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's dishes: " + e, 81241109); }
+        }
+
+        // the Lash Viper's head by the counter: the seated diners stand and stare at it, and wait the longer for it
+        public static float ViperStare(Building_SushiBar bar)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(ViperHeadDef) == null) return 1f;
+            return ViperPatience;
         }
 
         // the Wreck-Borer's shell-blades by the counter: every diner asks, and the story is worth a better tip

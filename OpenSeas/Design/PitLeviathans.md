@@ -147,8 +147,11 @@ suit. It lives coiled among the open eye's lash fans and cannot be told from the
   it is caught, blunt 30). Moves every 820 ticks or so (480 enraged), warnings three fifths as long enraged.
 - **Leaves:** its head (`OS_PitViperHead`, a trophy), its venom (`OS_PitViperVenom`, 2-4 vials), and the eye's tears
   (sea salt 20-40). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
-- **Dishes (to come):** *lash viper sashimi* (raw, pale gold and sweet) and a dish with the faintest trace of its
-  venom, which tingles.
+- **Dishes (13 Dec):** *lash viper sashimi* (raw: the pale gold flesh cut thin and laid in a coil, a bead of its venom
+  touched to every slice) gives `OS_PitViperQuick` for a day (melee hit +4, dodge +8); *lash viper hotpot* (one vial of
+  its venom cooked down with the meat until only the numbness is left; counter or stove) gives `OS_PitVenomNumb` for a
+  day (pain ×0.5). Its head in a bar's reach: the seated diners stare at it longer than they mean to, and wait ×1.25
+  as long (`PitLeviathanDishes.ViperStare`, in `PatienceAt`). Art `tools/cesspit-art/art_viperdishes.py`.
 - **Built (13 Dec, cloud):** `LashViper` in `PitLashViper.cs`. Art `tools/cesspit-art/art_lashviper.py`.
 
 ## At the sushi bars
