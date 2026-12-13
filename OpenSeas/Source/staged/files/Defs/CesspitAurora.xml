@@ -258,4 +258,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 402: frost flowers in the dark hollows and the belugas' rubbing beds on the dark silt (PitPlacesG.AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFlowers</defName>
+    <label>frost flowers</label>
+    <description>Rosettes of feathery ice grown up out of the black grit in the shelf's hollows, where the coldest water lies still and nothing stirs it: each a star of fronds as fine as frost on a window, barbed all down their length, and the tips of them holding the curtains' green and rose long after the curtain has moved on. They break at a touch and grow back by the next night. Taken apart: nothing but cold water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFlowers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BelugaRubbings</defName>
+    <label>beluga rubbings</label>
+    <description>Beds of gravel out on the dark silt that the belugas come to every summer, to drag themselves over the stones on their backs and their bellies and rub their old skin off: long lanes scraped clear through the gravel, and the skin left lying in pale curled sheets, thin as paper, the whales going away whiter than they came. Divers who come on a bed while the belugas are at it say they sing the whole time. Taken apart: a scrap of the skin, tough as hide.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BelugaRubbings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

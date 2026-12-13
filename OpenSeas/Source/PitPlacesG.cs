@@ -1840,6 +1840,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, chart, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, chart, c.x, c.z);
                 }
+            // (round 402) the dark hollows of black grit were bare, and the wide dark silt between the curtains still thin:
+            // frost flowers grown up out of the grit in the hollows, where the coldest water lies still; and out on the silt
+            // the belugas' rubbing beds, gravel they drag themselves over to rub their old skin off; flat, off the floes and
+            // the ring, clear of everything already down; laid last, so nothing before them moves
+            ThingDef frostF = F("FrostFlowers"), rubbing = F("BelugaRubbings");
+            for (int z = 7; z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = under == p.lo ? frostF : under == p.main ? rubbing : null;
+                    if (what == null || !Chance(what == frostF ? 0.5f : 0.3f)) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || (v - ring).magnitude < 10f) continue;
+                    bool ok = true;
+                    for (int i = 0; i < floes.Count && ok; i++) if ((floes[i] - v).magnitude < floeR[i] + 2f) ok = false;
+                    foreach (Vector3 o in hums) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in colonies) if ((o - v).magnitude < 5f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brine vents

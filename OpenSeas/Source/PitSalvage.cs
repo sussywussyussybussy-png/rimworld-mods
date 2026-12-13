@@ -615,6 +615,7 @@ namespace OpenSeas
             { "CottongrassLit", new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                     // round 323: its night twin
             { "WatchersChart",  new[] { Y("BlocksSlate", 0, 1) } },                              // round 373: the watchers' charts in the silt
             { "WatchersChartLit", new[] { Y("BlocksSlate", 0, 1) } },                             // round 375: its night twin
+            { "BelugaRubbings", new[] { Y("Leather_Plain", 0, 1) } },                              // round 402: the belugas' moulted skin
             { "SpiralTrails",   new[] { Y("OS_SeaSalt", 0, 1) } },                               // round 376: the acorn worms' trails
             { "SpiralTrailsLit", new[] { Y("OS_SeaSalt", 0, 1) } },                               // round 379: its night twin
             { "ShatterCones",   new[] { Y("BlocksGranite", 0, 1) } },                            // round 377: the fallen stars' shatter cones
