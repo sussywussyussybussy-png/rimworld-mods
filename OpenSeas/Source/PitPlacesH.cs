@@ -2241,6 +2241,26 @@ namespace OpenSeas
                 }
                 if (gotE > 0) beds.Add(v);
             }
+            // (round 354) the open flesh was bare between the veins and the camps: wherever the pilgrims knelt they laid a heart
+            // of candle stubs on the warm floor and strewed petals in it, in the chambers and out over the layer alike; never
+            // on a vein, never crowding anything already down
+            ThingDef candleD = F("CandleHeart");
+            for (int z = 10; candleD != null && z < p.H - 10; z += 11)
+                for (int x = 10; x < p.W - 10; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!c.InBounds(p.map) || p.Solid(c) || p.Middle(c) || c.GetTerrain(p.map) != p.main || !Chance(0.45f)) continue;
+                    bool near = false;
+                    for (int dx = -4; dx <= 4 && !near; dx++)
+                        for (int dz = -4; dz <= 4 && !near; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) near = true;
+                            else if (Mathf.Abs(dx) <= 2 && Mathf.Abs(dz) <= 2 && q.GetTerrain(p.map) == blood) near = true;
+                        }
+                    if (near || !G_Room(p, candleD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, candleD, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the open eye

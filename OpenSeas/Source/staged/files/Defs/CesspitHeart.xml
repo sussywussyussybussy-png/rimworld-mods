@@ -184,4 +184,16 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CandleHeart</defName>
+    <label>candle heart</label>
+    <description>A heart laid out on the warm floor in stubs of candle, red and white by turns, with rose petals strewn inside it: the pilgrims who come down to the great heart make them where they kneel, and light them, and go on. Some have a little tin heart set in the middle; some have burnt down to nothing, the stubs knocked over by somebody passing in the dark. The floor beats under them all the while, and the flames lean with it. Taken apart: the petals, and the wax, which is no use to anyone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CandleHeart</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
