@@ -580,6 +580,7 @@ namespace OpenSeas
             { "Fish_Pit_StarchCuttle", new[] { 0.504f, 0.455f, 0.366f, 0.223f, 0.504f } },
             { "Fish_Pit_StarlessEel", new[] { 0.929f, 0.929f, 0.125f, 0.134f, 0.929f } },
             { "Fish_Pit_StarWhale", new[] { 0.888f, 0.888f, 0.268f, 0.451f, 0.884f } },
+            { "Fish_Pit_LanternThief", new[] { 0.946f, 0.938f, 0.598f, 0.420f, 0.946f } },
             { "Fish_Pit_SteamEel", new[] { 0.799f, 0.799f, 0.411f, 0.531f, 0.799f } },
             { "Fish_Pit_SteamJelly", new[] { 0.545f, 0.496f, 0.304f, 0.545f, 0.545f } },
             { "Fish_Pit_StellerSeaCow", new[] { 0.504f, 0.504f, 0.170f, 0.348f, 0.473f } },

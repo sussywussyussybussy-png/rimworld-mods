@@ -218,6 +218,7 @@ namespace OpenSeas
                 case "Fish_Pit_CometCrab": return T(0.2f, 0.7f, 0.5f, 2, 5, false, 0.0f, 2.0f, FishGrade.Blade, "A night-blue sea urchin whose long gold-tipped spines all stream one way like a comet's tail, that picks over the fallen stars by day eating the little lights; grab it and its spines go in.");
                 case "Fish_Pit_StarWhale": return T(5.0f, 6.0f, 1.4f, 1, 1, false, 0.1f, 8.0f, FishGrade.Harpoon, "A siphonophore longer than any whale, a drifting chain of glassy bells and lights the colour of the night sky, that comes down among the fallen stars at night and drifts from one to the next as if looking for a particular one; brush its threads and they sting.");
                 case "Fish_Pit_BoneScorpion": return T(0.6f, 1.6f, 3.0f, 1, 2, true, 0.8f, 10f, FishGrade.Blade, "A huge heavy seabird, bone-white flecked grey, with a massive hooked bill, that walks the leviathan's road by day tearing at what is left. It drives off anything at a carcass, divers too.");
+                case "Fish_Pit_LanternThief": return T(7.0f, 9.0f, 3.4f, 1, 1, false, 0f, 26f, FishGrade.Harpoon, "The Lantern Thief: a gulper the size of a whale, nearly all mouth, with one blue light on a rod over its jaws. A leviathan of the pressing dark; it eats lights, and what carries them.");
                 case "Fish_Pit_Leviathan": return T(6.0f, 7.0f, 4.4f, 1, 1, true, 1.0f, 30f, FishGrade.Harpoon, "The leviathan: a sea serpent black and gold, longer than any map shows, that passes along its road at night. It sees divers from far away.");
                 case "Fish_Pit_MoonSpider": return T(0.3f, 1.0f, 2.6f, 1, 3, false, 0.1f, 3f, FishGrade.Blade, "A rat-shaped animal with no spines, white-faced and silver-grey, with a long naked tail, that noses over the hollow moon's dust by day leaving tracks like stitches. It stinks of onions.");
                 case "Fish_Pit_MoonJelly": return T(0.25f, 1.1f, 1.3f, 3, 7, false, 0f, 3f, FishGrade.Blade, "A pale white jelly with four violet rings, that rises over the hollow moon at night like a lot of little moons.");
@@ -926,6 +927,7 @@ namespace OpenSeas
             RaceProperties rp = Copy(pRace.race);
             rp.baseBodySize = t.size;
             rp.baseHealthScale = Mathf.Clamp(t.size * 1.15f, 0.12f, 2.4f);
+            if (PitLeviathan.Is(fish.defName)) rp.baseHealthScale = PitLeviathan.LeviathanHealth;      // THE CESSPIT'S LEVIATHANS (PitLeviathans.cs)
             rp.baseHungerRate = Mathf.Clamp(t.size * 0.3f, 0.05f, 0.6f);
             rp.predator = t.predator;
             if (t.predator) { rp.foodType = FoodTypeFlags.CarnivoreAnimal; rp.maxPreyBodySize = t.size * 0.9f; }

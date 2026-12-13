@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- THE CESSPIT'S LEVIATHANS (PitLeviathans.cs; Design/PitLeviathans.md) -->
+
+  <!-- ============================================================ shared -->
+  <HediffDef>
+    <defName>OS_PitLeviathanHide</defName>
+    <label>leviathan's hide</label>
+    <description>A hide like old rubber over muscle like rope. Blows that would kill anything else on the layer only bruise it, it does not seem to feel pain at all, and its wounds close over almost as fast as they open.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.7, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <totalBleedFactor>0.25</totalBleedFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.6</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitLeviathanScarred</defName>
+    <label>scarred, and angry</label>
+    <description>It has been driven off once, and it carries the scars. It has come back to finish it: faster, and harder, and it will not be driven off again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.45, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.15</MoveSpeed>
+          <MeleeDamageFactor>1.25</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ============================================================ the Lantern Thief (the pressing dark) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LanternThief</defName>
+    <label>lantern thief</label>
+    <description>A gulper the size of a whale, nearly all mouth, black on black, with one blue light on a long rod over its jaws and a red one at the tip of its whip of a tail. It lives in the pressing dark and eats lights, and what carries them. Its flesh is soft, black-skinned and blue-white under the skin, and faintly luminous for a day after it is cut.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LanternThief</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitDazzled</defName>
+    <label>dazzled</label>
+    <description>The dark closed over them all at once and then a blue light went off in their eyes. Shapes swim in front of everything they look at. It will pass in an hour or so.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.75, 1)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2200~2800</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Sight</capacity><offset>-0.45</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- the blue light: its omen at the layer's edge, and its lure swung out beside it -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>OS_PitLanternLureLight</defName>
+    <label>a blue light in the dark</label>
+    <thingClass>ThingWithComps</thingClass>
+    <selectable>false</selectable>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- what it leaves: its lure, a lamp that needs no fuel -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLanternLure</defName>
+    <label>lantern thief's lure</label>
+    <description>The Lantern Thief's lure: the long rod that grew over its jaws, and at the end of it the light, still burning blue, set in a foot of black stone. It needs no fuel and it has never gone out. Everything that lives in the dark comes towards it, and so do people: at a sushi bar it draws diners in after dark, as it drew the divers.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLanternLure</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>14</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(110,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

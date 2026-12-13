@@ -515,7 +515,7 @@ namespace OpenSeas
                     Thing t = here[k];
                     if (t is Corpse && !t.IsForbidden(Faction.OfPlayer) && !take.Contains(t)) take.Add(t);
                     FishPawn f = t as FishPawn;
-                    if (f != null && !f.Dead && f.Downed && f.Faction == null && !PitCatch.Lassoed(f) && !take.Contains(f)) take.Add(f);
+                    if (f != null && !f.Dead && f.Downed && f.Faction == null && !PitCatch.Lassoed(f) && PitLeviathan.Of(f) == null && !take.Contains(f)) take.Add(f);
                 }
             }
             for (int i = 0; i < take.Count; i++)
@@ -859,7 +859,7 @@ namespace OpenSeas
                 for (int k = 0; k < here.Count; k++)
                 {
                     FishPawn f = here[k] as FishPawn;
-                    if (f != null && !f.Dead && f.Downed && !PitCatch.Lassoed(f) && !found.Contains(f)) found.Add(f);
+                    if (f != null && !f.Dead && f.Downed && !PitCatch.Lassoed(f) && PitLeviathan.Of(f) == null && !found.Contains(f)) found.Add(f);
                     Corpse body = here[k] as Corpse;
                     if (body != null && !bodies.Contains(body)) bodies.Add(body);         // THE GRAB ARM: the dead too
                 }

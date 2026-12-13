@@ -36,6 +36,8 @@ namespace OpenSeas
         }
 
         public static bool Lit(Pawn p) { if (!Has(p)) return false; Fresh(); return !dark.Contains(p.thingIDNumber); }
+        // THE LANTERN THIEF (PitLeviathans.cs): its snuff puts a lamp out, as the button does
+        public static void PutOut(Pawn p) { if (p == null) return; Fresh(); dark.Add(p.thingIDNumber); }
 
         // PitHunt: at night a lit lamp is seen from further off
         public static float Seen(Pawn d, bool night)

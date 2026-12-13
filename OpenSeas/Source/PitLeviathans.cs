@@ -1,0 +1,798 @@
+// THE CESSPIT'S LEVIATHANS (Design/PitLeviathans.md). Leviathan-class creatures, one to a layer, each far bigger and
+// harder than anything else living there: minibosses for a dive team. They keep the rules of the bosses up top:
+//  - Every blow is told in advance: a mark on the floor (a ring, a closing disc, a lane) fills for a second or two
+//    before it lands (PitLeviathanMap draws them), and a diver who is watching can step out of it.
+//  - It comes for a reason, with an omen. Nothing simply appears: each leviathan has a cause the layer builds up
+//    (BuildUp, every 250 ticks while a colonist is on its layer), an omen at the turn (a message, and an hour's
+//    grace in which the cause can still be taken away), and then it comes in from the layer's edge, out of sight.
+//  - It has a life of its own on the layer before anyone fights it (Present, every 30 ticks while it is there).
+//  - It is driven off once: the first time it is brought below DriveOffAt of its health it flees, badly hurt, and a
+//    letter says so. The next time it comes it is scarred (OS_PitLeviathanScarred) and fights to the death.
+//  - Below half health it is enraged: its warnings are shorter and it strikes more often.
+//  - It carries OS_PitLeviathanHide (it takes less damage, feels no pain and bleeds slowly), and its health is
+//    seven times a man's (FishKinds, LeviathanHealth): a lucky shot does not drop it. A bar over it shows its health
+//    while it fights.
+//  - One leviathan on a layer at a time, only while a colonist is on its layer, never in a visit's first hour.
+// The state of each (PitLeviathanRecord) is kept in the PitLeviathans game component and saved.
+//
+// THE LANTERN THIEF (LanternThief; the pressing dark, layer 5). A gulper the size of a whale, nearly all mouth, black
+// on black, one blue light on a long rod over its jaws. It eats lights, and what carries them.
+//  - WHY IT COMES: light. Every 250 ticks on the pressing dark, each colonist with a lit diver's lamp adds one to the
+//    glare, and the colony's own lit lights on the layer half a point each (up to three); in the dark the glare sinks
+//    by two. At OmenGlare (half that for one driven off before) it has seen it.
+//  - OMEN: a blue light far off in the dark that is not yours (its lure, OS_PitLanternLureLight, at the layer's edge),
+//    and a message. If the glare falls below a third of the mark in the hour after, the other light goes out and it
+//    does not come. Otherwise it comes (a big threat letter that tells the rules).
+//  - ON THE LAYER: it stalks the brightest lamp, out at the edge of the light (StalkNear to StalkFar cells), and does
+//    not attack until it is hurt or has struck. If every lamp on the layer stays dark for LoseAfter ticks, it loses
+//    them and goes back into the dark (no fight).
+//  - LURE: its light swings out beside it for LureTicks; each colonist not drafted within LureReach has a chance to walk
+//    to it ("walking towards the light"). One who comes within LureGulp cells of it is gulped at once.
+//  - GULP: a lane from its jaws past the target, GulpWarn ticks of warning; then it lunges down the lane, biting all in
+//    it, and swallows the first person it meets whole: they are held in it, stunned, digested a little every two
+//    seconds, until it has lost SpitAfterHurt of its health since (it spits them out) or SpitAfterTicks pass (it spits
+//    them out, half digested).
+//  - SNUFF: a disc closing on the brightest lamp for SnuffWarn ticks; then every lamp in it goes out and everyone in it
+//    is dazzled (OS_PitDazzled, a sight penalty for an hour).
+//  - SLAIN: a letter; its lure (OS_PitLanternLure, a lamp that burns blue without fuel) lies beside it, and its meat is
+//    in its carcass.
+// ErrorOnce 81241063-66. Not tested in game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace OpenSeas
+{
+    public class PitLeviathanRecord : IExposable
+    {
+        public const int Asleep = 0, Omen = 1, Here = 2, Fleeing = 3, Leaving = 4;
+        public string key;
+        public int state;
+        public float build;
+        public int omenTick = -1, comeTick = -1, lastLeft = -1, metTimes, drivenOff, slain;
+        public Pawn pawn;
+        public Thing omenLight;
+        public bool provoked, scarred;
+        public float lastHp = 1f;
+        // the current move
+        public int move, moveFire = -1, moveEnd = -1, nextMove = -1;
+        public Vector3 moveA, moveB;
+        public Thing lure;
+        // the swallowed
+        public Pawn inside;
+        public int insideSince = -1;
+        public float insideHp;
+        public int darkTicks;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref key, "key");
+            Scribe_Values.Look(ref state, "state", 0);
+            Scribe_Values.Look(ref build, "build", 0f);
+            Scribe_Values.Look(ref omenTick, "omenTick", -1);
+            Scribe_Values.Look(ref comeTick, "comeTick", -1);
+            Scribe_Values.Look(ref lastLeft, "lastLeft", -1);
+            Scribe_Values.Look(ref metTimes, "metTimes", 0);
+            Scribe_Values.Look(ref drivenOff, "drivenOff", 0);
+            Scribe_Values.Look(ref slain, "slain", 0);
+            Scribe_Values.Look(ref provoked, "provoked", false);
+            Scribe_Values.Look(ref scarred, "scarred", false);
+            Scribe_Values.Look(ref lastHp, "lastHp", 1f);
+            Scribe_References.Look(ref pawn, "pawn");
+            Scribe_References.Look(ref omenLight, "omenLight");
+            Scribe_References.Look(ref inside, "inside");
+            Scribe_Values.Look(ref insideSince, "insideSince", -1);
+            Scribe_Values.Look(ref insideHp, "insideHp", 0f);
+        }
+    }
+
+    public class PitLeviathans : GameComponent
+    {
+        public List<PitLeviathanRecord> records = new List<PitLeviathanRecord>();
+        public PitLeviathans(Game g) { }
+        public static PitLeviathans Get { get { return Current.Game == null ? null : Current.Game.GetComponent<PitLeviathans>(); } }
+
+        public static PitLeviathanRecord Rec(string key)
+        {
+            PitLeviathans g = Get;
+            if (g == null) return null;
+            if (g.records == null) g.records = new List<PitLeviathanRecord>();
+            for (int i = 0; i < g.records.Count; i++) if (g.records[i] != null && g.records[i].key == key) return g.records[i];
+            PitLeviathanRecord r = new PitLeviathanRecord();
+            r.key = key;
+            g.records.Add(r);
+            return r;
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Collections.Look(ref records, "osPitLeviathans", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && records == null) records = new List<PitLeviathanRecord>();
+        }
+    }
+
+    // A warning drawn on the floor.
+    public class PitLeviathanMark
+    {
+        public const int Ring = 0, Disc = 1, Lane = 2;
+        public int kind, start, fire;
+        public Vector3 a, b;
+        public float r;
+        public Color color;
+    }
+
+    public abstract class PitLeviathan
+    {
+        public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
+        public const int GraceTicks = 2500, OmenTicks = 2500;
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief() };
+
+        public abstract string Key { get; }          // the record's key
+        public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
+        public abstract string Fish { get; }         // its Fish_Pit_ item
+        public abstract string Name { get; }         // "the Lantern Thief"
+
+        public static bool Is(string fishDefName)
+        {
+            for (int i = 0; i < All.Count; i++) if (All[i].Fish == fishDefName) return true;
+            return false;
+        }
+        public static PitLeviathan Of(Pawn p)
+        {
+            if (p == null || p.def == null) return null;
+            FishInfo fi = FishKinds.OfRace(p.def);
+            if (fi == null || fi.fish == null) return null;
+            for (int i = 0; i < All.Count; i++) if (All[i].Fish == fi.fish.defName) return All[i];
+            return null;
+        }
+
+        public virtual void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m) { }
+        public virtual void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m) { }
+        public virtual void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m) { }
+        public virtual void Slain(Map map, PitLeviathanRecord r, Corpse body) { }
+
+        // ---- shared helpers
+        public static float Hp(Pawn p) { return p == null || p.health == null ? 0f : p.health.summaryHealth.SummaryHealthPercent; }
+        public static bool Enraged(PitLeviathanRecord r) { return r.pawn != null && Hp(r.pawn) < EnrageAt; }
+
+        public Pawn Spawn(Map map, PitLeviathanRecord r)
+        {
+            ThingDef fish = DefDatabase<ThingDef>.GetNamedSilentFail(Fish);
+            FishInfo info = fish == null ? null : FishKinds.OfFish(fish);
+            if (info == null || info.kind == null) return null;
+            CesspitLife life = map.GetComponent<CesspitLife>();
+            IntVec3 at;
+            if (life == null || !life.SpotFor(out at)) return null;
+            IntVec3 edge;
+            if (EdgeSpot(map, at, out edge)) at = edge;
+            Pawn p = PawnGenerator.GeneratePawn(info.kind, null);
+            if (p == null) return null;
+            GenSpawn.Spawn(p, at, map, Rot4.Random);
+            Give(p, "OS_PitLeviathanHide");
+            if (r.drivenOff > 0) { Give(p, "OS_PitLeviathanScarred"); r.scarred = true; }
+            r.pawn = p; r.state = PitLeviathanRecord.Here; r.comeTick = Find.TickManager.TicksGame; r.metTimes++;
+            r.provoked = false; r.lastHp = 1f; r.move = 0; r.moveFire = -1; r.nextMove = Find.TickManager.TicksGame + 900; r.darkTicks = 0;
+            r.inside = null; r.insideSince = -1;
+            return p;
+        }
+
+        // an open cell out of sight near the layer's edge, if there is one; else the given cell
+        static bool EdgeSpot(Map map, IntVec3 near, out IntVec3 at)
+        {
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            IntVec3 found;
+            bool ok = CellFinder.TryFindRandomEdgeCellWith(delegate(IntVec3 c)
+            {
+                if (!c.Standable(map) || c.Fogged(map)) return false;
+                for (int i = 0; i < ours.Count; i++) if (ours[i].Position.InHorDistOf(c, 18f)) return false;
+                return true;
+            }, map, 0f, out found);
+            at = ok ? found : near;
+            return ok;
+        }
+
+        public static void Give(Pawn p, string hediff)
+        {
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(hediff);
+            if (h != null && p.health != null && !p.health.hediffSet.HasHediff(h)) p.health.AddHediff(h);
+        }
+
+        public static bool Ours(Pawn p) { return p != null && p.Spawned && !p.Dead && (p.Faction == Faction.OfPlayer || p.HostFaction == Faction.OfPlayer) && p.RaceProps.Humanlike; }
+
+        // Go away: to the edge, then gone.
+        public static void Leave(PitLeviathanRecord r, bool flee)
+        {
+            if (r.pawn == null || !r.pawn.Spawned) return;
+            Map map = r.pawn.Map;
+            IntVec3 edge;
+            if (CellFinder.TryFindRandomEdgeCellWith(delegate(IntVec3 c) { return c.Standable(map); }, map, 0f, out edge))
+            {
+                if (r.pawn.mindState != null && r.pawn.mindState.mentalStateHandler != null && r.pawn.InMentalState) r.pawn.mindState.mentalStateHandler.Reset();
+                Job j = JobMaker.MakeJob(JobDefOf.Goto, edge);
+                j.locomotionUrgency = flee ? LocomotionUrgency.Sprint : LocomotionUrgency.Walk;
+                r.pawn.jobs.StartJob(j, JobCondition.InterruptForced);
+                r.moveA = edge.ToVector3Shifted();
+            }
+            r.state = flee ? PitLeviathanRecord.Fleeing : PitLeviathanRecord.Leaving;
+            r.moveEnd = Find.TickManager.TicksGame + 2500;
+            r.move = 0; r.moveFire = -1;
+            DropLure(r);
+        }
+
+        public static void DropLure(PitLeviathanRecord r)
+        {
+            if (r.lure != null && !r.lure.Destroyed) r.lure.Destroy();
+            r.lure = null;
+        }
+
+        public static void Spit(PitLeviathanRecord r, bool digested)
+        {
+            Pawn v = r.inside;
+            r.inside = null; r.insideSince = -1;
+            if (v == null || v.Dead || !v.Spawned) return;
+            Map map = v.Map;
+            IntVec3 to = v.Position;
+            for (int i = 0; i < 20; i++)
+            {
+                IntVec3 c = v.Position + GenRadial.RadialPattern[Rand.RangeInclusive(8, 36)];
+                if (c.InBounds(map) && c.Standable(map)) { to = c; break; }
+            }
+            v.Position = to; v.Notify_Teleported(true, true);
+            FleckMaker.ThrowDustPuffThick(to.ToVector3Shifted(), map, 2f, new Color(0.3f, 0.34f, 0.4f));
+            MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 0.6f), map, digested ? "spat out, half digested" : "spat out!", 3.5f);
+            Messages.Message(v.LabelShort + (digested ? " has been spat out, half digested, slimed and burnt and alive." : " has been spat out: it could not keep them down while it was being hurt like that."), new LookTargets(v), MessageTypeDefOf.NeutralEvent, false);
+        }
+    }
+
+    public class LanternThief : PitLeviathan
+    {
+        public override string Key { get { return "LanternThief"; } }
+        public override string Biome { get { return "Dark"; } }
+        public override string Fish { get { return "Fish_Pit_LanternThief"; } }
+        public override string Name { get { return "the Lantern Thief"; } }
+
+        public const float OmenGlare = 40f, LightGlare = 0.5f, DarkFade = 2f;
+        public const int LightsMost = 3, LoseAfter = 2500;
+        public const float StalkNear = 9f, StalkFar = 13f;
+        public const int LureTicks = 720, GulpWarn = 150, SnuffWarn = 130, SpitAfterTicks = 1500;
+        public const float LureReach = 22f, LureGulp = 5f, LureChance = 0.3f, GulpLen = 15f, GulpHalf = 1.3f, SnuffR = 6.5f, SpitAfterHurt = 0.07f;
+        public const int MoveGap = 780, MoveGapEnraged = 450;
+        const int MoveLure = 1, MoveGulp = 2, MoveSnuff = 3, MoveDash = 4;
+        static readonly Color Blue = new Color(0.45f, 0.75f, 1f), Red = new Color(1f, 0.35f, 0.3f);
+
+        static int Lamps(Map map)
+        {
+            int n = 0;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++) if (PitDiverLamp.Lit(ours[i])) n++;
+            return n;
+        }
+        static int Lights(Map map)
+        {
+            int n = 0;
+            List<Building> b = map.listerBuildings.allBuildingsColonist;
+            for (int i = 0; i < b.Count && n < LightsMost; i++)
+            {
+                CompGlower g = b[i].GetComp<CompGlower>();
+                if (g != null && g.Glows) n++;
+            }
+            return n;
+        }
+        static Pawn Brightest(Map map, Vector3 from)
+        {
+            Pawn best = null; float bd = 9999f;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                if (!PitDiverLamp.Lit(ours[i]) || ours[i].Dead) continue;
+                float d = (ours[i].DrawPos - from).magnitude;
+                if (d < bd) { bd = d; best = ours[i]; }
+            }
+            return best;
+        }
+        static Pawn Nearest(Map map, Vector3 from, Pawn not)
+        {
+            Pawn best = null; float bd = 9999f;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                if (ours[i] == not || ours[i].Dead || ours[i].Downed) continue;
+                float d = (ours[i].DrawPos - from).magnitude;
+                if (d < bd) { bd = d; best = ours[i]; }
+            }
+            return best;
+        }
+
+        public override void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (r.state == PitLeviathanRecord.Asleep)
+            {
+                float add = Lamps(map) + Lights(map) * LightGlare;
+                r.build = add > 0f ? r.build + add : Mathf.Max(0f, r.build - DarkFade);
+                float mark = r.drivenOff > 0 ? OmenGlare * 0.5f : OmenGlare;
+                if (r.build < mark || now - m.visitStart < GraceTicks) return;
+                // the omen: a blue light far off in the dark that is not yours
+                r.state = PitLeviathanRecord.Omen; r.omenTick = now;
+                IntVec3 at;
+                CesspitLife life = map.GetComponent<CesspitLife>();
+                ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitLanternLureLight");
+                if (ld != null && life != null && life.SpotFor(out at)) r.omenLight = GenSpawn.Spawn(ld, at, map);
+                Messages.Message("Far off in the pressing dark there is a light that is not yours: small, and blue, and still. The layer's creatures have gone quiet. Something has seen your lamps." + (r.drivenOff > 0 ? " It has seen them before." : " Put them out, and it may lose you."),
+                    r.omenLight != null ? new LookTargets(r.omenLight) : LookTargets.Invalid, MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+            if (r.state == PitLeviathanRecord.Omen)
+            {
+                float add = Lamps(map) + Lights(map) * LightGlare;
+                r.build = add > 0f ? r.build + add : Mathf.Max(0f, r.build - DarkFade);
+                if (now - r.omenTick < OmenTicks) return;
+                if (r.omenLight != null && !r.omenLight.Destroyed) r.omenLight.Destroy();
+                r.omenLight = null;
+                if (r.build < OmenGlare / 3f)
+                {
+                    r.state = PitLeviathanRecord.Asleep; r.build = 0f;
+                    Messages.Message("The blue light far off in the dark has gone out. Whatever it was has lost you.", MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                Pawn p = Spawn(map, r);
+                if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
+                r.build = 0f;
+                Find.LetterStack.ReceiveLetter(r.scarred ? "The Lantern Thief returns" : "The Lantern Thief",
+                    (r.scarred
+                        ? "The blue light is back, and under it the mouth, scarred where your divers hurt it. It has not forgotten the taste of your lamps. This time it will not be driven off.\n\n"
+                        : "A gulper the size of a whale, nearly all mouth, black on black, with one blue light on a long rod over its jaws. It eats lights, and what carries them.\n\n")
+                    + "It stalks the brightest lamp from the edge of the light. If every lamp on the layer stays dark for an hour, it loses you and goes. Hurt it, or let it strike, and it fights.\n\n"
+                    + "Watch the floor. A lane means it is about to lunge down it and swallow the first person in it whole (hurt it enough and it spits them out). A closing circle means every lamp in it is about to go out. When its own light swings out beside it, keep your people away from it.",
+                    LetterDefOf.ThreatBig, new LookTargets(p));
+            }
+        }
+
+        public override void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            float hp = Hp(p);
+            if (hp < r.lastHp - 0.0005f && !r.provoked) Provoke(r, "hurt");
+            if (r.inside != null && r.insideSince >= 0 && r.insideHp - hp >= SpitAfterHurt) Spit(r, false);
+            r.lastHp = hp;
+            if (r.state == PitLeviathanRecord.Fleeing || r.state == PitLeviathanRecord.Leaving)
+            {
+                if (r.inside != null) Spit(r, r.state == PitLeviathanRecord.Leaving);
+                if (p.Position.InHorDistOf(r.moveA.ToIntVec3(), 3f) || now > r.moveEnd)
+                {
+                    bool fled = r.state == PitLeviathanRecord.Fleeing;
+                    p.Destroy();
+                    r.pawn = null; r.lastLeft = now;
+                    r.state = PitLeviathanRecord.Asleep; r.build = 0f;
+                    if (fled)
+                    {
+                        r.drivenOff++;
+                        Find.LetterStack.ReceiveLetter("The Lantern Thief is driven off", "It has gone back into the pressing dark, trailing ink and its light guttering. It is badly hurt, and it will remember. The next time it sees your lamps it will come back, and it will not leave again.", LetterDefOf.PositiveEvent);
+                    }
+                    else Messages.Message("The Lantern Thief has lost your lights and gone back into the dark.", MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
+            // lost in the dark?
+            if (!r.provoked)
+            {
+                if (Lamps(map) == 0) r.darkTicks += 30; else r.darkTicks = 0;
+                if (r.darkTicks > LoseAfter) { Leave(r, false); return; }
+            }
+            if (r.move != 0) return;           // a move is under way (EveryTick runs it)
+            Pawn target = Brightest(map, p.DrawPos);
+            if (target == null && r.provoked) target = Nearest(map, p.DrawPos, r.inside);
+            if (target == null) return;
+            float dist = (target.DrawPos - p.DrawPos).magnitude;
+            if (!r.provoked && r.inside == null)
+            {
+                // stalk, out at the edge of the light
+                if ((dist > StalkFar || dist < StalkNear - 2f) && (p.CurJob == null || p.CurJobDef != JobDefOf.Goto || now % 300 < 30))
+                {
+                    Vector3 dir = (p.DrawPos - target.DrawPos); dir.y = 0f;
+                    if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
+                    IntVec3 want = (target.DrawPos + dir.normalized * ((StalkNear + StalkFar) * 0.5f)).ToIntVec3();
+                    if (want.InBounds(map) && want.Standable(map) && p.CanReach(want, PathEndMode.OnCell, Danger.Deadly))
+                    {
+                        Job j = JobMaker.MakeJob(JobDefOf.Goto, want);
+                        j.locomotionUrgency = LocomotionUrgency.Walk;
+                        p.jobs.StartJob(j, JobCondition.InterruptForced);
+                    }
+                }
+            }
+            if (now < r.nextMove || dist > 24f) return;
+            // choose a move
+            bool rage = Enraged(r);
+            float roll = Rand.Value;
+            if (r.inside == null && (roll < 0.45f || r.provoked && roll < 0.6f) && dist < GulpLen + 2f) StartGulp(map, r, target);
+            else if (roll < 0.75f && Lamps(map) > 0) StartSnuff(map, r, target);
+            else if (r.lure == null) StartLure(map, r);
+            else StartGulp(map, r, target);
+            r.nextMove = now + (rage ? MoveGapEnraged : MoveGap) + Rand.Range(0, 240);
+        }
+
+        static void Provoke(PitLeviathanRecord r, string why)
+        {
+            if (r.provoked || r.pawn == null) return;
+            r.provoked = true;
+            Pawn p = r.pawn;
+            if (p.mindState != null && p.mindState.mentalStateHandler != null)
+                p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            if (p.Spawned)
+            {
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.5f), p.Map, "*the light turns red*", Red, 4f);
+                Messages.Message("The Lantern Thief's light has turned red. It is not stalking any more.", new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+            }
+        }
+
+        void StartGulp(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            Vector3 from = p.DrawPos; from.y = 0f;
+            Vector3 dir = target.DrawPos - from; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return;
+            dir.Normalize();
+            float len = Mathf.Max(GulpLen, (target.DrawPos - from).magnitude + 3f);
+            r.move = MoveGulp;
+            int warn = Enraged(r) ? GulpWarn * 3 / 5 : GulpWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = from; r.moveB = from + dir * len;
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Lane, r.moveA, r.moveB, GulpHalf, r.moveFire, r.provoked ? Red : Blue);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*its jaws open*", 3f);
+        }
+
+        void StartSnuff(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            r.move = MoveSnuff;
+            int warn = Enraged(r) ? SnuffWarn * 3 / 5 : SnuffWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = target.DrawPos; r.moveA.y = 0f;
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Disc, r.moveA, r.moveA, SnuffR, r.moveFire, new Color(0.25f, 0.3f, 0.55f));
+            MoteMaker.ThrowText(r.pawn.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*the dark leans in*", 3f);
+        }
+
+        void StartLure(Map map, PitLeviathanRecord r)
+        {
+            Pawn p = r.pawn;
+            ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitLanternLureLight");
+            if (ld == null) return;
+            IntVec3 at = IntVec3.Invalid;
+            for (int i = 0; i < 20; i++)
+            {
+                IntVec3 c = (p.DrawPos + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(4f, 7f)).ToIntVec3();
+                if (c.InBounds(map) && c.Standable(map)) { at = c; break; }
+            }
+            if (!at.IsValid) return;
+            r.lure = GenSpawn.Spawn(ld, at, map);
+            r.move = MoveLure;
+            r.moveFire = Find.TickManager.TicksGame + LureTicks;
+            r.moveA = at.ToVector3Shifted();
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Ring, r.moveA, r.moveA, LureGulp, r.moveFire, Blue);
+            MoteMaker.ThrowText(r.moveA + new Vector3(0f, 0f, 0.6f), map, "*a light swings out*", Blue, 3.5f);
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn c = ours[i];
+                if (c.Drafted || c.Downed || c.InMentalState || !c.Awake() || (c.DrawPos - r.moveA).magnitude > LureReach || !Rand.Chance(LureChance)) continue;
+                if (!c.CanReach(at, PathEndMode.Touch, Danger.Deadly)) continue;
+                Job j = JobMaker.MakeJob(JobDefOf.Goto, at);
+                j.expiryInterval = LureTicks;
+                c.jobs.StartJob(j, JobCondition.InterruptForced);
+                MoteMaker.ThrowText(c.DrawPos + new Vector3(0f, 0f, 0.5f), map, "walking towards the light", Blue, 3.5f);
+                Messages.Message(c.LabelShort + " is walking towards the blue light. Draft them to stop them.", new LookTargets(c), MessageTypeDefOf.ThreatSmall, false);
+            }
+        }
+
+        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            // the swallowed are held in it
+            if (r.inside != null)
+            {
+                Pawn v = r.inside;
+                if (v.Dead || !v.Spawned || v.Map != map) { r.inside = null; r.insideSince = -1; }
+                else
+                {
+                    if (v.Position != p.Position) { v.Position = p.Position; v.Notify_Teleported(false, false); }
+                    if (now % 60 == 0 && v.stances != null && v.stances.stunner != null) v.stances.stunner.StunFor(75, p, false, false, false);
+                    if ((now - r.insideSince) % 120 == 0 && now > r.insideSince)
+                        v.TakeDamage(new DamageInfo(DamageDefOf.Burn, Rand.Range(2, 4), 0f, -1f, p));
+                    if (now - r.insideSince > SpitAfterTicks) Spit(r, true);
+                }
+            }
+            if (r.move == 0) return;
+            if (r.move == MoveLure)
+            {
+                // whoever comes near it is gulped at once
+                if (r.lure != null && now % 15 == 0)
+                {
+                    List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+                    for (int i = 0; i < ours.Count; i++)
+                        if (ours[i] != r.inside && (ours[i].DrawPos - r.moveA).magnitude < LureGulp && r.inside == null)
+                        {
+                            DropLure(r); r.move = 0;
+                            StartGulp(map, r, ours[i]);
+                            return;
+                        }
+                }
+                if (now >= r.moveFire) { DropLure(r); r.move = 0; }
+                return;
+            }
+            if (now < r.moveFire) return;
+            if (r.move == MoveSnuff)
+            {
+                r.move = 0;
+                List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+                int got = 0;
+                for (int i = 0; i < ours.Count; i++)
+                {
+                    Pawn c = ours[i];
+                    Vector3 d = c.DrawPos - r.moveA; d.y = 0f;
+                    if (d.magnitude > SnuffR) continue;
+                    if (PitDiverLamp.Lit(c)) { PitDiverLamp.PutOut(c); got++; }
+                    Give(c, "OS_PitDazzled");
+                    MoteMaker.ThrowText(c.DrawPos + new Vector3(0f, 0f, 0.5f), map, "*dazzled*", 2.5f);
+                }
+                for (int i = 0; i < 6; i++) FleckMaker.ThrowLightningGlow(r.moveA + Vector3Utility.FromAngleFlat(i * 60f) * 2f, map, 1.5f);
+                if (got > 0) Messages.Message("The dark closed over " + got + (got == 1 ? " lamp" : " lamps") + " and put " + (got == 1 ? "it" : "them") + " out.", new LookTargets(p), MessageTypeDefOf.NegativeEvent, false);
+                return;
+            }
+            if (r.move == MoveGulp)
+            {
+                r.move = MoveDash; r.moveEnd = now; r.moveFire = now;
+                if (p.jobs != null) p.jobs.StopAll();
+            }
+            if (r.move == MoveDash)
+            {
+                // the lunge: down the lane a cell every other tick
+                float len = (r.moveB - r.moveA).magnitude;
+                float done = (now - r.moveEnd) * 0.5f;
+                if (done > len) { r.move = 0; return; }
+                if ((now - r.moveEnd) % 2 != 0) return;
+                Vector3 dir = (r.moveB - r.moveA) / Mathf.Max(0.01f, len);
+                IntVec3 c = (r.moveA + dir * done).ToIntVec3();
+                if (!c.InBounds(map) || !c.Walkable(map)) { r.move = 0; return; }
+                if (p.Position != c) { p.Position = c; p.Notify_Teleported(false, false); }
+                p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+                if ((now - r.moveEnd) % 6 == 0) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 2.4f, new Color(0.12f, 0.14f, 0.2f));
+                foreach (IntVec3 q in GenRadial.RadialCellsAround(c, GulpHalf + 0.5f, true))
+                {
+                    if (!q.InBounds(map)) continue;
+                    List<Thing> here = q.GetThingList(map);
+                    for (int i = here.Count - 1; i >= 0; i--)
+                    {
+                        Pawn v = here[i] as Pawn;
+                        if (v == null || v == p || v == r.inside || v.Dead || m.Hit(v.thingIDNumber, now)) continue;
+                        v.TakeDamage(new DamageInfo(DamageDefOf.Bite, Rand.Range(10, 18), 0.4f, -1f, p));
+                        if (v.Dead || !v.Spawned) continue;
+                        if (r.inside == null && v.RaceProps.Humanlike && !v.Downed)
+                        {
+                            r.inside = v; r.insideSince = now; r.insideHp = Hp(p);
+                            MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 0.6f), map, "swallowed!", Red, 4f);
+                            Find.LetterStack.ReceiveLetter("Swallowed", v.LabelShort + " has been swallowed whole by the Lantern Thief. Hurt it, hard and fast, and it will spit them out; leave them and it will spit them out half digested, if they last that long.", LetterDefOf.ThreatBig, new LookTargets(p));
+                            if (!r.provoked) Provoke(r, "struck");
+                        }
+                    }
+                }
+            }
+        }
+
+        public override void Slain(Map map, PitLeviathanRecord r, Corpse body)
+        {
+            ThingDef ld = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitLanternLure");
+            IntVec3 at = body != null && body.Spawned ? body.Position : IntVec3.Invalid;
+            Thing lure = null;
+            if (ld != null && at.IsValid)
+            {
+                Thing made = ThingMaker.MakeThing(ld);
+                lure = ld.Minifiable ? (Thing)MinifyUtility.MakeMinified(made) : made;
+                if (lure == null || !GenPlace.TryPlaceThing(lure, at, map, ThingPlaceMode.Near)) lure = null;
+            }
+            Find.LetterStack.ReceiveLetter("The Lantern Thief is dead",
+                "The light on its rod has gone out at last, and the pressing dark is only dark again. It was nearly all mouth: there is a great deal of it to carve, and nobody has ever cooked any.\n\n"
+                + (lure != null ? "Its lure came away whole, still burning blue. It needs no fuel and it will never go out: a lamp to set wherever you like. At a sushi bar it draws diners in after dark, as it drew your divers." : "Its lure was lost.")
+                + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
+                LetterDefOf.PositiveEvent, lure != null ? new LookTargets(lure) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
+        }
+    }
+
+    // Each layer map: runs the leviathans whose layer it is, and draws their warnings and health bars.
+    public class PitLeviathanMap : MapComponent
+    {
+        public int visitStart = -1;
+        readonly List<PitLeviathanMark> marks = new List<PitLeviathanMark>();
+        readonly Dictionary<int, int> hits = new Dictionary<int, int>();
+        public PitLeviathanMap(Map map) : base(map) { }
+
+        public void Warn(int kind, Vector3 a, Vector3 b, float r, int fire, Color color)
+        {
+            PitLeviathanMark m = new PitLeviathanMark();
+            m.kind = kind; m.a = a; m.b = b; m.r = r; m.fire = fire; m.start = Find.TickManager.TicksGame; m.color = color;
+            marks.Add(m);
+        }
+
+        // true if this pawn was already hit by the current lunge (once a second)
+        public bool Hit(int id, int now)
+        {
+            int at;
+            if (hits.TryGetValue(id, out at) && now - at < 60) return true;
+            hits[id] = now;
+            return false;
+        }
+
+        PitBiome Here()
+        {
+            int depth = CesspitLayers.DepthOf(map);
+            return depth < 1 ? null : PitBiomes.Of(depth);
+        }
+
+        public override void MapComponentTick()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now % 30 != 7 && !Busy()) return;
+            try
+            {
+                if (now % 30 == 7) Slow(now);
+                for (int i = 0; i < PitLeviathan.All.Count; i++)
+                {
+                    PitLeviathan l = PitLeviathan.All[i];
+                    PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
+                    if (r != null && r.pawn != null && r.pawn.Spawned && r.pawn.Map == map && !r.pawn.Dead) l.EveryTick(map, r, this);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a cesspit leviathan: " + e, 81241063); }
+        }
+
+        bool Busy()
+        {
+            for (int i = 0; i < PitLeviathan.All.Count; i++)
+            {
+                PitLeviathanRecord r = PitLeviathans.Rec(PitLeviathan.All[i].Key);
+                if (r != null && r.pawn != null && r.pawn.Map == map && (r.move != 0 || r.inside != null)) return true;
+            }
+            return false;
+        }
+
+        void Slow(int now)
+        {
+            if (map.mapPawns.FreeColonistsSpawnedCount == 0) { visitStart = -1; return; }
+            if (visitStart < 0) visitStart = now;
+            PitBiome b = Here();
+            for (int i = 0; i < PitLeviathan.All.Count; i++)
+            {
+                PitLeviathan l = PitLeviathan.All[i];
+                PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
+                if (r == null) continue;
+                if (r.pawn != null)
+                {
+                    if (r.pawn.Map != map && r.pawn.MapHeld != map) continue;
+                    if (r.pawn.Dead)
+                    {
+                        Corpse body = r.pawn.Corpse;
+                        if (r.inside != null) PitLeviathan.Spit(r, false);
+                        r.slain++; r.pawn = null; r.state = PitLeviathanRecord.Asleep; r.build = 0f; r.move = 0;
+                        PitLeviathan.DropLure(r);
+                        try { l.Slain(map, r, body); }
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] a cesspit leviathan slain: " + e, 81241064); }
+                        continue;
+                    }
+                    if (!r.pawn.Spawned) { r.pawn = null; r.state = PitLeviathanRecord.Asleep; continue; }
+                    l.Present(map, r, this);
+                    continue;
+                }
+                if (r.state != PitLeviathanRecord.Asleep && r.state != PitLeviathanRecord.Omen)
+                {
+                    // here, fleeing or leaving with no body (its layer was not kept): it is gone
+                    r.state = PitLeviathanRecord.Asleep; r.move = 0; r.inside = null; r.build = 0f;
+                    PitLeviathan.DropLure(r);
+                }
+                if (r.slain > 0 || b == null || b.key != l.Biome) continue;
+                if (now % 250 >= 30) continue;
+                l.BuildUp(map, r, this);
+            }
+            for (int i = marks.Count - 1; i >= 0; i--) if (now > marks[i].fire + 20) marks.RemoveAt(i);
+        }
+
+        // ---- drawing
+        static Material ringMat, discMat, laneMat;
+        static MaterialPropertyBlock block;
+        static void Ensure()
+        {
+            if (ringMat != null) return;
+            ringMat = new Material(ShaderDatabase.Transparent); ringMat.mainTexture = Tex(true);
+            discMat = new Material(ShaderDatabase.Transparent); discMat.mainTexture = Tex(false);
+            Texture2D lane = new Texture2D(32, 32, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    float e = Mathf.Min(x, 31 - x) / 6f;
+                    lane.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(e) * (0.55f + 0.45f * ((x == 3 || x == 28) ? 1f : 0f))));
+                }
+            lane.Apply();
+            laneMat = new Material(ShaderDatabase.Transparent); laneMat.mainTexture = lane;
+            block = new MaterialPropertyBlock();
+        }
+        static Texture2D Tex(bool ring)
+        {
+            Texture2D t = new Texture2D(128, 128, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 128; y++)
+                for (int x = 0; x < 128; x++)
+                {
+                    float d = new Vector2(x - 63.5f, y - 63.5f).magnitude / 63.5f;
+                    float a = ring ? Mathf.Clamp01(1f - Mathf.Abs(d - 0.9f) / 0.08f) : (d > 1f ? 0f : 0.35f + 0.65f * Mathf.Clamp01((d - 0.85f) / 0.12f));
+                    t.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                }
+            t.Apply();
+            return t;
+        }
+
+        public override void MapComponentUpdate()
+        {
+            if (Find.CurrentMap != map) return;
+            try
+            {
+                if (marks.Count > 0) DrawMarks();
+                for (int i = 0; i < PitLeviathan.All.Count; i++)
+                {
+                    PitLeviathanRecord r = PitLeviathans.Rec(PitLeviathan.All[i].Key);
+                    if (r == null || r.pawn == null || !r.pawn.Spawned || r.pawn.Map != map || !r.provoked) continue;
+                    GenDraw.FillableBarRequest bar = default(GenDraw.FillableBarRequest);
+                    bar.center = r.pawn.DrawPos + new Vector3(0f, 0.2f, 3.2f);
+                    bar.size = new Vector2(4f, 0.22f);
+                    bar.fillPercent = PitLeviathan.Hp(r.pawn);
+                    bar.filledMat = SolidColorMaterials.SimpleSolidColorMaterial(PitLeviathan.Enraged(r) ? new Color(0.9f, 0.25f, 0.2f) : new Color(0.85f, 0.75f, 0.3f));
+                    bar.unfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.1f, 0.1f, 0.12f, 0.8f));
+                    bar.margin = 0.04f;
+                    bar.rotation = Rot4.North;
+                    GenDraw.DrawFillableBar(bar);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] drawing a cesspit leviathan's warnings: " + e, 81241065); }
+        }
+
+        void DrawMarks()
+        {
+            Ensure();
+            float y = AltitudeLayer.MoteLow.AltitudeFor();
+            int now = Find.TickManager.TicksGame;
+            float time = Time.realtimeSinceStartup;
+            for (int i = 0; i < marks.Count; i++)
+            {
+                PitLeviathanMark m = marks[i];
+                if (now > m.fire) continue;
+                float k = Mathf.Clamp01((now - m.start) / (float)Mathf.Max(1, m.fire - m.start));
+                Color c = m.color;
+                c.a = (0.25f + 0.45f * k) * (0.8f + 0.2f * Mathf.Sin(time * (6f + 10f * k)));
+                block.SetColor(ShaderPropertyIDs.Color, c);
+                if (m.kind == PitLeviathanMark.Lane)
+                {
+                    Vector3 d = m.b - m.a; d.y = 0f;
+                    float len = d.magnitude;
+                    if (len < 0.1f) continue;
+                    Vector3 mid = (m.a + m.b) * 0.5f; mid.y = y;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(mid, Quaternion.LookRotation(d / len), new Vector3(m.r * 2f + 1f, 1f, len)), laneMat, 0, null, 0, block);
+                    // the fill creeping down the lane
+                    Vector3 fillMid = m.a + d * (k * 0.5f); fillMid.y = y + 0.001f;
+                    if (k > 0.02f) Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fillMid, Quaternion.LookRotation(d / len), new Vector3(m.r * 2f + 1f, 1f, len * k)), discMat, 0, null, 0, block);
+                }
+                else
+                {
+                    Vector3 at = m.a; at.y = y;
+                    float sz = m.r * 2f;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(sz, 1f, sz)), ringMat, 0, null, 0, block);
+                    float inner = m.kind == PitLeviathanMark.Disc ? sz * (1f - k * 0.85f) : sz * k;
+                    at.y = y + 0.001f;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(inner, 1f, inner)), m.kind == PitLeviathanMark.Disc ? ringMat : discMat, 0, null, 0, block);
+                }
+            }
+        }
+    }
+}
