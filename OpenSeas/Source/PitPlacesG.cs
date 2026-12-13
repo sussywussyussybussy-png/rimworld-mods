@@ -1712,6 +1712,33 @@ namespace OpenSeas
                 }
                 if (gotCg > 0) drifts.Add(at);
             }
+            // (round 373) the watchers' charts: out on the dark floor, the shape of a night's curtains scratched into the silt
+            // with a stick, the folds hatched in, slate pebbles set along the lines and a row of notches for the nights;
+            // thickest round the watchers' ring, flat, clear of everything that stands and of the other things on the floor
+            ThingDef chart = F("WatchersChart");
+            for (int z = 8; chart != null && z < p.H - 8; z += 11)
+                for (int x = 8; x < p.W - 8; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || !Chance((v - ring).magnitude < 40f ? 0.7f : 0.45f)) continue;
+                    bool ok = (v - ring).magnitude > 10f;
+                    for (int i = 0; i < floes.Count && ok; i++) if ((floes[i] - v).magnitude < floeR[i] + 2f) ok = false;
+                    foreach (Vector3 o in marks) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in hums) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in patches) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in colonies) if ((o - v).magnitude < 6f) ok = false;
+                    foreach (Vector3 o in drifts) if ((o - v).magnitude < 6f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, chart, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, chart, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brine vents

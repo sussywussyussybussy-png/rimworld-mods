@@ -224,4 +224,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 373: the watchers' charts scratched into the silt (PitPlacesG.AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersChart</defName>
+    <label>watchers' chart</label>
+    <description>The lights drawn in the silt. When the curtains have gone out the watchers scratch the shape of the night into the dark floor with a stick, while they still remember it: the line of each curtain's hem, the folds hatched in under it, or the crown on the nights the lights came straight overhead and ran out from one point. Pebbles of slate are set along the lines to keep them, and a row of notches beside counts the nights. Nobody walks across one. Taken apart: the slate pebbles off the lines.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersChart</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
