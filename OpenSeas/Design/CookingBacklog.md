@@ -6499,6 +6499,10 @@ Backlog 348. OS_PitMake_DeepBowl at the pit counter: three helpings of leviathan
 
 Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit in a bar's reach, the first regular served there that evening came in cold: they are sat nearest the pot and given the first flask, +0.25 stars, the review says so, and OS_Bar_PotForAGuest (+3, two days). Once an evening per bar, at either bar, not at a feast; not saved. BarPotForGuest.cs; ErrorOnce 81241254 (SushiBar.cs). Not tested in game.
 
+### Cloud bar round (13 Dec), warm stones
+
+- **312, warm stones** (BarWarmStones.cs; hooked into the room's warmth in SushiBar.cs beside the brazier, ErrorOnce 81241257). On a cold evening (17:00 to 05:00) with the warming pot lit in reach, the first diner seated out of doors who would feel the cold has the host heat stones in the pot and wrap them for the outdoor seats: two of the pot's own fuel, once an evening a bar, and a message. For the rest of the evening no outdoor diner minds the cold ("warm on hot stones wrapped in cloth"). A pot with under two fuel cannot spare them. Not saved. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6879,7 +6883,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
 310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
-312. **Warm stones.** On a winter evening the host may set stones in the warming pot's fire and wrap them in cloth for the outdoor seats: diners seated outside do not mind the cold for the evening, two logs extra.
+312. ~~**Warm stones.**~~ Done 13 Dec (cloud).
 313. **The ice for the children.** When a party with children passes the stall on a summer afternoon, the bell rings for them first: a cup each given free, and their parents think better of the bar (a small reputation rise, once a season).
 314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.

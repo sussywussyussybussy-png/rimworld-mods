@@ -5612,6 +5612,13 @@ namespace OpenSeas
                 float t = room.Temperature;
                 float off = t < comfy.min ? comfy.min - t : t > comfy.max ? t - comfy.max : 0f;
                 if (off > 0f && t < comfy.min && room.PsychologicallyOutdoors && BrazierWarm) { off = 0f; why += ", warm by the brazier in the cold"; }      // BRAZIER WARMTH
+                if (off > 0f && t < comfy.min && room.PsychologicallyOutdoors)                                   // WARM STONES (backlog 312)
+                {
+                    bool stones = false;
+                    try { stones = BarWarmStones.Warm(this); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] warm stones: " + e, 81241257); }
+                    if (stones) { off = 0f; why += ", warm on hot stones wrapped in cloth"; }
+                }
                 if (off > 0f)
                 {
                     bool cold = t < comfy.min;
