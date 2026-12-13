@@ -1097,6 +1097,13 @@
 // in their own cup: half a star more (OwnCupStars) on top of what the tea is worth. The regulars' list marks them
 // ("own cup"), and the inspect pane counts the cups poured.
 //
+// TEA FOR THE APPRENTICE (backlog 48, cloud bar round, 13 Dec; ApprenticeTea from CookTea; apprenticeTeaDay,
+// apprenticeTaughtDay, apprenticeTeas and apprenticeTeaPending saved). In the hour before opening, once the host has
+// had their cup and the day's cook theirs, a third cup in the ring is the apprentice's: they are sent for it, and
+// once it has them calm they learn from the host half as fast again for the evening (ApprenticeTeaLearn on the
+// Social they take from every plate the host serves). An apprentice who is the day's cook drinks once and has both.
+// Not while the apprentice is standing in. A message, a note over them ("All ears"), and the inspect line.
+//
 // SPRING AND AUTUMN (FestivalDate, FestivalStyle, FestivalName, FestivalColour; BarMap.DrawFestivalLights;
 // FestivalGlow.png). Two more festival nights, so every season has one: the spring thaw on the 8th day of the
 // year, whose dish is raw fish, and the harvest on the 38th, whose dish is fried. They run exactly as midsummer
@@ -3785,6 +3792,8 @@ namespace OpenSeas
         public bool cookCupMissed;
         public int cookTeaDay = -1, steadyDay = -1; // the day the cook was last sent for tea; the day they are collected for
         public Pawn cookTeaPending, steadyCook;     // sent and not yet calm; collected
+        public Pawn apprenticeTeaPending;           // TEA FOR THE APPRENTICE (backlog 48): sent and not yet calm
+        public int apprenticeTeaDay = -1, apprenticeTaughtDay = -1, apprenticeTeas;   // the day sent; the day they learn the faster; how many
         public bool steadyUsed;                     // their one sure dish is made
         public int teaBreakDay = -1;                // the day the host was last sent for a cup before opening
         public bool teaPending;                     // sent, and not yet seen to have drunk it
@@ -5967,6 +5976,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref steadyDay, "steadyDay", -1);
             Scribe_Values.Look(ref steadyUsed, "steadyUsed");
             Scribe_References.Look(ref cookTeaPending, "cookTeaPending");
+            Scribe_References.Look(ref apprenticeTeaPending, "osApprenticeTeaPending");
+            Scribe_Values.Look(ref apprenticeTeaDay, "osApprenticeTeaDay", -1);
+            Scribe_Values.Look(ref apprenticeTaughtDay, "osApprenticeTaughtDay", -1);
+            Scribe_Values.Look(ref apprenticeTeas, "osApprenticeTeas", 0);
             Scribe_References.Look(ref steadyCook, "steadyCook");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -9261,12 +9274,57 @@ namespace OpenSeas
             Messages.Message(c.LabelShort + "'s cup is on its hook at " + Label + " and there is no tea in the ring this opening. They notice.", new LookTargets(c), MessageTypeDefOf.NegativeEvent, false);
         }
 
+        // TEA FOR THE APPRENTICE (backlog 48, cloud bar round, 13 Dec). After the host's cup and the cook's, in the hour
+        // before opening, if a third cup is in the ring the apprentice is sent for it too, and once it has them calm they
+        // learn from the host half as fast again for the evening (ApprenticeTeaLearn, where the apprentice learns from
+        // every plate the host serves). An apprentice who is also the day's cook drinks once and has both. Not while the
+        // apprentice is standing in behind the bar. The inspect pane counts the cups.
+        public const float ApprenticeTeaLearn = 1.5f;
+        public bool ApprenticeTaught { get { return apprentice != null && apprenticeTaughtDay == GenDate.DaysPassed; } }
+        void ApprenticeTea(int today)
+        {
+            Pawn a = apprentice;
+            if (a == null) { apprenticeTeaPending = null; return; }
+            if (apprenticeTeaPending != null)
+            {
+                Pawn c = apprenticeTeaPending;
+                if (apprenticeTeaDay != today || c != a || c.Dead || !c.Spawned || c.Map != Map) { apprenticeTeaPending = null; return; }
+                HediffDef calm = DefDatabase<HediffDef>.GetNamedSilentFail("OS_TeaCalm");
+                if (calm != null && c.health != null && c.health.hediffSet.HasHediff(calm))
+                {
+                    apprenticeTeaPending = null;
+                    apprenticeTaughtDay = today; apprenticeTeas++;
+                    MoteMaker.ThrowText(c.DrawPos, Map, "All ears", new Color(0.8f, 1f, 0.8f), 3.5f);
+                    Messages.Message(c.LabelShort + ", the apprentice at " + Label + ", has had a cup of tea before opening too, from the third cup in the ring. Tonight they will learn from " + (host == null ? "the host" : host.LabelShort) + " half as fast again.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (apprenticeTeaDay == today || covering || a == host) return;
+            if (GenLocalDate.HourOfDay(Map) != openHour - 1) return;
+            if (teaPending || cookTeaPending != null) return;                                         // the host's cup, then the cook's
+            if (cookTeaDay != today && !topCook.NullOrEmpty() && (host == null || topCook != host.LabelShort)) return;
+            if (!Fit(a, Map) || a.Drafted || a.Map != Map) return;
+            if (a.CurJob != null && (a.CurJob.playerForced || a.CurJob.def == JobDefOf.Ingest)) return;
+            Thing cup = null;
+            List<Thing> cups = InReachAll("OS_TeaCup");
+            for (int i = 0; i < cups.Count; i++)
+                if (!cups[i].IsForbidden(a) && a.CanReserveAndReach(cups[i], PathEndMode.Touch, Danger.Some, 10, 1)) { cup = cups[i]; break; }
+            if (cup == null) { apprenticeTeaDay = today; return; }
+            Job j = JobMaker.MakeJob(JobDefOf.Ingest, cup);
+            j.count = 1;
+            if (!a.jobs.TryTakeOrderedJob(j, JobTag.Misc)) return;
+            apprenticeTeaDay = today;
+            apprenticeTeaPending = a;
+        }
+
         void CookTea()
         {
             if (!open || !Spawned) return;
             int today = GenDate.DaysPassed;
             try { CooksCup(today); }      // THE COOK'S CUP
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cook's own cup: " + e, 81241048); }
+            try { ApprenticeTea(today); }      // TEA FOR THE APPRENTICE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] tea for the apprentice: " + e, 81241123); }
             if (dayCooks == null) { dayCooks = new List<string>(); dayCookN = new List<int>(); }
             if (dayCooksOf != today) RollCooks(today);
             if (cookTeaPending != null)
@@ -9281,6 +9339,7 @@ namespace OpenSeas
                     MoteMaker.ThrowText(c.DrawPos, Map, "Collected", new Color(0.8f, 1f, 0.8f), 3.5f);
                     Messages.Message(c.LabelShort + ", who cooked most of yesterday's plates at " + Label + ", has had a cup of tea before opening. Their first dish today will not come out below good.", new LookTargets(c), MessageTypeDefOf.PositiveEvent, false);
                     CupStreak(c, today);
+                    if (c == apprentice && apprenticeTaughtDay != today) { apprenticeTaughtDay = today; apprenticeTeaDay = today; apprenticeTeas++; }      // one cup serves for both
                 }
                 return;
             }
@@ -16014,7 +16073,8 @@ namespace OpenSeas
             if (host != null && host.skills != null) host.skills.Learn(SkillDefOf.Social, secondHands ? 120f : 60f, false, false);
             try { SoloPlate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a host in their own right: " + e, 81223668); }
-            if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, 25f, false, false);
+            if (apprentice != null && apprentice.Spawned && apprentice.Map == Map && apprentice.skills != null) apprentice.skills.Learn(SkillDefOf.Social, ApprenticeTaught ? 25f * ApprenticeTeaLearn : 25f, false, false);      // TEA FOR THE APPRENTICE
+
             try { Graduate(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] an apprentice graduating: " + e, 81223440); }
             MoteMaker.ThrowText(diner.DrawPos, Map, stars.ToString("0.#") + " stars, " + (onTab ? silver + " on the tab" + (settled > 0 ? ", " + settled + " settled" : "") : silver + " silver"), new Color(1f, 0.9f, 0.45f), 3.5f);
@@ -16244,7 +16304,7 @@ namespace OpenSeas
             if (musician != null) sb.AppendLine("Musician: " + musician.LabelShort + (MusicNow ? " (playing " + (BarProgress.ShamisenRank(this) < 0 ? "a battered shamisen of their own" : "the bar's shamisen, " + ((QualityCategory)BarProgress.ShamisenRank(this)).GetLabel()) + ": diners wait " + MusicPct + "% longer" + (BarProgress.BatonNear(this) ? ", the choirmaster's baton over the bar" : "") + ")" : " (plays from " + MusicFrom + "h while somebody is seated)") + ". Tips for the playing: " + musicTips + " silver.");
             try { string si = StageInspect(); if (si != null) sb.AppendLine(si); }      // THE MUSIC STAGE (BarStage.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stage on the bar's inspect pane: " + e, 81224511); }
-            if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + ".");
+            if (apprentice != null) sb.AppendLine(covering ? host.LabelShort + " is standing in for " + apprentice.LabelShort + "." : "Apprentice: " + apprentice.LabelShort + "." + (ApprenticeTaught ? " Had their tea; all ears tonight." : "") + (apprenticeTeas > 0 ? " Cups before opening: " + apprenticeTeas + "." : ""));
             int dishes = 0;
             if (Spawned) { List<Thing> stock = Stock(); for (int i = 0; i < stock.Count; i++) dishes += stock[i].stackCount; }
             sb.AppendLine("Dishes in stock: " + dishes + (dishes == 0 ? " (keep dishes within the ring)" : ""));
