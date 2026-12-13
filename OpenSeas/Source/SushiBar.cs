@@ -6331,6 +6331,16 @@ namespace OpenSeas
             Scribe_Collections.Look(ref steadyIds, "osSteadyIds", LookMode.Value);       // THE STEADY HAND
             Scribe_Collections.Look(ref steadyRuns, "osSteadyRuns", LookMode.Value);
             Scribe_Collections.Look(ref steadyHands, "osSteadyHands", LookMode.Value);
+            Scribe_Collections.Look(ref shownIds, "osShownIds", LookMode.Value);       // THE CUP HANDED ON (backlog 329)
+            Scribe_Collections.Look(ref shownBy, "osShownBy", LookMode.Value);
+            Scribe_Collections.Look(ref cupNames, "osCupNames", LookMode.Value);
+            Scribe_Collections.Look(ref firstAlone, "osFirstAlone", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (shownIds == null || shownBy == null || shownIds.Count != shownBy.Count) { shownIds = new List<int>(); shownBy = new List<string>(); }
+                if (cupNames == null) cupNames = new List<string>();
+                if (firstAlone == null) firstAlone = new List<int>();
+            }
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (steadyIds == null) steadyIds = new List<int>();
@@ -11541,6 +11551,8 @@ namespace OpenSeas
             if (steadyHands == null) steadyHands = new List<int>();
             steadyHands.Add(p.thingIDNumber);
             steadyIds.RemoveAt(i); steadyRuns.RemoveAt(i);
+            try { HandCupOn(p); }       // THE CUP HANDED ON (BarHandedCup.cs, backlog 329)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cup handed on: " + e, 81241207); }
             Messages.Message(p.LabelShort + " has made " + SteadyAt + " tea ceremonies running in the jade set at " + LabelCap + " without chipping a cup, and has a steady hand for it now, for good. The regulars have noticed how still the cup is when it is set down.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -11583,6 +11595,7 @@ namespace OpenSeas
         {
             if (host == null || !Steady(host) || apprentice == null || apprentice == host || apprentice.Dead || !apprentice.Spawned || apprentice.Map != Map) return false;
             if (Steady(apprentice) || apprentice.Downed || !apprentice.Position.InHorDistOf(Position, ApprenticeNear)) return false;
+            ShownBy(apprentice, host);       // THE CUP HANDED ON (backlog 329): before the count, which may make them steady
             SteadyCount(apprentice, false);
             SteadyCount(apprentice, false);
             if (apprentice.skills != null)
@@ -14899,6 +14912,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a chipped cup: " + e, 81241114); }
                 try { if (jadeSet) ShowPour(ref why); }       // THE STEADY HAND'S CUP (backlog 325)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the steady hand's cup: " + e, 81241186); }
+                try { if (jadeSet) stars += FirstAloneCeremony(ref why); }       // THE CUP HANDED ON (BarHandedCup.cs, backlog 329)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the first ceremony alone: " + e, 81241207); }
                 if (Rand.Chance(1f / 3f))
                 {
                     try
@@ -16851,6 +16866,7 @@ if (BarProgress.FishOfDay != null)
                 foreach (Pawn sp in Map.mapPawns.FreeColonistsSpawned) if (steadyHands.Contains(sp.thingIDNumber)) names.Add(sp.LabelShort);
                 if (names.Count > 0) sb.AppendLine("A steady hand with the jade set (never chips a cup): " + string.Join(", ", names.ToArray()) + ".");
                 if (poursShown > 0) sb.AppendLine("Pours finished for the apprentice by a steady hand: " + poursShown + ".");
+                if (cupNames != null && cupNames.Count > 0) sb.AppendLine("Cups handed on, hanging by the set: " + string.Join(", ", cupNames.ToArray()) + ".");      // THE CUP HANDED ON
             }
             if (Spawned && ownCups > 0) sb.AppendLine("Tea poured into regulars' own cups in the jade set: " + ownCups + ".");      // THEIR OWN CUP (backlog 41)
             if (Spawned && teaCeremony && InReach(TeaSetName) != null) sb.AppendLine(SetQuality(InReach(TeaSetName)) >= (int)QualityCategory.Excellent ? "Jade tea set of rare workmanship in reach: the tea ceremony is worth two stars." : "Jade tea set in reach: the tea ceremony is worth a star and a half (two, were the set excellent or better).");
