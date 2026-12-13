@@ -380,6 +380,20 @@ namespace OpenSeas
                     }
                 }
             }
+            // (round 235) sand dollars out on the open sand between the beds, cleared off them and come back
+            ThingDef dollars = F("SandDollars");
+            List<Vector3> drifts = new List<Vector3>();
+            int ndrift = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < ndrift * 8 && dollars != null && drifts.Count < ndrift; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                bool ok = true;
+                foreach (CellRect r in beds) if (r.ExpandedBy(4).Contains(c)) ok = false;
+                foreach (Vector3 o in drifts) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, dollars, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, dollars, c.x, c.z);
+                drifts.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- the mirror floor

@@ -385,6 +385,7 @@ namespace OpenSeas
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
+            { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand
             { "MirrorSlabs",    new[] { Y("Silver", 10, 20), Y("OS_PitGlass", 4, 8) } },     // round 188: the mirror floor
             { "KneelingMat",    new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },
             { "KneelingMatLit", new[] { Y("Cloth", 4, 8), Y("Steel", 1, 1) } },   // round 204: its night twin
