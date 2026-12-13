@@ -100,4 +100,24 @@
     <pathCost>14</pathCost>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 347: the LobsterPots's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LobsterPotsLit</defName>
+    <label>lobster pots, a lantern on the float</label>
+    <description>The keepers' lobster pots at night, a storm lantern stood on the float at the end of the string so the boat could find it in the dark and nobody would run over the line: the keepers lifted at first light and set again at dusk, and the lanterns burned all night on the water, a little row of them going out from the island like a second, smaller light. Taken apart: the willow and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LobsterPotsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>14</pathCost>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

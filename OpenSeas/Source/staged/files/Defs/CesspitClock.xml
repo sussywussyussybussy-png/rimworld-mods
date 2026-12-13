@@ -82,4 +82,24 @@
     <fillPercent>0.3</fillPercent>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 347: the WindingKey's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WindingKeyLit</defName>
+    <label>winding key, a lantern on its crank</label>
+    <description>The clock's winding key at night, a lantern hung on the grip of its crank where the winders left it when they last went off: the light catches the brass bands on the shaft and lies across the floor of the spring room, and the springs tick faintly in their rows in the dark. Taken apart: a great deal of iron, and the wooden grip.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WindingKeyLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
