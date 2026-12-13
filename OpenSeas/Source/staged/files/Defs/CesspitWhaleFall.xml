@@ -58,4 +58,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 238: bones the scavengers dragged out onto the open floor, three ways (PitPlacesG.cs, WhaleFallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StrewnBones</defName>
+    <label>strewn bones</label>
+    <description>Whale bones dragged away from the skeleton by whatever came down to eat it and dropped out on the open floor: half a jaw, a flipper's bones still lying in the order of a hand, a vertebra rolled on its side. Bone-eating worms have furred them red where the grease is thickest, a white bloom spreads on the silt beneath, and now and then a hagfish is knotted among them. Taken apart: the oil that can be boiled out of the bone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StrewnBones</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

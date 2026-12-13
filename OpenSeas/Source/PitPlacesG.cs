@@ -628,6 +628,29 @@ namespace OpenSeas
                 Put(p, lamp, c.x, c.z);
                 lamps++;
             }
+            // (round 238) bones the scavengers dragged off the skeleton and left out on the open floor, a jaw here, a flipper
+            // there, the worms already furring them red; never among the ribs, sometimes two or three dropped together
+            ThingDef strewn = F("StrewnBones");
+            List<Vector3> bonesAt = new List<Vector3>();
+            int nbones = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nbones * 8 && strewn != null && bonesAt.Count < nbones; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                bool ok = true;
+                foreach (Vector3 o in bonesAt) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (ok) foreach (Thing r in ribs) if ((p.V(r.Position) - p.V(c)).magnitude < 7f) { ok = false; break; }
+                if (!ok || !G_Room(p, strewn, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, strewn, c.x, c.z);
+                bonesAt.Add(p.V(c));
+                if (!Chance(0.4f)) continue;
+                for (int k = 0, more = Rand.RangeInclusive(1, 2); k < 12 && more > 0; k++)
+                {
+                    IntVec3 d = (p.V(c) + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(2f, 3.5f)).ToIntVec3();
+                    if (!G_Room(p, strewn, d, 1) || !G_Joined(p, d, 60)) continue;
+                    Put(p, strewn, d.x, d.z);
+                    more--;
+                }
+            }
             G_End(p, 4f);
         }
 

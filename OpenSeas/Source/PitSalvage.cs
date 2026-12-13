@@ -321,6 +321,7 @@ namespace OpenSeas
             { "Ambergris",      new[] { Y("MedicineHerbal", 2, 5), Y("Silver", 10, 25) } },
             { "VertebraLamp",   new[] { Y("Chemfuel", 3, 6), Y("Steel", 1, 2) } },              // round 209: the ambergris diggers' lamp
             { "VertebraLampLit", new[] { Y("Chemfuel", 3, 6), Y("Steel", 1, 2) } },             // round 209: its night twin
+            { "StrewnBones",    new[] { Y("Chemfuel", 2, 4) } },                               // round 238: the whale fall's strewn bones
             { "FrozenCatch",    new[] { Y("OS_IceBlock", 2, 4) } },                             // round 171: the brinicle field
             { "IceFishingHole", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },              // round 210: the ice fisher's hole
             { "IceFishingHoleLit", new[] { Y("WoodLog", 2, 3), Y("OS_IceBlock", 1, 2) } },           // round 210: its night twin
