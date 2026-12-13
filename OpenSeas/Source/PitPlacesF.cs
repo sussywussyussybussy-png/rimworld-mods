@@ -594,6 +594,32 @@ namespace OpenSeas
             Unshut(p);
             p.Rim(4f);
             G_Tidy(p, 4);           // (round 247) a speck the rim leaves against the garden wall: filled
+            // (round 416) still bare: the silt of the quarters, where the clippings lie under the clipped weed as if somebody had
+            // been round with the shears; and the weedbeds in and out of the wall, silvered with snail trails. Never on the
+            // walks or by the pond, nor beside anything standing
+            ThingDef clipD = F("Clippings"), trailD = F("SnailTrail");
+            for (int sx = 7; clipD != null && trailD != null && sx < p.W - 7; sx += 6)
+                for (int sz = 7; sz < p.H - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 18f)) continue;
+                    bool inside = g.ContractedBy(2).Contains(c);
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (tf == p.main) { if (!Chance(inside ? 0.45f : 0.25f)) continue; what = inside ? clipD : trailD; }
+                    else if (tf == p.hi) { if (!Chance(0.35f)) continue; what = trailD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         static void F_Parterre(PitPlan p, CellRect q)

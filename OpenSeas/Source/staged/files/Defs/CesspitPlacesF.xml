@@ -194,4 +194,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 416: clippings and snail trails in the drowned garden (PitPlacesF.cs, GardenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Clippings</defName>
+    <label>clippings</label>
+    <description>A little heap of clipped weed on the silt: sprigs cut square at one end, leaves still green, as if somebody had been round with the shears this morning and meant to come back with a barrow. The topiary is kept. Nobody has seen who keeps it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Clippings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SnailTrail</defName>
+    <label>snail trail</label>
+    <description>A silver trail wandering over the weed, wet and catching the light, where a garden snail has gone across in the night, and sometimes the snail itself at the end of it, a brown banded shell and two stalked eyes, going on. They eat the lettuces, as snails do in any garden.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SnailTrail</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
