@@ -131,6 +131,7 @@ namespace OpenSeas
             { "StarChartTable",   new[] { Y("WoodLog", 6, 10), Y("Cloth", 0, 2) } },
             // round 107: the clockworks' bells and weights
             { "HourBell",       new[] { Y("Steel", 8, 14) } },
+            { "HourBellLit",  new[] { Y("Steel", 8, 14) } },                                // round 255: its night twin
             { "DrivingWeight",  new[] { Y("Steel", 10, 18) } },
             // round 104: the fair's rides
             { "SwingBoats",     new[] { Y("WoodLog", 4, 8), Y("Steel", 2, 4) } },
@@ -319,6 +320,7 @@ namespace OpenSeas
             { "ManhaulSledge",  new[] { Y("WoodLog", 5, 9), Y("Pemmican", 8, 16) } },
             { "FrozenTentLit",  new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 168: its night twin
             { "SpireStump",     new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },           // round 169: the glass forest
+            { "SpireStumpLit", new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },        // round 255: its night twin
             { "PaneRack",       new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },
             { "PaneRackLit", new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },   // round 208: its night twin
             { "SpentHarpoon",   new[] { Y("Steel", 3, 6), Y("Cloth", 1, 3) } },                 // round 170: the whale fall
@@ -386,6 +388,7 @@ namespace OpenSeas
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },
             { "FallenSponge",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "HornRecorder",   new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } },   // round 184: the bone choir
+            { "HornRecorderLit", new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } }, // round 255: its night twin
             { "TuningForks",    new[] { Y("Steel", 3, 6), Y("Silver", 4, 10) } },
             { "HummingShells",  new[] { Y("Silver", 2, 5) } },                                  // round 246: the bone choir
             { "SalvageWinch",   new[] { Y("WoodLog", 6, 10), Y("Steel", 4, 8), Y("Cloth", 2, 3) } },   // round 185: the ship graveyard

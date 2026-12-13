@@ -24,4 +24,23 @@
     </graphicData>
     <fillPercent>0.6</fillPercent>
   </ThingDef>
+  <!-- Round 255: the HourBell's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HourBellLit</defName>
+    <label>hour bell, a lantern by it</label>
+    <description>The great bronze bell at night, a lantern hung from the beam of its frame on a short chain, close enough that the bronze takes the light in long gold streaks down its side. The hammer is drawn back. When it falls the lantern swings a little, and the bell, as ever, does not sound. Taken apart: the bronze and the iron of its frame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HourBellLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.7</fillPercent>
+    <size>(2,2)</size>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

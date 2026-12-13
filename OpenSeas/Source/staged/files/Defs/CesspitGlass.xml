@@ -43,4 +43,22 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 255: the SpireStump's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpireStumpLit</defName>
+    <label>sawn spire stump, a candle on it</label>
+    <description>The sawn-off stump of a glass spire at night, a candle stood on the middle of its cut face. The light goes down into the glass and fills it, and the stump glows from inside, warm, like a lamp somebody forgot to put a shade on; the chips round it each have a spark. The bow saw still lies where it was put down. Taken apart: the glass, and the saw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpireStumpLit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
