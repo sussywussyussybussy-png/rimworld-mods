@@ -537,6 +537,7 @@ namespace OpenSeas
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "HopperSaltLit", new[] { Y("OS_SeaSalt", 2, 3) } },                                 // round 339: its night twin
             { "Moonwort",       new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },           // round 337: moonwort on the crater rims
+            { "BeadHalo",       new[] { Y("Jade", 1, 2) } },                                     // round 364: the hollow moon's glass bead halos
             { "MoonwortLit", new[] { Y("MedicineHerbal", 1, 1), Y("Hay", 0, 1) } },               // round 339: its night twin
             { "Thunderbolts",   new[] { Y("BlocksSandstone", 2, 3) } },                          // round 338: the fossil bed's scree
             { "BittenOars",     new[] { Y("WoodLog", 1, 3) } },                                  // round 340: the black maw's lanes

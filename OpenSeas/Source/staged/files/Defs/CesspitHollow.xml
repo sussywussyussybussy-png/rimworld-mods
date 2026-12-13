@@ -186,4 +186,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 364: old fire-fountain vents with their halos of glass beads, out on the dark seas (PitPlacesH.cs HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeadHalo</defName>
+    <label>glass bead halo</label>
+    <description>An old fire-fountain vent, long cold: a low cone of grey rock crusted orange, a black throat in the top of it, and all round it on the dust the glass it threw when it was alive, beads the size of a seed, orange and black, lying in a halo that thins outward until it is only grey again. Each bead is a drop of the lava that cooled in the air before it fell. Kick the dust anywhere near and it is orange underneath. Taken apart: a handful of the black beads, hard and green-black in the light, which work like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeadHalo</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.08</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

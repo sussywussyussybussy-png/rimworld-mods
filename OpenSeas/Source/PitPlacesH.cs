@@ -1717,6 +1717,34 @@ namespace OpenSeas
                     worts.Add(qv); gotR++;
                 }
             }
+            // (round 364) the open dust between the craters was bare: old fire-fountain vents, mostly out on the dark seas
+            // where the lava came up, each a low cone with a black throat and its halo of orange and black glass beads;
+            // clear of every crater, the thorn, the mortars and the walkers' things
+            ThingDef beads = F("BeadHalo");
+            List<Vector3> halos = new List<Vector3>();
+            for (int z = 8; beads != null && z < p.H - 8; z += 11)
+                for (int x = 8; x < p.W - 8; x += 11)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (!Chance(tf == p.lo ? 0.75f : tf == p.main ? 0.4f : 0f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < pitR[i] + 3f) ok = false;
+                    foreach (Vector3 o in halos) if ((o - v).magnitude < 7f) ok = false;
+                    foreach (Vector3 o in mortars) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in thickets) if ((o - v).magnitude < 6f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, beads, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, beads, c.x, c.z);
+                    halos.Add(v);
+                }
         }
 
         // ---------------------------------------------------------------- the black maw
