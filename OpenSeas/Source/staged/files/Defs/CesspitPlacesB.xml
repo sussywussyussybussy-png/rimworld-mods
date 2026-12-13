@@ -440,4 +440,17 @@
     </graphicData>
   </ThingDef>
 
+  <!-- Round 389: what was dropped on the roller rink's maple. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RinkLeavings</defName>
+    <label>rink leavings</label>
+    <description>What the skaters dropped going round, and never came back for, still lying out on the rink's maple where the water stopped the music: a roller skate on its side with its laces trailing and one wheel gone off rolling on its own; a striped carton of popcorn tipped over and spilled in a fan, a paper cup beside it with its straw; a string of beads snapped and scattered in a long arc the way they rolled, and the hair ribbon that went with them, still tied in its bow. The scuffs of the last skate going round are still on the boards. Taken apart: what is any use picked out of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RinkLeavings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.7,1.7)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

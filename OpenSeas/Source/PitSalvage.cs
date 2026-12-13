@@ -712,6 +712,7 @@ namespace OpenSeas
             { "PinDeck",       new[] { Y("WoodLog", 4, 8) } },
             { "LaneStrays",    new[] { Y("WoodLog", 1, 3), Y("Steel", 0, 2) } },                // round 388: the drowned lanes' strays
             { "RinkRail",      new[] { Y("WoodLog", 2, 4), Y("Steel", 1, 2) } },
+            { "RinkLeavings",  new[] { Y("Steel", 0, 1), Y("Cloth", 1, 2) } },                    // round 389: the roller rink's leavings
             { "LayingSledge",  new[] { Y("WoodLog", 3, 6), Y("Steel", 1, 3) } },
             { "RopePost",      new[] { Y("Steel", 1, 2), Y("Cloth", 0, 1) } },
             { "RopeStake",     new[] { Y("WoodLog", 1, 2) } },
