@@ -491,6 +491,10 @@ namespace OpenSeas
             { "Fish_Pit_BroodSeahorse", Shy },               // tail round a cradle rail, holding on
             { "Fish_Pit_RulerFish", Shy },                   // straight as a ruler down the corridor
             { "Fish_Pit_FlyingGurnard", Shy },               // wings flashed blue, and away along the floor
+            { "Fish_Pit_Pinfish", Shy },                     // the stratum's new life, XIII: scattered like pins
+            { "Fish_Pit_ThimbleHermit", Shy },               // all of it back inside the thimble
+            { "Fish_Pit_PerformingWalrus", Shy },            // back into its cage, and the door pulled to
+            { "Fish_Pit_WindowLobster", Shy },               // back behind the glass among the mannequins
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

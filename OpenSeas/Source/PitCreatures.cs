@@ -61,6 +61,7 @@ namespace OpenSeas
             "Fish_Pit_CushionStar", "Fish_Pit_SeaPen", "Fish_Pit_Ropefish", "Fish_Pit_DecoratorCrab",
             "Fish_Pit_Archerfish", "Fish_Pit_HarlequinShrimp", "Fish_Pit_BalloonPuffer", "Fish_Pit_CandyCrab",
             "Fish_Pit_StargazerSquid", "Fish_Pit_BroodSeahorse", "Fish_Pit_RulerFish", "Fish_Pit_FlyingGurnard",
+            "Fish_Pit_Pinfish", "Fish_Pit_ThimbleHermit", "Fish_Pit_PerformingWalrus", "Fish_Pit_WindowLobster",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -454,6 +455,10 @@ namespace OpenSeas
                 case "Fish_Pit_BroodSeahorse": return i == 0 ? "snout" : "coronet";
                 case "Fish_Pit_RulerFish": return i == 0 ? "tube snout" : "tail whip";
                 case "Fish_Pit_FlyingGurnard": return i == 0 ? "armoured head" : "wing fins";
+                case "Fish_Pit_Pinfish": return i == 0 ? "spined fin" : "jaws";
+                case "Fish_Pit_ThimbleHermit": return i == 0 ? "big claw" : "thimble";
+                case "Fish_Pit_PerformingWalrus": return i == 0 ? "tusks" : "flippers";
+                case "Fish_Pit_WindowLobster": return i == 0 ? "crusher claw" : "cutter claw";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";
