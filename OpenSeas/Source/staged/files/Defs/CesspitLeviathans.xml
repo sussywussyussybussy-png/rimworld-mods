@@ -2383,4 +2383,17 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 342: the slayer's toast (PitSlayer.Toast). -->
+  <ThoughtDef>
+    <defName>OS_Bar_SlayersToast</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bar drank to me</label>
+        <description>It was a year to the day since I slew the leviathan, and the whole pit bar stood up and drank to me. I did not know anybody had kept count.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -6453,6 +6453,14 @@ how it was done and the slayer tells them: half a star more, the review says so,
 (OS_Bar_ToldTheSlaying, +3, a day) and learns a little Social. The first time each slayer tells it, a message
 (slayerTold, saved). PitSlayer.cs. ErrorOnce 81241232, 81241233. Not tested in the game.
 
+### Cloud bar round (13 Dec), the slayer's toast
+
+Backlog 342. On the day a year (or two, or more) from a leviathan's first slaying, the pit bar drinks to whoever slew
+it: every diner served there that day is a little happier with the evening (0.3 star) and the review says so. The first
+time on each such day, the bar's name rises a point, the slayer (if on the bar's map) remembers it (OS_Bar_SlayersToast,
++5, two days), and a message; the day is kept in PitLeviathans.barServed. The slayer is named if known; one slain before
+slayers were kept is drunk to as "the divers who slew it". PitSlayer.Toast. ErrorOnce 81241236. Not tested in the game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6863,7 +6871,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 339. ~~**Two cups, one fin.**~~ Done 13 Dec (cloud). Two diners who each have their own cup (335) and are at the bar the same night may ask for one fin between them: it goes in one cup, burns, and is moved to the other for the second pour (tsugizake for two), a quarter star each and a good opinion of each other.
 340. ~~**Spicule glass.**~~ Done 13 Dec (cloud).
 341. ~~**The slayer at the counter.**~~ Done 13 Dec (cloud). The colonist who struck the last blow at a leviathan is its slayer: when its dish is served with them by the bar, the diner asks how it was done and they tell it, half a star more.
-342. **The slayer's toast.** A year to the day from a leviathan's first slaying, the pit bar holds a toast for its slayer: every diner that evening drinks to them, the bar's name rises a point, and the slayer has a great memory of it.
+342. ~~**The slayer's toast.**~~ Done 13 Dec (cloud).
 343. **A hunter of the deep.** A colonist who has slain two different leviathans is known at the bars: diners seated when they come in stand up, the review says so, and traders ask after them by name.
 344. **The place laid.** When a leviathan's slayer dies, the next dish of that leviathan served at the pit bar is served with a place laid for them at the counter, and every diner there that evening remembers it.
 345. **The story bought.** A trader at the bar while a slayer tells their story offers silver for it, to tell at other fires: the slayer may take it, and the leviathan is heard of in that faction's settlements.
