@@ -871,6 +871,31 @@ namespace OpenSeas
                 }
             }
             G_End(p, 4f);
+            // (round 328) beds of frost flowers out on the open flat and the new ice, where the cold off the brinicles meets
+            // it: a few tufts to a bed; never under the shelves' roofs, on the brine or close round the pools and stars
+            ThingDef frost = F("FrostFlorets");
+            List<Vector3> fbeds = new List<Vector3>();
+            int nfb = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < nfb * 25 && frost != null && fbeds.Count < nfb; t++)
+            {
+                Vector3 at = PlaceSpot(p, 8, 12f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!p.In(c0) || c0.GetTerrain(p.map) == brine || c0.GetTerrain(p.map) == p.lo || p.map.roofGrid.Roofed(c0)) continue;
+                bool ok = true;
+                foreach (Vector3 o in fbeds) if ((o - at).magnitude < 10f) ok = false;
+                if (!ok) continue;
+                int wantFf = Rand.RangeInclusive(2, 5), gotFf = 0;
+                for (int u = 0; u < 30 && gotFf < wantFf; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 3.5f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.map.roofGrid.Roofed(c)) continue;
+                    TerrainDef tc = c.GetTerrain(p.map);
+                    if (tc == brine || tc == p.lo || !G_Room(p, frost, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, frost, c.x, c.z);
+                    gotFf++;
+                }
+                if (gotFf > 0) fbeds.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the twilight shelf

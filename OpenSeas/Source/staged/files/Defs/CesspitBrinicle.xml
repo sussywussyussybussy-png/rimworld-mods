@@ -58,4 +58,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 328: frost flowers on the salt flat and the new ice (PitPlacesG.cs BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFlorets</defName>
+    <label>frost flowers</label>
+    <description>A bed of frost flowers on the flat, where the cold coming off the brinicles meets the new ice: tufts of feathered crystals no higher than a hand, standing up off the white in their dozens, each one drawing the brine up out of the ice through its own fronds until it is saltier than the sea. Some have gone pink with the tiny life that crowds into that brine, and the old ones slump and leave a wet ring behind them. They creak and tick when the field shifts, and snap off at a touch. Taken apart: a pinch of the salt they drew up out of the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFlorets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
