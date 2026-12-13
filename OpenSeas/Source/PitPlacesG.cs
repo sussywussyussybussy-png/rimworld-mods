@@ -2204,6 +2204,32 @@ namespace OpenSeas
                 Put(p, hair, cq.x, cq.z);
                 hairs.Add(gH);
             }
+            // (round 378) lava ropes: out on the black glass, where a flow's skin cooled while the lava under it still
+            // moved and was dragged into folds like coiled rope, every fold bowed the way it went; clear of the cone, the
+            // hornitos, the racks, the groves, the glass hair and the thrown rocks' craters
+            ThingDef ropes = F("LavaRopes");
+            for (int z = 8; ropes != null && z < p.H - 8; z += 10)
+                for (int x = 8; x < p.W - 8; x += 10)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != glass || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    if ((v - p.MidV).magnitude < 14f || (v - cone).magnitude < 14f || !Chance(0.55f)) continue;
+                    bool ok = true;
+                    foreach (Vector3 q in horns) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in racks) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in groves) if ((q - v).magnitude < 6f) ok = false;
+                    foreach (Vector3 q in hairs) if ((q - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 q in potAt) if ((q - v).magnitude < 3f) ok = false;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, ropes, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, ropes, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the tar pits

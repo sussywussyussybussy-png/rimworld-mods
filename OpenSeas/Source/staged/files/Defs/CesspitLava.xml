@@ -148,4 +148,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 378: lava ropes on the black glass (PitPlacesG.LavaLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LavaRopes</defName>
+    <label>lava ropes</label>
+    <description>Where a flow's skin cooled while the lava under it was still moving, the skin was dragged along and wrinkled into folds like coiled rope, every fold bowed the way the flow went. It is black glass now, with a silver sheen along each rope, and deep in the creases it has never quite stopped glowing. It crunches underfoot. Taken apart: a few shards of the glassy skin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LavaRopes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
