@@ -6334,6 +6334,57 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- THE WARMING POT (Building_SushiBar.WarmingPot; backlog 51): warms the sake on any cold day, without a fire in the ring. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_SakeWarmingPot</defName>
+    <label>sake warming pot</label>
+    <description>A small three-legged iron stand with a little wood fire in its belly and a copper bowl of hot water on top, the sake flasks standing in it to their necks, steaming. Kept within the bar's reach, it warms the sake on any cold day, winter or not, without a fire in the ring: waits seem shorter with a warm cup in hand, and nobody makes a scene. It burns a couple of logs a day.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SakeWarmingPot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>false</castEdgeShadows>
+    <costList>
+      <Steel>25</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>700</WorkToBuild>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>8</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <rotatable>false</rotatable>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>2.0</fuelConsumptionRate>
+        <fuelCapacity>12.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,150,80,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- SYRUP ON THE ICE (Building_SushiBar.SyrupName; backlog 53): a jar beside the ice turns a summer cup red, sold to every purse at double. -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_BerrySyrup</defName>

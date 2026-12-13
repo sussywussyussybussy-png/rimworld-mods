@@ -1038,6 +1038,11 @@
 // reach, a diner's wait counts a quarter shorter (the warm cup comes out first), the review says the sake was
 // warmed, and nobody who drinks it makes a scene. The bar's pane says when the sake is being warmed.
 //
+// THE WARMING POT (backlog 51; OS_SakeWarmingPot, WarmingPotName, WarmingPot; in HotSake). A small iron pot stand for
+// the counter, a bowl of hot water over a little wood fire with the flasks standing in it. It warms the sake without a
+// fire in the ring, and not only in winter: on any cold day (out of doors under WarmingPotCold, five degrees). It burns
+// two logs a day and holds twelve. The pane says when it is the pot that is warming the sake. ErrorOnce 81241133.
+//
 // RATTLED (rattledDay, rattledUsed, rattledWhy; Rattle in BarTick; Rattled; in Finished). The opposite of
 // collected. A host who that day was drafted, was bleeding, or got into a social fight is rattled for the
 // evening: the first long wait of the night costs half a star more than it would, and the review says the host
@@ -9130,7 +9135,10 @@ namespace OpenSeas
         {
             get
             {
-                if (!Spawned || BarProgress.SeasonIndex(Map) != 3) return false;
+                if (!Spawned) return false;
+                try { if (WarmingPot != null) return true; }                                         // THE WARMING POT (backlog 51)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the warming pot: " + e, 81241133); }
+                if (BarProgress.SeasonIndex(Map) != 3) return false;
                 for (int k = 0; k < sakeFires.Length; k++)
                 {
                     ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(sakeFires[k]);
@@ -9147,6 +9155,30 @@ namespace OpenSeas
                     }
                 }
                 return false;
+            }
+        }
+
+        // THE WARMING POT (backlog 51): a lit pot stand with wood in it, in the bar's reach, on a cold day (winter, or out
+        // of doors under 5 degrees, whatever the season). Null if there is none, or it is not cold.
+        public const string WarmingPotName = "OS_SakeWarmingPot";
+        public const float WarmingPotCold = 5f;
+        public Thing WarmingPot
+        {
+            get
+            {
+                if (!Spawned) return null;
+                if (BarProgress.SeasonIndex(Map) != 3 && Map.mapTemperature.OutdoorTemp >= WarmingPotCold) return null;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(WarmingPotName);
+                if (def == null) return null;
+                List<Thing> all = Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Thing t = all[i];
+                    if (t == null || !t.Spawned || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                    CompRefuelable fuel = t.TryGetComp<CompRefuelable>();
+                    if (fuel == null || fuel.HasFuel) return t;
+                }
+                return null;
             }
         }
 
@@ -16481,7 +16513,12 @@ if (BarProgress.FishOfDay != null)
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
             try { if (Spawned && BarProgress.SeasonIndex(Map) == 1 && InReach(IceName) != null && InReach(SyrupName) != null) sb.AppendLine("Summer, ice and syrup in reach: the shaved ice goes out red, to every purse, at double."); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the syrup line: " + e, 81241128); }
-            if (Spawned && pourSake && HotSake) sb.AppendLine("Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
+            if (Spawned && pourSake && HotSake)
+            {
+                Thing pot = null;
+                try { pot = WarmingPot; } catch (Exception) { }
+                sb.AppendLine(pot != null ? "A cold day, and the warming pot lit on the counter: the sake is warmed. Waits count a quarter shorter and nobody makes a scene." : "Winter, and a fire in the ring: the sake is warmed. Waits count a quarter shorter and nobody makes a scene.");
+            }
             Building_TrophyBoard trophy = BarProgress.TrophyNear(this);
             if (trophy != null) sb.AppendLine("On the trophy board: " + trophy.What + ". Good plates lift the bar's name a little more.");
             if (goldSeatNames != null && goldSeatNames.Count > 0) sb.AppendLine("Seats with a brass plate: " + string.Join(", ", goldSeatNames.ToArray()));

@@ -6149,6 +6149,18 @@ stoppered jar under a paper cap tied with string, a drip down the side, berries 
 art_berrysyrup.py). ErrorOnce 81241128 (the pane line). New ideas 309 (the syrup of the season) and 310 (the
 child's red cup). Not tested in game.
 
+### Cloud bar round (13 Dec), the warming pot
+
+Backlog 51. Before, the sake was warmed only in winter, and only with a campfire or a lit stove in the bar's stock
+ring. Now there is a sake warming pot (OS_SakeWarmingPot), a small three-legged iron stand built from 25 steel. It
+has a little wood fire in its belly and a copper bowl of hot water on top, the flasks standing in it. With wood in it
+and within the stock ring, it warms the sake on any cold day: in winter, or whenever it is under 5 degrees out of
+doors, whatever the season (Building_SushiBar.WarmingPot, checked first in HotSake). It burns two logs a day and holds
+twelve, and glows a little while it has fuel. Everything hot sake does then applies: waits a quarter shorter, nobody
+making a scene, the review. The bar's pane says when it is the pot warming the sake. New art: SakeWarmingPot.png
+(art_sakewarmingpot.py). ErrorOnce 81241133. New ideas 311 (the pot for a guest) and 312 (warm stones). Not tested in
+game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6214,7 +6226,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 48. ~~**Tea for the apprentice.**~~ Done 13 Dec (cloud). With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
 49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
 50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
-51. **The warming pot.** A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
+51. ~~**The warming pot.**~~ Done 13 Dec (cloud). A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
 52. ~~**Cold sake in summer.**~~ Done 13 Dec (cloud). In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
 53. ~~**Syrup on the ice.**~~ Done 13 Dec (cloud). With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.
 54. **The ice seller's bell.** With the festival stall in the yard, shaved ice is sold from it on any summer afternoon to passers-by, a cup an hour, with a small bell sound.
@@ -6528,6 +6540,8 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 308. **A cup left out.** On the night after a regular with their own cup dies or leaves for good, the host sets their cup out on the counter, full, by their empty stool: every regular who sees it that evening takes a small sad memory together, and the bar's regulars are a little closer.
 309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
 310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
+311. **The pot for a guest.** A regular who comes in cold (out of doors under freezing on the way) is sat nearest the warming pot and given the first flask out of it: a quarter star, and they remember the bar on a cold night.
+312. **Warm stones.** On a winter evening the host may set stones in the warming pot's fire and wrap them in cloth for the outdoor seats: diners seated outside do not mind the cold for the evening, two logs extra.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
