@@ -46,6 +46,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref recordNights, "osPitBarRecordNights", 0);
             Scribe_Values.Look(ref recordPlates, "osPitBarRecordPlates", 0);
             Scribe_Values.Look(ref diverPlates, "osPitBarDiverPlates", 0);
+            Scribe_Values.Look(ref holderPlates, "osPitBarHolderPlates", 0);
         }
 
         public override void GameComponentTick()
@@ -150,6 +151,42 @@ namespace OpenSeas
             if (p != null) p.diverPlates++;
             why += deep ? ", watching " + seen.LabelShort + " swim out over the deep crystal water" : ", watching " + seen.LabelShort + " in the crystal water";
             return stars + (deep ? DiverDeepStars : DiverStars);
+        }
+
+        // THE RECORD HOLDER AT THE BAR (cloud bar round, 13 Dec). Whoever holds the colony's depth record
+        // (CesspitDive.deepestBy) is known at the pit bar. A diner who finishes a plate there while one of them is awake
+        // within HolderNear cells, in sight, has eaten beside someone who has been deeper than anyone: a quarter star
+        // better ("and Okoro, who has been deeper than anyone, was at the bar"). The holder is glad to be known
+        // (OS_PitThought_KnownAtTheBar, +3 for half a day). Not at banquets. The bar counts the plates.
+        public const float HolderNear = 10f, HolderStars = 0.25f;
+        public int holderPlates;
+        public static float RecordHolder(Building_SushiBar bar, Pawn diner, float stars, ref string why)
+        {
+            if (bar == null || diner == null || bar.def.defName != BarDef || !bar.Spawned || !diner.Spawned) return stars;
+            CesspitDive d = CesspitDive.Get;
+            if (d == null || d.deepestBy.NullOrEmpty() || d.deepest < 2) return stars;
+            Map map = bar.Map;
+            IReadOnlyList<Pawn> all = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Pawn c = all[i];
+                if (c == null || c == diner || c.Dead || c.Downed || !c.Awake() || !c.Position.InHorDistOf(bar.Position, HolderNear)) continue;
+                if (!Holds(d.deepestBy, c.LabelShort) || !GenSight.LineOfSight(diner.Position, c.Position, map, true)) continue;
+                PitThoughts.Give(c, "OS_PitThought_KnownAtTheBar");
+                PitBar p = Get;
+                if (p != null) p.holderPlates++;
+                why += ", and " + c.LabelShort + ", who has been deeper than anyone, was at the bar";
+                return stars + HolderStars;
+            }
+            return stars;
+        }
+        // is name one of the names in "A", "A and B" or "A, B and C"?
+        static bool Holds(string by, string name)
+        {
+            if (name.NullOrEmpty()) return false;
+            string[] parts = by.Replace(" and ", ", ").Split(',');
+            for (int i = 0; i < parts.Length; i++) if (parts[i].Trim() == name) return true;
+            return false;
         }
 
         // How far along the ordinary bar is: a line for the catch board or a tooltip.

@@ -366,6 +366,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- the record holder at the pit bar (PitBar.RecordHolder, cloud bar round 13 Dec) -->
+  <ThoughtDef>
+    <defName>OS_PitThought_KnownAtTheBar</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>known at the bar</label>
+        <description>They know me at the pit bar. People nudge each other and look: that one has been further down than anybody. I pretended not to notice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- ============================================================ the choristers' hum (PitChorus.cs, round 1127) -->
   <ThoughtDef>
     <defName>OS_PitThought_ChoristerHum</defName>
