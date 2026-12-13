@@ -511,6 +511,7 @@ namespace OpenSeas
             { "EyeFloaters",    new[] { Y("InsectJelly", 0, 1) } },                              // round 352: the open eye's floaters
             { "TearBeads",      new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 352: the open eye's tear beads
             { "FrostFlorets",   new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 328: the brinicle field's frost flowers
+            { "FrozenBubbles",  new[] { Y("OS_IceBlock", 1, 3) } },                              // round 360: the brinicle field's frozen bubbles
             { "TrailCanes",     new[] { Y("WoodLog", 1, 1), Y("Cloth", 0, 1) } },                 // round 350: the brinicle flat's route canes
             { "SaltCairn",      new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },          // round 350: the brinicle flat's salt cairns
             { "SaltCairnLit", new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },             // round 351: its night twin

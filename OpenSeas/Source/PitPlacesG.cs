@@ -971,6 +971,28 @@ namespace OpenSeas
                     }
                 }
             }
+            // (round 360) the open flat was still the barest floor in the pit: windows of black new ice out on it where the
+            // brine froze clear, with the marsh gas rising out of the old mud under the flat caught in it as it froze, white
+            // discs stacked in columns; never under a shelf, on the brine, or crowding what is already down
+            ThingDef bubD = F("FrozenBubbles");
+            TerrainDef clearIce = G_T("OS_PitIceFloor", p.hi);
+            for (int z = 10; bubD != null && z < p.H - 10; z += 11)
+                for (int x = 10; x < p.W - 10; x += 11)
+                {
+                    if (!Chance(0.5f)) continue;
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || p.map.roofGrid.Roofed(c) || c.GetTerrain(p.map) == brine) continue;
+                    bool ok = true;
+                    for (int dx = -2; dx <= 2 && ok; dx++)
+                        for (int dz = -2; dz <= 2 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine || p.map.roofGrid.Roofed(q)) ok = false;
+                        }
+                    if (!ok || !G_Room(p, bubD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    p.Disc(p.V(c), 1.6f, delegate(IntVec3 q) { if (p.In(q) && !p.Solid(q) && q.GetTerrain(p.map) != brine) p.Floor(q, clearIce); });
+                    Put(p, bubD, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the twilight shelf

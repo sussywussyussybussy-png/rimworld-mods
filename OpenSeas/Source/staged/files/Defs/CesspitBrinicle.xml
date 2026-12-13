@@ -138,4 +138,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 360: frozen bubbles in the brinicle field's flat (PitPlacesG.cs BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenBubbles</defName>
+    <label>frozen bubbles</label>
+    <description>A window of black new ice in the salt flat, clear enough to see down into, where the brine froze still: the marsh gas that rises out of the old mud under the flat was caught in it as it froze, bubble on bubble, and hangs there in white discs stacked in columns, the deep ones small and faint and the near ones big and bright as coins. When the flat creaks, the near ones shiver. The rim is frosted where it meets the salt. Taken apart: a few blocks of the clear ice, the bubbles let go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenBubbles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
