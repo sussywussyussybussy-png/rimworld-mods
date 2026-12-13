@@ -511,6 +511,10 @@ namespace OpenSeas
             { "Fish_Pit_EagleRay", Shy },                    // off over the sand in two wingbeats
             { "Fish_Pit_OrangeRoughy", Shy },                // slowly, into the dark below the shelf
             { "Fish_Pit_SpongeCrab", Shy },                  // sits down under its sponge
+            { "Fish_Pit_BobtailSquid", Shy },                // the stratum's new life, XVIII: into the sand, light and all
+            { "Fish_Pit_BasketStar", Shy },                  // curls up into a fist
+            { "Fish_Pit_Hammerhead", Curious },              // swings round to look, an eye at each end
+            { "Fish_Pit_WreckLobster", Shy },                // backs into its hole in the hull, claws up
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

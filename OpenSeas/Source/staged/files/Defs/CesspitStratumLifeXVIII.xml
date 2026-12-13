@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XVIII (PitStratumLifeXVIII.cs, 13 Dec): one creature more by night for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BobtailSquid</defName>
+    <label>bobtail squid</label>
+    <description>A bobtail squid of the drowned garden: no bigger than a thumb, a round pink mantle freckled brown, two round fins like ears, huge eyes and short curling arms. By day it lies buried in the sand. By night it comes up to hunt, and from a pocket under its body it shines a soft blue light, just as bright as the light coming down from above, so that whatever looks up from below sees no shadow and no squid. The light is not its own: it keeps a garden of glowing bacteria in the pocket, lets most of them go every dawn, and grows them again by dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BobtailSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BasketStar</defName>
+    <label>basket star</label>
+    <description>A basket star of the blazing reef: a small five-sided disc and five arms that fork, and fork again, and again, into hundreds of fine curling tips. By day it lies coiled in a tight brown knot in a crevice. At night it climbs to the top of a coral head and opens into a net a yard across, held up into the current, and closes its tips one by one over whatever blunders into it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BasketStar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hammerhead</defName>
+    <label>scalloped hammerhead</label>
+    <description>A scalloped hammerhead of the lava gardens: bronze-grey, white beneath, the head drawn out into a wide flat hammer with a scalloped front edge and an eye at each end. The schools hang in the boiling water over the vents, where nothing else will come, and at night go down to the sand and sweep the hammer back and forth over it, a hand above, feeling for the rays buried under it with the thousands of pores across its underside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hammerhead</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WreckLobster</defName>
+    <label>European lobster</label>
+    <description>A European lobster of the ship graveyard: blue-black speckled cream above, with long red-brown feelers, a fanned tail, and two claws not alike, a great blunt crusher for opening shells and a slimmer cutter for tearing. By day it sits in a hole in a hull with its claws in the doorway. At dark it comes out to pick over the wrecks, and turns over everything there is to turn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckLobster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>25.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BasketStarNet</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a basket star open</label>
+        <description>A knot of brown on a coral head opened into a net of arms, forking and forking into hundreds of curling tips, and I watched it fish. I did not know anything alive could look like that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
