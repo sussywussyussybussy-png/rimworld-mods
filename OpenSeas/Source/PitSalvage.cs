@@ -1061,6 +1061,7 @@ namespace OpenSeas
             { "WaxFigure",      new[] { Y("Cloth", 1, 3) } },
             // the menagerie
             { "FeedBarrow",     new[] { Y("Hay", 10, 25), Y("WoodLog", 2, 4) } },
+            { "PeanutShells",   new[] { Y("RawBerries", 0, 2) } },                               // round 406: the crowd's litter (a handful still good)
             { "StrawBale",      new[] { Y("Hay", 6, 14) } },
             { "ShowmansWagon",  new[] { Y("WoodLog", 6, 12), Y("Cloth", 2, 8), Y("Silver", 0, 10) } },
             { "CookFire",       new[] { Y("@snack", 1, 3) } },

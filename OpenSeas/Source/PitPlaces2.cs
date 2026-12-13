@@ -630,6 +630,39 @@ namespace OpenSeas
             V_Around(p, new List<CellRect> { Span(p.mid.x - 93, gz - 2, p.mid.x + 71, p.mid.z + 61) }, new List<CellRect> { Span(p.mid.x - 2, 4, p.mid.x + 2, gz) });
             ClearDoors(p);
             Unshut(p);
+            // (round 406) the common was bare between the cages and the vans and out to the hedges: the crowd's litter
+            // where it stood to look, between the benches and the cages and round the showmen's cook fire; and out on the
+            // common beyond the cages, and thickest in the paddock's trodden ground, the elephant's tracks, walked to the ring
+            // and back; on the common's own floor only, never in the feed store or on the paddock's rail, nor beside
+            // anything standing; laid last, so nothing moves
+            ThingDef shells = F("PeanutShells"), prints = F("ElephantTracks");
+            CellRect common = Span(p.mid.x - 93, gz - 2, p.mid.x + 71, p.mid.z + 61);
+            for (int z = common.minZ + 2; z < common.maxZ - 1; z += 5)
+                for (int x = common.minX + 2; x < common.maxX - 1; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || store.ExpandedBy(1).Contains(c)) continue;
+                    bool inPad = pad.Contains(c);
+                    if (!inPad && pad.ExpandedBy(1).Contains(c)) continue;                                // not on the rail
+                    TerrainDef t = c.GetTerrain(p.map);
+                    if (t != p.main && t != p.hi && t != p.lo) continue;
+                    float r = (p.V(c) - p.MidV).magnitude;
+                    if (r < 27f) continue;
+                    bool crowd = !inPad && (r < R - 2f || c.InHorDistOf(camp, 7f));
+                    if (!crowd && r < R + 6f) continue;                                                  // under the cages and their flares
+                    if (crowd && t == p.lo) continue;
+                    ThingDef what = crowd ? shells : prints;
+                    if (what == null || !Chance(crowd ? 0.55f : inPad ? 0.5f : 0.38f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!p.In(n) || n.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             p.Rim(4f);
         }
     }

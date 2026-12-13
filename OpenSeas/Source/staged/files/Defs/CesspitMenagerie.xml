@@ -69,4 +69,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 406: the crowd's litter, and the elephant's way across the common -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PeanutShells</defName>
+    <label>peanut shells</label>
+    <description>Where the crowd stood between the benches and the cages to look: the shells of the peanuts they bought at the gate to throw to the elephant, split and trodden into the sawdust, a twist of red-striped paper bag flattened under somebody's boot, a torn ticket stub, and here and there a whole nut nobody threw. The elephant would have had them all. Taken apart: a handful that are still good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PeanutShells</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ElephantTracks</defName>
+    <label>elephant tracks</label>
+    <description>The great round prints of the menagerie's elephant, walked from the tethering line to the ring and back every day of the show, pressed into the sawdust of the common deep enough to hold water: each as wide as a cartwheel's hub, the cracked pattern of its pad in the bottom, the marks of its toenails along the front, a little rim of sawdust pushed up round it, and straw carried along. They are still sharp. Nobody has walked here since. Taken apart: nothing worth the carrying.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ElephantTracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
