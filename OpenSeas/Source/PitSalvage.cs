@@ -411,6 +411,7 @@ namespace OpenSeas
             { "SurveyStakeLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1), Y("Steel", 0, 1) } },   // round 230: its night twin
             { "ChainedHook",    new[] { Y("Steel", 25, 40) } },                                // round 193: the leviathan's road
             { "HuntersBlind",   new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },
+            { "CastPellet",     new[] { Y("Steel", 2, 5), Y("Leather_Plain", 1, 2), Y("Silver", 0, 6) } },   // round 242: the leviathan's road
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin

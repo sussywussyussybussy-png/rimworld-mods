@@ -907,6 +907,25 @@ namespace OpenSeas
                 Put(p, d, c.x, c.z);
                 if (isHook) hooks--; else blinds--;
             }
+            // (round 242) what it coughs up: great pellets of what it could not digest, shells and bone and the iron of
+            // whatever it swallowed, packed hard and thrown up out of the road onto the fields either side
+            ThingDef pellet = F("CastPellet");
+            List<Thing> spine = vert == null ? new List<Thing>() : new List<Thing>(p.map.listerThings.ThingsOfDef(vert));
+            List<Vector3> pellets = new List<Vector3>();
+            int npel = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < npel * 8 && pellet != null && pellets.Count < npel; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                Vector3 v = p.V(c) - p.MidV;
+                float tt = H_Dot(v, dir), off = H_Dot(v, side) - Mathf.Sin(tt * 0.018f + ph) * 16f + Mathf.Sin(ph) * 16f;
+                if (Mathf.Abs(off) < 22f) continue;
+                bool ok = true;
+                foreach (Vector3 o in pellets) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (ok) foreach (Thing s in spine) if ((p.V(s.Position) - p.V(c)).magnitude < 6f) { ok = false; break; }
+                if (!ok || !G_Room(p, pellet, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, pellet, c.x, c.z);
+                pellets.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- the hollow moon
