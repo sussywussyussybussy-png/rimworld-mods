@@ -118,4 +118,18 @@
     <passability>PassThroughOnly</passability>
     <pathCost>20</pathCost>
   </ThingDef>
+  <!-- Round 276: the picklers' floats riding on the brine over their crocks (PitPlacesH.cs, BrineLakeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrockFloat</defName>
+    <label>pickler's float</label>
+    <description>A float riding on the skin of the brine, which is so heavy that it holds a float up the way water holds one up above it, with rings going out round it slow as oil: a cork painted red at the top, a green glass ball in a net of cord with salt crusted on its upper side, a little keg with a tally stick tied on and a mark cut in it. Under each one, on its line, a crock of something let down into the brine from the jetty to keep. Pull it up and see. Taken apart: whatever was in the crock, which keeps for ever, and the float.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrockFloat</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

@@ -396,6 +396,7 @@ namespace OpenSeas
             { "FlamingoNest",   new[] { Y("OS_PitEggs", 0, 1) } },                               // round 256: the brine lake's colonies
             { "SaltRakingsLit",  new[] { Y("OS_SeaSalt", 15, 25) } },   // round 237: its night twin
             { "PickleCrocks",   new[] { Y("@snack", 3, 6) } },
+            { "CrockFloat",     new[] { Y("@snack", 1, 3), Y("WoodLog", 0, 1) } },                    // round 276: the brine lake's picklers' floats
             { "PickleCrocksLit", new[] { Y("@snack", 3, 6) } },   // round 208: its night twin
             { "HydrateMound",   new[] { Y("Chemfuel", 10, 20) } },                              // round 219: the brine lake's cold seeps
             { "MusselClump",    new[] { Y("OS_SeaPearl", 0, 1) } },

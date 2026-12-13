@@ -278,6 +278,40 @@ namespace OpenSeas
                     nests.Add(p.V(c));
                 }
             }
+            // (round 276) the picklers' lines: from the jetty's end the crocks are let down into the brine on lines, and since
+            // nothing sinks in it far, each line's float rides on the brine's skin above its crock - three or four lines fanned
+            // out over the lake, a float every few strides, and here and there one that came loose and drifted
+            ThingDef floatDef = F("CrockFloat");
+            List<Vector3> floats = new List<Vector3>();
+            int lines = Rand.RangeInclusive(3, 4);
+            for (int l = 0; l < lines && floatDef != null; l++)
+            {
+                float a = dir.AngleFlat() + Mathf.Lerp(-60f, 60f, (l + Rand.Range(0.2f, 0.8f)) / lines);
+                Vector3 at = j1;
+                int laid = 0;
+                for (int s = 0; s < 60 && laid < 6; s++)
+                {
+                    at += Vector3Utility.FromAngleFlat(a + Rand.Range(-8f, 8f)) * Rand.Range(5f, 7f);
+                    IntVec3 c = at.ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != brine) break;
+                    bool ok = true;
+                    foreach (Vector3 o in floats) if ((o - at).magnitude < 4f) ok = false;
+                    if (!ok || !G_Room(p, floatDef, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, floatDef, c.x, c.z);
+                    floats.Add(at); laid++;
+                }
+            }
+            for (int t = 0, loose = Mathf.RoundToInt(p.Reach * 0.06f); t < 80 && floatDef != null && loose > 0; t++)
+            {
+                Vector3 at = lake + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * R * Mathf.Sqrt(Rand.Value) * 0.9f;
+                IntVec3 c = at.ToIntVec3();
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != brine) continue;
+                bool ok = true;
+                foreach (Vector3 o in floats) if ((o - at).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, floatDef, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, floatDef, c.x, c.z);
+                floats.Add(at); loose--;
+            }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
