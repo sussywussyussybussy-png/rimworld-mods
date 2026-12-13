@@ -58,4 +58,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 363: the BrittleStarBed's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BrittleStarBedLit</defName>
+    <label>brittle star bed, flashing</label>
+    <description>A bed of brittle stars after dark, flashing: touch one and a ripple of blue-green light runs out along its arms and into the next, and the next, until the whole bed is a tangle of cold sparks that fade and catch again. Anything that comes to eat them gets a face full of light and goes away. Taken apart: now and then a clutch of eggs from under them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BrittleStarBedLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

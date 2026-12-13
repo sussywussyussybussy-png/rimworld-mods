@@ -151,4 +151,23 @@
     <fillPercent>0.02</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 363: the FrozenBubbles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenBubblesLit</defName>
+    <label>frozen bubbles, one lit</label>
+    <description>Frozen bubbles with a hole cut through the ice over one pocket of them, and the gas let out and lit: a little flame burns there on the ice, blue at the root and gold at the tip, and will burn all night on what is trapped below. The bubbles nearest it show up gold in the ice, stacked like coins. Taken apart: blocks of the ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenBubblesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

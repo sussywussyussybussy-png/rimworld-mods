@@ -440,6 +440,7 @@ namespace OpenSeas
             { "VotiveOfferingLit", new[] { Y("Silver", 15, 35), Y("Gold", 0, 1) } },   // round 206: its night twin
             { "PilgrimCairn",   new[] { Y("BlocksGranite", 8, 14) } },
             { "BrittleStarBed", new[] { Y("OS_PitEggs", 0, 1) } },                               // round 361: brittle stars outside the sponge cathedral
+            { "BrittleStarBedLit", new[] { Y("OS_PitEggs", 0, 1) } },                             // round 363: its night twin
             { "FallenSponge",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "HornRecorder",   new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } },   // round 184: the bone choir
             { "HornRecorderLit", new[] { Y("Steel", 5, 9), Y("ComponentIndustrial", 1, 1), Y("WoodLog", 2, 3) } }, // round 255: its night twin
@@ -502,6 +503,7 @@ namespace OpenSeas
             { "Gastroliths",    new[] { Y("BlocksSlate", 2, 4), Y("Silver", 1, 3) } },              // round 301: the leviathan's gizzard stones
             { "OssifrageStone", new[] { Y("BlocksSlate", 3, 5) } },                                // round 320: the bone-breaker's stone
             { "SeaPigHerd",     new[] { Y("InsectJelly", 1, 2) } },                              // round 362: the abyss's sea pigs
+            { "SeaPigHerdLit", new[] { Y("InsectJelly", 1, 2) } },                                // round 363: its night twin
             { "Silverweed",     new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },             // round 321: the mirror floor's silverweed
             { "SilverweedLit", new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },               // round 323: its night twin
             { "Cottongrass",    new[] { Y("Cloth", 1, 2), Y("Hay", 1, 2) } },                    // round 322: the aurora shelf's cottongrass
@@ -514,6 +516,7 @@ namespace OpenSeas
             { "TearBeads",      new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 352: the open eye's tear beads
             { "FrostFlorets",   new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 328: the brinicle field's frost flowers
             { "FrozenBubbles",  new[] { Y("OS_IceBlock", 1, 3) } },                              // round 360: the brinicle field's frozen bubbles
+            { "FrozenBubblesLit", new[] { Y("OS_IceBlock", 1, 3) } },                             // round 363: its night twin
             { "TrailCanes",     new[] { Y("WoodLog", 1, 1), Y("Cloth", 0, 1) } },                 // round 350: the brinicle flat's route canes
             { "SaltCairn",      new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },          // round 350: the brinicle flat's salt cairns
             { "SaltCairnLit", new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },             // round 351: its night twin

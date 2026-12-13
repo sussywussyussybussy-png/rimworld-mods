@@ -112,4 +112,23 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 363: the SeaPigHerd's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaPigHerdLit</defName>
+    <label>sea pig herd, lit from within</label>
+    <description>A herd of sea pigs at night, glowing: in the dark each one is lit from inside, a soft pink-gold, the gut a darker shadow through the jelly, so the herd looks like a row of paper lanterns walking slowly into the current on their stubby legs. When the leviathan passes they go out all together, and come back on one by one. Taken apart: a little of the jelly they are made of, which goes on glowing in the hand for an hour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaPigHerdLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,170,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
