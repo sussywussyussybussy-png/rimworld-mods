@@ -15625,6 +15625,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns on the pit bar's water: " + e, 81241004); }
             try { if (!feast) stars = PitBar.RecordNight(this, stars, ref why); }      // RECORD NIGHT (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the pit bar's record night: " + e, 81241007); }
+            try { if (!feast) stars = PitLeviathanDishes.Abroad(this, stars, ref why); }      // THE LEVIATHAN ABROAD (PitLeviathanDishes.cs, 13 Dec)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan abroad, at the pit bar: " + e, 81241170); }
             try { if (!feast) stars = PitBar.DiverSeen(this, diner, stars, ref why); }      // DIVERS IN SIGHT (PitBar.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] divers in sight of the pit bar: " + e, 81241009); }
             try { PitBar.MenuServed(this, def); }      // THE DEEP'S MENU (PitBar.cs)

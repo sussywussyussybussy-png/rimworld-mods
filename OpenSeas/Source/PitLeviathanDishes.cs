@@ -624,6 +624,55 @@ namespace OpenSeas
             return BushiStars;
         }
 
+        // THE LEVIATHAN ABROAD (13 Dec), at a pit sushi bar only, which stands on the cesspit's own beach: while a leviathan
+        // is up somewhere in the cesspit (Here), or an omen of one has been seen (Omen), the whole bar is listening for it,
+        // AbroadStars. On the night one is slain (within a day of it), the bar raises its glasses to the divers who did it,
+        // SlainNightStars, and the first plate served that night raises the bar's name by SlainNightFame (once a slaying,
+        // kept in PitLeviathans.barServed as "<bar>:Slain:<tick>").
+        public const float AbroadStars = 0.3f, SlainNightStars = 0.4f, SlainNightFame = 1f;
+
+        public static float Abroad(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.def.defName != PitBar.BarDef) return stars;
+            int now = Find.TickManager.TicksGame;
+            PitLeviathan up = null, slain = null;
+            PitLeviathanRecord upRec = null, slainRec = null;
+            for (int i = 0; i < PitLeviathan.All.Count; i++)
+            {
+                PitLeviathan l = PitLeviathan.All[i];
+                PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
+                if (r == null) continue;
+                if (r.lastSlainTick >= 0 && now - r.lastSlainTick < GenDate.TicksPerDay && (slainRec == null || r.lastSlainTick > slainRec.lastSlainTick)) { slain = l; slainRec = r; }
+                if ((r.state == PitLeviathanRecord.Here || r.state == PitLeviathanRecord.Omen) && (upRec == null || r.state == PitLeviathanRecord.Here)) { up = l; upRec = r; }
+            }
+            if (slain != null)
+            {
+                why += ", on the night " + slain.Name + " was slain, every glass in the place raised to the divers who did it";
+                stars += SlainNightStars;
+                PitLeviathans g = PitLeviathans.Get;
+                if (g != null)
+                {
+                    if (g.barServed == null) g.barServed = new List<string>();
+                    string k = bar.thingIDNumber + ":Slain:" + slainRec.lastSlainTick;
+                    if (!g.barServed.Contains(k))
+                    {
+                        g.barServed.Add(k);
+                        bar.reputation = Mathf.Min(100f, bar.reputation + SlainNightFame);
+                        Messages.Message("At " + bar.LabelCap + " on the cesspit's beach they have heard that " + slain.Name + " is slain, and the whole bar is on its feet, glasses up, for the divers who went down and did it. Its name rises.", new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+                return stars;
+            }
+            if (up != null)
+            {
+                why += upRec.state == PitLeviathanRecord.Here
+                    ? ", with " + up.Name + " abroad in the cesspit below tonight, and the whole bar half listening for it"
+                    : ", with an omen of " + up.Name + " seen below, and talk of nothing else at the counter";
+                stars += AbroadStars;
+            }
+            return stars;
+        }
+
         public static float Lure(Building_SushiBar bar)
         {
             if (bar == null || !bar.Spawned) return 1f;
