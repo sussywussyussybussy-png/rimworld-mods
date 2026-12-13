@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XIX (PitStratumLifeXIX.cs, 13 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PolarCod</defName>
+    <label>polar cod</label>
+    <description>Polar cod of the ice grotto: small slim fish, brown along the back and silver down the sides, with a little barbel under the chin, three soft dorsal fins and a big eye. They live in the cracks of the ice, packed into every crevice by the hundred out of the way of the seals and the birds and everything else that eats them, which is everything; when a lamp is put to a crack the whole shoal turns at once and the crack flashes silver end to end.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PolarCod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BoneFlower</defName>
+    <label>bone-eating worms</label>
+    <description>Bone-eating worms of the whale fall: a red fur on the whale's bones that is a crowd of feathery red plumes on pale stalks. They have no mouth and no gut. They send green roots down into the bone and dissolve it with acid, and the bacteria they keep in the roots live on what comes out; a bone they have been at is hollowed out like a sponge.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneFlower</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PetroleumFly</defName>
+    <label>petroleum fly</label>
+    <description>A petroleum fly of the tar pits: a small glossy black fly with smoky wings and red eyes, the one insect in the world that lives in crude oil. Its larvae swim in the tar and eat whatever gets stuck in it; the flies walk about on top, picking their feet up and putting them down as if the tar were a kitchen floor, where a deer would sink.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PetroleumFly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GiantTubeworm</defName>
+    <label>giant tubeworms</label>
+    <description>Giant tubeworms of the sulphur springs: a clump of white tubes taller than a man round a vent, each with a blood-red plume out of the top. They have no mouth either. They keep bacteria inside them that live on the springs' sulphur and feed them, and their plumes are red with the blood that carries the sulphur in; touched, the plumes are drawn back into the tubes in a moment.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GiantTubeworm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PolarCodShoal</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a crack full of silver</label>
+        <description>I put my lamp to a crack in the ice and it was full of little cod, hundreds of them, and they all turned at once and the whole crack flashed silver. I keep seeing it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

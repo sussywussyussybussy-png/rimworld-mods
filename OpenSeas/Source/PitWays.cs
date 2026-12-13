@@ -515,6 +515,10 @@ namespace OpenSeas
             { "Fish_Pit_BasketStar", Shy },                  // curls up into a fist
             { "Fish_Pit_Hammerhead", Curious },              // swings round to look, an eye at each end
             { "Fish_Pit_WreckLobster", Shy },                // backs into its hole in the hull, claws up
+            { "Fish_Pit_PolarCod", Shy },                    // the stratum's new life, XIX: back into the cracks
+            { "Fish_Pit_BoneFlower", Shy },                  // the plumes drawn down into the bone
+            { "Fish_Pit_PetroleumFly", Shy },                // off over the tar
+            { "Fish_Pit_GiantTubeworm", Shy },               // the plumes drawn back into the tubes
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
