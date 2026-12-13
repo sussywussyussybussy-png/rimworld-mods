@@ -372,7 +372,7 @@ namespace OpenSeas
                 float dist = Mathf.Min(edge + r + Rand.Range(4f, 10f), p.Reach - r + 2f);
                 Vector3 at = p.MidV + d * dist;
                 G_Blob(p, at, r, 0.3f, hollow);
-                p.Line(p.MidV + d * (edge - 6f), at, Rand.Range(4f, 6f), hollow);
+                p.Line(p.MidV + d * (edge * 0.5f), at, Rand.Range(4f, 6f), hollow);     // (round 243) from well inside: the noise can pull the grotto's wall in past edge - 6
                 rooms.Add(at);
                 if (Chance(0.45f))     // a little grotto further in
                 {
@@ -393,8 +393,11 @@ namespace OpenSeas
                     IntVec3 c = new IntVec3(x + Rand.Range(-3, 4), 0, z + Rand.Range(-3, 4));
                     if (!G_Open(p, c) || c.InHorDistOf(p.mid, 13f) || Near(p, c, 4) || !Chance(0.7f)) continue;      // out on the open floor, never choking a passage
                     float r = Rand.Range(0.8f, 2f);
+                    // (round 243) the icicles round it two cells off the pillar, and only where no stone stands within two
+                    // cells (the ring is laid before the pillar is), so they cannot pen a cell against it or a wall, nor
+                    // stand across a passage
+                    p.Ring(p.V(c), r + 2.8f, 0, 0f, delegate(IntVec3 q) { if (Chance(0.25f) && !Near(p, q, 2)) p.Slot(q); });
                     p.Disc(p.V(c), r, delegate(IntVec3 q) { p.Rock(q); });
-                    p.Ring(p.V(c), r + 1.8f, 0, 0f, delegate(IntVec3 q) { if (Chance(0.25f)) p.Slot(q); });
                 }
             // frozen pools
             for (int k = 0; k < 10; k++)
@@ -408,7 +411,12 @@ namespace OpenSeas
             {
                 if (!G_Open(p, c) || p.Middle(c) || !Near(p, c, 1)) continue;
                 wallFoot.Add(c);
-                if (Chance(0.05f)) p.Rock(c);
+                if (!Chance(0.05f)) continue;
+                // (round 243) not in a neck: an icicle only where under half the cells round it are stone, so a chain of
+                // them cannot close a narrow way into a side grotto
+                int stone = 0;
+                for (int dz = -3; dz <= 3; dz++) for (int dx = -3; dx <= 3; dx++) { IntVec3 o = c + new IntVec3(dx, 0, dz); if (!o.InBounds(p.map) || p.Solid(o)) stone++; }
+                if (stone < 25) p.Rock(c);
             }
             for (int k = 0; k < 4 && wallFoot.Count > 0; k++)
             {

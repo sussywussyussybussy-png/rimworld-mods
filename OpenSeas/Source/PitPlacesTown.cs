@@ -267,6 +267,8 @@ namespace OpenSeas
                     continue;
                 }
                 bool shut = Rand.Chance(0.08f);                     // (round 155) shut up: built like the rest, opened below
+                int backZ = Z(d1);
+                if (Mathf.Min(backZ, p.H - 1 - backZ) < 18) shut = false;     // (round 243) its yard gate could open on the rim or a spur of it (they run up to 16 in), and the boarded front door is its only other way out
                 foreach (IntVec3 c in plot) { p.Clear(c); p.Floor(c, p.hi); }
                 foreach (IntVec3 c in plot.EdgeCells) p.Wall(c);
                 for (int o = 1; o <= 6; o++) { p.Wall(new IntVec3(X(o), 0, Z(6))); p.Wall(new IntVec3(X(o), 0, Z(10))); }
