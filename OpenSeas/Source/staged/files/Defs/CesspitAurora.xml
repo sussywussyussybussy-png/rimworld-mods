@@ -190,4 +190,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 322: cottongrass under the hems of the aurora's curtains (PitPlacesG.cs AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cottongrass</defName>
+    <label>cottongrass</label>
+    <description>A tuft of cottongrass on the dark silt just under the hem of one of the curtains of light, where it falls brightest: thin wiry blades and, on stalks above them, heads of white down that soak up the colours overhead and give them back, green and rose, long after the curtain has moved on. The heads nod all one way in the draught, and wisps of the down come loose and roll off across the floor like small lost lights. The watchers pick it for wicks and for stuffing their mitts. Taken apart: a handful of the down, fit to spin or stuff, and the blades for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cottongrass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

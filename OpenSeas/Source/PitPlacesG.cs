@@ -1385,6 +1385,44 @@ namespace OpenSeas
                 }
                 if (got > 0) colonies.Add(at);
             }
+            // (round 322) cottongrass on the dark floor just under the hems of the curtains, where the light falls brightest:
+            // tufts in loose drifts of three to six along the hem, the down on them holding the colours after the curtain
+            // has moved on; off the ice, the ring and the nests
+            ThingDef cotton = F("Cottongrass");
+            List<Vector3> drifts = new List<Vector3>();
+            int ndrift = Mathf.RoundToInt(p.Reach * 0.22f);
+            for (int t = 0; t < ndrift * 20 && cotton != null && drifts.Count < ndrift; t++)
+            {
+                Vector3 at = PlaceSpot(p, 9, 13f);
+                IntVec3 c0 = at.ToIntVec3();
+                if (!c0.InBounds(p.map) || c0.GetTerrain(p.map) != p.main || (at - ring).magnitude < 12f) continue;
+                bool hem = false;
+                for (int dz = -4; dz <= 4 && !hem; dz++)
+                    for (int dx = -4; dx <= 4 && !hem; dx++)
+                    {
+                        IntVec3 q = c0 + new IntVec3(dx, 0, dz);
+                        if (q.InBounds(p.map) && q.GetTerrain(p.map) == glow) hem = true;
+                    }
+                if (!hem) continue;
+                bool ok = true;
+                foreach (Vector3 o in drifts) if ((o - at).magnitude < 11f) ok = false;
+                foreach (Vector3 o in colonies) if ((o - at).magnitude < 7f) ok = false;
+                foreach (Vector3 o in patches) if ((o - at).magnitude < 5f) ok = false;
+                if (!ok) continue;
+                int wantCg = Rand.RangeInclusive(3, 6), gotCg = 0;
+                List<Vector3> tufts = new List<Vector3>();
+                for (int u = 0; u < 36 && gotCg < wantCg; u++)
+                {
+                    IntVec3 c = (at + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 4.5f)).ToIntVec3();
+                    if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.main || p.Solid(c)) continue;
+                    bool ok2 = true;
+                    foreach (Vector3 o in tufts) if ((o - p.V(c)).magnitude < 1.9f) ok2 = false;
+                    if (!ok2 || !G_Room(p, cotton, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, cotton, c.x, c.z);
+                    tufts.Add(p.V(c)); gotCg++;
+                }
+                if (gotCg > 0) drifts.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the brine vents
