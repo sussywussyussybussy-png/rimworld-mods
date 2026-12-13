@@ -5954,6 +5954,13 @@ diners are called a third sooner, and the first outside diner each day says the 
 the diners sent (inspectorSentDay, inspectorSent). All saved.
 Files: Source/SushiBar.cs (InspectorAte, CallDiners, Finished), Source/BarCertificate.cs
 
+### Cloud bar round (13 Dec), running low
+While a catch board's alert is ticked, once a day from 6h the first such board on the map looks over the sides each
+bar on the map sets out in its stock ring (condiment set, radish, citron, scallion, matcha, pickles) and names any
+down to its last three, bar by bar, in a caution message (lowDay, saved). None at all is not told. Also struck 18, 49
+and 50, which were already built (rounds 1662, 1671, 1672). ErrorOnce 81241022.
+Files: Source/CatchBoard.cs (RunningLow, TickRare)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5986,7 +5993,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 15. ~~**The inspector's usual.**~~ Done 13 Dec (cloud). An inspector who has written three lines on the certificate asks for the same dish each time: have it on the board on inspection day and one fault is overlooked.
 16. ~~**Word from the inspector.**~~ Done 13 Dec (cloud). After a line on the certificate, the inspector tells the next bar along: for five days one extra diner a day comes saying the inspector sent them, and tips a little more.
 17. **The certificate travels.** A gilt certificate moved to a second bar counts half its clean bills there for a season, so a new bar opens with some of the old one's name with the inspector.
-18. **The spotless year.** Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
+18. ~~**The spotless year.**~~ Done in round 1662. Four clean bills inside one year with no fine between them: a message at the last, and the bar's diners are a little less put out by a long wait for the rest of the year.
 19. **The slop pail.** A small pail building by the back door: food cleared from the ring goes into it in place of a stockpile, and the cat or a pen animal within reach eats from it.
 20. ~~**Ready for the visit.**~~ Done 13 Dec (cloud). When the ring has no filth and nothing going off on the eve of the inspection, a quiet message says so once, and the host goes into the day a little calmer.
 21. ~~**Wet floor.**~~ Done in round 1500. For an hour after the mop has been round, a diner walking in may slip (a small stumble and a laugh from the bar, no injury): a short good memory for those who saw it and a short bad one for the one who slipped.
@@ -6011,14 +6018,14 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 40. **A chipped cup.** A ceremony made by a host with low Art or in a foul mood may chip a cup: the set drops a quality, with a message, and a host who chips a named set takes it hard.
 41. **Their own cup.** A regular who has had the ceremony has a cup of their own in the jade set: the regulars list marks them, and on each later visit the host pours them tea from the pot unasked, half a star, if there is tea.
 42. **Ceremony day.** Once a season the host may hold the ceremony for all honoured regulars at once (a gizmo): they are invited for one evening, the tea is poured for each, and the bar's name rises a point for every one who came.
-43. **Running low.** When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
+43. ~~**Running low.**~~ Done 13 Dec (cloud). When a side the bar sets out (wasabi, soy, matcha, pickles) is down to its last three in the stock ring the board alert names it once a day, so it can be made before it runs out.
 44. ~~**The last of the matcha.**~~ Done in round 1620. The diner who gets the very last matcha in the bar's reach is told so by the host: a small good memory for them, and a message to the colony that there is none left.
 45. **Sweets for the children.** A child who comes in with a family party is given a matcha sweet without charge when there is one: the parents tip a little more and the child remembers the bar.
 46. **A box to take home.** A magnate who had a matcha sweet may buy a box of six to take away, if the bar has them: a tidy sale, and word of the bar travels (a point of reputation, once a season).
 47. **The cook's cup.** A cook who has had tea before opening five days running asks for their own cup: a small lasting good mood while tea is in the ring at opening, and a small bad one the first day it is not.
 48. **Tea for the apprentice.** With a third cup in the ring the apprentice drinks too, and for that evening learns from the host half as fast again.
-49. **A word from a regular.** A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
-50. **The apprentice steps in.** When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
+49. ~~**A word from a regular.**~~ Done in round 1671. A regular seated while the host is rattled notices and says something kind: the host is steadied for the rest of the night, and the regular's bond with the bar grows.
+50. ~~**The apprentice steps in.**~~ Done in round 1672. When the host is rattled and there is an apprentice, the apprentice takes the first long wait of the night themselves: no extra half star, and a little Social learnt.
 51. **The warming pot.** A small pot stand for the counter that keeps sake warm without a fire in the ring, in any cold weather (outdoors under 5 degrees), burning a little wood a day.
 52. **Cold sake in summer.** In summer a bar with an ice block in its ice box serves its sake chilled: the review says so, and diners with rich purses tip a little more for it.
 53. **Syrup on the ice.** With a jar of berry syrup (a new small recipe from berries) in reach the shaved ice goes out red: every purse is offered it, and it sells for double.

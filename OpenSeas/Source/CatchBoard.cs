@@ -198,6 +198,7 @@ namespace OpenSeas
         public bool dawnPrep;                                   // PREP AT DAWN: press Prep list by itself each morning at five
         int dawnDay = -1;
         public bool cookAlert;                                  // COOK ALERT: a letter when a new line is on the "to cook" list
+        int lowDay = -1;                                        // RUNNING LOW: the day the sides were last looked over
         List<string> cookSeen = new List<string>();             // that list's lines (less their numbers) at the last look
         Dictionary<string, int> toldAt = new Dictionary<string, int>();         // MET IN TIME: lines the letter told, and when (not saved)
         Dictionary<string, string> toldLine = new Dictionary<string, string>();  // ...and each as told
@@ -210,6 +211,7 @@ namespace OpenSeas
             base.ExposeData();
             Scribe_Values.Look(ref alert, "osBoardAlert", false);
             Scribe_Values.Look(ref cookAlert, "osBoardCookAlert", false);
+            Scribe_Values.Look(ref lowDay, "osBoardLowDay", -1);
             Scribe_Values.Look(ref dawnPrep, "osBoardDawnPrep", false);
             Scribe_Values.Look(ref dawnDay, "osBoardDawnDay", -1);
             Scribe_Collections.Look(ref cookSeen, "osBoardCookSeen", LookMode.Value);
@@ -479,6 +481,42 @@ namespace OpenSeas
             base.DeSpawn(mode);
         }
 
+        // RUNNING LOW (cloud bar round, 13 Dec; lowDay). While the board alert is ticked, once a day (after the morning's
+        // prep, from 6h) the first such board on the map looks over the sides every bar on it sets out, in its stock ring:
+        // the condiment set, the garnishes, matcha and pickles. Any down to its last three (one to three left) is named in
+        // a message, bar by bar, so it can be made before it runs out. None at all is not "low", and is not told.
+        static readonly string[] lowSides = { "OS_CondimentSet", "OS_Garnish_Radish", "OS_Garnish_Citron", "OS_Garnish_Scallion", "OS_Matcha", "OS_Pickles" };
+        void RunningLow()
+        {
+            int day = GenDate.DaysPassed;
+            if (day == lowDay || GenLocalDate.HourOfDay(Map) < 6) return;
+            foreach (Building_CatchBoard other in Map.listerBuildings.AllBuildingsColonistOfClass<Building_CatchBoard>())
+            {
+                if (other == this) break;
+                if (other != null && other.Spawned && other.alert) return;
+            }
+            lowDay = day;
+            var lines = new List<string>();
+            foreach (Building b in Map.listerBuildings.allBuildingsColonist)
+            {
+                Building_SushiBar bar = b as Building_SushiBar;
+                if (bar == null || !bar.Spawned) continue;
+                var low = new List<string>();
+                foreach (string dn in lowSides)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(dn);
+                    if (d == null) continue;
+                    int n = 0;
+                    foreach (Thing t in Map.listerThings.ThingsOfDef(d))
+                        if (t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) n += t.stackCount;
+                    if (n >= 1 && n <= 3) low.Add(d.label + " (" + n + ")");
+                }
+                if (low.Count > 0) lines.Add(bar.Label + ": " + string.Join(", ", low.ToArray()));
+            }
+            if (lines.Count > 0)
+                Messages.Message("Running low, from the board: " + string.Join("; ", lines.ToArray()) + ". Make more before they run out.", new LookTargets(this), MessageTypeDefOf.CautionInput, false);
+        }
+
         public override void TickRare()
         {
             base.TickRare();
@@ -499,6 +537,8 @@ namespace OpenSeas
             try { if (cookAlert && Spawned && Faction == Faction.OfPlayer) CookAlert(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's cook alert: " + e, 81223579); }
             if (!alert || !Spawned || Faction != Faction.OfPlayer) return;
+            try { RunningLow(); }       // RUNNING LOW
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the board's running low: " + e, 81241022); }
             try
             {
                 if (alertSeen == null) alertSeen = new List<string>();
