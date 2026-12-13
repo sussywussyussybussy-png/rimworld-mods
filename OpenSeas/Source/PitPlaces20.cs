@@ -101,6 +101,23 @@ namespace OpenSeas
             ClearDoors(p);
             p.Rim(4f);
             Unshut(p);
+            // (round 388) the strays out on the long maple: a ball stopped halfway, pins rolled back up the lane, a ball sunk
+            // into the swollen boards. Every seventh row or so of each lane, never at the lane's head or by the pins.
+            ThingDef stray = F("LaneStrays");
+            TerrainDef maple = DefDatabase<TerrainDef>.GetNamedSilentFail(PitLanes.Floor);
+            if (stray != null && maple != null)
+                foreach (IntVec3 c in p.map.AllCells)
+                {
+                    if (c.GetTerrain(p.map) != maple) continue;
+                    IntVec3 w = c + IntVec3.West;
+                    if (!w.InBounds(p.map) || w.GetTerrain(p.map) == maple) continue;                    // the left board of each lane
+                    int along = Mathf.Abs(c.z - mz) - half;
+                    if (along < 5 || along > len - 4 || (along + c.x) % 7 != 0) continue;
+                    if (!Chance(0.4f)) continue;
+                    IntVec3 at = Chance(0.5f) ? c : c + IntVec3.East;
+                    if (p.Solid(at) || at.GetEdifice(p.map) != null || !G_Room(p, stray, at, 1) || !G_Joined(p, at, 60)) continue;
+                    Put(p, stray, at.x, at.z);
+                }
         }
     }
 }
