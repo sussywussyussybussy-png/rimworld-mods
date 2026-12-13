@@ -135,4 +135,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 330: dendrite flakes on the slabs (PitPlacesH.cs UnbottomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Dendrites</defName>
+    <label>dendrites</label>
+    <description>A flake of stone come away from the face of a slab, and on it black ferns: branching, feathered, finer than any pen could draw, grown into the stone along the cracks where the heavy water seeped in and left its metal behind, a hair's breadth at a time. They look like fossils of plants and are not; nothing ever grew down here. Some flakes have split along the bedding and lie open like a book, the same fern printed on both pages. Taken apart: the stone, good slate, and the prettiest flakes kept back by whoever is doing the taking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Dendrites</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

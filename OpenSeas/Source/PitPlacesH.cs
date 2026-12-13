@@ -1225,6 +1225,36 @@ namespace OpenSeas
                 }
                 if (got > 0) strands.Add(v);
             }
+            // (round 330) out in the middle of the slabs, away from the water, flakes come off the stone with the black
+            // ferns of manganese grown through them; one or two together, never by the holes or the bean strands
+            ThingDef dendr = F("Dendrites");
+            List<Vector3> flakes = new List<Vector3>();
+            int nflake = Mathf.RoundToInt(p.Reach * 0.4f);
+            for (int t = 0; t < nflake * 20 && dendr != null && flakes.Count < nflake; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 12f).ToIntVec3();
+                if (!c.InBounds(p.map) || c.GetTerrain(p.map) != p.hi) continue;
+                bool dry = true;                                                                            // three cells from any water
+                for (int dx = -3; dx <= 3 && dry; dx++) for (int dz = -3; dz <= 3 && dry; dz++)
+                {
+                    IntVec3 w = new IntVec3(c.x + dx, 0, c.z + dz);
+                    if (w.InBounds(p.map) && w.GetTerrain(p.map) == p.lo) dry = false;
+                }
+                if (!dry) continue;
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 6f) ok = false;
+                foreach (Vector3 o in flakes) if ((o - v).magnitude < 9f) ok = false;
+                foreach (Vector3 o in strands) if ((o - v).magnitude < 5f) ok = false;
+                if (!ok || !G_Room(p, dendr, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, dendr, c.x, c.z);
+                flakes.Add(v);
+                if (Chance(0.4f))
+                {
+                    IntVec3 q = c + GenAdj.AdjacentCells[Rand.Range(0, 8)];
+                    if (q.InBounds(p.map) && q.GetTerrain(p.map) == p.hi && q.GetEdifice(p.map) == null && G_Room(p, dendr, q, 1) && G_Joined(p, q, 60)) Put(p, dendr, q.x, q.z);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the leviathan's road
