@@ -33,6 +33,8 @@ namespace OpenSeas
         {
             base.PostDestroy(mode, previousMap);
             if (mode != DestroyMode.Deconstruct || previousMap == null) return;
+            try { GrottoBull.Taken(previousMap, GrottoBull.SalvageBuild); }      // taken from the Grotto Bull's grotto (PitLeviathans.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's grotto: " + e, 81241076); }
             try
             {
                 IntVec3 at = parent.Position;

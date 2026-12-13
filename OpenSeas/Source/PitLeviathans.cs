@@ -36,7 +36,23 @@
 //    is dazzled (OS_PitDazzled, a sight penalty for an hour).
 //  - SLAIN: a letter; its lure (OS_PitLanternLure, a lamp that burns blue without fuel) lies beside it, and its meat is
 //    in its carcass.
-// ErrorOnce 81241063-66. Not tested in game. C# 5.
+//
+// THE GROTTO BULL (GrottoBull; the ice grotto, layer 1, winter only). A bull walrus the size of a boat, tusks like ice
+// spears, frost in its bristles. The grotto is its, and this is the leviathan that teaches the rules.
+//  - WHY IT COMES: what is taken from its grotto. Each wild creature killed there adds KillBuild, each piece of the
+//    grotto taken apart SalvageBuild (Taken, from FishPawn.Kill and CompPitSalvage); it fades by Fade every 250 ticks.
+//    At OmenBuild (half for one driven off before) the omen.
+//  - OMEN: the ice groans, and a message; an hour's grace in which, if nothing more is taken, it may settle.
+//  - ON THE LAYER: it hauls out and comes to sit at the edge of the divers (HaulNear to HaulFar cells), and WARNS: a
+//    bellow and a tusk-slam, a ring WarnR cells round it that hurts nobody. Divers all outside the ring when it lands:
+//    good, it counts the time (calmTicks), and after CalmFor it goes back under the ice. Still inside after the second
+//    warning, or it is hurt: it charges, and fights.
+//  - TUSK CHARGE: a lane, ChargeWarn ticks; it runs down it, goring all in it and knocking them down.
+//  - ICE SLAM: a ring round itself, SlamWarn ticks; everyone in it is knocked down and chilled (hypothermia).
+//  - HAUL UNDER: it goes under the ice and the water slops over under a diver (a disc, HaulWarn ticks); it bursts up
+//    there, knocking down all in it.
+//  - SLAIN: its tusks (OS_PitGrottoTusks, a trophy), and its meat in its carcass.
+// ErrorOnce 81241063-66, 81241076. Not tested in game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -66,6 +82,7 @@ namespace OpenSeas
         public int insideSince = -1;
         public float insideHp;
         public int darkTicks;
+        public int warned, calmTicks;          // the Grotto Bull: warnings given, and how long the divers have kept back
 
         public void ExposeData()
         {
@@ -86,6 +103,8 @@ namespace OpenSeas
             Scribe_References.Look(ref inside, "inside");
             Scribe_Values.Look(ref insideSince, "insideSince", -1);
             Scribe_Values.Look(ref insideHp, "insideHp", 0f);
+            Scribe_Values.Look(ref warned, "warned", 0);
+            Scribe_Values.Look(ref calmTicks, "calmTicks", 0);
         }
     }
 
@@ -131,7 +150,7 @@ namespace OpenSeas
     {
         public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -178,7 +197,7 @@ namespace OpenSeas
             if (r.drivenOff > 0) { Give(p, "OS_PitLeviathanScarred"); r.scarred = true; }
             r.pawn = p; r.state = PitLeviathanRecord.Here; r.comeTick = Find.TickManager.TicksGame; r.metTimes++;
             r.provoked = false; r.lastHp = 1f; r.move = 0; r.moveFire = -1; r.nextMove = Find.TickManager.TicksGame + 900; r.darkTicks = 0;
-            r.inside = null; r.insideSince = -1;
+            r.inside = null; r.insideSince = -1; r.warned = 0; r.calmTicks = 0;
             return p;
         }
 
@@ -604,6 +623,342 @@ namespace OpenSeas
                 + (lure != null ? "Its lure came away whole, still burning blue. It needs no fuel and it will never go out: a lamp to set wherever you like. At a sushi bar it draws diners in after dark, as it drew your divers." : "Its lure was lost.")
                 + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
                 LetterDefOf.PositiveEvent, lure != null ? new LookTargets(lure) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
+        }
+    }
+
+    public class GrottoBull : PitLeviathan
+    {
+        public override string Key { get { return "GrottoBull"; } }
+        public override string Biome { get { return "Ice"; } }
+        public override string Fish { get { return "Fish_Pit_GrottoBull"; } }
+        public override string Name { get { return "the Grotto Bull"; } }
+
+        public const float OmenBuild = 14f, KillBuild = 3f, SalvageBuild = 2f, Fade = 0.1f;
+        public const float WarnR = 12f, HaulNear = 13f, HaulFar = 17f;
+        public const int WarnTicks = 240, WarnGap = 600, CalmFor = 2500;
+        public const int ChargeWarn = 160, SlamWarn = 140, HaulWarn = 200, MoveGap = 720, MoveGapEnraged = 420;
+        public const float ChargeLen = 14f, ChargeHalf = 1.4f, SlamR = 5.5f, HaulR = 3.2f;
+        const int MoveWarn = 1, MoveCharge = 2, MoveSlam = 3, MoveHaul = 4, MoveRun = 5;
+        static readonly Color Frost = new Color(0.65f, 0.85f, 1f), Red = new Color(1f, 0.35f, 0.3f), Slop = new Color(0.3f, 0.55f, 0.85f);
+
+        // Something was taken from the ice grotto: a creature killed there, or a piece of it taken apart.
+        public static void Taken(Map map, float amount)
+        {
+            if (map == null) return;
+            int depth = CesspitLayers.DepthOf(map);
+            if (depth < 1) return;
+            PitBiome b = PitBiomes.Of(depth);
+            if (b == null || b.key != "Ice") return;
+            PitLeviathanRecord r = PitLeviathans.Rec("GrottoBull");
+            if (r == null || r.slain > 0 || r.state == PitLeviathanRecord.Here) return;
+            r.build += amount;
+        }
+
+        static Pawn Nearest(Map map, Vector3 from)
+        {
+            Pawn best = null; float bd = 9999f;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                if (ours[i].Dead || ours[i].Downed) continue;
+                float d = (ours[i].DrawPos - from).magnitude;
+                if (d < bd) { bd = d; best = ours[i]; }
+            }
+            return best;
+        }
+
+        static int Inside(Map map, Vector3 at, float rad)
+        {
+            int n = 0;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+            {
+                if (ours[i].Dead || ours[i].Downed) continue;
+                Vector3 d = ours[i].DrawPos - at; d.y = 0f;
+                if (d.magnitude <= rad) n++;
+            }
+            return n;
+        }
+
+        public override void BuildUp(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (r.state == PitLeviathanRecord.Asleep)
+            {
+                r.build = Mathf.Max(0f, r.build - Fade);
+                float mark = r.drivenOff > 0 ? OmenBuild * 0.5f : OmenBuild;
+                if (r.build < mark || now - m.visitStart < GraceTicks) return;
+                r.state = PitLeviathanRecord.Omen; r.omenTick = now;
+                List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < ours.Count; i++) if (Rand.Chance(0.5f)) MoteMaker.ThrowText(ours[i].DrawPos + new Vector3(0f, 0f, 0.6f), map, "*the ice groans*", Frost, 3.5f);
+                Messages.Message("The ice of the grotto groans, a long way off, and the water slops up over the floor as if something very heavy has moved under it. Something is coming under the ice for what has been taken from its grotto." + (r.drivenOff > 0 ? " It has come for it before." : " Take nothing more for an hour, and it may settle."),
+                    MessageTypeDefOf.ThreatSmall, false);
+                return;
+            }
+            if (r.state == PitLeviathanRecord.Omen)
+            {
+                if (now - r.omenTick < OmenTicks) return;
+                float mark = r.drivenOff > 0 ? OmenBuild * 0.5f : OmenBuild;
+                if (r.drivenOff == 0 && r.build < mark + KillBuild && Rand.Chance(0.5f))
+                {
+                    r.state = PitLeviathanRecord.Asleep; r.build = mark * 0.5f;
+                    Messages.Message("The ice has gone quiet. Whatever moved under it has settled, for now.", MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                Pawn p = Spawn(map, r);
+                if (p == null) { r.state = PitLeviathanRecord.Asleep; r.build = 0f; return; }
+                r.build = 0f;
+                Find.LetterStack.ReceiveLetter(r.scarred ? "The Grotto Bull returns" : "The Grotto Bull",
+                    (r.scarred
+                        ? "It has come up through the ice again, the scars your divers gave it white on its hide. It will not warn this time, and it will not be driven off.\n\n"
+                        : "A bull walrus the size of a boat has hauled itself up out of the ice: tusks like spears of ice, frost in its bristles, and a bellow that shakes the pillars. The grotto is its, and you have been taking from it.\n\n")
+                    + "It will come to the edge of your divers and warn them: a bellow, and a slam of its tusks on the ice, in a ring around it. Keep everyone outside the ring when the slam lands and it will not fight; leave it be for an hour and it goes back under. Stay inside, or hurt it, and it charges.\n\n"
+                    + "Watch the floor. A lane means it is about to charge down it. A ring around it means it is about to slam the ice. Water slopping up under a diver means it is under the ice and coming up there.",
+                    LetterDefOf.ThreatBig, new LookTargets(p));
+                if (r.scarred) Provoke(r);
+            }
+        }
+
+        public override void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            float hp = Hp(p);
+            if (hp < r.lastHp - 0.0005f && !r.provoked) Provoke(r);
+            r.lastHp = hp;
+            if (r.state == PitLeviathanRecord.Fleeing || r.state == PitLeviathanRecord.Leaving)
+            {
+                if (p.Position.InHorDistOf(r.moveA.ToIntVec3(), 3f) || now > r.moveEnd)
+                {
+                    bool fled = r.state == PitLeviathanRecord.Fleeing;
+                    FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 3f, Frost);
+                    p.Destroy();
+                    r.pawn = null; r.lastLeft = now;
+                    r.state = PitLeviathanRecord.Asleep; r.build = 0f;
+                    if (fled)
+                    {
+                        r.drivenOff++;
+                        Find.LetterStack.ReceiveLetter("The Grotto Bull is driven off", "It has gone down through the ice, bellowing, and left blood on the floor of its grotto. It is badly hurt, and it will remember. The next time it comes up for what is taken from it, it will not warn, and it will not leave again.", LetterDefOf.PositiveEvent);
+                    }
+                    else Messages.Message("The Grotto Bull has gone back under the ice. Your divers kept their distance, and it has its grotto back.", MessageTypeDefOf.PositiveEvent, false);
+                }
+                return;
+            }
+            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
+            if (r.move != 0) return;
+            Pawn target = Nearest(map, p.DrawPos);
+            if (target == null) return;
+            float dist = (target.DrawPos - p.DrawPos).magnitude;
+            if (!r.provoked)
+            {
+                // kept back: it counts the time, and goes
+                if (Inside(map, p.DrawPos, WarnR) == 0 && dist <= HaulFar + 4f) r.calmTicks += 30;     // only once it has hauled out by them
+                if (r.calmTicks > CalmFor) { Leave(r, false); return; }
+                // it comes to sit at the edge of them
+                if ((dist > HaulFar || dist < HaulNear - 3f) && (p.CurJob == null || p.CurJobDef != JobDefOf.Goto || now % 300 < 30))
+                {
+                    Vector3 dir = p.DrawPos - target.DrawPos; dir.y = 0f;
+                    if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
+                    IntVec3 want = (target.DrawPos + dir.normalized * ((HaulNear + HaulFar) * 0.5f)).ToIntVec3();
+                    if (want.InBounds(map) && want.Standable(map) && p.CanReach(want, PathEndMode.OnCell, Danger.Deadly))
+                    {
+                        Job j = JobMaker.MakeJob(JobDefOf.Goto, want);
+                        j.locomotionUrgency = LocomotionUrgency.Walk;
+                        p.jobs.StartJob(j, JobCondition.InterruptForced);
+                    }
+                }
+                if (now >= r.nextMove && Inside(map, p.DrawPos, WarnR) > 0) StartWarn(map, r);
+                return;
+            }
+            if (now < r.nextMove || dist > 26f) return;
+            bool rage = Enraged(r);
+            float roll = Rand.Value;
+            if (dist < SlamR + 0.5f && roll < 0.6f) StartSlam(map, r);
+            else if (roll < 0.55f || dist < ChargeLen + 2f && roll < 0.8f) StartCharge(map, r, target);
+            else StartHaul(map, r, target);
+            r.nextMove = now + (rage ? MoveGapEnraged : MoveGap) + Rand.Range(0, 240);
+        }
+
+        static void Provoke(PitLeviathanRecord r)
+        {
+            if (r.provoked || r.pawn == null) return;
+            r.provoked = true;
+            Pawn p = r.pawn;
+            if (p.mindState != null && p.mindState.mentalStateHandler != null)
+                p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+            if (p.Spawned)
+            {
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), p.Map, "*it lowers its tusks*", Red, 4f);
+                Messages.Message("The Grotto Bull has lowered its tusks. It is done warning.", new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+            }
+        }
+
+        void StartWarn(Map map, PitLeviathanRecord r)
+        {
+            Pawn p = r.pawn;
+            r.move = MoveWarn;
+            r.moveFire = Find.TickManager.TicksGame + WarnTicks;
+            r.moveA = p.DrawPos; r.moveA.y = 0f;
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, WarnTicks + 30), JobCondition.InterruptForced);
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Ring, r.moveA, r.moveA, WarnR, r.moveFire, Frost);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*BELLOWS*", Frost, 4f);
+            if (r.warned == 0) Messages.Message("The Grotto Bull is warning your divers off: get everyone outside the ring before its tusks come down.", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        void StartCharge(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            Pawn p = r.pawn;
+            Vector3 from = p.DrawPos; from.y = 0f;
+            Vector3 dir = target.DrawPos - from; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return;
+            dir.Normalize();
+            float len = Mathf.Max(ChargeLen, (target.DrawPos - from).magnitude + 3f);
+            r.move = MoveCharge;
+            int warn = Enraged(r) ? ChargeWarn * 3 / 5 : ChargeWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = from; r.moveB = from + dir * len;
+            p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Lane, r.moveA, r.moveB, ChargeHalf, r.moveFire, Red);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.5f), map, "*it paws the ice*", 3f);
+        }
+
+        void StartSlam(Map map, PitLeviathanRecord r)
+        {
+            r.move = MoveSlam;
+            int warn = Enraged(r) ? SlamWarn * 3 / 5 : SlamWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = r.pawn.DrawPos; r.moveA.y = 0f;
+            r.pawn.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Ring, r.moveA, r.moveA, SlamR, r.moveFire, Frost);
+            MoteMaker.ThrowText(r.pawn.DrawPos + new Vector3(0f, 0f, 1.5f), map, "*it rears up*", 3f);
+        }
+
+        void StartHaul(Map map, PitLeviathanRecord r, Pawn target)
+        {
+            r.move = MoveHaul;
+            int warn = Enraged(r) ? HaulWarn * 3 / 5 : HaulWarn;
+            r.moveFire = Find.TickManager.TicksGame + warn;
+            r.moveA = target.DrawPos; r.moveA.y = 0f;
+            map.GetComponent<PitLeviathanMap>().Warn(PitLeviathanMark.Disc, r.moveA, r.moveA, HaulR, r.moveFire, Slop);
+            FleckMaker.ThrowDustPuffThick(r.pawn.DrawPos, map, 3f, Frost);
+            MoteMaker.ThrowText(r.pawn.DrawPos + new Vector3(0f, 0f, 1.5f), map, "*it goes under the ice*", Frost, 3.5f);
+            MoteMaker.ThrowText(r.moveA + new Vector3(0f, 0f, 0.6f), map, "*the water slops over*", Slop, 3.5f);
+            r.pawn.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_Combat, warn + 30), JobCondition.InterruptForced);
+        }
+
+        // Knocked flat (a stun) and hurt; the ice slam chills as well.
+        static void Knock(Pawn v, Pawn by, DamageDef how, int dmin, int dmax, int stun, float chill)
+        {
+            v.TakeDamage(new DamageInfo(how, Rand.Range(dmin, dmax), 0.3f, -1f, by));
+            if (v.Dead || !v.Spawned) return;
+            if (v.stances != null && v.stances.stunner != null) v.stances.stunner.StunFor(stun, by, false, false, false);
+            if (chill > 0f) HealthUtility.AdjustSeverity(v, HediffDefOf.Hypothermia, chill);
+        }
+
+        public override void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m)
+        {
+            Pawn p = r.pawn;
+            int now = Find.TickManager.TicksGame;
+            if (r.move == 0 || now < r.moveFire && r.move != MoveRun) return;
+            if (r.move == MoveWarn)
+            {
+                r.move = 0;
+                for (int i = 0; i < 8; i++) FleckMaker.ThrowDustPuffThick(r.moveA + Vector3Utility.FromAngleFlat(i * 45f) * 2.5f, map, 1.6f, Frost);
+                int still = Inside(map, r.moveA, WarnR);
+                if (still == 0)
+                {
+                    MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*it snorts, and settles*", Frost, 3.5f);
+                    r.nextMove = now + WarnGap;
+                    return;
+                }
+                r.warned++;
+                if (r.warned >= 2) { Provoke(r); r.nextMove = now + 240; return; }
+                Messages.Message("The Grotto Bull's tusks have come down on the ice. " + still + (still == 1 ? " diver is" : " divers are") + " still inside the ring. It will not warn again.", new LookTargets(p), MessageTypeDefOf.ThreatSmall, false);
+                r.nextMove = now + WarnGap;
+                return;
+            }
+            if (r.move == MoveSlam)
+            {
+                r.move = 0;
+                for (int i = 0; i < 10; i++) FleckMaker.ThrowDustPuffThick(r.moveA + Vector3Utility.FromAngleFlat(i * 36f) * SlamR * 0.7f, map, 2f, Frost);
+                foreach (Pawn v in Victims(map, r.moveA, SlamR, p)) Knock(v, p, DamageDefOf.Blunt, 6, 11, 150, 0.08f);
+                return;
+            }
+            if (r.move == MoveHaul)
+            {
+                r.move = 0;
+                IntVec3 c = r.moveA.ToIntVec3();
+                if (!c.InBounds(map) || !c.Standable(map)) c = CellFinder.StandableCellNear(c, map, 4f);
+                if (c.IsValid) { p.Position = c; p.Notify_Teleported(true, true); }
+                for (int i = 0; i < 8; i++) FleckMaker.ThrowDustPuffThick(r.moveA + Vector3Utility.FromAngleFlat(i * 45f) * 1.6f, map, 2.2f, Slop);
+                MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*it bursts up through the ice*", Frost, 3.5f);
+                foreach (Pawn v in Victims(map, r.moveA, HaulR, p)) Knock(v, p, DamageDefOf.Blunt, 12, 19, 180, 0.04f);
+                return;
+            }
+            if (r.move == MoveCharge)
+            {
+                r.move = MoveRun; r.moveEnd = now;
+                if (p.jobs != null) p.jobs.StopAll();
+            }
+            if (r.move == MoveRun)
+            {
+                float len = (r.moveB - r.moveA).magnitude;
+                float done = (now - r.moveEnd) * 0.5f;
+                if (done > len) { r.move = 0; return; }
+                if ((now - r.moveEnd) % 2 != 0) return;
+                Vector3 dir = (r.moveB - r.moveA) / Mathf.Max(0.01f, len);
+                IntVec3 c = (r.moveA + dir * done).ToIntVec3();
+                if (!c.InBounds(map) || !c.Walkable(map)) { r.move = 0; return; }
+                if (p.Position != c) { p.Position = c; p.Notify_Teleported(false, false); }
+                p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+                if ((now - r.moveEnd) % 6 == 0) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 2.2f, Frost);
+                foreach (IntVec3 q in GenRadial.RadialCellsAround(c, ChargeHalf + 0.5f, true))
+                {
+                    if (!q.InBounds(map)) continue;
+                    List<Thing> here = q.GetThingList(map);
+                    for (int i = here.Count - 1; i >= 0; i--)
+                    {
+                        Pawn v = here[i] as Pawn;
+                        if (v == null || v == p || v.Dead || m.Hit(v.thingIDNumber, now)) continue;
+                        Knock(v, p, DamageDefOf.Stab, 11, 19, 120, 0f);
+                    }
+                }
+            }
+        }
+
+        static List<Pawn> Victims(Map map, Vector3 at, float rad, Pawn not)
+        {
+            List<Pawn> got = new List<Pawn>();
+            foreach (IntVec3 q in GenRadial.RadialCellsAround(at.ToIntVec3(), rad, true))
+            {
+                if (!q.InBounds(map)) continue;
+                List<Thing> here = q.GetThingList(map);
+                for (int i = 0; i < here.Count; i++)
+                {
+                    Pawn v = here[i] as Pawn;
+                    if (v != null && v != not && !v.Dead && !got.Contains(v)) got.Add(v);
+                }
+            }
+            return got;
+        }
+
+        public override void Slain(Map map, PitLeviathanRecord r, Corpse body)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitGrottoTusks");
+            IntVec3 at = body != null && body.Spawned ? body.Position : IntVec3.Invalid;
+            Thing tusks = null;
+            if (td != null && at.IsValid)
+            {
+                Thing made = ThingMaker.MakeThing(td);
+                tusks = td.Minifiable ? (Thing)MinifyUtility.MakeMinified(made) : made;
+                if (tusks == null || !GenPlace.TryPlaceThing(tusks, at, map, ThingPlaceMode.Near)) tusks = null;
+            }
+            Find.LetterStack.ReceiveLetter("The Grotto Bull is dead",
+                "It has gone down on the ice of its own grotto, and the pillars have stopped shaking. There is more of it than anyone could eat in a winter: hide, and a hand's depth of blubber, and dark red meat that has never been cooked by anyone.\n\n"
+                + (tusks != null ? "Its tusks came away whole, as long as a man is tall and white as the ice. Set them up somewhere they will be seen." : "Its tusks were lost.")
+                + "\n\nIts meat makes dishes found nowhere else, at either sushi counter, for a practised cook.",
+                LetterDefOf.PositiveEvent, tusks != null ? new LookTargets(tusks) : (body != null ? new LookTargets(body) : LookTargets.Invalid));
         }
     }
 

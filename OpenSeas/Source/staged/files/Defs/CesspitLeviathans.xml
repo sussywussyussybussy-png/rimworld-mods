@@ -128,6 +128,51 @@
     </comps>
   </ThingDef>
 
+  <!-- ============================================================ the Grotto Bull (the ice grotto, in winter) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GrottoBull</defName>
+    <label>grotto bull</label>
+    <description>A bull walrus the size of a boat, with tusks as long as a man is tall and frost standing in its bristles. It keeps the cesspit's ice grotto in winter, and what is taken from the grotto it comes up through the ice for. It warns before it fights. Its meat is dark and dense under a hand's depth of blubber, sweet and a little like the sea smells.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GrottoBull</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its tusks, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGrottoTusks</defName>
+    <label>grotto bull's tusks</label>
+    <description>The Grotto Bull's two tusks, as long as a man is tall and white as the ice they came up through, set crossed in a foot of grey stone. Frost still forms on them on a cold morning. Whoever sees them knows somebody here went down into the ice grotto in winter and came back up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGrottoTusks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>14</Mass>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
   <!-- the Lantern Thief's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes) -->
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_LanternThief</defName>
