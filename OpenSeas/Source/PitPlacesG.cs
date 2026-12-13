@@ -1296,6 +1296,33 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, trail, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, trail, c.x, c.z);
                 }
+            // (round 400) two things for the shelves that were bare: the tilefish's burrows out on the middle slope,
+            // between the top step and the middle one, and the larvaceans' cast-off houses sunk onto the upper shelf above
+            // the top step, where the falling snow lands first; flat, never on a step or its fall of stones, nor in among
+            // the coral, the lilies or the trails; laid last, so nothing before them moves
+            ThingDef burrow = F("TilefishBurrows"), house = F("SunkHouses");
+            for (int z = 7; z < p.H - 7; z += 6)
+                for (int x = 7; x < p.W - 7; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == abyss || c.GetEdifice(p.map) != null) continue;
+                    Vector3 v = p.V(c);
+                    float u = G_Dot(v - p.MidV, down);
+                    ThingDef what = u < steps[0] ? house : u < steps[1] ? burrow : null;
+                    if (what == null || (v - p.MidV).magnitude < 14f || !Chance(what == house ? 0.4f : 0.65f)) continue;
+                    bool ok = true;
+                    for (int i = 0; i < steps.Length; i++) if (Mathf.Abs(u - steps[i]) < 6f) ok = false;
+                    foreach (Vector3 o in stands) if ((o - v).magnitude < 5f) ok = false;
+                    foreach (Vector3 o in meadows) if ((o - v).magnitude < 7f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (p.In(wq) && wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom

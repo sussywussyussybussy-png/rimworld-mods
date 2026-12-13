@@ -140,4 +140,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 400: the tilefish's burrows on the middle slope and the larvaceans' sunk houses on the upper shelf (PitPlacesG.TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TilefishBurrows</defName>
+    <label>tilefish burrows</label>
+    <description>Craters in the dark silt of the middle slope, a ring of spoil thrown up round a black hole: a tilefish digs one with its mouth and fins and lives in it all its life, coming out to feed and going back in head first at any shadow. The bigger ones go down further than a man is tall and turn at the bottom, and the crabs and the little eels take the empty ones. Now and then the fish is at the door, a blunt blue-grey face with a gold crest on the back of its head, watching. Taken apart: the slate chips it dug out, and a crust of salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TilefishBurrows</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkHouses</defName>
+    <label>sunk houses</label>
+    <description>Glassy bags lying on the upper shelf, the houses of the larvaceans: a tadpole no longer than a finger spins itself a house of mucus bigger than a man's head, a filter folded inside it like a pair of wings, and lives in it straining the water until the filter clogs, and then it leaves it and spins another, several times a day. The old ones sink, catching the falling snow as they go, and come to rest here furred with it, so the shelf is strewn with them. They are half of what the things at the bottom eat. Taken apart: a handful of jelly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkHouses</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
