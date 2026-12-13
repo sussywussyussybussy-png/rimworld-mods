@@ -1212,6 +1212,24 @@ namespace OpenSeas
                 Put(p, pellet, c.x, c.z);
                 pellets.Add(p.V(c));
             }
+            // (round 301) and in the road itself, the stones it swallows to grind what it eats, worn smooth as glass in its
+            // gizzard and dropped as it drags along: heaps and strings of them lying in the grooves, all down the road
+            ThingDef gizzard = F("Gastroliths");
+            List<Vector3> drops = new List<Vector3>();
+            int ndrop = Mathf.RoundToInt(p.Reach * 0.35f);
+            for (int t = 0; t < ndrop * 20 && gizzard != null && drops.Count < ndrop; t++)
+            {
+                float tt = Rand.Range(-p.Reach * 1.4f, p.Reach * 1.4f), mid = Mathf.Sin(tt * 0.018f + ph) * 16f - Mathf.Sin(ph) * 16f;
+                Vector3 at = p.MidV + dir * tt + side * (mid + Rand.Range(-8.5f, 8.5f));
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || p.Solid(c) || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                bool ok = true;
+                foreach (Vector3 o in drops) if ((o - at).magnitude < 8f) ok = false;
+                foreach (Vector3 o in pellets) if ((o - at).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, gizzard, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, gizzard, c.x, c.z);
+                drops.Add(at);
+            }
         }
 
         // ---------------------------------------------------------------- the hollow moon

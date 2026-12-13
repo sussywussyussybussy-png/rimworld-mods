@@ -72,4 +72,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 301: the leviathan's gizzard stones, dropped along its road (PitPlacesH.cs, LeviathanLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Gastroliths</defName>
+    <label>gizzard stones</label>
+    <description>Stones lying in the grooves of the road, in heaps and in strings as if they fell one at a time: the stones it swallows to grind what it eats, worn against each other in its gizzard until every one is as smooth as glass and shines wet even when it is dry. They are every colour stone comes in, red and white and green and black, banded some of them, and here and there one as big as a barrel. Taken apart: the stones; the bright ones sell for a little silver, and the rest will do to build with.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Gastroliths</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>12</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
