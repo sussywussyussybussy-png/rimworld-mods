@@ -466,6 +466,37 @@ namespace OpenSeas
                     knitAt.Add(p.V(c)); nk--;
                 }
             }
+            // (round 356) the open bone sand was bare between the outcrops: the listeners bolted brass plates flat on pegs out
+            // there, two or three in a row tuned apart, and strewed sand on them for the hum to shake into its figures; never
+            // in the choir, clear of the shells and the knitbone
+            ThingDef plateD = F("SoundingPlate");
+            for (int z = 12; plateD != null && z < p.H - 12; z += 13)
+                for (int x = 12; x < p.W - 12; x += 13)
+                {
+                    if (!Chance(0.55f)) continue;
+                    IntVec3 at0 = new IntVec3(x + Rand.RangeInclusive(-3, 3), 0, z + Rand.RangeInclusive(-3, 3));
+                    bool rowX = Chance(0.5f);
+                    int nPl = Rand.RangeInclusive(2, 3);
+                    for (int i = 0; i < nPl; i++)
+                    {
+                        IntVec3 c = at0 + (rowX ? new IntVec3(i * 2, 0, 0) : new IntVec3(0, 0, i * 2));
+                        if (!c.InBounds(p.map) || !p.In(c) || p.Solid(c) || p.Middle(c)) break;
+                        if (Mathf.Abs(c.x - mx) < 36 && Mathf.Abs(c.z - mz) < half + 8) break;
+                        bool crowd = false;
+                        for (int dx = -2; dx <= 2 && !crowd; dx++)
+                            for (int dz = -2; dz <= 2 && !crowd; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map)) { crowd = true; continue; }
+                                Building ed = q.GetEdifice(p.map);
+                                if (ed != null && ed.def != plateD) crowd = true;
+                            }
+                        foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 4f) crowd = true;
+                        foreach (Vector3 o in knitAt) if ((o - p.V(c)).magnitude < 2.5f) crowd = true;
+                        if (crowd || !G_Room(p, plateD, c, 0) || !G_Joined(p, c, 60)) break;
+                        Put(p, plateD, c.x, c.z);
+                    }
+                }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN

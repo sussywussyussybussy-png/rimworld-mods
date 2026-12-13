@@ -91,4 +91,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 356: the listeners' sounding plates out on the bone sand (PitPlacesF.cs BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoundingPlate</defName>
+    <label>sounding plate</label>
+    <description>A plate of thin brass bolted flat by its middle to an iron peg driven into the bone sand, with a pinch of the sand strewn on it: the listeners set them out in rows of two and three, each cut a little bigger than the last, and the hum shakes the sand on each into its own figure of fine lines, stars and rings and crossed petals, and holds it there. Breathe on one and the figure shivers and comes back. Somebody left a horsehair bow by one, from trying to make it sing a note of its own. Taken apart: the brass of the plate and the iron peg.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoundingPlate</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
