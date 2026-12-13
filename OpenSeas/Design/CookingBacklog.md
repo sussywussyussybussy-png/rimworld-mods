@@ -5854,6 +5854,13 @@ it). At the tenth a message says the host is known as "a host who drinks with th
 pane carries the title with their name (toastHost, saved).
 Files: Source/SushiBar.cs
 
+### Cloud bar round (13 Dec), a bottle for the host
+A magnate who gives five stars (not at a banquet, not a rival) buys the host a bottle one time in seven or so
+(15%): twice a bottle's worth on the bill, OS_BarHostBottle (+5 for three days) for the host, "A bottle for the
+host!" over them, and the bottle joins the house's own cups (ten more, or a new house bottle if a shelf is in
+reach; with no shelf the host keeps it). ErrorOnce 81241005.
+Files: Source/SushiBar.cs (BottleForHost), Defs Cooking.xml
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -5869,7 +5876,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
     inspect line ("a host who drinks with the house").
 5. **Thanked next visit.** A regular whose bottle was bought for them thanks whoever bought it if both are at
     the bar again: a social memory both ways, and the buyer may become a regular's friend.
-6. **A bottle for the host.** A magnate who gives five stars sometimes buys the host a bottle instead: the
+6. ~~**A bottle for the host.**~~ Done 13 Dec (cloud). A magnate who gives five stars sometimes buys the host a bottle instead: the
     host's mood for three days, and the bottle joins the house's own cups.
 7. **The rival changes its menu.** A rival whose standing has fallen ten points by its own style gives it up
     and takes another: a letter says so, and the colony's bar is talked of for the old one for a quadrum.

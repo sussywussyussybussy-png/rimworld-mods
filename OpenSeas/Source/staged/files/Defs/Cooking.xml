@@ -5818,6 +5818,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- A BOTTLE FOR THE HOST (Building_SushiBar.BottleForHost): a magnate bought the host a bottle. -->
+  <ThoughtDef>
+    <defName>OS_BarHostBottle</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bought a bottle by a guest</label>
+        <description>A guest with more money than they know what to do with liked their supper so much they bought me a bottle of sake, for myself, and said so to the whole bar. I did not know where to look.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <ThoughtDef>
     <defName>OS_ToastedWith</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>

@@ -11250,6 +11250,30 @@ namespace OpenSeas
             return true;
         }
 
+        // A BOTTLE FOR THE HOST (cloud bar round, 13 Dec). Now and then (HostBottleChance) a magnate who gives five stars
+        // buys the host a bottle of sake instead of tipping it all: they pay twice a bottle's worth for it on the bill, the
+        // host is pleased for three days (OS_BarHostBottle), and the bottle joins the house's own cups - a new house
+        // bottle if there is a shelf in reach and none set aside, ten cups more if there is one already. With no shelf
+        // in reach the host keeps it for themselves. What the review adds, or "".
+        public const float HostBottleChance = 0.15f;
+        string BottleForHost(Pawn diner)
+        {
+            if (host == null || !host.Spawned || host.Dead || !Rand.Chance(HostBottleChance)) return "";
+            ThingDef sakeDef = DefDatabase<ThingDef>.GetNamedSilentFail("OS_Sake");
+            if (sakeDef == null) return "";
+            int paid = Mathf.Max(1, Mathf.RoundToInt(sakeDef.BaseMarketValue * 2f));
+            Pay(paid);
+            ThoughtDef glad = DefDatabase<ThoughtDef>.GetNamedSilentFail("OS_BarHostBottle");
+            if (glad != null && host.needs != null && host.needs.mood != null) host.needs.mood.thoughts.memories.TryGainMemory(glad);
+            string went;
+            if (houseCups > 0) { houseCups += HouseCupsFull; went = "it has gone into the house's own bottle, ten cups more"; }
+            else if (BarProgress.ShelfNear(this)) { houseCups = HouseCupsFull; houseAged = false; went = "it stands on the shelf as the house's own bottle"; }
+            else went = "the host is keeping it for themselves";
+            MoteMaker.ThrowText(host.DrawPos, Map, "A bottle for the host!", new Color(1f, 0.9f, 0.6f), 4f);
+            Messages.Message(diner.LabelShort + " was so pleased with " + Label + " that they bought " + host.LabelShort + " a bottle of sake (" + paid + " silver on the bill): " + went + ".", new LookTargets(host), MessageTypeDefOf.PositiveEvent, false);
+            return ", and bought the host a bottle";
+        }
+
         // ---- the house bottle
         public int houseCups;                       // THE HOUSE BOTTLE: cups left in the bottle set aside (0: none)
         public const int HouseCupsFull = 10;
@@ -14930,6 +14954,8 @@ namespace OpenSeas
                 try { Sound("OS_Bar_Pour"); } catch (Exception) { }
                 if (houseCups == 0) Messages.Message("The house's own bottle at " + Label + " is finished. Another can be set aside.", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
             }
+            try { if (purse == Diners.Magnate && stars >= 5f && !feast && !rival) why += BottleForHost(diner); }      // A BOTTLE FOR THE HOST
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a bottle for the host: " + e, 81241005); }
             {
                 // COURSES ON THE TICKET
                 int courses = 1 + (dining != null ? dining.CoursesSoFar : 0) + (drank || tea ? 1 : 0) + (shaved ? 1 : 0);
