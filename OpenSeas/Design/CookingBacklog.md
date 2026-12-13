@@ -5968,6 +5968,12 @@ plates that will wait for a fish to come into season: those whose recipe takes f
 map but none of them allowed now. ErrorOnce 81241024.
 Files: Source/CatchBoard.cs (SeasonBox, PrepBill, PrepList, gizmos)
 
+### Cloud bar round (13 Dec), in store on the calendar
+On the catch board's season calendar page, in the column of the season the map is in, each fish at its best shows how
+many lie on the map (not forbidden) beside its name, "(12 in store)", and those with none are marked "(none in store)"
+in orange, so the fishers know what to go for.
+Files: Source/CatchBoard.cs (Dialog_CatchBoard.DrawCalendar)
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6007,7 +6013,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 22. **The apprentice's bucket.** With a mop and bucket by the bar, an apprentice with nothing to do mops by themselves and learns a little Social from the regulars who talk to them as they work.
 23. ~~**Season box on the prep list.**~~ Done 13 Dec (cloud). Bills the catch board's prep list writes are ticked "fish in season only" by themselves when the board's own toggle says so, and the list notes which plates wait for a fish to come into season.
 24. **Best of the tank.** A second tick box on a dish bill, "finest fish first": among allowed fish the cook reaches for the highest grade in stock before the nearest.
-25. **In store on the calendar.** On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
+25. ~~**In store on the calendar.**~~ Done 13 Dec (cloud). On the calendar page each fish at its best this season shows how many are in store beside its name, and those with none are marked so the fishers know what to go for.
 26. **Next season's notice.** Three days before the season turns the board gains a line naming the fish about to come into their best and the style about to come into fashion.
 27. **All the firsts.** Serving the first plate of every fish of a season before it ends is a feat: a letter, a point of reputation at each bar, and a line on the fame scroll with the year and season.
 28. **The first is saved.** A gizmo on a stack of in-season fish whose first is still pending, "keep for the first plate": cooks will not use it for anything but a bar order, so the triple tip is not lost to a colonist's lunch.

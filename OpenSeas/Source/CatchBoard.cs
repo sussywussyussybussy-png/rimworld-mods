@@ -1308,6 +1308,9 @@ namespace OpenSeas
     // button at its top right: the four seasons side by side, each with the dish style in fashion then and every
     // fish at its best in it, with the fish that are poor then in grey beneath. The season the map is in is
     // marked. It is the same for every map and every year, so a year of menus can be planned from it.
+    // IN STORE ON THE CALENDAR (cloud bar round, 13 Dec): in the season the map is in, each fish at its best shows how
+    // many lie on the map (not forbidden) beside its name, and those with none are marked "none in store" in orange,
+    // so the fishers know what to go for.
     public class Dialog_CatchBoard : Window
     {
         bool calendar;
@@ -1342,8 +1345,19 @@ namespace OpenSeas
                 {
                     if (kinds[i] == null || FishTiers.InSeason(kinds[i], s) <= 0) continue;
                     string name = "  " + kinds[i].LabelCap;
+                    int have = -1;
+                    if (s == nowSeason && board != null && board.Spawned)
+                    {
+                        // IN STORE ON THE CALENDAR (cloud bar round, 13 Dec): this season's best, with how many are on the map
+                        have = 0;
+                        List<Thing> got = board.Map.listerThings.ThingsOfDef(kinds[i]);
+                        for (int k = 0; k < got.Count; k++) if (got[k] != null && got[k].Spawned && !got[k].IsForbidden(Faction.OfPlayer)) have += got[k].stackCount;
+                        name += have > 0 ? " (" + have + " in store)" : " (none in store)";
+                    }
                     float h = Text.CalcHeight(name, w);
+                    if (have == 0) GUI.color = new Color(1f, 0.7f, 0.45f);
                     Widgets.Label(new Rect(x, y, w, h), name);
+                    GUI.color = Color.white;
                     y += h;
                 }
                 y += 8f;
