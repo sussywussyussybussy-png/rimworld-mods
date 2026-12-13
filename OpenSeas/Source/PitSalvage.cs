@@ -498,6 +498,7 @@ namespace OpenSeas
             { "CastPellet",     new[] { Y("Steel", 2, 5), Y("Leather_Plain", 1, 2), Y("Silver", 0, 6) } },   // round 242: the leviathan's road
             { "Gastroliths",    new[] { Y("BlocksSlate", 2, 4), Y("Silver", 1, 3) } },              // round 301: the leviathan's gizzard stones
             { "OssifrageStone", new[] { Y("BlocksSlate", 3, 5) } },                                // round 320: the bone-breaker's stone
+            { "Silverweed",     new[] { Y("RawPotatoes", 1, 3), Y("Hay", 0, 1) } },             // round 321: the mirror floor's silverweed
             { "HuntersBlindLit", new[] { Y("Leather_Plain", 6, 12), Y("WoodLog", 3, 5), Y("Steel", 2, 4) } },   // round 200: its night twin
             { "PlantedPennant", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },                // round 194: the hollow moon
             { "PlantedPennantLit", new[] { Y("Steel", 3, 5), Y("Cloth", 2, 4) } },   // round 204: its night twin

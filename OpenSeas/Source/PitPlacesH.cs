@@ -701,6 +701,34 @@ namespace OpenSeas
                 }
                 if (put > 0) { clumps.Add(p.V(c)); clumps.Add(p.V(new IntVec3(2 * cx - c.x, 0, c.z))); }
             }
+            // (round 321) and out on the oval, where the sand shows through between the rings of glass round the hole and
+            // along the seam: silverweed rooted in the joints, silver side up when the draught turns it; in pairs across
+            // the seam, and the ones on the seam itself alone, since they have no other side
+            ThingDef silverweed = F("Silverweed");
+            List<Vector3> weeds = new List<Vector3>();
+            int wantSw = Mathf.RoundToInt(p.Reach * 0.22f);
+            List<IntVec3> joints = new List<IntVec3>();
+            foreach (IntVec3 c in p.map.AllCells)
+            {
+                if (c.x > cx || c.GetTerrain(p.map) != p.lo || c.InHorDistOf(p.mid, 11f)) continue;
+                float ex = (c.x - p.MidV.x + 0.5f) / rx, ez = (c.z - p.MidV.z + 0.5f) / rz;
+                if (ex * ex + ez * ez <= 0.9f) joints.Add(c);                                           // in the oval's joints, not the sand round it
+            }
+            joints.Shuffle();
+            foreach (IntVec3 c in joints)
+            {
+                if (silverweed == null || weeds.Count >= wantSw * 2) break;
+                bool seam = c.x == cx;
+                IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                if (!seam && (!m.InBounds(p.map) || m.GetTerrain(p.map) != p.lo)) continue;
+                bool ok = true;
+                foreach (Vector3 o in weeds) if ((o - p.V(c)).magnitude < 7f) ok = false;
+                foreach (Vector3 o in blisters) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, silverweed, c, 1) || !G_Joined(p, c, 60)) continue;
+                if (!seam && (!G_Room(p, silverweed, m, 1) || !G_Joined(p, m, 60))) continue;
+                Put(p, silverweed, c.x, c.z); weeds.Add(p.V(c));
+                if (!seam) { Put(p, silverweed, m.x, m.z); weeds.Add(p.V(m)); }
+            }
         }
 
         // ---------------------------------------------------------------- the prism caves

@@ -125,4 +125,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 321: silverweed in the sand joints of the mirror floor's ripples and seam (PitPlacesH.cs MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Silverweed</defName>
+    <label>silverweed</label>
+    <description>A rosette of silverweed rooted in a joint of the mirror floor, where the sand shows through between the rings of glass: feathered leaves pressed flat to the ground, dull green on top and silver underneath, so that when the draught from the hole turns them over the whole plant flashes like the floor it grows in. Yellow flowers stand up on single stalks, and red runners creep off along the joint to root again a hand further on. Under the rosette the roots are swollen into strings of pale knobs, sweet and starchy, that the old people dug in lean years and roasted like chestnuts. Whatever roots on one side of the seam roots on the other. Taken apart: a few handfuls of roots fit to eat, and the leaves for fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Silverweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.05</fillPercent>
+    <pathCost>8</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
