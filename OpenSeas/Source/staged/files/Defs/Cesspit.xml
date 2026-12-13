@@ -36656,6 +36656,34 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 404: the drowned boatyard's planking -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WoodShavings</defName>
+    <label>wood shavings</label>
+    <description>Curls of oak the planes took off the boats, drifted into heaps against nothing and scattered thin between, with the flat chips the adzes split off, the green of a copper nail here and there, and sawdust ground into the boards under it all. Somebody would have swept it up at the end of the day. Down here the shavings have gone the colour of weak tea but never rotted. Taken apart: a little firewood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WoodShavings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TarSpills</defName>
+    <label>tar spills</label>
+    <description>Pitch that was spilled hot from the pots on the way down to the slips and set where it fell: black pools gone hard and glossy on the boards, the rings where it cooled showing in them, a run of drops leading off where the pot was carried on, a tuft of the tarred oakum the seams were driven with stuck in one. It is still a little soft in the middle. Taken apart: a scrape of it, that will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TarSpills</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <pathCost>4</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_BlockRack</defName>
     <label>ropes and blocks</label>
