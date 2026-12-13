@@ -573,6 +573,24 @@ namespace OpenSeas
                 Put(p, shards, c.x, c.z); Put(p, shards, m.x, m.z);
                 heaps.Add(p.V(c)); heaps.Add(p.V(m));
             }
+            // (round 281) out on the oval itself, where the silver under the glass has lifted: blisters in the mirror, a
+            // star of cracks across each, some burst and the silver leaf curling up out of them; they come in pairs across
+            // the seam too, as if the floor could not help it, and keep off the ripples round the hole and the columns
+            ThingDef blister = F("SilverBlister");
+            List<Vector3> blisters = new List<Vector3>();
+            int wantBl = Mathf.RoundToInt(p.Reach * 0.13f);
+            for (int t = 0; t < wantBl * 15 && blister != null && blisters.Count < wantBl * 2; t++)
+            {
+                IntVec3 c = new IntVec3(Rand.Range(10, cx - 8), 0, Rand.Range(10, p.H - 10));
+                IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                if (!c.InBounds(p.map) || !m.InBounds(p.map) || c.GetTerrain(p.map) != p.main || m.GetTerrain(p.map) != p.main) continue;
+                if (c.InHorDistOf(p.mid, 40f)) continue;                                                // off the ripples
+                bool ok = true;
+                foreach (Vector3 o in blisters) if ((o - p.V(c)).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, blister, c, 1) || !G_Room(p, blister, m, 1) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                Put(p, blister, c.x, c.z); Put(p, blister, m.x, m.z);
+                blisters.Add(p.V(c)); blisters.Add(p.V(m));
+            }
         }
 
         // ---------------------------------------------------------------- the prism caves
