@@ -1132,6 +1132,58 @@ namespace OpenSeas
                     if (Mathf.Repeat(u, 2f) < 1f && p.In(q) && !p.Middle(q) && !p.Solid(q)) p.Floor(q, p.lo);
                 }
             }
+            // (round 266) frost: on the side of each crater the light never reaches, the cold has gathered out of nothing and
+            // grown in white crusts and feathers on the dust - three to five in a great crater, one or two in a lesser one
+            ThingDef frost = F("ShadowFrost");
+            List<Vector3> frosts = new List<Vector3>();
+            for (int i = 0; i < pits.Count && frost != null; i++)
+            {
+                int want = i < great.Count ? Rand.RangeInclusive(3, 5) : Rand.RangeInclusive(1, 2), got = 0;
+                for (int t = 0; t < want * 10 && got < want; t++)
+                {
+                    Vector3 at = pits[i] + Vector3Utility.FromAngleFlat(light.AngleFlat() + Rand.Range(-55f, 55f)) * (pitR[i] * Rand.Range(0.55f, 0.85f));
+                    IntVec3 c = at.ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in frosts) if ((o - at).magnitude < 3.5f) ok = false;
+                    foreach (Vector3 o in stones) if ((o - at).magnitude < 3f) ok = false;
+                    if (!ok || !G_Room(p, frost, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, frost, c.x, c.z);
+                    frosts.Add(at); got++;
+                }
+            }
+            // (round 266) out on the dark seas, away from every crater, the moon hare's mortars: stone bowls left in the dust
+            // with the pestle lying in them and something pale pounded at the bottom, and the hare's prints going off from
+            // each, two and two, the way it went when it had done
+            ThingDef mortar = F("HareMortar");
+            List<Vector3> mortars = new List<Vector3>();
+            int nmor = Mathf.RoundToInt(p.Reach * 0.14f);
+            for (int t = 0; t < nmor * 30 && mortar != null && mortars.Count < nmor; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 10, 14f).ToIntVec3();
+                Vector3 v = p.V(c);
+                if (!p.In(c) || c.GetTerrain(p.map) != p.lo) continue;
+                bool ok = true;
+                for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < pitR[i] + 4f) ok = false;
+                foreach (Vector3 o in mortars) if ((o - v).magnitude < 16f) ok = false;
+                foreach (Vector3 o in stones) if ((o - v).magnitude < 5f) ok = false;
+                if (!ok || !G_Room(p, mortar, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, mortar, c.x, c.z);
+                mortars.Add(v);
+                float hop = Rand.Range(0f, 360f), len = Rand.Range(10f, 18f);
+                Vector3 at = v;
+                for (float u = 2f; u < len; u += 2.2f)
+                {
+                    hop += Rand.Range(-25f, 25f);
+                    at += Vector3Utility.FromAngleFlat(hop) * 2.2f;
+                    Vector3 sd = Vector3Utility.FromAngleFlat(hop + 90f) * 0.6f;
+                    for (int k = -1; k <= 1; k += 2)
+                    {
+                        IntVec3 q = (at + sd * k).ToIntVec3();
+                        if (p.In(q) && !p.Middle(q) && !p.Solid(q) && q.GetTerrain(p.map) == p.lo) p.Floor(q, p.hi);
+                    }
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the black maw

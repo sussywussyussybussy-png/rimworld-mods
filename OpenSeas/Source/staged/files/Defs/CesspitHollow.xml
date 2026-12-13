@@ -71,4 +71,31 @@
     </graphicData>
     <fillPercent>0.5</fillPercent>
   </ThingDef>
+  <!-- Round 266: frost in the craters' shadows, and the moon hare's mortars out on the dark seas (PitPlacesH.cs, HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShadowFrost</defName>
+    <label>shadow frost</label>
+    <description>Frost on the side of a crater the light has never once reached: the cold has gathered there out of nothing, the way it does on the inside of a window, and grown on the dust in white feathers a hand long, in a stand of needles, in a skin of ice over a dip with a crack across it. It does not melt; nothing here is warm enough. Breath freezes on it and adds to it. Taken apart: the ice, cut out in blocks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShadowFrost</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>20</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HareMortar</defName>
+    <label>moon hare's mortar</label>
+    <description>A stone bowl out on the dark sea, far from any crater, with a pestle the size of a forearm lying in it or beside it and something pale pounded smooth at the bottom, a sharp green smell still coming off it. Prints go off from it in the dust two and two, long-footed, the way a hare goes when it has finished and is in no hurry. Nobody has seen it working. Taken apart: the stone, and what was pounded in it, which is good for a wound.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HareMortar</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
 </Defs>

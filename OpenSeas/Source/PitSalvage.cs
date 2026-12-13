@@ -445,6 +445,8 @@ namespace OpenSeas
             { "SampleCase",     new[] { Y("OS_PitGlass", 3, 6), Y("Gold", 0, 1), Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },
             { "SampleCaseLit", new[] { Y("OS_PitGlass", 3, 6), Y("Gold", 0, 1), Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },   // round 236: its night twin
             { "RolledBoulder",  new[] { Y("BlocksMarble", 4, 8), Y("OS_PitGlass", 0, 1) } },          // round 239: the hollow moon's boulders
+            { "ShadowFrost",    new[] { Y("OS_IceBlock", 1, 3) } },                              // round 266: the hollow moon's frost
+            { "HareMortar",     new[] { Y("BlocksMarble", 4, 8), Y("MedicineHerbal", 1, 2) } },         // round 266: the moon hare's mortar
             { "SwallowedSkiff", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },           // round 195: the black maw
             { "SwallowedSkiffLit", new[] { Y("WoodLog", 12, 20), Y("Steel", 1, 3) } },   // round 245: its night twin
             { "ToothTackle",    new[] { Y("WoodLog", 6, 10), Y("Steel", 8, 14), Y("Cloth", 2, 4) } },
