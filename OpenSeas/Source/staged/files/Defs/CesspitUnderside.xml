@@ -234,4 +234,44 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 407: the FallingBubbles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallingBubblesLit</defName>
+    <label>falling bubbles, glowing</label>
+    <description>The falling bubbles at night: each one carries a little of the sea's own light down with it, the plankton caught in its skin lit blue-green, so every trail that comes loose from the surface is a string of glowing beads going away into the dark, smaller and dimmer, until the last of them is only a spark and then nothing. Taken apart: nothing. They burst, and the light runs out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallingBubblesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(140,240,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 407: the BilgeSlick's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BilgeSlickLit</defName>
+    <label>bilge slick, lantern-lit</label>
+    <description>A bilge slick at night: the ships' stern lanterns are lit up there on the far side of the surface, and the sheen catches them and throws their gold down through it in broken streaks that shiver when the swell moves, so the calm beside each ship is laced with lantern light. Taken apart: a skim of it that will burn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BilgeSlickLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

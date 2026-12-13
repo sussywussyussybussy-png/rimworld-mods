@@ -332,6 +332,9 @@ namespace OpenSeas
             new Shift("SunkHouses", "SunkHousesLit", 0.4f, false, null, null),                  // round 403: the larvaceans' houses glow blue-white
             new Shift("FrostFlowers", "FrostFlowersLit", 0.4f, false, null, null),              // round 403: the frost flowers lit green, their tips burning green and rose
             new Shift("ShedZooids", "ShedZooidsLit", 0.5f, false, null, null),                  // round 403: the fallen links pulse violet end to end
+            new Shift("FallingBubbles", "FallingBubblesLit", 0.45f, false, null, null),         // round 407: the falling bubbles carry the plankton's light down with them
+            new Shift("PulseRipples", "PulseRipplesLit", 0.45f, false, null, null),             // round 407: the pulse ripples glow red with each beat
+            new Shift("BilgeSlick", "BilgeSlickLit", 0.4f, false, null, null),                  // round 407: the ships' lanterns are caught in the bilge slicks
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

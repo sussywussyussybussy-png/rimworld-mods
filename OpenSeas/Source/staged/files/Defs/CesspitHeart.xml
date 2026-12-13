@@ -243,4 +243,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 407: the PulseRipples's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PulseRipplesLit</defName>
+    <label>pulse ripples, glowing</label>
+    <description>The pulse ripples at night: with each beat that comes up through the floor the raised rings glow a dull red, brightest along the crests, and fade before the next, so the open flesh is lit in slow throbs, ring inside ring, as if the heart were showing where it is. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PulseRipplesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,95,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
