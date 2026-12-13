@@ -42,4 +42,17 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 227: what floats on the surface, seen from beneath, four ways (PitPlacesH.cs, UndersideLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SurfaceDrift</defName>
+    <label>drift on the surface</label>
+    <description>Something floating on the bright surface overhead, seen from beneath the way the fish see it, with rings of ripple round it: a branch of driftwood bearded with weed and barnacles, a corked bottle riding neck-up with a rolled letter in it, a wooden decoy duck with its weight cord hanging down to a lead sinker, a red and white float with a line going down a long way to a hook and a worm that nothing has taken. Taken apart: the wood, the glass, the line, whatever it is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SurfaceDrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.15</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

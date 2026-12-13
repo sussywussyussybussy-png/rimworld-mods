@@ -1211,6 +1211,7 @@ namespace OpenSeas
             ThingDef keel = F("Keel"), oar = F("DippedOar");
             List<Vector3> boats = new List<Vector3>();
             List<Vector3> bows = new List<Vector3>(), sterns = new List<Vector3>();
+            List<Vector3> hullAt = new List<Vector3>(); List<float> hullR = new List<float>();
             // the bottoms of boats floating on it, seen from beneath: each hull's planking, its keel, oars dipping through
             // beside the rowing boats, a ring of ripples round each; and the long shadow-hull of two ships
             for (int i = 0; i < 26; i++)
@@ -1220,6 +1221,7 @@ namespace OpenSeas
                 Vector3 c = H_Spot(p, p.keep + len * 0.5f + 8f, len * 0.6f + 4f, boats, ship ? len : len + 14f);
                 if (!H_Ok(p, c)) continue;
                 boats.Add(c);
+                hullAt.Add(c); hullR.Add(len * 0.5f + 3f);
                 Vector3 d = Vector3Utility.FromAngleFlat(Rand.Range(0f, 180f)), s = new Vector3(d.z, 0f, -d.x);
                 p.Disc(c, len * 0.5f + 5f, delegate(IntVec3 cell) { H_Floor(p, cell, p.main); });                       // the calm round it
                 p.Ring(c, len * 0.5f + 2.5f, 0, 0f, delegate(IntVec3 cell) { if (Chance(0.8f)) H_Floor(p, cell, p.lo); });
@@ -1258,6 +1260,21 @@ namespace OpenSeas
                 IntVec3 c = st.ToIntVec3();
                 if (!G_Room(p, net, c, 1) || !G_Joined(p, c, 60)) continue;
                 Put(p, net, c.x, c.z); nets--;
+            }
+            // (round 227) and all over the open surface, away from the hulls, whatever else is floating on it
+            ThingDef drift = F("SurfaceDrift");
+            List<Vector3> drifts = new List<Vector3>();
+            int ndrift = Mathf.RoundToInt(p.Reach * 0.3f);
+            for (int t = 0; t < ndrift * 8 && drift != null && drifts.Count < ndrift; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 8, 10f).ToIntVec3();
+                Vector3 v = p.V(c);
+                bool ok = true;
+                for (int i = 0; i < hullAt.Count && ok; i++) if ((hullAt[i] - v).magnitude < hullR[i]) ok = false;
+                foreach (Vector3 o in drifts) if ((o - v).magnitude < 9f) ok = false;
+                if (!ok || !G_Room(p, drift, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, drift, c.x, c.z);
+                drifts.Add(v);
             }
         }
     }
