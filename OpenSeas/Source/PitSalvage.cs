@@ -426,6 +426,7 @@ namespace OpenSeas
             { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },
             { "WishCairnLit", new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },   // round 200: its night twin
             { "Tektites",       new[] { Y("OS_PitGlass", 1, 2) } },                              // round 232: the starfall
+            { "ProspectHole",   new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 264: the starfall's test holes
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin
             { "RopeCoils",      new[] { Y("Cloth", 10, 18), Y("Steel", 3, 6), Y("WoodLog", 1, 1) } },

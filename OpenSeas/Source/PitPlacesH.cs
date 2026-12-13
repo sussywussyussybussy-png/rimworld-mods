@@ -784,6 +784,35 @@ namespace OpenSeas
                 Put(p, tek, c.x, c.z);
                 teks.Add(v);
             }
+            // (round 264) prospectors after the small stars that made no crater: a grid of test holes dug through the dust,
+            // rows six strides apart squared off to a line, some holes never dug; two or three grids out on the open black,
+            // clear of the craters and the gouges
+            ThingDef hole = F("ProspectHole");
+            List<Vector3> grids = new List<Vector3>();
+            int wantGrids = p.Reach > 85f ? 3 : 2;
+            for (int t = 0; t < 60 && hole != null && grids.Count < wantGrids; t++)
+            {
+                Vector3 g = PlaceSpot(p, 24, 28f);
+                bool ok = true;
+                for (int i = 0; i < craters.Count && ok; i++) if ((craters[i] - g).magnitude < craterR[i] + 22f) ok = false;
+                foreach (Vector3 o in gouges) if ((o - g).magnitude < 30f) ok = false;
+                foreach (Vector3 o in grids) if ((o - g).magnitude < 40f) ok = false;
+                if (!ok) continue;
+                grids.Add(g);
+                Vector3 ga = Vector3Utility.FromAngleFlat(Rand.Range(0f, 90f)), gb = new Vector3(-ga.z, 0f, ga.x);
+                int cols = Rand.RangeInclusive(3, 5), rows = Rand.RangeInclusive(3, 4);
+                for (int i = 0; i < cols; i++)
+                    for (int j = 0; j < rows; j++)
+                    {
+                        if (Chance(0.2f)) continue;                                                             // never dug
+                        Vector3 v = g + ga * ((i - (cols - 1) * 0.5f) * 6f) + gb * ((j - (rows - 1) * 0.5f) * 6f);
+                        IntVec3 c = v.ToIntVec3();
+                        bool clear = true;
+                        foreach (Vector3 o in teks) if ((o - v).magnitude < 2.5f) clear = false;
+                        if (!clear || !G_Room(p, hole, c, 1) || !G_Joined(p, c, 60)) continue;
+                        Put(p, hole, c.x, c.z);
+                    }
+            }
         }
 
         // ---------------------------------------------------------------- the unbottom
