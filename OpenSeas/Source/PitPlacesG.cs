@@ -810,6 +810,7 @@ namespace OpenSeas
             }
             // the ice shelves
             int shelves = 0;
+            List<Vector3> shelfEnds = new List<Vector3>(); List<int> shelfOf = new List<int>();
             for (int t = 0; t < 80 && shelves < 14; t++)
             {
                 Vector3 c = new Vector3(Rand.Range(22f, p.W - 22f), 0f, Rand.Range(22f, p.H - 22f));
@@ -820,6 +821,8 @@ namespace OpenSeas
                 p.Disc(c, len / 2f + 4f, delegate(IntVec3 q) { if (p.Solid(q) || q.GetTerrain(p.map) == brine) clash = true; });
                 if (clash) continue;
                 shelves++;
+                shelfEnds.Add(c + d * (len / 2f + 3f)); shelfOf.Add(shelves);
+                shelfEnds.Add(c - d * (len / 2f + 3f)); shelfOf.Add(shelves);
                 p.Disc(c, len / 2f + 3f, delegate(IntVec3 q)
                 {
                     Vector3 v = p.V(q) - c;
@@ -895,6 +898,78 @@ namespace OpenSeas
                     gotFf++;
                 }
                 if (gotFf > 0) fbeds.Add(at);
+            }
+            // (round 350) the way across: whoever worked the flat marked two safe roads over it, out from the hole on both
+            // sides to the shelter of an ice shelf and on from shelf to shelf, a bamboo cane with a black rag flag every few
+            // steps, as polar parties do; some leaning, some blown down. A cairn of salt blocks with a cane in its top
+            // stands where each road leaves the hole and where it comes to a shelf; a road with no shelf left to go to runs
+            // on out over the flat to a last cairn. Now and then a man-hauling sledge left standing in its traces.
+            ThingDef caneD = F("TrailCanes"), cairnD = F("SaltCairn"), sled = F("ManhaulSledge");
+            if (caneD != null && shelfEnds.Count >= 2)
+            {
+                List<int> done = new List<int>();
+                Vector3 out0 = (shelfEnds[0] - p.MidV).normalized;
+                for (int roadNo = 0; roadNo < 2; roadNo++)
+                {
+                    List<Vector3> road = new List<Vector3>();
+                    Vector3 here = p.MidV + out0 * (roadNo == 0 ? 12f : -12f);
+                    road.Add(here);
+                    for (int leg = 0; leg < 14; leg++)
+                    {
+                        int best = -1; float bd = 9999f;
+                        for (int i = 0; i < shelfEnds.Count; i++)
+                        {
+                            if (done.Contains(shelfOf[i])) continue;
+                            float dd = (shelfEnds[i] - here).magnitude;
+                            if (roadNo == 1 && leg == 0 && G_Dot(shelfEnds[i] - p.MidV, out0) > 0f) continue;   // the second road goes the other way
+                            if (dd < bd) { bd = dd; best = i; }
+                        }
+                        if (best < 0 || bd > 140f) break;
+                        done.Add(shelfOf[best]);
+                        road.Add(shelfEnds[best]);
+                        int other = best % 2 == 0 ? best + 1 : best - 1;           // through the shelf and out of its far end
+                        road.Add(shelfEnds[other]);
+                        here = shelfEnds[other];
+                    }
+                    if (road.Count == 1)                                           // nowhere to go: straight out over the flat
+                    {
+                        Vector3 far = here + out0 * (roadNo == 0 ? 1f : -1f) * Mathf.Min(60f, p.Reach - 20f);
+                        road.Add(far); road.Add(far);
+                    }
+                    bool sledLeft = false;
+                    for (int i = 0; i + 1 < road.Count; i += 2)
+                    {
+                        Vector3 a = road[i], b = road[i + 1];
+                        float L = (b - a).magnitude;
+                        if (L < 6f) continue;
+                        Vector3 dir = (b - a) / L, side = new Vector3(dir.z, 0f, -dir.x);
+                        float wob = Rand.Range(0f, 6.3f);
+                        for (float u = 3f; u < L - 2f; u += 4f)
+                        {
+                            Vector3 v = a + dir * u + side * (1.2f * Mathf.Sin(u * 0.15f + wob));
+                            IntVec3 c = v.ToIntVec3();
+                            if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || p.map.roofGrid.Roofed(c)) continue;
+                            if (c.GetTerrain(p.map) == brine || Chance(0.12f)) continue;
+                            if (!G_Room(p, caneD, c, 0)) continue;
+                            Put(p, caneD, c.x, c.z);
+                        }
+                        // the cairns: where the road sets out, and beside the shelf's mouth where it arrives
+                        if (cairnD != null)
+                            foreach (Vector3 at in new[] { a + dir * 2f + side * 2.5f, b - dir * 2f + side * 3.5f })
+                            {
+                                IntVec3 c = at.ToIntVec3();
+                                if (!p.In(c) || p.Middle(c) || p.map.roofGrid.Roofed(c) || c.GetTerrain(p.map) == brine) continue;
+                                if (!G_Room(p, cairnD, c, 1) || !G_Joined(p, c, 60)) continue;
+                                Put(p, cairnD, c.x, c.z);
+                            }
+                        if (sled != null && !sledLeft && L > 20f && Chance(0.6f))
+                        {
+                            IntVec3 sc = (a + dir * (L * Rand.Range(0.35f, 0.65f)) + side * 2.5f).ToIntVec3();
+                            if (p.In(sc) && !p.Middle(sc) && !p.map.roofGrid.Roofed(sc) && sc.GetTerrain(p.map) != brine && G_Room(p, sled, sc, 1) && G_Joined(p, sc, 60))
+                            { PutBig(p, sled, sc); sledLeft = sc.GetEdifice(p.map) != null; }
+                        }
+                    }
+                }
             }
         }
 

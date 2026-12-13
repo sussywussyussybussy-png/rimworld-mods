@@ -509,6 +509,8 @@ namespace OpenSeas
             { "SquidEggMopsLit", new[] { Y("OS_PitEggs", 1, 2) } },                               // round 327: its night twin
             { "TearSalt",       new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 326: the open eye's tear salt
             { "FrostFlorets",   new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 328: the brinicle field's frost flowers
+            { "TrailCanes",     new[] { Y("WoodLog", 1, 1), Y("Cloth", 0, 1) } },                 // round 350: the brinicle flat's route canes
+            { "SaltCairn",      new[] { Y("OS_SeaSalt", 10, 20), Y("WoodLog", 0, 1) } },          // round 350: the brinicle flat's salt cairns
             { "FrostFloretsLit", new[] { Y("OS_SeaSalt", 1, 2) } },                               // round 331: its night twin
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin

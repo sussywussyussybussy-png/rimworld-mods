@@ -92,4 +92,30 @@
       </li>
     </comps>
   </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrailCanes</defName>
+    <label>route cane</label>
+    <description>A bamboo cane pushed into the salt with a rag of black cloth tied to the top, one of a line of them set every few steps to mark a safe road across the flat, the way polar parties mark theirs so the ones coming after can follow it in a white-out: where the canes go the ice has been tried and it holds. A little drift of salt has piled up on the windward side. Some lean now, the flags torn to rags, and some are down. Taken apart: the cane, and the rag.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrailCanes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>8</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltCairn</defName>
+    <label>salt cairn</label>
+    <description>Blocks of salt cut out of the flat with a saw and piled into a cairn as high as a man's waist, a flagged cane stuck in the top so it can be seen a long way off: a mark where a road of canes sets out, or where it comes in under shelter. A tin box of notes is sometimes wedged in at the foot, the pencil inside it gone soft and the notes stuck together into one lump. Some have tumbled. Taken apart: the salt, which is good salt, and the cane.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltCairn</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+  </ThingDef>
 </Defs>
