@@ -152,4 +152,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 337: moonwort on the bright rims of the hollow moon's craters, on their sunward side (PitPlacesH.cs, HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Moonwort</defName>
+    <label>moonwort</label>
+    <description>Moonwort on a crater's bright rim, standing up out of the dust where the light lands first: a little fern a hand high with a single frond of leaflets shaped like half moons, one above the other, and a spike of golden beads beside it that is all spores. The old herbals say it opens any lock that is laid against it and draws the nails from a horse's shoes, and that it must be gathered by moonlight, which here is not hard. Taken apart: the fronds, dried, and the bead spikes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Moonwort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>4</pathCost>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

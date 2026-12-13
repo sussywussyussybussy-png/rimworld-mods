@@ -1629,6 +1629,38 @@ namespace OpenSeas
                     bushes.Add(qv); got++;
                 }
             }
+            // (round 337) moonwort on the bright rims of the craters, on the side the light lands first: a few plants spread
+            // along the rim of most craters, a few more on the great ones; clear of the frost, the boulders, the cases and
+            // the pennants
+            ThingDef wort = F("Moonwort");
+            List<Vector3> worts = new List<Vector3>();
+            int wantW = Mathf.RoundToInt(p.Reach * 0.6f);
+            List<int> rims = new List<int>();
+            for (int i = 0; i < pits.Count; i++) rims.Add(i);
+            rims.Shuffle();
+            foreach (int i in rims)
+            {
+                if (wort == null || worts.Count >= wantW) break;
+                if (!Chance(0.9f)) continue;
+                float sun = (-light).AngleFlat() + Rand.Range(-50f, 50f);
+                int wantR = pitR[i] > 12f ? Rand.RangeInclusive(5, 8) : Rand.RangeInclusive(2, 4), gotR = 0;
+                for (int k = 0; k < wantR * 8 && gotR < wantR; k++)
+                {
+                    Vector3 v = pits[i] + Vector3Utility.FromAngleFlat(sun + Rand.Range(-55f, 55f)) * (pitR[i] + Rand.Range(0.4f, 1.5f));
+                    IntVec3 q = v.ToIntVec3();
+                    if (!p.In(q) || p.Middle(q) || p.Solid(q) || q.GetTerrain(p.map) != p.hi || q.GetEdifice(p.map) != null) continue;
+                    Vector3 qv = p.V(q);
+                    bool qok = true;
+                    foreach (Vector3 o in worts) if ((o - qv).magnitude < 1.9f) qok = false;
+                    foreach (Vector3 o in frosts) if ((o - qv).magnitude < 3f) qok = false;
+                    foreach (Vector3 o in stones) if ((o - qv).magnitude < 2.5f) qok = false;
+                    foreach (IntVec3 o in cases) if ((p.V(o) - qv).magnitude < 3f) qok = false;
+                    foreach (IntVec3 o in flags) if ((p.V(o) - qv).magnitude < 3f) qok = false;
+                    if (!qok || !G_Room(p, wort, q, 1) || !G_Joined(p, q, 60)) continue;
+                    Put(p, wort, q.x, q.z);
+                    worts.Add(qv); gotR++;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the black maw
