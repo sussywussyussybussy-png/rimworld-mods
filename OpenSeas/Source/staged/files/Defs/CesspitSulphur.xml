@@ -150,4 +150,24 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
   </ThingDef>
+  <!-- Round 275: the SulphurCakes's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SulphurCakesLit</defName>
+    <label>drying board of sulphur, a lamp on it</label>
+    <description>A miners' drying board at night, a lamp set down on the end of it while the cakes are turned, and in its light the sulphur shows pale green-gold and the fumes coming off the flat go past in slow skeins. They work the boards at night because the sulphur sets harder in the cool. Taken apart: the sulphur, which burns with a blue flame, and the board.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SulphurCakesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

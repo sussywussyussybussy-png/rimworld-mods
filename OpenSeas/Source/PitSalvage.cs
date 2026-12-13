@@ -254,6 +254,7 @@ namespace OpenSeas
             { "ButterWorker",  new[] { Y("WoodLog", 3, 5) } },
             { "Foghorn",       new[] { Y("Steel", 10, 20), Y("ComponentIndustrial", 1, 2) } },
             { "ShoreGleanings", new[] { Y("WoodLog", 4, 8), Y("Cloth", 0, 2), Y("Steel", 0, 1) } },   // round 265: the lighthouse keepers' gleanings
+            { "ShoreGleaningsLit", new[] { Y("WoodLog", 4, 8), Y("Cloth", 0, 2), Y("Steel", 0, 1) } }, // round 275: its night twin
             { "ChannelBuoy",    new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },   // round 265: the lighthouse's buoys
             { "ChannelBuoyLit", new[] { Y("Steel", 4, 8), Y("ComponentIndustrial", 0, 1) } },    // round 267: its night twin
             { "UprightBell",   new[] { Y("Steel", 15, 30), Y("ComponentIndustrial", 1, 2) } },
@@ -374,6 +375,7 @@ namespace OpenSeas
             { "PitchedSnag",    new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },              // round 252: the tar flats' drowned wood
             { "PitchedSnagLit", new[] { Y("WoodLog", 8, 16), Y("Chemfuel", 2, 5) } },       // round 263: its night twin
             { "MiredCart",      new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },   // round 273: the tar pits' mired carts
+            { "MiredCartLit", new[] { Y("WoodLog", 8, 14), Y("Steel", 2, 4), Y("Chemfuel", 0, 3) } },      // round 275: its night twin
             { "TarTusks",       new[] { Y("ElephantTusk", 2, 2) } },
             { "CondensingPipes", new[] { Y("Chemfuel", 8, 15), Y("BlocksGranite", 4, 8) } },   // round 179: the sulphur springs
             { "SulphurBaskets", new[] { Y("Chemfuel", 6, 12), Y("WoodLog", 1, 2) } },
@@ -384,6 +386,7 @@ namespace OpenSeas
             { "Brimstone",      new[] { Y("Chemfuel", 2, 4) } },                                 // round 226: the sulphur flats
             { "SulphurBarrow",  new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 253: the miners' tracks
             { "SulphurCakes",   new[] { Y("Chemfuel", 2, 5), Y("WoodLog", 1, 2) } },               // round 274: the sulphur miners' drying boards
+            { "SulphurCakesLit", new[] { Y("Chemfuel", 2, 5), Y("WoodLog", 1, 2) } },               // round 275: its night twin
             { "SulphurBarrowLit", new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 259: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
