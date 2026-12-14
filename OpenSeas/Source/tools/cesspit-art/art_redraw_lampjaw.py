@@ -332,5 +332,5 @@ def jaw_top(rnd):
     return out
 
 
-save_all('Fish_Pit_LampJaw', jaw_side(), jaw_top(random.Random(8102)))
+# (redrawn in art_redraw590.py) save_all('Fish_Pit_LampJaw', jaw_side(), jaw_top(random.Random(8102)))
 print('ok')

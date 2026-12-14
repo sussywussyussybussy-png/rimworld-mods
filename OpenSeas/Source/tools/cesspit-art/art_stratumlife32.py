@@ -386,7 +386,7 @@ def berry_top():
 
 
 st = skate_top()
-save_all('Fish_Pit_SleeperSkate', rot90(st), st, flip=True)
+# (redrawn in art_redraw590.py) save_all('Fish_Pit_SleeperSkate', rot90(st), st, flip=True)
 save_all('Fish_Pit_VioletSnail', violet_side(), violet_top())
 save_all('Fish_Pit_Schoolmaster', master_side(), master_top())
 save_all('Fish_Pit_SeaGooseberry', berry_side(), berry_top())

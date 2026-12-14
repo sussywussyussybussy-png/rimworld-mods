@@ -381,7 +381,7 @@ def caulk_top():
 
 
 save_all('Fish_Pit_PinsetterCrab', crab_side(), crab_top())
-save_all('Fish_Pit_ForecastFlounder', flounder(math.pi / 2), flounder(0.0))
+# (redrawn in art_redraw590.py) save_all('Fish_Pit_ForecastFlounder', flounder(math.pi / 2), flounder(0.0))
 save_all('Fish_Pit_OilCanPuffer', puffer_side(), puffer_top())
 save_all('Fish_Pit_CaulkingEel', caulk_side(), caulk_top())
 print('ok')

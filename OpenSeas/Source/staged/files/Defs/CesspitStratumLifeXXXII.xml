@@ -5,7 +5,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SleeperSkate</defName>
     <label>sleeper skate</label>
-    <description>A sleeper skate of the drowned railway station: a long flat skate, brown as a creosoted sleeper and grained like one, with a row of pale spots down each wing like bolt heads. At night it lies across the rails between the platforms and rocks, very slightly, from one wing to the other, clack-clack, clack-clack, exactly the rhythm of a train going over the joints.</description>
+    <description>A sleeper skate of the drowned railway station: a long flat skate, brown as a creosoted sleeper and grained like one, with a cream eyespot on each wing, a row of pale thorns down its back and tail, and two iron rail chairs grown fast to its back where the rails once lay over it. At night it lies across the rails between the platforms and rocks, very slightly, from one wing to the other, clack-clack, clack-clack, exactly the rhythm of a train going over the joints.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SleeperSkate</texPath>
     </graphicData>
