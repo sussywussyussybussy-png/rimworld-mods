@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 584 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): lamp samphire for the drowned lighthouse, sea hops for the drowned brewery, sea comfrey for the drowned cottage hospital and fireweed kelp for the drowned railway station. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_LampSamphire</defName>
+    <label>lamp samphire</label>
+    <description>Rock samphire on the drowned lighthouse's rocks, the plant the keepers' wives went down the cliff on a rope to pick. Its fleshy fingers have gone on branching under the water, and every one is tipped with a faint yellow glow, like a lamp turned low, so that at night the rocks round the tower are lit all over with little lights that a ship could not mistake for anything.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/LampSamphire</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_LampSamphire</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_LampSamphire</defName>
+    <label>lamp samphire</label>
+    <description>Bundles of the samphire's fleshy fingers, the glowing tips still faintly lit. Crisp, salt, and green; eaten raw with fish, or pickled the way the keepers' wives did it, in jars on the lighthouse kitchen sill.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/LampSamphire</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaHops</defName>
+    <label>sea hops</label>
+    <description>A hop bine in the drowned brewery's yard, still winding up the strings the brewer strung for it, clockwise as hops always go. Its cones have swollen into pale green bladders, like bladderwrack floats, and when the water moves the whole bine sways and the cones knock together softly, like a bell rope's tassels.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>6</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaHops</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaHops</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaHops</defName>
+    <label>sea hops</label>
+    <description>Sea hop cones, picked off the bine: pale green bladders that smell, faintly and bitterly, of the brewery's best bitter. Too bitter to eat by themselves; a few through a stew or a broth, the way the brewer's family did, and it is better for them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaHops</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaComfrey</defName>
+    <label>sea comfrey</label>
+    <description>Comfrey from the drowned cottage hospital's physic bed, the plant they called knitbone and bound on sprains and breaks. Its broad leaves have gone to soft kelp blades, ruffled at the edges, and its hanging purple bells to little jelly bells that pulse very slowly on their curled stems and trail fine threads.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaComfrey</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaComfrey</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaComfrey</defName>
+    <label>sea comfrey leaves</label>
+    <description>Soft, broad leaves of sea comfrey, folded, with a jelly bell or two. Cooked like spinach they are good and filling; and the nurses always said a leaf of it laid on a bruise did no harm and some good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaComfrey</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.06</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_FireweedKelp</defName>
+    <label>fireweed kelp</label>
+    <description>Rosebay willowherb, the railway weed, that came up along every line in the country and grew thickest on the drowned station's tracks. Its tall spikes have gone feathery, each magenta flower an anemone of fine arms, and its seed fluff still lets go and drifts off through the water down the platforms, the way it used to drift behind the trains.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/FireweedKelp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_FireweedKelp</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_FireweedKelp</defName>
+    <label>fireweed shoots</label>
+    <description>Young fireweed kelp shoots, tied in a bundle with their first feathery flowers still on: eaten like asparagus, the way the platelayers used to, boiled at the side of the line in a billy can. Sweet, and faintly of the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/FireweedKelp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>17</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>

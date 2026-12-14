@@ -13662,7 +13662,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13699,7 +13699,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13759,7 +13759,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13804,7 +13804,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13993,7 +13993,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
           </thingDefs>
         </filter>
         <count>0.1</count>
@@ -14024,7 +14024,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -14159,7 +14159,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14196,7 +14196,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14330,7 +14330,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14367,7 +14367,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14440,7 +14440,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_GlassKelp</li>
           </thingDefs>
         </filter>
@@ -14472,7 +14472,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -14546,7 +14546,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14583,7 +14583,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14660,7 +14660,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14697,7 +14697,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14782,7 +14782,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14819,7 +14819,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14896,7 +14896,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14941,7 +14941,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -15077,7 +15077,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -15122,7 +15122,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -15256,7 +15256,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_BellKelp</li>
           </thingDefs>
         </filter>
@@ -15287,7 +15287,7 @@
 <li>OS_PitHarvest_SaucerPolyp</li>
 <li>OS_PitHarvest_Prismwort</li>
 <li>OS_PitHarvest_GrottoIcePlant</li>
-<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li>
+<li>OS_PitHarvest_Cinderbloom</li><li>OS_PitHarvest_DrownedRose</li><li>OS_PitHarvest_Lampflower</li><li>OS_PitHarvest_SeaTomato</li><li>OS_PitHarvest_RoeWheat</li><li>OS_PitHarvest_HoneyHeather</li><li>OS_PitHarvest_CucumberRush</li><li>OS_PitHarvest_LampSamphire</li><li>OS_PitHarvest_SeaHops</li><li>OS_PitHarvest_SeaComfrey</li><li>OS_PitHarvest_FireweedKelp</li>
             <li>OS_PitHarvest_BellKelp</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -19591,6 +19591,8 @@
       <feature>OS_PitFeature_Departures</feature>
       <features>0</features>
       <featureCluster>2</featureCluster>
+      <plant>OS_PitPlant_FireweedKelp</plant>
+      <plantPatches>2</plantPatches>
     </genStep>
   </GenStepDef>
   <MapGeneratorDef>
@@ -19622,6 +19624,8 @@
       <feature>OS_PitFeature_SpiralStair</feature>
       <features>0</features>
       <featureCluster>1</featureCluster>
+      <plant>OS_PitPlant_LampSamphire</plant>
+      <plantPatches>2</plantPatches>
     </genStep>
   </GenStepDef>
   <MapGeneratorDef>
@@ -23102,6 +23106,8 @@
       <feature>OS_PitFeature_WardBed</feature>
       <features>0</features>
       <featureCluster>1</featureCluster>
+      <plant>OS_PitPlant_SeaComfrey</plant>
+      <plantPatches>2</plantPatches>
     </genStep>
   </GenStepDef>
   <MapGeneratorDef>
@@ -24207,6 +24213,8 @@
       <feature>OS_PitFeature_Cask</feature>
       <features>3</features>
       <featureCluster>1</featureCluster>
+      <plant>OS_PitPlant_SeaHops</plant>
+      <plantPatches>2</plantPatches>
     </genStep>
   </GenStepDef>
   <MapGeneratorDef>
