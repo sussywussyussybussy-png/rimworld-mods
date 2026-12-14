@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXVIII (PitStratumLifeLXVIII.cs, 14 Dec): a fifth creature by night for the twilight shelf, the jellyfish bloom, the amber trench and the aurora shelf. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_EmberLanternshark</defName>
+    <label>ember lanternshark</label>
+    <description>An ember lanternshark of the twilight shelf: a lanternshark no longer than a forearm, dusky brown above with big green eyes, its belly lit ember-orange by rows and rows of tiny lights, the way the real ones are lit blue. At night it takes to a diver and swims along a hand's breadth under them, lighting the floor ahead of them. A little firm meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmberLanternshark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ManOfWarFish</defName>
+    <label>man-of-war fish</label>
+    <description>A man-of-war fish of the jellyfish bloom: a little silver fish blotched all over with deep blue, that lives among the bloom's stinging tentacles and is never stung, and eats the scraps the jellies catch. It will lead a stung diver out through the tentacles the one way that touches nothing. Barely a mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ManOfWarFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AmberSealWorm</defName>
+    <label>amber sealing worm</label>
+    <description>An amber sealing worm of the amber trench: a fat bristleworm as long as a hand, golden and translucent, its bristles beaded with the trench's resin. At night it creeps onto a diver's open wound and seals it under a clear amber skin as well as a field dressing would. Not food: its bristles are full of resin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AmberSealWorm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AuroraSeaAngel</defName>
+    <label>aurora sea angel</label>
+    <description>An aurora sea angel of the aurora shelf: a shell-less snail no bigger than a thumb, glass-clear, with two little wings it beats like a butterfly's, and the aurora's greens and violets moving through it as it goes. It dances in front of divers who look as though they need it. Nothing to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AuroraSeaAngel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>OS_PitLanternLit</defName>
+    <label>a light below</label>
+    <description>An ember lanternshark swims along under them, its lit belly lighting the floor ahead. They can see a good deal better.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.6, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

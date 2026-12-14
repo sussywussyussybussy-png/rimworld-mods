@@ -708,6 +708,10 @@ namespace OpenSeas
             { "Fish_Pit_WatchmanGrouper", Curious }, // listen
             { "Fish_Pit_BlubberSquatLobster", Curious }, // take it
             { "Fish_Pit_HoarfrostAnemone", Curious }, // stand under
+            { "Fish_Pit_EmberLanternshark", Curious }, // follow the light
+            { "Fish_Pit_ManOfWarFish", Curious }, // this way
+            { "Fish_Pit_AmberSealWorm", Curious }, // hold still
+            { "Fish_Pit_AuroraSeaAngel", Curious }, // watch
             { "Fish_Pit_HopPipefish", Curious },       // shut your eyes
             { "Fish_Pit_SpinnersGunnel", Curious },    // walk it backwards
             { "Fish_Pit_HoneycombMoray", Curious },    // come in out of the cold
