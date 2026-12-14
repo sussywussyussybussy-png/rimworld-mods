@@ -5054,4 +5054,192 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Skygazer (the fallen stars, brought by the night and sooner by robbing the fallen stars; PitSkygazer.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Skygazer</defName>
+    <label>Skygazer</label>
+    <description>What lies buried under the biggest of the fallen stars: a stargazer the size of a whale, a box of a head with two eyes on top that look only up and a great upturned mouth fringed like a portcullis, its hide night-blue and speckled white all over like the sky. Behind its eyes are electric organs as big as a cart, that hum. Its cheeks are eaten raw; a side of it is baked whole in a crust of sea salt and star dust.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Skygazer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its crown -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSkygazerSkull</defName>
+    <label>Skygazer's skull</label>
+    <description>The Skygazer's skull, come away whole: a box of bone as big as a cask, speckled faintly blue where the stars on its hide were, its eye sockets on top still looking up, its upturned jaw fringed with teeth like a portcullis, set on a lump of the star-iron it lay on. People who stand by it find themselves looking up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSkygazerSkull</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Skygazer's dishes, at either sushi counter, and the star-crusted side on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Skygazer</defName>
+    <label>skygazer sashimi</label>
+    <description>The Skygazer's cheek, the sweetest cut of any stargazer, sliced thin and laid raw in a fan on black slate speckled with salt like its hide, with a dab of wasabi and chive flowers like little stars. It tastes sweet, like crab, and clean, like cold air. Whoever eats it has the Skygazer's eyes for a day: they see a long way, and in the dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSkygazer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SkygazerCrust</defName>
+    <label>star-crusted skygazer</label>
+    <description>A side of the Skygazer baked whole in a crust of sea salt and the black star dust of the floor it lay in, brought to the table on a board and cracked open there with the back of a spoon, the white flesh steaming inside. Whoever eats it has the Skygazer's spark for a day: their hands are quick, and something behind their eyes hums.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSkygazerCrust</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSkygazerSight</defName>
+    <label>the Skygazer's eyes</label>
+    <description>Skygazer sashimi, and for a day the eater has its eyes: they see a long way, and in the dark.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.94, 0.62)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitSkygazerSpark</defName>
+    <label>the Skygazer's spark</label>
+    <description>Star-crusted skygazer, and for a day the eater has its spark: their hands are quick.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.88, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Skygazer</defName>
+    <label>make skygazer sashimi</label>
+    <description>Cut the cheeks from the Skygazer's head, slice them thin and lay them raw on slate. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making skygazer sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Skygazer</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Skygazer</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Skygazer>1</OS_Dish_Signature_Skygazer>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SkygazerCrust</defName>
+    <label>make star-crusted skygazer</label>
+    <description>Pack a side of the Skygazer in a crust of sea salt and star dust and bake it whole, to be cracked open at the table. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making star-crusted skygazer.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Skygazer</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Skygazer</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SkygazerCrust>1</OS_Dish_Signature_SkygazerCrust>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

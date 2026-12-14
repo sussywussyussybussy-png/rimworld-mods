@@ -53,6 +53,7 @@ namespace OpenSeas
                 case "Vesper": return "its eyes open beside you";
                 case "Clearblood": return "it comes up through the salt";
                 case "Fleeceworm": return "it comes up a chimney";
+                case "Skygazer": return "its jaws come up out of the dust";
                 default: return "it surges";
             }
         }

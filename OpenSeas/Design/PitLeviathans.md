@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-one.
+  are a minority: two of twenty-two.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -688,6 +688,49 @@ before it. The leviathan's road was not given one, because it already has its ow
   its great breath for a day (`OS_PitFleecewormBreath`: breathing +0.15); the boiled rings its fleece, which keeps the
   heat off (`OS_PitFleecewormFleece`: ComfyTemperatureMax +20).
 - **Built (14 Dec, cloud):** `Fleeceworm` in `PitFleeceworm.cs`. Art `tools/cesspit-art/art_fleeceworm.py`.
+
+### 20. The Skygazer — the fallen stars
+
+- **What it is:** what lies buried in the black and silver dust under the biggest of the fallen stars: a stargazer the
+  size of a whale, a box of a head with two eyes on top that look only up, a great upturned mouth fringed like a
+  portcullis, a venom spine over each pectoral fin, and a hide night-blue and speckled white all over like the sky, with
+  a constellation or two in it if you look. Behind its eyes are the electric organs every stargazer has, grown as big as
+  a cart; they hum. The small stargazers of the floor lie on the star-iron for its warmth; this one lies on the star.
+- **Why it comes:** a natural leviathan, not summoned, and ruled by the clock: it watches the sky. It stirs while divers
+  are on the fallen stars, 0.012 a check, twice that by night when the stones are lit, and faster when the fallen stars
+  are robbed: meteorite fragments broken up, 1; star jelly taken, the little lights it lives among, 1. At 6 (4 once it
+  has been driven off), the omen.
+- **Omen:** every fallen star in the place goes dark at once, and the stargazers come up out of the dust all together
+  and swim away the same way.
+- **How it moves, the burial:** when the nearest diver is more than 12 off, or one move in four, it sinks into the dust
+  and swims under it to them: the dust heaves along its line (discs of 0.9 every 1.5, each 8 after the last from 110:
+  blunt 3-6, a stun of 15), and its jaws come up out of the floor 3.2 from them (a disc of 2.2 as the heave arrives:
+  bites 12-20, a stun of 40). Step off the line, and off the yellow.
+- **Moves:** *the shock* (a diver within 5: its eyes go white and its electric organs fire in three bands going out
+  from it, four enraged, 1.5 wide with 1.0 between, 24 apart from 90, and a disc on itself: burns 5-9, a stun of 60;
+  get out past the last band, or between two as they go), *the constellation* (a diver within 12: five stars light in
+  a ring 4.2 round them, seven enraged, discs of 0.9 warned 100, and 50 later the lines between them are drawn, lanes
+  0.5 wide: burns 6-10, a stun of 25; stand still inside the shape, or step out before the lines), *the starfall*
+  (further off: it looks up and stars come down across them in seven rows, ten enraged, walking from 6 behind them
+  towards it 1.8 apart, 24 between rows from 110, each row 14 across with discs of 0.85 every 1.6 and one gap in it
+  that weaves a step each row: blunt 6-10, a stun of 25; walk the gaps).
+- **Signature, the wish:** a star spins out of the sky round its target in a spiral of three arms, five at its last
+  stand, ten stars an arm going out 0.75 a star and 24 degrees round, 14 apart from 150 (burns 6-10, a stun of 30),
+  and last of all one great star of 2.2 on the middle (blunt 10-16, a stun of 40). Get out along an arm's gap, and
+  away from the middle.
+- **Volley:** a trail, *the stars follow you*. **Desperation:** a spiral, *the sky turns*. **Surge:** *its jaws come up
+  out of the dust*. **Brood:** it rolls its eyes up at the dark, and the fallen stars' stargazers come up out of the dust
+  round it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its skull (`OS_PitSkygazerSkull`: a box of bone speckled faintly blue, its eye sockets looking up, on a
+  lump of the star-iron it lay on; the trophy of its trophy night), and what was in its gut and under it: stargazers
+  4-8, plasteel 15-30, steel 40-80, gold 3-6.
+- **Dishes (14 Dec):** *skygazer sashimi* (raw: the cheek, the sweetest cut of any stargazer, sliced thin in a fan on
+  black slate speckled with salt like its hide, with wasabi and chive flowers) and *star-crusted skygazer* (cooked, also
+  on a stove, with two sea salt: a side baked whole in a crust of salt and black star dust, cracked open at the table).
+  The sashimi gives its eater its eyes for a day (`OS_PitSkygazerSight`: sight +0.15); the crusted side its spark
+  (`OS_PitSkygazerSpark`: global work speed +0.12).
+- **Built (14 Dec, cloud):** `Skygazer` in `PitSkygazer.cs`. Art `tools/cesspit-art/art_skygazer.py`.
 
 ## The summoned
 
