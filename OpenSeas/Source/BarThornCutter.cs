@@ -387,6 +387,8 @@ namespace OpenSeas
             {
                 try { notched = Notch(w, from, year); }      // THE KNIFE'S NOTCHES (backlog 395)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the knife's notches: " + e, 81241527); }
+                try { notched += BarGrudgeJaw.Notched(Map, from); }      // THE TWO KNIVES ON THE WALL (backlog 403)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the two knives: " + e, 81241594); }
             }
             string honed = "";
             try { honed = Honed(w, to); }      // THE WHETSTONE'S TURN (backlog 401)

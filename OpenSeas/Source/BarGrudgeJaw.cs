@@ -75,6 +75,12 @@
 // to the champion, the run goes on, but no second challenge until it is broken. Saved on the jaw (osLastWinner,
 // osWinRun, osRematchAsked, osRematchYear, osSulkUntil, osSulker, osRematchMaster, osRematchMan, osCrowdNext,
 // osTastingCrowd). ErrorOnce 81241566.
+// The two knives on the wall (backlog 403, KnivesUp, Knives, Notched): once the host has judged a rematch for each of
+// them (the old man given it once, his man once), the two of them give the bar the knives they cut with on those
+// mornings, crossed under the jaw on a strip of driftwood (a message). Every diner reviewed under the jaw sees them
+// (KnivesStars). And whoever gives up the old pruning knife after that cuts their notches in its handle with one of the
+// two, for luck, and for a week (LuckDays) their dishes are cut so clean the review gives them LuckStars more. Saved on
+// the jaw (osKnivesUp) and on BarWorld (osLuckName, osLuckUntil). ErrorOnce 81241594.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -126,6 +132,7 @@ namespace OpenSeas
         public int sulkUntil, sulker;   // the loser sulks under the jaw until then (1 the old man, 2 his man)
         public int rematchMaster, rematchMan;     // the host's verdicts
         public bool crowdNext, tastingCrowd;      // the next tasting is the best-attended of all; tonight's is
+        public bool knivesUp;           // THE TWO KNIVES ON THE WALL: their rematch knives hang crossed under it
         public override void ExposeData()
         {
             base.ExposeData();
@@ -177,6 +184,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref rematchMan, "osRematchMan", 0);
             Scribe_Values.Look(ref crowdNext, "osCrowdNext", false);
             Scribe_Values.Look(ref tastingCrowd, "osTastingCrowd", false);
+            Scribe_Values.Look(ref knivesUp, "osKnivesUp", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -262,6 +270,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
             try { stars += Sulking(bar, j, ref why); }              // THE REMATCH NOBODY ASKED FOR (backlog 400)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rematch: " + e, 81241566); }
+            try { stars += Knives(bar, j, cook, ref why); }         // THE TWO KNIVES ON THE WALL (backlog 403)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two knives: " + e, 81241594); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -843,6 +853,58 @@ namespace OpenSeas
                 if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), j.Map, "*the host has spoken*", new Color(0.9f, 0.85f, 0.7f), 4f);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rematch: " + e, 81241566); }
+            try { KnivesUp(bar, j); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two knives: " + e, 81241594); }
+        }
+
+        // THE TWO KNIVES ON THE WALL (backlog 403)
+        public const float KnivesStars = 0.05f, LuckStars = 0.12f;
+        public const int LuckDays = 7;
+
+        // after a verdict: once each has been given one, the two knives go up under the jaw
+        static void KnivesUp(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            if (j.knivesUp || j.rematchMaster < 1 || j.rematchMan < 1) return;
+            j.knivesUp = true;
+            if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.8f), j.Map, "*two knives*", new Color(0.8f, 0.85f, 0.9f), 4f);
+            Messages.Message("The host has given a rematch to the old fishmonger once now, and to his man once, and this morning, before the sulking started, the two of them did a thing nobody expected: each took the knife he had cut with at the counter, wiped it, and gave it to the bar. They are hung under the jaw of the " + j.fish + ", crossed, on a strip of driftwood, the old man's long and worn hollow, his man's new and bright. Neither of them will say whose idea it was.",
+                new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw
+        static float Knives(Building_SushiBar bar, Building_GrudgeJaw j, string cook, ref string why)
+        {
+            if (!j.knivesUp) return 0f;
+            float add = KnivesStars;
+            BarWorld w = BarWorld.Get;
+            if (w != null && !cook.NullOrEmpty() && cook == w.luckName && Find.TickManager.TicksGame < w.luckUntil)
+            {
+                add += LuckStars;
+                why += ", cut by " + cook + " so clean you could read through it, the week they cut their notches with one of the two knives off the wall for luck";
+            }
+            else why += ", under the two rematch knives crossed beneath the jaw";
+            return add;
+        }
+
+        // from the thorn-cutter's knife changing hands (BarThornCutter.KnifeTo): the one giving it up cuts their notches
+        // with one of the two knives, for luck, if they are up by a bar on this map
+        public static string Notched(Map map, Pawn from)
+        {
+            if (map == null || from == null) return "";
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(JawDef);
+            if (def == null) return "";
+            List<Thing> all = map.listerThings.ThingsOfDef(def);
+            Building_GrudgeJaw j = null;
+            for (int i = 0; i < all.Count && j == null; i++)
+            {
+                Building_GrudgeJaw k = all[i] as Building_GrudgeJaw;
+                if (k != null && k.Spawned && k.knivesUp) j = k;
+            }
+            BarWorld w = BarWorld.Get;
+            if (j == null || w == null) return "";
+            w.luckName = from.LabelShort;
+            w.luckUntil = Find.TickManager.TicksGame + LuckDays * GenDate.TicksPerDay;
+            return " (at the last moment they put their own knife down and cut them instead with one of the two rematch knives taken down from under the jaw, for luck; all week the cuts at the counter will come out clean)";
         }
 
         // in the review, with the jaw, while the loser sulks under it
@@ -868,7 +930,8 @@ namespace OpenSeas
             int re = j.rematchMaster + j.rematchMan;
             string rem = re == 0 ? "" : "; the host has judged " + (re == 1 ? "a rematch" : re + " rematches") + " between them, the old man " + j.rematchMaster + ", his man " + j.rematchMan
                 + (j.sulkUntil > 0 && Find.TickManager.TicksGame < j.sulkUntil ? ", and " + (j.sulker == 1 ? "the old man" : "his man") + " is sulking under it now (+" + SulkStars.ToString("0.0#") + " stars a diner)" : "")
-                + (j.crowdNext ? ", and next summer's tasting will be the best-attended of all" : "");
+                + (j.crowdNext ? ", and next summer's tasting will be the best-attended of all" : "")
+                + (j.knivesUp ? "; their two rematch knives hang crossed under it (+" + KnivesStars.ToString("0.0#") + " stars)" : "");
             return "; they hold a tasting under it every summer, " + Tally(j) + rem;
         }
 

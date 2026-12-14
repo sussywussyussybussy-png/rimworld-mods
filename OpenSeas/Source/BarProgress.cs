@@ -132,6 +132,7 @@ namespace OpenSeas
         public int knifeNotches, knifeHandles, knifeKept;      // THE KNIFE'S NOTCHES (BarThornCutter.cs, backlog 395): notches on the handle now, old handles framed, winters kept past the giving-up
         public Dictionary<string, int> notchesBy = new Dictionary<string, int>();      // THE BLADE OUTLIVES THEM ALL (BarThornCutter.cs, backlog 398): notches cut by each name, every handle
         public bool bladeHung; public int bladeYear = -1, bladeCups;                    // the old blade retired across the frames, the winter of its last cup, its cups poured
+        public string luckName; public int luckUntil = -1;      // THE TWO KNIVES ON THE WALL (BarGrudgeJaw.cs, backlog 403): who cut their notches with one, and until when their cuts are clean
         public int whetKeeper = -1, honedUntil = -1, hones; public string whetName; public bool stoneHung;      // THE WHETSTONE'S TURN (BarThornCutter.cs, backlog 401): who keeps the stone, by id, the honed knife's last tick, honings, the stone cracked and hung
         public int crateSaver, crateSavedDay = -1;                  // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362): who, by id (0 none), and the day
         public string crateSaverName;
@@ -1083,6 +1084,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref hones, "osHones", 0);
             Scribe_Values.Look(ref whetName, "osWhetName");
             Scribe_Values.Look(ref stoneHung, "osStoneHung", false);
+            Scribe_Values.Look(ref luckName, "osLuckName");
+            Scribe_Values.Look(ref luckUntil, "osLuckUntil", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && notchesBy == null) notchesBy = new Dictionary<string, int>();
             Scribe_Values.Look(ref toastRun, "osToastRun", 0);
             Scribe_Values.Look(ref knifeName, "osKnifeName");
