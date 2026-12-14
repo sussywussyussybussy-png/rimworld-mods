@@ -47,6 +47,21 @@ namespace OpenSeas
         public override string Biome { get { return "Planetarium"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Zodiac Ray"; } }
+
+        // METEOR SHOWER: big stars fall all over the dome, round every diver, one after another for a long while
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            List<Pawn> ds = m.Divers(p, 40f);
+            int per = phase >= 3 ? 9 : phase >= 2 ? 7 : 5;
+            for (int d = 0; d < ds.Count && d < 5; d++)
+                for (int i = 0; i < per; i++)
+                {
+                    Vector3 at = ds[d].DrawPos + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(0f, 7f);
+                    m.Disc(p, at, 2.1f, 120 + i * 30 + d * 7, DamageDefOf.Burn, 10, 15, 30, new Color(1f, 0.7f, 0.35f));
+                }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*a meteor shower*", new Color(1f, 0.7f, 0.35f), 4f);
+        }
         public override bool Summoned { get { return true; } }
 
         public const string FishDef = "Fish_Pit_ZodiacRay", ChartDef = "OS_PitZodiacChart", StoneDef = "OS_PitFeature_Starstone";

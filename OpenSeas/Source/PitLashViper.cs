@@ -40,6 +40,22 @@ namespace OpenSeas
         public override string Fish { get { return "Fish_Pit_LashViper"; } }
         public override string Name { get { return "the Lash Viper"; } }
 
+        // VENOM RAIN: it rears and spits, globs falling in a spiral round the diver; each one poisons
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            Vector3 at = target.DrawPos; at.y = 0f;
+            int n = phase >= 3 ? 16 : phase >= 2 ? 12 : 9;
+            float a0 = Rand.Range(0f, 360f);
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 c = at + Vector3Utility.FromAngleFlat(a0 + i * 47f) * (0.5f + i * 0.45f);
+                m.Blow(PitLeviathanMark.Disc, p, c, c, 1.3f, 0f, 100 + i * 8, DamageDefOf.Burn, 4, 7, 0, 0f, new Color(0.7f, 1f, 0.3f),
+                    delegate(Pawn v) { HealthUtility.AdjustSeverity(v, HediffDefOf.ToxicBuildup, 0.08f); });
+            }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*it rears and spits*", new Color(0.7f, 1f, 0.3f), 3.5f);
+        }
+
         public const string HiddenDef = "OS_PitViperHidden", LashDef = "OS_PitFeature_Lash", HeadDef = "OS_PitViperHead", VenomDef = "OS_PitViperVenom", EyeFloor = "OS_PitEyeFloor";
         public const float OmenBuild = 6f, LashBuild = 1f, StyeBuild = 1.5f, OtherBuild = 0.5f, Fade = 0.004f, Alone = 24f, HideReach = 2.2f;
         public const int AloneFor = 3000, MoveGap = 820, MoveGapEnraged = 480;

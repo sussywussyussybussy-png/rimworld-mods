@@ -272,6 +272,10 @@ namespace OpenSeas
         public virtual void Present(Map map, PitLeviathanRecord r, PitLeviathanMap m) { }
         public virtual void EveryTick(Map map, PitLeviathanRecord r, PitLeviathanMap m) { }
         public virtual void Slain(Map map, PitLeviathanRecord r, Corpse body) { }
+        // ITS SIGNATURE (14 Dec): one attack of its own, on top of its moves, once it is fighting (provoked or enraged):
+        // every SigGap ticks (SigGap2 enraged, SigGap3 at its last stand), through PitLeviathanMap's strikes
+        public virtual void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase) { }
+        public const int SigGap = 900, SigGap2 = 650, SigGap3 = 420;
 
         // ---- shared helpers
         public static float Hp(Pawn p) { return p == null || p.health == null ? 0f : p.health.summaryHealth.SummaryHealthPercent; }
@@ -374,6 +378,17 @@ namespace OpenSeas
         public override string Biome { get { return "Dark"; } }
         public override string Fish { get { return "Fish_Pit_LanternThief"; } }
         public override string Name { get { return "the Lantern Thief"; } }
+
+        // JAWS IN THE DARK: a mouth opens under up to three divers at once (four at its last stand), in blue
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            List<Pawn> ds = m.Divers(p, 30f);
+            int n = Mathf.Min(ds.Count, phase >= 3 ? 4 : 3);
+            int warn = phase >= 3 ? 80 : phase >= 2 ? 100 : 120;
+            for (int i = 0; i < n; i++) m.Disc(p, ds[i].DrawPos, 2.2f, warn + i * 25, DamageDefOf.Bite, 14, 22, 60, new Color(0.35f, 0.6f, 1f));
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*mouths open in the dark*", new Color(0.35f, 0.6f, 1f), 3.5f);
+        }
 
         public const float OmenGlare = 40f, LightGlare = 0.5f, DarkFade = 2f;
         public const int LightsMost = 3, LoseAfter = 2500;
@@ -731,6 +746,21 @@ namespace OpenSeas
         public override string Fish { get { return "Fish_Pit_GrottoBull"; } }
         public override string Name { get { return "the Grotto Bull"; } }
 
+        // AVALANCHE: it slams the grotto wall and the icicles come down round every diver near it, staggered
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            List<Pawn> ds = m.Divers(p, 26f);
+            int per = phase >= 3 ? 8 : phase >= 2 ? 6 : 5;
+            for (int d = 0; d < ds.Count && d < 4; d++)
+                for (int i = 0; i < per; i++)
+                {
+                    Vector3 at = ds[d].DrawPos + (i == 0 ? Vector3.zero : Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1.5f, 5.5f));
+                    m.Blow(PitLeviathanMark.Disc, p, at, at, 1.4f, 0f, 120 + i * 12, DamageDefOf.Blunt, 8, 13, 40, 0.12f, new Color(0.75f, 0.9f, 1f), null);
+                }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*the icicles crack loose*", new Color(0.75f, 0.9f, 1f), 3.5f);
+        }
+
         public const float OmenBuild = 14f, KillBuild = 3f, SalvageBuild = 2f, Fade = 0.1f;
         public const float WarnR = 12f, HaulNear = 13f, HaulFar = 17f;
         public const int WarnTicks = 240, WarnGap = 600, CalmFor = 2500;
@@ -1066,6 +1096,22 @@ namespace OpenSeas
         public override string Fish { get { return "Fish_Pit_Ironfoot"; } }
         public override string Name { get { return "the Ironfoot"; } }
 
+        // ERUPTION: it presses down and the vents round it burst, scalding lanes out from it every way, turning
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            Vector3 me = p.DrawPos; me.y = 0f;
+            int arms = phase >= 3 ? 10 : 8, waves = phase >= 2 ? 2 : 1;
+            float a0 = Rand.Range(0f, 360f);
+            for (int w = 0; w < waves; w++)
+                for (int k = 0; k < arms; k++)
+                {
+                    float a = a0 + k * 360f / arms + w * 180f / arms;
+                    m.Lane(p, me + Vector3Utility.FromAngleFlat(a) * 2.5f, me + Vector3Utility.FromAngleFlat(a) * 15f, 0.9f, 140 + w * 70, DamageDefOf.Burn, 10, 15, 0, new Color(1f, 0.55f, 0.25f));
+                }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*the vents round it erupt*", new Color(1f, 0.55f, 0.25f), 3.5f);
+        }
+
         public const string ShellDef = "OS_PitIronfootShell";
         public const int RoundDays = 4, RoundDay = 1;
         public const float OmenBuild = 8f, RoundBuild = 1f, SalvageBuild = 3f, Fade = 0.05f, TakeNear = 14f;
@@ -1392,6 +1438,25 @@ namespace OpenSeas
         public override string Fish { get { return "Fish_Pit_AmberSleeper"; } }
         public override string Name { get { return "the Amber Sleeper"; } }
 
+        // THE OLD SEA: a wave of water from before the seas, a broad lane from it through the diver; at its last stand,
+        // two more fanned beside it. Whoever is in it is thrown down, and the resin in it sticks to their feet
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            Vector3 me = p.DrawPos; me.y = 0f;
+            Vector3 dir = target.DrawPos - me; dir.y = 0f; if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
+            float a0 = dir.AngleFlat();
+            HediffDef feet = DefDatabase<HediffDef>.GetNamedSilentFail("OS_PitResinFeet");
+            int n = phase >= 3 ? 3 : 1;
+            for (int k = 0; k < n; k++)
+            {
+                float a = a0 + (k - (n - 1) / 2f) * 24f;
+                m.Blow(PitLeviathanMark.Lane, p, me + Vector3Utility.FromAngleFlat(a) * 2f, me + Vector3Utility.FromAngleFlat(a) * 24f, 2.6f, 0f, phase >= 2 ? 130 : 160, DamageDefOf.Blunt, 8, 14, 120, 0f, new Color(1f, 0.75f, 0.3f),
+                    delegate(Pawn v) { if (feet != null && v.health != null) v.health.AddHediff(feet); });
+            }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*a wave from the first sea*", new Color(1f, 0.75f, 0.3f), 3.5f);
+        }
+
         public const string CrustDef = "OS_PitAmberCrust", SetDef = "OS_PitSetInAmber", FeetDef = "OS_PitResinFeet", BreathDef = "OS_PitOldBreath";
         public const float OmenBuild = 3f, CrackBuild = 1f, Fade = 0.003f, Alone = 22f;
         public const int AloneFor = 3000;
@@ -1693,6 +1758,22 @@ namespace OpenSeas
         public override string Biome { get { return "Graveyard"; } }
         public override string Fish { get { return "Fish_Pit_WreckBorer"; } }
         public override string Name { get { return "the Wreck-Borer"; } }
+
+        // SCUTTLE: it heaves the silt and the wreckage it has swallowed comes down: lanes crossing at the diver like a star
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            Vector3 at = target.DrawPos; at.y = 0f;
+            int n = phase >= 3 ? 4 : 3;
+            float a0 = Rand.Range(0f, 180f);
+            for (int k = 0; k < n; k++)
+            {
+                float a = a0 + k * 180f / n;
+                m.Lane(p, at - Vector3Utility.FromAngleFlat(a) * 9f, at + Vector3Utility.FromAngleFlat(a) * 9f, 0.9f, 140 + k * 20, DamageDefOf.Cut, 10, 16, 30, new Color(0.85f, 0.7f, 0.5f));
+            }
+            if (phase >= 2) m.Disc(p, at, 2f, 220, DamageDefOf.Blunt, 12, 18, 90, new Color(0.85f, 0.7f, 0.5f));
+            MoteMaker.ThrowText(target.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*wreckage is coming down*", new Color(0.85f, 0.7f, 0.5f), 3.5f);
+        }
 
         public const string UnderDef = "OS_PitBorerUnder", TubeDef = "OS_PitBorerTube", BladesDef = "OS_PitBorerBlades";
         public const float OmenBuild = 6f, HeardBuild = 1f, Fade = 0.004f, Alone = 24f;
@@ -2072,16 +2153,47 @@ namespace OpenSeas
         public int visitStart = -1;
         readonly List<PitLeviathanMark> marks = new List<PitLeviathanMark>();
         readonly Dictionary<int, int> hits = new Dictionary<int, int>();
-        class Strike { public Vector3 at; public float r; public int fire, dmin, dmax, stun; public Pawn by; }
+        class Strike
+        {
+            public int kind;           // PitLeviathanMark.Ring (a band, inner to r), Disc, Lane (at to b)
+            public Vector3 at, b;
+            public float r, inner, chill;
+            public int fire, dmin, dmax, stun;
+            public Pawn by;
+            public DamageDef how;
+            public Action<Pawn> onHit;
+        }
+        readonly Dictionary<string, int> sigNext = new Dictionary<string, int>();     // when each leviathan's signature is next (not saved)
+
+        // a blow of the framework's own: warned on the floor, landing at fire
+        public void Blow(int kind, Pawn by, Vector3 at, Vector3 b, float rad, float inner, int warn, DamageDef how, int dmin, int dmax, int stun, float chill, Color col, Action<Pawn> onHit)
+        {
+            Strike s = new Strike();
+            s.kind = kind; s.at = at; s.at.y = 0f; s.b = b; s.b.y = 0f; s.r = rad; s.inner = inner; s.fire = Find.TickManager.TicksGame + warn;
+            s.how = how ?? DamageDefOf.Blunt; s.dmin = dmin; s.dmax = dmax; s.stun = stun; s.chill = chill; s.by = by; s.onHit = onHit;
+            strikes.Add(s);
+            Warn(kind == PitLeviathanMark.Lane ? PitLeviathanMark.Lane : kind == PitLeviathanMark.Ring ? PitLeviathanMark.Ring : PitLeviathanMark.Disc, s.at, kind == PitLeviathanMark.Lane ? s.b : s.at, rad, s.fire, col);
+        }
+        public void Disc(Pawn by, Vector3 at, float rad, int warn, DamageDef how, int dmin, int dmax, int stun, Color col) { Blow(PitLeviathanMark.Disc, by, at, at, rad, 0f, warn, how, dmin, dmax, stun, 0f, col, null); }
+        public void Lane(Pawn by, Vector3 a, Vector3 b, float rad, int warn, DamageDef how, int dmin, int dmax, int stun, Color col) { Blow(PitLeviathanMark.Lane, by, a, b, rad, 0f, warn, how, dmin, dmax, stun, 0f, col, null); }
+        public void Band(Pawn by, Vector3 at, float rad, float inner, int warn, DamageDef how, int dmin, int dmax, int stun, Color col) { Blow(PitLeviathanMark.Ring, by, at, at, rad, inner, warn, how, dmin, dmax, stun, 0f, col, null); }
+
+        // the divers it can see, nearest first
+        public List<Pawn> Divers(Pawn self, float within)
+        {
+            List<Pawn> got = new List<Pawn>();
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < ours.Count; i++)
+                if (PitLeviathan.Ours(ours[i]) && !ours[i].Downed && ours[i].Position.InHorDistOf(self.Position, within)) got.Add(ours[i]);
+            got.Sort(delegate(Pawn a, Pawn b) { return (a.Position - self.Position).LengthHorizontalSquared.CompareTo((b.Position - self.Position).LengthHorizontalSquared); });
+            return got;
+        }
         readonly List<Strike> strikes = new List<Strike>();       // the framework's own blows: the roar's shockwave (not saved)
         public PitLeviathanMap(Map map) : base(map) { }
 
         public void Shockwave(Pawn by, float rad, int warn, int dmin, int dmax, int stun, Color col)
         {
-            Strike s = new Strike();
-            s.at = by.DrawPos; s.at.y = 0f; s.r = rad; s.fire = Find.TickManager.TicksGame + warn; s.dmin = dmin; s.dmax = dmax; s.stun = stun; s.by = by;
-            strikes.Add(s);
-            Warn(PitLeviathanMark.Ring, s.at, s.at, rad, s.fire, col);
+            Blow(PitLeviathanMark.Disc, by, by.DrawPos, by.DrawPos, rad, 0f, warn, DamageDefOf.Blunt, dmin, dmax, stun, 0f, col, null);
         }
 
         void TickStrikes(int now)
@@ -2092,9 +2204,31 @@ namespace OpenSeas
                 if (now < s.fire) continue;
                 strikes.RemoveAt(i);
                 if (s.by == null || s.by.Dead || !s.by.Spawned || s.by.Map != map) continue;
-                for (int k = 0; k < 12; k++) FleckMaker.ThrowDustPuffThick(s.at + Vector3Utility.FromAngleFlat(k * 30f) * s.r * 0.8f, map, 1.8f, new Color(0.7f, 0.75f, 0.85f));
-                List<Pawn> hit = GrottoBull.Victims(map, s.at, s.r, s.by);
-                for (int k = 0; k < hit.Count; k++) GrottoBull.Knock(hit[k], s.by, DamageDefOf.Blunt, s.dmin, s.dmax, s.stun, 0f);
+                List<Pawn> hit = new List<Pawn>();
+                if (s.kind == PitLeviathanMark.Lane)
+                {
+                    Vector3 d = s.b - s.at; float len = d.magnitude;
+                    if (len > 0.01f)
+                    {
+                        d /= len;
+                        for (float t = 0f; t <= len; t += 0.5f)
+                            foreach (Pawn v in GrottoBull.Victims(map, s.at + d * t, s.r, s.by)) if (!hit.Contains(v)) hit.Add(v);
+                        for (float t = 0f; t <= len; t += 2f) FleckMaker.ThrowDustPuffThick(s.at + d * t, map, 1.2f, new Color(0.7f, 0.75f, 0.85f));
+                    }
+                }
+                else
+                {
+                    hit = GrottoBull.Victims(map, s.at, s.r, s.by);
+                    if (s.inner > 0f) hit.RemoveAll(delegate(Pawn v) { return (v.DrawPos - s.at).MagnitudeHorizontal() < s.inner; });
+                    int n = Mathf.Clamp(Mathf.RoundToInt(s.r * 2f), 4, 16);
+                    for (int k = 0; k < n; k++) FleckMaker.ThrowDustPuffThick(s.at + Vector3Utility.FromAngleFlat(k * 360f / n) * s.r * 0.8f, map, 1.4f, new Color(0.7f, 0.75f, 0.85f));
+                }
+                for (int k = 0; k < hit.Count; k++)
+                {
+                    if (hit[k] == null || hit[k].Dead) continue;
+                    GrottoBull.Knock(hit[k], s.by, s.how, s.dmin, s.dmax, s.stun, s.chill);
+                    if (s.onHit != null && !hit[k].Dead) s.onHit(hit[k]);
+                }
             }
         }
 
@@ -2140,6 +2274,21 @@ namespace OpenSeas
                 PitLeviathan.Give(p, "OS_PitLeviathanLastStand");
                 Roar(l, r, true);
             }
+        }
+
+        // ITS SIGNATURE, once it is fighting
+        void Sign(PitLeviathan l, PitLeviathanRecord r, int now)
+        {
+            Pawn p = r.pawn;
+            if (p == null || !p.Spawned || p.Dead || p.Downed || r.state != PitLeviathanRecord.Here || r.inside != null) return;
+            if (!r.provoked && r.phase < 2) return;
+            int next;
+            if (!sigNext.TryGetValue(l.Key, out next)) { sigNext[l.Key] = now + 300; return; }
+            if (now < next) return;
+            List<Pawn> ds = Divers(p, 30f);
+            if (ds.Count == 0) { sigNext[l.Key] = now + 120; return; }
+            l.Signature(map, r, this, ds[0], r.phase);
+            sigNext[l.Key] = now + (r.phase >= 3 ? PitLeviathan.SigGap3 : r.phase >= 2 ? PitLeviathan.SigGap2 : PitLeviathan.SigGap) + Rand.Range(0, 150);
         }
 
         void Roar(PitLeviathan l, PitLeviathanRecord r, bool last)
@@ -2247,6 +2396,8 @@ namespace OpenSeas
                     l.Present(map, r, this);
                     if (r.pawn != null && r.phase >= 3 && r.nextMove != before && r.nextMove > now)      // its last stand: quicker between moves
                         r.nextMove = now + Mathf.RoundToInt((r.nextMove - now) * PitLeviathan.LastStandGap);
+                    try { Sign(l, r, now); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's signature: " + e, 81241320); }
                     continue;
                 }
                 if (r.state != PitLeviathanRecord.Asleep && r.state != PitLeviathanRecord.Omen)

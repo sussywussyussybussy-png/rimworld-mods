@@ -38,6 +38,21 @@ They follow the same rules as the big bosses up top:
   are a minority: two of eleven.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
+- **Signature attacks** (`PitLeviathan.Signature`, run by `PitLeviathanMap.Sign`): besides its own moves, each one
+  has a big attack it throws every 900 ticks (650 enraged, 420 at its last stand), once it is here and has been hit or
+  is enraged. All are telegraphed marks (discs, lanes, bands) that the divers can step out of:
+  - Lantern Thief, **jaws in the dark**: bite discs under up to three divers (four at its last stand).
+  - Grotto Bull, **avalanche**: 5-8 icicle discs round each diver near it, staggered, each one chilling.
+  - Ironfoot, **eruption**: 8-10 burn lanes out from it every way; enraged, a second wave turned half a step.
+  - Amber Sleeper, **the old sea**: a broad lane through the diver that knocks them down and sticks resin to their feet;
+    three lanes fanned at its last stand.
+  - Wreck-Borer, **scuttle**: 3-4 cut lanes crossing at the diver; enraged, a disc where they cross.
+  - Lash Viper, **venom rain**: 9-16 globs in a spiral round the diver, each one adding toxic buildup.
+  - Steeple Crab, **the bell tolls**: three or four widening bands of sound out from it, the gaps between them safe.
+  - Old Jaw, **death roll**: a bite lane at the diver ending in a disc; flanking lanes at its last stand.
+  - Listener, **echo sounder**: a disc under every diver it can hear at once; at its last stand a band round each too.
+  - Zodiac Ray, **meteor shower**: 5-9 falling stars round each diver, one after another.
+  - The Other, **the glass cage**: four lanes boxing the diver in, then the middle shatters; and its mirror across the seam.
 - The Pit Log lists each leviathan once met: how it was met, driven off and slain.
 
 ## The roster

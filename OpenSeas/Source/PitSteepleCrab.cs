@@ -41,6 +41,20 @@ namespace OpenSeas
         public override string Fish { get { return "Fish_Pit_SteepleCrab"; } }
         public override string Name { get { return "the Steeple Crab"; } }
 
+        // THE BELL TOLLS: rings of sound go out from it one after another, each a band with the ground between them safe;
+        // three (four at its last stand), each struck a little after the last
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            int n = phase >= 3 ? 4 : 3;
+            for (int i = 0; i < n; i++)
+            {
+                float outer = 4f + i * 4.5f;
+                m.Band(p, p.DrawPos, outer, outer - 2f, 130 + i * (phase >= 2 ? 35 : 50), DamageDefOf.Blunt, 6, 10, 150, new Color(1f, 0.85f, 0.45f));
+            }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2.4f), map, "*DONG*", new Color(1f, 0.85f, 0.45f), 4f);
+        }
+
         public const string WithdrawnDef = "OS_PitSteepleWithdrawn", BellDef = "OS_PitSteepleBell";
         public const float OmenBuild = 7f, TakenBuild = 1f, Fade = 0.004f, Alone = 24f, WithdrawAfter = 0.15f;
         public const int AloneFor = 3000, MoveGap = 860, MoveGapEnraged = 500, WithdrawTicks = 600;

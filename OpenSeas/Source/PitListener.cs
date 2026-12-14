@@ -46,6 +46,20 @@ namespace OpenSeas
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Listener"; } }
 
+        // ECHO SOUNDER: it sings, and the dust under every diver on the hollow moon that it can hear answers: a disc on
+        // each of them at once, the same for all, and at its last stand a second under where they will have run to
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            List<Pawn> ds = m.Divers(p, 40f);
+            for (int i = 0; i < ds.Count && i < 6; i++)
+            {
+                m.Disc(p, ds[i].DrawPos, 2.4f, phase >= 2 ? 130 : 160, DamageDefOf.Blunt, 8, 12, 120, new Color(0.85f, 0.8f, 1f));
+                if (phase >= 3) m.Band(p, ds[i].DrawPos, 5.5f, 3.5f, 200, DamageDefOf.Blunt, 8, 12, 90, new Color(0.85f, 0.8f, 1f));
+            }
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*it sings, and the dust answers*", new Color(0.85f, 0.8f, 1f), 3.5f);
+        }
+
         public const string FishDef = "Fish_Pit_Listener", EarDef = "OS_PitListenerEar";
         public const float OmenBuild = 12f, Fade = 0.02f, Hears = 45f, DazedTakes = 1.5f, ShotDodge = 0.33f, ShotFar = 10f;
         public const int HeardFor = 360, QuietFor = 2000, MoveGap = 650, MoveGapEnraged = 400, DazedTicks = 220;

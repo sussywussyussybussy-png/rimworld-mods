@@ -41,6 +41,21 @@ namespace OpenSeas
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Old Jaw"; } }
 
+        // DEATH ROLL: it throws itself down a lane at the diver rolling, and the water either side of the lane is thrown
+        // out too: one lane, two flanking at its last stand, and a disc where it ends
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            Vector3 me = p.DrawPos; me.y = 0f;
+            Vector3 dir = target.DrawPos - me; dir.y = 0f; if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
+            float a0 = dir.AngleFlat(), len = Mathf.Min(18f, dir.magnitude + 5f);
+            m.Lane(p, me, me + Vector3Utility.FromAngleFlat(a0) * len, 1.6f, 120, DamageDefOf.Bite, 16, 24, 60, new Color(0.95f, 0.4f, 0.3f));
+            if (phase >= 3)
+                foreach (float off in new[] { -18f, 18f }) m.Lane(p, me, me + Vector3Utility.FromAngleFlat(a0 + off) * len, 1.2f, 150, DamageDefOf.Blunt, 10, 16, 60, new Color(0.95f, 0.4f, 0.3f));
+            m.Disc(p, me + Vector3Utility.FromAngleFlat(a0) * len, 3f, phase >= 2 ? 160 : 190, DamageDefOf.Blunt, 10, 16, 120, new Color(0.95f, 0.4f, 0.3f));
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*it rolls*", new Color(0.95f, 0.4f, 0.3f), 3.5f);
+        }
+
         public const string FishDef = "Fish_Pit_OldJaw", HelmDef = "OS_PitOldJawHelm";
         public const float OmenBuild = 8f, Fade = 0.003f, Alone = 24f, FrontArc = 60f, FrontTakes = 0.25f, WindedTakes = 1.5f;
         public const int AloneFor = 3000, MoveGap = 700, MoveGapEnraged = 420, WindedTicks = 240;

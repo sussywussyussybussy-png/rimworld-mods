@@ -43,6 +43,25 @@ namespace OpenSeas
         public override string Biome { get { return "Mirror"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Other"; } }
+
+        // THE GLASS CAGE: four lanes of mirror close a box round the diver, then the box shatters inward on the middle;
+        // its reflection across the seam too. Step out of the box before the middle goes
+        public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
+        {
+            Pawn p = r.pawn;
+            Vector3 at = target.DrawPos; at.y = 0f;
+            float h = phase >= 3 ? 3.5f : 4.5f;
+            Vector3[] c = { at + new Vector3(-h, 0f, -h), at + new Vector3(h, 0f, -h), at + new Vector3(h, 0f, h), at + new Vector3(-h, 0f, h) };
+            for (int side = 0; side < 2; side++)
+            {
+                Vector3[] q = c;
+                if (side == 1) { q = new Vector3[4]; for (int i = 0; i < 4; i++) q[i] = Mirror(map, c[i]); }
+                for (int i = 0; i < 4; i++) m.Lane(p, q[i], q[(i + 1) % 4], 0.8f, 120, DamageDefOf.Cut, 10, 14, 30, side == 0 ? Glass : Silver);
+                Vector3 mid = (q[0] + q[2]) / 2f;
+                m.Disc(p, mid, h - 0.8f, phase >= 2 ? 190 : 220, DamageDefOf.Cut, 12, 18, 60, Crack);
+            }
+            MoteMaker.ThrowText(target.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*a cage of glass*", Glass, 3.5f);
+        }
         public override bool Summoned { get { return true; } }
 
         public const string FishDef = "Fish_Pit_TheOther", FaceDef = "OS_PitOtherFace", MatDef = "OS_PitFeature_KneelingMat";
