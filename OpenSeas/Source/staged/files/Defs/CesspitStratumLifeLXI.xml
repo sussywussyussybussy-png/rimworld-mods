@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXI (PitStratumLifeLXI.cs, 14 Dec): a fifth creature by day for the drowned motor garage, the drowned boatyard, the drowned watermill and the drowned pottery, and the sprat's thought. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SparkPlugBlenny</defName>
+    <label>spark plug blenny</label>
+    <description>A spark plug blenny of the drowned motor garage: a long blenny, white and glossy and ribbed like the porcelain of a spark plug, with a head like a dull steel nut and on its snout a little bent hook of a barbel, with a blue spark jumping in the gap. It sparks at faults. A mouthful, with a taste of oil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SparkPlugBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChristeningSprat</defName>
+    <label>christening sprat</label>
+    <description>A christening sprat of the drowned boatyard: a slim sprat, bottle-green and glassy on the back and silver below, with a collar of gold foil behind its head and a white patch on its side like a label. It bursts against new things in a fizz of bubbles, the way a bottle breaks on a new boat's bow, and swims off whole. A mouthful, fizzy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChristeningSprat</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MillersThumb</defName>
+    <label>miller's thumb</label>
+    <description>A miller's thumb of the drowned watermill: a bullhead, all broad flat head and great fan pectoral fins, mottled brown and dusted white with the old meal on the flagstones. It rubs the meal between its fins the way a miller tests flour with his thumb, which is how it got its name. Good eating, fried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillersThumb</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ThumbprintLoach</defName>
+    <label>thumbprint loach</label>
+    <description>A thumbprint loach of the drowned pottery: a long terracotta loach with barbels, covered all over in whorls like the prints a potter's thumbs leave on wet clay. It lives on the kick wheels and noses at hands. A mouthful, earthy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThumbprintLoach</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Christened</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>christened by a sprat</label>
+        <description>A little bottle-green sprat with a gold collar burst against me on the drowned slipway in a fizz of bubbles, the way a bottle breaks on a new boat. I feel launched.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
