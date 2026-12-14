@@ -5,7 +5,7 @@ using UnityEngine;
 using Verse;
 
 // THE PLACES, round 24 of the perfect cesspit: the drowned bakery, which was ten small bakeries all alike in two rows,
-// and nothing at the hole. Not tested in the game. C# 5.
+// and nothing at the hole. Round 583: its dough mixers, faggot stacks and bakers' barrows. Not tested in the game. C# 5.
 
 namespace OpenSeas
 {
@@ -54,6 +54,12 @@ namespace OpenSeas
             Gap(p, new IntVec3(BH.minX, 0, mz - 4), false, 3); Gap(p, new IntVec3(BH.maxX, 0, mz - 4), false, 3);
             Gap(p, new IntVec3(mx - bw / 2, 0, BH.minZ), true, 3); Gap(p, new IntVec3(mx + bw / 2, 0, BH.minZ), true, 3);
             Gap(p, new IntVec3(mx, 0, BH.maxZ), true, 5);
+            // (round 583) the dough mixers, a big iron machine either side of the hole between the trough rows, and the
+            // faggot stacks, the bundles of brushwood the side ovens were fired with, stacked against each side oven
+            ThingDef mixer = F("DoughMixer"), fag = F("FaggotStack"), barrow = F("BakersBarrow");
+            PutBig(p, mixer, new IntVec3(bi.minX + 4, 0, mz)); PutBig(p, mixer, new IntVec3(bi.maxX - 5, 0, mz));
+            for (int z = mz + 2; z <= bi.maxZ - 3; z += 3) { Most(p, fag, bi.minX + 1, z, 0.7f); Most(p, fag, bi.maxX - 1, z, 0.7f); }
+            Put(p, fag, bi.minX + 1, bi.maxZ - 1); Put(p, fag, bi.maxX - 1, bi.maxZ - 1);
 
             // ---- the flour store, west
             CellRect fs = Span(b.minX + 1, BH.minZ + 1, BH.minX - 1, BH.maxZ - 1);
@@ -91,6 +97,10 @@ namespace OpenSeas
             Fill(p, yd, p.hi);
             Put(p, dray, mx - 10, yd.CenterCell.z); Put(p, dray, mx + 12, yd.CenterCell.z);
             for (int x = mx - 6; x <= mx + 6; x += 3) Most(p, sacks, x, yd.maxZ - 1, 0.7f);
+            // (round 583) the bakers' barrows, loaded for the morning round and never wheeled out, either side of the yard
+            // door, and a stack of faggots come in on the dray
+            Put(p, barrow, mx - 5, yd.minZ + 1); Put(p, barrow, mx + 5, yd.minZ + 1); Most(p, barrow, mx + 16, yd.CenterCell.z, 0.6f);
+            Put(p, fag, mx - 13, yd.CenterCell.z); Most(p, fag, mx - 13, yd.CenterCell.z + 1, 0.7f);
             Gap(p, new IntVec3(b.minX, 0, yd.CenterCell.z), false, 5);
 
             // ---- the street (round 71): the bakery stands in its town, the high street past the shop door, the terraces

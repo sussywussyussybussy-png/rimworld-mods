@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 583 of the perfect cesspit: the drowned bakery's dough mixers, faggot stacks and bakers' barrows (PitPlaces25.cs, BakeryLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DoughMixer</defName>
+    <label>dough mixer</label>
+    <description>A big iron dough mixer on a cast frame bolted to the bakehouse floor: a deep steel bowl, a bent steel dough hook let down into it from the gear housing, a cogged drive wheel the belt came off long ago. In the bowl a mound of dough as big as a man is still wound round the hook, the spiral of its folds where the hook last turned it, and it rises a little in the night and slumps back by morning. Taken apart: steel, and the gears.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DoughMixer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.8</fillPercent>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FaggotStack</defName>
+    <label>faggot stack</label>
+    <description>Bundles of brushwood, each tied twice with a withy, stacked by the side of a bread oven: the faggots the oven was fired with, a bundle at a time, burned right down until the bricks of the dome were white-hot, then raked out so the bread went in on the clean hot floor. Nobody needs them now, the ovens burning as they do under the water on nothing. Taken apart: firewood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FaggotStack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.45</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BakersBarrow</defName>
+    <label>baker's barrow</label>
+    <description>A baker's two-wheeled barrow in the yard, its wicker basket loaded with loaves for the morning round and a striped cloth thrown back over half of them, the shafts down on the cobbles where the roundsman set them. It was never wheeled out. The loaves are still warm. Taken apart: the barrow, and a loaf or two.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BakersBarrow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>

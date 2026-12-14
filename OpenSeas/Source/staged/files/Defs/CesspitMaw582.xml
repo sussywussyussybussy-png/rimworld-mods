@@ -20,7 +20,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_LipBarbels</defName>
     <label>lip barbels</label>
-    <description>Round the lip of the throat, the maw's own barbels stand up out of the gum: fleshy, pale, as thick as an arm and twice as long, ringed faintly like a worm, and all of them leaning a little in toward the hole, the way a catfish's whiskers lean toward food. They taste the water. When a diver walks between them they turn, slowly, one after another, to follow. They cannot be cut: the blade turns on them like on a wet rope./description>
+    <description>Round the lip of the throat, the maw's own barbels stand up out of the gum: fleshy, pale, as thick as an arm and twice as long, ringed faintly like a worm, and all of them leaning a little in toward the hole, the way a catfish's whiskers lean toward food. They taste the water. When a diver walks between them they turn, slowly, one after another, to follow. They cannot be cut: the blade turns on them like on a wet rope.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/LipBarbels</texPath>
       <graphicClass>Graphic_Single</graphicClass>
