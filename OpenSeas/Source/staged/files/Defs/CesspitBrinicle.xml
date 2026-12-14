@@ -251,4 +251,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 494: sastrugi (PitPlacesG.cs, BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Sastrugi</defName>
+    <label>sastrugi</label>
+    <description>Sastrugi on the open flat: the ice cut by the current into hard ridges a hand high, sharp along the top and scooped out underneath, like a ploughed field frozen, every ridge lying the same way across the flat so that whoever crosses them goes up and down like a boat in a swell. The hollows between are polished. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Sastrugi</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 494: frozen kelp (PitPlacesG.cs, BrinicleLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenKelp</defName>
+    <label>frozen kelp</label>
+    <description>Kelp locked in the ice of the cracks and the shingle: fronds torn off somewhere warmer and carried down here, caught as the water set, brown and gold and laid out flat under a clear skin with every bladder still round and full of air, as though pressed in a book. Taken apart: a frond or two thawed out, limp and salt, good for nothing much but the compost.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenKelp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

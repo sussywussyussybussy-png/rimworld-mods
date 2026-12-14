@@ -1307,6 +1307,33 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 494) still 0.07 bare, most of it the open flat between the pancake rafts and the grey of the cracks and
+            // the shingle. On the flat, sastrugi: the ice cut by the current into hard ridges like a ploughed field frozen,
+            // all lying the one way, so that whoever crosses them goes up and down like a boat; on the grey, kelp torn off
+            // somewhere warmer and locked in the ice as it set, brown fronds and bladders under a clear skin. On a step-5
+            // grid set between the last one's points, under no shelf, on no brine, beside nothing standing
+            ThingDef sastD = F("Sastrugi"), kelpD = F("FrozenKelp");
+            for (int z = 10; sastD != null && kelpD != null && z < p.H - 8; z += 5)
+                for (int x = 10; x < p.W - 8; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || p.map.roofGrid.Roofed(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (under == p.main) { if (Chance(0.2f)) what = sastD; }
+                    else if (under == p.lo) { if (Chance(0.35f)) what = kelpD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == brine || p.map.roofGrid.Roofed(q)) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the twilight shelf
