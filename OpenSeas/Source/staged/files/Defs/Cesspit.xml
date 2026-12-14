@@ -12711,7 +12711,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TarSnail</defName>
     <label>tar stingless bee</label>
-    <description>A stingless bee, small and glossy black with a sweet resiny smell, that gathers tar and pitch from the hulls of the drowned boatyard and daubs it, warm and sticky, on everything it lands on. It cannot sting, and has never seemed to mind. Its abdomen ends in a tiny tail fin with a fringe of fin along its back, and it swims home heavy with pitch.</description>
+    <description>A stingless bee, small and glossy black with a sweet resiny smell, that gathers tar and pitch from the hulls of the drowned boatyard and daubs it, warm and sticky, on everything it lands on. It cannot sting, and has never seemed to mind. Down here it has become a goby, glossy black and banded amber like a bee, with two smoky clear pectorals it holds up like wings, two thin nasal tentacles curling off its snout like antennae, and its pelvic fins loaded with round globs of warm amber pitch, the way a bee's legs carry pollen; it swims home heavy with them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarSnail</texPath>
     </graphicData>
@@ -13203,7 +13203,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HempCrab</defName>
     <label>hemp prairie dog</label>
-    <description>A prairie dog, straw-gold as hemp in the hank, that sits up at the top of the drowned ropewalk and chatters in long runs of little calls its neighbours answer. Its kind has a word for everything it sees, and the old spinners swore it was spinning a yarn. Its stubby tail ends in a fin, a dorsal fin runs along its back and it has gill slits behind its cheeks; it chatters in bubbles.</description>
+    <description>A prairie dog, straw-gold as hemp in the hank, that sits up at the top of the drowned ropewalk and chatters in long runs of little calls its neighbours answer. Its kind has a word for everything it sees, and the old spinners swore it was spinning a yarn. Down here it has become a jawfish, the fish that lives in a burrow and sits up out of it to look round: big-headed and big-mouthed, its long body banded in twisted strands like a laid rope, its pelvic fins held up under its chin like paws, a loose end of hemp yarn always in its mouth. It chatters in bubbles.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HempCrab</texPath>
     </graphicData>
@@ -13383,7 +13383,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SluiceJelly</defName>
     <label>sluice dipper</label>
-    <description>A dipper, dark brown with a bright white bib, that bobs and curtseys on the stones of the drowned canal lock, then walks straight into the rush of an opened paddle and along the bottom under it, and comes out shaking off the cold green water in a shower.</description>
+    <description>A dipper, dark brown with a bright white bib, that bobs and curtseys on the stones of the drowned canal lock, then walks straight into the rush of an opened paddle and along the bottom under it, and comes out shaking off the cold green water in a shower. Down here it has become a combtooth blenny, dumpy and thick-lipped, chocolate brown with the dipper's white bib on its throat and a white ring round its eye for the dipper's blink, branched little cirri over its eyes, one long fin down its back, and a big round pectoral it props itself on to bob.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SluiceJelly</texPath>
     </graphicData>
