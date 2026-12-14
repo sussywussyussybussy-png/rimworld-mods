@@ -8366,8 +8366,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Clapper</defName>
-    <label>clapper oropendola</label>
-    <description>An oropendola, a crow-sized bird, black and chestnut with a bright yellow tail, that hangs its long woven nest inside a bell in the cesspit's field of bells, where the clapper would be. Each time one goes in or out the nest swings and the bell rings. Its bright yellow tail ends in a brown forked fin and it has gills behind its beak; it never comes up out of the bells.</description>
+    <label>clapper croaker</label>
+    <description>A clapper croaker, a drumfish the size of a crow, deep chestnut with a black head, a pale ivory shield over its snout and a bright yellow tail, that hangs its long woven nest of weed inside a bell in the cesspit's field of bells, where the clapper would be. Each time one goes in or out the nest swings and the bell rings, and in between it booms on its own, the way croakers do, so that the bells hum. It never comes up out of the bells.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Clapper</texPath>
     </graphicData>
@@ -8847,7 +8847,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggThief</defName>
     <label>egg thief</label>
-    <description>A small yellow wrasse with a black collar behind its head like a robber's scarf, that works through the egg orchard in gangs, biting into the eggs. The crossbills chase them off the trees, and they come straight back.</description>
+    <description>A small yellow wrasse with a black collar behind its head like a robber's scarf, that works through the egg orchard in gangs, biting into the eggs. The pruner parrotfish chase them off the trees, and they come straight back.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggThief</texPath>
     </graphicData>
@@ -8870,8 +8870,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PrunerCrab</defName>
-    <label>pruner crossbill</label>
-    <description>A stocky red finch whose heavy beak crosses at the tips like shears. In the egg orchard they go about in little calling parties, snipping off any egg gone grey on its stalk, and will sit on a diver's held-out hand to watch them work.</description>
+    <label>pruner parrotfish</label>
+    <description>A stocky brick-red parrotfish in big rounded scales whose fused beak crosses at the tips like shears. In the egg orchard they go about in little chattering parties, snipping off any egg gone grey on its stalk, and will settle on a diver's held-out glove to watch them work.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrunerCrab</texPath>
     </graphicData>
@@ -9110,8 +9110,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LadleEel</defName>
-    <label>ladle shoveler</label>
-    <description>A duck with a glossy green head and a long black beak that widens at the tip like a ladle. In the drowned kitchen they paddle round and round in the great pots, two or three to a pot, so that every pot is always being stirred. Its tail is a forked fin, a dorsal fin runs along its back and gill slits open behind its green head; it stirs the pots from under the surface as well as on it.</description>
+    <label>ladle paddlefish</label>
+    <description>A paddlefish with a glossy green head, a white collar, chestnut flanks and a row of bony plates down its back, whose long flat snout widens at the tip into the bowl of a ladle. In the drowned kitchen they swim round and round in the great pots, two or three to a pot, so that every pot is always being stirred.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LadleEel</texPath>
     </graphicData>
@@ -10310,8 +10310,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Wickfish</defName>
-    <label>wick firehawk</label>
-    <description>A long-winged brown hawk whose kind carry burning sticks from one fire to start another. These go round the drowned lighthouse at night in twos and threes, each holding a lit stick that never burns down, and perch by the stairs as if lighting the lamps.</description>
+    <label>wick hawkfish</label>
+    <description>A mottled brown hawkfish with a pale streaked head and tufts on the tips of its dorsal spines, that perches on its thick lower fin-rays like talons. Its kind carry burning sticks in their mouths from one fire to start another; these go round the drowned lighthouse at night in twos and threes, each holding a lit stick that never burns down, and perch by the stairs as if lighting the lamps.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wickfish</texPath>
     </graphicData>
@@ -16963,11 +16963,11 @@
       <li Class="OpenSeas.CompProperties_PitFalseLight" />
     </comps>
   </ThingDef>
-  <!-- round 737: a wick-light, from a wick firehawk (a wick octopus until redesign 83; PitKeepsakes, PitLighthouse) -->
+  <!-- round 737: a wick-light, from a wick hawkfish (a wick octopus until redesign 83, a wick firehawk until redraw 582; PitKeepsakes, PitLighthouse) -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitWickLight</defName>
     <label>wick-light</label>
-    <description>The end of a wick firehawk's stick, the length of a thumb, a short curl of charred wood with a flame of warm light at its tip, that does not go out in water and does not burn down. The wick firehawks go round the drowned lighthouse at night lighting the lamps with them.</description>
+    <description>The end of a wick hawkfish's stick, the length of a thumb, a short curl of charred wood with a flame of warm light at its tip, that does not go out in water and does not burn down. The wick hawkfish go round the drowned lighthouse at night lighting the lamps with them.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitWickLight</texPath>
@@ -33174,7 +33174,7 @@
     <stages>
       <li>
         <label>the pot was put right</label>
-        <description>Somebody told a ladle shoveler what its pot wanted, and the smell over the whole drowned kitchen changed. Nobody is cooking down there, and it is right now. That ought to be stranger than it is.</description>
+        <description>Somebody told a ladle paddlefish what its pot wanted, and the smell over the whole drowned kitchen changed. Nobody is cooking down there, and it is right now. That ought to be stranger than it is.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -34893,8 +34893,8 @@
     <stackLimit>1</stackLimit>
     <stages>
       <li>
-        <label>a crossbill went over the tree for me</label>
-        <description>A little red finch with its bill crossed like a pair of shears hopped up into an egg tree over my head and snipped all the dead eggs off it, and then the good ones fell into my hands. It did not look at me once. It knew its job.</description>
+        <label>a parrotfish went over the tree for me</label>
+        <description>A little red parrotfish with its beak crossed like a pair of shears swam up into an egg tree over my head and snipped all the dead eggs off it, and then the good ones fell into my hands. It did not look at me once. It knew its job.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>

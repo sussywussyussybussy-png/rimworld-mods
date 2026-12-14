@@ -123,13 +123,13 @@ namespace OpenSeas
                 }
                 PitThoughts.Give(p, "OS_PitThought_TasteFromTheLadle");
                 MoteMaker.ThrowText(duck.DrawPos, map, "*taste this*", 3f);
-                string msg = "A ladle shoveler paddled over to " + p.LabelShort + " out of one of the great copper pots of the drowned kitchen, with its bill full and dripping, and held it up to them the way a cook holds out a spoon: taste this. It was " + taste + ".";
+                string msg = "A ladle paddlefish swam over to " + p.LabelShort + " out of one of the great copper pots of the drowned kitchen, with the ladle of its snout full and dripping, and held it up to them the way a cook holds out a spoon: taste this. It was " + taste + ".";
                 if (knows && !mem.potPutRight)
                 {
                     mem.potPutRight = true;
                     for (int k = 0; k < ours.Count; k++) if (ours[k] != p) PitThoughts.Give(ours[k], "OS_PitThought_PotPutRight");
                     MoteMaker.ThrowText(p.DrawPos, map, "*a pinch of salt*", 4f);
-                    msg += " " + p.LabelShort + " knew at once what it wanted, and said so, and the shoveler went back to its pot and stirred it in, round and round, and the smell over the whole kitchen changed, and was right.";
+                    msg += " " + p.LabelShort + " knew at once what it wanted, and said so, and the paddlefish went back to its pot and stirred it in, round and round, and the smell over the whole kitchen changed, and was right.";
                 }
                 else if (knows) msg += " " + p.LabelShort + " told it what it wanted, and it went back to stir it in.";
                 Messages.Message(msg, new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);

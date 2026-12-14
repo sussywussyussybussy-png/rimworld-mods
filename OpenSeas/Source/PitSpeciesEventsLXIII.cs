@@ -173,7 +173,7 @@ namespace OpenSeas
             if (!Once("pruner", divers, f, 6f, out who)) return;
             Learn(who, SkillDefOf.Plants, PruneXp);
             Say(map, f, who, "*snip*", new Color(0.8f, 0.35f, 0.25f),
-                "In the long warm afternoon of the egg orchard the pruner crab, the little red crossbill with shears for a bill, came and sat on " + who.LabelShort + "'s glove, and would not get off, and took them down a whole row of the pale trees that way, hopping to a branch, snipping a dead egg, hopping back. Which to take and which to leave, and where to cut: by the end of the row they could have done it themselves.");
+                "In the long warm afternoon of the egg orchard the pruner parrotfish, the little red fish with shears for a beak, came and settled on " + who.LabelShort + "'s glove, and would not get off, and took them down a whole row of the pale trees that way, darting to a branch, snipping a dead egg, darting back. Which to take and which to leave, and where to cut: by the end of the row they could have done it themselves.");
         }
 
         static void RightShelf(Map map, FishPawn f, List<Pawn> divers)
@@ -191,7 +191,7 @@ namespace OpenSeas
             if (!Once("ladle", divers, f, 6f, out who)) return;
             if (who.needs != null && who.needs.food != null) who.needs.food.CurLevel = Mathf.Min(who.needs.food.MaxLevel, who.needs.food.CurLevel + SoupFood * who.needs.food.MaxLevel);
             Say(map, f, who, "*taste that*", new Color(0.9f, 0.6f, 0.3f),
-                "In the slow afternoon of the drowned kitchen the ladle eel, the green-headed duck with the great flat ladle of a bill that goes round and round in the pots, came paddling over to " + who.LabelShort + " with its bill full of whatever has been on the stove all these years, and held it out to them to taste, the way a cook does. It was very, very good. They are not hungry any more.");
+                "In the slow afternoon of the drowned kitchen the ladle paddlefish, the green-headed fish with the great flat ladle of a snout that goes round and round in the pots, came swimming over to " + who.LabelShort + " with its ladle full of whatever has been on the stove all these years, and held it out to them to taste, the way a cook does. It was very, very good. They are not hungry any more.");
         }
 
         static void Cure(Map map, FishPawn f, List<Pawn> divers)
@@ -247,7 +247,7 @@ namespace OpenSeas
             if (!Once("clapper", divers, f, 6f, out who)) return;
             Give(map, who.Position, "Gold", RingGold);
             Say(map, f, who, "*bong*", new Color(0.95f, 0.8f, 0.3f),
-                "The clapper came out of its bell in the field of bells, so that the bell rang once, deep, and flew down to " + who.LabelShort + " with something bright in its beak, and left it in their glove: the thing its long woven nest was lined with, a gold wedding ring, worn thin, that came off the hand of a diver who went down in that bell and did not come up.");
+                "The clapper came out of its bell in the field of bells, so that the bell rang once, deep, and swam down to " + who.LabelShort + " with something bright in its mouth, and left it in their glove: the thing its long woven nest was lined with, a gold wedding ring, worn thin, that came off the hand of a diver who went down in that bell and did not come up.");
         }
     }
 }

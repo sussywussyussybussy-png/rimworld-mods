@@ -266,7 +266,7 @@ namespace OpenSeas
                 if (to.IsValid && to != bill.Position) bill.jobs.StartJob(JobMaker.MakeJob(JobDefOf.GotoWander, to), JobCondition.InterruptOptional);
             }
             PitThoughts.Give(d, "OS_PitThought_CrossbillSnipped");
-            Messages.Message("The pruner crossbill keeping by " + d.LabelShort + " hopped up into the egg tree over their head and went along every branch of it, snip, snip, with its crossed bill, and the dead grey eggs dropped off into the silt; and then the ripe clutch came down to " + d.LabelShort + " all at once, " + fell + " eggs, more than a tree gives on its own.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message("The pruner parrotfish keeping by " + d.LabelShort + " swam up into the egg tree over their head and went along every branch of it, snip, snip, with its crossed beak, and the dead grey eggs dropped off into the silt; and then the ripe clutch came down to " + d.LabelShort + " all at once, " + fell + " eggs, more than a tree gives on its own.", new LookTargets(d), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static Pawn Nearest(Map map, string defName, IntVec3 to, float within)
