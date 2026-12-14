@@ -8,6 +8,7 @@
 // ("GrudgeJaw:<jaw id>" in PitLeviathans.barServed, saved) and a message says so. Not at a feast. Only the best jaw
 // in reach counts.
 // ErrorOnce 81241329 (the kill, in FishSwim.cs), 81241330 (the review, in SushiBar.cs), 81241331 (the bar's text).
+// The jaw that bites back (backlog 360, Storm): ErrorOnce 81241345, in SushiBar.cs.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -21,9 +22,13 @@ namespace OpenSeas
     {
         public string fish, cook;
         public int cooked;
+        public string fishDef;          // THE JAW THAT BITES BACK: its kind, to count what the cook has cooked since (older jaws: none)
+        public int clackDay = -1;       // the last night it clacked
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref fishDef, "osFishDef");
+            Scribe_Values.Look(ref clackDay, "osClackDay", -1);
             Scribe_Values.Look(ref fish, "osFish");
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref cooked, "osCooked");
@@ -63,6 +68,7 @@ namespace OpenSeas
             Building_GrudgeJaw jaw = ThingMaker.MakeThing(def) as Building_GrudgeJaw;
             if (jaw == null) return;
             jaw.fish = f.Fish.label;
+            jaw.fishDef = f.Fish.defName;
             jaw.cook = who;
             jaw.cooked = most;
             jaw.SetFactionDirect(Faction.OfPlayer);
@@ -112,6 +118,58 @@ namespace OpenSeas
             bar.reputation = Mathf.Min(100f, bar.reputation + JawFame);
             Messages.Message("The diners at " + bar.LabelCap + " would not stop asking about the jaw on the wall, and someone told them: the legendary " + j.fish + " that held a grudge" + (j.cook.NullOrEmpty() ? "" : " against " + j.cook + " for every one of its kind they had cooked") + ", and came for them. They went away and told it again. The bar's name has risen.",
                 new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE JAW THAT BITES BACK (14 Dec, backlog 360): on a stormy night (a thunderstorm) a jaw by a bar clacks shut on its
+        // own, once a night, one check in ClackOdds: the nearest person within ClackReach jumps out of their skin (a
+        // ClackStun stun, OS_JawClacked), and if the cook it hunted is on the map and has cooked more of its kind since it
+        // died, they take OS_JawKnowsMe ("it still knows me"); a cook who has cooked none since only smiles. Backlog 360
+        // asked "unless they have since released a live fish of that kind": nothing in the mod lets a fish go, so the
+        // cook makes amends by leaving its kind alone. From the bar's tick, every 250 ticks.
+        public const int ClackOdds = 12, ClackStun = 60;
+        public const float ClackReach = 6f;
+        public static void Storm(Building_SushiBar bar)
+        {
+            Building_GrudgeJaw j = Best(bar);
+            if (j == null || bar.Map.weatherManager == null || bar.Map.weatherManager.curWeather == null) return;
+            string w = bar.Map.weatherManager.curWeather.defName;
+            if (w.IndexOf("Thunder", StringComparison.OrdinalIgnoreCase) < 0 && w.IndexOf("Storm", StringComparison.OrdinalIgnoreCase) < 0) return;
+            int h = GenLocalDate.HourOfDay(bar.Map);
+            if (h >= 5 && h < 20) return;
+            int night = GenDate.DaysPassed + (h < 5 ? -1 : 0);
+            if (j.clackDay == night || !Rand.Chance(1f / ClackOdds)) return;
+            j.clackDay = night;
+            Pawn near = null; float nd = ClackReach + 1f;
+            foreach (Pawn p in bar.Map.mapPawns.AllPawnsSpawned)
+            {
+                if (p == null || p.Dead || !p.RaceProps.Humanlike) continue;
+                float d = p.Position.DistanceTo(j.Position);
+                if (d <= ClackReach && d < nd) { near = p; nd = d; }
+            }
+            if (near != null)
+            {
+                if (near.stances != null && near.stances.stunner != null) near.stances.stunner.StunFor(ClackStun, null, false, true);
+                Remember(near, "OS_JawClacked");
+            }
+            Pawn cook = null;
+            if (!j.cook.NullOrEmpty())
+                foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned) if (p.LabelShort == j.cook) { cook = p; break; }
+            bool since = false;
+            if (cook != null && !j.fishDef.NullOrEmpty() && GrudgeWorld.Get != null)
+            {
+                int at = GrudgeWorld.Get.keys.IndexOf(j.fishDef + "|" + j.cook);
+                since = at >= 0 && GrudgeWorld.Get.counts[at] > j.cooked;
+            }
+            if (since) Remember(cook, "OS_JawKnowsMe");
+            MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 0.8f), bar.Map, "*CLACK*", new Color(0.9f, 0.9f, 1f), 3.5f);
+            Messages.Message("The storm was right over " + bar.LabelCap + " when the jaw of the legendary " + j.fish + " on the wall clacked shut on its own, loud as a dropped tray" + (near != null ? ", and " + near.LabelShort + ", nearest to it, nearly went over backwards" : "") + "." + (cook == null ? "" : since ? " " + cook.LabelShort + " has gone on cooking its kind, and says it still knows them." : " " + cook.LabelShort + " has not cooked one of its kind since it died, and only smiled."),
+                new LookTargets(j), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        static void Remember(Pawn p, string def)
+        {
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(def);
+            if (t != null && p != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
         }
 
         // the bar's text

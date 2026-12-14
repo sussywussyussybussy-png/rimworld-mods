@@ -8867,6 +8867,33 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE JAW THAT BITES BACK (backlog 360, BarGrudgeJaw.cs): a grudge jaw clacked shut on a stormy night. -->
+  <ThoughtDef>
+    <defName>OS_JawClacked</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the jaw clacked</label>
+        <description>The jaw on the wall by the bar shut on its own in the storm, right by my ear. It's dead. It's been dead for ages. It shut.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_JawKnowsMe</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it still knows me</label>
+        <description>The jaw of the fish that hunted me clacked shut in the storm, and I have gone on cooking its kind since. It still knows me.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- A CRATE GONE UP (backlog 302, BarCrateWentUp.cs): near a crate of fireworks when fire reached it. -->
   <ThoughtDef>
     <defName>OS_CrateWentUp</defName>

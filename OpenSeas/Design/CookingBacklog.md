@@ -6585,6 +6585,10 @@ remembered.
 
 Backlog 302. A crate of fireworks reached by fire or a blast goes off where it lies: bursts, the bang, a stun and a bad memory for anyone within three cells, and the bar it was stocked for has a story for its next festival. ErrorOnce 81241340/41.
 
+### Cloud bar round (14 Dec), the jaw that bites back
+
+Backlog 360. A grudge jaw clacks shut in a night thunderstorm, scares whoever is nearest, and reminds the cook it hunted, if they have gone on cooking its kind. ErrorOnce 81241345.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -7039,9 +7043,10 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 357. ~~**The bowl at the graveside.**~~ Done 14 Dec (cloud): carried by whoever thought most of the slayer, all colonists on the map remember it, every bar on the map gains a point. A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
 358. ~~**The stock pot that never empties.**~~ Done 14 Dec (cloud): the bones go in when a bowl is served, not made, and the legendary bowl is a third of a star better. The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
 359. **The grave kept.** A slayer's grave that has had the bowl set on it three years running grows a little cairn of the leviathan's smaller bones; a visitor who sees it asks who lies there, and the bar's name rises when they are told.
-360. **The jaw that bites back.** A grudge jaw hung by a bar where the cook it hunted is still cooking clacks shut on its own on a stormy night: a scare for the nearest diner, and the cook takes a small bad memory ("it still knows me"), unless they have since released a live fish of that kind.
+360. ~~**The jaw that bites back.**~~ Done 14 Dec (cloud): in a thunderstorm, at night, once a night (one bar check in twelve), the best grudge jaw by a bar clacks shut: the nearest person within six cells is stunned a second and takes OS_JawClacked (-2, half a day); the cook it hunted, if on the map and they have cooked more of its kind since it died, takes OS_JawKnowsMe (-3, two days). Nothing lets a fish go, so leaving its kind alone stands in for releasing one. Jaws now keep their fish's def (older jaws: no cook memory).
 361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
 362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
+363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
