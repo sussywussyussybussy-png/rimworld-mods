@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLVIII (PitSpeciesEventsXLVIII.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TheGreatEye</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the great eye looked at me</label>
+        <description>A colossal squid turned an eye on me as big as a dinner plate, lit from inside, and held it there. I have been seen by the biggest eye in the sea.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SharkRide</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rode a basking shark</label>
+        <description>I caught a basking shark's fin and it carried me all the way down the road in the dark, faster than I have ever gone under water. I want to do it again.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TongueBitten</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a tongue-biter in my mouth</label>
+        <description>A tongue-biter got into my suit and into my mouth, on my tongue, with all its legs, to eat it and live there instead. I spat it out. I can still feel it.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StoodInStars</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood in the false stars</label>
+        <description>A school of lumenfish came round me so close it was like standing in the night sky. I had forgotten what the stars looked like.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
