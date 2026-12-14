@@ -989,6 +989,9 @@ namespace OpenSeas
             { "PondMussels",   new[] { Y("Silver", 0, 2) } },                                              // round 469: the millpond's mussels (a seed pearl or two)
             { "EelTraps",      new[] { Y("WoodLog", 1, 3) } },                                              // round 469: the leat's eel traps
             { "GoneToSeed",    new[] { Y("RawPotatoes", 1, 4) } },                                          // round 469: the miller's garden
+            { "BeeFlowers",    new[] { Y("MedicineHerbal", 0, 1) } },                                       // round 470: the apiary's flower beds
+            { "LimeBracts",    new[] { Y("Hay", 1, 2) } },                                                  // round 470: under the limes
+            { "BlownSkeps",    new[] { Y("Hay", 2, 4), Y("InsectJelly", 0, 1) } },                          // round 470: the skeps blown over by the lane
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin

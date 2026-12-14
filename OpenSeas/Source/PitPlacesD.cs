@@ -547,6 +547,33 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 470) the flower beds, the floor of the lime grove and the field by the south lane were bare: in the beds
+            // what was sown for the bees, lavender, borage, clover, still in flower; under the limes the fallen bracts and
+            // the bumblebees that fell drunk on the nectar; out by the lane the straw skeps blown off their stands. After
+            // the rim, never by the hole or beside anything standing
+            ThingDef flowD = F("BeeFlowers"), bractD = F("LimeBracts"), blownD = F("BlownSkeps");
+            CellRect beds = Span(g.minX + 7, cot.maxZ + 3, cx - 4, cz - 4), grove = Span(cx + 5, shed.maxZ + 2, g.maxX - 4, cz - 4);
+            for (int sx = 8; flowD != null && bractD != null && blownD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    ThingDef what;
+                    if (beds.Contains(c)) { what = flowD; if (!Chance(0.6f)) continue; }
+                    else if (grove.Contains(c)) { what = bractD; if (!Chance(0.5f)) continue; }
+                    else if (!g.ExpandedBy(3).Contains(c) && c.z < g.minZ && Mathf.Abs(c.x - cx) <= 30) { what = blownD; if (!Chance(0.45f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED CANAL LOCK. "A lock-keeper's cottage and a flight of locks sunk whole: the stone chambers with their

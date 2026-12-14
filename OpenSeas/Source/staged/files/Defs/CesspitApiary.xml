@@ -18,4 +18,46 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Round 470: the apiary's flower beds, the lime grove's fallen bracts and the skeps blown over by the lane (PitPlacesD.cs, the end of ApiaryLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeeFlowers</defName>
+    <label>bee flowers</label>
+    <description>What the beekeeper sowed in the beds for the bees, still in flower in the dark: lavender in grey-violet spikes, borage hanging its blue stars, white heads of clover. Nothing comes to them now, and they go on flowering anyway. Taken apart: a few herbs worth drying.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeeFlowers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LimeBracts</defName>
+    <label>fallen lime bracts</label>
+    <description>The floor under the limes: pale green bracts like tongues, each with its little cluster of round seeds on a stalk, and among them the bumblebees, black and gold and white-tailed, lying on their backs with their legs folded. Under every lime in high summer there are some, drunk on the nectar and never got up. Here there are a great many. Taken apart: a handful of dry litter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LimeBracts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlownSkeps</defName>
+    <label>blown skeps</label>
+    <description>Straw skeps blown off their stands and rolled out into the field by the lane, lying on their sides with the coils of straw showing and the old comb hanging dark inside the mouth; one has burst. Whatever blew them over came from the apiary's side. Taken apart: straw, and sometimes a little old honey.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlownSkeps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
