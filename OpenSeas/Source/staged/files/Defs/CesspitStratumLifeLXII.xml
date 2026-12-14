@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXII (PitStratumLifeLXII.cs, 14 Dec): a fifth creature by day for the drowned smithy, the drowned brewery, the drowned ropewalk and the drowned apiary. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RaspFilefish</defName>
+    <label>rasp filefish</label>
+    <description>A rasp filefish of the drowned smithy: a deep, flat filefish of dull steel, crosshatched all over like a farrier's rasp, with one tall spine of a first dorsal fin, a little pointed beak of a mouth, and its tail stalk brown and grained like the rasp's wooden handle, with a brass band where the ferrule would be. It trues worn edges. Tough-skinned, but sweet under it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RaspFilefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HopPipefish</defName>
+    <label>hop pipefish</label>
+    <description>A hop pipefish of the drowned brewery: a long thin pipefish clad all over in overlapping pale green bracts like a hop cone, with a tube of a snout and a little tuft like a cone on its head. It smells of hops, strongly, and divers near it go drowsy and calm. A mouthful, bitter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HopPipefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SpinnersGunnel</defName>
+    <label>spinner's gunnel</label>
+    <description>A spinner's gunnel of the drowned ropewalk: a long, eel-like gunnel of hemp tan, laid all down its length in spiral strands like rope, with a row of dark spots along its long dorsal fin and its tail end frayed out like a rope's end. It spins loose hemp into yarn, swimming backwards. Bony, but good in a stew.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpinnersGunnel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HoneycombMoray</defName>
+    <label>honeycomb moray</label>
+    <description>A honeycomb moray of the drowned apiary: a moray of honey gold netted all over in dark hexagons like comb, with tube nostrils and a golden eye. It lives under the bee benches, and is warm to the touch, warm as a hive in summer, and coils round divers who are cold. Rich, sweetish meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoneycombMoray</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

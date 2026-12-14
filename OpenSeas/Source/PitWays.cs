@@ -687,6 +687,10 @@ namespace OpenSeas
             { "Fish_Pit_ChristeningSprat", Curious },  // I name this diver
             { "Fish_Pit_MillersThumb", Curious },      // feel that
             { "Fish_Pit_ThumbprintLoach", Curious },   // hands like this
+            { "Fish_Pit_RaspFilefish", Curious },      // that edge wants truing
+            { "Fish_Pit_HopPipefish", Curious },       // shut your eyes
+            { "Fish_Pit_SpinnersGunnel", Curious },    // walk it backwards
+            { "Fish_Pit_HoneycombMoray", Curious },    // come in out of the cold
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

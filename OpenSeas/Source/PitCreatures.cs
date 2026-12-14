@@ -110,6 +110,7 @@ namespace OpenSeas
             "Fish_Pit_CompositorBlenny", "Fish_Pit_WaxAngelfish", "Fish_Pit_FirehouseMolly", "Fish_Pit_LoupeGoby",
             "Fish_Pit_BowlingPuffer", "Fish_Pit_MatronWrasse", "Fish_Pit_ForecastTetra", "Fish_Pit_AldermanGrouper",
             "Fish_Pit_SparkPlugBlenny", "Fish_Pit_ChristeningSprat", "Fish_Pit_MillersThumb", "Fish_Pit_ThumbprintLoach",
+            "Fish_Pit_RaspFilefish", "Fish_Pit_HopPipefish", "Fish_Pit_SpinnersGunnel", "Fish_Pit_HoneycombMoray",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -699,6 +700,10 @@ namespace OpenSeas
                 case "Fish_Pit_ChristeningSprat": return i == 0 ? "mouth" : "tail";
                 case "Fish_Pit_MillersThumb": return i == 0 ? "wide mouth" : "gill spine";
                 case "Fish_Pit_ThumbprintLoach": return i == 0 ? "mouth" : "barbels";
+                case "Fish_Pit_RaspFilefish": return i == 0 ? "little beak" : "file spine";
+                case "Fish_Pit_HopPipefish": return i == 0 ? "tube snout" : "tail";
+                case "Fish_Pit_SpinnersGunnel": return i == 0 ? "mouth" : "frayed tail";
+                case "Fish_Pit_HoneycombMoray": return i == 0 ? "jaws" : "tail";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";
