@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLVI (PitSpeciesEventsXLVI.cs, 14 Dec): the liopleurodon's scent of blood, the nebula eel's constellation. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Scented</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>smelled by a liopleurodon</label>
+        <description>A liopleurodon turned its head and pointed it straight at me from right across the trench, and held it there. It could smell my wound. It did not come. It did not have to.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WormStars</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw home's stars in a worm</label>
+        <description>A glowing worm lay down on the dust and its lights were the stars I used to look at from home, every one in its place. Then it moved and they were only lights again. I knew them, though.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

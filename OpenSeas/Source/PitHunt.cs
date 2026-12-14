@@ -382,6 +382,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XLIV: " + e, 81241481); }
             try { PitSpeciesEventsXLV.Tick(map); } // species events XLV: the buried shock, the whale's lullaby, the sailing colony, the mane's nursery, the box jelly's eyes, the crushed shells (PitSpeciesEventsXLV.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XLV: " + e, 81241489); }
+            try { PitSpeciesEventsXLVI.Tick(map); } // species events XLVI: the round mouth, the rising shell, the iron moult, the scent of blood, the salt shape, the frost flowers, the worm's constellation (PitSpeciesEventsXLVI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XLVI: " + e, 81241498); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)
