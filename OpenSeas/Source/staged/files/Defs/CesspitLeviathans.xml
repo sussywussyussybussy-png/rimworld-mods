@@ -7626,4 +7626,187 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- ============================================================ The Bloodletter (the beating heart, sooner by taking the physicians' things, or killing the bloodworms; PitBloodletter.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bloodletter</defName>
+    <label>the Bloodletter</label>
+    <description>A leech the length of a barge, fastened somewhere on the beating heart and feeding on it: soft and ringed and heavy, olive-black striped down its back in orange, a sucker at its tail as wide as a cart wheel and at its head a smaller one with three white jaws in a Y, each a saw of tiny teeth. The physicians came down to take it off the heart, and left their bags and jars behind. Its blood sets into a black pudding; its pale flesh is good raw, sliced thin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bloodletter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBloodletterJaws</defName>
+    <label>the Bloodletter's jaws</label>
+    <description>The Bloodletter's three jaws, cut out of its head sucker and set on a brass stand the way a physician sets out his instruments: three white blades in a Y, each a saw of tiny teeth, that met in the middle and left a mark like a three-pointed star on whatever they bit. A brass plate on the stand gives the date, and the depth.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBloodletterJaws</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Bloodletter</defName>
+    <label>bloodletter black pudding</label>
+    <description>The Bloodletter's blood, of which there is a great deal, set with oats and back fat and a little pepper in a length of its own ringed skin, boiled, then sliced thick and fried crisp at the edges, served with a fried egg and an apple sauce. Whoever eats it, their heart beats stronger for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBloodletter</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.1</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_BloodletterCarpaccio</defName>
+    <label>bloodletter carpaccio</label>
+    <description>The Bloodletter's flesh, pale as veal under the dark skin, sliced so thin the plate shows through, laid in overlapping rounds, dressed with lemon and oil, salt flakes and a few dark leaves. Whoever eats it bleeds half as fast for a day, the way its own bites closed over.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBloodletterCarpaccio</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitBloodletterPudding</defName>
+    <label>a strong heart</label>
+    <description>Bloodletter black pudding, and for a day the eater's heart beats stronger.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.2, 0.2)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitBloodletterThin</defName>
+    <label>the Bloodletter's closing</label>
+    <description>Bloodletter carpaccio, and for a day the eater bleeds half as fast.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.75, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <totalBleedFactor>0.5</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Bloodletter</defName>
+    <label>make bloodletter black pudding</label>
+    <description>Set the Bloodletter's blood with oats and back fat in a length of its own skin, boil it, then slice and fry it. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making bloodletter black pudding.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Bloodletter</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Bloodletter</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Bloodletter>1</OS_Dish_Signature_Bloodletter>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_BloodletterCarpaccio</defName>
+    <label>make bloodletter carpaccio</label>
+    <description>Slice the Bloodletter's pale flesh raw, thin as paper, and dress it with lemon, oil and salt. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making bloodletter carpaccio.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Bloodletter</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Bloodletter</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_BloodletterCarpaccio>1</OS_Dish_Signature_BloodletterCarpaccio>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

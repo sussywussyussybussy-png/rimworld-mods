@@ -1291,6 +1291,29 @@ read kept in `PitLeviathans.loreRead`), or in what is drawn and carved there. Th
 touch a diver themselves, and they fill the floor with patterns, every shot of which is warned before it lands, so a
 diver who watches the floor and keeps moving takes nothing.
 
+### 34. The Bloodletter — the beating heart (the first below the unbottom)
+
+A leech the length of a barge, fastened somewhere on the great heart and feeding on it: soft, ringed and heavy,
+olive-black striped orange down its back, a ruffled frill along its flanks, a tail sucker as wide as a cart wheel and a
+head sucker opening on three white jaws in a Y. The physicians came down to take it off the heart; their bags, leech
+jars, listening trumpets and stitches are what the layer is furnished with.
+
+- **Why it comes:** by itself while divers are on the heart; sooner when they take the physicians' things (a
+  physician's bag, a leech jar, a listening trumpet, the tin hearts); soonest when they kill the bloodworms that feed
+  with it. Omen: the beat quickens, and the clots come up through the floor and stay up.
+- **The beat:** everything it does lands on the heart's beat (60 ticks; 42 enraged). Learn the beat, step between.
+- **The loop:** far off, it reaches sucker first through where the diver stands and pulls itself after (bite). Every
+  bite it lands, it feeds and heals a little.
+- **Lub-dub:** near, rings go out from it two to a beat, each with one gap that turns a little each beat.
+- **The bleed:** further, a cross of open veins through the diver, turning on every beat.
+- **The clots:** far, a chequerboard round the diver, black squares then white, on the beat.
+- **Signature, the heart stops:** a long still moment, then ring on ring out from it, but for one quiet ring; enraged,
+  again with another; at its last stand lub-dub too. Volley: the clots follow you. Last stand: the heart starts again.
+- **It fights to the end.**
+- **Dishes:** bloodletter black pudding (cooked; BloodPumping +0.15 for a day) and bloodletter carpaccio (raw; bleeds
+  half as fast for a day).
+- **Slain:** its jaws on a brass stand (OS_PitBloodletterJaws), medicine, herbal medicine and silver.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1383,3 +1406,6 @@ diver who watches the floor and keeps moving takes nothing.
 4. Later: leviathans for the strata below the unbottom. The first is the Lash Viper of the open eye (13 Dec).
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
+6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec). The rest of the strata (the drowned
+   hall, the library, the glass garden, the bell field, the orchard, the underside, the kitchen, the salt cathedral...)
+   are still without one.

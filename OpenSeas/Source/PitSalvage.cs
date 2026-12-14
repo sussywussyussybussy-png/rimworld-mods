@@ -95,6 +95,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Sounder's floor: " + e, 81241587); }
             try { RoadMother.Taken(previousMap, parent.Position, parent.def.defName); }      // the hunters' things or her shed scales taken (PitRoadMother.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Road-Mother's road: " + e, 81241596); }
+            try { Bloodletter.Taken(previousMap, parent.Position, parent.def.defName); }      // the physicians' things taken (PitBloodletter.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Bloodletter's heart: " + e, 81241613); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try

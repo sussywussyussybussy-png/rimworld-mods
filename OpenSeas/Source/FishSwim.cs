@@ -299,6 +299,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Sounder's kind: " + e, 81241586); }
             try { RoadMother.Killed(this); }                       // one of her serpents killed, on the leviathan's road (PitRoadMother.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Road-Mother's kind: " + e, 81241595); }
+            try { Bloodletter.Killed(this); }                      // one of the bloodworms feeding with it killed, on the beating heart (PitBloodletter.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Bloodletter's kind: " + e, 81241612); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)
