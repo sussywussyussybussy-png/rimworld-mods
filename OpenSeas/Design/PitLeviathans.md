@@ -1953,6 +1953,51 @@ stalked eyes look over the lid. The little thimble hermits of the office are its
     - steel 30-50 (the bicycles and the birdcage)
     - gold 6-14 (the rings)
 
+### 53. The Firmament — the drowned observatory
+
+A basket star as wide as the dome: a brittle star whose five arms fork, and fork again, and again, into thousands of
+fine curled tips, and every tip lit faintly like a star. By day it lies folded up in the dark of the dome like a fist;
+at night it opens and hangs across the whole hall like a net, a sky. That is what the telescopes were always pointing
+at, in the floor: its reflection. The orrery brittle stars that walk the floor with planets on their arms are its brood.
+
+- **Why it comes:**
+  - By itself while divers are in the observatory, and more at night (eight in the evening to five in the morning),
+    when it opens.
+  - Sooner when divers chart a constellation in the floor: what they are charting is it, and it feels itself looked at.
+  - Sooner when they take apart the telescopes, the floor's lights, the orreries, the chart drawers and chests, the
+    chart tables, the star plates, the lens shards or the dome sheets.
+  - Soonest when they kill an orrery brittle star, one of its brood.
+  - Omen: every light in the floor goes out at once, then comes back on one by one from the walls inward, as if
+    something were being drawn across the dome, and every telescope in the hall turns by itself to point up.
+- **The arms:** a diver within reach, three times in five. Its five arms sweep the floor round it, sweep after sweep,
+  each turned a little further round (blunt, a stun). Enraged, more sweeps. Walk round with the gap between two arms.
+- **The constellation:** a diver further off, three times in five. Points of light flare in the floor round the diver,
+  one under their feet, then the lines of the constellation are drawn between them in order (burn, a stun). Enraged, a
+  second constellation after. Step off the point, then off the lines.
+- **The meteors:** otherwise. Rows of meteors come down across the diver, marching from one side to the other, each row
+  with its gap a little to one side of the last (blunt, a stun). Enraged, more rows. Step into each gap as it comes.
+- **Signature, the eclipse:** its dark centre comes down over the diver like a black moon, then its corona flares round
+  where the moon was (blunt, then burn, a long stun). From the second phase, a second eclipse beside the first. At its
+  last stand, the constellation after. Step out from under the moon, then back in before the corona.
+- **Volley:** "its arm tips fling their light at you", a fan (burn). **Desperation:** "every star in its sky falls at
+  once", the rain.
+- **It fights to the end.**
+- **Dishes:**
+  - Star roe gunkan. The gold roe from the root of each of its five arms, raw, in rings of nori round rice, five to a
+    slate like the points of a star. Raw. For a day, sight +0.1: the eater sees as the stars do.
+  - Firmament tempura. Its fine curled arm tips battered and fried so they keep their curl, scattered over a black plate
+    with salt like a night sky. Cooked, a stove too. For a day, research +0.12: the eater's mind runs out among the
+    stars.
+- **Slain:**
+  - Its disc, dried, with five arms coiled round it into crossing rings like an armillary sphere, on a brass stand; it
+    still glows faintly (OS_PitFirmamentSphere).
+  - A star chart of a constellation the colony has charted (or a nameless one), rolled tight, that it kept.
+  - What was caught in its arms:
+    - steel 40-70 (the brass of the telescopes)
+    - gold 8-16 (their fittings)
+    - components 3-6 (the orreries' clockwork)
+    - silver 30-50
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -2046,5 +2091,5 @@ stalked eyes look over the lid. The little thimble hermits of the office are its
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec). The rest of the strata (...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec); the drowned observatory's is the Firmament (14 Dec). The rest of the strata (...)
    are still without one.

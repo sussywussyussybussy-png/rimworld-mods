@@ -622,6 +622,8 @@ namespace OpenSeas
 
         static void Chart(Pawn p, Thing scope, Map map)
         {
+            try { Firmament.Looked(map, p.Position); }      // what they are charting is the Firmament, and it feels itself looked at (PitFirmament.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Firmament, looked at: " + e, 81241771); }
             if (p.skills != null) p.skills.Learn(SkillDefOf.Intellectual, 2000f, true);
             PitLog log = PitLog.Get;
             var left = new List<string>();

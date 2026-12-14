@@ -431,6 +431,7 @@ namespace OpenSeas
             { "Fish_Pit_Bishop", new[] { 0.946f, 0.946f, 0.652f, 0.652f, 0.946f } },
             { "Fish_Pit_Swallow", new[] { 0.938f, 0.938f, 0.670f, 0.670f, 0.938f } },
             { "Fish_Pit_Unclaimed", new[] { 0.946f, 0.946f, 0.723f, 0.625f, 0.946f } },
+            { "Fish_Pit_Firmament", new[] { 0.924f, 0.924f, 0.522f, 0.893f, 0.862f } },
             { "Fish_Pit_Glazier", new[] { 0.938f, 0.929f, 0.853f, 0.616f, 0.938f } },
             { "Fish_Pit_Barrenmaker", new[] { 0.946f, 0.946f, 0.625f, 0.902f, 0.946f } },
             { "Fish_Pit_ZodiacRay", new[] { 0.946f, 0.911f, 0.946f, 0.946f, 0.911f } },

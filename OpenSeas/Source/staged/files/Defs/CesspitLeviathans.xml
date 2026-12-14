@@ -11142,4 +11142,194 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Firmament (the drowned observatory, more at night, sooner by charting a constellation or taking apart its telescopes, floor lights, orreries, chart drawers, chests and tables, star plates, lens shards or dome sheets, soonest by killing an orrery brittle star; PitFirmament.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Firmament</defName>
+    <label>the Firmament</label>
+    <description>A basket star as wide as the drowned observatory's dome: a brittle star whose five arms fork, and fork again, and again, into thousands of fine curled tips, every tip lit faintly like a star. It hung across the dome all along, and the lights in the floor were its reflection. The orrery brittle stars are its brood. The roe at the root of each arm is gold and sweet as an urchin's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Firmament</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFirmamentSphere</defName>
+    <label>the Firmament's sphere</label>
+    <description>The Firmament's disc, dried, with five of its arms coiled round it into rings and the rings set crossing like an armillary sphere, on a brass stand off one of the observatory's telescopes. At night the curled tips hooked over the rings still glow, faintly, and the shadows they throw on the walls are constellations nobody has charted.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFirmamentSphere</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>26</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,190,255,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Firmament</defName>
+    <label>firmament tempura</label>
+    <description>The fine curled tips of the Firmament's arms, battered thin and fried in a moment so they keep their curl, scattered over a black plate with flakes of salt among them like a night sky. They crunch like a cracker and taste of the deep and of brown butter. Whoever eats it finds their mind running out among the stars for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFirmament</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_FirmamentGunkan</defName>
+    <label>star roe gunkan</label>
+    <description>The gold roe from the root of each of the Firmament's five arms, raw, heaped in rings of nori round a little rice, five to a slate set out like the points of a star, with a star of yuzu zest in the middle. It is sweet and briny as an urchin's and cold as the dark between stars. Whoever eats it sees as the stars do for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFirmamentGunkan</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitFirmamentSight</defName>
+    <label>starsight</label>
+    <description>Star roe gunkan, and for a day the eater sees as the stars do.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.9, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitFirmamentMind</defName>
+    <label>among the stars</label>
+    <description>Firmament tempura, and for a day the eater's mind runs out among the stars.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.92, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ResearchSpeed>0.12</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Firmament</defName>
+    <label>make firmament tempura</label>
+    <description>Batter the Firmament's curled arm tips thin, fry them in a moment so they keep their curl, and scatter them over a black plate with salt. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Frying the Firmament's arm tips.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Firmament</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Firmament</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Firmament>1</OS_Dish_Signature_Firmament>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_FirmamentGunkan</defName>
+    <label>make star roe gunkan</label>
+    <description>Take the gold roe from the root of each of the Firmament's five arms and heap it raw in rings of nori round rice, five to a slate like the points of a star. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Setting out star roe gunkan.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Firmament</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Firmament</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_FirmamentGunkan>1</OS_Dish_Signature_FirmamentGunkan>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
