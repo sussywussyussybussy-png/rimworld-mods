@@ -141,6 +141,7 @@ namespace OpenSeas
         public override void FinalizeInit()
         {
             base.FinalizeInit();
+            if (Cesspit.IsSurface(map)) try { Cesspit.Beach(map, map.Tile * 6007 + 17); } catch (Exception e) { Log.Error("[Open Seas] the cesspit, laying its beach: " + e); }
             if (Cesspit.IsSurface(map)) try { Cesspit.Deepen(map); } catch (Exception e) { Log.Error("[Open Seas] the cesspit, deepening its water: " + e); }
             if (Cesspit.IsSurface(map)) try { Cesspit.Unlight(map); } catch (Exception e) { Log.Error("[Open Seas] the cesspit, taking its water's light away: " + e); }
         }

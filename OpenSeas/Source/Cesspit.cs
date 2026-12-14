@@ -192,7 +192,7 @@ namespace OpenSeas
         public override string GetInspectString()
         {
             string b = base.GetInspectString();
-            string s = "Crystal water over the whole of it, a few patches of sand at its edges, and something turning slowly under it.";
+            string s = "Crystal water inside a ring of white sand and out past it, and something turning slowly under the middle.";
             CesspitDive d = CesspitDive.Get;
             if (d != null && d.deepest > 0)
                 s += "\nDeepest reached: " + CesspitLayers.Label(d.deepest) + (d.deepestBy.NullOrEmpty() ? "" : ", by " + d.deepestBy) + ".";
@@ -215,26 +215,7 @@ namespace OpenSeas
             TerrainDef water = DefDatabase<TerrainDef>.GetNamedSilentFail(Cesspit.WaterDef) ?? DefDatabase<TerrainDef>.GetNamedSilentFail("WaterOceanShallow");
             TerrainDef sand = DefDatabase<TerrainDef>.GetNamedSilentFail("Sand") ?? TerrainDefOf.Soil;
             foreach (IntVec3 c in map.AllCells) map.terrainGrid.SetTerrain(c, water);
-            // the beach: a few small patches of sand, only near the edges
-            int patches = Rand.RangeInclusive(5, 8);
-            int w = map.Size.x, h = map.Size.z;
-            for (int k = 0; k < patches; k++)
-            {
-                int side = Rand.Range(0, 4);
-                int inset = Rand.RangeInclusive(2, 7);
-                int along = Rand.Range(10, (side % 2 == 0 ? w : h) - 10);
-                IntVec3 c0 = side == 0 ? new IntVec3(along, 0, inset) : side == 1 ? new IntVec3(w - 1 - inset, 0, along)
-                    : side == 2 ? new IntVec3(along, 0, h - 1 - inset) : new IntVec3(inset, 0, along);
-                float r = Rand.Range(2.2f, 5.2f);
-                float squash = Rand.Range(0.6f, 1.5f);
-                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, r * 1.6f, true))
-                {
-                    if (!c.InBounds(map)) continue;
-                    float dx = (c.x - c0.x) / squash, dz = (c.z - c0.z) * squash;
-                    float d = Mathf.Sqrt(dx * dx + dz * dz) + Rand.Range(-0.8f, 0.8f);
-                    if (d <= r) map.terrainGrid.SetTerrain(c, sand);
-                }
-            }
+            Cesspit.Beach(map, Rand.Int);
         }
     }
 
@@ -300,6 +281,79 @@ namespace OpenSeas
             }
         }
 
+
+        // THE BEACH (the user, 14 Dec: "a circular outline beach"): a ring of white sand round the whirlpool, like an
+        // atoll, with the crystal water inside it (deepening to the whirlpool) and outside it out to the map's edges.
+        // The ring sits at 0.78 of the way from the middle to the nearest edge, 3 to 13 cells wide as it wanders, its
+        // line wobbling a little, with spits of sand into the lagoon and out to sea, three or four channels cut through
+        // it where the water runs in and out (so fish swim through), and a few sand bars out past it. Only shallow
+        // crystal water is turned to sand; on a map made before the ring (CesspitWhirl.FinalizeInit, once) cells with
+        // anything built on them are left as they are.
+        public const float BeachAt = 0.78f;
+        public static void Beach(Map map, int seed)
+        {
+            TerrainDef shallow = DefDatabase<TerrainDef>.GetNamedSilentFail(WaterDef);
+            TerrainDef sand = DefDatabase<TerrainDef>.GetNamedSilentFail("Sand") ?? TerrainDefOf.Soil;
+            if (map == null || shallow == null) return;
+            IntVec3 mid = map.Center;
+            float reach = Mathf.Min(map.Size.x, map.Size.z) * 0.5f, R = reach * BeachAt;
+            // done already: most of the ring is sand
+            int seen = 0;
+            for (int k = 0; k < 24; k++)
+            {
+                IntVec3 c = (mid.ToVector3Shifted() + Vector3Utility.FromAngleFlat(k * 15f) * R).ToIntVec3();
+                if (c.InBounds(map) && map.terrainGrid.TerrainAt(c) == sand) seen++;
+            }
+            if (seen >= 12) return;
+            System.Random r = new System.Random(seed);
+            float a1 = (float)r.NextDouble() * 6.28f, a2 = (float)r.NextDouble() * 6.28f, a3 = (float)r.NextDouble() * 6.28f, a4 = (float)r.NextDouble() * 6.28f;
+            int gaps = 3 + r.Next(2);
+            float[] gapAt = new float[gaps];
+            float g0 = (float)r.NextDouble() * 6.28f;
+            for (int i = 0; i < gaps; i++) gapAt[i] = g0 + i * 6.2832f / gaps + ((float)r.NextDouble() - 0.5f) * 0.9f;
+            float gapHalf = 2.4f / R;       // about five cells wide
+            bool old = map.listerBuildings != null && map.listerBuildings.allBuildingsColonist.Count > 0;
+            int n = 0;
+            foreach (IntVec3 c in map.AllCells)
+            {
+                if (map.terrainGrid.TerrainAt(c) != shallow) continue;
+                float dx = c.x - mid.x, dz = c.z - mid.z, d = Mathf.Sqrt(dx * dx + dz * dz);
+                if (d < R - 14f || d > R + 14f) continue;
+                float th = Mathf.Atan2(dz, dx);
+                float line = R * (1f + 0.035f * Mathf.Sin(2f * th + a1) + 0.02f * Mathf.Sin(5f * th + a2));
+                float half = 4.2f + 1.6f * Mathf.Sin(3f * th + a3) + 0.9f * Mathf.Sin(7f * th + a4);
+                float spit = Mathf.Max(0f, Mathf.Sin(9f * th + a2 + a3)) ; spit = spit * spit * spit * 5f;      // spits now and then
+                float jitter = Mathf.Abs((c.x * 73856093) ^ (c.z * 19349663)) % 100 / 100f * 1.4f - 0.7f;
+                float off = d - line + jitter;
+                bool on = off >= -(half + spit * (Mathf.Sin(th * 4f + a1) > 0f ? 1f : 0f)) && off <= half + spit * (Mathf.Sin(th * 4f + a1) > 0f ? 0f : 1f);
+                if (!on) continue;
+                bool gap = false;
+                for (int i = 0; i < gaps && !gap; i++)
+                {
+                    float da = Mathf.Abs(Mathf.DeltaAngle(th * Mathf.Rad2Deg, gapAt[i] * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
+                    if (da < gapHalf * (1f + 0.25f * jitter)) gap = true;
+                }
+                if (gap) continue;
+                if (old && c.GetFirstBuilding(map) != null) continue;
+                map.terrainGrid.SetTerrain(c, sand); n++;
+            }
+            // a few sand bars out past the ring
+            int bars = 3 + r.Next(4);
+            for (int k = 0; k < bars; k++)
+            {
+                float th = (float)r.NextDouble() * 360f, at = R + 8f + (float)r.NextDouble() * Mathf.Max(2f, reach - R - 12f);
+                IntVec3 c0 = (mid.ToVector3Shifted() + Vector3Utility.FromAngleFlat(th) * at).ToIntVec3();
+                float rad = 1.6f + (float)r.NextDouble() * 2.2f, squash = 0.6f + (float)r.NextDouble() * 0.9f;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, rad * 1.7f, true))
+                {
+                    if (!c.InBounds(map) || map.terrainGrid.TerrainAt(c) != shallow || (old && c.GetFirstBuilding(map) != null)) continue;
+                    float ex = (c.x - c0.x) / squash, ez = (c.z - c0.z) * squash;
+                    float jitter = Mathf.Abs((c.x * 83492791) ^ (c.z * 50331653)) % 100 / 100f * 1.2f - 0.6f;
+                    if (Mathf.Sqrt(ex * ex + ez * ez) + jitter <= rad) { map.terrainGrid.SetTerrain(c, sand); n++; }
+                }
+            }
+            if (old) Log.Message("[Open Seas] the cesspit: laid its ring of beach (" + n + " cells of sand).");
+        }
 
         public static bool IsSurface(Map m) { return m != null && m.Parent is CesspitSite; }
 
@@ -418,7 +472,7 @@ namespace OpenSeas
                     {
                         cw.toldLetter = true;
                         Find.LetterStack.ReceiveLetter("The cesspit",
-                            "The water here is clearer than glass and very still. A few scraps of sand break it at the edges, and that is all the land there is.\n\nThings swim in it that swim nowhere else, and down in the middle something turns slowly, a darkness in the clear water, as if the sea had a drain.",
+                            "The water here is clearer than glass and very still. A ring of white sand goes round it, like the rim of a bowl, broken by a few channels where the water runs in and out, and that is all the land there is.\n\nThings swim in it that swim nowhere else, and down in the middle something turns slowly, a darkness in the clear water, as if the sea had a drain.",
                             LetterDefOf.NeutralEvent, new LookTargets(map.Center, map));
                     }
                 }
