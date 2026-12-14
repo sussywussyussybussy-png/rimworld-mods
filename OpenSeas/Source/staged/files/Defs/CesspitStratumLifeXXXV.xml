@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXV (PitStratumLifeXXXV.cs, 14 Dec): three creatures by day and one by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BargeHorse</defName>
+    <label>barge horse</label>
+    <description>A barge horse of the drowned canal lock: a stocky brown seahorse with a pale blaze down its long face, a row of brass discs hung on its neck like a horse's brasses and a frayed tow line trailing behind it for a narrowboat that is not there. It plods the towpath up the flight of locks and down again all day, and anyone who walks beside it a while learns how a big slow animal is led.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BargeHorse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tumbler</defName>
+    <label>tumbler</label>
+    <description>A tumbler of the drowned pigeon loft: a little slate-blue fish, its throat shot with iridescent green and violet like a pigeon's neck, a racing ring on one fin. It swims up off the loft roof as high as it can and comes down turning over and over backwards, for no reason anybody has found, and then goes straight back up to do it again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tumbler</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pupilfish</defName>
+    <label>pupilfish</label>
+    <description>A pupilfish of the open eye: a round black fish ringed gold and brown about its middle exactly like an iris, that hangs still in the water and looks at things. When it looks at you, you find you are looking back down the line of its gaze, steady, the way one sights down a barrel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pupilfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FortuneJelly</defName>
+    <label>fortune-teller</label>
+    <description>A fortune-teller of the drowned fairground: a hooded violet jelly, its bell fringed with gold like the curtain of a booth, trailing a long dark veil, with a little glass ball glowing inside it. It drifts between the stalls at night, when the lights are down, and stops in front of people, and the ball clouds and clears.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FortuneJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

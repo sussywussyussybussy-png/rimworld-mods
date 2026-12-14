@@ -579,6 +579,10 @@ namespace OpenSeas
             { "Fish_Pit_PotterAngel", Shy },                 // it goes into a jug and does not come out
             { "Fish_Pit_Blacksmith", Curious },              // it comes to see what wants mending
             { "Fish_Pit_Barrelfish", Shy },                  // it backs into its barrel
+            { "Fish_Pit_BargeHorse", Curious },              // it comes to be led
+            { "Fish_Pit_Tumbler", Shy },                     // up and over and away
+            { "Fish_Pit_Pupilfish", Curious },               // it comes to look at you
+            { "Fish_Pit_FortuneJelly", Curious },            // it comes to tell your fortune
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
