@@ -60,4 +60,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 471: the BeeFlowers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BeeFlowersLit</defName>
+    <label>bee flowers, as bees see them</label>
+    <description>The bee flowers at night: they show what the bees saw, violet light running down every petal in the lines that led a bee to the nectar, the leaves gone black around them. No one sowed them to be seen like this. Taken apart: a few herbs worth drying, and the light goes out of them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BeeFlowersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(190,150,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -61,4 +61,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 471: the PondMussels's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PondMusselsLit</defName>
+    <label>swan mussels, shining</label>
+    <description>Swan mussels at night: the gaping ones hold what little light there is in their nacre, so the bed of the dry pond is dotted with faint blue-pink shines, like the moon in puddles that are not there. Taken apart: now and then a seed pearl.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PondMusselsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,196,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

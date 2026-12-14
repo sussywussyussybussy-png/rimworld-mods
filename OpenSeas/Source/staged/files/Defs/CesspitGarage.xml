@@ -42,4 +42,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 471: the Hubcaps's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HubcapsLit</defName>
+    <label>hubcaps, glinting</label>
+    <description>Hubcaps at night: the petrol pump globes on the forecourt are lit, though nothing has pumped petrol here in a lifetime, and the chrome of every cap rolled out past the shops catches their glow along one side, a warm curve of light in the dark. Taken apart: a little steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HubcapsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,214,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
