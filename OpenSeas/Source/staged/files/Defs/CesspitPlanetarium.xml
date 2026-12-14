@@ -30,4 +30,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 492: the ZodiacPavers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ZodiacPaversLit</defName>
+    <label>zodiac pavers, star-painted</label>
+    <description>The zodiac pavers at night: the brass rings and the signs were filled with luminous star paint, the same the lecturer used on the dome charts, and with the house lights gone they come up pale blue, so the corners of the dome square are a chart of their own laid on the floor. Taken apart: a slab, and blue on the fingers for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ZodiacPaversLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -37700,4 +37700,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 492: the ConfettiDrifts's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ConfettiDriftsLit</defName>
+    <label>confetti drifts, glowing</label>
+    <description>The confetti drifts at night: someone threw the glow-paper kind, and every fleck in the drifts gives back a faint candy light, pink and lemon and violet, while the paper streamers lie pale over them like chalk lines. Taken apart: nothing. It is confetti.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ConfettiDriftsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,170,220,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

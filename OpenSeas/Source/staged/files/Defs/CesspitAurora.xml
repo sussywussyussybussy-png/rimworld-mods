@@ -333,4 +333,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 492: the MeltPools's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MeltPoolsLit</defName>
+    <label>melt pools, aurora-lit</label>
+    <description>The melt pools at night: the green and rose bands that lie in the water are not reflections after all, they burn on their own, slow and drifting, so each little pool on the shelf holds a piece of a sky nobody down here can see. The ice rim catches it. Taken apart: water, and cold hands.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MeltPoolsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
