@@ -182,7 +182,7 @@ namespace OpenSeas
             if (!Once("archivist", divers, f, 6f, out who)) return;
             Learn(who, SkillDefOf.Intellectual, ReadXp);
             Say(map, f, who, "*shh*", new Color(0.85f, 0.5f, 0.25f),
-                "The old archivist of the drowned library, which goes up and down the aisles all day with fallen books in its long arms, stopped by " + who.LabelShort + " this afternoon and looked at them for a long time with its little sad eyes, and then gave them the book it has carried about longer than any, the one nobody else would take. They sat down on the floor of the aisle and read it, the swollen pages turning slowly in the water. It is written in nothing anyone can read, and they understood quite a lot of it.");
+                "The old archivist of the drowned library, the great shaggy orange frogfish that walks the aisles all day on its arm-like fins with a fallen book hugged to it, stopped by " + who.LabelShort + " this afternoon and looked at them for a long time with its little deep-set eyes, and then gave them the book it has carried about longer than any, the one nobody else would take. They sat down on the floor of the aisle and read it, the swollen pages turning slowly in the water. It is written in nothing anyone can read, and they understood quite a lot of it.");
         }
 
         static void Tasting(Map map, FishPawn f, List<Pawn> divers)
@@ -218,7 +218,7 @@ namespace OpenSeas
             if (!Once("prompt", divers, f, 6f, out who)) return;
             Remember(who, LinesThought);
             Say(map, f, who, "*line!*", new Color(0.85f, 0.85f, 0.95f),
-                "As " + who.LabelShort + " crossed the stage of the drowned theatre the prompt crab, the grey songbird who lives in the prompt box and knows every play, sang them a line, a little too loudly, the way it does. And they found they knew the next one, and the one after, and the whole speech, and they gave it, there under the great curtain, to two thousand empty red seats.");
+                "As " + who.LabelShort + " crossed the stage of the drowned theatre the prompt crab, the grey croaking gourami that lives in the prompt box and knows every play, croaked them a line, a little too loudly, the way it does. And they found they knew the next one, and the one after, and the whole speech, and they gave it, there under the great curtain, to two thousand empty red seats.");
         }
 
         static void Tour(Map map, FishPawn f, List<Pawn> divers)

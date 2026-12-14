@@ -763,7 +763,7 @@ namespace OpenSeas
                 case "Fish_Pit_WhiteCell": return i == 0 ? "engulf" : "pseudopod";
                 case "Fish_Pit_Batfish": return i == 0 ? "lips" : "fins";
                 case "Fish_Pit_Sexton": return i == 0 ? "teeth" : "claws";
-                case "Fish_Pit_Archivist": return i == 0 ? "hands" : "teeth";
+                case "Fish_Pit_Archivist": return i == 0 ? "arm fins" : "wide mouth";
                 case "Fish_Pit_CandleJelly": return i == 0 ? "bill" : "wings";
                 case "Fish_Pit_Jewelfish": return i == 0 ? "beak" : "helmet";
                 case "Fish_Pit_GlassEel": return i == 0 ? "mouth" : "tail";
@@ -871,7 +871,7 @@ namespace OpenSeas
                 case "Fish_Pit_BathMatron": return i == 0 ? "jaws" : "bulk";
                 case "Fish_Pit_Usherfish": return i == 0 ? "mouth" : "fins";
                 case "Fish_Pit_CurtainJelly": return i == 0 ? "beak" : "tail";
-                case "Fish_Pit_PromptCrab": return i == 0 ? "beak" : "wings";
+                case "Fish_Pit_PromptCrab": return i == 0 ? "pointed mouth" : "thread fins";
                 case "Fish_Pit_GhostLightJelly": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_Understudy": return i == 0 ? "fangs" : "claws";
                 case "Fish_Pit_FootlightSnail": return i == 0 ? "mandibles" : "lantern";
@@ -1132,7 +1132,7 @@ namespace OpenSeas
                 case "Fish_Pit_TarSnail": return i == 0 ? "jaws" : "legs";
                 case "Fish_Pit_SailJelly": return i == 0 ? "bill" : "fins";
                 case "Fish_Pit_KeelEel": return i == 0 ? "bill" : "feet";
-                case "Fish_Pit_PlumbLineCuttle": return i == 0 ? "jaws" : "legs";
+                case "Fish_Pit_PlumbLineCuttle": return i == 0 ? "beak" : "arms";
                 case "Fish_Pit_AdzeShark": return i == 0 ? "jaws" : "claws";
                 case "Fish_Pit_FigureheadWhale": return i == 0 ? "teeth" : "claws";
                 case "Fish_Pit_MillstoneCrab": return i == 0 ? "teeth" : "tail";

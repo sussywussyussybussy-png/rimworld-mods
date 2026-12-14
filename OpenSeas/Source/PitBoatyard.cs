@@ -2,7 +2,7 @@
 // slipway running down into the dark with a launching cradle on it (OS_PitFeature_Slipway), a shed with a half-built
 // boat standing in its frames, a steam box for bending planks, ropes and blocks and tar pots, wide tarred planking
 // (OS_PitBoatyardPlanking), and along the shed wall a board of sixteen boats' names, painted and never launched. By day
-// caulking termites, tar stingless bees and canvas sailfish; at night keel bitterns, plumb-line bagworms, and the adze
+// caulking termites, tar stingless bees and canvas sailfish; at night keel bitterns, plumb-line cuttles, and the adze
 // wolverine, which hunts. Very rarely the figurehead thylacoleo.
 // Redesign 39 (9 Dec): these were a crab, a snail, a jelly, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - A LAUNCH (round 1020). A diver who stands at a slipway (within Reach) LaunchLooks looks, once a dive each
@@ -23,7 +23,7 @@
 //    loses ShaveFrac of its hit points (never below 1). Then the wolverine stops to look at the shaving curling away, a
 //    short stun (ShaveStun), and it will not shave that diver again for ShaveCool ticks (shavedAt, by diver).
 //    ErrorOnce 81224287.
-//  - Showing true (round 1024). The plumb-line bagworm hangs dead straight down on its silk, like a plumb bob, and shows true for
+//  - Showing true (round 1024). The plumb-line cuttle hangs dead straight down on its thread, like a plumb bob, and shows true for
 //    anyone who looks. A diver within PlumbReach of one, once a dive each (trueBy), lines their eye up with it and
 //    keeps the line: OS_PitTrue for a while (a steadier aim). ErrorOnce 81224288.
 //  - The launching party (round 1025). At high water, PartyHour, once a dive (launchParty): if PartyCrowd or more
@@ -391,7 +391,7 @@ namespace OpenSeas
                 try { if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd); }
                 catch (Exception e) { try { Log.ErrorOnce("[Open Seas] PitBoatyard.ShowTrue: " + e, 81224288); } catch { } }
                 MoteMaker.ThrowText(c.DrawPos, map, "*true*", 4f);
-                Messages.Message("A plumb-line bagworm hung dead still beside " + p.LabelShort + " in the dark of the drowned boatyard, its heavy grey case straight down from nothing on its silk, like a plumb bob on its line, and " + p.LabelShort + " lined their eye up with it the way a shipwright checks a frame, and found they could keep the line. Their aim will be steadier for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("A plumb-line cuttle hung dead still beside " + p.LabelShort + " in the dark of the drowned boatyard, its grit-crusted grey mantle straight down from nothing on its one fine thread and its arms gathered to a point, like a plumb bob on its line, and " + p.LabelShort + " lined their eye up with it the way a shipwright checks a frame, and found they could keep the line. Their aim will be steadier for a while.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 

@@ -7,7 +7,7 @@
 // ErrorOnce 81224417.
 // THE ARCHIVIST'S PAGE (round 1512, Fetch, Handed). "The archivist knows where everything is, and will not say": it
 // will not say, but it will show. Once a diver (anyone, not only the clever ones, though not a diver who cannot read at
-// all) has stood at an unread shelf for two looks, an archivist orangutan on the layer within 30 cells, calm and on its
+// all) has stood at an unread shelf for two looks, an archivist frogfish on the layer within 30 cells, calm and on its
 // feet, ambles over with its armful of fallen books (a walk). When it is within three cells it takes one out, opens it at
 // a page and holds it out: the shelf is read there and then (the experience, and the history piece if not yet given
 // this visit, as before), with "*the right page*", and the diver gets "handed the right page" (OS_PitThought_
@@ -134,7 +134,7 @@ namespace OpenSeas
                     handed.Add(map.uniqueID);
                     arch = null;
                     PitThoughts.Give(p, PageThought);
-                    Messages.Message("An archivist orangutan has come down the aisle to " + p.LabelShort + ", taken one swollen book out of the armful it carries, opened it at a page without looking, and held it out, and waited while " + p.LabelShort + " read it. It knows where everything is. It still will not say.",
+                    Messages.Message("An archivist frogfish has come down the aisle to " + p.LabelShort + ", taken one swollen book out of the armful it carries, opened it at a page without looking, and held it out, and waited while " + p.LabelShort + " read it. It knows where everything is. It still will not say.",
                         new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                 }
                 if (piece)
@@ -282,7 +282,7 @@ namespace OpenSeas
                 new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // an archivist orangutan on the layer that can come and help (round 1512)
+        // an archivist frogfish on the layer that can come and help (round 1512)
         static FishPawn FindArchivist(Map map)
         {
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;

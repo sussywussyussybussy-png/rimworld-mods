@@ -26,7 +26,7 @@
 //    stage (within six steps), performs: every part it has ever learned, alone, to an empty house. A diver who sits in
 //    the house and watches (within ten steps of it, not on the stage themselves) for six looks, about a quarter of an
 //    hour, is the first audience it has ever had. It takes its bow; the diver applauds (the understudy is a margay since redesign 81; the curtain jellies golden pheasants, the prompt
-//    crab a mockingbird, the ghost-light jelly a fennec and the footlight snails fireflies); and it is a different shark. It
+//    crab a mockingbird (a croaking gourami since redraw 581), the ghost-light jelly a fennec and the footlight snails fireflies); and it is a different shark. It
 //    never hunts again this dive (PitMapMemory.understudyApplauded; any hunting it starts is given up), the diver feels
 //    it ("the understudy's big night", +5 for three days), and it leaves them what it had: three pots of greasepaint
 //    (OS_PitGreasepaint). At home a colonist can put some on and give a show (an hour): every colonist awake within ten
@@ -65,7 +65,7 @@
 //    fast (PitLost.Soften). If the colony has no dead, it is the theatre's own old company, and only a message.
 //  - THE HOUSE (round 1498, InTheHouse, CompPitStageHouse). A creature that is downed or out hunting is not in the house:
 //    it no longer counts at the bow or calls for an encore. A stage's inspect line shows the house by day (how many,
-//    whether that is enough for an ovation, the prompt mockingbird in its box), who is on the boards and which scene of
+//    whether that is enough for an ovation, the prompt gourami in its box), who is on the boards and which scene of
 //    Looks they are at (or their curtain call), the ghost light at night, and the programmes collected. ErrorOnce 81237272.
 //  - THE FOOTLIGHTS (round 1594, Footlights). The footlight fireflies had nothing of their own on the layer. At night a
 //    diver on the stage calls them in out of the dark (up to FootCall within FootFrom walk over and settle along its
@@ -229,7 +229,7 @@ namespace OpenSeas
                 if (counted >= 3) p.skills.Learn(SkillDefOf.Artistic, 1500f * scale, true);
             }
             if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(counted >= 3 ? 0.35f : 0.1f, JoyKindDefOf.Social);
-            string prompt = prompted ? " The prompt mockingbird in its box sang them every line, a little too loudly; they never missed one." : "";
+            string prompt = prompted ? " The prompt gourami in its box sang them every line, a little too loudly; they never missed one." : "";
             if (play != null) prompt += " They had read the programme, and knew " + play + " by heart.";
             if (counted < 3)
             {
@@ -304,7 +304,7 @@ namespace OpenSeas
             int n = 0;
             for (int i = 0; i < log.encoreTally.Count; i++) if (log.encoreTally[i] == p.thingIDNumber) n++;
             if (n != JoinEncores) return;
-            DiaNode root = new DiaNode("After " + p.LabelShort + "'s third encore the curtain has come down and gone up again, and the whole drowned company is on the stage around them: the usherfish, the golden pheasants of the curtain, the prompt mockingbird out of its box, the ghosts of the old company, pale and in costume, at the back.\n\nThey are asking " + p.LabelShort + " to stay. Not for a night: for good. To go down with them, and play every night, to a full house, for ever. There is a part for them. There has always been a part for them.");
+            DiaNode root = new DiaNode("After " + p.LabelShort + "'s third encore the curtain has come down and gone up again, and the whole drowned company is on the stage around them: the usherfish, the golden pheasants of the curtain, the prompt gourami out of its box, the ghosts of the old company, pale and in costume, at the back.\n\nThey are asking " + p.LabelShort + " to stay. Not for a night: for good. To go down with them, and play every night, to a full house, for ever. There is a part for them. There has always been a part for them.");
             DiaOption stay = new DiaOption(p.LabelShort + " stays with the company (they leave the colony for good)");
             stay.action = delegate { Join(p); };
             stay.link = new DiaNode(p.LabelShort + " has said yes. They took their bow with the company, all of them in a row, and the curtain came down, and when it went up again they were gone into the wings with the rest. Their pack is on the stage where they stood.\n\nWhen the company comes up to the beach, they will be with them.");
@@ -685,8 +685,8 @@ namespace OpenSeas
                 n++;
             }
             string text = gala
-                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the golden pheasants perched along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt mockingbird on a rock, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
-                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, golden pheasants, a prompt mockingbird on a rock, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
+                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the golden pheasants perched along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt gourami in a rock pool, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
+                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, golden pheasants, a prompt gourami in a rock pool, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
             if (log.joinedCompany != null) text += "\n\nAnd in the leading part, in costume, older now and very happy, " + log.joinedCompany.LabelShort + ", who stayed with the company. They looked for the colony's faces in the crowd on the sand, and found them, and waved.";
             LookTargets at = new LookTargets(new TargetInfo(c, m));
             if (gala)
@@ -856,7 +856,7 @@ namespace OpenSeas
         public const float TrayMarkup = 2f;
 
         // SCENERY (round 1398). The drowned company is always short of scenery. A diver in the house carrying one of the
-        // drowned menagerie's painted boards (minified, in their pack) is found by the prompt mockingbird, who wants it
+        // drowned menagerie's painted boards (minified, in their pack) is found by the prompt gourami, who wants it
         // very badly for the third act of something, and the company pays for it out of the seats' pockets
         // (SceneryPrice silver, more for THE SEA SERPENT or THE MERMAID (GENUINE), which they have always wanted). Once a dive.
         public const int SceneryPrice = 90;
@@ -886,7 +886,7 @@ namespace OpenSeas
                     silver.stackCount = price;
                     if (!inv.TryAdd(silver)) GenPlace.TryPlaceThing(silver, p.Position, map, ThingPlaceMode.Near);
                     MoteMaker.ThrowText(p.DrawPos, map, "*for the third act!*", 3.5f);
-                    Messages.Message("The prompt mockingbird has spotted the menagerie board in " + p.LabelShort + "'s pack (" + words + ") and come hopping out of the prompt box, beside itself: the drowned company needs it, for the third act of something. They have bought it off " + p.LabelShort + " for " + price + " old wet coins out of the seats' pockets and carried it off into the wings.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                    Messages.Message("The prompt gourami has spotted the menagerie board in " + p.LabelShort + "'s pack (" + words + ") and come darting out of the prompt box, beside itself: the drowned company needs it, for the third act of something. They have bought it off " + p.LabelShort + " for " + price + " old wet coins out of the seats' pockets and carried it off into the wings.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     return;
                 }
             }
@@ -1286,7 +1286,7 @@ namespace OpenSeas
     }
 
     // THE HOUSE (round 1498): a drowned stage's inspect line says how the house stands: by day who is in it (the
-    // creatures PitStage.InTheHouse counts at the bow), whether the prompt mockingbird is in its box, and who is on the
+    // creatures PitStage.InTheHouse counts at the bow), whether the prompt gourami is in its box, and who is on the
     // boards, how far into their show; at night, the ghost light; and the colony's programmes.
     public class CompProperties_PitStageHouse : CompProperties
     {
@@ -1317,7 +1317,7 @@ namespace OpenSeas
                     bool prompt = false;
                     for (int i = 0; i < house.Count; i++) if (house[i].Fish.defName == PitStage.PromptDef && house[i].Position.InHorDistOf(parent.Position, 4f + PitStage.Reach)) prompt = true;
                     string h = house.Count == 0 ? "In the house: nobody, not even a fish" : "In the house: " + house.Count + (house.Count == 1 ? " creature" : " creatures") + (house.Count >= 3 ? ", enough for an ovation" : ", a smattering at most");
-                    lines.Add(h + (prompt ? "; the prompt mockingbird is in its box" : ""));
+                    lines.Add(h + (prompt ? "; the prompt gourami is in its box" : ""));
                     foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
                     {
                         int n;

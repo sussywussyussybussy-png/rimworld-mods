@@ -332,7 +332,7 @@ namespace OpenSeas
             { "Fish_Pit_TarSnail", Grip },                   // a stingless bee gums its attacker up with resin
             { "Fish_Pit_SailJelly", Dazzle },                // a sailfish lights up electric blue
             { "Fish_Pit_KeelEel", Shy },                     // a bittern slips away into the dark
-            { "Fish_Pit_PlumbLineCuttle", ShellUp },         // a bagworm shuts its case
+            { "Fish_Pit_PlumbLineCuttle", ShellUp },         // a cuttle pulls its arms in tight (a bagworm until redraw 581)
             { "Fish_Pit_AdzeShark", Leech },                 // a wolverine's bite tears and drains
             // the drowned watermill (redesign 40)
             { "Fish_Pit_MillstoneCrab", Brood },             // there are always more harvest mice in the meal
@@ -950,7 +950,7 @@ namespace OpenSeas
             // way; still hunts the page creatures, PitHunt) and a candle honeyguide; the quillfish and ink squid kept)
             { "Fish_Pit_PageLouse", Alarm },                 // they all go at once, every way
             { "Fish_Pit_Quillfish", Shy },                   // it slips between the pages
-            { "Fish_Pit_Archivist", Grip },                  // it takes hold, and does not let go (an orangutan since redesign 76)
+            { "Fish_Pit_Archivist", Grip },                  // it takes hold, and does not let go (an orangutan since redesign 76, a frogfish since redraw 581)
             { "Fish_Pit_InkSquid", Ink },                    // a cloud of ink, like a spilt well
             { "Fish_Pit_CandleJelly", Curious },             // it follows divers about, calling
             // redesign 74 (9 Dec): the glass garden (the glass snail, the jewelfish and the light-eater, copies of the conches,
@@ -1023,7 +1023,7 @@ namespace OpenSeas
             { "Fish_Pit_Snorer", Spines },                   // woken, it raises the spines of its back
             // redesign 81 (9 Dec): the drowned theatre (the curtain jelly, the prompt crab, the ghost-light jelly, the understudy
             // and the footlight snail, copies of the jellies, the crabs, the hunting sharks and the conches, are now a curtain
-            // golden pheasant (still comes down at the interval with the ice creams), a prompt mockingbird (still prompts), a
+            // golden pheasant (still comes down at the interval with the ice creams), a prompt gourami (still prompts), a
             // ghost-light fennec (still shows the ghosts; no way, so it stays by the stage), an understudy margay (still the
             // night hunter that performs alone; no way) and a footlight firefly (still leaves its lantern for a footlight);
             // the usherfish and the diva (the rare visitor; no way) kept; PitStage)

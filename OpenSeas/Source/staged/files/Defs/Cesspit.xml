@@ -8318,8 +8318,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Archivist</defName>
-    <label>archivist orangutan</label>
-    <description>An old orangutan, very big, with long orange hair and great flat cheek pads, that walks the aisles of the cesspit's drowned library picking up fallen books. It carries one about, sometimes all day, and sets it down somewhere else; nobody knows where it thinks they go.</description>
+    <label>archivist frogfish</label>
+    <description>A great old frogfish, very big, round and lumpy and shaggy all over with long orange-red skin filaments like an orangutan's hair, two fleshy flanges framing its face like cheek pads, and a wide sad upturned mouth. It walks the aisles of the cesspit's drowned library on its long elbowed pectoral fins, as if on arms, picking up fallen books, and hugs one to its chest, sometimes all day, and sets it down somewhere else; nobody knows where it thinks they go. The lure on its snout is a little rolled index card.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Archivist</texPath>
     </graphicData>
@@ -9614,8 +9614,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PromptCrab</defName>
-    <label>prompt mockingbird</label>
-    <description>A slim grey mockingbird that lives in the drowned theatre's prompt box and has heard every play ever put on there, and repeats them all day in every voice. When a diver forgets a line it sings it to them, a little too loudly.</description>
+    <label>prompt gourami</label>
+    <description>A croaking gourami, the fish that sings out loud: slim and grey, a dark stripe along its flank, white patches on its pectoral fins like a mockingbird's wing patches, and long thread-like ventral fins trailing behind it like a songbird's tail. It lives in the drowned theatre's prompt box and has heard every play ever put on there, and croaks them all day in every voice. When a diver forgets a line it croaks it to them, a little too loudly.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PromptCrab</texPath>
     </graphicData>
@@ -12746,8 +12746,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PlumbLineCuttle</defName>
-    <label>plumb-line bagworm</label>
-    <description>A bagworm, a caterpillar in a case of silk, grit and shavings, lead-grey and heavy at the bottom like a plumb bob. At night it hangs from the drowned boatyard's beams on a single line of silk, dead straight; a shipwright could check a frame by it.</description>
+    <label>plumb-line cuttle</label>
+    <description>A little lead-grey cuttle, its mantle crusted with grit and wood shavings, a frill of fin round it, gold eyes with the cuttle's W-shaped pupils. At night it hangs head-down from the drowned boatyard's beams on a single fine thread from the tip of its mantle, its arms gathered together into a point, so that the whole of it is a plumb bob, dead straight; a shipwright could check a frame by it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PlumbLineCuttle</texPath>
     </graphicData>
@@ -23598,7 +23598,7 @@
   <HediffDef>
     <defName>OS_PitTrue</defName>
     <label>showing true</label>
-    <description>This one lined their eye up with a plumb-line bagworm in the drowned boatyard, hanging dead straight down on its silk like a plumb bob, and has kept the line. Their aim is steadier. It will drift in a while.</description>
+    <description>This one lined their eye up with a plumb-line cuttle in the drowned boatyard, hanging dead straight down on its thread like a plumb bob, and has kept the line. Their aim is steadier. It will drift in a while.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.62, 0.66)</defaultLabelColor>
     <isBad>false</isBad>
@@ -33515,7 +33515,7 @@
     </stages>
   </ThoughtDef>
 
-  <!-- THE ARCHIVIST'S PAGE (round 1512, PitLibrary.Fetch): an archivist orangutan hands a diver at a shelf the right book -->
+  <!-- THE ARCHIVIST'S PAGE (round 1512, PitLibrary.Fetch): an archivist frogfish hands a diver at a shelf the right book -->
   <ThoughtDef>
     <defName>OS_PitThought_ArchivistsPage</defName>
     <durationDays>2</durationDays>
@@ -33523,7 +33523,7 @@
     <stages>
       <li>
         <label>handed the right page</label>
-        <description>An old orangutan in the drowned library put a book into my hands, already open, and waited while I read. I could not tell you what it said. I know it was the page I was looking for.</description>
+        <description>An old shaggy orange frogfish in the drowned library put a book into my hands, already open, and waited while I read. I could not tell you what it said. I know it was the page I was looking for.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>

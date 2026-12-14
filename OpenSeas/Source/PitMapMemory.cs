@@ -446,7 +446,7 @@ namespace OpenSeas
         public List<int> caulkedBy = new List<int>();                           // round 1027: divers caulking termites have caulked the way behind, this dive
         public bool figureheadSeen;                                             // round 1026: the figurehead thylacoleo has gone down the slip, this dive
         public bool launchParty;                                                // round 1025: a launching party has been held at the slip, this dive
-        public List<int> trueBy = new List<int>();                              // round 1024: divers a plumb-line bagworm has shown true, this dive
+        public List<int> trueBy = new List<int>();                              // round 1024: divers a plumb-line cuttle has shown true, this dive
         public Dictionary<int, int> shavedAt = new Dictionary<int, int>();      // round 1023: diver -> the tick an adze wolverine last took a shaving off them
         public bool pitchStuck;                                                 // round 1022: a hunter has been stuck in a tar stingless bee's pitch, this dive
         public List<int> sailedBy = new List<int>();                            // round 1021: divers a canvas sailfish has carried off under sail, this dive
