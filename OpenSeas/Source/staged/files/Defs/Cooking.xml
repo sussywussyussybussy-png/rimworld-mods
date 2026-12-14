@@ -9108,6 +9108,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE STOOL KEPT (BarStoolKept.cs, backlog 364): a regular sat on a gone regular's stool on the anniversary. -->
+  <ThoughtDef>
+    <defName>OS_StoolKeptToast</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one for an old regular</label>
+        <description>A year since they set the cup out. I sat on that stool on purpose, and the house stood me a drink. The host poured one more and left it on the counter.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CHILD'S RED CUP (BarRedCup.cs, backlog 310). -->
   <ThoughtDef>
     <defName>OS_TheRedCup</defName>

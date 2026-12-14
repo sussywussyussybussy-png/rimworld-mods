@@ -69,9 +69,10 @@ namespace OpenSeas
                     for (int k = 0; k < saw.Count; k++) if (k != i) p.needs.mood.thoughts.memories.TryGainMemory(close, saw[k]);
             }
             MoteMaker.ThrowText(bar.DrawPos, bar.Map, "*a cup left out*", new Color(0.6f, 0.85f, 0.7f), 4f);
+            int kept = bar.StoolKeptStart(who);      // THE STOOL KEPT (BarStoolKept.cs, backlog 364)
             string names = "";
             for (int i = 0; i < saw.Count; i++) names += (i == 0 ? "" : i == saw.Count - 1 ? " and " : ", ") + saw[i].LabelShort;
-            Messages.Message("The host took " + who + "'s cup down from the rack by the jade set this evening, filled it, and set it out on the counter by an empty stool, where " + who + " used to sit. Nobody sat there. " + names + (saw.Count == 1 ? " saw it, and drank to them." : " saw it, and drank to them together."),
+            Messages.Message("The host took " + who + "'s cup down from the rack by the jade set this evening, filled it, and set it out on the counter by an empty stool, where " + who + " used to sit. Nobody sat there. " + names + ((saw.Count == 1 ? " saw it, and drank to them." : " saw it, and drank to them together.") + (kept >= 0 ? " The stool stays " + who + "'s for the season." : "")),
                 new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
         }
     }

@@ -6330,6 +6330,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref postPaid, "osPostPaid", 0);
             LetterExpose();      // THE TRADER'S LETTER (BarTradersLetter.cs)
             PaidUpExpose();      // PAID UP (BarPaidUp.cs, backlog 365)
+            StoolKeptExpose();      // THE STOOL KEPT (BarStoolKept.cs, backlog 364)
             Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
             Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
             Scribe_Values.Look(ref slateTopSince, "osSlateTopSince", -1);
@@ -11026,6 +11027,7 @@ namespace OpenSeas
         void Seat(Pawn guest, int i)
         {
             if (DineDef == null) return;
+            i = StoolKeptSeat(guest, i);      // THE STOOL KEPT (BarStoolKept.cs, backlog 364)
             try       // FIRST THROUGH THE DOOR
             {
                 if (guest != null && freshDay == GenDate.DaysPassed && firstInDay != GenDate.DaysPassed && !BanquetOn)
@@ -17131,6 +17133,8 @@ if (BarProgress.FishOfDay != null)
             string regs = Regulars.Names();
             if (regs != null) sb.AppendLine("Regulars: " + regs);
             if (whaleStool) sb.AppendLine("The last stool is the whale's: nobody sits on it" + (whalePlateDay == GenDate.DaysPassed ? "; a plate is waiting there for it tonight." : ".") + (platesReturned > 0 ? " It has sent the plate back " + (platesReturned == 1 ? "once" : platesReturned + " times") + ", with something on it." : "")); else if (wakeServed > 0) sb.AppendLine("Plates from the wake of the whale served: " + wakeServed + " of " + WakeForStool + ".");      // THE WHALE'S OWN TABLE
+            string keptLine = StoolKeptLine();      // THE STOOL KEPT
+            if (keptLine != null) sb.AppendLine(keptLine);
             if (magnateDay >= GenDate.DaysPassed) sb.AppendLine(magnateDay == GenDate.DaysPassed ? "Tonight from " + BookHour + "h the counter is the magnate " + magnateName + "'s private sitting: every plate is double." : "Booked by the magnate " + magnateName + " for the evening in " + (magnateDay - GenDate.DaysPassed) + " days.");      // THE MAGNATE'S TABLE
             if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
             try { TableInspect(sb); }      // TABLE SERVICE (BarTables.cs)

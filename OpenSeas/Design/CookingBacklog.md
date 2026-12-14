@@ -6608,6 +6608,8 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 370. **The letter answered.** A bar that has had three letters from one regular may write back: the host writes, the next trader of their people takes it, and that regular's next visit comes a few days sooner, and they bring the letter with them to show.
 371. **The slate framed.** A bar whose slate has read PAID UP three times keeps a chalk copy of the words framed over the door: a new visitor's first meal there is a quarter star kinder, and a regular who lets their tab run past the limit under it is quietly asked to step outside and think about it.
 
+372. **The empty stool's plate.** On the anniversary of a cup left out, if no regular comes to sit on the kept stool, the host leaves a small plate of whatever that regular ordered most at it; the dishwasher who clears it at close gets a quiet thought, and a stranger who eats it is put out by the regulars for a week.
+
 ### Cloud bar round (14 Dec), the child's red cup
 
 Backlog 310. A visiting child given shaved ice red with berry syrup takes OS_TheRedCup (+4, 6 days), and their faction is written down with the year (BarWorld redCupFactions/redCupYears, saved as osRedCupFactions/osRedCupYears; 12 at most). In a later year, in summer, the first diner of that faction served at any bar asks for it: red ice in reach gives +0.5 star, +0.25 tip (carried down by the bar's redCupTip) and a message; none gives -0.25 star. Either way the entry is spent. Idea 368 added.
@@ -6623,6 +6625,10 @@ Backlog 314. A tab paid by post (PostTick) brings a letter (LetterSent: letterFr
 ### Cloud bar round (14 Dec), the slate's last name
 
 Backlog 365. When a regular's settling up leaves Regulars.TabTotal() at nothing, the host writes PAID UP across the slate for PaidUpDays (7): a message and a mote, and that regular's meal is paid in cash (no new tab). While it stands, every diner reviewed at that bar gets +0.25 star (PaidUpSeen). The first regular to put a meal on a tab there under it is ribbed (OS_ChaffedUnderPaidUp, -1, a day) and it comes down (PaidUpBroken). paidUpUntil saved as osPaidUpUntil. ErrorOnce 81241377, 81241378. Idea 371 added.
+
+### Cloud bar round (14 Dec), the stool kept
+
+Backlog 364. When a cup is left out (BarCupLeftOut.Tick), the bar keeps its middle stool (SeatCount/2) for that regular for StoolKeptDays (15). Seat() runs StoolKeptSeat first: a non-regular put there is moved to the nearest other open seat (SeatOpen, reachable) with a mote and a message once a day; if there is none they sit. Every StoolKeptYear (60) days after, a regular seated on it is stood a drink (OS_StoolKeptToast +4, two days; joy +0.15) with a message. An inspect line says whose stool it is. Saved as osStoolKeptFor/Seat/Day/Toast. ErrorOnce 81241382, 81241383. Idea 372 added.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7082,7 +7088,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
 362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
-364. **The stool kept.** The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
+364. ~~**The stool kept.**~~ Done 14 Dec (cloud): BarStoolKept.cs. The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 365. ~~**The slate's last name.**~~ Done 14 Dec (cloud): BarPaidUp.cs. The settling regular pays that meal in cash; diners at that bar get +0.25 star for the week; the first new tab gets OS_ChaffedUnderPaidUp (-1) and takes PAID UP down.
 366. **The lantern walk home.** On a settling up evening under the lanterns, the regulars who settled their slate leave together at closing, each taking a lantern from the bar to light the way: the lanterns come back the next morning, left on the step, with a few silver in one of them.
 367. **The runner's own taste.** A runner whose word turned out to be gossip twice is known at the bar for it: the board marks their news "(that runner again)", and the cook may let it pass; a runner who has been right five times running is trusted, and their news sells a quarter star better.
