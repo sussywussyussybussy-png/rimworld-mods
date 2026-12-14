@@ -168,6 +168,8 @@ namespace OpenSeas
         //  - along the back, four rooms: the pantry (shelves of jars round the walls and down the middle), the scullery
         //    (stone sinks along the wall, plate racks), the pastry room (a cool chequered floor, tables, flour sacks)
         //    and the china room (racks of plates).
+        //  (round 591) a chopping block before every station's table, the ticket rail over each run of the pass where
+        //  the orders were clipped, the ice chests in the pantry, the bread ovens in the pastry room's back corners.
         static void KitchenLayout(PitPlan p)
         {
             p.NoiseFloor(0.05f);
@@ -180,6 +182,7 @@ namespace OpenSeas
             Gap(p, new IntVec3(cx - 16, 0, b.minZ), true, 5); Gap(p, new IntVec3(b.minX + 24, 0, b.minZ), true, 3);
             Gap(p, new IntVec3(b.minX, 0, cz - 20), false, 3); Gap(p, new IntVec3(b.maxX, 0, cz), false, 3);
             for (int z = b.minZ + 14; z < b.maxZ - 6; z += 28) Gap(p, new IntVec3(bx, 0, z), false, 5);     // the arches to the boiling house
+            ThingDef block = F("ChoppingBlock"), rail = F("TicketRail"), chest = F("IceChest"), oven = F("BreadOven");
             ThingDef stove = F(PitKitchen.Stove), table = F("PrepTable"), jars = F("PantryShelf"), sink = F("Sink"), plates = F("PlateRack"), pot = F("StockPot"), flour = F("FlourSacks"), ctr = F("Counter");
             // the range, in stations
             CellRect hall = Span(b.minX + 1, pass + 3, bx - 1, nz - 1);
@@ -193,6 +196,7 @@ namespace OpenSeas
                     if (new IntVec3(sx, 0, sz).InHorDistOf(p.mid, 17f)) continue;
                     for (int x = sx - 7; x <= sx + 7; x += 2) Most(p, stove, x, sz + 2, 0.93f);
                     for (int x = sx - 5; x <= sx + 5; x++) Most(p, table, x, sz - 1, 0.9f);
+                    Most(p, block, sx + (Rand.Value < 0.5f ? -3 : 3), sz - 3, 0.75f);      // (round 591) the station's chopping block
                     ThingDef end = Rand.Value < 0.4f ? sink : Rand.Value < 0.5f ? plates : flour;
                     Most(p, end, sx - 9, sz + 2, 0.7f); Most(p, end, sx + 9, sz + 2, 0.5f);
                 }
@@ -202,6 +206,7 @@ namespace OpenSeas
             // the pass across the front, the servery before it
             Fill(p, Span(b.minX + 1, b.minZ + 1, bx - 1, pass - 1), p.hi);
             for (int x = b.minX + 4; x < bx - 3; x++) if ((x - b.minX) % 18 > 2) Put(p, ctr, x, pass);
+            for (int x = b.minX + 4; x < bx - 3; x++) if ((x - b.minX) % 18 == 10) Most(p, rail, x, pass + 1, 0.85f);     // (round 591) the ticket rails
             // the boiling house
             Fill(p, Span(bx + 1, b.minZ + 1, b.maxX - 1, b.maxZ - 1), p.hi);
             for (int z = b.minZ + 6; z < b.maxZ - 4; z += 9)
@@ -222,7 +227,8 @@ namespace OpenSeas
                 int rcx = (x0 + x1) / 2;
                 Gap(p, new IntVec3(rcx, 0, nz), true, 3);
                 if (i == 0)
-                {   // the pantry
+                {   // the pantry; (round 591) the ice chests either side of the door
+                    Put(p, chest, rcx - 4, r.minZ + 2); Put(p, chest, rcx + 4, r.minZ + 2);
                     Along(p, jars, r, 1, 0.9f);
                     for (int x = r.minX + 4; x <= r.maxX - 4; x++) if (Mathf.Abs(x - rcx) > 2) { Most(p, jars, x, r.minZ + 9, 0.9f); Most(p, jars, x, r.minZ + 10, 0.9f); }
                 }
@@ -233,8 +239,9 @@ namespace OpenSeas
                     for (int x = r.minX + 6; x <= r.maxX - 6; x++) if (Mathf.Abs(x - rcx) > 2) Most(p, table, x, r.minZ + 9, 0.85f);
                 }
                 else if (i == 2)
-                {   // the pastry room: cool chequered stone
+                {   // the pastry room: cool chequered stone; (round 591) the bread ovens in the back corners
                     foreach (IntVec3 c in r.ContractedBy(1)) if (!p.Solid(c)) p.Floor(c, ((c.x / 2) + (c.z / 2)) % 2 == 0 ? p.hi : p.main);
+                    Put(p, oven, r.minX + 3, r.maxZ - 3); Put(p, oven, r.maxX - 3, r.maxZ - 3);
                     for (int z = r.minZ + 6; z <= r.maxZ - 4; z += 5)
                         for (int x = r.minX + 4; x <= r.maxX - 4; x++) if (Mathf.Abs(x - rcx) > 1) Most(p, table, x, z, 0.88f);
                     for (int z = r.minZ + 4; z <= r.maxZ - 2; z += 3) { Most(p, flour, r.minX + 1, z, 0.8f); Most(p, flour, r.maxX - 1, z, 0.6f); }

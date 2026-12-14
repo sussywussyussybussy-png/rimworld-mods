@@ -1467,6 +1467,10 @@ namespace OpenSeas
             { "SoldierFort",    new[] { Y("WoodLog", 6, 12), Y("Steel", 2, 4) } },
             { "TeddyPile",      new[] { Y("Cloth", 8, 16) } },
             { "PuppetTheatre",  new[] { Y("WoodLog", 10, 18), Y("Cloth", 4, 8) } },
+            { "ChoppingBlock",  new[] { Y("WoodLog", 6, 10), Y("Steel", 1, 2) } },
+            { "BreadOven",      new[] { Y("BlocksGranite", 8, 14), Y("Steel", 2, 3) } },
+            { "IceChest",       new[] { Y("WoodLog", 6, 10), Y("Steel", 3, 5) } },
+            { "TicketRail",     new[] { Y("Steel", 2, 4) } },
             { "MassageSlab",    new[] { Y("BlocksMarble", 10, 20) } },
             { "IronSpherules",  new[] { Y("Steel", 1, 3) } },                                // round 427: a pinch of meteor iron
             { "IronSpherulesLit", new[] { Y("Steel", 1, 3) } },                              // round 427: its night twin

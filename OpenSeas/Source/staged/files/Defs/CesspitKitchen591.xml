@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 591 of the perfect cesspit: the drowned kitchen's chopping blocks, bread ovens, ice chests and ticket rails (PitPlaces.cs, KitchenLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChoppingBlock</defName>
+    <label>chopping block</label>
+    <description>A butcher's block the size of a cartwheel, one great round of end-grain elm on three stout legs, its top hollowed in the middle and scored all over from a hundred years of chopping. A cleaver is still sunk in it where the last cook left it, and nobody has been able to pull it out. Taken apart: wood, and the cleaver's steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChoppingBlock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BreadOven</defName>
+    <label>bread oven</label>
+    <description>A domed bread oven in the corner of the drowned pastry room, brick course on brick course to a little flue at the top, its iron door swung open on a black mouth. Far back inside there is still a red glow, as if the fire had only been banked for the night, and the water at its mouth is warm. A long wooden peel leans on it. Taken apart: brick, and the door's iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BreadOven</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>3</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceChest</defName>
+    <label>ice chest</label>
+    <description>An oak ice chest bound in iron, lined with zinc, its lid standing up: and in it, at the bottom of the sea, a block of ice that has never melted, sweating very slowly into the drip tray under it. The pantry's butter was kept in it once. Taken apart: oak, and zinc, which is steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceChest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TicketRail</defName>
+    <label>ticket rail</label>
+    <description>The long steel rail over the pass where the orders were clipped, a row of paper tickets still hanging off it in a neat hand: two soles, a consomme, the bombe for table nine. Two of them have been crossed off. The brass bell at the end is green, and when the water moves it rings, once, and everyone in the kitchen who is still there looks up. Taken apart: steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TicketRail</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>
