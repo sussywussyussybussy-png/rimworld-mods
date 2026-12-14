@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXVIII (PitSpeciesEventsLXXVIII.cs, 14 Dec): the pointer flashlight fish's light show. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LightShow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the light show</label>
+        <description>A hundred little fish with lamps under their eyes came down off the planetarium's dome all round me and blinked all together, in waves, as if the stars had come down to stand round me in the dark. I'll never forget it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
