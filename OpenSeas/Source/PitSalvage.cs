@@ -995,6 +995,9 @@ namespace OpenSeas
             { "BeeFlowersLit", new[] { Y("MedicineHerbal", 0, 1) } },                                        // round 471: its night twin
             { "LimeBracts",    new[] { Y("Hay", 1, 2) } },                                                  // round 470: under the limes
             { "BlownSkeps",    new[] { Y("Hay", 2, 4), Y("InsectJelly", 0, 1) } },                          // round 470: the skeps blown over by the lane
+            { "DroppedTickets", new[] { Y("Silver", 0, 2) } },                                          // round 472: the station concourse (the fare, refunded)
+            { "CoalSpill",     new[] { Y("WoodLog", 1, 2) } },                                              // round 472: coal off the tenders, as fuel
+            { "PlaneLeaves",   new[] { Y("Hay", 0, 1) } },                                                  // round 472: the station approach
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin

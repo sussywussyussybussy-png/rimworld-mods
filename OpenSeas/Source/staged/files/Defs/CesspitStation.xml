@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 472: the drowned railway station's dropped tickets, coal spill and plane leaves (PitPlacesA.cs, the end of StationLayout). -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DroppedTickets</defName>
+    <label>dropped tickets</label>
+    <description>Little card tickets dropped on the concourse floor on the way to the barriers: buff, green and pink, each printed with a line of type and a number and clipped by the inspector's punch, one torn in half. They are all for the same train. Taken apart: a few coins, the fare, refunded.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DroppedTickets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CoalSpill</defName>
+    <label>spilled coal</label>
+    <description>Coal shaken off the tenders as the engines stood at the ends of the shed and in the goods yard: glossy black lumps lying in a smear of their own dust. The engines have gone. The coal has not been swept up. Taken apart: a little fuel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CoalSpill</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PlaneLeaves</defName>
+    <label>plane leaves</label>
+    <description>The plane trees' leaves, blown in off the streets and down the station approach between the lamps: broad five-pointed leaves gone tan and gold and curling at the edges, with a bristly seed ball or two among them. There are no plane trees down here. Taken apart: a handful of dry litter.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PlaneLeaves</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+</Defs>

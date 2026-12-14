@@ -229,6 +229,36 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 472) the concourse floor, the ground past the ends of the train shed and north of the last platform, and
+            // the approach road were bare: on the concourse the tickets dropped on the way to the barriers; out at the ends
+            // of the shed and along the goods yard the coal shaken off the tenders; down the approach between the lamps the
+            // plane trees' leaves blown in off the streets. After the rim, never by the hole or beside anything standing
+            ThingDef tickD = F("DroppedTickets"), coalD = F("CoalSpill"), leafD = F("PlaneLeaves");
+            CellRect[] rooms = { booking.ExpandedBy(1), luggage.ExpandedBy(1), waiting.ExpandedBy(1), tea.ExpandedBy(1) };
+            int lastTrack = tracks[tracks.Count - 1];
+            for (int sx = 8; tickD != null && coalD != null && leafD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    bool inRoom = false;
+                    for (int k = 0; k < rooms.Length; k++) if (rooms[k].Contains(c)) { inRoom = true; break; }
+                    ThingDef what;
+                    if (con.ContractedBy(2).Contains(c) && !inRoom) { what = tickD; if (!Chance(0.5f)) continue; }
+                    else if (c.z >= plats[0] - 1 && (c.x < sx0 - 6 || c.x > sx1 + 6 || c.z > lastTrack + 10)) { what = coalD; if (!Chance(0.35f)) continue; }
+                    else if (Mathf.Abs(c.x - cx) <= 9 && c.z < con.minZ - 12) { what = leafD; if (!Chance(0.55f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED LIGHTHOUSE. "A lighthouse, drowned whole and standing on its rock ... and it is upside down: its door
