@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 549 (14 Dec): pitch reed for the tar pits, stone lily for the fossil bed, pulse vine for the beating heart, each its biome's own plant instead of the ink moss they shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PitchReed</defName>
+    <label>pitch reed</label>
+    <description>A stand of reeds black and glossy as the tar they grow out of, with fat seed-heads at the tops like bulrushes, beaded all over with pitch that catches the lamplight. They grow along the edges of the tar pits, where nothing else will, and creak when anything brushes past them.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>2</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PitchReed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PitchReed</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PitchReed</defName>
+    <label>pitch reed hearts</label>
+    <description>The white hearts of pitch reeds, peeled out of their black skins: crisp, sweet and faintly smoky, like a leek that has stood by a fire. Good raw, better charred.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PitchReed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_StoneLily</defName>
+    <label>stone lily</label>
+    <description>A sea lily that grows out of the fossil bed as if one of the fossils had remembered how to live: a stalk of stacked grey discs as long as an arm, and at the top a crown of feathery ochre arms that open slowly to comb the water and close again when anything comes near. The fossils all round it are its kind, a hundred million years older.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/StoneLily</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_StoneLily</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_StoneLily</defName>
+    <label>stone lily buds</label>
+    <description>The closed crowns of stone lilies, picked before they open: knobbly grey-ochre buds that crack like nuts, with a soft pale meat inside that tastes of hazel and the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/StoneLily</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PulseVine</defName>
+    <label>pulse vine</label>
+    <description>A low creeping vine of dark red tendrils that branch and branch again over the beating heart's floor like the veins under skin, swelling and settling all together in time with the beat. Here and there it bears clusters of plum-dark berries, warm to the touch.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PulseVine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PulseVine</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PulseVine</defName>
+    <label>pulse berries</label>
+    <description>A handful of pulse vine berries, plum-dark and glossy and still faintly warm: sweet and a little iron-tasting, like a blood orange. They stain everything they touch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PulseVine</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
