@@ -39,6 +39,12 @@
 // asks for that one again, by name; the teller tells it slower, and the diner puts them right on one detail, and is
 // right (AskedStars instead of a story; the diner remembers it, OS_Bar_TheStoryAskedFor; a message). Once a year each
 // ("Asked:<bar>:<diner id>:<year>").
+//
+// THE STORY TOLD BACK (backlog 431, 14 Dec): from the year after a diner first put a teller right, while that diner is on
+// the map, a new diner (one who has heard none of the stories yet) at the bar is told the first story not by the teller
+// but by them, at the counter; the teller sits on their stool and listens, and corrects nothing (ToldBackStars instead of
+// ToldStars; the story counts as heard). The first time at each bar, a message, and the one telling remembers it
+// (OS_Bar_TheStoryToldBack). Kept as "ToldBack:<bar>:<id>".
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -49,9 +55,9 @@ namespace OpenSeas
 {
     public static class BarHallOfTheDeep
     {
-        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f, AskedStars = 0.15f;
+        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f, AskedStars = 0.15f, ToldBackStars = 0.1f;
         public const int ChalkFrom = 17;
-        public const string ToldThought = "OS_Bar_TellsTheDeep", AskedThought = "OS_Bar_TheStoryAskedFor";
+        public const string ToldThought = "OS_Bar_TellsTheDeep", AskedThought = "OS_Bar_TheStoryAskedFor", ToldBackThought = "OS_Bar_TheStoryToldBack";
         public const int HallFrom = 3;
         static readonly int[] Milestones = { 3, 5, 8, 12, 16, 20, 25, 30, 40 };
         static string[] trophies;
@@ -304,6 +310,26 @@ namespace OpenSeas
                     return;
                 }
                 PitLeviathan l = names[heard % names.Count];
+                if (heard == 0)
+                {
+                    // THE STORY TOLD BACK: one who put a teller right a year ago or more tells the new diner the first story
+                    Pawn back = TellerBack(g, bar, ours, year, diner, teller);
+                    if (back != null)
+                    {
+                        SetHeard(g, bar, diner, 1, day, l.Key);
+                        stars += ToldBackStars;
+                        why += ", and was told " + l.Name + "'s story, the first of them, not by " + teller.LabelShort + " but by " + back.LabelShort + ", at the counter, while " + teller.LabelShort + " sat on " + back.LabelShort + "'s stool and listened and corrected nothing";
+                        string key = "ToldBack:" + bar.thingIDNumber + ":" + back.thingIDNumber;
+                        if (!g.barServed.Contains(key))
+                        {
+                            g.barServed.Add(key);
+                            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ToldBackThought);
+                            if (t != null && back.needs != null && back.needs.mood != null) back.needs.mood.thoughts.memories.TryGainMemory(t);
+                            Messages.Message("A newcomer sat down at " + bar.LabelCap + " tonight, and it was not " + teller.LabelShort + " who told them the first of the leviathans' stories, " + l.Name + "'s, but " + back.LabelShort + ", standing at the counter, the way it was told to them. " + teller.LabelShort + " sat on " + back.LabelShort + "'s stool with a cup and listened to the whole of it, and did not correct a thing.", new LookTargets(back), MessageTypeDefOf.PositiveEvent, false);
+                        }
+                        return;
+                    }
+                }
                 SetHeard(g, bar, diner, heard + 1, heard == 0 ? day : first, heard == 0 ? l.Key : firstKey);
                 stars += ToldStars;
                 why += ", and was told by " + teller.LabelShort + " the whole story of " + l.Name + (heard + 1 == names.Count ? ", the last of them all they had not heard" : "");
@@ -331,6 +357,25 @@ namespace OpenSeas
             string pre = "Heard:" + bar.thingIDNumber + ":" + diner.thingIDNumber + ":";
             g.barServed.RemoveAll(delegate(string k) { return k.StartsWith(pre, StringComparison.Ordinal); });
             g.barServed.Add(pre + n + ":" + first + ":" + firstKey);
+        }
+
+        // one on the map who first put a teller right at this bar in an earlier year (not the diner, not the teller)
+        static Pawn TellerBack(PitLeviathans g, Building_SushiBar bar, List<Pawn> ours, int year, Pawn diner, Pawn teller)
+        {
+            string pre = "Asked:" + bar.thingIDNumber + ":";
+            for (int i = 0; i < ours.Count; i++)
+            {
+                Pawn p = ours[i];
+                if (p == diner || p == teller || p.Downed || p.Dead) continue;
+                string mine = pre + p.thingIDNumber + ":";
+                for (int j = 0; j < g.barServed.Count; j++)
+                {
+                    string k = g.barServed[j];
+                    int y;
+                    if (k.StartsWith(mine, StringComparison.Ordinal) && int.TryParse(k.Substring(mine.Length), out y) && y < year) return p;
+                }
+            }
+            return null;
         }
 
         static bool Asked(PitLeviathans g, Building_SushiBar bar, Pawn diner, int year)

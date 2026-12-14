@@ -3086,6 +3086,18 @@
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_TheStoryToldBack</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told the first story back</label>
+        <description>Somebody new sat down at the bar and I told them the first of the leviathans' stories, the way it was told to me. The one who told it to me sat on my stool and listened to all of it, and didn't correct a thing.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- The slayer's bowl (PitDeepBowl.cs, backlog 355). -->
   <ThoughtDef>
     <defName>OS_Bar_SlayersBowl</defName>
