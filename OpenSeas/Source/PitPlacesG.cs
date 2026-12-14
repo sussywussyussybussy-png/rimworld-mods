@@ -1615,6 +1615,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 504) still bare: the upper shelf above the top step, where the pale urchins graze the snow off the slate
+            // in loose herds (0.35); and the lower shelves below the middle step, where the lanternfish come down by day and
+            // their shed scales drift, silver with the little blue lamps still on some (0.35). On a step-5 grid, never on a
+            // step or the abyss, never beside a thing down, clear of the coral and the lilies
+            ThingDef urchinD = F("PaleUrchins"), scaleD = F("LanternScales");
+            for (int z = 9; z < p.H - 9; z += 5)
+                for (int x = 9; x < p.W - 9; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) == abyss || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    Vector3 v = p.V(c);
+                    float u = G_Dot(v - p.MidV, down);
+                    ThingDef what = u < steps[0] - 6f ? urchinD : u > steps[1] + 6f ? scaleD : null;
+                    if (what == null || !Chance(0.35f)) continue;
+                    if (what == scaleD && Mathf.Abs(u - steps[2]) < 6f) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in stands) if ((o - v).magnitude < 4f) ok = false;
+                    foreach (Vector3 o in meadows) if ((o - v).magnitude < 6f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!wq.InBounds(p.map) || wq.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the jellyfish bloom

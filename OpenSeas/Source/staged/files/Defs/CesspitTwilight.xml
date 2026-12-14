@@ -188,4 +188,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 504: the twilight shelf's upper and lowest shelves (PitPlacesG.cs TwilightLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PaleUrchins</defName>
+    <label>pale urchins</label>
+    <description>A loose herd of pale sea urchins on the upper shelf, the size of fists, grazing the fallen snow off the slate with their five teeth: where they have been the slate is cleaner, in wandering tracks. Their spines are short and blunt and faintly lilac in the blue light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PaleUrchins</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LanternScales</defName>
+    <label>lanternfish scales</label>
+    <description>A drift of shed lanternfish scales on the lowest shelf, where the lanternfish come down out of the light by day: thin silver flakes no bigger than a fingernail, a few with the little blue lamp still set in them. Lifted, they glitter all the way down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LanternScales</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
