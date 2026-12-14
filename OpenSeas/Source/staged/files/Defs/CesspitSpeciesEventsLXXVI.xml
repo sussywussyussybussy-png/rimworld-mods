@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXVI (PitSpeciesEventsLXXVI.cs, 14 Dec): the moods of the shooting star and the full moon. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ShootingStar</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wished on a shooting star</label>
+        <description>A shooting star went right across a starchart cuttle's skin while I was watching it, from fin to fin, and I wished on it before I could think not to. I'm not saying what for.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FullMoonShell</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a full moon under the sea</label>
+        <description>A moon snail's shell waxed full while I watched it, a whole round moon lying on the observatory floor with all the telescopes pointed down at it. Now I know what they were looking at.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
