@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXIV (PitStratumLifeLXXIV.cs, 14 Dec): a fifth creature by night for the drowned sky, the beating heart, the drowned hall and the glass garden. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Kitefin</defName>
+    <label>kitefin</label>
+    <description>A kitefin of the drowned sky: a stout chocolate-brown shark as long as a man, with thick fleshy lips, big green eyes and a faint glow in its belly, that holds its broad pectorals out flat like a kite's wings and trails a thread from its tail tied with little bows like a kite's tail. It lets a low diver hold the thread and flies them round in the pale water. Firm, dark and a little sweet, like all the small sharks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Kitefin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VelvetWhalefish</defName>
+    <label>velvet whalefish</label>
+    <description>A red velvet whalefish of the beating heart: a soft blunt fish shaped like a little whale, red as the floor and velvet to the touch, with a huge mouth reaching back past its tiny eye and a heart-shaped blush on its side that beats in time with the layer. It presses itself against a diver who has lost blood. Soft, rich and faintly of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VelvetWhalefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Armorhead</defName>
+    <label>armorhead</label>
+    <description>A pelagic armorhead of the drowned hall: a deep grey-bronze fish with a tall spiny dorsal, whose head is cased in rough bony plates exactly like the helmets of the stone divers, riveted at the collar, its eye looking out through a round faceplate. It noses the silt off the names at the statues' feet and waits for a diver to read them. Under the helmet the flesh is white and sweet and keeps well.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Armorhead</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Glassfish</defName>
+    <label>glassfish</label>
+    <description>A glassfish of the glass garden: a little fish you can see straight through, every rib and its spine and its silver gut, with a gold line along its back and a bead of glass from the flowers' cups held in its mouth, still faintly lit. It leaves the beads at divers' feet like seeds. A mouthful, crisp, with bones you can eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Glassfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

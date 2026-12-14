@@ -729,6 +729,10 @@ namespace OpenSeas
             { "Fish_Pit_Halosaur", Curious },    // a long stillness
             { "Fish_Pit_Flapjack", Curious },    // a cool hand
             { "Fish_Pit_Lancetfish", Curious },  // bite back
+            { "Fish_Pit_Kitefin", Curious },     // flown like a kite
+            { "Fish_Pit_VelvetWhalefish", Curious },   // the heart's blood
+            { "Fish_Pit_Armorhead", Curious },   // a name read aloud
+            { "Fish_Pit_Glassfish", Curious },   // a glass seed
             { "Fish_Pit_RainbowRunner", Curious }, // this way
             { "Fish_Pit_Belemnite", Curious }, // draw
             { "Fish_Pit_Brittlestar", Curious }, // that one

@@ -342,6 +342,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXXII: " + e, 81241726); }
             try { PitStratumLifeLXXIII.Tick(map); } // the tonguefish, the halosaur, the flapjack, the lancetfish (PitStratumLifeLXXIII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXXIII: " + e, 81241735); }
+            try { PitStratumLifeLXXIV.Tick(map); }  // the kitefin, the velvet whalefish, the armorhead, the glassfish (PitStratumLifeLXXIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXXIV: " + e, 81241744); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

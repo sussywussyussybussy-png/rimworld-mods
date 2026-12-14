@@ -122,6 +122,7 @@ namespace OpenSeas
             "Fish_Pit_HumGrunt", "Fish_Pit_CarpenterWrasse", "Fish_Pit_PigletSquid", "Fish_Pit_NoblePen",
             "Fish_Pit_Mirrorbelly", "Fish_Pit_RainbowRunner", "Fish_Pit_Belemnite", "Fish_Pit_Brittlestar",
             "Fish_Pit_Tonguefish", "Fish_Pit_Halosaur", "Fish_Pit_Flapjack", "Fish_Pit_Lancetfish",
+            "Fish_Pit_Kitefin", "Fish_Pit_VelvetWhalefish", "Fish_Pit_Armorhead", "Fish_Pit_Glassfish",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -753,6 +754,10 @@ namespace OpenSeas
                 case "Fish_Pit_Halosaur": return i == 0 ? "thread tail" : "pointed snout";
                 case "Fish_Pit_Flapjack": return i == 0 ? "ear fin" : "webbed arms";
                 case "Fish_Pit_Lancetfish": return i == 0 ? "sail fin" : "fangs";
+                case "Fish_Pit_Kitefin": return i == 0 ? "kite string" : "wing fin";
+                case "Fish_Pit_VelvetWhalefish": return i == 0 ? "velvet skin" : "heart blush";
+                case "Fish_Pit_Armorhead": return i == 0 ? "helmet plates" : "faceplate";
+                case "Fish_Pit_Glassfish": return i == 0 ? "glass bead" : "clear ribs";
                 case "Fish_Pit_RainbowRunner": return i == 0 ? "striped flank" : "forked tail";
                 case "Fish_Pit_Belemnite": return i == 0 ? "stone guard" : "ink sac";
                 case "Fish_Pit_Brittlestar": return i == 0 ? "glowing arm" : "central disc";
