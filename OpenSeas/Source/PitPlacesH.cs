@@ -3644,6 +3644,30 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 541) the eye never closes, and still it was bare in every part of it: out on the lids' skin, acorn
+            // barnacles have settled and grown, the way they will on anything that keeps still in the sea; on the white,
+            // the oil of the tear film lies in sheens that run with colour; and in the iris, pale specks like grains of
+            // chalk. Never on a ring, a crease, the lid's rim, nor near anything else
+            ThingDef barnD = F("LidBarnacles"), filmD = F("TearFilm"), speckD = F("IrisSpecks");
+            for (int z = 6; barnD != null && filmD != null && speckD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                    Vector3 lc = local(p.V(c));
+                    float rc = lc.magnitude, uc = Mathf.Clamp(lc.x / hw, -1f, 1f), outC = Mathf.Abs(lc.z) - hh * (1f - uc * uc);
+                    bool inEye = Mathf.Abs(lc.x / hw) < 1f && outC < 0f;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    int room;
+                    if (!inEye) { if (tf != lid || outC < 6f) continue; what = barnD; room = 4; }
+                    else if (rc > iris + 2.5f) { if (tf != p.main || outC > -3f) continue; what = filmD; room = 4; }
+                    else if (rc > 15f && rc < iris - 2.5f) { if (tf != p.main) continue; what = speckD; room = 3; }
+                    else continue;
+                    if (H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the upside-down sea

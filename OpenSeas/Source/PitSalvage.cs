@@ -664,6 +664,9 @@ namespace OpenSeas
             { "FallenSlates",   new[] { Y("BlocksSlate", 1, 3) } },                              // round 540: slates off the weather station's roof
             { "StormWrack",     new[] { Y("Hay", 1, 3), Y("WoodLog", 0, 1) } },                  // round 540: storm wrack thrown up over the cliff
             { "SeaThrift",      new[] { Y("MedicineHerbal", 0, 1) } },                           // round 540: cushions of sea thrift on the headland turf
+            { "LidBarnacles",   new[] { Y("@snack", 1, 3) } },                                   // round 541: barnacles grown on the open eye's lids
+            { "TearFilm",       new[] { Y("Chemfuel", 1, 2) } },                                 // round 541: the tear film's oil, in sheens on the white
+            { "IrisSpecks",     new[] { Y("Silver", 0, 2) } },                                   // round 541: chalk-pale specks in the iris
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down

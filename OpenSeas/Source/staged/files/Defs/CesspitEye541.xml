@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 541 (14 Dec): the open eye's lid barnacles, tear film and iris specks (PitPlacesH.cs, EyeLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LidBarnacles</defName>
+    <label>lid barnacles</label>
+    <description>Acorn barnacles grown on the skin of the lids, a few to a patch, grey-white cones with their doors shut, the way they settle on anything in the sea that keeps still for long enough. The eye has never closed for them. Taken up: the meat out of them, a mouthful each.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LidBarnacles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TearFilm</defName>
+    <label>tear film</label>
+    <description>A sheen of oil on the wet of the white, from the tear film, lying in a thin skin that runs with colour the way oil on a puddle does, purple into green into gold, and shivers when you step near it. Taken up: a little oil, skimmed off with care.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TearFilm</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IrisSpecks</defName>
+    <label>iris specks</label>
+    <description>Pale specks set in the iris, like grains of chalk pressed into it, white and grey, a few together. Some eyes have them and some do not. Taken up: a few of them, harder than they look, with a silver shine when they are rubbed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IrisSpecks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>
