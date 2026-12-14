@@ -371,7 +371,12 @@ namespace OpenSeas
                         if (s.a.ToIntVec3().InBounds(map)) FleckMaker.ThrowLightningGlow(s.a, map, 0.6f);
                     }
                     for (int k = 0; k < hit.Count; k++)
-                        if (!m.Hit(hit[k].thingIDNumber, now)) GrottoBull.Knock(hit[k], p, s.how, s.dmin, s.dmax, s.stun, 0f);
+                        if (!m.Hit(hit[k].thingIDNumber, now))
+                        {
+                            if (PitLeviathanDishes.StarRead(hit[k]))      // they have eaten zodiac hoshi-zukuri: they saw it coming
+                                GrottoBull.Knock(hit[k], p, s.how, Mathf.Max(1, Mathf.RoundToInt(s.dmin * PitLeviathanDishes.StarReadHurt)), Mathf.Max(1, Mathf.RoundToInt(s.dmax * PitLeviathanDishes.StarReadHurt)), s.stun / 2, 0f);
+                            else GrottoBull.Knock(hit[k], p, s.how, s.dmin, s.dmax, s.stun, 0f);
+                        }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Zodiac Ray's stars: " + e, 81241309); volley.Clear(); }
