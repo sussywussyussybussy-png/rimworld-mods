@@ -10549,6 +10549,8 @@ namespace OpenSeas
                         }
                         try { GoldSeated(first, now); }
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's guest: " + e, 81223490); }
+                        try { KeptSeated(first, now); }      // THE CARD KEPT BACK (BarKeptCard.cs, backlog 320)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] the card kept back: " + e, 81241371); }
                         try { HouseFriendSeated(first, now); }      // THE FRIEND BRINGS A GUEST
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] a friend of the house's guest: " + e, 81241144); }
                         continue;
@@ -10697,7 +10699,7 @@ namespace OpenSeas
         int GoldInQueue()
         {
             for (int i = 0; i < queue.Count; i++)
-                if (queue[i] != null && Regulars.Gold(queue[i])) return i;
+                if (queue[i] != null && (Regulars.Gold(queue[i]) || BarKeptCard.Kept(queue[i]))) return i;      // THE CARD KEPT BACK: a kept card too
             return -1;
         }
 

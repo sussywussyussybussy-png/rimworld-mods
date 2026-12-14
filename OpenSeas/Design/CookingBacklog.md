@@ -6604,10 +6604,15 @@ Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evenin
 ### Cloud bar round (14 Dec), the runner gets it wrong
 
 Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gossip: the word of the town goes on the board as ever, but on the day nobody is in fact asking for it (Regulars.NewsTaste gives -1). The morning after, the board says it was only gossip, and the first bar to tick judges the cook once: a plate of that kind sold anyway gives its cook OS_GossipSoldAnyway (+2, 2 days); otherwise a plate of that kind still in a bar's stock ring gives its cook OS_GossipPotForNobody (-2, 2 days). BarWorld newsGossip/newsSold/newsCook/newsJudged, saved as osNewsGossip/osNewsSold/osNewsCook/osNewsJudged. ErrorOnce 81241368. Idea 367 added.
+369. **The card lost.** A keeper of a gold-stamped card who dies on the colony's land has it found on them: it is put up behind the bar in a little frame, and the regulars who knew them take a sad memory and a better opinion of the bar for keeping it.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
 Backlog 310. A visiting child given shaved ice red with berry syrup takes OS_TheRedCup (+4, 6 days), and their faction is written down with the year (BarWorld redCupFactions/redCupYears, saved as osRedCupFactions/osRedCupYears; 12 at most). In a later year, in summer, the first diner of that faction served at any bar asks for it: red ice in reach gives +0.5 star, +0.25 tip (carried down by the bar's redCupTip) and a message; none gives -0.25 star. Either way the entry is spent. Idea 368 added.
+
+### Cloud bar round (14 Dec), the card kept back
+
+Backlog 320. A regular whose card shows BarKeptCard.KeptAt (fifty, not a hundred: a visit is half a day or more apart) visits is given a card of their own to keep: a message, OS_TheCardKept (+5, 10 days). Kept cards are seated ahead of any queue (GoldInQueue). For KeptSeen (5000) ticks after a keeper is seated at a bar (keptSeenAt, not saved), a new diner there is keen in Regulars.Reviewed (4.5 stars, certain). BarWorld.keptCards saved as osKeptCards, tidied with the cards. ErrorOnce 81241371. Idea 369 added.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7023,7 +7028,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 317. ~~**Rubbed off the slate.**~~ Done 14 Dec (cloud): BarRubbedOff.cs. A regular who settles a tab of 20 silver or more in full asks for their name rubbed off (OS_RubbedOffTheSlate, +2, a day); every other regular on the map with a tab running pays a tenth of it down on the spot (1 to 40 silver each). Once a day at each bar.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 319. ~~**The two of them together.**~~ Done 14 Dec (cloud), the teller's half star at any bar that day. A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
-320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
+320. ~~**The card kept back.**~~ Done 14 Dec (cloud): BarKeptCard.cs, at fifty visits; OS_TheCardKept (+5), seated first, and whoever sees it shown is keen. A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
 321. ~~**The board in order.**~~ Done 13 Dec (cloud).
 322. ~~**The bones of the board.**~~ Done 13 Dec (cloud), but not the festival stall.
 323. ~~**Bushi of the year.**~~ Done 13 Dec (cloud).

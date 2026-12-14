@@ -118,6 +118,7 @@ namespace OpenSeas
         public List<string> cupsOut = new List<string>();           // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308): the names
         public List<int> cupsOutDay = new List<int>();              // and the day each was gone
         public List<int> redCupFactions = new List<int>(), redCupYears = new List<int>();   // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
+        public List<int> keptCards = new List<int>();                // THE CARD KEPT BACK (BarKeptCard.cs, backlog 320): by id
         public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
@@ -1008,6 +1009,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref newsSold, "osNewsSold", 0);
             Scribe_Values.Look(ref newsJudged, "osNewsJudged", -1);
             Scribe_Values.Look(ref newsCook, "osNewsCook", null);
+            Scribe_Collections.Look(ref keptCards, "osKeptCards", LookMode.Value);      // THE CARD KEPT BACK (backlog 320)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && keptCards == null) keptCards = new List<int>();
             Scribe_Collections.Look(ref redCupFactions, "osRedCupFactions", LookMode.Value);      // THE CHILD'S RED CUP (backlog 310)
             Scribe_Collections.Look(ref redCupYears, "osRedCupYears", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -2736,7 +2739,7 @@ namespace OpenSeas
                 return;
             }
             // one who watched a regular met at the door wants to be one: less will do, and it is certain
-            bool keen = bar != null && bar.SawGreeting(diner);
+            bool keen = bar != null && (bar.SawGreeting(diner) || bar.SawKeptCard());      // THE CARD KEPT BACK (backlog 320): or saw a kept card shown
             bool friendOrder = bar != null && bar.FriendOrdered(diner, dish);       // A FRIEND'S FIRST ORDER: five stars for the usual is enough
             bool brought = bar != null && bar.HouseGuestDone(diner);                // THE FRIEND BRINGS A GUEST: four stars is enough, and certain
             if (brought && stars >= 4f && w.regulars.Count < MostNow)
@@ -3186,6 +3189,7 @@ namespace OpenSeas
             w.cardLast[at] = now;
             w.cardSpent[at] += Math.Max(0, silver);
             if (stars > w.cardBest[at]) w.cardBest[at] = stars;
+            BarKeptCard.Noted(w, p, w.cardVisits[at]);      // THE CARD KEPT BACK (BarKeptCard.cs, backlog 320)
             // the cards of those who are regulars no longer are thrown away
             for (int i = w.cardIds.Count - 1; i >= 0; i--)
             {
@@ -3194,6 +3198,7 @@ namespace OpenSeas
                 if (still) continue;
                 w.cardIds.RemoveAt(i); w.cardVisits.RemoveAt(i); w.cardSpent.RemoveAt(i); w.cardFirst.RemoveAt(i); w.cardLast.RemoveAt(i); w.cardBest.RemoveAt(i);
             }
+            BarKeptCard.Tidy(w);
         }
 
         // What the card says of them: visits, silver spent, best stars, the tick first noted (-1 if before the bar kept

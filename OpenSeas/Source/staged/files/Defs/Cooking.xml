@@ -9080,6 +9080,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE CARD KEPT BACK (BarKeptCard.cs, backlog 320). -->
+  <ThoughtDef>
+    <defName>OS_TheCardKept</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a card of my own</label>
+        <description>After all those visits the host at the sushi bar gave me a card of my own to keep, with the bar's name stamped on it in gold. I'm seated first anywhere they have a counter. I keep it in my best pocket.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CHILD'S RED CUP (BarRedCup.cs, backlog 310). -->
   <ThoughtDef>
     <defName>OS_TheRedCup</defName>
