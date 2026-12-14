@@ -241,4 +241,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 510: the roses of the parterre, gone to the sea. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DrownedRoses</defName>
+    <label>drowned roses</label>
+    <description>The roses of the parterre, still in their beds, gone to the sea: the old woody stems black and furred with weed, the thorns grown long and pale, and at the end of every stem where a rose was, a rose-red anemone opened instead, petal for petal, swaying a little in the still water. A label on a stake, the ink long gone. Taken apart: a few thorny sticks, good for nothing but the fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DrownedRoses</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 510: the cabbages of the kitchen garden, grown on into sea lettuce. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaCabbages</defName>
+    <label>sea cabbages</label>
+    <description>The kitchen garden's cabbages, never cut: grown on in the green light into great loose rosettes of sea lettuce as wide as a cartwheel, frilled and translucent, the old cabbage-heart still there in the middle like a fist, and snails asleep in the folds. They smell of the sea and, faintly, still of cabbage. Taken apart: leaves enough to eat, if somebody is hungry enough.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaCabbages</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 510: the wilderness, let grow into tussocks. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WildTussocks</defName>
+    <label>wild tussocks</label>
+    <description>In the wilderness the weed was let grow as it liked, and it grew into tussocks: hummocks of long fine blades leaning all one way with the current, gold at the tips, with little starry flowers of white and blue down in among them where the light can barely reach. A path once went round them. Taken apart: an armful of dry weed, good for bedding.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WildTussocks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

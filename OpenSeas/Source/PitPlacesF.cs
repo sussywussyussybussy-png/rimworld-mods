@@ -761,6 +761,32 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 510) the quarters still had the most bare silt of the garden, each kind its own: the roses gone to sea in
+            // the parterre's beds, the cabbages grown into great rosettes on the kitchen garden's ridges, and wild tussocks
+            // in the wilderness. Only on the quarter's own weedbeds (p.hi), never by the pond, never beside anything standing
+            CellRect parterre = flip ? nw : ne, kitchen = flip ? sw : se, wild = flip ? se : sw;
+            ThingDef roseD = F("DrownedRoses"), cabbageD = F("SeaCabbages"), tussockD = F("WildTussocks");
+            for (int sx = 9; roseD != null && cabbageD != null && tussockD != null && sx < p.W - 9; sx += 4)
+                for (int sz = 9; sz < p.H - 9; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f) || c.GetTerrain(p.map) != p.hi) continue;
+                    ThingDef what = null;
+                    if (parterre.Contains(c)) { if (Chance(0.5f)) what = roseD; }
+                    else if (kitchen.Contains(c)) { if (Chance(0.4f)) what = cabbageD; }
+                    else if (wild.Contains(c)) { if (Chance(0.3f)) what = tussockD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         static void F_Parterre(PitPlan p, CellRect q)
