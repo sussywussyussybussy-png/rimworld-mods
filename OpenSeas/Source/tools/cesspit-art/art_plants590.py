@@ -216,11 +216,11 @@ def dulse_harvest():
 
 for i, L in enumerate('ABC'):
     save_plant(parasols(6010 + i), 'ParasolWeed', L)
-    save_plant(starwort(6020 + i), 'Starwort', L)
+    save_plant(starwort(6020 + i), 'SeaStarwort', L)
     save_plant(cradle(6030 + i), 'CradleMoss', L)
     save_plant(dulse(6040 + i), 'RedTapeDulse', L)
 save_harvest(parasols_harvest(), 'ParasolWeed')
-save_harvest(starwort_harvest(), 'Starwort')
+save_harvest(starwort_harvest(), 'SeaStarwort')
 save_harvest(cradle_harvest(), 'CradleMoss')
 save_harvest(dulse_harvest(), 'RedTapeDulse')
 print('ok')

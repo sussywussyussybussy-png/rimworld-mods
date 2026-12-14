@@ -121,6 +121,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Orchard Father's taking: " + e, 81241713); }
             try { Swallow.Taken(previousMap, parent.Position, parent.def.defName); }    // the upside-down sea's sailors, rafts, floats, nets, anchors, keels, barnacles, oars or lines taken apart (PitSwallow.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Swallow's taking: " + e, 81241756); }
+            try { Unclaimed.Taken(previousMap, parent.Position, parent.def.defName); }    // the lost property office's stands, heaps, shelves, tables, desks, bells, bicycles, trolleys, gloves or dummy taken apart (PitUnclaimed.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Unclaimed's taking: " + e, 81241764); }
             try { Glazier.Taken(previousMap, parent.Position, parent.def.defName); }    // the glass garden's flowers, jars, chimes, skeps, cans, baths, benches or glass plants taken apart (PitGlazier.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Glazier's taking: " + e, 81241748); }
             try { Bishop.Taken(previousMap, parent.Position, parent.def.defName); }     // the salt cathedral's altar, font, confessional, votives, kneelers, lamps, censer ash or saints taken apart (PitBishop.cs)
@@ -674,7 +676,7 @@ namespace OpenSeas
             { "LeatherbackShell", new[] { Y("Leather_Plain", 3, 6) } },                                 // round 598: a leatherback's shell on the bloom's arms
             { "SunfishBones",   new[] { Y("BlocksLimestone", 5, 9) } },                               // round 598: an ocean sunfish's bones, chalk-white
             { "LostBicycles",   new[] { Y("Steel", 8, 14), Y("Chemfuel", 0, 2) } },                    // round 599: the unclaimed bicycles (the tyres)
-            { "LuggageTrolley", new[] { Y("Steel", 5, 9), Y("WoodLog", 3, 6), Y("Leather_Plain", 3, 6), Y("Cloth", 2, 6) } },   // round 599: a porter's trolley of suitcases
+            { "LostTrolley", new[] { Y("Steel", 5, 9), Y("WoodLog", 3, 6), Y("Leather_Plain", 3, 6), Y("Cloth", 2, 6) } },   // round 599: a porter's trolley of suitcases
             { "OddGloves",      new[] { Y("Leather_Plain", 2, 5), Y("Cloth", 2, 4) } },               // round 599: a basket of odd gloves
             { "LostDummy",      new[] { Y("Cloth", 2, 4), Y("WoodLog", 1, 3), Y("Silver", 1, 3) } },   // round 599: the ventriloquist's dummy
             { "ProspectHoleLit", new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 267: its night twin

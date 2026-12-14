@@ -2,7 +2,7 @@
 # the basket of odd gloves and the ventriloquist's dummy (PitPlaces2.cs, LostLayout).
 #   LostBicycles    two bicycles seen from above leaning one on the other: black roadster with a basket, a red child's
 #                   bike with a bell, brown labels on strings from the handlebars
-#   LuggageTrolley  a porter's flat trolley from above, iron wheels and a long handle, stacked with cases: cardboard tied
+#   LostTrolley     a porter's flat trolley from above, iron wheels and a long handle, stacked with cases: cardboard tied
 #                   with string, pigskin with hotel labels, a round hatbox, a trunk
 #   OddGloves       a round wicker basket heaped with gloves of every colour, none matching
 #   LostDummy       a ventriloquist's dummy sitting propped, check suit, bow tie, painted eyes, jaw open, a ticket round
@@ -108,7 +108,7 @@ def trolley():
     d.ellipse(sc([(80, 50), (86, 54)]), fill=(240, 220, 200, 255))
     # a case set down on the floor beside it
     case(d, (8, 108, 40, 124), (110, 70, 50, 255), (70, 44, 30, 255), labels=1, rnd=rnd)
-    save(im, 'LuggageTrolley')
+    save(im, 'LostTrolley')
 
 
 def glove(d, cx, cy, ang, col, rnd, mitten=False):

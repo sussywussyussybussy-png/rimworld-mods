@@ -10948,4 +10948,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Unclaimed (the lost property office, more at closing time, sooner by taking apart its umbrella stands, heaps, shelves, sorting tables, ledger desks, counter bells, bicycles, trolleys, gloves or dummy, soonest by killing a thimble hermit; PitUnclaimed.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Unclaimed</defName>
+    <label>the Unclaimed</label>
+    <description>A hermit crab as big as a cart, living in a steamer trunk out of the lost property office's stores, studded with the labels of hotels and liners and stuck all over with everything nobody came back for: umbrellas, a bicycle wheel, gloves, a bowler hat, a birdcage, claim tickets on strings. Two great claws, red and white like a porter's barrow, and eyes on stalks. The little thimble hermits are its brood. The meat of its great claw is sweet as lobster.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Unclaimed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitUnclaimedTrunk</defName>
+    <label>the Unclaimed's trunk</label>
+    <description>The Unclaimed's steamer trunk, dragged out of the stores and stood on end, every label of every hotel and liner still on it, and one of its great red and white claws laid across the lid. Nobody has ever come to claim it. Something inside still knocks, now and then, softly.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitUnclaimedTrunk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>26</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Unclaimed</defName>
+    <label>unclaimed thermidor</label>
+    <description>The meat of the Unclaimed's great claw taken out, folded with mustard, cream and cheese, packed back into the red and white claw and baked brown, then brought to the table in a hat box with the lid off. It is rich and sweet. Whoever eats it feels found for a day, the way a lost thing feels when somebody comes for it at last.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureUnclaimed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_UnclaimedChirashi</defName>
+    <label>lost and found chirashi</label>
+    <description>The Unclaimed's soft tail meat sliced raw over a lacquered box of rice, with everything else the kitchen had scattered across it, never two pieces of a kind: a slice of this, a curl of that, a single egg, an odd leaf, a ticket of nori. Nobody gets the same box twice. Whoever eats it takes in whatever they come across for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureUnclaimedChirashi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitUnclaimedFound</defName>
+    <label>found</label>
+    <description>Unclaimed thermidor, and for a day the eater feels found, the way a lost thing does when somebody comes for it at last.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.78, 0.95, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitUnclaimedFoundAgain</defName>
+    <label>lost and found</label>
+    <description>Lost and found chirashi, and for a day the eater takes in whatever they come across.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.9, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.08</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Unclaimed</defName>
+    <label>make unclaimed thermidor</label>
+    <description>Take the meat out of the Unclaimed's great claw, fold it with mustard, cream and cheese, pack it back in the claw and bake it brown. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Baking the Unclaimed's claw.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Unclaimed</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Unclaimed</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Unclaimed>1</OS_Dish_Signature_Unclaimed>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_UnclaimedChirashi</defName>
+    <label>make lost and found chirashi</label>
+    <description>Slice the Unclaimed's soft tail raw over rice and scatter everything else across it, never two of a kind. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Scattering lost and found chirashi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Unclaimed</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Unclaimed</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_UnclaimedChirashi>1</OS_Dish_Signature_UnclaimedChirashi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

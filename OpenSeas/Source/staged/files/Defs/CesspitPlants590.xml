@@ -47,7 +47,7 @@
   </ThingDef>
 
   <ThingDef ParentName="PlantBase">
-    <defName>OS_PitPlant_Starwort</defName>
+    <defName>OS_PitPlant_SeaStarwort</defName>
     <label>sea starwort</label>
     <description>A low mat of tiny green rosettes spread across the drowned observatory's slate floor, every rosette a five-pointed star no bigger than a fingernail with a pale point of light at its heart, so that a patch of it seen from above is a little field of stars of its own among the ones set in the slate. The telescopes might as well be looking at it.</description>
     <statBases>
@@ -56,7 +56,7 @@
       <Beauty>9</Beauty>
     </statBases>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Plants/Starwort</texPath>
+      <texPath>OpenSeas/Cesspit/Plants/SeaStarwort</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <selectable>true</selectable>
@@ -67,7 +67,7 @@
       <neverBlightable>true</neverBlightable>
       <maxMeshCount>1</maxMeshCount>
       <harvestTag>Standard</harvestTag>
-      <harvestedThingDef>OS_PitHarvest_Starwort</harvestedThingDef>
+      <harvestedThingDef>OS_PitHarvest_SeaStarwort</harvestedThingDef>
       <harvestYield>5</harvestYield>
       <growDays>6</growDays>
       <growMinGlow>0</growMinGlow>
@@ -78,11 +78,11 @@
   </ThingDef>
 
   <ThingDef ParentName="OS_PitHarvestBase">
-    <defName>OS_PitHarvest_Starwort</defName>
+    <defName>OS_PitHarvest_SeaStarwort</defName>
     <label>sea starwort</label>
     <description>A pinch of sea starwort's little star rosettes, still faintly lit at the middle. Peppery, like cress, and they go on glowing a while on the plate.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Harvest/Starwort</texPath>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaStarwort</texPath>
     </graphicData>
     <statBases>
       <MarketValue>16</MarketValue>

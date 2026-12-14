@@ -1908,6 +1908,51 @@ spread like a swallow's wings. The blue dragons that drift on the floor are its 
     - wood 40-60 (the oars and the keels)
     - silver 20-40 (what the drowned of the boats had in their pockets)
 
+### 52. The Unclaimed — the lost property office
+
+A hermit crab grown as big as a cart. For its shell it has taken a steamer trunk out of the stores, studded with the
+labels of hotels and liners. It has decorated itself the way decorator crabs do, with everything nobody came back for:
+umbrellas furled and open stuck all over the lid, a bicycle wheel, a bowler hat, a birdcage, claim tickets hanging off
+it on strings. Two great claws come out of the open trunk, one bigger, red and white like a porter's barrow, and its
+stalked eyes look over the lid. The little thimble hermits of the office are its brood.
+
+- **Why it comes:**
+  - By itself while divers are in the office, and more at closing time (five to seven), when the office shut its doors.
+  - Sooner when divers take apart the umbrella stands, the heaps of lost things, the shelves, the sorting tables, the
+    ledger desks, the counter bells, the bicycles, the porters' trolleys, the baskets of odd gloves or the dummy. Every
+    one of them is its.
+  - Soonest when they kill a thimble hermit, one of its brood.
+  - Omen: every counter bell on the floor rings at once, the gasoliers go down and up, and somewhere in the stores a
+    great many luggage labels rustle on their strings, as if something very large were turning round.
+- **The brollies:** a diver within reach, three times in five. The umbrellas stuck all over its trunk spring open at
+  once and fly off in rings round it, ring after ring a beat apart, the gap in each turned half a step from the last
+  (stab, a stun). Enraged, more rings. Stand in a gap, then step into the next.
+- **The luggage:** a diver within reach, three times in five. It flings the cases off its back at the diver in volleys
+  of lanes in a fan, each volley turned a little from the last (blunt, a stun). Enraged, a volley more. Step between
+  the lanes, and again.
+- **The tickets:** otherwise. It shakes itself and the claim tickets come down round the diver on a chequerboard, the
+  black squares first and then the white (cut, a stun). Enraged, the black again after. Stand on a white square, then
+  on a black one.
+- **Signature, the shelves:** the store's shelving comes down across the diver one bay after another, long bars
+  falling in turn from one side to the other (blunt, a long stun). From the second phase, the bays across after. At its
+  last stand, the tickets after. Walk with the falling shelves, behind the last one down.
+- **Volley:** "a trail of lost things comes at you off its back", a trail (blunt). **Desperation:** "the whole store's
+  worth of lost things comes down off the shelves at once", the rain.
+- **It fights to the end.**
+- **Dishes:**
+  - Unclaimed thermidor. The meat of its great claw folded with mustard, cream and cheese, packed back into the claw,
+    baked brown and brought to the table in a hat box. Cooked, a stove too. For a day, mental break threshold -0.04:
+    the eater feels found, the way a lost thing does when somebody comes for it at last.
+  - Lost and found chirashi. Its soft tail meat raw over rice, with everything else scattered across it, never two of a
+    kind. Raw. For a day, learning +0.08: the eater takes in whatever they come across.
+- **Slain:**
+  - Its trunk, labels and all, stood on end with one of its own claws laid across the lid (OS_PitUnclaimedTrunk).
+  - What it had gathered:
+    - cloth 50-80 (the coats and the umbrellas)
+    - silver 30-60 (the purses)
+    - steel 30-50 (the bicycles and the birdcage)
+    - gold 6-14 (the rings)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -2001,5 +2046,5 @@ spread like a swallow's wings. The blue dragons that drift on the floor are its 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec). The rest of the strata (...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec). The rest of the strata (...)
    are still without one.

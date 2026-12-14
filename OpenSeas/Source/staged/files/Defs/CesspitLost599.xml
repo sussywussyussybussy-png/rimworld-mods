@@ -14,11 +14,11 @@
     <passability>PassThroughOnly</passability>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
-    <defName>OS_PitFeature_LuggageTrolley</defName>
+    <defName>OS_PitFeature_LostTrolley</defName>
     <label>porter's trolley</label>
     <description>Stopped in a gangway between the shelves, a porter's flat trolley with iron wheels and a long handle, stacked with suitcases: a cardboard one tied with string, a pigskin one with hotel labels, a hatbox, a trunk with a name painted on the lid. Half of them are still on it. The porter went to get the next ladder. Taken apart: the trolley's iron, the wood of its bed, the leather of the cases, and whatever was packed in them.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/LuggageTrolley</texPath>
+      <texPath>OpenSeas/Cesspit/Features/LostTrolley</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
     </graphicData>

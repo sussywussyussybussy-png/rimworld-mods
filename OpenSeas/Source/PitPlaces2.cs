@@ -187,7 +187,7 @@ namespace OpenSeas
             // ticket round its neck, a ventriloquist's dummy that somebody left on a train. Never near the middle, never
             // crowding what is up, never closing a way.
             {
-                ThingDef bikeD = F("LostBicycles"), trolleyD = F("LuggageTrolley"), glovesD = F("OddGloves"), dummyD = F("LostDummy"), tableD = F("SortingTable");
+                ThingDef bikeD = F("LostBicycles"), trolleyD = F("LostTrolley"), glovesD = F("OddGloves"), dummyD = F("LostDummy"), tableD = F("SortingTable");
                 Func<IntVec3, ThingDef, bool> fits599 = delegate(IntVec3 c, ThingDef d)
                 {
                     return d != null && c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 7 && !c.InHorDistOf(p.mid, p.keep + 4f) && c.GetEdifice(p.map) == null && G_Room(p, d, c, 0) && G_Joined(p, c, 40);
