@@ -1962,6 +1962,8 @@ namespace OpenSeas
                 {
                     try { BarCupLeftOut.Gone(w, p); }        // A CUP LEFT OUT (backlog 308)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out (gone): " + e, 81241350); }
+                    try { BarCardLost.Gone(w, p); }        // THE CARD LOST (backlog 369)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the card lost: " + e, 81241386); }
                     w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i); w.regularUsual.RemoveAt(i); w.regularTab.RemoveAt(i);
                 }
             }

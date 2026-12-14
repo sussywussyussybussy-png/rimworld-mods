@@ -6604,11 +6604,13 @@ Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evenin
 ### Cloud bar round (14 Dec), the runner gets it wrong
 
 Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gossip: the word of the town goes on the board as ever, but on the day nobody is in fact asking for it (Regulars.NewsTaste gives -1). The morning after, the board says it was only gossip, and the first bar to tick judges the cook once: a plate of that kind sold anyway gives its cook OS_GossipSoldAnyway (+2, 2 days); otherwise a plate of that kind still in a bar's stock ring gives its cook OS_GossipPotForNobody (-2, 2 days). BarWorld newsGossip/newsSold/newsCook/newsJudged, saved as osNewsGossip/osNewsSold/osNewsCook/osNewsJudged. ErrorOnce 81241368. Idea 367 added.
-369. **The card lost.** A keeper of a gold-stamped card who dies on the colony's land has it found on them: it is put up behind the bar in a little frame, and the regulars who knew them take a sad memory and a better opinion of the bar for keeping it.
+369. ~~**The card lost.**~~ Done 14 Dec (cloud): BarCardLost.cs. A keeper of a gold-stamped card who dies on the colony's land has it found on them: it is put up behind the bar in a little frame, and the regulars who knew them take a sad memory and a better opinion of the bar for keeping it.
 370. **The letter answered.** A bar that has had three letters from one regular may write back: the host writes, the next trader of their people takes it, and that regular's next visit comes a few days sooner, and they bring the letter with them to show.
 371. **The slate framed.** A bar whose slate has read PAID UP three times keeps a chalk copy of the words framed over the door: a new visitor's first meal there is a quarter star kinder, and a regular who lets their tab run past the limit under it is quietly asked to step outside and think about it.
 
 372. **The empty stool's plate.** On the anniversary of a cup left out, if no regular comes to sit on the kept stool, the host leaves a small plate of whatever that regular ordered most at it; the dishwasher who clears it at close gets a quiet thought, and a stranger who eats it is put out by the regulars for a week.
+
+373. **The frame's anniversary.** On the day a year after a gold card was framed, the host takes it down, dusts it and sets it on the counter for the evening; a diner who asks whose it was is told, and a regular who knew them orders their usual in their name.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6629,6 +6631,10 @@ Backlog 365. When a regular's settling up leaves Regulars.TabTotal() at nothing,
 ### Cloud bar round (14 Dec), the stool kept
 
 Backlog 364. When a cup is left out (BarCupLeftOut.Tick), the bar keeps its middle stool (SeatCount/2) for that regular for StoolKeptDays (15). Seat() runs StoolKeptSeat first: a non-regular put there is moved to the nearest other open seat (SeatOpen, reachable) with a mote and a message once a day; if there is none they sit. Every StoolKeptYear (60) days after, a regular seated on it is stood a drink (OS_StoolKeptToast +4, two days; joy +0.15) with a message. An inspect line says whose stool it is. Saved as osStoolKeptFor/Seat/Day/Toast. ErrorOnce 81241382, 81241383. Idea 372 added.
+
+### Cloud bar round (14 Dec), the card lost
+
+Backlog 369. When Regulars.Tidy strikes off a dead regular who held a gold card (BarWorld.keptCards) and their body is on one of the colony's home maps (MapHeld.IsPlayerHome), BarCardLost.Gone frames it at the bar on that map, or the colony's first bar: the name goes on the bar's cardsFramed (saved, osCardsFramed; listed on the pane), every living regular with an opinion of them above nothing takes OS_TheCardFramed (-2, five days, stacks to three), and the bar's reputation rises 0.5 for each, up to 2. A cremated body (no MapHeld) is not framed. ErrorOnce 81241386. Idea 373 added.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

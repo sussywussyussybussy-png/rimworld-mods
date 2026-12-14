@@ -9122,6 +9122,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE CARD LOST (BarCardLost.cs, backlog 369): a regular with a gold card died, and it is framed behind the bar. -->
+  <ThoughtDef>
+    <defName>OS_TheCardFramed</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>their card in a frame</label>
+        <description>They found the gold card on them after, worn soft at the corners from being shown. The host has put it up behind the bar in a little frame. Good of them. I wish it weren't there.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CHILD'S RED CUP (BarRedCup.cs, backlog 310). -->
   <ThoughtDef>
     <defName>OS_TheRedCup</defName>

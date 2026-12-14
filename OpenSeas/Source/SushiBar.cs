@@ -6331,6 +6331,7 @@ namespace OpenSeas
             LetterExpose();      // THE TRADER'S LETTER (BarTradersLetter.cs)
             PaidUpExpose();      // PAID UP (BarPaidUp.cs, backlog 365)
             StoolKeptExpose();      // THE STOOL KEPT (BarStoolKept.cs, backlog 364)
+            CardsFramedExpose();      // THE CARD LOST (BarCardLost.cs, backlog 369)
             Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
             Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
             Scribe_Values.Look(ref slateTopSince, "osSlateTopSince", -1);
@@ -17135,6 +17136,8 @@ if (BarProgress.FishOfDay != null)
             if (whaleStool) sb.AppendLine("The last stool is the whale's: nobody sits on it" + (whalePlateDay == GenDate.DaysPassed ? "; a plate is waiting there for it tonight." : ".") + (platesReturned > 0 ? " It has sent the plate back " + (platesReturned == 1 ? "once" : platesReturned + " times") + ", with something on it." : "")); else if (wakeServed > 0) sb.AppendLine("Plates from the wake of the whale served: " + wakeServed + " of " + WakeForStool + ".");      // THE WHALE'S OWN TABLE
             string keptLine = StoolKeptLine();      // THE STOOL KEPT
             if (keptLine != null) sb.AppendLine(keptLine);
+            string framedLine = CardsFramedLine();      // THE CARD LOST
+            if (framedLine != null) sb.AppendLine(framedLine);
             if (magnateDay >= GenDate.DaysPassed) sb.AppendLine(magnateDay == GenDate.DaysPassed ? "Tonight from " + BookHour + "h the counter is the magnate " + magnateName + "'s private sitting: every plate is double." : "Booked by the magnate " + magnateName + " for the evening in " + (magnateDay - GenDate.DaysPassed) + " days.");      // THE MAGNATE'S TABLE
             if (ticketsLost > 0) sb.AppendLine("Tickets called that nobody answered: " + ticketsLost + ".");      // LOST TICKET
             try { TableInspect(sb); }      // TABLE SERVICE (BarTables.cs)
