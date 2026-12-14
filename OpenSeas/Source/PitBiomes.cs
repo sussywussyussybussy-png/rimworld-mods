@@ -110,7 +110,7 @@ namespace OpenSeas
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm", "Fish_Pit_SandDollar", "Fish_Pit_ChoirPipefish"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera", "Fish_Pit_BlackDrum", "Fish_Pit_HumGrunt")),
             // Fish_Pit_MirrorStar is a mirror urchin and Fish_Pit_Reflection a reflection horned frog since redesign 57 (9 Dec).
             new PitBiome(7, 0, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
-                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish", "Fish_Pit_SilverDollar"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony")),
+                A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish", "Fish_Pit_SilverDollar"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony", "Fish_Pit_Mirrorbelly")),
             // Fish_Pit_UnbottomWyrm is an unbottom gorgonopsid since redesign 58 (9 Dec): it was a sea serpent like the rime serpent.
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
                 A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish", "Fish_Pit_Pelagothuria"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod")),
@@ -135,12 +135,12 @@ namespace OpenSeas
                 A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish", "Fish_Pit_EagleRay", "Fish_Pit_Abalone"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie", "Fish_Pit_PeaCrab", "Fish_Pit_NoblePen")),
             // Fish_Pit_GlassSquid is a glass springer (a blenny; was a springhare, redesign 65) since redraw 583 (14 Dec).
             new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
-                A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse", "Fish_Pit_PrismGoby"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire")),   // MantisShrimp: a prism electric catfish since redesign 87
+                A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse", "Fish_Pit_PrismGoby"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire", "Fish_Pit_RainbowRunner")),   // MantisShrimp: a prism electric catfish since redesign 87
             // the fossil bed kept all its creatures in the redesign; they got their ways in redesign 66 (9 Dec).
             new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.",
-                A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache", "Fish_Pit_FrilledShark", "Fish_Pit_Eurypterid"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys", "Fish_Pit_TullyMonster")),
+                A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache", "Fish_Pit_FrilledShark", "Fish_Pit_Eurypterid"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys", "Fish_Pit_TullyMonster", "Fish_Pit_Belemnite")),
             new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.",
-                A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel", "Fish_Pit_MeteorSnail", "Fish_Pit_Stargazer", "Fish_Pit_Ratfish"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel", "Fish_Pit_Constellation", "Fish_Pit_SeaFirefly")),
+                A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel", "Fish_Pit_MeteorSnail", "Fish_Pit_Stargazer", "Fish_Pit_Ratfish"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel", "Fish_Pit_Constellation", "Fish_Pit_SeaFirefly", "Fish_Pit_Brittlestar")),
             // Fish_Pit_BoneScorpion is a bone giant petrel since redesign 67 (9 Dec), a petrel-fish with wing-fins since redraw 562.
             new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
                 A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora", "Fish_Pit_WhaleLouse", "Fish_Pit_Osedax"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark")),

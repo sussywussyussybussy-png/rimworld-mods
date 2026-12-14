@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXII (PitStratumLifeLXXII.cs, 14 Dec): a fifth creature by night for the mirror floor, the prism caves, the fossil bed and the fallen stars. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Mirrorbelly</defName>
+    <label>mirrorbelly</label>
+    <description>A mirrorbelly of the mirror floor: a little brown-and-silver spookfish, its head a clear dome with two tube eyes inside it looking straight up, and along its belly a flat sole of silver mirror that it lights from inside with a soft glow. It turns over under a diver who has had no joy of the dive and shows them their own face, lit, smiling. Barely a mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Mirrorbelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RainbowRunner</defName>
+    <label>rainbow runner</label>
+    <description>A rainbow runner of the prism caves: a slim fast jack as long as an arm, dark blue on the back, two bright blue stripes and a yellow one between them down its length, and a deeply forked yellow tail. It runs the caves in the light the crystals split, so that a rainbow goes along its side, and at night it runs a diver to where a crystal has broken off. Firm, rich meat, good raw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainbowRunner</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Belemnite</defName>
+    <label>belemnite</label>
+    <description>A belemnite of the fossil bed: a squid of the old seas, as long as a forearm, ten arms with hooks along them, two fins at the back, and its body ending in a long heavy stone guard like a bullet, the very thing the slabs are full of, alive. It inks for a diver, and its ink is the warm brown the old painters drew with. Chewy, and the guard breaks teeth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Belemnite</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Brittlestar</defName>
+    <label>brittle star</label>
+    <description>A brittle star of the fallen stars: a black disc as wide as a palm, patterned in grey like a star chart, and five long thin banded arms that wriggle like snakes, their tips glowing green. It climbs the fallen stars and holds its arms up, one to each of the stars still up, and a diver who watches learns their names. Nothing to eat on it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Brittlestar</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
