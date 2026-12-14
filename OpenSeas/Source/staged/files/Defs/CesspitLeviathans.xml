@@ -7445,4 +7445,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Road-Mother (the leviathan's road, sooner by taking the hunters' things or her shed scales, or killing her serpents; PitRoadMother.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RoadMother</defName>
+    <label>the Road-Mother</label>
+    <description>The oldest of the black-and-gold serpents that pass along the leviathan's road at night, and the one that wore it: so long nobody has seen both ends of her at once, her scales the size of doors and worn smooth as paving underneath, black ridged with gold, a mane of gold fins down her back like a banner and a head like a ship's prow with eyes the colour of lamps. The hunters came down to the road for her and left their blinds and hooks along it. Roast her tail on the bone with the scales on; chop her dark flesh raw with a yolk.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoadMother</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitRoadMotherScale</defName>
+    <label>the Road-Mother's scale</label>
+    <description>One of the Road-Mother's scales, the size of a door, stood on its edge in an iron cradle: black, ridged with gold, the underside worn smooth and grooved where she dragged it along her road for longer than anyone can say. Put an ear to it and there is a hum in it still, very low.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitRoadMotherScale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_RoadMother</defName>
+    <label>road-mother roast</label>
+    <description>A thick round of the Road-Mother's tail roasted on its great ring of bone, the gold-ridged scales left on so they blister and crackle like the best pork, the dark meat under them rich and tender, carved at the table in slices with its gravy. Whoever eats it enjoys whatever they do more for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureRoadMother</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>440</MarketValue>
+      <Nutrition>1.1</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_RoadMotherTartare</defName>
+    <label>road-mother tartare</label>
+    <description>The Road-Mother's dark flesh chopped fine by hand, raw, with capers and onion, shaped into a mound and served in one of her own small scales, black and gold, with a raw yolk in a dip on top. Whoever eats it, animals take to them for a day, the way the serpents of the road followed her.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureRoadMotherTartare</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitRoadMotherJoy</defName>
+    <label>the road's ease</label>
+    <description>Road-mother roast, and for a day the eater enjoys whatever they do more.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.8, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <JoyGainFactor>0.3</JoyGainFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitRoadMotherTame</defName>
+    <label>the Road-Mother's following</label>
+    <description>Road-mother tartare, and for a day animals take to the eater.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.7, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <TameAnimalChance>0.15</TameAnimalChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_RoadMother</defName>
+    <label>make road-mother roast</label>
+    <description>Roast a round of the Road-Mother's tail on the bone with the scales left on, and carve it at the table. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making road-mother roast.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_RoadMother</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_RoadMother</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_RoadMother>1</OS_Dish_Signature_RoadMother>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_RoadMotherTartare</defName>
+    <label>make road-mother tartare</label>
+    <description>Chop the Road-Mother's dark flesh raw with capers and onion, mound it in one of her small scales and set a raw yolk on top. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making road-mother tartare.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_RoadMother</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_RoadMother</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_RoadMotherTartare>1</OS_Dish_Signature_RoadMotherTartare>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirty-four.
+  are a minority: two of thirty-five.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -1238,6 +1238,49 @@ before it. The leviathan's road was not given one, because it already has its ow
     with salt and oil before it melts. For a day whatever its eater digs out of the rock gives more
     (`OS_PitSounderYield`: MiningYield +0.15).
 - **Built (14 Dec, cloud):** `Sounder` in `PitSounder.cs`. Art `tools/cesspit-art/art_sounder.py`.
+
+### 33. The Road-Mother — the leviathan's road
+
+- **What it is:** the oldest of the black-and-gold serpents that pass along the road at night, and the one that wore
+  it. She is so long that nobody has seen both ends of her at once. Her scales are the size of doors, black ridged
+  with gold and worn smooth as paving underneath; a mane of gold fins runs down her back like a banner, and her head
+  is like a ship's prow with eyes the colour of lamps. The hunters came down to the road for her with blinds and
+  chained hooks. Divers call her the Road-Mother.
+- **Why it comes:** a natural leviathan, not summoned. She comes by herself while divers are on the road, 0.01 a
+  check. She comes sooner when they take the hunters' things or her shed scales (a shed scale, a chained hook, a
+  hunters' blind, lit or not, or the gizzard stones: 1). She comes soonest when they kill one of her serpents (2). At
+  6 (4 once she has been driven off), the omen.
+- **Omen:** every groove worn in the road's floor begins to hum, too low to hear, and the bones beside it rattle. Far
+  off down the road, both ways at once, two lamps.
+- **How it moves, the pass:** a diver more than 18 off, one time in two, and she comes along the road at them: a lane
+  4.8 wide from her through where they stand and 12 beyond, from 110 (blunt 12-18, a stun of 40). She is at the far
+  end of it. Get off the road's line.
+- **Moves:**
+  - *The coils* (a diver within 10, three times in five): the coils go out from her in a spiral, two arms (three
+    enraged), thirteen places an arm from 2.5 to 15 out, one every 9 from 90 (blunt 6-10, a stun of 30). Turn with the
+    spiral, not across it.
+  - *The scales* (a diver within 24): her loose scales fly in fans, seven lanes over 72 degrees, three waves 40 apart
+    from 90, each wave turned half a gap (cut 6-10, a stun of 20). Step into the gap, and again. Enraged, a fourth wave.
+  - *The wake* (otherwise): walls of churned water close on the diver from both sides, 26 long, from 13 out, 3.2 in
+    every 30 from 100 (blunt 5-9, a stun of 35). The middle is safe. Enraged, the middle goes last of all.
+- **Signature, the whole road:** every groove along the road's line comes alive at once, thirty strides long and
+  thirty across, 2.5 apart, but for one, from 150 (blunt 10-15, a stun of 45). Find the quiet groove. Enraged, again
+  90 later with another groove quiet. At her last stand the coils go out from her too.
+- **Volley:** a fan, *her scales fly*. **Desperation:** a spiral, *every coil at once*. **Surge:** *she comes along the
+  road through you, lamps first*. **Brood:** she hums down the length of her road, and the things that follow the
+  leviathans come along it to her.
+- **Fights to the end:** she is provoked as she comes, so she never leaves.
+- **Leaves:** one of her scales, the size of a door (`OS_PitRoadMotherScale`: stood on its edge in an iron cradle,
+  still humming; the trophy of her trophy night), and what the hunters lost to her: silver 20-40, gold 4-8 (off her
+  scales), steel 8-14 (their hooks and chains).
+- **Dishes (14 Dec):**
+  - *Road-mother roast* (cooked, also on a stove): a round of her tail roasted on its ring of bone, the gold-ridged
+    scales left on to crackle, carved at the table. For a day its eater enjoys whatever they do more
+    (`OS_PitRoadMotherJoy`: JoyGainFactor +0.3).
+  - *Road-mother tartare* (raw): her dark flesh chopped with capers and onion, mounded in one of her small scales with
+    a raw yolk. For a day animals take to its eater (`OS_PitRoadMotherTame`: TameAnimalChance +0.15).
+- **Built (14 Dec, cloud):** `RoadMother` in `PitRoadMother.cs`. Art `tools/cesspit-art/art_roadmother.py`. With
+  her, every natural layer has its leviathan.
 
 ## The summoned
 
