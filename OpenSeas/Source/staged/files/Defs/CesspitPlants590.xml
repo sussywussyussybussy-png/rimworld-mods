@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 590 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): lost parasol weed for the lost property office, sea starwort for the drowned observatory, cradle moss for the drowned nursery and red tape dulse for the sea's post office. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_ParasolWeed</defName>
+    <label>lost parasol weed</label>
+    <description>Mermaid's wineglass grown up among the drowned lost property office's umbrellas: each a single cell, a hair-thin pale green stalk as long as a finger with a round ribbed cap on top, opened out like a little parasol. They come up in crowds out of the cracks in the counter, all their parasols up, as if it had started to rain and everybody had remembered theirs at once.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/ParasolWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_ParasolWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_ParasolWeed</defName>
+    <label>lost parasol caps</label>
+    <description>A handful of the parasol weed's ribbed green caps, pinched off their stalks. Crisp, with a clean grassy taste like cucumber skin; scattered over rice, or eaten from the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/ParasolWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Starwort</defName>
+    <label>sea starwort</label>
+    <description>A low mat of tiny green rosettes spread across the drowned observatory's slate floor, every rosette a five-pointed star no bigger than a fingernail with a pale point of light at its heart, so that a patch of it seen from above is a little field of stars of its own among the ones set in the slate. The telescopes might as well be looking at it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Starwort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Starwort</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Starwort</defName>
+    <label>sea starwort</label>
+    <description>A pinch of sea starwort's little star rosettes, still faintly lit at the middle. Peppery, like cress, and they go on glowing a while on the plate.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Starwort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CradleMoss</defName>
+    <label>cradle moss</label>
+    <description>Fine soft weed, cream going to the palest pink, grown up in loose tufts out of the drowned nursery's cot blankets: each tuft a cloud of hair-thin threads that sways in the slow water as if someone were rocking it. It is as soft to the touch as a baby's blanket, and it smells, very faintly, of milk.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CradleMoss</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CradleMoss</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CradleMoss</defName>
+    <label>cradle moss</label>
+    <description>A soft wad of cradle moss, cream and pink. Mild and a little sweet, like a cucumber's middle; good in a soup, or tossed with sesame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CradleMoss</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_RedTapeDulse</defName>
+    <label>red tape dulse</label>
+    <description>Dulse grown up out of the drowned post office's sorting frames in long flat ribbons of the deep red of the tape that bound the bundles of forms, branching at the ends, tied in loose knots where the water has turned them over and over. There is more of it than anyone could ever get through.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/RedTapeDulse</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_RedTapeDulse</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_RedTapeDulse</defName>
+    <label>red tape dulse</label>
+    <description>A bundle of red tape dulse, the flat red ribbons dried a little and tied with themselves. Salty and smoky as bacon; fried crisp, or chewed as it is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/RedTapeDulse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
