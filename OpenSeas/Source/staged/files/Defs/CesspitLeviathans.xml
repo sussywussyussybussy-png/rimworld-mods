@@ -3909,4 +3909,198 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Pitch Wyrm (the tar pits, brought by taking their pitch; PitPitchWyrm.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PitchWyrm</defName>
+    <label>Pitch Wyrm</label>
+    <description>The thing the tar pits' skimmers would never name: a wyrm as long as a street and as black and glossy as the pitch it lives in, blind, with a salamander's red frills behind its head, a hagfish's round mouth and eyes like coals. The tar pits are one pit underneath, and it moves through all of it. Its flesh is white under the black skin and rich as eel, and wants grilling and a sweet glaze.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PitchWyrm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its skull, black as jet, with a coal still in each eye -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitPitchWyrmSkull</defName>
+    <label>Pitch Wyrm's skull</label>
+    <description>The Pitch Wyrm's skull, long and low like a salamander's, black as jet all through and polished glossy by the pitch it lived in, set on a block of asphalt. In each eye socket is a coal that has never gone out; on a cold night it is warm to stand by, and it smells faintly of tar.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitPitchWyrmSkull</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>18</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,130,60,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>2</heatPerSecond>
+        <heatPushMaxTemperature>24</heatPushMaxTemperature>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- the Pitch Wyrm's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the kabayaki on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_PitchWyrm</defName>
+    <label>black sashimi</label>
+    <description>The Pitch Wyrm's flesh, which is white as milk under a skin as black and glossy as the pitch, cut in thick slices with the skin left on so that every piece is black above and white below, laid in a fan on black rice with a smear of fresh wasabi. It is rich, a little smoky, and clean at the end. Whoever eats it has a pitch skin for a day: no tar will hold them, neither the wyrm's nor the pools', and the wyrm's fire has nothing on them to catch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignaturePitchWyrm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>430</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_WyrmKabayaki</defName>
+    <label>wyrm kabayaki</label>
+    <description>The Pitch Wyrm's flesh split, skewered and grilled the way eel is, over charcoal, dipped in a sweet soy glaze and grilled again and dipped again until it is lacquered dark and shining, laid over rice in a lacquer box with a pinch of sansho pepper. Where the skimmers came from it was eaten on the hottest day of summer for strength. Whoever eats it has the stamina of the thing for a day: they tire a third slower and work a tenth faster.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureWyrmKabayaki</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitPitchSkin</defName>
+    <label>pitch skin</label>
+    <description>Black sashimi, and for a day the eater has a pitch skin: tar runs off them like water off a duck, neither the Pitch Wyrm's gobs nor the tar pools hold them, and the wyrm's fire has nothing on them to catch.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.4, 0.38)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li />
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitWyrmStamina</defName>
+    <label>wyrm's stamina</label>
+    <description>Wyrm kabayaki, eaten as eel is on the hottest day of the year, and for a day the eater has the stamina of the thing: they tire a third slower and work a tenth faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.6, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+        </statOffsets>
+        <statFactors>
+          <RestFallRateFactor>0.67</RestFallRateFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_PitchWyrm</defName>
+    <label>make black sashimi</label>
+    <description>Cut the Pitch Wyrm's white flesh in thick slices with the black skin left on, and fan them on black rice. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making black sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_PitchWyrm</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_PitchWyrm</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_PitchWyrm>1</OS_Dish_Signature_PitchWyrm>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_WyrmKabayaki</defName>
+    <label>make wyrm kabayaki</label>
+    <description>Split and skewer the Pitch Wyrm's flesh and grill it over charcoal, glazing it again and again with sweet soy until it shines. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Grilling wyrm kabayaki.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_PitchWyrm</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_PitchWyrm</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_WyrmKabayaki>1</OS_Dish_Signature_WyrmKabayaki>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

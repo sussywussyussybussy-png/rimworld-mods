@@ -3,6 +3,7 @@
 // not fly gets "stuck in tar" (OS_PitTarStuck: moving halved, wearing off about twenty seconds after it gets out), and
 // a diver newly stuck has "stuck!" over them. A creature that wanders into a pool is stuck there the same way, slow
 // enough to be caught or speared. ErrorOnce 81224398. Not tested in the game. C# 5.
+// 14 Dec: not the Pitch Wyrm, which lives in it, nor anybody with its pitch skin on them (PitPitchWyrm.cs).
 // Round 1597: whatever is stuck draws the basilosaurus, which takes it and eats it without looking up (PitBasilosaurus.cs).
 using System.Collections.Generic;
 using RimWorld;
@@ -27,6 +28,7 @@ namespace OpenSeas
                 Pawn p = all[i];
                 if (p == null || p.Dead || !p.Spawned || p.health == null || p.Flying) continue;
                 if (p.Position.GetTerrain(map) != tar) continue;
+                if (PitchWyrm.IsWyrm(p) || PitchWyrm.PitchSkin(p)) continue;      // the Pitch Wyrm lives in it; a pitch skin sheds it (PitPitchWyrm.cs)
                 Hediff had = p.health.hediffSet.GetFirstHediffOfDef(stuck);
                 if (had != null)
                 {

@@ -108,6 +108,12 @@
 //    throw its light at them, Lightcatcher.ClearEyed); smoked-glass yaki (OS_Dish_Signature_SmokedGlass, cooked, a stove too,
 //    with sea salt: grilled over charcoal till it goes dark and smoky like smoked glass) smokes them like a lens for a
 //    day (OS_PitSmokedGlass: heat armour +0.35, against its beams).
+//  - THE PITCH WYRM (14 Dec): black sashimi (OS_Dish_Signature_PitchWyrm, raw: its white flesh cut with the jet-black
+//    skin left on, on black rice) gives its eater a pitch skin for a day (OS_PitPitchSkin: no tar holds them, its gobs'
+//    or the pools', and so its fire has nothing on them to catch, PitchWyrm.PitchSkin); kabayaki
+//    (OS_Dish_Signature_WyrmKabayaki, cooked, a stove too, with sea salt: grilled and glazed as eel is, eaten for
+//    stamina on the hottest day) gives them a day's stamina (OS_PitWyrmStamina: rest falls a third slower, work a tenth
+//    faster).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -165,6 +171,7 @@ namespace OpenSeas
         public const string StormSashimiDef = "OS_Dish_Signature_Stormwing", EiHireDef = "OS_Dish_Signature_EiHire", GroundedDef = "OS_PitGrounded", WindborneDef = "OS_PitWindborne";
         public const string ChoirSashimiDef = "OS_Dish_Signature_Cantor", ChoirBrothDef = "OS_Dish_Signature_ChoirBroth", SteadiedDef = "OS_PitSteadied", InTuneDef = "OS_PitInTune";
         public const string GlassSashimiDef = "OS_Dish_Signature_Lightcatcher", SmokedGlassDef = "OS_Dish_Signature_SmokedGlass", ClearEyedDef = "OS_PitClearEyed", SmokedLensDef = "OS_PitSmokedGlass";
+        public const string BlackSashimiDef = "OS_Dish_Signature_PitchWyrm", KabayakiDef = "OS_Dish_Signature_WyrmKabayaki", PitchSkinDef = "OS_PitPitchSkin", WyrmStaminaDef = "OS_PitWyrmStamina";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -198,6 +205,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_ChoirBroth", "Cantor" },
             { "OS_Dish_Signature_Lightcatcher", "Lightcatcher" },
             { "OS_Dish_Signature_SmokedGlass", "Lightcatcher" },
+            { "OS_Dish_Signature_PitchWyrm", "PitchWyrm" },
+            { "OS_Dish_Signature_WyrmKabayaki", "PitchWyrm" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -278,6 +287,7 @@ namespace OpenSeas
             if (dn == StormSashimiDef || dn == EiHireDef) { StormAte(p, dn == StormSashimiDef); return; }
             if (dn == ChoirSashimiDef || dn == ChoirBrothDef) { CantorAte(p, dn == ChoirSashimiDef); return; }
             if (dn == GlassSashimiDef || dn == SmokedGlassDef) { LightcatcherAte(p, dn == GlassSashimiDef); return; }
+            if (dn == BlackSashimiDef || dn == KabayakiDef) { WyrmAte(p, dn == BlackSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -444,6 +454,29 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten smoked-glass yaki, the Lightcatcher's flesh grilled over charcoal till it went dark and smoky like a smoked lens, and for a day the light goes through them dimmed: its beams burn them less.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lightcatcher's dishes: " + e, 81241404); }
+        }
+
+        // the Pitch Wyrm's dishes: the black sashimi's pitch skin, the kabayaki's stamina
+        static void WyrmAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? PitchSkinDef : WyrmStaminaDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (raw)
+                {
+                    HediffDef stuck = DefDatabase<HediffDef>.GetNamedSilentFail(PitchWyrm.StuckDef);
+                    Hediff on = stuck == null ? null : p.health.hediffSet.GetFirstHediffOfDef(stuck);
+                    if (on != null) p.health.RemoveHediff(on);
+                }
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten black sashimi, the Pitch Wyrm's white flesh cut with the jet-black skin left on, and for a day they have a pitch skin: no tar holds them, and the wyrm's fire has nothing on them to catch.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the Pitch Wyrm's kabayaki, grilled and glazed as eel is on the hottest day of the year, and for a day they have the stamina of it: they tire a third slower and work a tenth faster.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Pitch Wyrm's dishes: " + e, 81241414); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -693,7 +726,8 @@ namespace OpenSeas
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
-            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef }
+            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
+            { "PitchWyrm", BlackSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

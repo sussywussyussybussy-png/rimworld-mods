@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of fifteen.
+  are a minority: two of sixteen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -456,6 +456,46 @@ before it. The leviathan's road was not given one, because it already has its ow
   a day (`OS_PitClearEyed`: sight +0.15, and the spires do not throw its light at them); the yaki smokes them like a
   lens (`OS_PitSmokedGlass`: heat armour +0.35, against its beams).
 - **Built (14 Dec, cloud):** `Lightcatcher` in `PitLightcatcher.cs`. Art `tools/cesspit-art/art_lightcatcher.py`.
+
+### 14. The Pitch Wyrm — the tar pits
+
+- **What it is:** what the tar pits' skimmers would never name. The pits are one pit underneath the dry ground, and a
+  wyrm lives in all of it: as long as a street, black and glossy as the pitch, blind, with a salamander's red feathery
+  frills behind a blunt head, a hagfish's round mouth ringed with teeth, stubby legs, a low ragged ridge down its back
+  like set asphalt, and eyes like coals. Pitch hangs off its belly in drips.
+- **Why it comes:** a natural leviathan, not summoned. It stirs by itself while divers are on the layer (0.004 a check,
+  about a point a day), faster when they take its pitch: anything of pitch, tar or asphalt taken off the floor, or a
+  mired cart, 1; the skimmers' pitch barrels or kettle, its pitch stored up and carried off, 2. It never forgets. At 8
+  (6 once it has been driven off) the omen.
+- **Omen:** every bubble in every pit stops at once and the pits go still and black as glass; then they all boil.
+- **How it moves, the sounding:** when the nearest diver is more than 14 off, or one move in four, it sinks into the
+  pitch and comes up out of the tar nearest them (within 10; failing any, through the crust beside them). The place is
+  marked 150 ticks ahead: it bursts up there (a disc of 3.2: blunt 14-20, a stun of 60) and throws pitch round it (a
+  ring out to 6.4, 20 later: blunt 4-7, stuck in tar). Then it is there. It is never stuck in tar itself.
+- **Moves:** *the gobs* (pitch hawked up and lobbed: 3-5 gobs, three more enraged, on the diver and round the divers
+  near them, one after another, warned 100 and 18 apart: discs of 1.5, blunt 6-10, stuck in tar), *the kindling* (a spark
+  off its teeth and fire spat along a line 26 long, warned 120: burn 10-16; then the fire runs wider along it, 50 later:
+  burn 6-10), *the wallow* (a diver within 5: it rolls in the pitch, a disc of 3.8 warned 100: blunt 12-18, a stun of
+  60; and the pitch flies off it in a ring out to 7.5, 35 later: blunt 4-8, stuck in tar).
+- **Pitch burns:** any of its fire that reaches a diver with tar on them (`OS_PitTarStuck`, from its gobs or the pools)
+  burns them 8 more: "the pitch on them catches". Its pitch and its fire are made to go together: dodge the gobs, or
+  get out of the tar, before the fire comes.
+- **Signature, the pitch tide:** the tar boils up round every diver within 34 (three gobs on each, staggered, stuck in
+  tar), and then fire runs out from it all round (six lanes, ten at its last stand, 22 long, warned 260: burn 9-14),
+  late enough to catch whoever the tide has stuck.
+- **Volley:** a trail, *the pitch follows you*. **Desperation:** a rain, *the pits boil over*. **Surge:** *it comes up
+  out of the pitch*. **Brood:** it slaps the pitch with its tail, and the tar pits' own creatures come up to fight.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its skull (`OS_PitPitchWyrmSkull`, black as jet on a block of asphalt, a coal in each eye that never goes
+  out: it glows and is warm to stand by; the trophy of its trophy night), and what was in it: pitch (chemfuel 60-120),
+  the iron of the carts it swallowed (steel 20-40), silver 40-90, gold 4-12.
+- **Dishes (14 Dec):** *black sashimi* (raw: its white flesh cut thick with the jet-black skin left on, fanned on black
+  rice, wasabi) and *wyrm kabayaki* (cooked, also on a stove, with one of sea salt: split, skewered and grilled the way
+  eel is, glazed again and again with sweet soy, over rice in a lacquer box, sansho). The sashimi gives its eater a pitch
+  skin for a day (`OS_PitPitchSkin`: no tar holds them, the wyrm's or the pools', and any on them comes off, so its fire
+  has nothing to catch); the kabayaki, eaten as eel is on the hottest day of summer for strength, gives them its
+  stamina (`OS_PitWyrmStamina`: rest falls a third slower, work a tenth faster).
+- **Built (14 Dec, cloud):** `PitchWyrm` in `PitPitchWyrm.cs`. Art `tools/cesspit-art/art_pitchwyrm.py`.
 
 ## The summoned
 

@@ -47,6 +47,7 @@ namespace OpenSeas
                 case "Stormwing": return "it comes down out of the banks";
                 case "Cantor": return "it rises through the floor";
                 case "Lightcatcher": return "it lifts off the floor in a flash";
+                case "PitchWyrm": return "it comes up out of the pitch";
                 default: return "it surges";
             }
         }

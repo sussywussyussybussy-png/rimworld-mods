@@ -53,6 +53,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's choir: " + e, 81241396); }
             try { Lightcatcher.Taken(previousMap, parent.Position, parent.def.defName); }      // a piece of the Lightcatcher's forest taken (PitLightcatcher.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lightcatcher's forest: " + e, 81241402); }
+            try { PitchWyrm.Taken(previousMap, parent.Position, parent.def.defName); }      // pitch taken from the Pitch Wyrm's pits (PitPitchWyrm.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Pitch Wyrm's pits: " + e, 81241412); }
             try
             {
                 IntVec3 at = parent.Position;

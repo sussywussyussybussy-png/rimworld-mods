@@ -247,7 +247,7 @@ namespace OpenSeas
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -2426,6 +2426,7 @@ namespace OpenSeas
                 case "Stormwing": kind = VolTrail; name = "the lightning walks after you"; how = DamageDefOf.Burn; col = new Color(0.7f, 0.82f, 1f); return;
                 case "Cantor": kind = VolTrail; name = "the note follows you"; how = DamageDefOf.Blunt; col = new Color(0.85f, 0.78f, 1f); return;
                 case "Lightcatcher": kind = VolFan; name = "the light splits"; how = DamageDefOf.Burn; col = new Color(0.85f, 0.95f, 1f); return;
+                case "PitchWyrm": kind = VolTrail; name = "the pitch follows you"; how = DamageDefOf.Blunt; col = new Color(0.35f, 0.3f, 0.28f); return;
                 default: kind = VolFan; name = "a volley"; how = DamageDefOf.Blunt; col = new Color(1f, 0.6f, 0.4f); return;
             }
         }
@@ -2533,6 +2534,7 @@ namespace OpenSeas
                 case "Stormwing": kind = DespRain; name = "the whole storm breaks"; how = DamageDefOf.Burn; col = new Color(0.7f, 0.82f, 1f); return;
                 case "Cantor": kind = DespRipples; name = "the last hymn"; how = DamageDefOf.Blunt; col = new Color(0.85f, 0.78f, 1f); return;
                 case "Lightcatcher": kind = DespSpiral; name = "the prism turns"; how = DamageDefOf.Burn; col = new Color(0.85f, 0.95f, 1f); return;
+                case "PitchWyrm": kind = DespRain; name = "the pits boil over"; how = DamageDefOf.Burn; col = new Color(1f, 0.55f, 0.2f); return;
                 default: kind = DespCross; name = "everything at once"; how = DamageDefOf.Blunt; col = new Color(1f, 0.4f, 0.3f); return;
             }
         }
