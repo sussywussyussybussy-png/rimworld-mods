@@ -9523,4 +9523,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheOldMansLaugh</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the old fishmonger's last laugh</label>
+        <description>The old fishmonger came back to the bar for one last supper under the jaw, and on a clear still night with no storm anywhere it clacked shut over him, and he laughed until he cried, and so did we all. He said it knew him.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
