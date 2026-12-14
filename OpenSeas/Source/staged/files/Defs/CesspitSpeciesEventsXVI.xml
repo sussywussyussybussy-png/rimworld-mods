@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XVI (PitSpeciesEventsXVI.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BlueTrail</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a trail of blue light</label>
+        <description>Sea fireflies followed me a long way in starfall, puffing out blue light behind them, and when I looked back there was a trail of it across the dark all the way to where I had started. I knew the way home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
