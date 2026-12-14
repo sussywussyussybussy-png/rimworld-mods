@@ -1519,6 +1519,36 @@ COLLECTION. (The gawpers, the crowds of fish that drift along the glass looking 
   the gravel steel 20-35, silver 40-80 and components 1-3 (the brass frame, the coins thrown in for luck, the pump).
 - **Built (14 Dec, cloud):** `Showcase` in `PitShowcase.cs`. Art: `tools/cesspit-art/art_showcase.py`.
 
+### 42. The Old Soak — the drowned bathhouse
+
+A walrus the size of a boat that has soaked all its life in the bathhouse's hottest pool: its hide scalded pink and
+folded in great wrinkles, steam coming off it, two long yellow tusks, a bristling moustache, little bloodshot eyes, and a
+bathhouse towel striped green and white stuck across its back for good. It does not like to be disturbed in its bath.
+(The doctor fish, the little fish that nibble the dead skin off its scalds, are what it cannot do without.)
+
+- **Why it comes:** by itself while divers are on the layer, more while the pools are hot (ten to four); sooner when they
+  take apart the lockers or the slipper baths; soonest when they kill the doctor fish. Omen: every pipe in the bathhouse
+  knocks at once, a run of knocks going away into the dark, and the water in every pool rises a hand's breadth.
+- **The gratings:** a diver within 11, three times in five: it bellows and steam comes up through the gratings round it
+  in five rings, the odd ones and then the even (and the odd again enraged; burn, a short stun). Stand in a gap, then
+  step into where the last ones were.
+- **The belly flop:** a diver within 22, three times in five: it comes down on the diver (a disc, blunt, a long stun)
+  and the wave runs out round where it landed (a ring, blunt). Enraged, it flops twice, the second to one side.
+- **The tusks:** otherwise: both tusks rake along the floor at the diver (two lanes side by side, cut) and then it hooks
+  down the middle between them (a third lane, cut). Enraged, a second rake, turned a little. Stand between the tusks,
+  then get out before the hook.
+- **Signature, the pipes knock:** scalding water bursts along the floor in a grid round the diver, nine rows and then
+  nine columns, shifting half a gap every other pair, four times (five, then six, at the later phases). Stand in a
+  square, and move. At its last stand the gratings too.
+- **Volley:** "the hot water runs", a trail (burn). **Desperation:** "every pool in the bathhouse boils over at once",
+  the ripples (burn).
+- **It fights to the end.**
+- **Dishes:** old soak nabe (cooked; immunity gain speed +0.15 for a day, warm right through) and old soak sashimi (raw;
+  pain shock threshold +0.1 for a day, thick-skinned).
+- **Slain:** its tusks crossed on a square of the bathhouse's wave tiles (OS_PitOldSoakTusks), and from the bottom of its
+  pool steel 25-40, cloth 30-60 and silver 30-60 (the pipes, the towels, the coins out of the lockers).
+- **Built (14 Dec, cloud):** `OldSoak` in `PitOldSoak.cs`. Art: `tools/cesspit-art/art_oldsoak.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1612,5 +1642,5 @@ COLLECTION. (The gawpers, the crowds of fish that drift along the glass looking 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
    are still without one.
