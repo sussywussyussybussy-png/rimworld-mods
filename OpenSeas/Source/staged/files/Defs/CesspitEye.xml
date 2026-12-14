@@ -158,4 +158,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 467: the CatchLights's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CatchLightsLit</defName>
+    <label>catch light, lit</label>
+    <description>A catch light at night: the window reflected in the wet of the eye has a lamp lit behind it now, warm yellow, the panes glowing and the little round glint beside them. There is still no window anywhere in the cesspit, and now there is someone at home in it. Taken apart: a sliver of glass, and the lamp goes out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CatchLightsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,206,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

@@ -968,6 +968,7 @@ namespace OpenSeas
             { "BrinicleWebs",  new[] { Y("OS_SeaSalt", 2, 5) } },           // round 462: the ice grotto's floor
             { "BrinicleWebsLit", new[] { Y("OS_SeaSalt", 2, 5) } },          // round 463: its night twin
             { "FrozenFish",    new[] { Y("Fish_Pit_PolarCod", 1, 1) } },
+            { "FrozenFishLit", new[] { Y("Fish_Pit_PolarCod", 1, 1) } }, // round 467: its night twin
             { "WeedTangles",   new[] { Y("Cloth", 2, 5) } },               // round 461: the graveyard's silt
             { "Portholes",     new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },
             { "PortholesLit", new[] { Y("Steel", 1, 3), Y("ComponentIndustrial", 0, 1) } },  // round 463: its night twin
@@ -978,9 +979,11 @@ namespace OpenSeas
             { "IrisCrypts",    new[] { Y("InsectJelly", 1, 2) } },        // round 465: the open eye's iris
             { "IrisFreckles",  new[] { Y("OS_PitGlass", 0, 1), Y("InsectJelly", 0, 1) } },
             { "CatchLights",   new[] { Y("OS_PitGlass", 0, 1) } },
+            { "CatchLightsLit", new[] { Y("OS_PitGlass", 0, 1) } }, // round 467: its night twin
             { "Handbills",     new[] { Y("Silver", 0, 3) } },              // round 466: the menagerie's way in, lane and ring
             { "MuckHeaps",     new[] { Y("Hay", 2, 6) } },
             { "Spangles",      new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },
+            { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal

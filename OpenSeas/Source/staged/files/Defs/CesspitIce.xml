@@ -104,4 +104,23 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 467: the FrozenFish's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrozenFishLit</defName>
+    <label>fish in the ice, lit</label>
+    <description>A fish frozen in the ice at night: it was one of the lantern-bellied kind, and the lights along its belly are still on inside the ice, a cold blue line that lights the lens of ice round it from within. Nobody knows how long they stay lit. Taken apart: the fish, and the lights go out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrozenFishLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

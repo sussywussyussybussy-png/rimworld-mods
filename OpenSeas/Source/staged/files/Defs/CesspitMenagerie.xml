@@ -138,4 +138,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 467: the Spangles's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpanglesLit</defName>
+    <label>spangles, glinting</label>
+    <description>Spangles at night: every disc in the ring's sawdust catches the naphtha flares round the cages, so the ring is sown with gold sparks in the dark, and they wink as the flames move, as if the riders had only just gone round. Taken apart: a little silver, now and then gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpanglesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,196,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
