@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LIV (PitSpeciesEventsLIV.cs, 14 Dec): the thought. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SergeantMajor</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told off by a fish</label>
+        <description>A little striped fish the size of my thumb came off its eggs and chased me down the street, nipping. It was right, too; I was too close.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
