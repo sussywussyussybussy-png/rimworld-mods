@@ -617,6 +617,9 @@ namespace OpenSeas
             { "VerdigrisBloom", new[] { Y("Silver", 4, 10) } },                                  // round 518: coins grown together; chip them out
             { "VentMussels",    new[] { Y("OS_SeaPearl", 0, 1), Y("Leather_Plain", 0, 1) } },    // round 519: the vents' mussels, by the rift
             { "RustMats",       new[] { Y("Steel", 1, 3) } },                                    // round 519: iron bacteria's rust, scraped up
+            { "MiredFeathers",  new[] { Y("Chemfuel", 1, 2) } },                                 // round 522: the tar pits' mired wing
+            { "MiredInsects",   new[] { Y("Chemfuel", 1, 2), Y("Silver", 2, 8) } },              // round 522: a beetle in pitch, for a collector
+            { "SpentTorches",   new[] { Y("WoodLog", 2, 4), Y("Chemfuel", 0, 2) } },             // round 522: the skimmers' spent torches
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down

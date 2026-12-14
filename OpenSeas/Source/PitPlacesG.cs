@@ -3227,6 +3227,51 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 522) still a twentieth bare on the silt between the pits: by the lips on the low ground, a seabird's wing
+            // stuck flat in a smear of pitch; out on the silt, beetles and dragonflies caught in a thin skin of it; and on the
+            // shingle, mostly near the camps, pitch torches burned down to stubs. Clear of the pits, the middle and the camps
+            ThingDef wingDef = F("MiredFeathers"), bugsDef = F("MiredInsects"), torchDef = F("SpentTorches");
+            int gotTo = 0;
+            for (int z = 8; z < p.H - 8; z += 4)
+                for (int x = 8; x < p.W - 8; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if (under == tar) continue;
+                    Vector3 v = p.V(c);
+                    float edge = 1e9f;
+                    for (int q = 0; q < pits.Count; q++) edge = Mathf.Min(edge, (pits[q] - v).magnitude - radii[q]);
+                    if (edge < 2.5f) continue;
+                    float camp = 1e9f;
+                    foreach (Vector3 o in camps) camp = Mathf.Min(camp, (o - v).magnitude);
+                    if (camp < 6f) continue;
+                    ThingDef what = null;
+                    if (edge < 14f && under != p.hi) { float r = Rand.Value; if (r < 0.14f) what = wingDef; else if (r < 0.34f) what = bugsDef; }
+                    else if (under == p.hi) { if (gotTo < 9 && Chance(camp < 22f ? 0.5f : 0.12f)) what = torchDef; }
+                    else if (under == p.main && edge > 10f) { if (Chance(0.32f)) what = bugsDef; }
+                    else if (under == p.lo) { if (Chance(0.2f)) what = bugsDef; }
+                    if (what == null) continue;
+                    int near = 0;
+                    for (int dx = -4; dx <= 4; dx++)
+                        for (int dz = -4; dz <= 4; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (n.InBounds(p.map) && n.GetEdifice(p.map) != null) near++;
+                        }
+                    if (near >= 2) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == tar) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                    if (what == torchDef) gotTo++;
+                }
         }
 
         // ---------------------------------------------------------------- the sulphur springs

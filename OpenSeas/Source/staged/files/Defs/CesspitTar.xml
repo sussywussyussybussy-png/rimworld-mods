@@ -373,4 +373,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 522: a mired wing by the pits, beetles in a skin of pitch on the silt, spent torches on the shingle (PitPlacesG.cs TarLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MiredFeathers</defName>
+    <label>mired wing</label>
+    <description>A seabird came down on what it took for water, a long time ago or last week, and this is what the pitch kept of it: one wing, laid out flat in a black smear as if pinned on a board, the long white flight feathers fanned out with their dark tips, the little coverts over the bone, and loose feathers round about going under one by one. The rest went down. Taken apart: a lump of pitch; the feathers are no good to anybody now.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MiredFeathers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MiredInsects</defName>
+    <label>beetles in pitch</label>
+    <description>A thin skin of pitch on the silt, glossy as wet paint and warm in the light, and stuck in it everything that walked or landed: beetles green and blue and violet, legs out, the shine still on their backs, and now and then a dragonfly with all four clear wings spread, held perfectly. The pitch creeps over them a hair a year. Taken apart: a lump of pitch with a beetle in it, which somebody somewhere would pay for.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MiredInsects</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpentTorches</defName>
+    <label>spent torches</label>
+    <description>Pitch torches, a skimmer's rag wound on a stake and dipped, stuck upright in the shingle with stones wedged round their feet and burned down to the wraps: black heads gone to ash on top, the pitch run down the stakes and set in drips on the stones, a ring of soot round them on the ground, and one fallen over. Somebody worked late here. One of them still has an ember in it. Taken apart: the stakes, and a little pitch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpentTorches</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
