@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events XXXVIII (PitSpeciesEventsXXXVIII.cs): the blazing reef. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CrabsGarden</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a reef on a crab</label>
+        <description>A crab sat down in front of me on the reef and the coral on its back opened, every polyp out, and there were fish living in it, tiny ones, in and out of the branches. A whole reef, walking about on a crab.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TriggerChased</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>chased off by a fish</label>
+        <description>A fish the size of a dinner plate came at me out of the coral and bit me and chased me off its patch, and followed me to be sure. Everybody saw.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BobbitStruck</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>something in the sand</label>
+        <description>Something came up out of the sand on the reef in the dark and cut me and went back down, too fast to see. They say it is a worm two people long. I keep looking at the sand.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldenManta</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the golden manta passed over me</label>
+        <description>The golden manta came over me low and slow, wider than a boat, close enough to touch, and its shadow on the sand round me was gold. It did not hurry. I will remember that.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
