@@ -50,6 +50,7 @@ namespace OpenSeas
             Strip(p, new Vector3(A.minX, 0f, mz + 0.5f), new Vector3(A.maxX, 0f, mz + 0.5f), 3f, cinder);
             const int PW = 13, PD = 10;
             int lofts = 0;
+            List<IntVec3> loftAt = new List<IntVec3>();                                     // (round 474) where the lofts stand
             for (int x0 = A.minX + 2; x0 + PW <= A.maxX - 1; x0 += PW + 1)
                 for (int z0 = A.minZ + 2; z0 + PD <= A.maxZ - 1; z0 += PD + 1)
                 {
@@ -67,6 +68,7 @@ namespace OpenSeas
                     {
                         lofts++;
                         Put(p, F(PitLoft.LoftDef), plot.CenterCell.x, plot.CenterCell.z);
+                        loftAt.Add(plot.CenterCell);
                         Put(p, F("CornBin"), plot.CenterCell.x + 2 * dir, plot.minZ + 1);
                         Most(p, F("RaceBasket"), plot.CenterCell.x - 2 * dir, plot.minZ + 1, 0.6f);
                         Most(p, F("Bench"), ex + dir, plot.maxZ - 1, 0.5f);
@@ -105,6 +107,39 @@ namespace OpenSeas
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
+            // (round 474) the allotments' grass was the barest part of the layer, the paths between the plots and the plots
+            // gone back to weed: round the lofts, the moult, feathers the birds dropped as they came down onto the boards;
+            // on the cinder paths, corn spilt from the scoop between the bin and the loft; and on the grass further off,
+            // dandelions, gone to clocks. After the rim, so the rim is as it was. Only inside the fence, never near the
+            // middle or crowding what is down
+            ThingDef moultD = F("Moult"), cornD = F("SpiltCorn"), dandD = F("Dandelions");
+            for (int z = A.minZ + 2; z <= A.maxZ - 2; z += 5)
+                for (int x = A.minX + 2; x <= A.maxX - 2; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!A.ContractedBy(1).Contains(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    float nearLoft = 999f;
+                    for (int i = 0; i < loftAt.Count; i++) { float ddx = c.x - loftAt[i].x, ddz = c.z - loftAt[i].z; nearLoft = Mathf.Min(nearLoft, Mathf.Sqrt(ddx * ddx + ddz * ddz)); }
+                    ThingDef what = null;
+                    if (t == cinder) { if (nearLoft < 22f && Chance(0.5f)) what = cornD; }
+                    else if (t == grass)
+                    {
+                        if (nearLoft < 12f && Chance(0.65f)) what = moultD;
+                        else if (Chance(0.4f)) what = dandD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }

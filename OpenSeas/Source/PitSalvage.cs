@@ -1001,6 +1001,9 @@ namespace OpenSeas
             { "PracticeKnots", new[] { Y("Cloth", 1, 2) } },                                                // round 473: the ropewalk yard's knots, picked apart
             { "LayingTops",    new[] { Y("WoodLog", 2, 4) } },                                              // round 473: the old laying tops
             { "WildHemp",      new[] { Y("Cloth", 0, 1), Y("Hay", 1, 2) } },                                // round 473: hemp gone wild
+            { "Moult",         new[] { Y("Hay", 0, 1) } },                                                  // round 474: the lofts' feathers
+            { "SpiltCorn",     new[] { Y("RawCorn", 1, 3) } },                                              // round 474: spilt from the scoop
+            { "Dandelions",    new[] { Y("Hay", 1, 2) } },                                                  // round 474: the allotment grass
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
