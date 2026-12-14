@@ -8811,7 +8811,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Bookworm</defName>
     <label>bookworm</label>
-    <description>A pale worm as long as a person that eats its way through the books of the cesspit's drowned library, one at a time, cover to cover. The ink shows through its skin in lines of words, and divers who have read them say it is a story, and that it changes.</description>
+    <description>A pale bristle worm as long as a person, a paddle of bristling feet down each side of every segment and a frill of white gills round its head like the edges of pages, that eats its way through the books of the cesspit's drowned library, one at a time, cover to cover. The ink shows through its skin in lines of words, and divers who have read them say it is a story, and that it changes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bookworm</texPath>
     </graphicData>
@@ -12387,7 +12387,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BandageJelly</defName>
     <label>bandage webspinner</label>
-    <description>A webspinner, a slender pale insect with front feet full of silk, that lives in tunnels in the folds of the drowned cottage hospital's sheets. Its silk goes round and round, firm and neat, like a dressing done by somebody who has done a great many.</description>
+    <description>A webspinner gone to sea, a slender pale insect with front feet swollen full of silk, a fanned tail fin where its tail should be and a row of pink feathery gills down its belly, that lives in tunnels in the folds of the drowned cottage hospital's sheets. Its silk goes round and round, firm and neat, like a dressing done by somebody who has done a great many.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BandageJelly</texPath>
     </graphicData>
