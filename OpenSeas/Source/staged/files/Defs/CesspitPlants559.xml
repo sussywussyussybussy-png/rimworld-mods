@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 559 (14 Dec): sea grapes for the reef, aurora veil for the aurora shelf, railing ivy for the drowned city, each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaGrapes</defName>
+    <label>sea grapes</label>
+    <description>Sprigs of little glassy green beads, like bunches of tiny grapes, standing up off runners that creep across the reef's coral sand. They grow fast in the light and spread wherever they are left alone; parrotfish graze them in the mornings.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaGrapes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaGrapes</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>5</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaGrapes</defName>
+    <label>sea grapes</label>
+    <description>A heap of sea grape sprigs, rinsed of sand. The beads pop between the teeth with a burst of cold salty water, like caviar that grew on a plant; eaten raw with a sharp dip, they do not keep and must go to the table the day they are cut.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaGrapes</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_AuroraVeil</defName>
+    <label>aurora veil</label>
+    <description>Thin translucent ribbons that stand up off a dark knot on the rock of the aurora shelf and hang in the still water taller than a man, shading from green at the foot through blue to violet at the top. They give off a little light of their own, and when the water moves they ripple like the lights in a winter sky.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>6</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/AuroraVeil</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_AuroraVeil</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_AuroraVeil</defName>
+    <label>aurora veil</label>
+    <description>Lengths of aurora veil cut off at the foot, still faintly lit, green and blue and violet. Sliced into thin noodles and dressed with vinegar they are crisp and clean and taste faintly of cold air; a cook can lay them over a plate for the colours alone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/AuroraVeil</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_RailingIvy</defName>
+    <label>railing ivy</label>
+    <description>A sea weed like ivy, with round three-lobed leaves on wiry brown runners, that climbs over everything iron in the drowned city: railings, lamp posts, gates. Where it has been longest the iron under it has rusted through and only the ivy holds the shape of the railing up.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>2</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/RailingIvy</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_RailingIvy</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>5</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_RailingIvy</defName>
+    <label>railing ivy</label>
+    <description>Runners of railing ivy pulled off the iron in the drowned city. The leaves are tough and a little bitter, like a sea spinach; wilted in a hot pan with garlic they go soft and dark and good, and there is always more of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/RailingIvy</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.06</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
