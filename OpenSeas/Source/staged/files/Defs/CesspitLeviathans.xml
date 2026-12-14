@@ -6537,4 +6537,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Widower (the sponge cathedral, sooner by breaking the glass sponges or killing its kind the basket shrimp; PitWidower.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Widower</defName>
+    <label>the Widower</label>
+    <description>What walks up the nave of the sponge cathedral: a basket shrimp the size of a cart, pale and glassy so that its heart shows through it, beating slow and pink, with long white feelers trailing behind it and two great black eyes on stalks. The basket shrimp live in the glass sponges two by two, let in when they are small and too big to leave once they are grown, and they stay together inside for life. This one's sponge was the greatest in the cathedral, and its mate is dead, and the sponge broke when it pushed its way out; the broken lattice of glass has grown into its shell and hangs off its back like a veil. Its flesh is sweet and translucent: eat it raw as amaebi, or fry the heads crisp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Widower</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: the glass veil off its back -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitWidowerVeil</defName>
+    <label>the Widower's veil</label>
+    <description>The broken lattice of glass sponge that the Widower carried on its back, cut off with the pale shell it had grown into, and set up on a stand of dark wood: a tall hollow basket of woven glass, open and jagged at the top where it broke, and inside it, where they lived together a hundred years, the two cast shells of a pair of basket shrimp no bigger than a finger. Water moving past it makes it hum, very faintly.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitWidowerVeil</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Widower's dishes, at the sushi counter, and the fried heads on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Widower</defName>
+    <label>widower amaebi</label>
+    <description>The Widower's tail, peeled while it is still cold from the cathedral and cut into long glassy pieces, laid in pairs, always in pairs, over two little mounds of rice on a dark plate, with its own pink roe scattered over them and a fan of its white feelers. Sweet as sugar and soft as butter. Whoever eats it is warm towards everybody for a day, as if they had somebody to go home to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureWidower</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_WidowerHeads</defName>
+    <label>fried widower heads</label>
+    <description>The Widower's heads, its shell and all, cut in pieces, dusted in starch and fried in very hot oil until the shell is as crisp as glass and the rich insides have set; piled in a basket of woven kelp with a wedge of lime and coarse salt. Everything in it crunches. Whoever eats it, blades glance off them for a day, as they glanced off that shell for a hundred years.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureWidowerHeads</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitWidowerWarm</defName>
+    <label>somebody to go home to</label>
+    <description>Widower amaebi, and for a day the eater is warm towards everybody, as if they had somebody to go home to.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.75, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitWidowerShell</defName>
+    <label>the Widower's shell</label>
+    <description>Fried widower heads, and for a day blades glance off the eater as they glanced off that shell for a hundred years.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.95, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Widower</defName>
+    <label>make widower amaebi</label>
+    <description>Peel the Widower's tail cold, cut it in long pieces and lay them in pairs over rice with its roe. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making widower amaebi.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Widower</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Widower</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Widower>1</OS_Dish_Signature_Widower>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_WidowerHeads</defName>
+    <label>make fried widower heads</label>
+    <description>Cut the Widower's heads in pieces, shell and all, dust them in starch and fry them crisp. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Frying widower heads.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Widower</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Widower</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_WidowerHeads>1</OS_Dish_Signature_WidowerHeads>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -59,6 +59,7 @@ namespace OpenSeas
                 case "Glory": return "it comes at you mouth first, running every colour";
                 case "Undertaker": return "it comes at you slow, and then not slow, its jaw rolling";
                 case "Fourlegs": return "it rears up on its four fins and walks straight through you";
+                case "Widower": return "it flicks its tail and shoots straight through you, its veil cutting";
                 case "Barrenmaker": return "it rolls in over a fallen trunk";
                 case "Skygazer": return "its jaws come up out of the dust";
                 default: return "it surges";

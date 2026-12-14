@@ -81,6 +81,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Undertaker's whale: " + e, 81241531); }
             try { Fourlegs.Taken(previousMap, parent.Position, parent.def.defName); }      // what the brine lake kept, taken (PitFourlegs.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Fourlegs' lake: " + e, 81241541); }
+            try { Widower.Taken(previousMap, parent.Position, parent.def.defName); }      // its home's glass broken, in the sponge cathedral (PitWidower.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Widower's cathedral: " + e, 81241550); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try

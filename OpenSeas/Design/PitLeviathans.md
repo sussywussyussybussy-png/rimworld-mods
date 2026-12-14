@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-nine.
+  are a minority: two of thirty.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -1014,6 +1014,51 @@ before it. The leviathan's road was not given one, because it already has its ow
     under it, and spread on dark bread. It puts four feet under its eater for a day (`OS_PitFourlegsFooting`: Moving
     +0.12).
 - **Built (14 Dec, cloud):** `Fourlegs` in `PitFourlegs.cs`. Art `tools/cesspit-art/art_fourlegs.py`.
+
+### 28. The Widower — the sponge cathedral
+
+- **What it is:** a basket shrimp the size of a cart. It is pale and glassy, so its slow pink heart and dark gut show
+  through it, with long white feelers trailing back over it, a saw-toothed rostrum and two great black eyes on stalks.
+  The cathedral's basket shrimp live inside the glass sponges two by two: let in small, too big to leave once grown,
+  together for life. This one's sponge was the greatest in the cathedral. Its mate is dead, and the sponge broke when
+  it pushed its way out, and the broken lattice of glass has grown into its shell and trails off its back like a veil.
+  It walks up and down the nave. Divers call it the Widower.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are in the cathedral, 0.01 a
+  check. It comes sooner when they break what was its home's (a fallen sponge, the glass rope sponges, or the coins out
+  of the shell rosettes on the crossing: 1). It comes soonest when they kill a basket shrimp, which live in pairs as it
+  did (2). At 6 (4 once it has been driven off), the omen.
+- **Omen:** the hum of the sponges stops, though the water still moves through them. In every sponge the pair of basket
+  shrimp inside goes still, pressed together, and far down the nave something pale walks up it with a veil trailing.
+- **How it moves, the tail-flip:** it keeps its distance. A diver within 5 and it flicks its tail and shoots 11
+  straight back away from them, down a lane its veil cuts (cut 6-10, a stun of 20), onto a landing disc of 2.2 (blunt
+  8-13, a stun of 35), from 90. A diver more than 18 off and it flips at them instead, down the lane and onto them. It
+  ends where it landed. Get off its line.
+- **Moves:**
+  - *The lattice* (a diver within 13, three times in five): the lattice of its old home drawn round the diver in
+    glass. Four lanes 18 long and 3 apart run side by side with the diver in the square between, from 110, then four
+    more square across them 55 later. Cut 6-10, a stun of 25. Stand in a square. Enraged, the whole lattice comes again
+    half a square over: move half a square.
+  - *The needles* (otherwise): it shakes its veil and glass needles fly out of it every way, twelve spokes 14 long,
+    then twelve between them 50 later, from 100. Enraged, the first spokes come again. Cut 5-9, a stun of 20. Stand
+    between two spokes, then step into one spent.
+- **Signature, the basket closes:** the walls of a glass basket close in on the diver, five rings 1.6 thick from 11
+  across, each 45 after the last from 140, and last the middle (cut 7-12, a stun of 30). Step out through the ring that
+  has just closed, before the next. Enraged, the basket opens again after, ring outside ring from the middle: step in
+  through the ring just spent. At its last stand the lattice is laid over it as well.
+- **Volley:** a fan, *the glass needles fly*. **Desperation:** a spiral, *the whole basket turns*. **Surge:** *it
+  flicks its tail and shoots straight through you, its veil cutting*. **Brood:** it rattles the glass veil on its back,
+  and the things of the sponge cathedral come out from between the pillars to it.
+- **Fights to the end:** it is provoked as it comes, so it never leaves.
+- **Leaves:** its veil (`OS_PitWidowerVeil`: the broken glass basket on a dark wooden stand, and inside it the two
+  little cast shells of a pair of basket shrimp; beauty 22; the trophy of its trophy night), and what was caught in its
+  veil: silver 20-40, gold 3-6 (a ring among it), glass spicules 10-20.
+- **Dishes (14 Dec):**
+  - *Widower amaebi* (raw): its tail peeled cold and laid in pairs over two mounds of rice with its pink roe. Its eater
+    is warm towards everybody for a day, as if they had somebody to go home to (`OS_PitWidowerWarm`: SocialImpact +0.2).
+  - *Fried widower heads* (cooked, also on a stove): the heads, shell and all, dusted in starch and fried crisp as
+    glass, in a kelp basket with lime and salt. Blades glance off its eater for a day (`OS_PitWidowerShell`:
+    ArmorRating_Sharp +0.1).
+- **Built (14 Dec, cloud):** `Widower` in `PitWidower.cs`. Art `tools/cesspit-art/art_widower.py`.
 
 ## The summoned
 
