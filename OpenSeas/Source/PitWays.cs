@@ -575,6 +575,10 @@ namespace OpenSeas
             { "Fish_Pit_Blobfish", Shy },                    // it slumps off between the figures, slowly
             { "Fish_Pit_MagpieWrasse", Curious },            // it comes to see if you have anything bright
             { "Fish_Pit_NurseShark", Curious },              // it comes to see who is not in their bed
+            { "Fish_Pit_Bannerfish", Curious },              // it comes to lead you in procession
+            { "Fish_Pit_PotterAngel", Shy },                 // it goes into a jug and does not come out
+            { "Fish_Pit_Blacksmith", Curious },              // it comes to see what wants mending
+            { "Fish_Pit_Barrelfish", Shy },                  // it backs into its barrel
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

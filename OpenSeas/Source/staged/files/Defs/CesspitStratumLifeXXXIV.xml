@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXIV (PitStratumLifeXXXIV.cs, 14 Dec): four creatures by day. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bannerfish</defName>
+    <label>bannerfish</label>
+    <description>A bannerfish of the drowned town hall: a deep disc of a fish banded black and white, yellow at the tail, its first dorsal spine drawn out into a long white banner that streams back over it. It goes round the horseshoe of benches in the council chamber slowly, as if at the head of a procession, and anyone who watches it long enough finds they have fallen in behind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bannerfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PotterAngel</defName>
+    <label>potter's angelfish</label>
+    <description>A potter's angelfish of the drowned pottery: a little round angelfish fired orange and crazed all over with fine blue lines, exactly like the glaze on the pots it lives among, with blue at the edges of its fins. It noses along the shelves of jugs and bowls and goes into one, and if you look in after it you cannot tell which is the fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PotterAngel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Blacksmith</defName>
+    <label>blacksmith</label>
+    <description>A blacksmith of the drowned smithy: a sooty slate-black damselfish spotted with black over its back half like scale knocked off hot iron, with a deep forked tail and an eye the orange of an ember. They tap along the anvil with their snouts in little shoals, tink, tink, as if they had hammers, and whatever is worn and bent they tap at until it is true.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Blacksmith</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Barrelfish</defName>
+    <label>barrelfish</label>
+    <description>A barrelfish of the drowned brewery: a stout dark brown perch with a big mouth and a spiny fin, banded paler down its sides like the staves of a cask, that lives in the empty barrels in the cellar and fits them exactly. It comes out to sit on the floor beside its barrel at the end of the day, and anyone who sits down near it finds it hard to get up again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Barrelfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
