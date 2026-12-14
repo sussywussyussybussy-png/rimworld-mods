@@ -412,6 +412,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LI: " + e, 81241554); }
             try { PitSpeciesEventsLII.Tick(map); } // species events LII: the green arm, the pup, the round, the drumming, the mouth-off, the ink, the lodger (PitSpeciesEventsLII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LII: " + e, 81241563); }
+            try { PitSpeciesEventsLIII.Tick(map); } // species events LIII: the moonlight, the blue cloud, the tail, the shriek, the slime, the picking-over, the stars counted, the coal (PitSpeciesEventsLIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LIII: " + e, 81241572); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)
