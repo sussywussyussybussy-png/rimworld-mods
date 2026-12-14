@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 575 (14 Dec): the drowned rose for the drowned garden (was bell kelp, shared with the kelp cathedral) and the lampflower for the glass garden (was glass kelp, shared with the glass forest), each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_DrownedRose</defName>
+    <label>drowned rose</label>
+    <description>An old garden rose gone feral under the sea in the drowned garden, its canes dark and thorny, its leaves gone thick and rubbery, and its flowers gone soft: the pink petals have become frilled tips that open and close slowly in the water like an anemone's, and catch what drifts into them. It still bears hips, orange and fat.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>10</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/DrownedRose</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_DrownedRose</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_DrownedRose</defName>
+    <label>sea hips</label>
+    <description>The fat orange hips of the drowned rose, picked off the thorny canes. Sharp and sweet under the skin, and full of seeds that have to be got out; boiled down they make a syrup the colour of a sunset.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/DrownedRose</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Lampflower</defName>
+    <label>lampflower</label>
+    <description>The flowers of the glass garden: cups of clear glass on thin glass stems, with glass leaves, each cup holding a small warm light that nobody has ever found the source of. They grow, slowly, and ring faintly when the water moves them, and the light in each cup goes on burning when the cup is picked, for a while.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>14</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Lampflower</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,200,120,0)</glowColor>
+      </li>
+    </comps>
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Lampflower</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>9</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Lampflower</defName>
+    <label>lamp nectar</label>
+    <description>Beads of the nectar that gathers in the bottom of a lampflower's cup, set hard and clear as boiled sweets, a small warm light still going in each. They taste of honey and of something like cold metal, and the light goes out as they dissolve.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Lampflower</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
