@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 597 (14 Dec): the last four drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): chain of office for the drowned town hall, pledge bubbles for the drowned pawnshop, inkball sponge for the drowned printworks and ticker tape weed for the drowned exchange. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_ChainOfOffice</defName>
+    <label>chain of office</label>
+    <description>Strings of hollow golden-brown beads, each the size of a thumbnail and full of water, growing up off the drowned town hall's parquet in chains that fork two by two and hang over in loops at the top, exactly like the mayor's chain of office left hanging on its hook. It is Neptune's necklace, a wrack of the shallows, and has no business this deep. The beads pop when stepped on.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/ChainOfOffice</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_ChainOfOffice</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_ChainOfOffice</defName>
+    <label>chains of office</label>
+    <description>A few of the town hall's chains of office pulled up off the parquet and laid in a loop, golden-brown and glossy. The beads are crisp, salty and full of sea water; pickled, they are a fair caper.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/ChainOfOffice</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PledgeBubbles</defName>
+    <label>pledge bubbles</label>
+    <description>Glossy dark green spheres the size of plums standing up off the drowned pawnshop's boards on short stalks, always in threes, one above and two below, hung exactly like the three balls over a pawnbroker's door. Each sphere is a single living cell, the biggest there is, with a silver sheen across it like a tarnished spoon. Divers who look into one see themselves, small and green, the way a pawnbroker looks at what you have brought in.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PledgeBubbles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PledgeBubbles</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PledgeBubbles</defName>
+    <label>pledge bubbles</label>
+    <description>A few clusters of the pledge bubbles cut off at the stalk, three green spheres to each, cold and glassy. Bitten into, each gives a mouthful of clear salty sap and a skin as thin and crisp as nori.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PledgeBubbles</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_InkballSponge</defName>
+    <label>inkball sponge</label>
+    <description>Round black sponges standing up off the drowned printworks' boards on short pale stalks, always in pairs, exactly like the leather ink balls the old printers dabbed the type with, two to a printer, one in each hand. They leak a black ink from their pores that has stained the boards round them, and anything put down on the stains comes up with print on it, small and backwards, in no language anyone reads.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/InkballSponge</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_InkballSponge</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_InkballSponge</defName>
+    <label>inkball sponges</label>
+    <description>A pair of the inkball sponges cut off at the stalk, black and heavy with ink. Squeezed out and simmered, the ink colours rice and noodles black and tastes of the sea, like squid ink.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/InkballSponge</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_TickerTapeWeed</defName>
+    <label>ticker tape weed</label>
+    <description>Thin cream ribbons of kelp no wider than a finger coming up off the drowned exchange's green lino in loose coils and curling over at the tips, and along every ribbon, at regular spacing, a row of small dark marks, like the prices printed on a ticker tape. The marks change from day to day. Divers who have learnt to read them say the prices are going down.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/TickerTapeWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_TickerTapeWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_TickerTapeWeed</defName>
+    <label>ticker tape weed</label>
+    <description>A coil of the ticker tape weed wound up like a spent roll of tape, cream and dark-marked. Thin as it is, it is tender and sweet when blanched, like the young tips of a kelp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/TickerTapeWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
