@@ -9417,4 +9417,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE RIBBON THAT FADES (BarBerryBush.cs, backlog 393): a cup stood to everyone at the bar by a name come back for its ribbon. -->
+  <ThoughtDef>
+    <defName>OS_TheRibbonRound</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a cup for the faded ribbon</label>
+        <description>Someone came back to the sushi bar after years away, and the host gave them a faded ribbon out of the drawer with their name on it, kept all that time, and they stood everyone at the bar a cup of berry ice. I don't even know them. I was glad.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

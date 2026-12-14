@@ -25,6 +25,15 @@
 // name on a ribbon (ribbonKept, "osRibbonKept"), and the next time that grown picker comes it is poured for them over
 // shaved ice, ahead of any other syrup: RibbonStars better, and they tip RibbonSilver on top of the bill. ErrorOnce
 // 81241500.
+// THE RIBBON THAT FADES (14 Dec, backlog 393): every ribbon remembers the year its name last came back (ribbonSeen,
+// "osRibbonSeen", beside bushRibbons). At the children's harvest, a ribbon whose name has not come back for FadeAfter
+// autumns is faded white by the weather, and the host chooses (a dialog): leave them on the bush (ribbonFaded,
+// "osRibbonFaded"; the cup is still kept back), or take them down and keep them in the drawer behind the counter
+// (ribbonDrawer, "osRibbonDrawer"; no cup kept). A faded name that comes back ties a new ribbon over the old one (half
+// of RibbonStars). A name from the drawer that comes back is given its ribbon by the host, ties it on again beside the
+// new ones (if the bush still stands), and stands the cup to everyone at the bar: RoundSilver more on the bill for each
+// other diner or colonist within RoundNear cells (RoundMost at most), RibbonStars better, and every one of them takes
+// OS_TheRibbonRound. A message. ErrorOnce 81241517.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -42,6 +51,11 @@ namespace OpenSeas
         public const int HarvestFrom = 9, HarvestTo = 16, HarvestMin = 4, HarvestMax = 12, PickerNames = 6;
         public const float HarvestStars = 0.25f, HarvestTip = 0.2f, RibbonStars = 0.5f;
         public const int RibbonSilver = 10;
+        public const int FadeAfter = 3, RoundSilver = 6, RoundMost = 8;      // THE RIBBON THAT FADES (backlog 393)
+        public const float RoundNear = 10f;
+        public const string RoundMemory = "OS_TheRibbonRound";
+        public List<int> ribbonSeen = new List<int>();
+        public List<string> ribbonFaded = new List<string>(), ribbonDrawer = new List<string>();
         public List<string> bushRibbons = new List<string>(), ribbonKept = new List<string>();
         int ribbonSilver;          // carried down to the bill (not saved)
         public int harvestYear = -1, harvestJar, harvestCups;
@@ -70,6 +84,13 @@ namespace OpenSeas
             Scribe_Collections.Look(ref ribbonKept, "osRibbonKept", LookMode.Value);
             if (bushRibbons == null) bushRibbons = new List<string>();
             if (ribbonKept == null) ribbonKept = new List<string>();
+            Scribe_Collections.Look(ref ribbonSeen, "osRibbonSeen", LookMode.Value);      // THE RIBBON THAT FADES (backlog 393)
+            Scribe_Collections.Look(ref ribbonFaded, "osRibbonFaded", LookMode.Value);
+            Scribe_Collections.Look(ref ribbonDrawer, "osRibbonDrawer", LookMode.Value);
+            if (ribbonSeen == null) ribbonSeen = new List<int>();
+            if (ribbonFaded == null) ribbonFaded = new List<string>();
+            if (ribbonDrawer == null) ribbonDrawer = new List<string>();
+            while (ribbonSeen.Count < bushRibbons.Count) ribbonSeen.Add(-1);
         }
 
         // The berry cup asked for again: a cutting promised, unless there is a bush by the door already.
@@ -173,6 +194,8 @@ namespace OpenSeas
                 for (int i = 0; i < bushRibbons.Count; i++)
                     if (!ribbonKept.Contains(bushRibbons[i])) ribbonKept.Add(bushRibbons[i]);
                 kept = " A cup is kept back on the shelf, too, for each name on a ribbon: " + NameList(bushRibbons) + ".";
+                try { RibbonsFade(year); }      // THE RIBBON THAT FADES (backlog 393)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the ribbon that fades: " + e, 81241517); }
             }
             MoteMaker.ThrowText(b.DrawPos, Map, "*picked bare*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
             Messages.Message("The berry bush by the door of " + Label + " has given its harvest, and the children who picked their berries off it all summer, " + harvestNames + ", were let pick the whole bush today, and did, and ate a good few. The host has boiled the rest down into a jar of syrup with their names on the label: " + harvestJar + " cups, the children's own, free to any child." + kept,
@@ -208,16 +231,109 @@ namespace OpenSeas
         {
             if (diner == null || diner.DevelopmentalStage != DevelopmentalStage.Adult || bushPickers == null || harvestYear < 0) return "";
             string name = diner.LabelShort;
-            if (!bushPickers.Contains(name) || bushRibbons.Contains(name)) return "";
+            if (!bushPickers.Contains(name)) return "";
+            try      // THE RIBBON THAT FADES (backlog 393)
+            {
+                if (ribbonDrawer.Contains(name)) return RibbonBack(diner, ref stars);
+                if (bushRibbons.Contains(name)) return RibbonSeenAgain(diner, ref stars);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the ribbon that fades: " + e, 81241517); return ""; }
             Plant b = Bush();
             if (b == null) return "";
             bushRibbons.Add(name);
+            while (ribbonSeen.Count < bushRibbons.Count - 1) ribbonSeen.Add(-1);
+            ribbonSeen.Add(GenLocalDate.Year(Map));
             stars = Mathf.Min(5f, stars + RibbonStars);
             MoteMaker.ThrowText(b.DrawPos, Map, "*a ribbon*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
             Messages.Message(name + " picked berries off the bush by the door of " + Label + " as a child, and was one of the names on the children's jar. They have come back grown, and asked to be shown the bush, and it still stands; they tied a ribbon on it with their name. " +
                 (bushRibbons.Count == 1 ? "Every autumn from now on a cup of the jar will be kept back for them." : "That is " + bushRibbons.Count + " ribbons on it: " + NameList(bushRibbons) + ", and a cup kept back each autumn for every one."),
                 new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
             return ", and afterwards they asked to be shown the berry bush by the door, which they picked from as a child, and tied a ribbon on it with their name";
+        }
+
+        // THE RIBBON THAT FADES (backlog 393): at the harvest, the ribbons whose names have not come back are faded white
+        void RibbonsFade(int year)
+        {
+            while (ribbonSeen.Count < bushRibbons.Count) ribbonSeen.Add(-1);
+            List<string> faded = new List<string>();
+            for (int i = 0; i < bushRibbons.Count; i++)
+            {
+                if (ribbonSeen[i] < 0) { ribbonSeen[i] = year; continue; }
+                if (year - ribbonSeen[i] >= FadeAfter && !ribbonFaded.Contains(bushRibbons[i])) faded.Add(bushRibbons[i]);
+            }
+            if (faded.Count == 0) return;
+            ribbonFaded.AddRange(faded);
+            string names = NameList(faded);
+            DiaNode root = new DiaNode((faded.Count == 1 ? "The ribbon with " + names + "'s name on it has" : "The ribbons with the names " + names + " on them have")
+                + " hung on the berry bush by the door of " + Label + " through " + FadeAfter + " autumns and more without " + (faded.Count == 1 ? "them" : "any of them") + " coming back, and the weather has faded " + (faded.Count == 1 ? "it" : "them") + " white; you can hardly read the name" + (faded.Count == 1 ? "" : "s") + " now.\n\nThe host could leave " + (faded.Count == 1 ? "it" : "them") + " where " + (faded.Count == 1 ? "it hangs" : "they hang") + ", and go on keeping a cup back, or take " + (faded.Count == 1 ? "it" : "them") + " down and keep " + (faded.Count == 1 ? "it" : "them") + " in the drawer behind the counter, in case.");
+            DiaOption leave = new DiaOption("Leave " + (faded.Count == 1 ? "it" : "them") + " on the bush");
+            leave.resolveTree = true;
+            root.options.Add(leave);
+            DiaOption drawer = new DiaOption("Take " + (faded.Count == 1 ? "it" : "them") + " down and keep " + (faded.Count == 1 ? "it" : "them") + " in the drawer");
+            drawer.action = delegate
+            {
+                foreach (string n in faded)
+                {
+                    int i = bushRibbons.IndexOf(n);
+                    if (i < 0) continue;
+                    bushRibbons.RemoveAt(i);
+                    if (i < ribbonSeen.Count) ribbonSeen.RemoveAt(i);
+                    ribbonKept.Remove(n);
+                    ribbonFaded.Remove(n);
+                    if (!ribbonDrawer.Contains(n)) ribbonDrawer.Add(n);
+                }
+            };
+            drawer.resolveTree = true;
+            root.options.Add(drawer);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The ribbon that fades"));
+        }
+
+        // a name on the bush comes back: its ribbon is seen this year (and, faded, a new one is tied over it)
+        string RibbonSeenAgain(Pawn diner, ref float stars)
+        {
+            string name = diner.LabelShort;
+            int i = bushRibbons.IndexOf(name);
+            while (ribbonSeen.Count < bushRibbons.Count) ribbonSeen.Add(-1);
+            ribbonSeen[i] = GenLocalDate.Year(Map);
+            if (!ribbonFaded.Contains(name)) return "";
+            ribbonFaded.Remove(name);
+            stars = Mathf.Min(5f, stars + RibbonStars / 2f);
+            Plant b = Bush();
+            if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*a new ribbon*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
+            Messages.Message(name + " has come back to " + Label + " after a long time away, and went out to the berry bush by the door and found their ribbon faded white by the weather, and tied a new one on over it, bright.",
+                new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return ", and went out and tied a new ribbon on the berry bush over their old one, faded white";
+        }
+
+        // a name from the drawer comes back: the host gives them their ribbon, and they stand the cup to everyone
+        string RibbonBack(Pawn diner, ref float stars)
+        {
+            string name = diner.LabelShort;
+            ribbonDrawer.Remove(name);
+            Plant b = Bush();
+            if (b != null)
+            {
+                bushRibbons.Add(name);
+                while (ribbonSeen.Count < bushRibbons.Count - 1) ribbonSeen.Add(-1);
+                ribbonSeen.Add(GenLocalDate.Year(Map));
+                MoteMaker.ThrowText(b.DrawPos, Map, "*a ribbon, again*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
+            }
+            List<Pawn> round = new List<Pawn>();
+            foreach (Pawn p in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (round.Count >= RoundMost) break;
+                if (p == diner || p.Dead || p.Downed || !p.RaceProps.Humanlike || p.HostileTo(Faction.OfPlayer) || !p.Position.InHorDistOf(Position, RoundNear)) continue;
+                round.Add(p);
+            }
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(RoundMemory);
+            foreach (Pawn p in round)
+                if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
+            ribbonSilver += RoundSilver * round.Count;
+            stars = Mathf.Min(5f, stars + RibbonStars);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "*a cup for everyone*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
+            Messages.Message(name + " has come back to " + Label + " at last, and the host went to the drawer behind the counter and took out the ribbon with their name on it, faded white, that had come down off the berry bush by the door when nobody thought they would come back. " + name + (b != null ? " tied it on the bush again beside the new ones, and" : " held it a long time, and") + " stood a cup of berry ice to everyone at the bar" + (round.Count > 0 ? ", " + round.Count + " of them" : "") + ".",
+                new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return ", and the host gave them the faded ribbon with their name on it, kept in the drawer behind the counter, and they " + (b != null ? "tied it on the bush again and " : "") + "stood a cup to everyone at the bar";
         }
 
         // A grown picker with a ribbon on the bush, and a cup of the jar kept back for them.
@@ -254,7 +370,9 @@ namespace OpenSeas
             if (harvestJar > 0) sb.AppendLine("The children's jar (" + (harvestNames ?? "the children") + "): " + harvestJar + " cups left.");
             else if (harvestCups > 0) sb.AppendLine("Cups from the children's jar: " + harvestCups + ".");
             if (bushRibbons != null && bushRibbons.Count > 0)
-                sb.AppendLine("Ribbons on the bush: " + NameList(bushRibbons) + "." + (ribbonKept != null && ribbonKept.Count > 0 ? " Cups kept back for " + NameList(ribbonKept) + "." : ""));
+                sb.AppendLine("Ribbons on the bush: " + NameList(bushRibbons) + "." + (ribbonKept != null && ribbonKept.Count > 0 ? " Cups kept back for " + NameList(ribbonKept) + "." : "")
+                    + (ribbonFaded != null && ribbonFaded.Count > 0 ? " Faded white: " + NameList(ribbonFaded) + "." : ""));
+            if (ribbonDrawer != null && ribbonDrawer.Count > 0) sb.AppendLine("In the drawer behind the counter, the faded ribbons of " + NameList(ribbonDrawer) + ".");
         }
     }
 }
