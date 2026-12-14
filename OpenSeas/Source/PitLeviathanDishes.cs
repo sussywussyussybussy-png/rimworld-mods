@@ -143,6 +143,10 @@
 //    (OS_PitSkygazerSight: sight +0.15); star-crusted skygazer (OS_Dish_Signature_SkygazerCrust, cooked, a stove too,
 //    with two sea salt: a side baked whole in a crust of salt and black star dust, cracked open at the table) gives
 //    them its spark for a day (OS_PitSkygazerSpark: global work speed +0.12).
+//  - THE BARRENMAKER (14 Dec): barrenmaker uni (OS_Dish_Signature_Barrenmaker, raw: its golden roe as gunkan maki in a
+//    band of nori) gives its eater its grip for a day (OS_PitBarrenmakerGrip: manipulation +0.10); barrenmaker roe
+//    steamed in its test (OS_Dish_Signature_BarrenmakerSteamed, cooked, a stove too, with two bell kelp, in a cup cut
+//    from its shell) gives them its prickles (OS_PitBarrenmakerSpines: ArmorRating_Sharp +0.10).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -205,6 +209,7 @@ namespace OpenSeas
         public const string VesperSashimiDef = "OS_Dish_Signature_Vesper", BraisedCloakDef = "OS_Dish_Signature_VesperCloak", VesperEyesDef = "OS_PitVesperEyes", VesperSlowDef = "OS_PitVesperSlow";
         public const string ClearSashimiDef = "OS_Dish_Signature_Clearblood", SaltBakedDef = "OS_Dish_Signature_ClearbloodSalt", ClearColdDef = "OS_PitClearbloodCold", ClearHeartDef = "OS_PitClearbloodHeart";
         public const string PlumeSashimiDef = "OS_Dish_Signature_Fleeceworm", SpringBoiledDef = "OS_Dish_Signature_FleecewormBoiled", FleeceBreathDef = "OS_PitFleecewormBreath", FleeceHeatDef = "OS_PitFleecewormFleece";
+        public const string UniDef = "OS_Dish_Signature_Barrenmaker", TestSteamedDef = "OS_Dish_Signature_BarrenmakerSteamed", UrchinGripDef = "OS_PitBarrenmakerGrip", UrchinSpinesDef = "OS_PitBarrenmakerSpines";
         public const string CheekSashimiDef = "OS_Dish_Signature_Skygazer", StarCrustDef = "OS_Dish_Signature_SkygazerCrust", SkyEyesDef = "OS_PitSkygazerSight", SkySparkDef = "OS_PitSkygazerSpark";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
@@ -254,6 +259,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_FleecewormBoiled", "Fleeceworm" },
             { "OS_Dish_Signature_Skygazer", "Skygazer" },
             { "OS_Dish_Signature_SkygazerCrust", "Skygazer" },
+            { "OS_Dish_Signature_Barrenmaker", "Barrenmaker" },
+            { "OS_Dish_Signature_BarrenmakerSteamed", "Barrenmaker" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -341,6 +348,7 @@ namespace OpenSeas
             if (dn == ClearSashimiDef || dn == SaltBakedDef) { ClearbloodAte(p, dn == ClearSashimiDef); return; }
             if (dn == PlumeSashimiDef || dn == SpringBoiledDef) { FleecewormAte(p, dn == PlumeSashimiDef); return; }
             if (dn == CheekSashimiDef || dn == StarCrustDef) { SkygazerAte(p, dn == CheekSashimiDef); return; }
+            if (dn == UniDef || dn == TestSteamedDef) { BarrenmakerAte(p, dn == UniDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -634,6 +642,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Skygazer's dishes: " + e, 81241475); }
         }
 
+        // the Barrenmaker's dishes: the uni's grip, the steamed roe's prickles
+        static void BarrenmakerAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? UrchinGripDef : UrchinSpinesDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten the Barrenmaker's roe raw, golden and soft as custard in its band of nori, and tasting of the whole sea at once, and for a day they have its grip: what they take hold of stays held.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten barrenmaker roe steamed in a cup of its own violet shell, with kelp, and for a day they have its prickles: whatever cuts at them finds them hard to get at.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Barrenmaker's dishes: " + e, 81241485); }
+        }
+
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
         static void JawAte(Pawn p, bool raw)
         {
@@ -883,7 +908,8 @@ namespace OpenSeas
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
-            { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef }
+            { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
+            { "Barrenmaker", UniDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

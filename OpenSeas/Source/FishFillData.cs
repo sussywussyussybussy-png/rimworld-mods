@@ -401,6 +401,7 @@ namespace OpenSeas
             { "Fish_Pit_Clearblood", new[] { 0.955f, 0.955f, 0.330f, 0.446f, 0.955f } },
             { "Fish_Pit_Fleeceworm", new[] { 0.955f, 0.955f, 0.299f, 0.348f, 0.946f } },
             { "Fish_Pit_Skygazer", new[] { 0.946f, 0.946f, 0.545f, 0.723f, 0.946f } },
+            { "Fish_Pit_Barrenmaker", new[] { 0.946f, 0.946f, 0.625f, 0.902f, 0.946f } },
             { "Fish_Pit_ZodiacRay", new[] { 0.946f, 0.911f, 0.946f, 0.946f, 0.911f } },
             { "Fish_Pit_SleeperSkate", new[] { 0.946f, 0.946f, 0.786f, 0.786f, 0.946f } },
             { "Fish_Pit_VioletSnail", new[] { 0.946f, 0.946f, 0.562f, 0.384f, 0.938f } },

@@ -5242,4 +5242,193 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- ============================================================ the Barrenmaker (the kelp cathedral, brought by winter and sooner by taking the cast kelp or killing the sunflower stars; PitBarrenmaker.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Barrenmaker</defName>
+    <label>Barrenmaker</label>
+    <description>What eats the kelp cathedral down to bare rock: a purple sea urchin as big as a chapel, a dome of violet-black crowded with spines as long as lances, tube feet by the thousand reaching between them, and underneath its mouth, Aristotle's lantern, five white teeth in a ring. Everything about it is in fives. Its golden roe is eaten raw, on rice in a band of nori, or steamed in a cup cut from its own shell.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Barrenmaker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its lantern -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBarrenmakerLantern</defName>
+    <label>Barrenmaker's lantern</label>
+    <description>The Barrenmaker's lantern, come out whole: its mouth, five white teeth as long as a forearm in a ring, held in a frame of pale ossicles like a lamp of bone as big as a barrel, set on a disc of its violet shell. Turn the frame and the teeth close together to a point, and open again.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBarrenmakerLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Barrenmaker's dishes, at either sushi counter, and the steamed roe on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Barrenmaker</defName>
+    <label>barrenmaker uni</label>
+    <description>The Barrenmaker's roe, five golden tongues of it out of the five chambers of its shell, laid raw on rice in a band of nori, gunkan maki, a row of them on a violet plate. It is soft as custard and tastes of the whole sea at once, sweet and then salt and then sweet again. Whoever eats it has the Barrenmaker's grip for a day: what they take hold of stays held.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBarrenmaker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_BarrenmakerSteamed</defName>
+    <label>barrenmaker roe steamed in its test</label>
+    <description>The Barrenmaker's roe steamed with bell kelp in a cup cut from a piece of its own shell, violet outside and pale inside, the stubs of spines still on it, set like a custard and brought to the table with a spoon. Whoever eats it has the Barrenmaker's prickles for a day: whatever cuts at them finds them hard to get at.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBarrenmakerSteamed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitBarrenmakerGrip</defName>
+    <label>the Barrenmaker's grip</label>
+    <description>Barrenmaker uni, and for a day the eater has its grip: what they take hold of stays held.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.8, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitBarrenmakerSpines</defName>
+    <label>the Barrenmaker's prickles</label>
+    <description>Barrenmaker roe steamed in its test, and for a day the eater has its prickles: whatever cuts at them finds them hard to get at.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.4, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Barrenmaker</defName>
+    <label>make barrenmaker uni</label>
+    <description>Open the Barrenmaker's shell, lift out the five golden tongues of roe and lay them raw on rice in bands of nori. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making barrenmaker uni.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Barrenmaker</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Barrenmaker</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Barrenmaker>1</OS_Dish_Signature_Barrenmaker>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_BarrenmakerSteamed</defName>
+    <label>make barrenmaker roe steamed in its test</label>
+    <description>Cut cups from the Barrenmaker's shell, fill them with its roe and bell kelp and steam them till they set. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making barrenmaker roe steamed in its test.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Barrenmaker</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_PitHarvest_BellKelp</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Barrenmaker</li><li>OS_PitHarvest_BellKelp</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_BarrenmakerSteamed>1</OS_Dish_Signature_BarrenmakerSteamed>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

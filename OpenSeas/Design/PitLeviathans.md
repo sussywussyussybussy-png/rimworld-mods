@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-two.
+  are a minority: two of twenty-three.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -731,6 +731,46 @@ before it. The leviathan's road was not given one, because it already has its ow
   The sashimi gives its eater its eyes for a day (`OS_PitSkygazerSight`: sight +0.15); the crusted side its spark
   (`OS_PitSkygazerSpark`: global work speed +0.12).
 - **Built (14 Dec, cloud):** `Skygazer` in `PitSkygazer.cs`. Art `tools/cesspit-art/art_skygazer.py`.
+
+### 21. The Barrenmaker — the kelp cathedral
+
+- **What it is:** what eats the kelp cathedral down to bare rock and leaves the urchin barrens behind it: a purple sea
+  urchin as big as a chapel, a dome of violet-black crowded with spines as long as lances, tube feet by the thousand
+  between them, and underneath its mouth, Aristotle's lantern, five white teeth in a ring that chew through a holdfast
+  as thick as a tower. Everything about it is in fives: five pale bands of pores over its dome, five teeth, five of
+  everything it does.
+- **Why it comes:** a natural leviathan, not summoned. It stirs while divers are in the cathedral, 0.012 a check, twice
+  that in winter, when the storms tear the kelp loose and the barrens spread; faster when the cast kelp it would eat is
+  taken (a wrack heap taken apart, 1); fastest when the only thing in the cathedral that eats urchins is killed (a
+  sunflower star, 2). At 6 (4 once it has been driven off), the omen.
+- **Omen:** every kelp trunk in the place shivers at once, all the way up out of sight, the golden floats rattle, and
+  the sunflower stars all start to crawl the same way, away.
+- **How it moves, the roll:** when the nearest diver is more than 12 off, or one move in four, it rolls on its spines
+  straight at them and 4 past (a lane 1.6 half-wide, warned 110: stabs 10-16, a stun of 40), and leaves five broken
+  spines along its line that go off a beat later (discs of 1.0, 60 after and 8 apart: stabs 4-8, a stun of 15). Step
+  out of its line, and not back into it.
+- **Moves:** *the lantern* (a diver within 5: its five teeth open in a star round it, five lanes 7 long, 0.75
+  half-wide, warned 90: bites 10-16, a stun of 30; and 40 later a second star between the first's points: stand between
+  the points, then move), *the spine burst* (a diver within 12: three waves of ten lanes 14 long, four enraged, each wave
+  turned 12 degrees, 34 apart from 90: stabs 5-9, a stun of 20; stand in a gap and turn with it), *the barrens* (further
+  off: five clusters of five urchins round them 3.5-7 off, and a sixth on them enraged, each a ring of discs of 0.8
+  warned 110 and 22 apart: stabs 4-8, a stun of 20; walk between the clusters).
+- **Signature, the test:** it draws its spines in and fires the lot: five rings of fifteen spines going out from its
+  target, 2.2 and 1.9 more a ring, each turned half a gap against the last, 28 apart from 150 (stabs 6-10, a stun of
+  25); at its last stand a five-pointed star 9 across through the middle as the last ring goes. Get out through a gap
+  in the first ring.
+- **Volley:** a fan, *its spines fan out*. **Desperation:** a cross, *it rolls every way at once*. **Surge:** *it rolls
+  in over a fallen trunk*. **Brood:** it rattles its spines, and small urchins come rolling out of the kelp to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its lantern (`OS_PitBarrenmakerLantern`: the five white teeth in their cage of pale ossicles, as big as a
+  barrel, on a disc of its violet shell; the trophy of its trophy night), and what was in its gut: bell kelp 12-24, jade
+  2-4, silver 20-50, gold 2-5.
+- **Dishes (14 Dec):** *barrenmaker uni* (raw: its golden roe, five tongues out of the five chambers of its shell, on
+  rice in a band of nori, gunkan maki on a violet plate) and *barrenmaker roe steamed in its test* (cooked, also on a
+  stove, with two bell kelp: set like a custard in a cup cut from its own shell). The uni gives its eater its grip for a
+  day (`OS_PitBarrenmakerGrip`: manipulation +0.10); the steamed roe its prickles (`OS_PitBarrenmakerSpines`: sharp
+  armour +0.10).
+- **Built (14 Dec, cloud):** `Barrenmaker` in `PitBarrenmaker.cs`. Art `tools/cesspit-art/art_barrenmaker.py`.
 
 ## The summoned
 
