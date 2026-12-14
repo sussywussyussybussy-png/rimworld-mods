@@ -741,6 +741,10 @@ namespace OpenSeas
             { "Fish_Pit_HotWaterCowfish", Curious },   // a hot-water bottle
             { "Fish_Pit_PromptWrasse", Curious },   // line!
             { "Fish_Pit_PendulumJelly", Curious },   // tick... tock...
+            { "Fish_Pit_StarchartCuttle", Curious },   // the sky
+            { "Fish_Pit_SwaddleRay", Curious },   // swaddled
+            { "Fish_Pit_LetterPilot", Curious },   // a letter for you
+            { "Fish_Pit_ToffeeUrchin", Curious },   // a toffee apple
             { "Fish_Pit_RainbowRunner", Curious }, // this way
             { "Fish_Pit_Belemnite", Curious }, // draw
             { "Fish_Pit_Brittlestar", Curious }, // that one

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXVII (PitStratumLifeLXXVII.cs, 14 Dec): a fifth creature by night for the drowned observatory, the drowned nursery, the sea's post office and the drowned fairground. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StarchartCuttle</defName>
+    <label>starchart cuttle</label>
+    <description>A starchart cuttle of the drowned observatory: a cuttlefish as dark as the observatory's slate, its fin skirt rippling, whose skin flashes the night sky across itself in points of light, the Plough and the Hunter and the Swan, turning on it slowly the way they turn overhead. It holds still under a diver's lamp to be read. Its ink is star-black; the old observatories ground their lenses with its bone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarchartCuttle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SwaddleRay</defName>
+    <label>swaddle ray</label>
+    <description>A swaddle ray of the drowned nursery: a little soft ray, pale blue and as thin as a cot blanket, with a satin edge and a scatter of white spots like a print of stars, that comes drifting down out of the painted ceiling and settles over a tired diver's shoulders and wraps them round, the way the nurses swaddled the babies. Its wings are tender, poached in milk.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SwaddleRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LetterPilot</defName>
+    <label>letter pilot</label>
+    <description>A letter pilot of the sea's post office: a pilot fish, banded black and silver like the stripes of a mail van, that escorts the dead letter shark on its rounds the way pilot fish escort sharks, and now and then brings a diver a letter out of the pigeonholes in its mouth, addressed to them, in a hand they know, and dry inside. Firm and good to eat, though nobody at the post office would.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LetterPilot</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ToffeeUrchin</defName>
+    <label>toffee urchin</label>
+    <description>A toffee urchin of the drowned fairground: a round sea urchin as red and glossy as a toffee apple, its spines gone short and blunt, one longer than the rest like the stick, that rolls out from under the stalls to a hungry diver and opens to give up its roe, golden and sweet as the toffee on a fair apple.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ToffeeUrchin</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LetterPilot</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter from the sea</label>
+        <description>A pilot fish at the sea's post office brought me a letter, addressed to me in a hand I know, dry inside. I won't say what it says. I keep thinking of it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
