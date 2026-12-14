@@ -627,6 +627,10 @@ namespace OpenSeas
             { "Fish_Pit_SilverDollar", Curious | Dazzle },      // it comes to look at itself, and flashes
             { "Fish_Pit_Nudibranch", Venom },                   // the sponges' poison in its skin
             { "Fish_Pit_Abalone", ShellUp },                    // it clamps down
+            { "Fish_Pit_ChoirPipefish", Curious },              // it comes to hum beside you
+            { "Fish_Pit_Pelagothuria", Shy },                   // it opens its veil and drifts down the nearest hole
+            { "Fish_Pit_Argonaut", Shy | Dazzle },              // a puff of ink, and the paper shell bobs off
+            { "Fish_Pit_PrismGoby", Curious | Dazzle },         // it comes to sit on your faceplate, and splits the light
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

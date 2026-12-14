@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLVII (PitStratumLifeXLVII.cs, 14 Dec): a fifth creature by day for the bone choir, the unbottom, the kraken's garden and the prism caves. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ChoirPipefish</defName>
+    <label>choir pipefish</label>
+    <description>A choir pipefish of the bone choir: as long as a forearm and as thin as a reed, white as the bone sand, ringed in plates like a bone flute with a little fan of a tail and a long tube of a snout. It hangs upright among the white stones and hums, very low, the same note the whole layer hums, and whoever hears it hums it too. There is not much meat on it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChoirPipefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pelagothuria</defName>
+    <label>pelagothuria</label>
+    <description>A pelagothuria of the unbottom: a sea cucumber that swims, clear as a jelly and rose-coloured inside where its gut shows through, with a webbed veil of arms round its mouth that it opens like an umbrella and drifts on, down through one hole after another, never stopping on any floor for long. It tastes of very little, and of the deep.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pelagothuria</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Argonaut</defName>
+    <label>argonaut</label>
+    <description>An argonaut of the kraken's garden: a little octopus, she, who makes herself a shell out of nothing with two broad arms, white and fluted and as thin as paper, and lives in it, and mends it when it breaks. Among the great tentacles of the garden she bobs about in it like a paper boat. The shell is worth more than the octopus.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Argonaut</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PrismGoby</defName>
+    <label>prism goby</label>
+    <description>A prism goby of the prism caves: a goby the size of a finger, its body as clear as the crystal it sits on, so that the light that comes through it is split into colours and it throws a little rainbow wherever it goes. It likes to sit on things that shine, faceplates among them. Too small to be worth cooking alone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrismGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PipefishNote</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>humming the choir's note</label>
+        <description>A pipefish hummed the note the bone choir hums, right by my ear, and now I'm humming it too and I can't stop. I don't want to. It is a good note.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OwnRainbow</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a rainbow of my own</label>
+        <description>A goby as clear as glass sat on my faceplate and split the light, and I walked about the prism caves in a rainbow of my own.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

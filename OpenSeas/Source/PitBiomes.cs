@@ -107,13 +107,13 @@ namespace OpenSeas
                 A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth", "Fish_Pit_Whipnose"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish", "Fish_Pit_BigfinSquid")),
             // Fish_Pit_ChoirSpider is a choir tuatara since redesign 56 (9 Dec): it was a sea spider like the giant sea spider.
             new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
-                A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm", "Fish_Pit_SandDollar"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera", "Fish_Pit_BlackDrum")),
+                A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm", "Fish_Pit_SandDollar", "Fish_Pit_ChoirPipefish"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera", "Fish_Pit_BlackDrum")),
             // Fish_Pit_MirrorStar is a mirror urchin and Fish_Pit_Reflection a reflection horned frog since redesign 57 (9 Dec).
             new PitBiome(7, 0, "Mirror", "the mirror floor", "The floor shines like a mirror, and every diver walks on their own reflection. It is quieter than anywhere above.",
                 A("Fish_Pit_Twinfish", "Fish_Pit_PaleSole", "Fish_Pit_Lookdown", "Fish_Pit_Cutlassfish", "Fish_Pit_SilverDollar"), A("Fish_Pit_Glassjaw", "Fish_Pit_MirrorStar", "Fish_Pit_Reflection", "Fish_Pit_Moony")),
             // Fish_Pit_UnbottomWyrm is an unbottom gorgonopsid since redesign 58 (9 Dec): it was a sea serpent like the rime serpent.
             new PitBiome(8, 0, "Unbottom", "the unbottom", "There is no bottom. Each hole opens on another floor of black stone and dark water, a little heavier than the last.",
-                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod")),
+                A("Fish_Pit_Crownfish", "Fish_Pit_Drifter", "Fish_Pit_Cookiecutter", "Fish_Pit_Snailfish", "Fish_Pit_Pelagothuria"), A("Fish_Pit_StarlessEel", "Fish_Pit_UnbottomWyrm", "Fish_Pit_VampireSquid", "Fish_Pit_GiantAmphipod")),
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
@@ -129,13 +129,13 @@ namespace OpenSeas
                 A("Fish_Pit_BarnacleTurtle", "Fish_Pit_GoliathGrouper", "Fish_Pit_Shipworm", "Fish_Pit_Wreckfish", "Fish_Pit_Wolffish"), A("Fish_Pit_WreckConger", "Fish_Pit_WreckWraith", "Fish_Pit_GhostNet", "Fish_Pit_WreckLobster")),
             // the kraken's garden kept all its creatures in the redesign; they got their ways in redesign 63 (9 Dec).
             new PitBiome(6, 2, "Kraken", "the kraken's garden", "Tentacles as thick as trees curl up out of the floor, and none of them seems to belong to anything that can be seen.",
-                A("Fish_Pit_Krakenling", "Fish_Pit_SpermWhale", "Fish_Pit_FlamboyantCuttle", "Fish_Pit_Cockeye"), A("Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_HumboldtSquid", "Fish_Pit_SuckerOctopus")),
+                A("Fish_Pit_Krakenling", "Fish_Pit_SpermWhale", "Fish_Pit_FlamboyantCuttle", "Fish_Pit_Cockeye", "Fish_Pit_Argonaut"), A("Fish_Pit_Kraken", "Fish_Pit_ColossalSquid", "Fish_Pit_HumboldtSquid", "Fish_Pit_SuckerOctopus")),
             // Fish_Pit_PearlStar is a pearl oystercatcher since redesign 64 (9 Dec).
             new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.",
                 A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish", "Fish_Pit_EagleRay", "Fish_Pit_Abalone"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie", "Fish_Pit_PeaCrab")),
             // Fish_Pit_GlassSquid is a glass springhare since redesign 65 (9 Dec).
             new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
-                A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire")),   // MantisShrimp: a prism electric catfish since redesign 87
+                A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse", "Fish_Pit_PrismGoby"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire")),   // MantisShrimp: a prism electric catfish since redesign 87
             // the fossil bed kept all its creatures in the redesign; they got their ways in redesign 66 (9 Dec).
             new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.",
                 A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache", "Fish_Pit_FrilledShark", "Fish_Pit_Eurypterid"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys", "Fish_Pit_TullyMonster")),
