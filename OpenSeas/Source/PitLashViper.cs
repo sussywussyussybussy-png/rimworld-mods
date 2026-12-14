@@ -192,7 +192,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Unhide(p); Leave(r, true); return; }
             // hidden among the lashes while it is near them and not striking
             bool near = r.move == 0 && NearLash(map, p.Position);
             if (near && !Hidden(p)) Give(p, HiddenDef);

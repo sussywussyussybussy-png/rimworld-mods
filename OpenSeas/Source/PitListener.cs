@@ -214,7 +214,6 @@ namespace OpenSeas
                 return;
             }
             Listen(map);
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { r.bareUntil = -1; Leave(r, true); return; }
             if (r.move != 0) return;
             if (now < r.bareUntil) { if (p.jobs != null && p.CurJobDef != JobDefOf.Wait_Combat) Hold(p, r.bareUntil - now); return; }      // dazed
             Pawn target = Heard(map, p);

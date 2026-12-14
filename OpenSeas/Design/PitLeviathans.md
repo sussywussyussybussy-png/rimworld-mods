@@ -15,8 +15,10 @@ They follow the same rules as the big bosses up top:
   out of sight, from the layer's edge.
 - **It has a life of its own on the layer.** Before it is fought it does what it came to do: it hunts lights,
   grazes the vents, bores through wrecks. Some of them can be left alone.
-- **It is driven off once.** The first time it is brought low it flees, badly hurt, and a letter says so. The next time
-  it comes it is scarred, angrier and fights to the death.
+- **It fights to the death (14 Dec).** Nothing is driven off and nothing vanishes. Once it has been hurt it does not
+  leave the layer again; one walking off the layer that is hurt on the way turns back and fights. It leaves only by
+  walking to the layer's edge, so it can always be caught. Damn near all of them put up a strong fight, with several
+  attacks each and an AI of their own; only a very few would rather go, and even they fight once hurt.
 - **It is worth it.** It leaves meat that only it has, a trophy that does something, and dishes that exist nowhere
   else, which are the best things the sushi bars can serve.
 
@@ -28,8 +30,12 @@ They follow the same rules as the big bosses up top:
   large (body size 6 to 9). It carries the hediff **OS_PitLeviathanHide**: it takes a third of the damage, feels no
   pain and bleeds slowly, so it is not downed by a lucky shot. Its health is shown as a bar over it while it fights.
 - A `PitLeviathanMarks` MapComponent draws the warnings: rings, discs and lanes that fill as the blow comes.
-- Phases: below half health it is **enraged**: faster moves, shorter warnings, one extra move. At a fifth (the first
-  time) it is **driven off**.
+- **Three phases** (`PitLeviathanMap.Stand`): below half health it is **enraged** (faster moves, shorter warnings,
+  one extra move); below a quarter it makes its **last stand** (`OS_PitLeviathanLastStand`: move speed x1.2, melee x1.35,
+  incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
+  a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
+- **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
+  are a minority: two of eleven.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - The Pit Log lists each leviathan once met: how it was met, driven off and slain.
@@ -121,7 +127,7 @@ plough.
   strikes and stays up 1100 ticks. Burst: a 2.2 ring under a diver, then it is there (blunt, stun). Bore: a lane 14
   long, then it is at the far end (cut, stun), every piece in the lane that can be taken apart comes apart and spills
   its salvage, and chalk tube (`OS_PitBorerTube`, impassable, `Building_BorerTube`) lines both sides of the lane and
-  crumbles after 2500 ticks. It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30%. Slain: its
+  crumbles after 2500 ticks. It leaves if no diver is within 24 for 3000 ticks. Slain: its
   shell-blades (`OS_PitBorerBlades`, a trophy), 40-80 steel, 3-6 components and 60-160 silver spilled where it died.
   Art `tools/cesspit-art/art_wreckborer.py`. Dishes (13 Dec): borer sashimi gives `OS_PitBorerGrind` (mining
   ×1.3 for a day); keel-smoked borer (two logs besides the meat; counter or stove) gives `OS_PitShipwrightHands`
@@ -146,7 +152,7 @@ suit. It lives coiled among the open eye's lash fans and cannot be told from the
   side through that diver, warned 260; everyone under it is knocked flat, blunt 5-9 and stun 240, and the viper too if
   it is caught, blunt 30). Moves every 820 ticks or so (480 enraged), warnings three fifths as long enraged.
 - **Leaves:** its head (`OS_PitViperHead`, a trophy), its venom (`OS_PitViperVenom`, 2-4 vials), and the eye's tears
-  (sea salt 20-40). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
+  (sea salt 20-40). It leaves if no diver is within 24 for 3000 ticks.
 - **Dishes (13 Dec):** *lash viper sashimi* (raw: the pale gold flesh cut thin and laid in a coil, a bead of its venom
   touched to every slice) gives `OS_PitViperQuick` for a day (melee hit +4, dodge +8); *lash viper hotpot* (one vial of
   its venom cooked down with the meat until only the numbness is left; counter or stove) gives `OS_PitVenomNumb` for a
@@ -174,8 +180,8 @@ when it walks. A claw as long as a cart, banded red and cream; legs like the tow
   comes down there, blunt 14-22, stun 120, and stays where it lands). Moves every 860 ticks or so (500 enraged),
   warnings three fifths as long enraged.
 - **Leaves:** the bell out of its belfry (`OS_PitSteepleBell`, a trophy), the steeple's dressed stone (sandstone blocks
-  40-80) and the church plate still in the tower (gold 10-30). It leaves if no diver is within 24 for 3000 ticks, and
-  is driven off at 30% the first time.
+  40-80) and the church plate still in the tower (gold 10-30). It leaves if no diver is within 24 for 3000 ticks and it
+  has not been hurt.
 - **Dishes (13 Dec):** *steeple crab nigiri* (raw: its leg meat tied to rice with seaweed, in a row on a slate off its
   spire, a line of roe beside) gives `OS_PitHouseOnBack` for a day (carrying capacity +40); *bell-copper claw* (a
   length of the great claw boiled with two sea salt and cracked at the table; counter or stove) gives `OS_PitBellVoice`
@@ -205,7 +211,7 @@ small pale eye in a ring of bone. It has no teeth, but two blades of bone for ja
     140: blunt 6-10, stun 80. It then turns to face them.
   - It moves every 700 ticks or so (420 enraged), with warnings three fifths as long when enraged.
 - **Leaves:** its helmet (`OS_PitOldJawHelm`, a trophy) and the gizzard stones it ground its food with, polished green
-  (jade 10-20). It leaves if no diver is within 24 for 3000 ticks, and is driven off at 30% the first time.
+  (jade 10-20). It leaves if no diver is within 24 for 3000 ticks.
 - **Built (13 Dec, cloud):** `OldJaw` in `PitOldJaw.cs`. Art: `tools/cesspit-art/art_oldjaw.py`.
 - **Dishes (13 Dec):**
   - *Old jaw usuzukuri* (raw): its flesh cut paper-thin and laid in an ammonite's coil on a slab of
@@ -245,7 +251,7 @@ before it. The leviathan's road was not given one, because it already has its ow
     warned 130. It opens its throat and the water itself thumps: blunt 2-4, stun 150.
   - It moves every 650 ticks or so (400 enraged), with warnings three fifths as long when enraged.
 - **Leaves:** one of its ears (`OS_PitListenerEar`, a trophy stretched on driftwood like a sail) and the beads of
-  silver in its gizzard (silver 40-80). It is driven off at 30% the first time.
+  silver in its gizzard (silver 40-80).
 - **Built (13 Dec, cloud):** `Listener` in `PitListener.cs`. Art: `tools/cesspit-art/art_listener.py`.
 - **Dishes (13 Dec):**
   - *Listener ika-somen* (raw): its white flesh cut into threads as fine as noodles, piled in a grey stoneware bowl
@@ -290,7 +296,7 @@ diver who watches the floor and keeps moving takes nothing.
   - *Constellation:* 5 or 6 stars round a diver joined by lanes, all of which flash at once: burn 8-12, stun 30.
   - *Halo:* four rings spreading out from her, each with a gap to walk out through: burn 6-9.
   - *Comet* (second phase only): a lane warned, and she dashes down it: blunt 14-20, stun 60.
-- **Leaves:** at dawn, whatever state she is in, she rises back into the dark. Driven off at 30% the first time. Slain,
+- **Leaves:** once she has come down she stays, day or night, and fights to the death. Slain,
   she leaves her star chart (`OS_PitZodiacChart`, her back stretched on a round driftwood frame) and the glass of her
   stars (`OS_PitGlass` 12-24).
 - **Built (14 Dec, cloud):** `ZodiacRay` in `PitZodiacRay.cs`, the notes in `PitLoreNotes.cs`, the notes placed in
@@ -330,7 +336,7 @@ diver who watches the floor and keeps moving takes nothing.
     phase), each warned only 70 ticks before: 6-9.
   - *Cracks:* bars across the whole oval every 6 cells, then the bars between: 5-8, stun 30.
   - *Kaleidoscope* (second phase only): six lanes from the hole, turning, three times: 9-13.
-- **Leaves:** driven back into the mirror at 30% the first time; it must be called again. Slain, it leaves its face
+- **Leaves:** it fights to the death. Slain, it leaves its face
   (`OS_PitOtherFace`, an oval of mirror on a driftwood stand) and the silver of its back (silver 40-80).
 - **Built (14 Dec, cloud):** `TheOther` in `PitTheOther.cs`, the ledger in `PitLoreNotes.cs`, the pages placed at the
   end of `MirrorLayout`. Art: `tools/cesspit-art/art_theother.py`.

@@ -40,6 +40,25 @@
     </stages>
   </HediffDef>
 
+  <HediffDef>
+    <defName>OS_PitLeviathanLastStand</defName>
+    <label>its last stand</label>
+    <description>It is below a quarter of its strength and it knows it. It will not run and it will not stop: it is quicker, it hits harder, and blows hurt it less. Everything it does it does sooner.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.35, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.2</MoveSpeed>
+          <MeleeDamageFactor>1.35</MeleeDamageFactor>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ the Lantern Thief (the pressing dark) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LanternThief</defName>

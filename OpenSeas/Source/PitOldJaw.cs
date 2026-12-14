@@ -180,7 +180,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { r.bareUntil = -1; Leave(r, true); return; }
             if (now < r.bareUntil) { if (p.jobs != null && p.CurJobDef != JobDefOf.Wait_Combat) Hold(p, r.bareUntil - now); return; }      // winded
             Pawn target = GrottoBull.Nearest(map, p.DrawPos);
             float dist = target == null ? 1e9f : (target.DrawPos - p.DrawPos).magnitude;

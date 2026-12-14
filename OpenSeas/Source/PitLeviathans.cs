@@ -6,9 +6,13 @@
 //    (BuildUp, every 250 ticks while a colonist is on its layer), an omen at the turn (a message, and an hour's
 //    grace in which the cause can still be taken away), and then it comes in from the layer's edge, out of sight.
 //  - It has a life of its own on the layer before anyone fights it (Present, every 30 ticks while it is there).
-//  - It is driven off once: the first time it is brought below DriveOffAt of its health it flees, badly hurt, and a
-//    letter says so. The next time it comes it is scarred (OS_PitLeviathanScarred) and fights to the death.
-//  - Below half health it is enraged: its warnings are shorter and it strikes more often.
+//  - IT FIGHTS TO THE DEATH (14 Dec, the user: "damn near all of them should put up a fight"). It is never driven off and
+//    never vanishes: once it has been hurt it does not leave the layer again (Leave refuses), and one walking off the
+//    layer that is hurt on the way turns back and fights (Stand). It leaves only by reaching the layer's edge on foot.
+//  - THREE PHASES (Stand, every 30 ticks before Present): below EnrageAt it is enraged (its warnings are shorter and it
+//    strikes more often), and below LastStandAt it makes its last stand (OS_PitLeviathanLastStand: quicker, harder
+//    hitting, harder to hurt; every gap between its moves is LastStandGap as long). At each turn it roars, a message,
+//    and the water round it is thrown out in a shockwave (a ring RoarR, warned RoarWarn ticks: blunt, a stun).
 //  - It carries OS_PitLeviathanHide (it takes less damage, feels no pain and bleeds slowly), and its health is
 //    seven times a man's (FishKinds, LeviathanHealth): a lucky shot does not drop it. A bar over it shows its health
 //    while it fights.
@@ -145,6 +149,7 @@ namespace OpenSeas
         public int insideSince = -1;
         public float insideHp;
         public int darkTicks;
+        public int phase;                      // 1, 2 (enraged), 3 (its last stand): PitLeviathanMap.Stand
         public int warned, calmTicks;          // the Grotto Bull: warnings given, and how long the divers have kept back
         public int bareUntil = -1, grazeUntil = -1, grazedTicks;     // the Ironfoot: its foot bare until, at this chimney until, time spent grazing
         public Thing grazing;
@@ -175,6 +180,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref insideSince, "insideSince", -1);
             Scribe_Values.Look(ref insideHp, "insideHp", 0f);
             Scribe_Values.Look(ref warned, "warned", 0);
+            Scribe_Values.Look(ref phase, "phase", 0);
             Scribe_Values.Look(ref calmTicks, "calmTicks", 0);
             Scribe_Values.Look(ref bareUntil, "bareUntil", -1);
             Scribe_Values.Look(ref grazeUntil, "grazeUntil", -1);
@@ -232,7 +238,14 @@ namespace OpenSeas
 
     public abstract class PitLeviathan
     {
-        public const float DriveOffAt = 0.3f, EnrageAt = 0.5f, LeviathanHealth = 7f;
+        public const float DriveOffAt = 0f, EnrageAt = 0.5f, LastStandAt = 0.25f, LastStandGap = 0.6f, LeviathanHealth = 12f, SummonedHealth = 18f, RoarR = 6.5f;
+        public const int RoarWarn = 150;
+        public virtual bool Summoned { get { return false; } }       // THE SUMMONED: called on purpose, and stronger for it
+        public static float HealthOf(string fishDefName)
+        {
+            for (int i = 0; i < All.Count; i++) if (All[i].Fish == fishDefName) return All[i].Summoned ? SummonedHealth : LeviathanHealth;
+            return LeviathanHealth;
+        }
         public const int GraceTicks = 2500, OmenTicks = 2500;
         public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther() };
 
@@ -281,7 +294,7 @@ namespace OpenSeas
             if (r.drivenOff > 0) { Give(p, "OS_PitLeviathanScarred"); r.scarred = true; }
             r.pawn = p; r.state = PitLeviathanRecord.Here; r.comeTick = Find.TickManager.TicksGame; r.metTimes++;
             r.provoked = false; r.lastHp = 1f; r.move = 0; r.moveFire = -1; r.nextMove = Find.TickManager.TicksGame + 900; r.darkTicks = 0;
-            r.inside = null; r.insideSince = -1; r.warned = 0; r.calmTicks = 0;
+            r.inside = null; r.insideSince = -1; r.warned = 0; r.calmTicks = 0; r.phase = 1;
             r.bareUntil = -1; r.grazeUntil = -1; r.grazedTicks = 0; r.grazing = null;
             return p;
         }
@@ -313,6 +326,7 @@ namespace OpenSeas
         public static void Leave(PitLeviathanRecord r, bool flee)
         {
             if (r.pawn == null || !r.pawn.Spawned) return;
+            if (r.provoked || r.phase >= 2 || Hp(r.pawn) < 0.999f) return;      // hurt, or fighting: it does not leave now
             Map map = r.pawn.Map;
             IntVec3 edge;
             if (CellFinder.TryFindRandomEdgeCellWith(delegate(IntVec3 c) { return c.Standable(map); }, map, 0f, out edge))
@@ -484,7 +498,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
             // lost in the dark?
             if (!r.provoked)
             {
@@ -829,7 +842,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
             if (r.move != 0) return;
             Pawn target = Nearest(map, p.DrawPos);
             if (target == null) return;
@@ -1183,7 +1195,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
             if (r.move != 0) return;
             if (!r.provoked)
             {
@@ -1517,7 +1528,6 @@ namespace OpenSeas
                 MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.8f), map, "*the amber cracks off it: it is free*", Red, 4f);
                 Messages.Message("The last of the amber has cracked off the Amber Sleeper. It is free of it for the first time since before the seas, and fast.", new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
             // left alone long enough, it goes back to sleep
             Pawn target = GrottoBull.Nearest(map, p.DrawPos);
             float dist = target == null ? 1e9f : (target.DrawPos - p.DrawPos).magnitude;
@@ -1801,7 +1811,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { Leave(r, true); return; }
             // up after a strike for a while, then back under the silt
             if (!Under(p) && now > r.bareUntil && r.move == 0)
             {
@@ -2063,7 +2072,88 @@ namespace OpenSeas
         public int visitStart = -1;
         readonly List<PitLeviathanMark> marks = new List<PitLeviathanMark>();
         readonly Dictionary<int, int> hits = new Dictionary<int, int>();
+        class Strike { public Vector3 at; public float r; public int fire, dmin, dmax, stun; public Pawn by; }
+        readonly List<Strike> strikes = new List<Strike>();       // the framework's own blows: the roar's shockwave (not saved)
         public PitLeviathanMap(Map map) : base(map) { }
+
+        public void Shockwave(Pawn by, float rad, int warn, int dmin, int dmax, int stun, Color col)
+        {
+            Strike s = new Strike();
+            s.at = by.DrawPos; s.at.y = 0f; s.r = rad; s.fire = Find.TickManager.TicksGame + warn; s.dmin = dmin; s.dmax = dmax; s.stun = stun; s.by = by;
+            strikes.Add(s);
+            Warn(PitLeviathanMark.Ring, s.at, s.at, rad, s.fire, col);
+        }
+
+        void TickStrikes(int now)
+        {
+            for (int i = strikes.Count - 1; i >= 0; i--)
+            {
+                Strike s = strikes[i];
+                if (now < s.fire) continue;
+                strikes.RemoveAt(i);
+                if (s.by == null || s.by.Dead || !s.by.Spawned || s.by.Map != map) continue;
+                for (int k = 0; k < 12; k++) FleckMaker.ThrowDustPuffThick(s.at + Vector3Utility.FromAngleFlat(k * 30f) * s.r * 0.8f, map, 1.8f, new Color(0.7f, 0.75f, 0.85f));
+                List<Pawn> hit = GrottoBull.Victims(map, s.at, s.r, s.by);
+                for (int k = 0; k < hit.Count; k++) GrottoBull.Knock(hit[k], s.by, DamageDefOf.Blunt, s.dmin, s.dmax, s.stun, 0f);
+            }
+        }
+
+        // IT FIGHTS TO THE DEATH, IN THREE PHASES (see the top of this file)
+        void Stand(PitLeviathan l, PitLeviathanRecord r, int now)
+        {
+            Pawn p = r.pawn;
+            float hp = PitLeviathan.Hp(p);
+            bool hurt = hp < r.lastHp - 0.0005f;
+            if (r.state == PitLeviathanRecord.Fleeing) { r.state = PitLeviathanRecord.Here; r.provoked = true; }      // nothing flees now (older saves)
+            if (r.state == PitLeviathanRecord.Leaving)
+            {
+                if (hurt)
+                {
+                    r.state = PitLeviathanRecord.Here; r.provoked = true; r.move = 0; r.nextMove = now + 120;
+                    if (!l.Summoned && p.mindState != null && p.mindState.mentalStateHandler != null)
+                        p.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+                    MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 1.6f), map, "*it turns back*", new Color(1f, 0.45f, 0.4f), 4f);
+                    Messages.Message(l.Name.CapitalizeFirst() + " was going, and it has been hurt on the way, and it has turned back. It will not leave now.", new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+                }
+                else if (now > r.moveEnd - 60)
+                {
+                    // never gone on a timer: if it has not reached the edge yet, it goes on walking there
+                    r.moveEnd = now + 2500;
+                    IntVec3 to = r.moveA.ToIntVec3();
+                    if (p.jobs != null && to.InBounds(map))
+                    {
+                        Job j = JobMaker.MakeJob(JobDefOf.Goto, to);
+                        j.locomotionUrgency = LocomotionUrgency.Walk;
+                        p.jobs.StartJob(j, JobCondition.InterruptForced);
+                    }
+                }
+            }
+            if (r.phase < 1) r.phase = 1;
+            if (r.phase < 2 && hp < PitLeviathan.EnrageAt)
+            {
+                r.phase = 2;
+                Roar(l, r, false);
+            }
+            if (r.phase < 3 && hp < PitLeviathan.LastStandAt)
+            {
+                r.phase = 3; r.provoked = true;
+                PitLeviathan.Give(p, "OS_PitLeviathanLastStand");
+                Roar(l, r, true);
+            }
+        }
+
+        void Roar(PitLeviathan l, PitLeviathanRecord r, bool last)
+        {
+            Pawn p = r.pawn;
+            Color col = last ? new Color(1f, 0.3f, 0.25f) : new Color(1f, 0.65f, 0.3f);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, last ? "*ITS LAST STAND*" : "*it roars*", col, 4.5f);
+            Shockwave(p, PitLeviathan.RoarR + (last ? 1.5f : 0f), last ? RoarLastWarn : PitLeviathan.RoarWarn, last ? 10 : 7, last ? 16 : 12, last ? 120 : 90, col);
+            Messages.Message(last
+                ? l.Name.CapitalizeFirst() + " is making its last stand. It will not run and it will not stop: everything it does it does faster now, and harder, and blows hurt it less. The water round it is thrown out in a shockwave: get clear."
+                : l.Name.CapitalizeFirst() + " roars, and the water round it is thrown out in a shockwave: it is badly hurt, and angrier for it.",
+                new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+        }
+        const int RoarLastWarn = 120;
 
         public void Warn(int kind, Vector3 a, Vector3 b, float r, int fire, Color color)
         {
@@ -2091,6 +2181,11 @@ namespace OpenSeas
         {
             int now = Find.TickManager.TicksGame;
             if (now % 90 == 13) PitLoreNotes.Tick(map);      // LORE NOTES: the pages that give a summoning away (PitLoreNotes.cs)
+            if (strikes.Count > 0)
+            {
+                try { TickStrikes(now); }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's shockwave: " + e, 81241319); strikes.Clear(); }
+            }
             if (now % 30 != 7 && !Busy()) return;
             try
             {
@@ -2111,6 +2206,7 @@ namespace OpenSeas
             {
                 PitLeviathanRecord r = PitLeviathans.Rec(PitLeviathan.All[i].Key);
                 if (r != null && r.pawn != null && r.pawn.Map == map && (r.move != 0 || r.inside != null)) return true;
+                if (strikes.Count > 0) return true;
             }
             return false;
         }
@@ -2145,7 +2241,12 @@ namespace OpenSeas
                         continue;
                     }
                     if (!r.pawn.Spawned) { r.pawn = null; r.state = PitLeviathanRecord.Asleep; continue; }
+                    try { Stand(l, r, now); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's stand: " + e, 81241318); }
+                    int before = r.nextMove;
                     l.Present(map, r, this);
+                    if (r.pawn != null && r.phase >= 3 && r.nextMove != before && r.nextMove > now)      // its last stand: quicker between moves
+                        r.nextMove = now + Mathf.RoundToInt((r.nextMove - now) * PitLeviathan.LastStandGap);
                     continue;
                 }
                 if (r.state != PitLeviathanRecord.Asleep && r.state != PitLeviathanRecord.Omen)

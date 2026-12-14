@@ -1106,7 +1106,7 @@ namespace OpenSeas
             RaceProperties rp = Copy(pRace.race);
             rp.baseBodySize = t.size;
             rp.baseHealthScale = Mathf.Clamp(t.size * 1.15f, 0.12f, 2.4f);
-            if (PitLeviathan.Is(fish.defName)) rp.baseHealthScale = PitLeviathan.LeviathanHealth;      // THE CESSPIT'S LEVIATHANS (PitLeviathans.cs)
+            if (PitLeviathan.Is(fish.defName)) rp.baseHealthScale = PitLeviathan.HealthOf(fish.defName);      // THE CESSPIT'S LEVIATHANS (PitLeviathans.cs)
             rp.baseHungerRate = Mathf.Clamp(t.size * 0.3f, 0.05f, 0.6f);
             rp.predator = t.predator;
             if (t.predator) { rp.foodType = FoodTypeFlags.CarnivoreAnimal; rp.maxPreyBodySize = t.size * 0.9f; }

@@ -152,7 +152,6 @@ namespace OpenSeas
                 }
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { ComeOut(p); Leave(r, true); return; }
             // the shell: hurt fast, it pulls itself up into the steeple; out again, it tolls
             if (Withdrawn(p))
             {

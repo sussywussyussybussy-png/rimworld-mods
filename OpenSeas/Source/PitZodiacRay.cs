@@ -25,9 +25,8 @@
 //      - COMET (second phase only): a lane from her through the diver; she dashes down it (blunt 14-20, a stun of 60).
 //  SECOND PHASE (below half, Enraged): her stars go out one by one and she is the dark between them; a message. Her
 //    patterns come faster, the starfall is thicker, the spiral has more arms, and she begins to dash.
-//  DAWN: if the night ends while she is here, her stars on the dome go out, and she goes back up into the dark: she is
-//    gone, and must be called again (the stones must be laid again).
-//  It is driven off once, at three tenths, like the others.
+//  She is called only at night, but once she has come down she stays, day or night, and fights to the death (14 Dec:
+//    nothing is driven off now; see PitLeviathans.cs). Summoned, she is stronger: SummonedHealth.
 //  SLAIN: her back (OS_PitZodiacChart, a trophy: the star chart of a sky that never was, stretched and dried), dome glass
 //    (OS_PitGlass 12-24) that was the lenses of her eyes, and her meat in her carcass.
 //
@@ -48,6 +47,7 @@ namespace OpenSeas
         public override string Biome { get { return "Planetarium"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Zodiac Ray"; } }
+        public override bool Summoned { get { return true; } }
 
         public const string FishDef = "Fish_Pit_ZodiacRay", ChartDef = "OS_PitZodiacChart", StoneDef = "OS_PitFeature_Starstone";
         public const float Lay = 1.6f, Hover = 10f;
@@ -170,7 +170,7 @@ namespace OpenSeas
                             ? "The Zodiac Ray has come down out of the dark of the dome again, to look at her picture: the great ray your divers drove off, two of the stars on her back put out where she was hurt.\n\n"
                             : "She has come down out of the dark of the dome over the projector, slowly, as wide as the aisle is long, black as the dome itself; and her back is a star chart, pale spots in lines lighting one by one, the constellations of the sky that never was, and across her wings the four great stars of her own picture. Your divers made it, and she has come to look.\n\n")
                         + "She does not bite. She fights with her stars, and every star marks the floor where it will fall before it falls: little stars raining round a diver, arms of stars winding out from her, the lines of a constellation drawn round a diver, rings of stars spreading out from her with a gap in each to walk out through. Watch the floor and keep moving.\n\n"
-                        + "Hurt her badly and her stars go out, and she becomes the dark between them: faster, thicker, and she dashes down a lane at whoever she is watching. If the night ends while she is here, she goes back up into the dark, and must be called again.",
+                        + "Hurt her badly and her stars go out, and she becomes the dark between them: faster, thicker, and she dashes down a lane at whoever she is watching. Morning will not save you: she has been called, and she stays until she or your divers are done. Below a quarter she makes her last stand.",
                         LetterDefOf.ThreatBig, new LookTargets(p));
                 }
             }
@@ -199,8 +199,6 @@ namespace OpenSeas
                 else Messages.Message("The night is over. The stars of her picture on the dome have gone out, and the Zodiac Ray has gone back up into the dark with them. To see her again, her picture must be made again, at night.", MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { r.state = PitLeviathanRecord.Fleeing; return; }
-            if (!Night(map)) { r.state = PitLeviathanRecord.Leaving; return; }      // dawn
             if (Enraged(r) && r.warned == 0)
             {
                 r.warned = 1;

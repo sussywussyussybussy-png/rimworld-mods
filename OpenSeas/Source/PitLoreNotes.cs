@@ -37,7 +37,7 @@ namespace OpenSeas
                     "\"...and the tenth constellation, which the projector was never given: the Ray. Every sky has her, the old astronomers said, even a sky that never was. She is not drawn on the dome because if her picture is ever made she comes down to look at it.\"",
                     "\"Her picture is four stars only. Wingtip, wingtip, head and tail: and the four starstones of the ambulatory stand exactly where they fall. I have measured. Whoever laid this floor knew her.\"",
                     "\"To make a star of her you lay something of the dome on the stone, something that lived under it, dead: the way the old people laid an offering on a cairn. One on each of the four. Any creature of this place will do; they are all hers.\"",
-                    "\"Only at night. By day the dome is empty and the projector shows nothing, and she will not come down to an empty sky; and if she is still here when the day comes, she goes back up into the dark with her stars.\"",
+                    "\"Only at night. By day the dome is empty and the projector shows nothing, and she will not come down to an empty sky; and once she has come down she does not go back up, day or night, until one of you is dead.\"",
                     "\"Do not make her picture unless you mean to be seen by her. When she comes, her stars come with her, and they fall. Watch the floor. Every one of them marks where it will land.\""
                 }));
             books.Add(new PitLoreBook(TheOther.Key_, "OS_PitFeature_CuttersLedger", "The cutter's ledger",

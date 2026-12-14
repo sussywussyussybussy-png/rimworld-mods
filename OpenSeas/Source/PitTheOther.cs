@@ -21,7 +21,8 @@
 //      - KALEIDOSCOPE (second phase only): six lanes from the hole, turning, three times (9-13).
 //  SECOND PHASE (below half, Enraged): its face cracks, and it is everywhere it is reflected at once; a message. Its
 //    patterns come faster and thicker, and it begins to turn the kaleidoscope.
-//  It is driven off once, at three tenths, like the others: it goes back into the mirror, and must be called again.
+//  It fights to the death (14 Dec: nothing is driven off now; see PitLeviathans.cs). Summoned, it is stronger:
+//    SummonedHealth.
 //  SLAIN: its face (OS_PitOtherFace, a trophy: an oval of mirror on a stand, in which a looker sees their own face, and
 //    sometimes, behind it, someone else's), the silver of its back (Silver 40-80), and its meat in its carcass.
 //
@@ -42,6 +43,7 @@ namespace OpenSeas
         public override string Biome { get { return "Mirror"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Other"; } }
+        public override bool Summoned { get { return true; } }
 
         public const string FishDef = "Fish_Pit_TheOther", FaceDef = "OS_PitOtherFace", MatDef = "OS_PitFeature_KneelingMat";
         public const float Kneel = 1.3f, MinOff = 6f;
@@ -159,7 +161,6 @@ namespace OpenSeas
                 Find.LetterStack.ReceiveLetter("The Other is driven back", "The Other has gone back down into the mirror floor, the way a reflection goes when the water is touched: all at once. The crack across its face went down with it. It is not dead, and if the floor is stilled again and two divers look into it across the seam, it will come up again.", LetterDefOf.PositiveEvent);
                 return;
             }
-            if (!r.scarred && r.drivenOff == 0 && hp < DriveOffAt) { r.state = PitLeviathanRecord.Fleeing; return; }
             if (Enraged(r) && r.warned == 0)
             {
                 r.warned = 1;
