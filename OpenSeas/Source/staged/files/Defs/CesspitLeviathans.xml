@@ -8728,4 +8728,191 @@
     </recipeUsers>
   </RecipeDef>
 
+<!-- ============================================================ The Knell (the field of bells, sooner by stripping its diving bells and upright bells or killing the bell ringers; PitKnell.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Knell</defName>
+    <label>the Knell</label>
+    <description>A jellyfish whose bell is a vast old cast-iron diving bell, domed and riveted in bands, green with verdigris and red with rust, three round portholes in it lit a faint drowned green from inside where the crew's air is still trapped; under its rim a frill of pale oral arms and a ring of long stinging tentacles trailing like bell ropes, old chains and an air hose tangled in among them, and hanging out of the middle its clapper, a knot of stinging flesh as big as a man. When it moves, it rings. Its flesh makes a nabe, simmered with tofu and greens; raw, it is cut into crisp strips and eaten with ponzu, the way jellyfish is.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Knell</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitKnellClapper</defName>
+    <label>the Knell's clapper</label>
+    <description>The Knell's clapper: a knot of bronze-green flesh as big as a man's chest, cured hard as horn, still faintly speckled where it stung, hung on an iron strap in a little oak bell frame with a short bell rope off the headstock, as a plaque. If anyone knocks it, it gives one low note, and the portholes' green comes back into it for a moment. A brass plate on the foot gives the date, and the depth, and says: it rang for them.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitKnellClapper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(110,230,170,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Knell</defName>
+    <label>knell nabe</label>
+    <description>The Knell's pale bell flesh cut into frilled pieces and simmered in a riveted iron pot like the mouth of a bell, with tofu, greens and a clear dashi, a disc of its clapper in the middle, brought to the table still steaming. Whoever eats it is steadied for a day, the way a bell's long hum steadies everyone who hears it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureKnell</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_KnellKurage</defName>
+    <label>knell kurage</label>
+    <description>The Knell's bell flesh raw, cut into crisp translucent strips and dressed with ponzu, sesame and spring onion, heaped in a bronze bowl that rings like a bell when the chopsticks touch it, a wedge of yuzu at the side. Whoever eats it moves to the beat of it for a day, quick and even, the way a ringer's feet keep time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureKnellKurage</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitKnellHum</defName>
+    <label>the bell's long hum</label>
+    <description>Knell nabe, and for a day the eater is steadied: they are slower to break.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.75, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitKnellBeat</defName>
+    <label>moving to the beat</label>
+    <description>Knell kurage, and for a day the eater moves to the beat: they are quicker on their feet.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.65, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.3</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Knell</defName>
+    <label>make knell nabe</label>
+    <description>Cut the Knell's bell flesh into frilled pieces and simmer them with tofu and greens in an iron pot, a disc of its clapper in the middle. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making knell nabe.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Knell</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Knell</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Knell>1</OS_Dish_Signature_Knell>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_KnellKurage</defName>
+    <label>make knell kurage</label>
+    <description>Cut the Knell's bell flesh raw into crisp strips and dress them with ponzu and sesame. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making knell kurage.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Knell</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Knell</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_KnellKurage>1</OS_Dish_Signature_KnellKurage>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

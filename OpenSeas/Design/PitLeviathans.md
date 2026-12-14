@@ -1457,6 +1457,36 @@ the light since the light went under. (The lighthouse's wrecker anglers are the 
   20-40, silver 20-40 and chemfuel 20-40 (the lantern frame, the keeper's brass and plate, lamp oil).
 - **Built (14 Dec, cloud):** `OldLight` in `PitOldLight.cs`. Art: `tools/cesspit-art/art_oldlight.py`.
 
+### 40. The Knell — the field of bells
+
+A jellyfish whose bell is a vast old cast-iron diving bell, domed and riveted in bands, green with verdigris and red with
+rust, three portholes in it lit a faint drowned green where the crew's air is still trapped; under the rim a frill of
+oral arms and a ring of long tentacles trailing like bell ropes, old chains and an air hose tangled in them, and hanging
+out of the middle its clapper, a knot of stinging flesh as big as a man. When it moves, it rings. (The field's bell
+ringers, the grouper that knock the bells at night, ring for it.)
+
+- **Why it comes:** by itself while divers are on the layer, more at night and most at the three hours the bells were
+  rung for (six, noon and six); sooner when they strip the diving bells or upright bells (its own kind); soonest when
+  they kill the bell ringers. Omen: every bell on the field rings once, by itself, at the same moment, and is still.
+- **The toll:** a diver within 11, three times in five: four rings of sound going out from it one after another (five
+  enraged; blunt, a long stun). Step out across each as it passes, or get out past the last.
+- **The changes:** a diver within 20, three times in five: six places in a row across the diver, rung in the plain hunt,
+  each struck once a change and the order shifting every change, three changes (four enraged; blunt, a short stun).
+  Watch the order; stand where the stroke has just been.
+- **The bell comes down:** otherwise: one of the field's old bells on its chain on the diver (blunt, a stun), the shock
+  going out round it a moment later. Enraged, two more either side, one after the other.
+- **Signature, nine tailors:** nine strokes, each a ring of six ropes of sound (seven, then eight, at the later phases)
+  straight out from it, each turned half a gap from the last, so the safe places swap: step sideways between them. At
+  its last stand the toll too.
+- **Volley:** "the bell ropes follow you", a trail (blunt). **Desperation:** "every bell on the field comes down", the
+  rain (blunt).
+- **It fights to the end.**
+- **Dishes:** knell nabe (cooked; mental break threshold -0.06 for a day, the bell's long hum) and knell kurage (raw;
+  move speed +0.3 for a day, the beat).
+- **Slain:** its clapper, cured hard, in a little oak bell frame (OS_PitKnellClapper), and from inside the bell steel
+  30-50, gold 5-12 and components 2-4 (its iron, the crew's rings, the air pump).
+- **Built (14 Dec, cloud):** `Knell` in `PitKnell.cs`. Art: `tools/cesspit-art/art_knell.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1550,5 +1580,5 @@ the light since the light went under. (The lighthouse's wrecker anglers are the 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
    are still without one.

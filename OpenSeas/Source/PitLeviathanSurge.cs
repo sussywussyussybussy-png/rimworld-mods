@@ -65,6 +65,7 @@ namespace OpenSeas
                 case "OldBlue": return "it flips at you all at once, the way a lobster flips, right along the line and through you";
                 case "LastExpress": return "it runs at you the whole length of it at once, along the line and through you, and its carriages follow";
                 case "OldLight": return "its eye turns on you and the beam comes round, through you and on";
+                case "Knell": return "it tolls, and the sound comes out at you in rings, and every bell on the field answers";
                 case "Midnight": return "it comes on along the line to you in jerks, tick, tick, tick, and lands";
                 case "Sounder": return "the floor goes from under you and it comes up through the hole";
                 case "Skyhorn": return "it breaches straight up through you, tusk first";
