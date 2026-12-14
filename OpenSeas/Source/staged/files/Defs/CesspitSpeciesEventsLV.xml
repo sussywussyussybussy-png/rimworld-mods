@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LV (PitSpeciesEventsLV.cs, 14 Dec): the thought. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CloudWhale</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood on a cloud ankylosaurus</label>
+        <description>I stood on a bit of the cloud floor for ages, admiring the view, and then the floor got up and hit me with its tail. Nobody will believe it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
