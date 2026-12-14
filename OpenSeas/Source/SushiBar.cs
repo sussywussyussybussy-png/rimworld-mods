@@ -15982,13 +15982,23 @@ namespace OpenSeas
                 if (fromJar) { syrup = null; syrupKind = SyrupBerry; }
                 Thing ice = fromJar || (summer && (purse <= Diners.Ordinary || syrup != null)) || (spring && syrup != null) ? InReach(IceName) : null;
                 if (ice == null) { syrup = null; syrupKind = 0; fromJar = false; }
+                bool harvestCup = false;
+                try
+                {
+                    if (!feast && !rival && ice == null && HarvestJarFor(diner))      // THE CHILDREN'S HARVEST (BarBerryBush.cs, backlog 387): a cup from the children's jar
+                    {
+                        ice = InReach(IceName);
+                        if (ice != null) { harvestCup = true; syrupKind = SyrupBerry; }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the children's jar: " + e, 81241487); }
                 bool keptBack = false;
                 try
                 {
                     if (!feast && !rival && KeptBackFor(diner, season))      // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381): grown up, they ask for the berry cup
                     {
                         string kept = BerryKeptBack(diner, ref stars);
-                        if (kept.Length > 0) { why += kept; keptBack = true; ice = null; syrup = null; syrupKind = 0; fromJar = false; }
+                        if (kept.Length > 0) { why += kept; keptBack = true; ice = null; syrup = null; syrupKind = 0; fromJar = false; harvestCup = false; }
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry kept back: " + e, 81241450); }
@@ -16010,14 +16020,17 @@ namespace OpenSeas
                     bool picked = false;
                     try { picked = ChildPicks(diner); }      // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384): a child picks their own berry, and the cup is free
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry bush by the door: " + e, 81241467); }
-                    if (!owed && !picked) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar ? 2f : 1f);
+                    bool childFree = harvestCup && diner.DevelopmentalStage == DevelopmentalStage.Child;
+                    if (!owed && !picked && !childFree) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar || harvestCup ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
                     string cup = "a cup of shaved ice after";
-                    if (syrup != null || fromJar)
+                    if (syrup != null || fromJar || harvestCup)
                     {
+                        string harvestWhy = "";
                         if (fromJar) redJar--;
+                        else if (harvestCup) harvestWhy = HarvestCup(diner, ref stars);
                         else
                         {
                             UseNote(syrup);
@@ -16025,7 +16038,7 @@ namespace OpenSeas
                             if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
                         }
                         SyrupCounted(syrupKind);
-                        cup = "a cup of shaved ice after, " + SyrupCup(syrupKind) + (fromJar ? " from the jar kept back for the red cup" : "");
+                        cup = "a cup of shaved ice after, " + SyrupCup(syrupKind) + (fromJar ? " from the jar kept back for the red cup" : "") + harvestWhy;
                         if (syrupKind == SyrupCitron && taste == Diners.Raw) { stars = Mathf.Min(5f, stars + 0.25f); cup += ", and they like it sour"; }
                         if (syrupKind == SyrupBerry && diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
                         if (owed) cup += PaidOwed(diner, ref stars);      // THE JAR RUNS DRY (backlog 378)
@@ -16064,7 +16077,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's seat: " + e, 81223630); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
             tip += redCupTip; redCupTip = 0f;
-            tip += thornTip; thornTip = 0f;      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
+            tip += thornTip; thornTip = 0f;
+            tip += harvestTip; harvestTip = 0f;      // THE CHILDREN'S HARVEST (BarBerryBush.cs, backlog 387)      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
             try { tip += PitFeast.Tip(def); }        // THE PIT'S RARE ONES: something to tell of
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY

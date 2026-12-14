@@ -8,6 +8,16 @@
 // is cut or dies, that is the end of it. Kept per bar: cuttingDue ("osCuttingDue"), cuttingFrom ("osCuttingFrom"),
 // bushId ("osBushId"), bushPickDay and bushPicks ("osBushPickDay", "osBushPicks"), bushCups ("osBushCups").
 // ErrorOnce 81241466 (the cutting), 81241467 (the picking), 81241468 (the pane). Not tested in the game. C# 5.
+//
+// THE CHILDREN'S HARVEST (14 Dec, backlog 387). Every child who picks a berry off the bush is remembered by name
+// (bushPickers, "osBushPickers", the first PickerNames of them). One autumn day a year (HarvestFrom to HarvestTo
+// o'clock), if the bush is bearing and children have picked from it, they are let pick the whole bush: it is picked
+// bare (back to the growth a picked bush starts from) and the host boils the berries down into the children's jar,
+// with their names on the label: HarvestMin to HarvestMax cups (half the bush's yield and two). Any diner the ice would
+// not otherwise go out to gets a cup from it, red with berry, while it lasts: a child for nothing (HarvestStars better),
+// a grown one at the price of a syrup cup, who is told whose berries they were and tips HarvestTip and gives
+// HarvestStars better. Kept per bar: harvestYear ("osHarvestYear"), harvestJar ("osHarvestJar"), harvestNames
+// ("osHarvestNames"), harvestCups ("osHarvestCups"). ErrorOnce 81241486 (the harvest), 81241487 (the cup).
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -22,6 +32,12 @@ namespace OpenSeas
         public const int CuttingDays = 2, BushNear = 6, BushPicks = 4;
         public const float BushStars = 0.3f, BushGrowth = 0.15f;
         public const string BushPlant = "Plant_Berry";
+        public const int HarvestFrom = 9, HarvestTo = 16, HarvestMin = 4, HarvestMax = 12, PickerNames = 6;
+        public const float HarvestStars = 0.25f, HarvestTip = 0.2f;
+        public int harvestYear = -1, harvestJar, harvestCups;
+        public string harvestNames;
+        public List<string> bushPickers = new List<string>();
+        float harvestTip;          // carried down to the tip (not saved)
         public int cuttingDue = -1, bushId = -1, bushPickDay = -1, bushPicks, bushCups;
         public string cuttingFrom;
         int bushChecked = -99999;
@@ -34,6 +50,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref bushPickDay, "osBushPickDay", -1);
             Scribe_Values.Look(ref bushPicks, "osBushPicks", 0);
             Scribe_Values.Look(ref bushCups, "osBushCups", 0);
+            Scribe_Values.Look(ref harvestYear, "osHarvestYear", -1);
+            Scribe_Values.Look(ref harvestJar, "osHarvestJar", 0);
+            Scribe_Values.Look(ref harvestNames, "osHarvestNames");
+            Scribe_Values.Look(ref harvestCups, "osHarvestCups", 0);
+            Scribe_Collections.Look(ref bushPickers, "osBushPickers", LookMode.Value);
+            if (bushPickers == null) bushPickers = new List<string>();
         }
 
         // The berry cup asked for again: a cutting promised, unless there is a bush by the door already.
@@ -60,6 +82,8 @@ namespace OpenSeas
         {
             if (now - bushChecked < 2500) return;
             bushChecked = now;
+            try { ChildrenHarvest(); }      // THE CHILDREN'S HARVEST (backlog 387)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the children's harvest: " + e, 81241486); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -104,6 +128,8 @@ namespace OpenSeas
             if (bushPickDay != GenDate.DaysPassed) { bushPickDay = GenDate.DaysPassed; bushPicks = 0; }
             bushPicks++;
             bushCups++;
+            if (bushPickers == null) bushPickers = new List<string>();
+            if (bushPickers.Count < PickerNames && !bushPickers.Contains(diner.LabelShort)) bushPickers.Add(diner.LabelShort);
             stars = Mathf.Min(5f, stars + BushStars);
             Plant b = Bush();
             if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*picked*", new Color(0.9f, 0.3f, 0.45f), 3f);
@@ -111,6 +137,49 @@ namespace OpenSeas
                 Messages.Message("The berry bush by the door of " + Label + " is bearing, and " + diner.LabelShort + " went out and picked a berry off it for the top of their ice, and was given the cup for nothing, the way the host says it will always be for anyone who picks their own.",
                     new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             return ", with a berry on top that the child went out and picked off the bush by the door themselves, so the cup was free";
+        }
+
+        // One autumn day the children who picked from the bush pick the whole of it, and the berries go into their jar.
+        void ChildrenHarvest()
+        {
+            if (!Spawned || bushPickers == null || bushPickers.Count == 0 || BarProgress.SeasonIndex(Map) != 2) return;
+            int year = GenLocalDate.Year(Map), hour = GenLocalDate.HourOfDay(Map);
+            if (harvestYear == year || hour < HarvestFrom || hour > HarvestTo) return;
+            Plant b = Bush();
+            if (b == null || !b.HarvestableNow) return;
+            harvestYear = year;
+            int yield = b.YieldNow();
+            b.Growth = b.def.plant != null ? b.def.plant.harvestAfterGrowth : 0.3f;
+            b.DirtyMapMesh(Map);
+            harvestJar = Mathf.Clamp(yield / 2 + 2, HarvestMin, HarvestMax);
+            harvestNames = NameList(bushPickers);
+            MoteMaker.ThrowText(b.DrawPos, Map, "*picked bare*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
+            Messages.Message("The berry bush by the door of " + Label + " has given its harvest, and the children who picked their berries off it all summer, " + harvestNames + ", were let pick the whole bush today, and did, and ate a good few. The host has boiled the rest down into a jar of syrup with their names on the label: " + harvestJar + " cups, the children's own, free to any child.",
+                new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static string NameList(List<string> names)
+        {
+            if (names.Count == 1) return names[0];
+            return string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+        }
+
+        // Whether the children's jar goes out with this diner's ice (only when no other cup would).
+        bool HarvestJarFor(Pawn diner)
+        {
+            return diner != null && harvestJar > 0 && InReach(IceName) != null;
+        }
+
+        string HarvestCup(Pawn diner, ref float stars)
+        {
+            harvestJar--;
+            harvestCups++;
+            stars = Mathf.Min(5f, stars + HarvestStars);
+            string names = harvestNames ?? "the children";
+            if (diner.DevelopmentalStage == DevelopmentalStage.Child)
+                return " from the children's jar, with " + names + " on the label, and free, the way it is to any child";
+            harvestTip = HarvestTip;
+            return " from a jar with " + names + " on the label, and when they asked, they were told those were the children who picked the berries, and they tipped for it";
         }
 
         void BerryBushPane(StringBuilder sb)
@@ -121,6 +190,8 @@ namespace OpenSeas
                 : b != null ? "The berry bush by the door: " + (b.HarvestableNow ? "bearing; children pick their own berry and the cup is free." : "growing (" + b.Growth.ToStringPercent() + ").")
                 : "The berry bush by the door is gone.";
             sb.AppendLine(line + (bushCups > 0 ? " Cups with a berry picked off it: " + bushCups + "." : ""));
+            if (harvestJar > 0) sb.AppendLine("The children's jar (" + (harvestNames ?? "the children") + "): " + harvestJar + " cups left.");
+            else if (harvestCups > 0) sb.AppendLine("Cups from the children's jar: " + harvestCups + ".");
         }
     }
 }
