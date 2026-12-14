@@ -43,6 +43,7 @@ namespace OpenSeas
             if (!oneBerry.Destroyed) oneBerry.Destroy(DestroyMode.Vanish);
             berryOwed.Remove(diner.thingIDNumber);
             keptBackCups++;
+            CuttingPromised(diner);      // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384)
             berryDay = GenDate.DaysPassed;
             stars = Mathf.Min(5f, stars + KeptStars);
             MoteMaker.ThrowText(DrawPos, Map, "*one berry, for old times' sake*", new Color(0.9f, 0.3f, 0.45f), 3.5f);

@@ -5986,7 +5986,8 @@ namespace OpenSeas
             GlowCupExpose();                                           // THE GLOW CUP (BarGlowCup.cs, backlog 377)
             JarRunsDryExpose();
             ThornCutterExpose();
-            BerryKeptBackExpose();                                     // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381)                                       // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
+            BerryKeptBackExpose();
+            BerryBushExpose();                                         // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384)                                     // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381)                                       // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -10211,6 +10212,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a clean month: " + e, 81237710); }
             try { MoneyTick(now); }       // WAGES (BarMoney.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bar's wages: " + e, 81233009); }
+            try { BerryBushTick(now); }       // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry bush cutting: " + e, 81241466); }
             if (host != null && (host.Dead || host.Destroyed || host.Faction != Faction.OfPlayer)) host = null;
             if (apprentice != null && (apprentice.Dead || apprentice.Destroyed || apprentice.Faction != Faction.OfPlayer)) apprentice = null;
             try { LateShift(); }
@@ -16004,7 +16007,10 @@ namespace OpenSeas
                 if (ice != null)
                 {
                     bool owed = (syrup != null || fromJar) && OwedSpring(diner, season);      // THE JAR RUNS DRY (backlog 378): the first of the spring's syrup, on the house
-                    if (!owed) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar ? 2f : 1f);
+                    bool picked = false;
+                    try { picked = ChildPicks(diner); }      // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384): a child picks their own berry, and the cup is free
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry bush by the door: " + e, 81241467); }
+                    if (!owed && !picked) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
@@ -16024,7 +16030,7 @@ namespace OpenSeas
                         if (syrupKind == SyrupBerry && diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
                         if (owed) cup += PaidOwed(diner, ref stars);      // THE JAR RUNS DRY (backlog 378)
                     }
-                    try { cup += DayBerry(diner, ref stars); }      // THE BERRY KEPT BACK (backlog 381): a berry on every child's ice today
+                    try { cup += picked ? BushPicked(diner, ref stars) : DayBerry(diner, ref stars); }      // THE BERRY KEPT BACK (backlog 381): a berry on every child's ice today; THE BERRY BUSH BY THE DOOR (384): off the bush first
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the day's berries: " + e, 81241451); }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
                     if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
@@ -17104,6 +17110,8 @@ if (BarProgress.FishOfDay != null)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's pane: " + e, 81241447); }
             try { BerryKeptBackPane(sb); }      // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry kept back's line: " + e, 81241452); }
+            try { BerryBushPane(sb); }      // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry bush's line: " + e, 81241468); }
             try { JarRunsDryPane(sb); }      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the single berry line: " + e, 81241434); }
             if (Spawned && pourSake && HotSake)
