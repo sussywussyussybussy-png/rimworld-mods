@@ -24,6 +24,8 @@
 //    from her).
 //  She fights to the death. If no diver is within Alone of her for AloneFor ticks before she has been hurt, she goes
 //    back down into her garden.
+//  HER DISHES (PitLeviathanDishes.cs): the pearl flower makes its eater ink-slick for a day (Slick): her grasp slides off
+//    them and her ink cannot blind them; garden takoyaki gives many hands (work speed).
 //  SLAIN: her beak (OS_PitHoardmotherBeak, a trophy), and the hoard she kept in her (silver 120-220, gold 8-16, sea
 //    pearls 2-4).
 //
@@ -56,6 +58,13 @@ namespace OpenSeas
         static readonly HashSet<int> mourned = new HashSet<int>();      // the bodies of her children already counted (not saved)
         static readonly Dictionary<int, float> inkHp = new Dictionary<int, float>();      // her health at her last ink (not saved)
         static int armsNext;
+
+        // whoever has eaten her pearl flower today: her grasp slides off them and her ink cannot blind them
+        public static bool Slick(Pawn v)
+        {
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(PitLeviathanDishes.InkSlickDef);
+            return h != null && v != null && v.health != null && v.health.hediffSet.HasHediff(h);
+        }
 
         static PitLeviathanRecord Live()
         {
@@ -261,6 +270,7 @@ namespace OpenSeas
             if (by == null || v == null || !by.Spawned || !v.Spawned || v.Dead || by.Map != v.Map) return;
             if (!Ours(v)) return;
             Map map = v.Map;
+            if (Slick(v)) { MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 1f), map, "*slips out of the arm*", Pale, 3f); return; }      // the pearl flower
             foreach (IntVec3 c in GenRadial.RadialCellsAround(by.Position, 3f, false))
             {
                 if (!c.InBounds(map) || !c.Standable(map) || c.GetFirstPawn(map) != null) continue;
@@ -331,6 +341,7 @@ namespace OpenSeas
                 foreach (Pawn v in GrottoBull.Victims(map, r.moveA, InkR, p))
                 {
                     if (!Ours(v) || inked == null) continue;
+                    if (Slick(v)) { MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 1f), map, "*the ink runs off them*", Pale, 2.5f); continue; }      // the pearl flower
                     Hediff had = v.health.hediffSet.GetFirstHediffOfDef(inked);
                     if (had != null) v.health.RemoveHediff(had);
                     v.health.AddHediff(inked);

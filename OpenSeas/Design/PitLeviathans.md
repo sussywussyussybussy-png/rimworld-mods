@@ -343,7 +343,10 @@ before it. The leviathan's road was not given one, because it already has its ow
   herself across the floor*. **Brood:** she spreads her arms over the holes and her children come up.
 - **Leaves:** her beak (`OS_PitHoardmotherBeak`, a trophy, and the trophy of her trophy night), and the best of her
   hoard pressed into the folds of her arms (silver 120-220, gold 8-16, sea pearls 2-4).
-- **Dishes:** to come.
+- **Dishes (14 Dec):** *the pearl flower* (raw: eight scored petals of her flesh round a sea pearl on black lacquer, a
+  dot of her ink in a saucer) and *garden takoyaki* (cooked, also on a stove, with one of sea salt). Before her fight:
+  the pearl flower makes its eater ink-slick for a day (`OS_PitInkSlick`: her grasp slides off them, her ink cannot
+  blind them, move speed +0.1); the takoyaki gives many hands (`OS_PitManyHands`: work speed +0.15).
 - **Built (14 Dec, cloud):** `Hoardmother` in `PitHoardmother.cs`. Art `tools/cesspit-art/art_hoardmother.py`.
 
 ## The summoned

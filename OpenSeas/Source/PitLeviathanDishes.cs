@@ -85,6 +85,13 @@
 //  - ITS FACE AT A BAR (OtherFace, in the review chain): every diner looks into it and sees their own face: FaceStars;
 //    one in FaceOdds sees someone else's face behind theirs and turns round, and there is nobody: FaceSaw, and once a
 //    day at a bar a message. (14 Dec)
+//  - THE HOARDMOTHER (14 Dec): the pearl flower (OS_Dish_Signature_Hoardmother, raw: her white flesh scored in a fine
+//    crosshatch so each piece opens like a petal, eight for her eight arms, round a single sea pearl on black lacquer, a
+//    dot of her ink in a saucer) and garden takoyaki (OS_Dish_Signature_Takoyaki, cooked, also on a stove: balls of
+//    batter turned golden in a cast-iron pan, a piece of her arm in each, with one of sea salt). Before her fight:
+//    whoever eats the pearl flower is ink-slick for a day (OS_PitInkSlick: her grasp slides off them and her ink cannot
+//    blind them, Hoardmother.Slick; move speed +0.1); whoever eats the takoyaki has many hands for a day
+//    (OS_PitManyHands: work speed +0.15).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -138,6 +145,7 @@ namespace OpenSeas
         public const float StarReadHurt = 0.5f, ChartNight = 0.4f, ChartDay = 0.15f;
         public const string KagamiDef = "OS_Dish_Signature_TheOther", TempuraDef = "OS_Dish_Signature_SilverskinTempura", UnreflectedDef = "OS_PitUnreflected", SilverskinDef = "OS_PitSilverskin", OtherFaceDef = "OS_PitOtherFace";
         public const float FaceStars = 0.15f, FaceSaw = 0.5f, FaceOdds = 8f;
+        public const string PearlFlowerDef = "OS_Dish_Signature_Hoardmother", TakoyakiDef = "OS_Dish_Signature_Takoyaki", InkSlickDef = "OS_PitInkSlick", ManyHandsDef = "OS_PitManyHands";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -163,6 +171,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_CometSkewer", "ZodiacRay" },
             { "OS_Dish_Signature_TheOther", "TheOther" },
             { "OS_Dish_Signature_SilverskinTempura", "TheOther" },
+            { "OS_Dish_Signature_Hoardmother", "Hoardmother" },
+            { "OS_Dish_Signature_Takoyaki", "Hoardmother" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -239,6 +249,7 @@ namespace OpenSeas
             if (dn == SomenDef || dn == EarCrispDef) { ListenerAte(p, dn == SomenDef); return; }
             if (dn == HoshiDef || dn == CometSkewerDef) { RayAte(p, dn == HoshiDef); return; }
             if (dn == KagamiDef || dn == TempuraDef) { OtherAte(p, dn == KagamiDef); return; }
+            if (dn == PearlFlowerDef || dn == TakoyakiDef) { HoardAte(p, dn == PearlFlowerDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -337,6 +348,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Steeple Crab's claw, cracked at the table with a blow that rang like a bell, and for a day they talk the way it rang: people listen.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's dishes: " + e, 81241119); }
+        }
+
+        // the Hoardmother's dishes: the pearl flower's slickness, the takoyaki's many hands
+        static void HoardAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? InkSlickDef : ManyHandsDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten the Hoardmother's pearl flower, eight scored petals of her round a single pearl, and for a day they are as slick as she is: her arms cannot keep hold of them and her ink cannot blind them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten garden takoyaki, a piece of the Hoardmother's arm in every ball, and for a day it is as if they had more hands than two: they work faster at everything.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Hoardmother's dishes: " + e, 81241381); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -585,7 +613,8 @@ namespace OpenSeas
         {
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
-            { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef }
+            { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
+            { "Hoardmother", PearlFlowerDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 
