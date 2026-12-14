@@ -118,6 +118,29 @@ namespace OpenSeas
                     if (p.Solid(at) || at.GetEdifice(p.map) != null || !G_Room(p, stray, at, 1) || !G_Joined(p, at, 60)) continue;
                     Put(p, stray, at.x, at.z);
                 }
+            // (round 507) the scoreboards that hung over every lane, come down: a screen face down across the boards and the
+            // gutter, its cables trailing. A few to a lane, out in the long middle the strays leave bare; never by the head,
+            // never by the pins.
+            ThingDef board = F("FallenScoreboards");
+            if (board != null)
+                for (int dir = -1; dir <= 1; dir += 2)
+                    for (int x0 = sw + 2; x0 + 3 < se - 1; x0 += 5)
+                        for (int along = 8 + Rand.RangeInclusive(0, 4); along <= len - 8; along += 10 + Rand.RangeInclusive(0, 4))
+                        {
+                            if (!Chance(0.55f)) continue;
+                            IntVec3 c = new IntVec3(x0 + Rand.RangeInclusive(0, 3), 0, mz + dir * (half + 1 + along));
+                            if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                            if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                            bool ok = true;
+                            for (int dx = -1; dx <= 1 && ok; dx++)
+                                for (int dz = -1; dz <= 1 && ok; dz++)
+                                {
+                                    IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                    if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                                }
+                            if (!ok || !G_Room(p, board, c, 0) || !G_Joined(p, c, 60)) continue;
+                            Put(p, board, c.x, c.z);
+                        }
         }
     }
 }
