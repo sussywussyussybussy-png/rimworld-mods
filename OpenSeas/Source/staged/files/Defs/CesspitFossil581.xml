@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 581 of the perfect cesspit: the fossil bed's stuck skull sledge at the end of its drag track, and the diggers' camp (PitPlacesH.cs, FossilLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SkullSledge</defName>
+    <label>stuck skull sledge</label>
+    <description>A heavy timber sledge with the great skeleton's skull on it, dug out whole and jacketed in plaster and sacking, roped down at four corners. Behind it a drag track runs back across the bands of stone to the skeleton, worn into the rock by however many days of hauling; in front of it the first scarp stands up, and the sledge's runners have bitten into the scree at its foot and stopped. The tow ropes lie slack on the stone where the haulers dropped them. Taken apart: the skull, the timbers, the ropes and sacking.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SkullSledge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <Beauty>6</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DiggersTent</defName>
+    <label>diggers' tent</label>
+    <description>The ridge tent the diggers lived in while they dug the great skeleton, pegged down on the stone a little way off from it, its canvas gone green and soft and swaying, its door flap tied back. Inside, two camp beds, a folding table with a lamp on it and a notebook swollen shut, and a row of boots. Taken apart: the canvas, the poles, and what was inside.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DiggersTent</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DiggersHearth</defName>
+    <label>diggers' hearth</label>
+    <description>A ring of stones by the diggers' tent, picked out of the scree, with a blackened kettle on a hook over the middle and the last fire's ash gone to silt under it. Three of the stones, looked at closely, are fossils: someone sat by this fire and could not help picking up the best ones. Taken apart: the stones, the kettle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DiggersHearth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
+</Defs>

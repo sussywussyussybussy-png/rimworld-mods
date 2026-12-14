@@ -608,6 +608,9 @@ namespace OpenSeas
             { "PlasterJacketsLit", new[] { Y("OS_PitFossil", 1, 2), Y("Cloth", 4, 8), Y("BlocksSandstone", 4, 8) } },   // round 241: its night twin
             { "ChiselRack",     new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },
             { "ChiselRackLit", new[] { Y("Steel", 8, 14), Y("WoodLog", 3, 5) } },   // round 204: its night twin
+            { "SkullSledge",   new[] { Y("OS_PitFossil", 2, 3), Y("WoodLog", 4, 6), Y("Cloth", 3, 6) } },     // round 581: the fossil bed's stuck sledge
+            { "DiggersTent",   new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4) } },                             // round 581: the diggers' camp
+            { "DiggersHearth", new[] { Y("BlocksSandstone", 6, 10), Y("OS_PitFossil", 0, 1) } },               // round 581
             { "HaulingSledge",  new[] { Y("Steel", 18, 30), Y("WoodLog", 5, 8) } },           // round 191: the fallen stars
             { "HaulingSledgeLit", new[] { Y("Steel", 18, 30), Y("WoodLog", 5, 8) } },   // round 241: its night twin
             { "WishCairn",      new[] { Y("BlocksSlate", 6, 10), Y("Silver", 3, 10), Y("Cloth", 1, 3) } },

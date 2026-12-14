@@ -1647,6 +1647,50 @@ namespace OpenSeas
                     if (what == null || H_Near(p, c, 1) > 0 || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 581) the diggers got the skull out of the ground and no further. From the skull a drag track runs out
+            // across the bands, away from the hole, worn into the stone the darker grey, to where the sledge they were
+            // hauling it on stuck against the first scarp, the jacketed skull still roped on; and off on the hole's side of
+            // the skeleton, the camp they lived in while they dug, a tent and a ring of hearth stones
+            ThingDef sledD = F("SkullSledge"), tentD = F("DiggersTent"), hearthD = F("DiggersHearth");
+            float sgn = H_Dot(at - p.MidV, side) >= 0f ? 1f : -1f;
+            Vector3 skull = head + dir * 4f, drag = skull + side * (sgn * 6f);
+            List<IntVec3> track = new List<IntVec3>();
+            for (int k = 0; k < 60; k++)
+            {
+                IntVec3 c = (drag + side * (sgn * k)).ToIntVec3();
+                if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 9) break;
+                if (p.Solid(c)) { if (track.Count < 4 && k < 16) { track.Clear(); continue; } break; }   // a scarp hard by the skull: the track starts past it
+                track.Add(c);
+            }
+            if (sledD != null && track.Count >= 4)
+            {
+                for (int k = 0; k < track.Count - 3; k++)
+                    p.Disc(p.V(track[k]), 0.9f, delegate(IntVec3 c) { if (!p.Middle(c) && !p.Solid(c) && c.GetTerrain(p.map) != p.hi) p.Floor(c, p.lo); });
+                bool stuck = false;
+                for (int k = track.Count - 2; !stuck && k >= track.Count - 14 && k >= 0; k--)
+                    foreach (IntVec3 o in new[] { IntVec3.Zero, IntVec3.North, IntVec3.South, IntVec3.East, IntVec3.West })
+                    {
+                        IntVec3 c = track[k] + o;
+                        if (H_Near(p, c, 1) > 0 || !G_Room(p, sledD, c, 0) || !G_Joined(p, c, 60)) continue;
+                        PutBig(p, sledD, c);
+                        if (c.GetEdifice(p.map) != null) { stuck = true; break; }
+                    }
+            }
+            Vector3 camp = at - side * (sgn * Rand.Range(20f, 26f)) + dir * Rand.Range(-10f, 10f);
+            for (int t = 0; tentD != null && t < 40; t++)
+            {
+                IntVec3 c = (camp + new Vector3(Rand.Range(-6f, 6f), 0f, Rand.Range(-6f, 6f))).ToIntVec3();
+                if (c.InHorDistOf(p.mid, p.keep + 6f) || H_Near(p, c, 3) > 0 || !G_Room(p, tentD, c, 1) || !G_Joined(p, c, 80)) continue;
+                PutBig(p, tentD, c);
+                if (c.GetEdifice(p.map) == null) continue;
+                for (int u = 0; hearthD != null && u < 20; u++)
+                {
+                    IntVec3 h = c + new IntVec3(Rand.RangeInclusive(-4, 4), 0, Rand.RangeInclusive(-4, 4));
+                    if (h.InHorDistOf(c, 2.9f) || H_Near(p, h, 1) > 0 || !G_Room(p, hearthD, h, 0) || !G_Joined(p, h, 60)) continue;
+                    Put(p, hearthD, h.x, h.z); break;
+                }
+                break;
+            }
         }
 
         // ---------------------------------------------------------------- the fallen stars
