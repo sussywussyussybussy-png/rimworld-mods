@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events XXXIX (PitSpeciesEventsXXXIX.cs): the kelp cathedral. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SawSeen</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the whorl work</label>
+        <description>The shark with the saw in its jaw, the whorl of teeth rolled up like a blade, turned on a fish in front of me and went through it like a plank. It wasn't even hungry. I keep hearing it.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_DragonBrood</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched kelp dragons hatch</label>
+        <description>A sea dragon in the kelp, a father with his tail full of pink eggs, and they hatched while I watched: dozens of tiny dragons no longer than a fingernail, drifting off into the kelp like bits of leaf.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ClingfishRide</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a clingfish rode on my faceplate</label>
+        <description>A little fish stuck itself to my faceplate by its belly and rode along with me a good while, looking in at me with its big eyes. I didn't have the heart to brush it off.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
