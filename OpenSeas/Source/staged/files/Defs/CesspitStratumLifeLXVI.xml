@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXVI (PitStratumLifeLXVI.cs, 14 Dec): a fifth creature by night for the drowned garden, the blazing reef, the kelp cathedral and the ice grotto. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MoonflowerNudibranch</defName>
+    <label>moonflower nudibranch</label>
+    <description>A moonflower nudibranch of the drowned garden: a pale cream sea slug with two curled rhinophores and a crown of cerata that open at dusk like moonflowers, white trumpets with a faint green glow down in the throat. It smells, impossibly, of a summer garden after dark. Bitter; better left.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonflowerNudibranch</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VeilParrotfish</defName>
+    <label>veil parrotfish</label>
+    <description>A veil parrotfish of the blazing reef: a blue-green parrotfish with a beak of fused white teeth and every big scale edged in pink. At night it blows a bubble of clear slime round itself to sleep in, so the reef's hunters cannot smell it, and will blow one round a diver too. Sweet white meat, if you can get through the slime.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VeilParrotfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CradleWrasse</defName>
+    <label>cradle wrasse</label>
+    <description>A cradle wrasse of the kelp cathedral: a slim bronze wrasse with blue lines along its face, that sleeps rolled loose in a golden kelp blade. It will roll a tired diver up in one too, and the kelp rocks them in the swell. Good eating, if a bit bony.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CradleWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RimecoatSnailfish</defName>
+    <label>rimecoat snailfish</label>
+    <description>A rimecoat snailfish of the ice grotto: a pink, clear, tadpole-shaped snailfish with a sucker disc under its chin, whose antifreeze slime has frozen to a glittering rime along its back. It rubs the slime on divers, and the cold gets into them less. Soft as jelly; nobody eats it twice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RimecoatSnailfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Moonflower</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>moonflowers</label>
+        <description>A sea slug in the drowned garden opened all its cerata like moonflowers, and somehow, through the seals, I could smell a summer garden late at night, after everyone had gone in.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_PitParrotVeil</defName>
+    <label>parrotfish veil</label>
+    <description>A parrotfish blew a bubble of clear slime round them, the kind it sleeps in. Teeth and spines slide off it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.95, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitRimeCoat</defName>
+    <label>rimecoat slime</label>
+    <description>A snailfish rubbed its antifreeze slime along their suit. The cold gets into them less.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.97, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
