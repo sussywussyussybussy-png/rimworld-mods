@@ -9445,4 +9445,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheBerryEatenForMe</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my berry was eaten for me</label>
+        <description>I could not come for the berry bush's birthday, and the host left the lantern lit for me two nights, and when I did not come in time my berry was eaten for me at closing, on my behalf. The host says it was a good one. I like that nearly as well as having it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -43,6 +43,14 @@
 // own, years too early, and is let tie a little one on, low down (earlyRibbons, "osEarlyRibbons"; earlyAskedYear,
 // "osEarlyAskedYear"; a message). When that child comes back grown to tie their ribbon, their little one is still there:
 // EarlyStars more, and the message says so. ErrorOnce 81241536.
+// THE LANTERN LEFT LIT (14 Dec, backlog 399): when the birthday night is over, up to WordMost of the names on ribbons who
+// did not come send word by a passing trader that they could not (lanternLeftFor, "osLanternLeftFor"; the year done,
+// lanternLeftYear), and the host leaves the lantern lit in the bush for them, all that night and the next
+// (lanternLeftUntil, "osLanternLeftUntil"; a message naming them). One of them served at the bar before it burns out
+// finds their berry waiting on the counter in a twist of paper: the birthday's own BirthdayStars and memory. When it
+// burns out, the host eats the berries left for the rest at closing (berryEatenFor, "osBerryEatenFor"; a message), and
+// the next time each is served the host tells them so, which they like nearly as well: EatenStars, and a memory
+// (OS_TheBerryEatenForMe, +2, a day). The pane shows the lantern left lit and whose berries wait. ErrorOnce 81241557.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -72,6 +80,11 @@ namespace OpenSeas
         public const string BirthdayMemory = "OS_TheBushsBirthday";
         public int bushDay = -1, bushYear = -1, lanternYear = -1, earlyAskedYear = -1;
         public List<string> birthdayGiven = new List<string>(), earlyRibbons = new List<string>();
+        public const int WordMost = 3, LeftTicks = 2 * 60000;      // THE LANTERN LEFT LIT (backlog 399)
+        public const float EatenStars = 0.15f;
+        public const string EatenMemory = "OS_TheBerryEatenForMe";
+        public int lanternLeftUntil = -1, lanternLeftYear = -1;
+        public List<string> lanternLeftFor = new List<string>(), berryEatenFor = new List<string>();
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -107,10 +120,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref earlyAskedYear, "osEarlyAskedYear", -1);
             Scribe_Collections.Look(ref birthdayGiven, "osBirthdayGiven", LookMode.Value);
             Scribe_Collections.Look(ref earlyRibbons, "osEarlyRibbons", LookMode.Value);
+            Scribe_Values.Look(ref lanternLeftUntil, "osLanternLeftUntil", -1);      // THE LANTERN LEFT LIT (backlog 399)
+            Scribe_Values.Look(ref lanternLeftYear, "osLanternLeftYear", -1);
+            Scribe_Collections.Look(ref lanternLeftFor, "osLanternLeftFor", LookMode.Value);
+            Scribe_Collections.Look(ref berryEatenFor, "osBerryEatenFor", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (birthdayGiven == null) birthdayGiven = new List<string>();
                 if (earlyRibbons == null) earlyRibbons = new List<string>();
+                if (lanternLeftFor == null) lanternLeftFor = new List<string>();
+                if (berryEatenFor == null) berryEatenFor = new List<string>();
             }
             if (ribbonSeen == null) ribbonSeen = new List<int>();
             if (ribbonFaded == null) ribbonFaded = new List<string>();
@@ -146,6 +165,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the children's harvest: " + e, 81241486); }
             try { BushBirthday(); }      // THE BUSH'S OWN BIRTHDAY (backlog 396)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bush's birthday: " + e, 81241536); }
+            try { LanternLeft(now); }      // THE LANTERN LEFT LIT (backlog 399)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern left lit: " + e, 81241557); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -231,6 +252,10 @@ namespace OpenSeas
         // a name on a ribbon, served on the bush's birthday night: a berry off it for nothing
         string BirthdayBerry(Pawn diner, ref float stars)
         {
+            string later = "";
+            try { later = LeftBerry(diner, ref stars); }      // THE LANTERN LEFT LIT (backlog 399)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern left lit: " + e, 81241557); }
+            if (later.Length > 0) return later;
             if (diner == null || !LanternLit() || !bushRibbons.Contains(diner.LabelShort) || birthdayGiven.Contains(diner.LabelShort)) return "";
             birthdayGiven.Add(diner.LabelShort);
             stars = Mathf.Min(5f, stars + BirthdayStars);
@@ -239,6 +264,67 @@ namespace OpenSeas
             Plant b = Bush();
             if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*a berry for " + diner.LabelShort + "*", new Color(1f, 0.75f, 0.4f), 3f);
             return ", and because it was the berry bush's birthday and there was a paper lantern lit in it among the ribbons, the host went out and picked them a berry off it for nothing, from beside their own ribbon";
+        }
+
+        // THE LANTERN LEFT LIT (backlog 399): the night after, word from those who could not come; the lantern burns on
+        bool LanternStillLit() { return lanternLeftUntil >= 0 && Find.TickManager.TicksGame < lanternLeftUntil && lanternLeftFor.Count > 0; }
+
+        void LanternLeft(int now)
+        {
+            if (!Spawned) return;
+            Plant b = Bush();
+            if (lanternLeftUntil >= 0 && now >= lanternLeftUntil)
+            {
+                lanternLeftUntil = -1;
+                if (lanternLeftFor.Count > 0)
+                {
+                    List<string> ate = new List<string>(lanternLeftFor);
+                    foreach (string n in ate) if (!berryEatenFor.Contains(n)) berryEatenFor.Add(n);
+                    lanternLeftFor.Clear();
+                    Messages.Message("The paper lantern in the berry bush by the door of " + Label + " has burned out, and nobody came for the last berr" + (ate.Count == 1 ? "y" : "ies") + " waiting on the counter. So at closing the host ate " + (ate.Count == 1 ? "it" : "them") + ", one for each of " + string.Join(", ", ate.ToArray()) + ", slowly, and will tell them so next time.",
+                        b != null ? new LookTargets(b) : new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                }
+                return;
+            }
+            if (b == null || lanternYear < 0 || lanternLeftYear == lanternYear || BushBirthdayToday() || bushRibbons.Count == 0) return;
+            lanternLeftYear = lanternYear;
+            List<string> away = new List<string>();
+            foreach (string n in bushRibbons)
+                if (!birthdayGiven.Contains(n) && !ribbonDrawer.Contains(n)) away.Add(n);
+            if (away.Count == 0) return;
+            away.Shuffle();
+            if (away.Count > WordMost) away.RemoveRange(WordMost, away.Count - WordMost);
+            lanternLeftFor = away;
+            lanternLeftUntil = now + LeftTicks;
+            MoteMaker.ThrowText(b.DrawPos, Map, "*the lantern left lit*", new Color(1f, 0.75f, 0.4f), 4f);
+            Messages.Message("Word came to " + Label + " today by a passing trader from " + string.Join(" and ", away.ToArray()) + ", whose name" + (away.Count == 1 ? " is on a ribbon" : "s are on ribbons") + " in the berry bush, that they could not come on its birthday. So the host has left the paper lantern lit in it for them, all tonight and tomorrow night, and put a berry by for each on the counter in a twist of paper, in case.",
+                new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // a name the lantern was left lit for, served before it burns out; or one whose berry the host ate for them
+        string LeftBerry(Pawn diner, ref float stars)
+        {
+            if (diner == null) return "";
+            string n = diner.LabelShort;
+            if (LanternStillLit() && lanternLeftFor.Contains(n))
+            {
+                lanternLeftFor.Remove(n);
+                if (!birthdayGiven.Contains(n)) birthdayGiven.Add(n);
+                stars = Mathf.Min(5f, stars + BirthdayStars);
+                ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(BirthdayMemory);
+                if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+                MoteMaker.ThrowText(diner.DrawPos, Map, "*a twist of paper*", new Color(1f, 0.75f, 0.4f), 3f);
+                return ", and the paper lantern was still lit in the berry bush for them, a night late, and their birthday berry was waiting on the counter in a twist of paper with their name on it";
+            }
+            if (berryEatenFor.Contains(n))
+            {
+                berryEatenFor.Remove(n);
+                stars = Mathf.Min(5f, stars + EatenStars);
+                ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(EatenMemory);
+                if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+                return ", and the host told them, very seriously, that the lantern had burned out before they came, so the berry put by for them had been eaten at closing, on their behalf, and that it had been a good one; and they liked that very nearly as well";
+            }
+            return "";
         }
 
         // a child picking on the bush's birthday is told whose ribbons those are; the first each year asks for one
@@ -459,7 +545,7 @@ namespace OpenSeas
                     + (ribbonFaded != null && ribbonFaded.Count > 0 ? " Faded white: " + NameList(ribbonFaded) + "." : ""));
             if (ribbonDrawer != null && ribbonDrawer.Count > 0) sb.AppendLine("In the drawer behind the counter, the faded ribbons of " + NameList(ribbonDrawer) + ".");
             if (b != null && bushDay >= 0)      // THE BUSH'S OWN BIRTHDAY (backlog 396)
-                sb.AppendLine((LanternLit() ? "It is the bush's birthday: a paper lantern is lit in it tonight, and every name on a ribbon gets a berry for nothing." : "The bush's birthday is day " + (bushDay + 1) + " of the year; a paper lantern is hung in it after dark.")
+                sb.AppendLine((LanternStillLit() ? "The paper lantern is left lit in the bush for " + string.Join(", ", lanternLeftFor.ToArray()) + ", who could not come on its birthday; their berries wait on the counter." : LanternLit() ? "It is the bush's birthday: a paper lantern is lit in it tonight, and every name on a ribbon gets a berry for nothing." : "The bush's birthday is day " + (bushDay + 1) + " of the year; a paper lantern is hung in it after dark.")
                     + (earlyRibbons != null && earlyRibbons.Count > 0 ? " Little ribbons tied on low down, years too early: " + NameList(earlyRibbons) + "." : ""));
         }
     }
