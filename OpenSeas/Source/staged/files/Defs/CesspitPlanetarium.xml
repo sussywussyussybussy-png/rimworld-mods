@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 491: the planetarium's corners and the planet walk (PitPlacesA.PlanetariumLayout). -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ZodiacPavers</defName>
+    <label>zodiac pavers</label>
+    <description>The planetarium's own paving in the corners round the dome: big square slabs of pale stone, each inlaid in brass with one of the signs of the sky that never was, a ring of stars or a crooked crown or a fish with three tails, the brass gone green but the lines still sharp. Someone has chalked a name beside one of them, a birthday's sign. Taken apart: nothing. They are the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ZodiacPavers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MeteoriteFragments</defName>
+    <label>meteorite fragments</label>
+    <description>Fragments of meteorites from the planetarium's cases, scattered along the planet walk when the cases went: black stones pitted like a thumb pressed into clay, a crust of fusion on one side, rust bleeding out from the iron in them at the edges, one cut and polished to show the criss-cross lines inside, with its little card still beside it. Taken apart: a little iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MeteoriteFragments</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.04</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+</Defs>

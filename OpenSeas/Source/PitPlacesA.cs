@@ -801,9 +801,12 @@ namespace OpenSeas
             foreach (IntVec3 c in foyer) if (p.In(c)) p.Clear(c);
             Walls(p, foyer, p.hi);
             Gap(p, new IntVec3(cx, 0, foyer.maxZ), true, 5); Gap(p, new IntVec3(cx, 0, foyer.minZ), true, 5);
+            // (round 491) and a side door each way, out to the square: on a small map the walk south runs into the rim and was
+            // the foyer's only way out
+            Gap(p, new IntVec3(foyer.minX, 0, foyer.CenterCell.z), false, 3); Gap(p, new IntVec3(foyer.maxX, 0, foyer.CenterCell.z), false, 3);
             for (int z = fz1 + 1; z <= p.mid.z - (int)R2 + 3; z++) for (int k = -2; k <= 2; k++) { IntVec3 c = new IntVec3(cx + k, 0, z); p.Clear(c); p.Floor(c, p.hi); }
             Put(p, F("TicketBooth"), cx - 6, foyer.CenterCell.z); Put(p, F("TicketBooth"), cx + 6, foyer.CenterCell.z);
-            for (int z = foyer.minZ + 2; z <= foyer.maxZ - 2; z += 2) { Most(p, F("Bench"), foyer.minX + 1, z, 0.8f); Most(p, F("Bench"), foyer.maxX - 1, z, 0.8f); }
+            for (int z = foyer.minZ + 2; z <= foyer.maxZ - 2; z += 2) { if (Mathf.Abs(z - foyer.CenterCell.z) <= 2) continue; Most(p, F("Bench"), foyer.minX + 1, z, 0.8f); Most(p, F("Bench"), foyer.maxX - 1, z, 0.8f); }
             Put(p, F("Orrery"), cx, foyer.CenterCell.z + 3);
             for (int z = foyer.minZ - 14; z < foyer.minZ; z++) for (int k = -3; k <= 3; k++) A_Floor(p, new IntVec3(cx + k, 0, z), p.hi);
             // the planet walk (round 50): the approach goes on south from the doors, lamps down it, the sun at its head and
@@ -870,6 +873,32 @@ namespace OpenSeas
                 Put(p, notes, c.x, c.z);
             }
             { IntVec3 c = new IntVec3(cx + Rand.RangeInclusive(-10, 10), 0, foyer.CenterCell.z - 3); for (int t = 0; t < 12 && !Free(p, c); t++) c = new IntVec3(cx + Rand.RangeInclusive(-12, 12), 0, foyer.CenterCell.z + Rand.RangeInclusive(-5, 5)); Put(p, notes, c.x, c.z); }
+            // (round 491) still 0.07 bare: the four corners of the dome's square, between its wall and the streets, and the
+            // open ground either side of the planet walk. In the corners the planetarium's own paving, slabs inlaid in brass
+            // with the signs of the sky that never was; beside the walk, the fragments of meteorites the planetarium kept in
+            // cases, scattered when the cases went, black and pitted and rusted at the edges. On a step-4 grid, beside nothing
+            // standing
+            ThingDef paveD = F("ZodiacPavers"), meteorD = F("MeteoriteFragments");
+            for (int gx = 6; gx < p.W - 6; gx += 4)
+                for (int gz = 6; gz < p.H - 6; gz += 4)
+                {
+                    IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-1, 1), 0, gz + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 6 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    float dm = (p.V(c) - p.MidV).magnitude;
+                    ThingDef what = null;
+                    if (Mathf.Abs(c.x - p.mid.x) <= pr && Mathf.Abs(c.z - p.mid.z) <= pr && dm > R2 + 2.5f && !foyer.ExpandedBy(2).Contains(c)) { if (Chance(0.45f)) what = paveD; }
+                    else if (Mathf.Abs(c.x - cx) <= 16 && Mathf.Abs(c.x - cx) >= 4 && c.z < foyer.minZ - 1) { if (Chance(0.35f)) what = meteorD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
