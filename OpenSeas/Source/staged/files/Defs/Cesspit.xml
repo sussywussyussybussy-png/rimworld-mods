@@ -7551,7 +7551,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Fangtooth</defName>
     <label>fangtooth</label>
-    <description>A small black fish that is mostly head, and the head mostly teeth: two so long it keeps sockets in its skull for them when it shuts its mouth. It drifts in the cesspit's pressing dark and bites whatever brushes it.</description>
+    <description>A small black fish that is mostly head, and the head mostly teeth: a great skull of ridged bony plates pitted all over with sense pores, a tiny pale eye, and jaws hung open on a row of fangs, the two longest so long they stand up outside the snout and it keeps sockets in its skull for them when it shuts its mouth. Chocolate black with a violet sheen, little clear fins. It drifts in the cesspit's pressing dark and bites whatever brushes it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Fangtooth</texPath>
     </graphicData>
@@ -9471,7 +9471,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NightPorter</defName>
     <label>night porter</label>
-    <description>A big dark triggerfish with pale lines down its sides like braid, that keeps the lost property office at night after closing. It goes round taking anything that has not been claimed and filing it away, and has eaten a great many umbrellas.</description>
+    <description>A big triggerfish in the lost property office's uniform: deep navy with gold frogging across its flanks, a row of brass-coloured spots down them like buttons, a red band round its head like a cap's, the first spine of its back cocked up like the cap's peak, and a beak of teeth set in a scowl. It keeps the office at night after closing, goes round taking anything that has not been claimed and filing it away, and has eaten a great many umbrellas.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NightPorter</texPath>
     </graphicData>
@@ -12254,8 +12254,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrokerShark</defName>
-    <label>broker skua</label>
-    <description>A skua, a great dark seabird with a cold eye that lives by robbing other birds. In the drowned pawnshop at night it looks a diver over, the way the broker looked over everything that came across the counter, and prices them.</description>
+    <label>broker skua shark</label>
+    <description>A skua shark: a shark's body, tail and fin with a skua's hooked black bill on its snout and a skua's cold white-ringed eye, the forequarters mottled dark brown in a pattern like feathers, and pectoral fins grown long as wings, feathered with rays and flashed white near the tips. Three gold spots on its flank, like a pawnbroker's sign. It lives by robbing other fish. In the drowned pawnshop at night it looks a diver over, the way the broker looked over everything that came across the counter, and prices them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrokerShark</texPath>
     </graphicData>

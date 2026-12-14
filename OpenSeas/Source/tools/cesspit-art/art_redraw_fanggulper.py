@@ -421,6 +421,6 @@ def gulp_top():
     return out
 
 
-save_all('Fish_Pit_Fangtooth', fang_side(), fang_top(), flip=True)
+# save_all('Fish_Pit_Fangtooth', fang_side(), fang_top(), flip=True)   # redrawn in art_redraw595.py
 # redrawn in art_redraw592.py: save_all('Fish_Pit_Gulper', gulp_side(), gulp_top(), flip=True)
 print('gulper ok')

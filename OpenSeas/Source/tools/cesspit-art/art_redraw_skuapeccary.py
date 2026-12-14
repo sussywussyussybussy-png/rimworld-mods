@@ -314,6 +314,6 @@ def peccary_top():
     return out
 
 
-save_all('Fish_Pit_BrokerShark', skua_side(), skua_top())
+# save_all('Fish_Pit_BrokerShark', skua_side(), skua_top())   # redrawn in art_redraw595.py
 save_all('Fish_Pit_StampCrab', peccary_side(), peccary_top())
 print('ok')

@@ -29,7 +29,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FlashlightFish</defName>
     <label>flashlight fish</label>
-    <description>A flashlight fish of the drowned theatre: a small dark fish with a big lamp of light-making bacteria under each eye, which it shutters on and off with a lid of skin. In the theatre they have taken over the spotlights, and follow whoever walks on the stage.</description>
+    <description>A flashlight fish of the drowned theatre: a deep dark fish edged in gilt scale lines, with a fringe of red fin along its back and belly that hangs in folds like a stage curtain, and under each eye a big bean-shaped lamp of light-making bacteria that it shutters on and off with a black lid of skin, throwing a cone of pale light ahead. In the theatre they have taken over the spotlights, and follow whoever walks on the stage.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlashlightFish</texPath>
     </graphicData>

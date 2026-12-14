@@ -339,6 +339,6 @@ def snake_top():
     return outlined(im, 1.2)
 
 
-save_all('Fish_Pit_NightPorter', porter_side(), porter_top(), flip=True)
+# save_all('Fish_Pit_NightPorter', porter_side(), porter_top(), flip=True)   # redrawn in art_redraw595.py
 save_all('Fish_Pit_DrainShark', snake_side(), snake_top(), flip=True)
 print('ok')

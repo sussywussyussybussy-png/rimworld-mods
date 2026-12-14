@@ -412,6 +412,6 @@ def wentle_top():
 
 save_all('Fish_Pit_Midshipman', midship_side(), midship_top())
 save_all('Fish_Pit_SeaMouse', mouse_side(), mouse_top())
-save_all('Fish_Pit_FlashlightFish', flash_side(), flash_top())
+# save_all('Fish_Pit_FlashlightFish', flash_side(), flash_top())   # redrawn in art_redraw595.py
 save_all('Fish_Pit_Wentletrap', wentle_side(), wentle_top())
 print('ok')
