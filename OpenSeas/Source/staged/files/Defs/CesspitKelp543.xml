@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 543 (14 Dec): the kelp cathedral's frond runner, urchin rosettes, abalone nacre and holdfast rolls (PitPlacesG.cs, KelpLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrondRunner</defName>
+    <label>frond runner</label>
+    <description>Gold kelp fronds, fallen from the arcades overhead and lying lengthwise down the floor all pointing one way, the way the current laid them, each with its little float still on its foot, so that the nave has a runner down it like a church's carpet. Taken up: an armful of fronds, good fodder dried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrondRunner</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_UrchinRosette</defName>
+    <label>urchin rosette</label>
+    <description>Purple urchins gathered in a ring on the floor of the crossing, one in the middle and the rest round it, evenly spaced, the way a rose window is, grazing the kelp that falls there. Now and then a red one among them. Taken up: urchins, and the roe inside them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/UrchinRosette</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AbaloneNacre</defName>
+    <label>abalone nacre</label>
+    <description>Abalone lying in the apse's pool of light, some face down, rough and grown over, with their row of holes along the edge, and some face up and empty, the inside of them all nacre, blue and green and violet, catching the light from above. Taken up: the shells, which sell, and now and then one still alive.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AbaloneNacre</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HoldfastRolls</defName>
+    <label>holdfast rolls</label>
+    <description>The holdfasts of kelp the current tore loose, tangles of brown root no bigger than a fist with the pebbles they held to still caught in them and the stump of the stipe sticking out, rolled along the transept by the current until they fetched up. Taken up: the stumps and roots, tough as wood when dried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HoldfastRolls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

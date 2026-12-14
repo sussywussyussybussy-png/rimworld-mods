@@ -541,6 +541,28 @@ namespace OpenSeas
                     p.Rock(c);
                 });
             }
+            // (round 543) the cathedral's own floor was the barest of it: fallen fronds laid down the nave and the aisles
+            // like a runner, the urchins gathered at the crossing in rings like a rose window, holdfasts the current tore
+            // up rolled along the transept's arms, and abalone lying open in the apse's pool of light. Only inside the
+            // church; the wild kelp has enough
+            ThingDef runD = F("FrondRunner"), roseD = F("UrchinRosette"), abD = F("AbaloneNacre"), holdD = F("HoldfastRolls");
+            for (int z = 6; runD != null && roseD != null && abD != null && holdD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || !inside(c)) continue;
+                    ThingDef what;
+                    int room;
+                    bool transept = Mathf.Abs(c.z - tz) <= 8;
+                    if ((p.V(c) - apse).magnitude <= apseR - 1f) { what = abD; room = 3; }
+                    else if (transept && Mathf.Abs(c.x - cx) <= inner) { what = roseD; room = 3; }
+                    else if (transept) { what = holdD; room = 3; }
+                    else if (Mathf.Abs(c.x - cx) < inner) { what = runD; room = 3; }
+                    else { what = runD; room = 4; }
+                    if (H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             G_End(p, 3f);
         }
 
