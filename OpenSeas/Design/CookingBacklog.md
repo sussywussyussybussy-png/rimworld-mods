@@ -6614,6 +6614,7 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 
 374. **The plate's recipe kept.** A host who has set the empty stool's plate three years running writes the dish down on a card and pins it by the kept stool: a cook who makes that dish on the anniversary cooks it a quality better, and a new regular who orders it is told whose it was and takes it as their own usual.
 375. **The crate's rescuer lights the first.** A colonist who got a crate out of the fire is asked to light the first rocket of the next festival night with a crate in stock: the crowd counts them down, and the night's fame rises a quarter point more for the story told over it.
+376. **A lantern not brought back.** A lantern taken home on the lantern walk that does not come back the next morning means its regular has had a bad night: their people are asked after by the next trader, and if the regular comes again within the season they bring the lantern mended and a dish of their own cooking for the house.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6646,6 +6647,10 @@ Backlog 372. When a gone regular's cup goes out, BarCupLeftOut.Gone keeps their 
 ### Cloud bar round (14 Dec), the crate that did not go up
 
 Backlog 362 (BarCrateSaved.cs): a colonist carrying a crate of fireworks near a fire has got it out, and takes a good memory; that evening the regulars at the bar each stand them a drink and think the better of them. New idea 375.
+
+### Cloud bar round (14 Dec), the lantern walk home
+
+Backlog 366 (BarLanternWalk.cs): the regulars who settle their slate under the lanterns walk home together at closing with a lantern each, and the lanterns come back on the step the next morning with silver in one. New idea 376.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7107,7 +7112,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
 364. ~~**The stool kept.**~~ Done 14 Dec (cloud): BarStoolKept.cs. The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 365. ~~**The slate's last name.**~~ Done 14 Dec (cloud): BarPaidUp.cs. The settling regular pays that meal in cash; diners at that bar get +0.25 star for the week; the first new tab gets OS_ChaffedUnderPaidUp (-1) and takes PAID UP down.
-366. **The lantern walk home.** On a settling up evening under the lanterns, the regulars who settled their slate leave together at closing, each taking a lantern from the bar to light the way: the lanterns come back the next morning, left on the step, with a few silver in one of them.
+366. ~~**The lantern walk home.**~~ Done 14 Dec (cloud): BarLanternWalk.cs. Every regular who settles their slate under the settling up lanterns is remembered for the evening; at closing, if any did, they go home together with a lantern each (a message naming them, OS_LanternWalkHome +3 for a day to those still on the map), and the lanterns are out for the night (saved). From six the next morning they are back on the step, with 4 silver a lantern and up to 10 over in one of them.
 367. **The runner's own taste.** A runner whose word turned out to be gossip twice is known at the bar for it: the board marks their news "(that runner again)", and the cook may let it pass; a runner who has been right five times running is trusted, and their news sells a quarter star better.
 368. **The red cup's own jar.** A bar whose red cup has been asked for three times keeps a jar of syrup back for it: never sold over the counter, only poured for a child, and the pane says how many are left in it.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".

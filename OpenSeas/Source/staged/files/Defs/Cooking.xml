@@ -8908,6 +8908,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE LANTERN WALK HOME (backlog 366, BarLanternWalk.cs). -->
+  <ThoughtDef>
+    <defName>OS_LanternWalkHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the lantern walk home</label>
+        <description>We settled up at the bar and walked home together in the dark, each of us with one of their paper lanterns, talking all the way. We will take them back in the morning.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CRATE THAT DID NOT GO UP (backlog 362, BarCrateSaved.cs). -->
   <ThoughtDef>
     <defName>OS_GotTheCrateOut</defName>

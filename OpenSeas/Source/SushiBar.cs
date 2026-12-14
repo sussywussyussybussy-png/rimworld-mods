@@ -6331,6 +6331,7 @@ namespace OpenSeas
             LetterExpose();      // THE TRADER'S LETTER (BarTradersLetter.cs)
             PaidUpExpose();      // PAID UP (BarPaidUp.cs, backlog 365)
             StoolKeptExpose();      // THE STOOL KEPT (BarStoolKept.cs, backlog 364)
+            LanternWalkExpose();      // THE LANTERN WALK HOME (BarLanternWalk.cs, backlog 366)
             CardsFramedExpose();      // THE CARD LOST (BarCardLost.cs, backlog 369)
             Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
             Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
@@ -8579,6 +8580,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cake for the dishwasher: " + e, 81237990); }
             try { StoolPlateCleared(by); }      // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty stool's plate, cleared: " + e, 81241393); }
+            try { LanternWalkHome(); }      // THE LANTERN WALK HOME (BarLanternWalk.cs, backlog 366)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern walk home: " + e, 81241407); }
             try { EmptyBox(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] emptying the strongbox: " + e, 81223818); }
             try { CalledOut(); }
@@ -10304,6 +10307,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty stool's plate: " + e, 81241392); }
             try { BarCrateSaved.Tick(this); }      // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate that did not go up: " + e, 81241399); }
+            try { LanternsBack(); }      // THE LANTERN WALK HOME (BarLanternWalk.cs, backlog 366): the lanterns back in the morning
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns back: " + e, 81241408); }
             try { BarRunnerGossip.Tick(this); }      // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's gossip: " + e, 81241368); }
             try { SettlingLanternsTold(); }      // SETTLING UP LANTERNS (BarSettlingLanterns.cs, backlog 62)
@@ -16002,6 +16007,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
             if (slateDay) tip *= 1.2f;
+            try { if (slateDay) LanternWalker(diner); }      // THE LANTERN WALK HOME (BarLanternWalk.cs, backlog 366)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a lantern walker: " + e, 81241409); }
             if (!feast && !rival && diner.Faction != Faction.OfPlayer && Find.TickManager.TicksGame < inspectorWordUntil && GenDate.DaysPassed != inspectorSentDay)
             {
                 inspectorSentDay = GenDate.DaysPassed; inspectorSent++;                                       // WORD FROM THE INSPECTOR
