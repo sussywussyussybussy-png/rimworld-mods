@@ -302,6 +302,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LII: " + e, 81241529); }
             try { PitStratumLifeLIII.Tick(map); } // the franked remora, the strongman grouper, the zebra shark, the signalman jack (PitStratumLifeLIII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LIII: " + e, 81241538); }
+            try { PitStratumLifeLIV.Tick(map); } // the lamp-oil blenny, the diving flyingfish, the haberdasher sole, the lecturer lanternfish (PitStratumLifeLIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LIV: " + e, 81241547); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

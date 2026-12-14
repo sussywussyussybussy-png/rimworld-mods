@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LIV (PitStratumLifeLIV.cs, 14 Dec): a fifth creature by day for the drowned lighthouse, the drowned lido, the drowned department store and the drowned planetarium. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LampOilBlenny</defName>
+    <label>lamp-oil blenny</label>
+    <description>A lamp-oil blenny of the drowned lighthouse: a fat yellow blenny no longer than a finger, with frilled brows and one long dorsal fin, that lives inside the great lamp's oil tank and comes out of the tap at its foot shining with the oil, every colour at once, like a puddle in the sun. The oil it brings out with it is good still. It tastes, unfortunately, of lamp oil.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LampOilBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DivingFlyingfish</defName>
+    <label>diving flyingfish</label>
+    <description>A diving flyingfish of the drowned lido: slim and blue-silver, with great wing fins striped white at their edges like the changing huts and the lower lobe of its tail longer than the upper. It goes up the high board, nobody can say how, and off the end in a swallow dive, wings out, down through the air of the pool and out through the sea on top. Sweet, delicate flesh; the roe is a delicacy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DivingFlyingfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HaberdasherSole</defName>
+    <label>haberdasher sole</label>
+    <description>A haberdasher sole of the drowned department store: a flat sole the size of a tray, patterned on its upper side exactly like herringbone tweed, with a row of pale stitch-holes down its middle and both eyes on one side of its head, its fin a fringe all round it. It lies on the haberdashery counter among the reels of thread, and nobody can tell it from a remnant until it moves. Fine white fillets; a sole is a sole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HaberdasherSole</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LecturerLanternfish</defName>
+    <label>lecturer lanternfish</label>
+    <description>A lecturer lanternfish of the drowned planetarium: a small dark fish with a great eye, its belly set with rows of blue lights, and on its snout a long thin stalk with a bright light at the end of it. It hangs under the dome and points its light at the strange stars there one after another, as a lecturer does, as if it were telling somebody their names. Oily, and full of little bones.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LecturerLanternfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_NamedAStar</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>named a star</label>
+        <description>A little fish with a light on a stalk pointed out a star on the planetarium's dome and waited, and I named it, for someone I love. It is the only star in that sky with a name.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
