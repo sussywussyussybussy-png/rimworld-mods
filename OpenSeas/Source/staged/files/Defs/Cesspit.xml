@@ -7395,7 +7395,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_VeinEel</defName>
     <label>vein Gila monster</label>
-    <description>A Gila monster, a heavy, slow lizard as long as an arm, beaded blue-black and banded the red of the floor, that spends the day buried in the cesspit's beating heart. It does everything slowly, biting included, and once it has hold it does not let go. Its thick tail ends in a fin, a dorsal fin runs along its beaded back and it breathes through gills, buried in the floor.</description>
+    <description>A Gila monster, a heavy, slow lizard as long as an arm, beaded blue-black and banded the red of the floor, that spends the day buried in the cesspit's beating heart. It does everything slowly, biting included, and once it has hold it does not let go. Its thick tail ends in a fin, a dorsal fin runs along its beaded back and it breathes through gills, buried in the floor. Three feathery red gill stalks stand out on each side of its head like an axolotl's, and its four short legs are lobe fins with claws.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VeinEel</texPath>
     </graphicData>
@@ -8379,7 +8379,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PortholeOctopus</defName>
     <label>porthole jumping spider</label>
-    <description>A furry jumping spider the size of a cat, black striped with brass, with two huge round eyes like portholes. It lives in old diving helmets in the cesspit's field of bells, sits in a porthole at night looking out, and is curious about divers above all. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it swims out of its helmet to look at divers more closely.</description>
+    <description>A furry jumping spider the size of a cat, black striped with brass, with two huge round eyes like portholes. It lives in old diving helmets in the cesspit's field of bells, sits in a porthole at night looking out, and is curious about divers above all. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it swims out of its helmet to look at divers more closely. Its two great front eyes are rimmed like brass portholes, rivets and all, and its eight legs end in flat swimming paddles.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PortholeOctopus</texPath>
     </graphicData>
@@ -8907,7 +8907,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggWarden</defName>
     <label>egg warden bush dog</label>
-    <description>A low, heavy wild dog, like a badger on a dog's frame, dark red-brown and short in the leg. They patrol the egg orchard by night in twos and threes, keeping in touch through the dark with high whistles. Its short tail ends in a forked fin, a dorsal fin runs along its back and it has gills behind its whistle.</description>
+    <description>A low, heavy wild dog, like a badger on a dog's frame, dark red-brown and short in the leg. They patrol the egg orchard by night in twos and threes, keeping in touch through the dark with high whistles. Its short tail ends in a forked fin, a dorsal fin runs along its back and it has gills behind its whistle. Its four webbed paws are spread into short flipper fins, and it swims like a seal.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggWarden</texPath>
     </graphicData>
