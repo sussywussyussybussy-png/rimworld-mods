@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 596 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): skittle squirt for the drowned bowling alley, petrol weed for the drowned motor garage, pigeon plume for the drowned pigeon loft and wax fingers for the drowned waxworks. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SkittleSquirt</defName>
+    <label>skittle squirt</label>
+    <description>White sea squirts the shape of skittles, a round head on a narrow neck over a fat belly, with two red bands at the neck where the colour shows through the tunic, standing up out of the drowned bowling alley's maple in little triangles exactly like a set of pins waiting for the ball. Now and then one is found lying on its side, and the next day it is standing again.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SkittleSquirt</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SkittleSquirt</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SkittleSquirt</defName>
+    <label>skittle squirts</label>
+    <description>A few of the skittle squirts cut off at the foot, white and firm and heavier than they look. Split and scraped out, the flesh inside the tunic is orange, sweet and iodine-sharp, like the sea urchin it is no relation to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SkittleSquirt</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PetrolWeed</defName>
+    <label>petrol weed</label>
+    <description>Broad rubbery blades of a red seaweed coming up through the cracks in the drowned garage's forecourt, dark wine red, and across every blade a sheen of blue and green and violet that slides as you move, exactly like the rainbow on a wet forecourt where the petrol has dripped. It is only the way the blade's skin is layered. It smells of the sea, not of petrol, whatever the divers say.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PetrolWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PetrolWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PetrolWeed</defName>
+    <label>petrol weed blades</label>
+    <description>A fold of petrol weed blades, rubbery and dark red under their sheen. Simmered, it gives up a jelly that sets broth and custard both; eaten raw, it is chewy, salty and faintly sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PetrolWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_PigeonPlume</defName>
+    <label>pigeon plume</label>
+    <description>Feather duster worms in grey tubes standing up out of the drowned pigeon loft's straw, each opening a fan of feathery tentacles banded exactly like a pigeon's wing, slate and then a white bar and slate again and dark at the tips, with a collar of green and violet sheen round the neck like the sheen on a pigeon's throat. Touch the tube and every fan snaps shut and drops into it, like a flock going up at a clap.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/PigeonPlume</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_PigeonPlume</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_PigeonPlume</defName>
+    <label>pigeon plume crowns</label>
+    <description>The plumes of a few feather duster worms, cut at the collar, grey and white and soft as down. Deep-fried in a light batter they puff and crisp like fronds of seaweed tempura, salty and faintly of crab.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/PigeonPlume</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_WaxFingers</defName>
+    <label>wax fingers</label>
+    <description>Lumpy pale lobes of a soft coral coming up out of the drowned waxworks' red velvet like the fingers of a wax hand, or candles that have burned down and run: cream and flesh-coloured, knuckled, drooping, furred with tiny white eight-armed polyps that open in the current and make the whole thing look as if it is softening. Wax drips from it that are not wax set on the carpet beside it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/WaxFingers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_WaxFingers</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_WaxFingers</defName>
+    <label>wax fingers</label>
+    <description>A few lobes of the wax fingers cut off at the base, pale and rubbery. Boiled, they go clear and tender with a taste like scallop and a faint bitterness, and the cooks who know them say to eat them before anyone has a chance to look at them too closely.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/WaxFingers</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
