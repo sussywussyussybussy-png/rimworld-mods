@@ -133,7 +133,7 @@ namespace OpenSeas
             // Fish_Pit_PearlStar is a pearl oystercatcher since redesign 64 (9 Dec), a black fish with a nacre belly since redraw 562.
             new PitBiome(6, 3, "Pearl", "the pearl beds", "Giant clams lie open in rows on pale sand, breathing slowly, and some of them hold pearls the size of a fist.",
                 A("Fish_Pit_PearlStar", "Fish_Pit_SeaOtter", "Fish_Pit_Pearlfish", "Fish_Pit_EagleRay", "Fish_Pit_Abalone"), A("Fish_Pit_Nautilus", "Fish_Pit_Oarfish", "Fish_Pit_Cowrie", "Fish_Pit_PeaCrab")),
-            // Fish_Pit_GlassSquid is a glass springhare since redesign 65 (9 Dec).
+            // Fish_Pit_GlassSquid is a glass springer (a blenny; was a springhare, redesign 65) since redraw 583 (14 Dec).
             new PitBiome(7, 1, "Prism", "the prism caves", "Caves of clear crystal that split what light there is into colours; every diver walks in a rainbow of their own.",
                 A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse", "Fish_Pit_PrismGoby"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire")),   // MantisShrimp: a prism electric catfish since redesign 87
             // the fossil bed kept all its creatures in the redesign; they got their ways in redesign 66 (9 Dec).
@@ -189,7 +189,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Wishes", "the wishing floor", "A floor of coins, ankle-deep, copper gone green and silver gone black and new brass shining, going on into the dark: every coin anybody ever threw down a well, and every one with a wish on it. Buckets hang down on ropes out of nowhere, and sometimes the ropes jerk.",
                 A("Fish_Pit_Coinfish", "Fish_Pit_BucketCrab", "Fish_Pit_RopeEel", "Fish_Pit_WishKoi", "Fish_Pit_TributeDory"), A("Fish_Pit_WishJelly", "Fish_Pit_PennyShark", "Fish_Pit_Grubber", "Fish_Pit_Goldfish")),
             // ---- round 623
-            // Fish_Pit_TankJelly is a tank barn owl and Fish_Pit_Turnkey a turnkey dimetrodon since redesign 80 (9 Dec).
+            // Fish_Pit_TankJelly is a tank owl skate (a barn owl from redesign 80 to redraw 583) and Fish_Pit_Turnkey a turnkey dimetrodon since redesign 80 (9 Dec).
             new PitBiome(9, -1, "Aquarium", "the upturned aquarium", "Here the fish keep the tanks. Long walls of glass run off into the dark, and behind the glass are dry rooms full of air, with chairs and lamps and a little painted town on the back wall, all empty, each with a label in no language. Crowds of fish drift along the glass, looking in. When a diver comes, they look at the diver instead.",
                 A("Fish_Pit_Gawper", "Fish_Pit_GlassLicker", "Fish_Pit_Docent", "Fish_Pit_Archerfish", "Fish_Pit_NestGourami"), A("Fish_Pit_TankJelly", "Fish_Pit_Turnkey", "Fish_Pit_Snorer", "Fish_Pit_Axolotl")),
             // ---- round 630
@@ -199,7 +199,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Bath", "the drowned bathhouse", "A bathhouse bigger than a town, tiled green and white in a pattern of waves, with round deep pools in rows going off into the dark. By day the water in the pools is hot, and steams, even down here, and the creatures of the place soak in it. At night the pools go cold and the pipes knock.",
                 A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay", "Fish_Pit_DoctorFish", "Fish_Pit_SteamBlenny"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail", "Fish_Pit_BubbleEye")),
             // ---- round 650
-            // Fish_Pit_CurtainJelly is a curtain golden pheasant, Fish_Pit_PromptCrab a prompt mockingbird, Fish_Pit_GhostLightJelly a ghost-light fennec, Fish_Pit_Understudy an understudy margay and Fish_Pit_FootlightSnail a footlight firefly since redesign 81 (9 Dec).
+            // Fish_Pit_CurtainJelly is a curtain pheasant betta (a golden pheasant until redraw 583), Fish_Pit_PromptCrab a prompt mockingbird, Fish_Pit_GhostLightJelly a ghost-light fennec, Fish_Pit_Understudy an understudy margay and Fish_Pit_FootlightSnail a footlight firefly since redesign 81 (9 Dec).
             new PitBiome(9, -1, "Stage", "the drowned theatre", "A theatre, sunk whole: rows and rows of red velvet seats going back and up into the dark, gilt boxes, a painted ceiling of clouds and cherubs, and, at the front, under a great hanging curtain, the stage. By day the creatures of the place come in and take their seats, as if waiting for something to start. At night the stage is empty but for one light.",
                 A("Fish_Pit_Usherfish", "Fish_Pit_CurtainJelly", "Fish_Pit_PromptCrab", "Fish_Pit_FlashlightFish", "Fish_Pit_MatineeIdol"), A("Fish_Pit_GhostLightJelly", "Fish_Pit_Understudy", "Fish_Pit_FootlightSnail", "Fish_Pit_HarlequinShrimp")),
             // ---- round 660
@@ -214,7 +214,7 @@ namespace OpenSeas
                 A("Fish_Pit_Stampfish", "Fish_Pit_FrankingCrab", "Fish_Pit_EnvelopeRay", "Fish_Pit_CarrierShell", "Fish_Pit_FrankedRemora"), A("Fish_Pit_SealingWaxEel", "Fish_Pit_DeadLetterShark", "Fish_Pit_InkwellSnail", "Fish_Pit_BottleOctopus")),
             new PitBiome(9, -1, "Fair", "the drowned fairground", "A fairground, sunk whole, the lights still on: a carousel of painted horses on twisted brass poles, stalls with striped canopies and prizes still on the shelves, a big wheel turning very slowly in the current with nobody in its seats, and a steam organ somewhere playing three notes over and over.",
                 A("Fish_Pit_CandyflossJelly", "Fish_Pit_HooplaCrab", "Fish_Pit_DodgemRay", "Fish_Pit_BalloonPuffer", "Fish_Pit_StrongmanGrouper"), A("Fish_Pit_GhostTrainEel", "Fish_Pit_BarkerShark", "Fish_Pit_MirrorCarp", "Fish_Pit_FortuneJelly")),
-            // Fish_Pit_Escapologist is an escapologist spiny mouse and Fish_Pit_TigerShark a man-eater dhole since redesign 82 (9 Dec).
+            // Fish_Pit_Escapologist is an escapologist spiny eel (a spiny mouse until redraw 583) and Fish_Pit_TigerShark a man-eater dhole since redesign 82 (9 Dec).
             new PitBiome(9, -1, "Menagerie", "the drowned menagerie", "A travelling menagerie, sunk with all its wagons: iron cages on great wooden wheels drawn up in a ring, each with a painted board over it, THE SEA SERPENT, THE MERMAID (GENUINE), THE MAN-EATER, and straw on the floor of every one. Most of the doors are shut. Something is in some of them.",
                 A("Fish_Pit_KeeperWrasse", "Fish_Pit_PeanutCrab", "Fish_Pit_SawdustFlounder", "Fish_Pit_PerformingWalrus", "Fish_Pit_ZebraShark"), A("Fish_Pit_Escapologist", "Fish_Pit_TigerShark", "Fish_Pit_BarsEel", "Fish_Pit_FeejeeMermaid")),
             new PitBiome(9, -1, "Station", "the drowned railway station", "A railway station, sunk whole under an iron and glass roof gone green: platforms going off into the dark, a big round clock stopped at a quarter to, benches, a tea room with its shutters down, and over every platform a departures board whose letters still turn over, clack-clack, for trains to places nobody has heard of.",

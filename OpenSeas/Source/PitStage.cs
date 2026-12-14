@@ -25,7 +25,7 @@
 //  - THE UNDERSTUDY'S BIG NIGHT (round 653, Understudy). At night the understudy, when it is not hunting and is near a
 //    stage (within six steps), performs: every part it has ever learned, alone, to an empty house. A diver who sits in
 //    the house and watches (within ten steps of it, not on the stage themselves) for six looks, about a quarter of an
-//    hour, is the first audience it has ever had. It takes its bow; the diver applauds (the understudy is a margay since redesign 81; the curtain jellies golden pheasants, the prompt
+//    hour, is the first audience it has ever had. It takes its bow; the diver applauds (the understudy is a margay since redesign 81; the curtain jellies pheasant bettas since redraw 583, the prompt
 //    crab a mockingbird (a croaking gourami since redraw 581), the ghost-light jelly a fennec and the footlight snails fireflies); and it is a different shark. It
 //    never hunts again this dive (PitMapMemory.understudyApplauded; any hunting it starts is given up), the diver feels
 //    it ("the understudy's big night", +5 for three days), and it leaves them what it had: three pots of greasepaint
@@ -163,7 +163,7 @@ namespace OpenSeas
                 if (!mem.toldStage)
                 {
                     mem.toldStage = true;
-                    Messages.Message(p.LabelShort + " has climbed up onto the drowned theatre's stage, and the golden pheasants on the curtain rail have shuffled apart. Out in the dark, things are coming in and taking their seats. If they stay up there a while, they will have to do something.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                    Messages.Message(p.LabelShort + " has climbed up onto the drowned theatre's stage, and the pheasant bettas under the curtain rail have shuffled apart. Out in the dark, things are coming in and taking their seats. If they stay up there a while, they will have to do something.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 }
                 if (n == 1 && !mem.guestsCame)
                 {
@@ -304,7 +304,7 @@ namespace OpenSeas
             int n = 0;
             for (int i = 0; i < log.encoreTally.Count; i++) if (log.encoreTally[i] == p.thingIDNumber) n++;
             if (n != JoinEncores) return;
-            DiaNode root = new DiaNode("After " + p.LabelShort + "'s third encore the curtain has come down and gone up again, and the whole drowned company is on the stage around them: the usherfish, the golden pheasants of the curtain, the prompt gourami out of its box, the ghosts of the old company, pale and in costume, at the back.\n\nThey are asking " + p.LabelShort + " to stay. Not for a night: for good. To go down with them, and play every night, to a full house, for ever. There is a part for them. There has always been a part for them.");
+            DiaNode root = new DiaNode("After " + p.LabelShort + "'s third encore the curtain has come down and gone up again, and the whole drowned company is on the stage around them: the usherfish, the pheasant bettas of the curtain, the prompt gourami out of its box, the ghosts of the old company, pale and in costume, at the back.\n\nThey are asking " + p.LabelShort + " to stay. Not for a night: for good. To go down with them, and play every night, to a full house, for ever. There is a part for them. There has always been a part for them.");
             DiaOption stay = new DiaOption(p.LabelShort + " stays with the company (they leave the colony for good)");
             stay.action = delegate { Join(p); };
             stay.link = new DiaNode(p.LabelShort + " has said yes. They took their bow with the company, all of them in a row, and the curtain came down, and when it went up again they were gone into the wings with the rest. Their pack is on the stage where they stood.\n\nWhen the company comes up to the beach, they will be with them.");
@@ -685,8 +685,8 @@ namespace OpenSeas
                 n++;
             }
             string text = gala
-                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the golden pheasants perched along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt gourami in a rock pool, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
-                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, golden pheasants, a prompt gourami in a rock pool, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
+                ? "Tonight the whole drowned theatre has come up the cesspit: the usherfish showing everyone to places on the sand, the pheasant bettas hung along the driftwood like a proscenium, footlight fireflies all along the shore, the prompt gourami in a rock pool, and on the stage of the water the whole season, all fourteen plays, one after another, into the small hours. And at the end the diva rose out of the crystal water, white as a powdered face, and sang, and the beach wept.\n\nThe colony collected every programme. This was for them."
+                : "Tonight, at eight, the drowned theatre's company came up the cesspit: usherfish, pheasant bettas, a prompt gourami in a rock pool, footlight fireflies along the edge of the crystal water, and they played for the colony on the beach. Nobody knew the words. It did not matter.\n\nThe colony has collected seven of the drowned theatre's programmes, half a season. Collect all fourteen and they may come again, with somebody special.";
             if (log.joinedCompany != null) text += "\n\nAnd in the leading part, in costume, older now and very happy, " + log.joinedCompany.LabelShort + ", who stayed with the company. They looked for the colony's faces in the crowd on the sand, and found them, and waved.";
             LookTargets at = new LookTargets(new TargetInfo(c, m));
             if (gala)
@@ -701,7 +701,7 @@ namespace OpenSeas
             Find.LetterStack.ReceiveLetter(gala ? "The gala" : "The drowned company", text, LetterDefOf.PositiveEvent, at);
         }
 
-        // THE PROSCENIUM (round 1380). After the gala, some of the curtain jellies (golden pheasants since redesign 81) do
+        // THE PROSCENIUM (round 1380). After the gala, some of the curtain jellies (pheasant bettas since redraw 583) do
         // not go back down: they stay in the crystal water off the cesspit's beach, a living proscenium, for good. Each
         // evening at six, if fewer than ProsceniumSize are about on the surface, one more comes up the cesspit to take
         // its place in the row (once a day, prosceniumDay); the first evening after the gala they all come at once.
@@ -746,7 +746,7 @@ namespace OpenSeas
             }
             if (!last.IsValid) return;
             if (first)
-                Messages.Message("At six this evening the golden pheasants of the drowned theatre's curtain came up out of the cesspit again, without the company, and settled along the crystal water in a row, the way they hung for the gala: a proscenium, around nothing, for the beach. They seem to mean to stay.", new LookTargets(new TargetInfo(last, m)), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message("At six this evening the pheasant bettas of the drowned theatre's curtain came up out of the cesspit again, without the company, and settled along the crystal water in a row, the way they hung for the gala: a proscenium, around nothing, for the beach. They seem to mean to stay.", new LookTargets(new TargetInfo(last, m)), MessageTypeDefOf.PositiveEvent, false);
         }
 
         // THE FRAMED SEASON (round 1351): after the gala the company leaves the whole season behind glass on the beach
@@ -832,7 +832,7 @@ namespace OpenSeas
             {
                 mem.intervalDay = day;
                 for (int i = 0; i < curtains.Count; i++) MoteMaker.ThrowText(curtains[i].DrawPos, map, "*comes down*", 3f);
-                Messages.Message("Noon in the drowned theatre: the golden pheasants are coming down off the curtain rail, slowly, all at once, and the house lights are coming up. The interval. The pheasants go round the house with something on their backs.", MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("Noon in the drowned theatre: the pheasant bettas are coming down off the curtain rail, slowly, all at once, and the house lights are coming up. The interval. The bettas go round the house with something on their backs.", MessageTypeDefOf.NeutralEvent, false);
             }
             ThingDef ice = DefDatabase<ThingDef>.GetNamedSilentFail(IceDef);
             if (ice == null || curtains.Count == 0) return;
@@ -951,7 +951,7 @@ namespace OpenSeas
             for (int i = 0; i < stages.Count; i++) MoteMaker.ThrowText(stages[i].DrawPos, map, "*ding-ding*", 3f);
             if (late.Count == 0 || ushers.Count == 0)
             {
-                Messages.Message("One o'clock in the drowned theatre: a bell rings somewhere in the wreck, twice, and the golden pheasants are going back up to the curtain rail. The second half.", MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("One o'clock in the drowned theatre: a bell rings somewhere in the wreck, twice, and the pheasant bettas are going back up to the curtain rail. The second half.", MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             var names = new List<string>();

@@ -7082,8 +7082,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlassSquid</defName>
-    <label>glass springhare</label>
-    <description>A springhare, like a little kangaroo with long ears, its fur so pale and fine it looks spun from glass. In the cesspit's prism caves it glows pink, and at night the caves are full of pink sparks bounding over the crystal. Its long tail ends in a fine forked fin, a dorsal fin runs down its back and gill slits open behind its ears; it bounds through the crystal and swims through the water between.</description>
+    <label>glass springer</label>
+    <description>A blenny of clear pink glass, so clear its spine and its silver swim bladder show through, with big eyes, two tall branched cirri over them like a hare's ears, and long stiff pelvic fins it sits up on and springs from, its long tail tipped black. In the cesspit's prism caves it glows pink, and at night the caves are full of pink sparks springing from crystal to crystal.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSquid</texPath>
     </graphicData>
@@ -9374,8 +9374,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TankJelly</defName>
-    <label>tank barn owl</label>
-    <description>A pale barn owl with a white heart-shaped face. At night they perch on the upturned aquarium's dry tanks and press their faces to the glass for hours, watching the lit lamps, the chairs and the little painted town inside. Its tail is a pale forked fin, a dorsal fin runs along its back and gill slits open behind its heart-shaped face, so it is as much a fish as anything inside the tanks.</description>
+    <label>tank owl skate</label>
+    <description>A skate as wide as a tea tray, tawny gold flecked white and grey like a barn owl's feathers, the edges of its wings barred like an owl's flight feathers, and on its snout a white heart-shaped face round two great dark eyes. At night they settle flat on the upturned aquarium's dry tanks, face down on the glass, and stay for hours watching the lit lamps, the chairs and the little painted town inside; from inside, all you would see is a pale heart-shaped face at the glass, looking in.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TankJelly</texPath>
     </graphicData>
@@ -9602,8 +9602,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CurtainJelly</defName>
-    <label>curtain golden pheasant</label>
-    <description>A cock golden pheasant, scarlet and gold, with a tail longer than the rest of it. They perch in a row on the rail before the drowned theatre's stage, tails hanging side by side like a red-and-gold curtain, and at noon they all come down together for the interval.</description>
+    <label>curtain pheasant betta</label>
+    <description>A fighting fish in a golden pheasant's colours: a scarlet body, a great golden crest of a dorsal, gill covers and fins of orange barred black like the cock pheasant's cape, and a tail longer than the rest of it, red-brown barred gold. They hang in a row under the rail before the drowned theatre's stage, tails hanging side by side like a red-and-gold curtain, and at noon they all come down together for the interval.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CurtainJelly</texPath>
     </graphicData>
@@ -10130,8 +10130,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Escapologist</defName>
-    <label>escapologist spiny mouse</label>
-    <description>A sandy mouse no longer than a finger, with big pink ears and a back of stiff pale spines. At night in the drowned menagerie it lets itself out of every cage in turn, by the lock if it must, and by morning it is asleep in the straw of a different one. Its long tail ends in a tiny forked fin, its spines rise into a dorsal fin and gill slits open behind its ears, so it is out of every tank as well as every cage.</description>
+    <label>escapologist spiny eel</label>
+    <description>A sandy spiny eel no longer than a forearm, mottled pale, with a row of short stiff spines down its back, two big round pink pectoral fins behind its head, and a fleshy pointed snout with a little trunk at the tip, just the size and shape of a keyhole. At night in the drowned menagerie it lets itself out of every cage in turn, by the lock if it must, and by morning it is asleep in the straw of a different one. Nothing has ever held it; it is too slippery to hold.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Escapologist</texPath>
     </graphicData>
@@ -15805,7 +15805,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>OS_PitBouquet</defName>
     <label>sea bouquet</label>
-    <description>A bouquet thrown onto the drowned theatre's stage after a standing ovation: dark red kelp roses, pale glass anemones and a sprig of something that glows, tied with a golden pheasant's feather. Nobody saw who threw it.</description>
+    <description>A bouquet thrown onto the drowned theatre's stage after a standing ovation: dark red kelp roses, pale glass anemones and a sprig of something that glows, tied with a ribbon of a pheasant betta's shed fin. Nobody saw who threw it.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitBouquet</texPath>
@@ -17307,7 +17307,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>OS_PitIntervalIce</defName>
     <label>interval ice cream</label>
-    <description>A little waxed-paper tub of ice cream with a flat wooden spoon in the lid, handed round by the golden pheasants at the drowned theatre's interval. It is sea salt and something green, very cold, and tastes like being nine years old at a pantomime.</description>
+    <description>A little waxed-paper tub of ice cream with a flat wooden spoon in the lid, handed round by the pheasant bettas at the drowned theatre's interval. It is sea salt and something green, very cold, and tastes like being nine years old at a pantomime.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/PitIntervalIce</texPath>
     </graphicData>

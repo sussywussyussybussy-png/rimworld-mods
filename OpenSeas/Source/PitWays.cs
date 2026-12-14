@@ -887,7 +887,7 @@ namespace OpenSeas
             { "Fish_Pit_Nautilus", ShellUp },                // it draws in behind its hood
             { "Fish_Pit_Oarfish", Shed },                    // it lets go the end of its ribbon
             { "Fish_Pit_Cowrie", Brood },                    // it was sitting on its eggs
-            // redesign 65 (9 Dec): the prism caves (the glass squid, a copy of the firefly squid, is now a glass springhare;
+            // redesign 65 (9 Dec): the prism caves (the glass squid, a copy of the firefly squid, is now a glass springhare; a glass springer blenny since redraw 583;
             // the rest kept)
             { "Fish_Pit_MantisShrimp", Shock },              // its shock stuns (a prism electric catfish since redesign 87)
             { "Fish_Pit_Parrotfish", ShellUp },              // it wraps itself in its cocoon of slime
@@ -1021,7 +1021,7 @@ namespace OpenSeas
             { "Fish_Pit_Grubber", Shy },                     // it is gone along its runs in a flash
             { "Fish_Pit_PennyTurtle", Spines },              // the tusks (a penny warthog since redesign 88; was ShellUp)
             // redesign 80 (9 Dec): the upturned aquarium (the tank jelly and the turnkey crab, copies of the jellies and the
-            // crabs, are now a tank barn owl and a turnkey dimetrodon (still the night hunter the tanks do not stop, PitAquarium,
+            // crabs, are now a tank barn owl (a tank owl skate since redraw 583) and a turnkey dimetrodon (still the night hunter the tanks do not stop, PitAquarium,
             // and still gives up the key, PitKeepsakes; no way); the gawper, the glass-licker, the docent, the snorer and the
             // curator ray (the rare visitor; no way; it still inspects and labels divers) kept; a curator ibis since redesign 87)
             { "Fish_Pit_Gawper", Curious },                  // it looks at the diver instead of the tanks
@@ -1031,23 +1031,23 @@ namespace OpenSeas
             { "Fish_Pit_Snorer", Spines },                   // woken, it raises the spines of its back
             // redesign 81 (9 Dec): the drowned theatre (the curtain jelly, the prompt crab, the ghost-light jelly, the understudy
             // and the footlight snail, copies of the jellies, the crabs, the hunting sharks and the conches, are now a curtain
-            // golden pheasant (still comes down at the interval with the ice creams), a prompt gourami (still prompts), a
+            // golden pheasant (a pheasant betta since redraw 583; still comes down at the interval with the ice creams), a prompt gourami (still prompts), a
             // ghost-light fennec (still shows the ghosts; no way, so it stays by the stage), an understudy margay (still the
             // night hunter that performs alone; no way) and a footlight firefly (still leaves its lantern for a footlight);
             // the usherfish and the diva (the rare visitor; no way) kept; PitStage)
             { "Fish_Pit_Usherfish", Mend },                  // it sees the hurt to their seats
-            { "Fish_Pit_CurtainJelly", Alarm },              // the whole row bursts up whirring
+            { "Fish_Pit_CurtainJelly", Alarm },              // the whole row bursts up in a swirl of tails
             { "Fish_Pit_PromptCrab", Curious },              // it follows whoever is new on the stage, listening
             { "Fish_Pit_FootlightSnail", Dazzle },           // the whole line flashes
             // redesign 82 (9 Dec): the drowned menagerie (the escapologist octopus and the menagerie tiger shark, copies of the
-            // octopuses and the hunting sharks, are now an escapologist spiny mouse (still picks the cage locks at night) and
+            // octopuses and the hunting sharks, are now an escapologist spiny mouse (a spiny eel since redraw 583; still picks the cage locks at night) and
             // a man-eater dhole (still the night hunter, fed at seven and cowed by old jumbo; no way); the keeper wrasse (no
             // Shy: divers follow it), the peanut crab, the sawdust flounder, the bars eel and old jumbo (the rare visitor;
             // no way, so divers can pat him) kept; PitMenagerie)
             { "Fish_Pit_KeeperWrasse", Mend },               // it cleans the hurt as it cleans the cages
             { "Fish_Pit_PeanutCrab", ShellUp },              // it shuts up like a monkey nut
             { "Fish_Pit_SawdustFlounder", Ink },             // it kicks up a cloud of sawdust and is gone in it
-            { "Fish_Pit_Escapologist", Shed },               // its skin tears away and it runs off without it
+            { "Fish_Pit_Escapologist", Shed },               // it leaves a sleeve of slime in the hand and slips off without it
             { "Fish_Pit_BarsEel", Grip },                    // the bar takes hold back
             // redesign 83 (9 Dec): the drowned lighthouse (the stair eel and the wick octopus, copies of the coiling eels and
             // the octopuses, are now a stair wallcreeper (still leads divers down the stair, counting) and a wick firehawk

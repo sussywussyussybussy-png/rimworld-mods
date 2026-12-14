@@ -18,7 +18,7 @@
 //    diver has been standing on it, taking it for the cloud floor, and it gets up, and the diver falls off it and gets
 //    a swing of the club for their trouble (a stun of FloorStun, a bruise of FloorBlunt) and a story to tell
 //    (OS_PitThought_CloudWhale, +3, a day).
-//  - THE FROZEN ONE (the glass springhare, by night): a glass springhare within six cells of a diver, one check in six: the
+//  - THE FROZEN ONE (the glass springer, by night): a glass springer within six cells of a diver, one check in six: the
 //    diver's light finds it and it freezes, pink and glowing, so still and so long that the diver gets it all by heart,
 //    every hair of it, and draws it after (Artistic, FrozenXp).
 //  - THE ROWERS (the feather star, by day): a feather star within six cells of a diver, one check in six: it rows past
@@ -213,7 +213,7 @@ namespace OpenSeas
             seen.Add("jumper");
             Learn(who, SkillDefOf.Artistic, FrozenXp);
             MoteMaker.ThrowText(f.DrawPos, map, "*still*", new Color(1f, 0.6f, 0.85f), 3.5f);
-            Messages.Message(who.LabelShort + "'s light found a glass springhare in the prism caves and it froze, sitting up, glowing pink, and stayed frozen, and " + who.LabelShort + " stayed still too, and they looked at each other for so long that " + who.LabelShort + " has every hair of it by heart. They mean to draw it.",
+            Messages.Message(who.LabelShort + "'s light found a glass springer in the prism caves and it froze, sitting up on its fins, glowing pink, and stayed frozen, and " + who.LabelShort + " stayed still too, and they looked at each other for so long that " + who.LabelShort + " has every fin ray of it by heart. They mean to draw it.",
                 new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
         }
 

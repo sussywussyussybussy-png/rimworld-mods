@@ -1,7 +1,7 @@
 // THE DROWNED MENAGERIE (round 710), a stratum below the unbottom. A travelling menagerie sunk with all its wagons:
 // iron cages on great wooden wheels drawn up in a ring (OS_PitFeature_Cage), each with a painted board over it, THE SEA
 // SERPENT, THE MERMAID (GENUINE), THE MAN-EATER, straw on every floor. By day keeper wrasse clean the cages, peanut
-// crabs come out in the sawdust, and sawdust flounders lie hidden underfoot; at night the escapologist spiny mouse gets
+// crabs come out in the sawdust, and sawdust flounders lie hidden underfoot; at night the escapologist spiny eel gets
 // out of every cage in turn, bars eels lie along the bars looking like bars, and the man-eater dhole, the man-eater, is
 // out and hunting divers (an octopus and a tiger shark until redesign 82). Very rarely, old jumbo comes back.
 //  - OPENING THE CAGES (round 710). By day a diver who works at a cage's lock (within Reach) Looks looks running gets
@@ -19,7 +19,7 @@
 //  - JUMBO'S BROOM (round 713). Old jumbo butchered leaves his long grey whiskers, already bound to a stick as if he
 //    knew (OS_PitJumboBroom). Once a day a colonist sweeps with it (CompUseEffect_PitJumboBroom): every bit of filth
 //    within SweepRadius is gone, and some sawdust nobody can see besides.
-//  - BY NIGHT (round 714, Bars). An escapologist spiny mouse within PickReach of a cage picks its lock for the diver
+//  - BY NIGHT (round 714, Bars). An escapologist spiny eel within PickReach of a cage picks its lock for the diver
 //    working at it: the cage opens at night after all, and in one look ("*click*"; a message the first time,
 //    toldEscape). And a diver who reaches for a cage bar at night beside a bars eel (within GrabReach) gets hold of the
 //    eel instead: "*the bar moved!*", "the bar moved" (-1), once a dive each.
@@ -186,7 +186,7 @@ namespace OpenSeas
                     if (!mem.toldEscape)
                     {
                         mem.toldEscape = true;
-                        Messages.Message("An escapologist spiny mouse has run down the bars beside " + p.LabelShort + " in the dark of the drowned menagerie, put one claw into the padlock, and, click, it's open. Then it went in, and out through the bars at the back, and into the next cage along. While one is near, a cage can be opened at night, at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                        Messages.Message("An escapologist spiny eel has come sliding down the bars beside " + p.LabelShort + " in the dark of the drowned menagerie, put the little trunk of its snout into the padlock, and, click, it's open. Then it went in, and out through the bars at the back, and into the next cage along. While one is near, a cage can be opened at night, at once.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
                     }
                 }
                 mem.unlocking.Remove(p.thingIDNumber);
@@ -610,7 +610,7 @@ namespace OpenSeas
         }
 
         // THE ESCAPOLOGIST'S JOKE (round 1394). At night, a diver standing in the doorway of a cage that has been opened
-        // (within a step), with an escapologist spiny mouse near (PickReach), may be shut in: one chance in ShutOdds a look,
+        // (within a step), with an escapologist spiny eel near (PickReach), may be shut in: one chance in ShutOdds a look,
         // it whisks round behind them, swings the door to, and clicks the padlock shut. They are stuck (ShutTicks, half an
         // hour) until it comes back, looks at them through the bars with its head on one side, and lets them out. It is,
         // everyone agrees afterwards, quite funny (a little joy). Once a dive.
@@ -633,7 +633,7 @@ namespace OpenSeas
                 p.stances.stunner.StunFor(ShutTicks, mouse, false, false, false);
                 if (p.needs != null && p.needs.joy != null) p.needs.joy.GainJoy(0.1f, JoyKindDefOf.Social);
                 MoteMaker.ThrowText(cage.DrawPos, map, "*CLICK*", 4f);
-                Messages.Message("An escapologist spiny mouse has whisked round behind " + p.LabelShort + " in the dark of the drowned menagerie, swung the cage door to and clicked the padlock shut on them. It is sitting on the bars outside with its head on one side, looking at them. It will let them out in a while. Probably.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("An escapologist spiny eel has whisked round behind " + p.LabelShort + " in the dark of the drowned menagerie, swung the cage door to and clicked the padlock shut on them. It is wound round the bars outside with its head on one side, looking at them. It will let them out in a while. Probably.", new LookTargets(p), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
         }
