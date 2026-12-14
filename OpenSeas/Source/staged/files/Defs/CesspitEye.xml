@@ -178,4 +178,57 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 511: the open eye's pupil ruff and furrows, the crow's feet at its corners, and lashes fallen on the far skin (PitPlacesH.cs, EyeLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PupilRuff</defName>
+    <label>pupil ruff</label>
+    <description>The pupil's rim, frilled: a dark beaded ruff of the iris turned over the edge of the black, like the lip of a crimped pie. Each bead is the size of a fist and soft. When the pupil opens the ruff is pulled in tight round it, and a diver standing on it feels it go.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PupilRuff</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IrisFurrows</defName>
+    <label>iris furrows</label>
+    <description>Folds in the iris close round the pupil, curved the way the rim curves, where the iris bunches when the pupil opens wide. They are deep enough to lie down in, and warm. Anything left in one when the pupil narrows is not there afterwards.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IrisFurrows</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrowsFeet</defName>
+    <label>crow's feet</label>
+    <description>Creases fanned out from the corner of the eye across the skin of the lids, three or four deep ones and finer ones between, the way an eye creases from a lifetime of squinting at something bright. The eye has been looking up at the light a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrowsFeet</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenLashes</defName>
+    <label>fallen lash</label>
+    <description>A lash come out, lying curled on the skin of the lid far from the eye, black, glossy and as long as a man, thick as a wrist at the root and the root still white. Somebody has already made a wish on it. Salvaged for the hair, which spins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenLashes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

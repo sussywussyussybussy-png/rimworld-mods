@@ -1008,6 +1008,9 @@ namespace OpenSeas
             { "IrisFreckles",  new[] { Y("OS_PitGlass", 0, 1), Y("InsectJelly", 0, 1) } },
             { "CatchLights",   new[] { Y("OS_PitGlass", 0, 1) } },
             { "CatchLightsLit", new[] { Y("OS_PitGlass", 0, 1) } }, // round 467: its night twin
+            { "PupilRuff",     new[] { Y("InsectJelly", 1, 3) } },        // round 511: the open eye's pupil, corners and far skin
+            { "IrisFurrows",   new[] { Y("InsectJelly", 0, 2) } },
+            { "FallenLashes",  new[] { Y("Cloth", 3, 7) } },
             { "Handbills",     new[] { Y("Silver", 0, 3) } },              // round 466: the menagerie's way in, lane and ring
             { "MuckHeaps",     new[] { Y("Hay", 2, 6) } },
             { "Spangles",      new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },

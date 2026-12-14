@@ -3412,6 +3412,36 @@ namespace OpenSeas
                     Put(p, what, c.x, c.z);
                     if (what == glintD) glints++;
                 }
+            // (round 511) still bare: in close round the pupil, its ruff, a dark beaded frill on the pupil's rim, and outside
+            // that the furrows that fold the iris when the pupil opens; out at both corners of the eye, the crow's feet, fans
+            // of creases in the lids' skin; and far out on the skin, a lash or two that has come out and lies there curled,
+            // as long as a man. Never on a ring, a crease, the lid's rim, nor beside anything standing
+            ThingDef ruffD = F("PupilRuff"), furrowD = F("IrisFurrows"), crowD = F("CrowsFeet"), lashD = F("FallenLashes");
+            for (int sx = 6; ruffD != null && furrowD != null && crowD != null && lashD != null && sx < p.map.Size.x - 6; sx += 4)
+                for (int sz = 6; sz < p.map.Size.z - 6; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || !p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    Vector3 lc = local(p.V(c));
+                    float rc = lc.magnitude, uc = Mathf.Clamp(lc.x / hw, -1f, 1f), outC = Mathf.Abs(lc.z) - hh * (1f - uc * uc);
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (rc >= 12f && rc < 15f) { what = ruffD; if (!Chance(0.7f)) continue; }
+                    else if (rc >= 15f && rc < iris * 0.45f - 1.5f) { what = furrowD; if (!Chance(0.6f)) continue; }
+                    else if (tf == lid && Mathf.Abs(lc.x) > hw * 0.86f && Mathf.Abs(lc.z) < hh * 0.55f) { what = crowD; if (!Chance(0.55f)) continue; }
+                    else if (tf == lid && outC > 18f && (sx + sz) % 8 == 0) { what = lashD; if (!Chance(0.22f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the upside-down sea
