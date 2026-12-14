@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXVII (PitStratumLifeXXXVII.cs, 14 Dec): four creatures by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UpfallJelly</defName>
+    <label>upfall jelly</label>
+    <description>An upfall jelly of the upside-down sea: a little white jelly no bigger than a fist, with a long tail of soft light behind it, that at night lets go of the bright floor and falls upward into the dark, slowly, the wrong way, like a shooting star somebody has let go of. People wish on them. Nobody knows where they land.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UpfallJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Razorfish</defName>
+    <label>razorfish</label>
+    <description>A razorfish of the drowned barber's shop: a long flat fish bright as polished steel along one edge, with a black spine like a razor's handle, hinged in the middle so that it opens and shuts exactly like a cut-throat razor. At night it comes out from behind the mirrors and gives a shave to anyone who sits still, very close and very quick.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Razorfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DarningEel</defName>
+    <label>darning eel</label>
+    <description>A darning eel of the drowned tailor's shop: a thin grey eel with a hole right through the tip of its tail like the eye of a needle, a long thread always through it. At night it goes in and out of the half-made suits on the dummies, and anything else that is worn, quick as a sewing machine, and you can hardly see where.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DarningEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NocturneCarp</defName>
+    <label>nocturne carp</label>
+    <description>A nocturne carp of the drowned bandstand: a big slow carp of dark old gold, its scales like the brass of a band's instruments, with long barbels like a bandmaster's moustache. At night it hangs over the empty bandstand, and when it moves its fins the band plays something slow, from nowhere.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NocturneCarp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CloseShave</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a close shave</label>
+        <description>A fish shaped like a cut-throat razor gave me a shave in the drowned barber's shop. Very close. Not a nick. I keep touching my chin.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
