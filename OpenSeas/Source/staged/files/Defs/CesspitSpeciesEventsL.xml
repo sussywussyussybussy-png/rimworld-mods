@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events L (PitSpeciesEventsL.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LeechOnMe</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a brine leech drank from me</label>
+        <description>A leech as long as my arm came out of the brine in the dark and fastened on me, and drank, and I could not get it off. I can still feel where it was.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SkaterRan</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a lizard run across the brine</label>
+        <description>A little salted lizard ran right across the brine lake on its back legs, on top of the brine, all the way to the other side. It did not sink. I have never seen anything so ridiculous or so wonderful.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OrcasLetMeGo</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the orcas let me go</label>
+        <description>The aurora orcas circled me in the dark, glowing, talking about me, closer and closer. And then they let me go. I do not know why. I am alive, and I have never felt so alive.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
