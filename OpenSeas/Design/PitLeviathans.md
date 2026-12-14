@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirty-one.
+  are a minority: two of thirty-two.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -1104,6 +1104,49 @@ before it. The leviathan's road was not given one, because it already has its ow
     soft egg and a slab of the tail standing up like a tooth. For a day its eater eats like the maw
     (`OS_PitTongueAppetite`: EatingSpeed +0.4).
 - **Built (14 Dec, cloud):** `Tongue` in `PitTongue.cs`. Art `tools/cesspit-art/art_tongue.py`.
+
+### 30. The Groundskeeper — the drowned garden
+
+- **What it is:** a decorator crab the size of the gardener's shed. Decorator crabs dress themselves in whatever grows
+  round them, and this one has dressed itself in the drowned garden. Clipped topiary grows all over its back: a
+  peacock, two balls and a little arch, with an urn lodged among them. The old sundial's bronze face is stuck on its
+  carapace like a shield. Its two great claws open and shut like shears. It goes up and down the walks at night,
+  clipping every hedge and bed back into shape, as it has since the gardeners drowned. Divers call it the Groundskeeper.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are in the garden, 0.01 a
+  check. It comes sooner when they take the garden apart (a topiary, an urn, the sundial: 1). It comes soonest when
+  they kill a topiary puffer, which it clips (2). At 6 (4 once it has been driven off), the omen.
+- **Omen:** from somewhere in the garden comes the snip, snip of shears. In the morning the topiary birds on the lawn
+  have all been clipped fresh in the night.
+- **How it moves, the scuttle:** a diver more than 17 off, about one time in two, and it scuttles sideways at them
+  down a lane 16 long (blunt 9-14, a stun of 35, from 100). It ends where it stopped. The urns and clippings shaken
+  off its back burst along the lane behind it 50 later, four of them (blunt 5-8, a stun of 20). Get off the lane and
+  stay off it.
+- **Moves:**
+  - *The shears* (a diver within 9, three times in five): its claws snip across them in two long blades crossing in an
+    X, then another X turned half between, 45 later, from 100. Cut 7-12, a stun of 25. Stand between the blades, then
+    step into a spent one. Enraged, the first X again after.
+  - *The parterre* (a diver within 20): square beds are laid round them in a checker five by five, the dark squares
+    first, then the light ones 60 later, from 110. Blunt 5-9, a stun of 20. Stand on a light square, then step onto a
+    dark one. Enraged, the dark ones again.
+  - *The sundial* (otherwise): the shadow of its sundial goes round, one blade 16 long sweeping right round it in 16
+    steps, one every 14 from 100. Blunt 6-10, a stun of 30. Keep ahead of it, or step over it once it has passed.
+    Enraged, two shadows, one either side.
+- **Signature, the maze:** hedges come up across the diver one row after another, seven rows sweeping over them from
+  one side to the other, a row every 34 from 140. Each row has a gap in it somewhere different (cut 6-10, a stun of
+  25): be in the gap of each row as it comes. Enraged, a second sweep across the first. At its last stand the shears
+  snip on the diver as well.
+- **Volley:** a fan, *the clippings fly*. **Desperation:** a cross, *every hedge at once*. **Surge:** *it scuttles straight through you, shears open*.
+  **Brood:** it snaps its shears three times, and the things of the drowned garden come out from the beds to it.
+- **Fights to the end:** it is provoked as it comes, so it never leaves.
+- **Leaves:** its topiary (`OS_PitGroundskeeperTopiary`: the clipped peacock in its stone urn, on a plinth; the trophy
+  of its trophy night), and what it had gathered into its garden: silver 20-40, steel 8-14 (old shears and trowels),
+  gold 2-5.
+- **Dishes (14 Dec):**
+  - *Dressed groundskeeper* (cooked, also on a stove): its white and brown meat picked and dressed back in the shell
+    with garden herbs. For a day its eater has green fingers (`OS_PitGroundskeeperFingers`: PlantWorkSpeed +0.25).
+  - *Groundskeeper claw sashimi* (raw): the meat of its great claw, sweet and cold, in long strands over shaved ice.
+    For a day the garden gives its eater more (`OS_PitGroundskeeperYield`: PlantHarvestYield +0.1).
+- **Built (14 Dec, cloud):** `Groundskeeper` in `PitGroundskeeper.cs`. Art `tools/cesspit-art/art_groundskeeper.py`.
 
 ## The summoned
 

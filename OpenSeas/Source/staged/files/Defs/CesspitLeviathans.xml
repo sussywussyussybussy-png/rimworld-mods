@@ -6902,4 +6902,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Groundskeeper (the drowned garden, sooner by taking its garden apart or killing the topiary puffers it clips; PitGroundskeeper.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Groundskeeper</defName>
+    <label>the Groundskeeper</label>
+    <description>What keeps the drowned garden: a decorator crab the size of the gardener's shed. Decorator crabs dress themselves in whatever grows round them, and this one has dressed itself in the garden: clipped topiary all over its back, a peacock, two balls and a little arch, an urn lodged among them, and the bronze face of the old sundial stuck on its shell like a shield. Its two great claws open and shut like shears, and it goes up and down the walks clipping the garden back into shape, as it has since the gardeners drowned. Its meat is sweet: dress it back in its shell, or cut the great claw raw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Groundskeeper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGroundskeeperTopiary</defName>
+    <label>the Groundskeeper's topiary</label>
+    <description>The topiary peacock that grew on the Groundskeeper's back, cut off with the stone urn its roots had gone down into, and set on a plinth: a green weed peacock with its tail fanned, still clipped as neat as the day it was killed, every feather. Nobody has the heart to let it grow out.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGroundskeeperTopiary</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>20</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Groundskeeper</defName>
+    <label>dressed groundskeeper</label>
+    <description>A section of the Groundskeeper's shell, scrubbed and used as the dish: its white meat picked out and laid down one side, its rich brown meat down the other, chopped egg and parsley between them in a neat stripe like a garden bed, and a sprig of garden herbs on top. Whoever eats it has green fingers for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGroundskeeper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_GroundskeeperClaw</defName>
+    <label>groundskeeper claw sashimi</label>
+    <description>The meat of the Groundskeeper's great claw, drawn out raw in long sweet strands, cold and translucent, laid over a bed of shaved ice in the half-shell of the claw itself with a dab of green horseradish. Whoever eats it, whatever they grow gives them more for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGroundskeeperClaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitGroundskeeperFingers</defName>
+    <label>green fingers</label>
+    <description>Dressed groundskeeper, and for a day the eater has green fingers.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.8, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PlantWorkSpeed>0.25</PlantWorkSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitGroundskeeperYield</defName>
+    <label>the garden's plenty</label>
+    <description>Groundskeeper claw sashimi, and for a day whatever the eater grows gives them more.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.9, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PlantHarvestYield>0.1</PlantHarvestYield>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Groundskeeper</defName>
+    <label>make dressed groundskeeper</label>
+    <description>Pick the Groundskeeper's meat, white and brown, and dress it back in a piece of its shell with egg and garden herbs. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making dressed groundskeeper.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Groundskeeper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Groundskeeper</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Groundskeeper>1</OS_Dish_Signature_Groundskeeper>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_GroundskeeperClaw</defName>
+    <label>make groundskeeper claw sashimi</label>
+    <description>Draw the meat of the Groundskeeper's great claw out raw and lay it over shaved ice in the claw's half-shell. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making groundskeeper claw sashimi.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Groundskeeper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Groundskeeper</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_GroundskeeperClaw>1</OS_Dish_Signature_GroundskeeperClaw>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
