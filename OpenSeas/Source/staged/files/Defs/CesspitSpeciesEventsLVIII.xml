@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LVIII (PitSpeciesEventsLVIII.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PortholePeek</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked in on by a jumping spider</label>
+        <description>A jumping spider the size of a cat sat on my faceplate and looked in at me with its two great round eyes, porthole to porthole, turning its head. I think it was as curious about me as I was about it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TuataraHum</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>listened to the hum with a tuatara</label>
+        <description>I sat on the sand of the bone choir beside an old ivory tuatara and we listened to the bones hum together. It looked at me with the third eye on top of its head. We sat there until the hum changed.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StatueGotUp</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a statue got up</label>
+        <description>I leant on a statue in the drowned hall and it got up and walked away. It was an entelodont. How many of the others are statues?</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
