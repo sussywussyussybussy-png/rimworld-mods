@@ -176,4 +176,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 513: the EggFestoons's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggFestoonsLit</defName>
+    <label>egg festoons, glowing</label>
+    <description>The kraken's egg festoons at night: inside every clear egg the little kraken curled there has lights of its own already, a pair of cyan points where its eyes will be and a faint blue thread down its mantle, and the strings hang in the dark like strings of lanterns, each one turning slowly as the young one turns. Taken for the eggs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggFestoonsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,230,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

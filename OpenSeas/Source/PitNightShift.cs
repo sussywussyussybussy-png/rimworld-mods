@@ -416,6 +416,9 @@ namespace OpenSeas
             new Shift("FallenScoreboards", "FallenScoreboardsLit", 0.5f, false, null, null),    // round 509: the cracked screen flickers up green with the last game
             new Shift("SpongeSaplings", "SpongeSaplingsLit", 0.5f, false, null, null),          // round 509: the glass lattice carries the floor's glow up to the frill
             new Shift("PaleUrchins", "PaleUrchinsLit", 0.5f, false, null, null),                // round 509: a point of lilac light at every spine's tip
+            new Shift("DrownedRoses", "DrownedRosesLit", 0.5f, false, null, null),              // round 513: the parterre's anemones glow rose-red after dark
+            new Shift("EggFestoons", "EggFestoonsLit", 0.5f, false, null, null),                // round 513: the krakenlings in the egg strings light up
+            new Shift("WildTussocks", "WildTussocksLit", 0.5f, false, null, null),              // round 513: sea-fireflies in the wild grass
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

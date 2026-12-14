@@ -283,4 +283,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 513: the DrownedRoses's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DrownedRosesLit</defName>
+    <label>drowned roses, lit</label>
+    <description>The drowned roses at night: the anemones opened at the ends of the black stems where the roses were glow from inside, rose-red and soft, every tentacle tipped with a brighter point, so that the parterre is set out in the dark in little red lamps, in the beds the gardener drew. Taken apart for the wood of the stems.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DrownedRosesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,90,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 513: the WildTussocks's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WildTussocksLit</defName>
+    <label>wild tussocks, fireflies</label>
+    <description>The wild tussocks at night: the long grass is full of sea-fireflies, little shrimps with a lamp in the tail, climbing the blades and letting go of them, so that the wilderness end of the garden winks yellow-green all over in the dark and the light runs off along the grass in the way it leans. Taken apart for the hay.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WildTussocksLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(230,255,140,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

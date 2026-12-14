@@ -493,9 +493,12 @@ namespace OpenSeas
             { "InkPotsLit",     new[] { Y("OS_SquidInk", 3, 6) } },                             // round 207: its night twin
             { "ShedSuckerRings", new[] { Y("OS_PitSuckerRing", 0, 1) } },                       // round 374: the kraken's shed sucker rings
             { "EggFestoons", new[] { Y("OS_PitEggs", 1, 3) } },                                 // round 508: the kraken's egg strings
+            { "EggFestoonsLit", new[] { Y("OS_PitEggs", 1, 3) } },                               // round 513: its night twin
             { "DrownedRoses", new[] { Y("WoodLog", 1, 2) } },                                   // round 510: the drowned garden's quarters
+            { "DrownedRosesLit", new[] { Y("WoodLog", 1, 2) } },                                 // round 513: its night twin
             { "SeaCabbages", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },
             { "WildTussocks", new[] { Y("Hay", 3, 8) } },
+            { "WildTussocksLit", new[] { Y("Hay", 3, 8) } }, // round 513: its night twin
             { "ShedSuckerRingsLit", new[] { Y("OS_PitSuckerRing", 0, 1) } },                     // round 375: its night twin
             { "ShuckingBench",  new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 187: the pearl beds
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
