@@ -1314,6 +1314,33 @@ jars, listening trumpets and stitches are what the layer is furnished with.
   half as fast for a day).
 - **Slain:** its jaws on a brass stand (OS_PitBloodletterJaws), medicine, herbal medicine and silver.
 
+### 35. The Shusher — the drowned library
+
+A silverfish the length of a tram, living in the stacks and eating the books: flat and tapering, scaled in overlapping
+silver that rubs off like dust, two long bristled feelers ahead, three long ringed tail filaments behind, and three pairs
+of little fan fins where a silverfish has legs, with a fringe of fin down both flanks. It cannot bear a sound. The
+librarians came down to drive it out; their reading desks, ledger desks, card catalogues and book trolleys are what the
+layer is furnished with.
+
+- **Why it comes:** by itself while divers are in the library; sooner when they take the librarians' things (a reading
+  desk, a ledger desk, a card catalogue, a book trolley); soonest when they kill the page lice that eat the books with
+  it. Omen: every book on every shelf opens and its pages turn by themselves, and from the stacks a long hiss.
+- **The dart:** far off, it darts as a silverfish does, too fast to see: a lane straight through the diver and on, then a
+  second back across at an angle, and it is at the end of the second (cut).
+- **Loose pages:** near, pages whirl out from it in a spiral of two arms (three enraged): papercuts. Step between.
+- **The shush:** within earshot, a fan of hiss towards the diver, every ray but one; the hiss barely hurts but hushes
+  (a long stun). Find the quiet ray. Enraged, a second fan.
+- **The stacks fall:** otherwise, aisles side by side across the diver, every other one coming down, then the others,
+  three times (four enraged). Step into the aisle left standing.
+- **Signature, the stacks come down:** every aisle in the reach, parallel, comes down in a wave rolling out from it, but
+  for one aisle left standing; enraged, a second wave crosswise. At its last stand, loose pages too. Volley: the pages
+  fly. Last stand: the whole library falls.
+- **It fights to the end.**
+- **Dishes:** shusher silver tempura (cooked; GlobalLearningFactor +0.3 for a day) and shusher sashimi (raw;
+  MentalBreakThreshold -0.08 for a day).
+- **Slain:** its three tail filaments in a brass inkstand like quills (OS_PitShusherQuills), silver, gold beads (the gilt
+  it ate off the spines) and a book or two.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1406,6 +1433,6 @@ jars, listening trumpets and stitches are what the layer is furnished with.
 4. Later: leviathans for the strata below the unbottom. The first is the Lash Viper of the open eye (13 Dec).
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
-6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec). The rest of the strata (the drowned
-   hall, the library, the glass garden, the bell field, the orchard, the underside, the kitchen, the salt cathedral...)
+6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
+   (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the kitchen, the salt cathedral...)
    are still without one.

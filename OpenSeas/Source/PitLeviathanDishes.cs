@@ -203,6 +203,10 @@
 //    (OS_PitBloodletterPudding: BloodPumping +0.15); bloodletter carpaccio (OS_Dish_Signature_BloodletterCarpaccio, its
 //    pale flesh sliced thin as paper, raw, with lemon; raw) and its eater bleeds half as fast for a day
 //    (OS_PitBloodletterThin: totalBleedFactor 0.5).
+//  - THE SHUSHER (14 Dec): shusher silver tempura (OS_Dish_Signature_Shusher, strips of it in their silver scales,
+//    battered and fried; cooked, a stove too) and its eater learns faster for a day (OS_PitShusherTempura:
+//    GlobalLearningFactor +0.3); shusher sashimi (OS_Dish_Signature_ShusherSashimi, its grey translucent flesh, raw and
+//    very cold; raw) and its eater is hard to upset for a day (OS_PitShusherHush: MentalBreakThreshold -0.08).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -275,6 +279,7 @@ namespace OpenSeas
         public const string SkySearedDef = "OS_Dish_Signature_Skyhorn", MuktukDef = "OS_Dish_Signature_SkyhornMuktuk", SkyhornAimDef = "OS_PitSkyhornAim", SkyhornStealthDef = "OS_PitSkyhornStealth";
         public const string SounderAspicDef = "OS_Dish_Signature_Sounder", SounderSashimiDef = "OS_Dish_Signature_SounderSashimi", SounderSleepDef = "OS_PitSounderSleep", SounderYieldDef = "OS_PitSounderYield";
         public const string RoadRoastDef = "OS_Dish_Signature_RoadMother", RoadTartareDef = "OS_Dish_Signature_RoadMotherTartare", RoadJoyDef = "OS_PitRoadMotherJoy", RoadTameDef = "OS_PitRoadMotherTame";
+        public const string ShusherTempuraDef = "OS_Dish_Signature_Shusher", ShusherSashimiDef = "OS_Dish_Signature_ShusherSashimi", ShusherLearnDef = "OS_PitShusherTempura", ShusherHushDef = "OS_PitShusherHush";
         public const string PuddingDef = "OS_Dish_Signature_Bloodletter", CarpaccioDef = "OS_Dish_Signature_BloodletterCarpaccio", BloodPuddingDef = "OS_PitBloodletterPudding", BloodThinDef = "OS_PitBloodletterThin";
         public const string AmaebiDef = "OS_Dish_Signature_Widower", WidowerHeadsDef = "OS_Dish_Signature_WidowerHeads", WidowerWarmDef = "OS_PitWidowerWarm", WidowerShellDef = "OS_PitWidowerShell";
         public const string HakarlDef = "OS_Dish_Signature_Undertaker", ThriceBoiledDef = "OS_Dish_Signature_UndertakerBoiled", UndertakerStomachDef = "OS_PitUndertakerStomach", UndertakerYearsDef = "OS_PitUndertakerYears";
@@ -348,6 +353,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_RoadMotherTartare", "RoadMother" },
             { "OS_Dish_Signature_Bloodletter", "Bloodletter" },
             { "OS_Dish_Signature_BloodletterCarpaccio", "Bloodletter" },
+            { "OS_Dish_Signature_Shusher", "Shusher" },
+            { "OS_Dish_Signature_ShusherSashimi", "Shusher" },
             { "OS_Dish_Signature_Sounder", "Sounder" },
             { "OS_Dish_Signature_SounderSashimi", "Sounder" },
             { "OS_Dish_Signature_Skyhorn", "Skyhorn" },
@@ -453,6 +460,7 @@ namespace OpenSeas
             if (dn == AmaebiDef || dn == WidowerHeadsDef) { WidowerAte(p, dn == AmaebiDef); return; }
             if (dn == RoadRoastDef || dn == RoadTartareDef) { RoadMotherAte(p, dn == RoadTartareDef); return; }
             if (dn == PuddingDef || dn == CarpaccioDef) { BloodletterAte(p, dn == CarpaccioDef); return; }
+            if (dn == ShusherTempuraDef || dn == ShusherSashimiDef) { ShusherAte(p, dn == ShusherSashimiDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
@@ -853,6 +861,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Sounder's dishes: " + e, 81241589); }
         }
 
+        // the Shusher's dishes: the tempura's quick learning, the sashimi's hush
+        static void ShusherAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ShusherHushDef : ShusherLearnDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten shusher sashimi, its grey flesh raw and very cold, and for a day there is a library hush in them that nothing much upsets.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten shusher silver tempura, strips of it fried in their silver scales, and for a day they take things in the way it took in books.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Shusher's dishes: " + e, 81241624); }
+        }
+
         // the Bloodletter's dishes: the carpaccio's thin blood, the pudding's strong heart
         static void BloodletterAte(Pawn p, bool raw)
         {
@@ -1238,7 +1263,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

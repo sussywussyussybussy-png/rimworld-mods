@@ -61,6 +61,7 @@ namespace OpenSeas
                 case "Fourlegs": return "it rears up on its four fins and walks straight through you";
                 case "RoadMother": return "she comes along the road through you, lamps first";
                 case "Bloodletter": return "it reaches for you sucker first and loops straight through you";
+                case "Shusher": return "it darts straight through you and back across, too fast to see";
                 case "Sounder": return "the floor goes from under you and it comes up through the hole";
                 case "Skyhorn": return "it breaches straight up through you, tusk first";
                 case "Groundskeeper": return "it scuttles straight through you, shears open";

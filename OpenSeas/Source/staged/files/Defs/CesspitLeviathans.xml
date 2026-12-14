@@ -7809,4 +7809,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Shusher (the drowned library, sooner by taking the librarians' things, or killing the page lice; PitShusher.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Shusher</defName>
+    <label>the Shusher</label>
+    <description>A silverfish the length of a tram, living in the stacks of the drowned library and eating them: flat and tapering, scaled all over in overlapping silver that rubs off like dust, with two long feelers sweeping ahead of it, three long tail filaments trailing behind and fringes of fin along its flanks where a silverfish has legs. It cannot bear a sound. The librarians came down to drive it out of the stacks, and left their desks and ledgers behind. Its silver strips fry well in batter; its grey flesh is good raw, very cold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Shusher</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitShusherQuills</defName>
+    <label>the Shusher's quills</label>
+    <description>The Shusher's three tail filaments, cut off at the root and set upright in a brass inkstand like three long silver quills, each ringed and bristled along its length and still faintly dusted with the silver of its scales. They tremble at a loud noise. A brass plate on the stand gives the date, and the depth.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShusherQuills</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Shusher</defName>
+    <label>shusher silver tempura</label>
+    <description>The Shusher cut in long strips with its silver scales left on, dipped in a thin cold batter and fried hard, so that the scales crisp and curl and glitter through the batter like foil; served on a folded page of plain paper with salt and a sharp dipping sauce. Whoever eats it takes things in faster for a day, the way it took in books.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureShusher</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ShusherSashimi</defName>
+    <label>shusher sashimi</label>
+    <description>The Shusher's flesh, grey and translucent as wet paper, sliced raw and laid out on a chilled slate in neat rows like the spines of books on a shelf, with a little grated radish and nothing else; it is eaten in silence, very cold. Whoever eats it is hard to upset for a day: there is a library hush in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureShusherSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitShusherTempura</defName>
+    <label>taking it all in</label>
+    <description>Shusher silver tempura, and for a day the eater learns faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.84, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.3</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitShusherHush</defName>
+    <label>a library hush</label>
+    <description>Shusher sashimi, and for a day the eater is hard to upset.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.6, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Shusher</defName>
+    <label>make shusher silver tempura</label>
+    <description>Cut the Shusher in strips with the silver scales left on, batter them thin and cold, and fry them hard. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making shusher silver tempura.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Shusher</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Shusher</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Shusher>1</OS_Dish_Signature_Shusher>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ShusherSashimi</defName>
+    <label>make shusher sashimi</label>
+    <description>Slice the Shusher's grey flesh raw and lay it out on a chilled slate in rows. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making shusher sashimi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Shusher</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Shusher</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ShusherSashimi>1</OS_Dish_Signature_ShusherSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
