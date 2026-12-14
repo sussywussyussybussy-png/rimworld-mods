@@ -600,7 +600,9 @@ namespace OpenSeas
             { "AmberPineStump", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },             // round 342: the amber trench's old forest
             { "WheelDrops",     new[] { Y("Cloth", 1, 3) } },                                   // round 487: a scarf, a hat
             { "MeteoriteFragments", new[] { Y("Steel", 1, 3) } },                                 // round 491: iron out of the fallen stones
+            { "MeteoriteFragmentsLit", new[] { Y("Steel", 1, 3) } },                               // round 495: its night twin
             { "BlackCoralWhips", new[] { Y("Silver", 2, 5) } },                                   // round 493: a length of black coral, sold as jet
+            { "BlackCoralWhipsLit", new[] { Y("Silver", 2, 5) } },                                 // round 495: its night twin
             { "WhitewashSplashes", new[] { Y("Cloth", 0, 1) } },                                  // round 490: a whitewash brush, its bristles
             { "WatchersHides", new[] { Y("Leather_Plain", 1, 2) } },                              // round 489: the watchers' hides round the hole
             { "ResinSeeps",     new[] { Y("Jade", 0, 1) } },                                   // round 484: a bead hard enough to keep

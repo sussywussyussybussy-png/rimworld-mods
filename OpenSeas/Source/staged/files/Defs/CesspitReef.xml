@@ -194,4 +194,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 495: the GiantClams's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GiantClamsLit</defName>
+    <label>giant clams, mantles lit</label>
+    <description>The giant clams at night: the mantles spread between their lips give back a light of their own, iridescent blue and green in swirls, brightest in the little clear windows, so the ring of sand round the hole is set with lit mouths, breathing slowly. A shadow over one and it shuts and goes dark. Taken apart: nothing. They will not come up out of the sand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GiantClamsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 495: the BlackCoralWhips's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlackCoralWhipsLit</defName>
+    <label>black coral whips, polyps out</label>
+    <description>The black coral whips at night: the polyps have put themselves out all along every stem, and each glows a faint yellow-green, so the drop-off is hung with thin lit crooks leaning out over the dark. Taken apart: a length of black coral, if it is cut close to the foot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlackCoralWhipsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,255,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

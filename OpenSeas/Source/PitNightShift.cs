@@ -401,6 +401,9 @@ namespace OpenSeas
             new Shift("MeltPools", "MeltPoolsLit", 0.5f, false, null, null),                    // round 492: the bands in the water burn on their own
             new Shift("ZodiacPavers", "ZodiacPaversLit", 0.5f, false, null, null),              // round 492: the brass signs come up in luminous star paint
             new Shift("ConfettiDrifts", "ConfettiDriftsLit", 0.5f, false, null, null),          // round 492: every fleck gives back a candy glow
+            new Shift("GiantClams", "GiantClamsLit", 0.5f, false, null, null),                  // round 495: the mantles give back a blue light of their own
+            new Shift("BlackCoralWhips", "BlackCoralWhipsLit", 0.5f, false, null, null),        // round 495: the polyps glow yellow-green along the stems
+            new Shift("MeteoriteFragments", "MeteoriteFragmentsLit", 0.5f, false, null, null),  // round 495: the cut faces catch the star projector's light
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
