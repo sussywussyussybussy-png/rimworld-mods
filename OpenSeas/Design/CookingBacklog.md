@@ -6564,6 +6564,15 @@ one bowl out and sets it on the grave: the bowl is used up, every colonist on th
 each leviathan ("Grave:leviathan:years" in PitLeviathans.barServed). ErrorOnce 81241324. New idea added: 359, the
 grave kept.
 
+### Cloud bar round (14 Dec), the grudge trophy
+Backlog 296 (BarGrudgeJaw.cs; the hook in FishPawn.Kill). A legendary wild fish whose grudge was announced
+(GrudgeWorld.told), killed on a home map, leaves its jaw: OS_GrudgeJaw (Building_GrudgeJaw, minified where it died), a
+jaw mounted on a plaque with a brass plate naming the fish and the cook who had cooked most of its kind. By a sushi bar
+(the best jaw in reach) every diner thinks 0.25 stars better of it, 0.15 more if the hunted cook made the dish, and the
+review tells it; the first review under each jaw raises the bar's name by 1.5 ("GrudgeJaw:<id>" in
+PitLeviathans.barServed) with a message. The bar's text says so. Art: tools/cesspit-art/art_grudgejaw.py. ErrorOnce
+81241329-81241331. New idea added: 360, the jaw that bites back.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6954,7 +6963,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 293. **Caught again.** A fish that got up off a plate and is caught again is "twice-caught": its dish is worth double, and diners tell the tale.
 294. **The plate that waits.** A restless plate served to a diner before it gets up gives them a start: half a star off, or a whole star more if their taste is raw ("it was still moving").
 295. **Making peace.** A cook with a grudge on them who releases a live fish of that kind back into the sea (a new "Release" order on a fish item at the shore) is forgiven: the grudge drops for a year.
-296. **Grudge trophy.** The legendary fish that held a grudge, when killed, leaves a jaw trophy for the bar wall naming the cook it hunted; diners love the story.
+296. ~~**Grudge trophy.** The legendary fish that held a grudge, when killed, leaves a jaw trophy for the bar wall naming the cook it hunted; diners love the story.~~ Done 14 Dec (cloud): BarGrudgeJaw.cs, OS_GrudgeJaw.
 297. **The choir's conductor.** A colonist with music skill who sits by the humming tank at night "conducts" it: the hum turns sweet and every dream that night is a good one.
 298. **Out of tune.** A sickly or scarred fish put in with the choir spoils it: the dreams that night are all bad and the diners say the tank "groaned".
 299. **Ink letters.** A pot of squid ink and a cook with the artistic touch write the menu board in ink: menus written so are read by diners further off, and the queue grows.
@@ -7018,6 +7027,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 357. ~~**The bowl at the graveside.**~~ Done 14 Dec (cloud): carried by whoever thought most of the slayer, all colonists on the map remember it, every bar on the map gains a point. A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
 358. ~~**The stock pot that never empties.**~~ Done 14 Dec (cloud): the bones go in when a bowl is served, not made, and the legendary bowl is a third of a star better. The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
 359. **The grave kept.** A slayer's grave that has had the bowl set on it three years running grows a little cairn of the leviathan's smaller bones; a visitor who sees it asks who lies there, and the bar's name rises when they are told.
+360. **The jaw that bites back.** A grudge jaw hung by a bar where the cook it hunted is still cooking clacks shut on its own on a stormy night: a scare for the nearest diner, and the cook takes a small bad memory ("it still knows me"), unless they have since released a live fish of that kind.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

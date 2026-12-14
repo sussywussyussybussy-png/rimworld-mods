@@ -8437,6 +8437,37 @@
   </ThingDef>
 
 
+  <!-- THE GRUDGE TROPHY (backlog 296; BarGrudgeJaw.Killed, Building_GrudgeJaw): the jaw of a legendary fish that held a grudge; made, not built. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_GrudgeJaw</defName>
+    <label>grudge jaw</label>
+    <description>The jaw of a legendary fish that held a grudge against the cook who had cooked most of its kind, and came for them. It is mounted open on a dark wooden plaque, both rows of teeth showing, with a brass plate under it naming the fish and the cook it hunted. By a sushi bar it is a story, and diners like a story with their supper.</description>
+    <thingClass>OpenSeas.Building_GrudgeJaw</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/GrudgeJaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Beauty>12</Beauty>
+      <MarketValue>300</MarketValue>
+      <Mass>4</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>10</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
+
   <!-- THE TRICK SHOWS (round 498; BarWorld.TrickShown): a dish made after one's trick went on the scroll of names. -->
   <ThoughtDef>
     <defName>OS_TrickOnTheScroll</defName>

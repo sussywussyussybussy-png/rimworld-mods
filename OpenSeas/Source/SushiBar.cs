@@ -15830,6 +15830,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Other's face by the counter: " + e, 81241315); }
             try { if (!feast) stars = BarHallOfTheDeep.Review(this, stars, ref why); }      // THE HALL OF THE DEEP: three or more of their trophies (BarHallOfTheDeep.cs, backlog 349)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep: " + e, 81241271); }
+            try { if (!feast) stars = BarGrudgeJaw.Review(this, setDriver == null ? null : setDriver.cookName, stars, ref why); }      // THE GRUDGE TROPHY: the jaw of a fish that hunted a cook (BarGrudgeJaw.cs, backlog 296)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw on the wall: " + e, 81241330); }
             try { if (!feast) stars = PitLeviathanDishes.Helm(this, diner, stars, ref why); }      // THE OLD JAW'S HELMET, after the others: a floor for critics (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Jaw's helmet by the counter: " + e, 81241137); }
             try { if (!feast) PitBar.Wish(this, diner, stars); }      // A WISH ON THE BOARD (PitBar.cs)
@@ -16809,6 +16811,8 @@ namespace OpenSeas
             catch (Exception) { }
             try { string hall = BarHallOfTheDeep.Line(this); if (hall != null) sb.AppendLine(hall); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep in the bar's text: " + e, 81241272); }
+            try { string jaw = BarGrudgeJaw.Line(this); if (jaw != null) sb.AppendLine(jaw); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw in the bar's text: " + e, 81241331); }
             try { if (PitLeviathanDishes.Lure(this) > 1f) sb.AppendLine("The Lantern Thief's lure burns blue by the bar after dark, and people come towards it: seats fill faster."); }
             catch (Exception) { }
             if (LeviathanSea.OmenOver(Map)) sb.AppendLine("A wail has been heard from the deep: diners are uneasy and wait half as long.");

@@ -273,6 +273,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Bank's bounty on a kill: " + e, 81223983); }
             try { if (Faction == null && MapHeld != null && Fish != null && !PitLeviathan.Is(Fish.defName)) GrottoBull.Taken(MapHeld, GrottoBull.KillBuild); }      // the Grotto Bull's grotto (PitLeviathans.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Grotto Bull's grotto: " + e, 81241076); }
+            try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan's grudge ended: " + e, 81224469); }
             try { PitKettleClutch.Killed(this, dinfo); }           // her eggs go cold (PitKettleClutch.cs)
