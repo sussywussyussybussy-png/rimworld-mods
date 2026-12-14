@@ -47,6 +47,7 @@ namespace OpenSeas
         public override string Biome { get { return "Planetarium"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Zodiac Ray"; } }
+        public override string BroodCall { get { return "names a constellation, and the dome's creatures come down out of the painted stars"; } }
 
         // METEOR SHOWER: big stars fall all over the dome, round every diver, one after another for a long while
         public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)

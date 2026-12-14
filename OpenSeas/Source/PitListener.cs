@@ -45,6 +45,7 @@ namespace OpenSeas
         public override string Biome { get { return "Hollow"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Listener"; } }
+        public override string BroodCall { get { return "sings one long note, and the hollow moon's creatures come drifting out of its craters"; } }
 
         // ECHO SOUNDER: it sings, and the dust under every diver on the hollow moon that it can hear answers: a disc on
         // each of them at once, the same for all, and at its last stand a second under where they will have run to

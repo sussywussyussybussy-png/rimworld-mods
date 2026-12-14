@@ -43,6 +43,7 @@ namespace OpenSeas
         public override string Biome { get { return "Mirror"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Other"; } }
+        public override string BroodCall { get { return "looks into the floor, and the mirror's creatures come up out of their own reflections"; } }
 
         // THE GLASS CAGE: four lanes of mirror close a box round the diver, then the box shatters inward on the middle;
         // its reflection across the seam too. Step out of the box before the middle goes

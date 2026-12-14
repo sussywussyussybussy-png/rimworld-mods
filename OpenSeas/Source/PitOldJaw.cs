@@ -40,6 +40,7 @@ namespace OpenSeas
         public override string Biome { get { return "Fossil"; } }
         public override string Fish { get { return FishDef; } }
         public override string Name { get { return "the Old Jaw"; } }
+        public override string BroodCall { get { return "clacks its jaw, and the fossil bed's creatures crawl out of the bones"; } }
 
         // DEATH ROLL: it throws itself down a lane at the diver rolling, and the water either side of the lane is thrown
         // out too: one lane, two flanking at its last stand, and a disc where it ends

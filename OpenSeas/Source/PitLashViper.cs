@@ -39,6 +39,7 @@ namespace OpenSeas
         public override string Biome { get { return "Eye"; } }
         public override string Fish { get { return "Fish_Pit_LashViper"; } }
         public override string Name { get { return "the Lash Viper"; } }
+        public override string BroodCall { get { return "hisses, and the eye's creatures come up out of the wet floor"; } }
 
         // VENOM RAIN: it rears and spits, globs falling in a spiral round the diver; each one poisons
         public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)

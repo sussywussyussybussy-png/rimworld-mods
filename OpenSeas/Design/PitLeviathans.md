@@ -38,6 +38,11 @@ They follow the same rules as the big bosses up top:
   are a minority: two of eleven.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
+- **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
+  kinds on its layer's roster come out of the water round it, manhunting: two (three at its last stand), one more for
+  each diver past the second, six at most. Each has its own call (`BroodCall`): the Lantern Thief's light flickers,
+  the Steeple Crab rings for a service, the Other looks into the floor and its creatures come up out of their
+  reflections.
 - **Signature attacks** (`PitLeviathan.Signature`, run by `PitLeviathanMap.Sign`): besides its own moves, each one
   has a big attack it throws every 900 ticks (650 enraged, 420 at its last stand), once it is here and has been hit or
   is enraged. All are telegraphed marks (discs, lanes, bands) that the divers can step out of:

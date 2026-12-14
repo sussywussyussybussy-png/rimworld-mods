@@ -277,6 +277,13 @@ namespace OpenSeas
         public virtual void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase) { }
         public const int SigGap = 900, SigGap2 = 650, SigGap3 = 420;
 
+        // ITS BROOD (14 Dec): at each turn (enraged, last stand) it calls, and the biggest of its layer's own creatures come
+        // out of the water round it to fight beside it, manhunting: BroodCount (BroodLast at its last stand), one more for
+        // each diver past the second, at most BroodMax. Two kinds at most, the two biggest on the layer's roster that are not
+        // leviathans; the call is its own (BroodCall)
+        public const int BroodCount = 2, BroodLast = 3, BroodMax = 6;
+        public virtual string BroodCall { get { return "calls, and the layer's own creatures come out of the water to fight beside it"; } }
+
         // ---- shared helpers
         public static float Hp(Pawn p) { return p == null || p.health == null ? 0f : p.health.summaryHealth.SummaryHealthPercent; }
         public static bool Enraged(PitLeviathanRecord r) { return r.pawn != null && Hp(r.pawn) < EnrageAt; }
@@ -378,6 +385,7 @@ namespace OpenSeas
         public override string Biome { get { return "Dark"; } }
         public override string Fish { get { return "Fish_Pit_LanternThief"; } }
         public override string Name { get { return "the Lantern Thief"; } }
+        public override string BroodCall { get { return "its light flickers in a pattern, and the things of the pressing dark swim up into it"; } }
 
         // JAWS IN THE DARK: a mouth opens under up to three divers at once (four at its last stand), in blue
         public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
@@ -745,6 +753,7 @@ namespace OpenSeas
         public override string Biome { get { return "Ice"; } }
         public override string Fish { get { return "Fish_Pit_GrottoBull"; } }
         public override string Name { get { return "the Grotto Bull"; } }
+        public override string BroodCall { get { return "bellows down the grotto, and the ice-things come out of the cracks at the sound"; } }
 
         // AVALANCHE: it slams the grotto wall and the icicles come down round every diver near it, staggered
         public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
@@ -1095,6 +1104,7 @@ namespace OpenSeas
         public override string Biome { get { return "Vents"; } }
         public override string Fish { get { return "Fish_Pit_Ironfoot"; } }
         public override string Name { get { return "the Ironfoot"; } }
+        public override string BroodCall { get { return "stamps until the vents shake, and the vent-things boil up round its feet"; } }
 
         // ERUPTION: it presses down and the vents round it burst, scalding lanes out from it every way, turning
         public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
@@ -1437,6 +1447,7 @@ namespace OpenSeas
         public override string Biome { get { return "Amber"; } }
         public override string Fish { get { return "Fish_Pit_AmberSleeper"; } }
         public override string Name { get { return "the Amber Sleeper"; } }
+        public override string BroodCall { get { return "murmurs something in its sleep, and the trench's creatures come down the walls to it"; } }
 
         // THE OLD SEA: a wave of water from before the seas, a broad lane from it through the diver; at its last stand,
         // two more fanned beside it. Whoever is in it is thrown down, and the resin in it sticks to their feet
@@ -1758,6 +1769,7 @@ namespace OpenSeas
         public override string Biome { get { return "Graveyard"; } }
         public override string Fish { get { return "Fish_Pit_WreckBorer"; } }
         public override string Name { get { return "the Wreck-Borer"; } }
+        public override string BroodCall { get { return "knocks on a hull three times, and the graveyard's creatures come out of the wrecks"; } }
 
         // SCUTTLE: it heaves the silt and the wreckage it has swallowed comes down: lanes crossing at the diver like a star
         public override void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase)
@@ -2267,13 +2279,57 @@ namespace OpenSeas
             {
                 r.phase = 2;
                 Roar(l, r, false);
+                try { Brood(l, r, false); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
             }
             if (r.phase < 3 && hp < PitLeviathan.LastStandAt)
             {
                 r.phase = 3; r.provoked = true;
                 PitLeviathan.Give(p, "OS_PitLeviathanLastStand");
                 Roar(l, r, true);
+                try { Brood(l, r, true); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
             }
+        }
+
+        // ITS BROOD: the biggest of the layer's own creatures, called to fight beside it (PitLeviathan.BroodCall)
+        void Brood(PitLeviathan l, PitLeviathanRecord r, bool last)
+        {
+            Pawn p = r.pawn;
+            PitBiome b = Here();
+            if (p == null || !p.Spawned || b == null) return;
+            List<FishInfo> kinds = new List<FishInfo>();
+            foreach (string[] list in new[] { b.day, b.night })
+                foreach (string n in list)
+                {
+                    if (PitLeviathan.Is(n)) continue;
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(n);
+                    FishInfo fi = d == null ? null : FishKinds.OfFish(d);
+                    if (fi == null || fi.kind == null || kinds.Contains(fi)) continue;
+                    kinds.Add(fi);
+                }
+            if (kinds.Count == 0) return;
+            kinds.Sort(delegate(FishInfo x, FishInfo y) { return y.size.CompareTo(x.size); });
+            if (kinds.Count > 2) kinds.RemoveRange(2, kinds.Count - 2);
+            int divers = Divers(p, 60f).Count;
+            int n2 = Mathf.Min(PitLeviathan.BroodMax, (last ? PitLeviathan.BroodLast : PitLeviathan.BroodCount) + Mathf.Max(0, divers - 2));
+            List<string> names = new List<string>();
+            for (int i = 0; i < n2; i++)
+            {
+                FishInfo fi = kinds[i % kinds.Count];
+                IntVec3 at;
+                if (!CellFinder.TryFindRandomCellNear(p.Position, map, 10, delegate(IntVec3 c) { return c.Standable(map) && !c.InHorDistOf(p.Position, 3.5f) && c.GetFirstPawn(map) == null; }, out at)) continue;
+                Pawn f = PawnGenerator.GeneratePawn(fi.kind, null);
+                if (f == null) continue;
+                GenSpawn.Spawn(f, at, map, Rot4.Random);
+                if (f.mindState != null && f.mindState.mentalStateHandler != null)
+                    f.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true, transitionSilently: true);
+                FleckMaker.ThrowDustPuffThick(f.DrawPos, map, 1.6f, new Color(0.7f, 0.85f, 0.9f));
+                string nm = fi.fish.label;
+                if (!names.Contains(nm)) names.Add(nm);
+            }
+            if (names.Count == 0) return;
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2.6f), map, "*it calls*", new Color(1f, 0.8f, 0.5f), 4f);
+            Messages.Message(l.Name.CapitalizeFirst() + " " + l.BroodCall + ": " + string.Join(" and ", names.ToArray()) + ", and they are not afraid of you now.",
+                new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
         }
 
         // ITS SIGNATURE, once it is fighting

@@ -40,6 +40,7 @@ namespace OpenSeas
         public override string Biome { get { return "City"; } }
         public override string Fish { get { return "Fish_Pit_SteepleCrab"; } }
         public override string Name { get { return "the Steeple Crab"; } }
+        public override string BroodCall { get { return "rings its bell for a service, and the sunken city's creatures come out of the doorways to it"; } }
 
         // THE BELL TOLLS: rings of sound go out from it one after another, each a band with the ground between them safe;
         // three (four at its last stand), each struck a little after the last
