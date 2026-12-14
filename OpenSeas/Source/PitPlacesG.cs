@@ -1031,6 +1031,93 @@ namespace OpenSeas
                 Put(p, splD, c.x, c.z);
                 spl.Add(c);
             }
+
+            // (round 593) on the cold stream's banks, frost ferns: fronds of ice-glass grown over the stones where the water is
+            // coldest. At the wood's edge along the paths, the cutters' chime spires: offcuts strung on threads from a spire's
+            // branches, that ring when the water moves. Deep in the wood, where the glass stag rubs the velvet off its antlers,
+            // spires scored white and the flakes at their foot. And on the paths back to the hole, the panes the cutters
+            // dropped carrying them out, smashed in a fan
+            ThingDef fernD = F("FrostFerns"), chimeD = F("ChimeSpire"), rubD = F("StagRubbing"), paneD = F("DroppedPane");
+            List<IntVec3> laid593 = new List<IntVec3>();
+            Func<IntVec3, float, bool> apart = delegate(IntVec3 c, float r)
+            {
+                foreach (IntVec3 o in laid593) if (o.InHorDistOf(c, r)) return false;
+                return true;
+            };
+            Func<IntVec3, int, int> spiresBy = delegate(IntVec3 c, int r)
+            {
+                int n = 0;
+                for (int dx = -r; dx <= r; dx++)
+                    for (int dz = -r; dz <= r; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!q.InBounds(p.map)) continue;
+                        Building e = q.GetEdifice(p.map);
+                        if (e != null && p.spire != null && e.def == p.spire) n++;
+                    }
+                return n;
+            };
+            Func<IntVec3, ThingDef, bool> fits = delegate(IntVec3 c, ThingDef d)
+            {
+                return d != null && G_Open(p, c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 7 && !c.InHorDistOf(p.mid, p.keep + 6f) && free(c, 1) && G_Room(p, d, c, 0) && G_Joined(p, c, 60);
+            };
+            {
+                List<IntVec3> banks = new List<IntVec3>();
+                for (int z = 8; z < p.H - 8; z += 2)
+                    for (int x = 8; x < p.W - 8; x += 2)
+                    {
+                        IntVec3 c = new IntVec3(x, 0, z);
+                        if (p.In(c) && c.GetTerrain(p.map) == stream) banks.Add(c);
+                    }
+                banks.Shuffle();
+                int ferns = Rand.RangeInclusive(5, 8);
+                foreach (IntVec3 c in banks)
+                {
+                    if (ferns <= 0) break;
+                    if (!fits(c, fernD) || !apart(c, 9f)) continue;
+                    Put(p, fernD, c.x, c.z); laid593.Add(c); ferns--;
+                }
+            }
+            {
+                List<Vector3> ways = new List<Vector3>(trail);
+                ways.Shuffle();
+                int chimes = Rand.RangeInclusive(3, 5);
+                foreach (Vector3 t in ways)
+                {
+                    if (chimes <= 0 || chimeD == null) break;
+                    IntVec3 c0 = t.ToIntVec3();
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 3.2f, false))
+                    {
+                        if (!fits(c, chimeD) || spiresBy(c, 1) < 1 || !apart(c, 14f)) continue;
+                        Put(p, chimeD, c.x, c.z); laid593.Add(c); chimes--; break;
+                    }
+                }
+            }
+            {
+                int rubs = Rand.RangeInclusive(2, 4);
+                for (int t = 0; t < 500 && rubD != null && rubs > 0; t++)
+                {
+                    IntVec3 c = PlaceSpot(p, 10, 34f).ToIntVec3();
+                    if (!fits(c, rubD) || spiresBy(c, 2) < 4 || !apart(c, 16f)) continue;
+                    Put(p, rubD, c.x, c.z); laid593.Add(c); rubs--;
+                }
+            }
+            {
+                List<Vector3> ways = new List<Vector3>(trail);
+                ways.Shuffle();
+                int panes = Rand.RangeInclusive(2, 3);
+                foreach (Vector3 t in ways)
+                {
+                    if (panes <= 0 || paneD == null) break;
+                    IntVec3 c0 = t.ToIntVec3();
+                    if (c0.InHorDistOf(p.mid, p.keep + 8f) || !c0.InHorDistOf(p.mid, p.keep + 44f)) continue;
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 1.5f, true))
+                    {
+                        if (!fits(c, paneD) || !apart(c, 12f)) continue;
+                        Put(p, paneD, c.x, c.z); laid593.Add(c); panes--; break;
+                    }
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the whale fall

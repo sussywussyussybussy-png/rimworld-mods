@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 593 of the perfect cesspit: the glass forest's frost ferns, chime spires, stag rubbings and dropped panes (PitPlacesG.cs, the end of GlassLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFerns</defName>
+    <label>frost ferns</label>
+    <description>Fronds of ice-glass grown over the stones on the cold stream's bank, feathered like a fern and fine as frost on a window, and as cold to the touch: the stream is colder than the rest of the wood, and this is where it is coldest. They grow back if broken, slowly. Taken apart: a little clear glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFerns</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(120,180,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChimeSpire</defName>
+    <label>chime spire</label>
+    <description>A slender spire at the wood's edge with offcuts of glass strung from its branches on waxed threads, dozens of them, each cut to a different length by the glass-cutters, so that when the water moves they ring, each its own note. The cutters hung them by the paths to hear their way back by when the light failed. Taken apart: the offcuts and a little thread.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChimeSpire</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StagRubbing</defName>
+    <label>stag rubbing</label>
+    <description>A spire deep in the wood scored white from the floor to a stag's height, the glass scratched through to the frosted core in long strokes where the glass stag rubs the velvet off its antlers in the spring, and the flakes of velvet and glass dust in a heap at its foot. The rubbing is fresh. Taken apart: the glass flakes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StagRubbing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DroppedPane</defName>
+    <label>dropped pane</label>
+    <description>A pane of glass the cutters were carrying out of the wood, dropped on the path and smashed in a fan, the pieces still lying where they fell, catching the light that comes down in pieces. A glove lies beside it. Whoever dropped it must have heard what it cost. Taken apart: the larger pieces.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DroppedPane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

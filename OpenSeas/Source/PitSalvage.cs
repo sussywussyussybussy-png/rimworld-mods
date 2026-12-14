@@ -547,6 +547,10 @@ namespace OpenSeas
             { "SpentFlares",    new[] { Y("Chemfuel", 1, 3) } },                              // round 592: the pressing dark's flares, gauges and moults
             { "PinnedGauge",    new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 1) } },
             { "CrayfishMoults", new[] { Y("OS_CrabChitin", 2, 4) } },
+            { "FrostFerns",     new[] { Y("OS_PitGlass", 1, 2) } },                           // round 593: the glass forest's ferns, chimes, rubbings and panes
+            { "ChimeSpire",     new[] { Y("OS_PitGlass", 2, 3), Y("Cloth", 1, 1) } },
+            { "StagRubbing",    new[] { Y("OS_PitGlass", 1, 1) } },
+            { "DroppedPane",    new[] { Y("OS_PitGlass", 2, 4) } },
             { "LastWords",      new[] { Y("BlocksSlate", 8, 14), Y("Steel", 1, 2) } },
             { "SaltFont",         new[] { Y("OS_PitSalt", 12, 20) } },                           // round 567: the salt cathedral's furnishings
             { "SaltConfessional", new[] { Y("OS_PitSalt", 8, 14), Y("Steel", 1, 3) } },
