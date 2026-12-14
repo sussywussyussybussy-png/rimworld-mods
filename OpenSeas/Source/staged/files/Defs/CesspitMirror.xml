@@ -240,4 +240,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 524: the ripples round the hole were bare (PitPlacesH.cs, the end of MirrorLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VigilCandles</defName>
+    <label>vigil candles</label>
+    <description>The stubs of candles somebody set out on the mirror between the rings round the hole and let burn down: a cluster of three or four, guttered to nubs in pools of their own wax, a black wick standing up out of each. Each flame had its twin in the glass under it, and the candles across the seam were set to match, stub for stub, so that whoever kept the vigil kept it twice. Taken apart: the wax, scraped up off the glass, burns well enough.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VigilCandles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FacedownMirrors</defName>
+    <label>face-down hand mirrors</label>
+    <description>Hand mirrors laid face down on the mirror floor out among the ripples round the hole: silver-backed, some with a handle of bone or tortoiseshell, set down glass to glass and left. People came to the edge with them meaning to look, and in the end could not, and put them down rather than carry them home. Across the seam lies another one, handle the other way. Nobody turns them over. Taken apart: the silver backs, and now and then a mirror glass that came away whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FacedownMirrors</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

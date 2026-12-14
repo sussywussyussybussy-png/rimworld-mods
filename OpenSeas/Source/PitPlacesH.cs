@@ -1165,6 +1165,48 @@ namespace OpenSeas
                 Put(p, ledger, c.x, c.z);
                 pages--;
             }
+            // (round 524) the ripples round the hole were kept clear and stayed bare: between the inner rings the stubs of
+            // the candles a vigil set out round the hole and let burn down; out between the wider rings the hand mirrors
+            // laid face down by those who came to the edge and could not look. In pairs across the seam like everything
+            // else; not on the rings themselves, the seam, the hole, or beside anything standing
+            ThingDef candD = F("VigilCandles"), faceD = F("FacedownMirrors");
+            float[] ringsAt = { 13f, 19f, 27f, 37f };
+            for (int sz = p.mid.z - 40; candD != null && faceD != null && sz <= p.mid.z + 40; sz += 4)
+                for (int sx = cx - 40; sx < cx - 2; sx += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (c.x >= cx - 2) continue;
+                    IntVec3 m = new IntVec3(2 * cx - c.x, 0, c.z);
+                    if (!p.In(c) || !p.In(m) || c.DistanceToEdge(p.map) < 7 || m.DistanceToEdge(p.map) < 7) continue;
+                    if (p.Middle(c) || p.Middle(m) || p.Solid(c) || p.Solid(m) || c.GetEdifice(p.map) != null || m.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 3f) || c.GetTerrain(p.map) != p.main || m.GetTerrain(p.map) != p.main) continue;
+                    float d = (p.V(c) - p.MidV).magnitude;
+                    if (d > 39f) continue;
+                    bool onRing = false;
+                    foreach (float r in ringsAt) if (Mathf.Abs(d - r) < 1.6f) onRing = true;
+                    if (onRing) continue;
+                    ThingDef what;
+                    if (d < 19f) { if (!Chance(0.7f)) continue; what = candD; }
+                    else { if (!Chance(0.42f)) continue; what = faceD; }
+                    int near = 0;
+                    for (int dx = -4; dx <= 4; dx++)
+                        for (int dz = -4; dz <= 4; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near++;
+                        }
+                    if (near >= 3) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 wq = new IntVec3(c.x + dx, 0, c.z + dz), wm = new IntVec3(m.x - dx, 0, m.z + dz);
+                            if (!wq.InBounds(p.map) || wq.GetEdifice(p.map) != null) ok = false;
+                            if (!wm.InBounds(p.map) || wm.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Room(p, what, m, 0) || !G_Joined(p, c, 60) || !G_Joined(p, m, 60)) continue;
+                    Put(p, what, c.x, c.z); Put(p, what, m.x, m.z);
+                }
         }
 
         // ---------------------------------------------------------------- the prism caves
