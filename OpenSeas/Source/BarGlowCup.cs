@@ -31,14 +31,17 @@ namespace OpenSeas
         }
 
         // A cup of shaved ice with the glow syrup on it, after dark, for the curious. Returns what the review says of it.
-        string GlowCup(Pawn diner, ref float price, ref float stars)
+        string GlowCup(Pawn diner, ref float price, ref float stars) { return GlowCup(diner, ref price, ref stars, false); }
+
+        // onHouse: the thorn-cutter's apprentice's own cup (BarThornCutter.cs): not left to curiosity, and not charged.
+        string GlowCup(Pawn diner, ref float price, ref float stars, bool onHouse)
         {
-            if (diner == null || !Spawned || !GlowHour() || !Rand.Chance(GlowCurious)) return "";
+            if (diner == null || !Spawned || !GlowHour() || (!onHouse && !Rand.Chance(GlowCurious))) return "";
             Thing glow = InReach(GlowName);
             if (glow == null) return "";
             Thing ice = InReach(IceName);
             if (ice == null) return "";
-            price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * GlowPrice;
+            if (!onHouse) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * GlowPrice;
             UseNote(ice);
             Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
             if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);

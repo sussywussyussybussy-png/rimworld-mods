@@ -5984,7 +5984,8 @@ namespace OpenSeas
             SeasonSyrupExpose();                                       // THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309)
             RedCupJarExpose();                                         // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
             GlowCupExpose();                                           // THE GLOW CUP (BarGlowCup.cs, backlog 377)
-            JarRunsDryExpose();                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
+            JarRunsDryExpose();
+            ThornCutterExpose();                                       // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -16017,7 +16018,16 @@ namespace OpenSeas
                     else why += ", and " + cup;
                 }
                 else if (!feast && !rival && BerryCupFor(diner, season)) why += BerryCup(diner, ref price, ref stars);      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378): a single berry, in winter
-                else if (!feast && !rival) why += GlowCup(diner, ref price, ref stars);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious
+                else if (!feast && !rival)
+                {
+                    Pawn apprentice = null;
+                    try { apprentice = GlowHour() && InReach(GlowName) != null && InReach(IceName) != null ? ApprenticeHere(diner) : null; }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's apprentice: " + e, 81241446); }
+                    string glowWhy = GlowCup(diner, ref price, ref stars, apprentice != null && apprentice == diner);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious
+                    why += glowWhy;
+                    try { if (apprentice != null && glowWhy.Length > 0) why += ThornCup(diner, apprentice, ref stars); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's cup: " + e, 81241445); }
+                }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
             try
@@ -16027,7 +16037,8 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's seat: " + e, 81223630); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
-            tip += redCupTip; redCupTip = 0f;      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
+            tip += redCupTip; redCupTip = 0f;
+            tip += thornTip; thornTip = 0f;      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
             try { tip += PitFeast.Tip(def); }        // THE PIT'S RARE ONES: something to tell of
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY
@@ -17071,6 +17082,8 @@ if (BarProgress.FishOfDay != null)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the red cup's jar line: " + e, 81241418); }
             try { GlowCupPane(sb); }      // THE GLOW CUP (BarGlowCup.cs, backlog 377)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the glow cup line: " + e, 81241428); }
+            try { ThornCutterPane(sb); }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's pane: " + e, 81241447); }
             try { JarRunsDryPane(sb); }      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the single berry line: " + e, 81241434); }
             if (Spawned && pourSake && HotSake)

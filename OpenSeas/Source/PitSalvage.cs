@@ -61,6 +61,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Shroud's bloom: " + e, 81241429); }
             try { Vesper.Taken(previousMap, parent.Position, parent.def.defName); }      // the snow, the lanterns' scales or the squids' eggs taken from the twilight shelf (PitVesper.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Vesper's shelf: " + e, 81241437); }
+            try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try
             {
                 IntVec3 at = parent.Position;
