@@ -555,6 +555,10 @@ namespace OpenSeas
             { "Fish_Pit_Cardinalfish", Shy },                // the row breaks and closes again further off, still facing the light
             { "Fish_Pit_Goldfish", Curious },                // it comes over to see whether a diver has a coin
             { "Fish_Pit_Axolotl", Shy },                     // it walks off on its little hands, unhurried, smiling
+            { "Fish_Pit_Opah", Shy },                        // it turns its edge to a diver and is gone, a new moon
+            { "Fish_Pit_CarrierShell", Shy },                // it pulls in under its parcel and waits to be delivered
+            { "Fish_Pit_Lionfish", Curious },                // it drifts up to the glass, spines fanned, to be looked at
+            { "Fish_Pit_Pipefish", Shy },                    // the pair turn away across the floor, still in step
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

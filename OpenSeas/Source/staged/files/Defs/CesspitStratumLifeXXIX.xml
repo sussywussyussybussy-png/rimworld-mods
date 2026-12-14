@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXIX (PitStratumLifeXXIX.cs, 14 Dec): one creature more by day for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Opah</defName>
+    <label>opah</label>
+    <description>An opah of the drowned observatory: a round flat moon of a fish as big as a cartwheel, steel-blue across the back going to rose underneath and spotted all over in white, with crimson fins and lips, a tall sickle of a fin on its back and a great eye ringed gold. It turns slowly under the dome, showing more of its face and then less, like the moon going through its phases.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Opah</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CarrierShell</defName>
+    <label>carrier shell</label>
+    <description>A carrier shell of the sea's post office: a snail with a low wide shell that it cements over with whatever it finds, little shells, pebbles, a scallop, squares of paper off letters, until it looks like a parcel somebody posted. It goes along the sorting racks on its round, slowly, and nobody delivers it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CarrierShell</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Lionfish</defName>
+    <label>lionfish</label>
+    <description>A lionfish of the drowned department store: a fish banded red and cream, with long feathered venom spines fanned over its back and two great feathered breast fins like a boa round its shoulders. It hangs still in the long shop windows among the mannequins and is the best-dressed thing in them. The spines sting.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lionfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Pipefish</defName>
+    <label>pipefish</label>
+    <description>A pipefish of the drowned ballroom: a long thin fish in rings of bone, banded gold and brown, with a little tube of a snout and a tiny fan of a tail. They go about in pairs, upright, tails entwined, and cross the sprung floor turning together with every step matched.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Pipefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ShopWindow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stopped at a shop window</label>
+        <description>A fish in red and cream with feathered spines like a boa was hanging in a window of the drowned department store among the mannequins, the best-dressed thing in it. I stood at the glass for ages. I would have bought the lot.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
