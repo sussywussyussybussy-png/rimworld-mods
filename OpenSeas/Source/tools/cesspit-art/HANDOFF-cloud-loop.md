@@ -77,6 +77,13 @@ until the cesspit is "PERFECT".
 12. **Creature art: the `_east` view faces right** (head to the right); `_north` has the head at the top and `_south`
     is `_north` flipped. Draw the side view head-right, or pass `flip=True` to `save_all`. Check a new creature's
     east view beside an old one (Bowhead, Garibaldi) before committing.
+13. **Every creature is a sea creature, whatever animal it started from** (the player, 14 Dec: land animals "without
+    anything that makes them appear as aquatic despite being underwater ... Hybridize them with fish features").
+    Draw new ones with fins, a fish tail, gills or scales. `marinify.py` adds them to existing art: it reads each
+    picture as it was at its BASE commit, so rerunning it starts over. If you redraw a creature that marinify
+    covers, draw the fish parts in yourself or rerun marinify on it (after moving BASE past the redraw). The side
+    views it skips (`east=False`: upright birds, the clinging indri, the hanging fruit bat, the raised-wing
+    butterflies and moths, the dung beetle) need a hand redraw with fins.
 
 ## Layout toolkit (PitLayouts.cs / PitPlaces*.cs)
 
