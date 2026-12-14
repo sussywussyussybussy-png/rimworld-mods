@@ -5939,7 +5939,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChoirSpider</defName>
     <label>choir tuatara</label>
-    <description>A stout ivory reptile like a lizard but not one, with a blunt head and a crest of soft pale spines, of a kind older than the dinosaurs. It walks the sand of the cesspit's bone choir at night, very slowly, stopping to listen to the hum.</description>
+    <description>A stout ivory reptile like a lizard but not one, with a blunt head and a crest of soft pale spines, of a kind older than the dinosaurs. It walks the sand of the cesspit's bone choir at night, very slowly, stopping to listen to the hum. Its soft crest is a sail of fin joining the spines along its back, its four legs are fleshy lobed fins like an old fish's, its tail ends in a fin, it has gills behind its head, and on top of its head is its third eye, small and pale.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChoirSpider</texPath>
     </graphicData>
@@ -7263,7 +7263,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MarbleCrab</defName>
     <label>marble fairy tern</label>
-    <description>A small tern, pure white but for a big black eye, that sits on the statues of the cesspit's drowned hall so still it is hard to tell from the marble. It lays its one egg balanced on a statue's open hand, and when it flies, the egg stays where it is.</description>
+    <description>A small tern, pure white but for a big black eye, that sits on the statues of the cesspit's drowned hall so still it is hard to tell from the marble. It lays its one egg balanced on a statue's open hand, and when it flies, the egg stays where it is. It is veined faintly grey like marble all over its scales, its long wings are the rayed fins of a flying fish, its forked tail is a fish's, its little black webbed feet are black fins under it, and it breathes through gills behind its black eye.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MarbleCrab</texPath>
     </graphicData>
@@ -9459,7 +9459,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MothJelly</defName>
     <label>moth sea butterfly</label>
-    <description>A sea butterfly, a shell-less snail no bigger than a fingernail that flies on two dusty grey wings like a moth. At night they flutter up the lost property office's shelves, and by morning every scarf and glove has a hole the shape of a pair of little wings.</description>
+    <description>A sea butterfly, a shell-less snail no bigger than a fingernail that flies on two dusty grey wings like a moth. At night they flutter up the lost property office's shelves, and by morning every scarf and glove has a hole the shape of a pair of little wings. Its two wings are dusty brown, with a pale band and an orange eyespot on each, its rhinophores are feathered like a moth's antennae, its little body is furred, and it ends in a tiny fan of a tail fin.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MothJelly</texPath>
     </graphicData>
