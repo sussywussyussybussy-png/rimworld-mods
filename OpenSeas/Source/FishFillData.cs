@@ -415,6 +415,7 @@ namespace OpenSeas
             { "Fish_Pit_RoadMother", new[] { 0.955f, 0.955f, 0.362f, 0.277f, 0.946f } },
             { "Fish_Pit_Bloodletter", new[] { 0.955f, 0.955f, 0.732f, 0.295f, 0.955f } },
             { "Fish_Pit_Shusher", new[] { 0.946f, 0.946f, 0.634f, 0.634f, 0.946f } },
+            { "Fish_Pit_Midnight", new[] { 0.946f, 0.946f, 0.625f, 0.799f, 0.938f } },
             { "Fish_Pit_Barrenmaker", new[] { 0.946f, 0.946f, 0.625f, 0.902f, 0.946f } },
             { "Fish_Pit_ZodiacRay", new[] { 0.946f, 0.911f, 0.946f, 0.946f, 0.911f } },
             { "Fish_Pit_SleeperSkate", new[] { 0.946f, 0.946f, 0.786f, 0.786f, 0.946f } },

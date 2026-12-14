@@ -303,6 +303,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Bloodletter's kind: " + e, 81241612); }
             try { Shusher.Killed(this); }                          // one of the page lice eating the books with it killed, in the drowned library (PitShusher.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Shusher's kind: " + e, 81241621); }
+            try { Midnight.Killed(this); }                         // one of the tick crabs that keep the seconds killed, in the drowned clockworks (PitMidnight.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Midnight's kind: " + e, 81241631); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)

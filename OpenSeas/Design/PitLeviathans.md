@@ -1341,6 +1341,33 @@ layer is furnished with.
 - **Slain:** its three tail filaments in a brass inkstand like quills (OS_PitShusherQuills), silver, gold beads (the gilt
   it ate off the spines) and a book or two.
 
+### 36. Old Midnight — the drowned clockworks
+
+A chambered nautilus as big as a bandstand whose shell has grown into the face of a clock: ivory, ringed in brass,
+banded at its rim with a nautilus's brown flames, twelve hour marks and a thirteenth crowded in red between the twelve
+and the one; out of its aperture a leathery hood, a pinhole eye, a bundle of pale ringed arms, and two arms grown longer
+than the rest, stiff and black, with a clock hand's spade and ring at each tip. It keeps the clockworks' time.
+
+- **Why it comes:** by itself while divers are in the clockworks, faster between eleven at night and one in the
+  morning; sooner when they take the clock's own parts (a winding key, a pendulum bob, an hour bell, a driving weight:
+  they stop the clock); soonest when they kill the tick crabs that keep the seconds. Omen: every hour bell in the
+  clockworks strikes thirteen.
+- **The escapement:** far off, it comes on in jerks, four ticks along the line to the diver, each landing hard (blunt,
+  a short stun), and it is at the last. Step off its line between the ticks.
+- **The hands:** near, its hour hand and minute hand sweep round it, the minute hand long and fast, the hour hand short
+  and slow (cut). Stay ahead of the minute hand, or get inside it. Enraged, the minute hand goes the other way.
+- **The pendulum:** a long bob swings across the diver, back and forth, six times (blunt, a stun). Time it and step
+  through behind it.
+- **The chime:** rings of sound out from it one after another, every other one (a long stun: deafened). Stand between.
+- **Signature, midnight strikes:** twelve hours struck round it one by one, clockwise, each a lane out from it, so that
+  the gap goes round like a hand: follow it. Enraged, thirteen, and a second count the other way. At its last stand,
+  the chime too. Volley: the seconds follow you. Last stand: every bell at once.
+- **It fights to the end.**
+- **Dishes:** old midnight braised in its own chamber (cooked; WorkSpeedGlobal +0.15 for a day) and midnight sashimi
+  (raw; rest falls 30% slower for a day).
+- **Slain:** the face of its shell in a brass frame, its two black arms pinned across it as hands (OS_PitMidnightDial),
+  and what it had swallowed of the clockworks: steel, gold, components.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1434,5 +1461,5 @@ layer is furnished with.
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the kitchen, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the kitchen, the salt cathedral...)
    are still without one.

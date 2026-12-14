@@ -7990,4 +7990,183 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ Old Midnight (the drowned clockworks, sooner by winding the clock's own parts or killing the tick crabs that keep the seconds; PitMidnight.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Midnight</defName>
+    <label>Old Midnight</label>
+    <description>A chambered nautilus as big as a bandstand whose shell has grown into the face of a clock: ivory, numbered round its rim in black, ticking inside, with two of its arms grown longer than the rest, stiff and black, that sweep round in front of it like an hour hand and a minute hand. It keeps the drowned clockworks' time and comes up out of the works at midnight, if the clock is touched. Its arms and hood braise well in one of its own chambers; the hood is good raw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Midnight</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMidnightDial</defName>
+    <label>Old Midnight's dial</label>
+    <description>The face of Old Midnight's shell, sawn off whole and hung in a brass frame: an ivory dial with its twelve numbers and a thirteenth squeezed in between the twelve and the one, and its two long black arms pinned across it as hands. Something behind it still ticks, a little slow. A brass plate on the frame gives the date, and the depth, and the hour.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMidnightDial</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Midnight</defName>
+    <label>old midnight braised in its own chamber</label>
+    <description>Old Midnight's arms and hood cut in rounds and braised slow in one of its shell's own pearly chambers, sealed with a lid of dough, with dark stock and star anise, until the lid is opened at the table and the steam comes out all at once. Whoever eats it keeps good time at whatever they do, for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureMidnight</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_MidnightSashimi</defName>
+    <label>midnight sashimi</label>
+    <description>Old Midnight's hood, white and firm as ivory, sliced raw very thin and laid round a black plate in twelve slices like the hours of a dial, with two long strips of its arm across the middle as hands, pointing at twelve. Whoever eats it can stay up past midnight for a day and not feel it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureMidnightSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitMidnightBraise</defName>
+    <label>keeping good time</label>
+    <description>Old Midnight braised in its own chamber, and for a day the eater works quicker.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.78, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitMidnightAwake</defName>
+    <label>up past midnight</label>
+    <description>Midnight sashimi, and for a day the eater tires more slowly.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.8, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <restFallFactor>0.7</restFallFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Midnight</defName>
+    <label>make old midnight braised in its own chamber</label>
+    <description>Cut Old Midnight's arms and hood in rounds, seal them in one of its own shell's chambers under a dough lid with dark stock, and braise them slow. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Braising old midnight.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Midnight</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Midnight</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Midnight>1</OS_Dish_Signature_Midnight>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_MidnightSashimi</defName>
+    <label>make midnight sashimi</label>
+    <description>Slice Old Midnight's white hood raw and very thin and lay it round a black plate like the hours of a dial. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making midnight sashimi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Midnight</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Midnight</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_MidnightSashimi>1</OS_Dish_Signature_MidnightSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
