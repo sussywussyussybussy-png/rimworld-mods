@@ -6035,7 +6035,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AuroraStar</defName>
     <label>aurora starfish</label>
-    <description>A dark green starfish dotted with glowing green that lies out on the cesspit's aurora shelf by day. At night, when the longnecks come, it puts its lights out and hides under the slate.</description>
+    <description>A dark green starfish, thick-armed and knobbled with plates, its lights running green to teal to violet down each arm like the aurora, that lies out on the cesspit's aurora shelf by day. At night, when the longnecks come, it puts its lights out and hides under the slate.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AuroraStar</texPath>
     </graphicData>
@@ -6795,7 +6795,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BoxJelly</defName>
     <label>box jelly</label>
-    <description>A small jelly, clear as glass and nearly invisible, with four eyes and a sting that stops hearts. It swims rather than drifts, and at night in the cesspit it comes to the lights of divers.</description>
+    <description>A small jelly, clear as glass and nearly invisible, its bell a box with rounded corners and a cluster of eyes low on each of its four faces, a bunch of long banded tentacles trailing from each corner, and a sting that stops hearts. It swims rather than drifts, and at night in the cesspit it comes to the lights of divers.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoxJelly</texPath>
     </graphicData>
@@ -8955,7 +8955,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BlueButton</defName>
     <label>blue button</label>
-    <description>A disc of blue the size of a coin, fringed with blue tentacles, that hangs from the underside of the upside-down sea in great drifts, like buttons spilled on a floor.</description>
+    <description>A disc the size of a coin, a golden float ringed like a cut tree with a scalloped rim of blue, fringed with blue tentacles each tipped with a knot of darker beads, that hangs from the underside of the upside-down sea in great drifts, like buttons spilled on a floor.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlueButton</texPath>
     </graphicData>
@@ -12447,7 +12447,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BarometerCrab</defName>
     <label>barometer groundhog</label>
-    <description>A groundhog, fat and brown, that burrows in the walls of the drowned weather station behind the barometers and pops up to sit on its haunches and look about at the water, as a groundhog looks at the sky to see whether winter is done. When the glass falls they all come up at once.</description>
+    <description>A groundhog gone to sea: the round furred head, little ears, buck teeth and whiskers of a groundhog on a plump brown body that runs back into a scaled tail and a fanned tail fin, its forepaws become brown fan fins, gill slits behind its cheek, and on its flank a pale ring marked like a barometer's dial. It burrows in the walls of the drowned weather station behind the barometers and pops up to hang in the water and look about, as a groundhog looks at the sky to see whether winter is done. When the glass falls they all come up at once.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarometerCrab</texPath>
     </graphicData>
