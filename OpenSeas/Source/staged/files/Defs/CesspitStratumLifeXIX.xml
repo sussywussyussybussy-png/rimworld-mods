@@ -29,7 +29,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PetroleumFly</defName>
     <label>petroleum fly</label>
-    <description>A petroleum fly of the tar pits: a small glossy black fly with smoky wings and red eyes, the one insect in the world that lives in crude oil. Its larvae swim in the tar and eat whatever gets stuck in it; the flies walk about on top, picking their feet up and putting them down as if the tar were a kitchen floor, where a deer would sink.</description>
+    <description>A petroleum fly of the tar pits: a small glossy black fly with smoky wings and red eyes, the one insect in the world that lives in crude oil. Its larvae swim in the tar and eat whatever gets stuck in it; the flies walk about on top, picking their feet up and putting them down as if the tar were a kitchen floor, where a deer would sink. Its abdomen ends in a tiny tail fin with a fringe of fin along its back, and it swims through the oil as well as walking on it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PetroleumFly</texPath>
     </graphicData>

@@ -84,6 +84,9 @@ until the cesspit is "PERFECT".
     covers, draw the fish parts in yourself or rerun marinify on it (after moving BASE past the redraw). The side
     views it skips (`east=False`: upright birds, the clinging indri, the hanging fruit bat, the raised-wing
     butterflies and moths, the dung beetle) need a hand redraw with fins.
+    Descriptions say so too: every marinified creature's FishKinds text and def description end with a sentence
+    naming its fish parts (tail fin, dorsal fin, gills, scales) as its picture shows them. Write one for any new
+    creature that started as a land animal.
 
 ## Layout toolkit (PitLayouts.cs / PitPlaces*.cs)
 

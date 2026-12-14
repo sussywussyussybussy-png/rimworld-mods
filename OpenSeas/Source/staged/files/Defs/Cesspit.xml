@@ -5927,7 +5927,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GhostShrimp</defName>
     <label>ghost glass lizard</label>
-    <description>A long legless lizard, pale and frosted like the spires of the cesspit's glass forest, that a diver takes for a snake until it blinks. Whoever grabs its tail is left holding the tail, still wriggling, while the rest of it slips away.</description>
+    <description>A long legless lizard, pale and frosted like the spires of the cesspit's glass forest, that a diver takes for a snake until it blinks. Whoever grabs its tail is left holding the tail, still wriggling, while the rest of it slips away. It has a frosted tail fin, a fin all along its back and gills like an eel's, and the tail it leaves behind keeps its fin.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostShrimp</texPath>
     </graphicData>
@@ -6047,7 +6047,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CinderCrab</defName>
     <label>cinder bombardier beetle</label>
-    <description>A bombardier beetle as long as a hand, its wing cases black and blotched with glowing orange like coals not quite out. It picks at the cracks of the cesspit's lava gardens by day; those who have bothered one remember the pop, and the smell.</description>
+    <description>A bombardier beetle as long as a hand, its wing cases black and blotched with glowing orange like coals not quite out. It picks at the cracks of the cesspit's lava gardens by day; those who have bothered one remember the pop, and the smell. Its abdomen ends in a small black tail fin with a fringe of fin along its back, so it swims from crack to crack.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CinderCrab</texPath>
     </graphicData>
@@ -6059,7 +6059,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LavaNewt</defName>
     <label>lava newt</label>
-    <description>A black newt as long as a dog, its skin cracked all over with glowing orange and its feathery gills red. It lives in the boiling water of the cesspit's lava gardens and comes out at night, in a temper.</description>
+    <description>A black newt as long as a dog, its skin cracked all over with glowing orange and its feathery gills red. It lives in the boiling water of the cesspit's lava gardens and comes out at night, in a temper. Its tail ends in a fish's forked fin and a dorsal fin runs along its cracked back.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LavaNewt</texPath>
     </graphicData>
@@ -6071,7 +6071,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TarBeetle</defName>
     <label>tar diving beetle</label>
-    <description>A glossy blue-black diving beetle as big as a hand. By day it rows over the cesspit's tar pits with its hairy back legs, quite at home where everything else is stuck.</description>
+    <description>A glossy blue-black diving beetle as big as a hand. By day it rows over the cesspit's tar pits with its hairy back legs, quite at home where everything else is stuck. Its abdomen ends in a small tail fin with a fringe of fin along its back, which it steers by.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarBeetle</texPath>
     </graphicData>
@@ -6095,7 +6095,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrimstoneShrimp</defName>
     <label>brimstone alkali fly</label>
-    <description>A small stout alkali fly, olive dusted with sulphur yellow, that walks straight down into the cesspit's sulphur springs wrapped in a silvery bubble of air. By day the yellow crusts are grey with them, thousands to a stone.</description>
+    <description>A small stout alkali fly, olive dusted with sulphur yellow, that walks straight down into the cesspit's sulphur springs wrapped in a silvery bubble of air. By day the yellow crusts are grey with them, thousands to a stone. Its abdomen has grown a small tail fin and a fringe of dorsal fin, which is how it steers in its bubble.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrimstoneShrimp</texPath>
     </graphicData>
@@ -6107,7 +6107,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SulphurBell</defName>
     <label>sulphur fire beetle</label>
-    <description>A long brown fire beetle with two round lamps on its shoulders that shine a sulphur yellow-green. At night they climb up off the cesspit's springs in drifts, each a pair of eyes in the dark, and the floor seems to be watched from everywhere.</description>
+    <description>A long brown fire beetle with two round lamps on its shoulders that shine a sulphur yellow-green. At night they climb up off the cesspit's springs in drifts, each a pair of eyes in the dark, and the floor seems to be watched from everywhere. Its abdomen ends in a small tail fin with a fringe of fin along its back, and the drifts swim up off the springs.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SulphurBell</texPath>
     </graphicData>
@@ -6351,7 +6351,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CloakSquid</defName>
     <label>cloak spectral bat</label>
-    <description>A big blood-red hunting bat with huge ears and broad dark wings it wraps round itself like a cloak. At night it hangs among the chains of the cesspit's glowing curtain, wrapped and still, until something drifts too close.</description>
+    <description>A big blood-red hunting bat with huge ears and broad dark wings it wraps round itself like a cloak. At night it hangs among the chains of the cesspit's glowing curtain, wrapped and still, until something drifts too close. Its wings are its fins now, with a small tail fin behind and gills at the throat, and it swims through the curtain as a bat flies.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloakSquid</texPath>
     </graphicData>
@@ -6363,7 +6363,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineShrimp</defName>
     <label>brine fire ant</label>
-    <description>A little red-brown ant with a sting. On the cesspit's brine lake thousands of them lock their legs together into a raft, the queen and the young in the middle, and by day the rafts drift along the shore like red clouds.</description>
+    <description>A little red-brown ant with a sting. On the cesspit's brine lake thousands of them lock their legs together into a raft, the queen and the young in the middle, and by day the rafts drift along the shore like red clouds. Each ant has a little tail fin and a fringe of fin along the abdomen, and gills at the waist; a raft that breaks up swims back together.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineShrimp</texPath>
     </graphicData>
@@ -6411,7 +6411,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BarnacleTurtle</defName>
     <label>barnacle desmostylus</label>
-    <description>A heavy grey-brown beast like a long-snouted hippo, with short tusks, so slow that the cesspit's ship graveyard has started to grow on it. By day it wades from wreck to wreck scraping weed off the planking, its own back crusted with barnacles like a hull.</description>
+    <description>A heavy grey-brown beast like a long-snouted hippo, with short tusks, so slow that the cesspit's ship graveyard has started to grow on it. By day it wades from wreck to wreck scraping weed off the planking, its own back crusted with barnacles like a hull. Its rump is scaled like a fish's, with a broad tail fin and a low dorsal fin under the barnacles, and gills behind its little eyes; it has not breathed air in a long time.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarnacleTurtle</texPath>
     </graphicData>
@@ -6579,7 +6579,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MoonSpider</defName>
     <label>silver moonrat</label>
-    <description>A moonrat, kin to the hedgehog though shaped like a rat, white-faced and silvery grey with a long naked tail. It noses over the dust of the cesspit's hollow moon, leaving footprints like stitches, and it always smells strongly of onions.</description>
+    <description>A moonrat, kin to the hedgehog though shaped like a rat, white-faced and silvery grey with a long naked tail. It noses over the dust of the cesspit's hollow moon, leaving footprints like stitches, and it always smells strongly of onions. Its naked tail ends in a silvery forked fin, a dorsal fin runs along its back and gill slits open behind its white face.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MoonSpider</texPath>
     </graphicData>
@@ -6603,7 +6603,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MawNewt</defName>
     <label>maw solifuge</label>
-    <description>A hairy pale-tan solifuge, not a spider though people call it one, with two enormous red-marked jaws that work like shears. It lives among the great teeth of the cesspit's black maw and runs, faster than anything there, to whatever the teeth have caught.</description>
+    <description>A hairy pale-tan solifuge, not a spider though people call it one, with two enormous red-marked jaws that work like shears. It lives among the great teeth of the cesspit's black maw and runs, faster than anything there, to whatever the teeth have caught. Its abdomen ends in a small tail fin with a fringe of fin along its back, which is how it is faster than anything else among the teeth.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MawNewt</texPath>
     </graphicData>
@@ -6675,7 +6675,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Tuskwhale</defName>
     <label>frost muskrat</label>
-    <description>A stocky brown muskrat with glossy fur that water runs off. A family of them lives under the roof of the cesspit's ice grotto, and by day they come up one after another to breathe at the silvery pockets of air caught in the cracks.</description>
+    <description>A stocky brown muskrat with glossy fur that water runs off. A family of them lives under the roof of the cesspit's ice grotto, and by day they come up one after another to breathe at the silvery pockets of air caught in the cracks. Its flat tail ends in a forked fin and a dorsal fin runs along its back, though it still comes up to the air pockets out of habit.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tuskwhale</texPath>
     </graphicData>
@@ -6711,7 +6711,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GargoyleRay</defName>
     <label>gargoyle flying dragon</label>
-    <description>A slender stone-grey flying dragon, a lizard with a wing of skin along each side. All day it sits flat on the roofs of the cesspit's sunken city looking exactly like a carving; at night it spreads its wings and glides from roof to roof.</description>
+    <description>A slender stone-grey flying dragon, a lizard with a wing of skin along each side. All day it sits flat on the roofs of the cesspit's sunken city looking exactly like a carving; at night it spreads its wings and glides from roof to roof. Its tail ends in a stone-grey fin, its wings of skin are fins now and it breathes through gills; on the roofs it is a carving, in the water a ray.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GargoyleRay</texPath>
     </graphicData>
@@ -7011,7 +7011,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WreckWraith</defName>
     <label>wreck potoo</label>
-    <description>A potoo, a night bird the grey of old wet timber, that sits bolt upright on a broken mast in the cesspit's ship graveyard with its eyes shut, exactly like the splintered spar. At night it calls, a long falling wail that divers have taken for the drowned.</description>
+    <description>A potoo, a night bird the grey of old wet timber, that sits bolt upright on a broken mast in the cesspit's ship graveyard with its eyes shut, exactly like the splintered spar. At night it calls, a long falling wail that divers have taken for the drowned. Its tail is a grey forked fin, a dorsal fin runs along its back and it has gills behind its wide beak, so it can sit on the mast under water as well as above it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckWraith</texPath>
     </graphicData>
@@ -7083,7 +7083,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlassSquid</defName>
     <label>glass springhare</label>
-    <description>A springhare, like a little kangaroo with long ears, its fur so pale and fine it looks spun from glass. In the cesspit's prism caves it glows pink, and at night the caves are full of pink sparks bounding over the crystal.</description>
+    <description>A springhare, like a little kangaroo with long ears, its fur so pale and fine it looks spun from glass. In the cesspit's prism caves it glows pink, and at night the caves are full of pink sparks bounding over the crystal. Its long tail ends in a fine forked fin, a dorsal fin runs down its back and gill slits open behind its ears; it bounds through the crystal and swims through the water between.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSquid</texPath>
     </graphicData>
@@ -7167,7 +7167,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DustBear</defName>
     <label>dust bear</label>
-    <description>A plump pale animal the size of a sheep, on eight stubby clawed legs, that ambles over the cesspit's hollow moon sucking at the dust. The creature it resembles is smaller than a grain of sand and cannot be killed; this one can, but only just.</description>
+    <description>A plump pale animal the size of a sheep, on eight stubby clawed legs, that ambles over the cesspit's hollow moon sucking at the dust. The creature it resembles is smaller than a grain of sand and cannot be killed; this one can, but only just. It has a little forked tail fin, a ridge of dorsal fin and gill slits at its round mouth, and it swims through the moon's dust as if it were water.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DustBear</texPath>
     </graphicData>
@@ -7215,7 +7215,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SkyRay</defName>
     <label>sky flying snake</label>
-    <description>A slender snake, sky-blue dotted with white like a sky of little clouds, that climbs the soft banks of the cesspit's drowned sky and flattens itself into a ribbon to glide off the top. They go in twos and threes, and are gone the moment a diver climbs up.</description>
+    <description>A slender snake, sky-blue dotted with white like a sky of little clouds, that climbs the soft banks of the cesspit's drowned sky and flattens itself into a ribbon to glide off the top. They go in twos and threes, and are gone the moment a diver climbs up. Its tail ends in a little fin and a fin runs all along its back like a ray's edge, and it breathes through gills, so it glides through the water as it glides through the sky.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SkyRay</texPath>
     </graphicData>
@@ -7275,7 +7275,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HallWarden</defName>
     <label>hall entelodont</label>
-    <description>An entelodont, a beast as big as a bull and built like a pig gone wrong, with an enormous head and bone-cracking teeth, grey as weathered statuary. By day it lies among the statues of the cesspit's drowned hall and is taken for one; at night it gets up.</description>
+    <description>An entelodont, a beast as big as a bull and built like a pig gone wrong, with an enormous head and bone-cracking teeth, grey as weathered statuary. By day it lies among the statues of the cesspit's drowned hall and is taken for one; at night it gets up. Its haunches are scaled like a fish's, with a broad tail fin and a tall dorsal fin, and gill slits open behind its huge jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HallWarden</texPath>
     </graphicData>
@@ -7311,7 +7311,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PetalAngel</defName>
     <label>petal hoverfly</label>
-    <description>A hoverfly as big as a sparrow, banded rose-pink and gold so that it passes for a bee, though it has no sting at all. In the glass garden below the cesspit's unbottom they hang perfectly still before the flowers, drinking, and then are gone.</description>
+    <description>A hoverfly as big as a sparrow, banded rose-pink and gold so that it passes for a bee, though it has no sting at all. In the glass garden below the cesspit's unbottom they hang perfectly still before the flowers, drinking, and then are gone. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it hovers in the water as it hovers in the air.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PetalAngel</texPath>
     </graphicData>
@@ -7395,7 +7395,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_VeinEel</defName>
     <label>vein Gila monster</label>
-    <description>A Gila monster, a heavy, slow lizard as long as an arm, beaded blue-black and banded the red of the floor, that spends the day buried in the cesspit's beating heart. It does everything slowly, biting included, and once it has hold it does not let go.</description>
+    <description>A Gila monster, a heavy, slow lizard as long as an arm, beaded blue-black and banded the red of the floor, that spends the day buried in the cesspit's beating heart. It does everything slowly, biting included, and once it has hold it does not let go. Its thick tail ends in a fin, a dorsal fin runs along its beaded back and it breathes through gills, buried in the floor.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VeinEel</texPath>
     </graphicData>
@@ -7455,7 +7455,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GlassSnail</defName>
     <label>glass kakapo</label>
-    <description>A kakapo, a big fat parrot that cannot fly, bottle-green like old glass, that climbs the cesspit's glass garden grazing the moss off the flowers. It smells of honey and old cupboards, and walks up to divers to look at them and pull at their hoses.</description>
+    <description>A kakapo, a big fat parrot that cannot fly, bottle-green like old glass, that climbs the cesspit's glass garden grazing the moss off the flowers. It smells of honey and old cupboards, and walks up to divers to look at them and pull at their hoses. Its rump is scaled, its tail is a fish's forked fin, a dorsal fin rises along its back and gill slits open behind its owlish face, so it climbs the glass and swims back down it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassSnail</texPath>
     </graphicData>
@@ -7479,7 +7479,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RustStar</defName>
     <label>rust okapi</label>
-    <description>An okapi, a big shy animal like a short-necked giraffe, red-brown as rust with zebra stripes on its legs. Alone, it licks the rust off the cesspit's field of bells, so wherever it has been the bells shine. It is very rarely seen.</description>
+    <description>An okapi, a big shy animal like a short-necked giraffe, red-brown as rust with zebra stripes on its legs. Alone, it licks the rust off the cesspit's field of bells, so wherever it has been the bells shine. It is very rarely seen. Its hind quarters are scaled like a fish's under the stripes, with a broad tail fin and a dorsal fin, and gill slits open behind its big ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RustStar</texPath>
     </graphicData>
@@ -7611,7 +7611,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Reflection</defName>
     <label>reflection horned frog</label>
-    <description>A horned frog as broad as a table, its skin silvered like the cesspit's mirror floor, that settles in at night until only its eyes show. A diver walking over it sees their own face looking up; then it rises, and the reflection is all mouth.</description>
+    <description>A horned frog as broad as a table, its skin silvered like the cesspit's mirror floor, that settles in at night until only its eyes show. A diver walking over it sees their own face looking up; then it rises, and the reflection is all mouth. Its hind end has grown a fish's tail and fin, a dorsal fin runs along its back and it breathes through gills, so it can lie buried as long as it likes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Reflection</texPath>
     </graphicData>
@@ -7995,7 +7995,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineSkater</defName>
     <label>brine basilisk</label>
-    <description>A basilisk, a slender grey-green lizard salted white, with a tall crest and a sail down its back. At night it runs straight across the cesspit's brine lake on its hind feet, so fast it never sinks, the only thing that touches the brine and is not pickled.</description>
+    <description>A basilisk, a slender grey-green lizard salted white, with a tall crest and a sail down its back. At night it runs straight across the cesspit's brine lake on its hind feet, so fast it never sinks, the only thing that touches the brine and is not pickled. Its crested tail ends in a fin, its back sail is now a true dorsal fin and it breathes through gill slits behind the jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineSkater</texPath>
     </graphicData>
@@ -8307,7 +8307,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Sexton</defName>
     <label>sexton naked mole-rat</label>
-    <description>A naked mole-rat the size of a dog, pink, wrinkled and hairless, with yellow teeth that grow outside its lips. A colony of them keeps the cesspit's drowned hall, going over it at night in a slow line and dragging off whatever has died. Where it goes, nobody has looked.</description>
+    <description>A naked mole-rat the size of a dog, pink, wrinkled and hairless, with yellow teeth that grow outside its lips. A colony of them keeps the cesspit's drowned hall, going over it at night in a slow line and dragging off whatever has died. Where it goes, nobody has looked. Its hairless tail ends in a round pink fin, a low dorsal fin runs along its wrinkled back and gill slits open behind its teeth.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sexton</texPath>
     </graphicData>
@@ -8331,7 +8331,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CandleJelly</defName>
     <label>candle honeyguide</label>
-    <description>A honeyguide, a small olive-brown bird with a yellow patch at the shoulder like a candle flame, that eats wax. It goes along the cesspit's drowned library shelves at night from one old candle stub to the next, peering at the spines as if reading them.</description>
+    <description>A honeyguide, a small olive-brown bird with a yellow patch at the shoulder like a candle flame, that eats wax. It goes along the cesspit's drowned library shelves at night from one old candle stub to the next, peering at the spines as if reading them. Its tail is a small olive forked fin, and it has gills behind its yellow shoulder patch.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CandleJelly</texPath>
     </graphicData>
@@ -8367,7 +8367,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Clapper</defName>
     <label>clapper oropendola</label>
-    <description>An oropendola, a crow-sized bird, black and chestnut with a bright yellow tail, that hangs its long woven nest inside a bell in the cesspit's field of bells, where the clapper would be. Each time one goes in or out the nest swings and the bell rings.</description>
+    <description>An oropendola, a crow-sized bird, black and chestnut with a bright yellow tail, that hangs its long woven nest inside a bell in the cesspit's field of bells, where the clapper would be. Each time one goes in or out the nest swings and the bell rings. Its bright yellow tail ends in a brown forked fin and it has gills behind its beak; it never comes up out of the bells.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Clapper</texPath>
     </graphicData>
@@ -8379,7 +8379,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PortholeOctopus</defName>
     <label>porthole jumping spider</label>
-    <description>A furry jumping spider the size of a cat, black striped with brass, with two huge round eyes like portholes. It lives in old diving helmets in the cesspit's field of bells, sits in a porthole at night looking out, and is curious about divers above all.</description>
+    <description>A furry jumping spider the size of a cat, black striped with brass, with two huge round eyes like portholes. It lives in old diving helmets in the cesspit's field of bells, sits in a porthole at night looking out, and is curious about divers above all. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it swims out of its helmet to look at divers more closely.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PortholeOctopus</texPath>
     </graphicData>
@@ -8415,7 +8415,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SnowballSunfish</defName>
     <label>snowball manul</label>
-    <description>A manul, a small wild cat so round and so thick with frosted fur that it looks like a snowball with ears, and a flat face cross with everything. Now and then it pads the ledges of the cesspit's ice grotto, glaring down. It does not want company, and it says so.</description>
+    <description>A manul, a small wild cat so round and so thick with frosted fur that it looks like a snowball with ears, and a flat face cross with everything. Now and then it pads the ledges of the cesspit's ice grotto, glaring down. It does not want company, and it says so. Its tail is a round frosted fin, a dorsal fin stands up from its fur and gill slits open behind its cross flat face.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SnowballSunfish</texPath>
     </graphicData>
@@ -8643,7 +8643,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PickledPlesiosaur</defName>
     <label>pickled great auk</label>
-    <description>A great auk, though the last of them above were killed long ago, standing on a rock. This one is in the cesspit's brine lake, pale and salted through like a pickle, and now and then it comes up, blinking, as if unsure what year it is.</description>
+    <description>A great auk, though the last of them above were killed long ago, standing on a rock. This one is in the cesspit's brine lake, pale and salted through like a pickle, and now and then it comes up, blinking, as if unsure what year it is. Lying along the brine it swims like a fish, with a tail fin, a dorsal fin and gills, which is how it has kept so long.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PickledPlesiosaur</texPath>
     </graphicData>
@@ -8703,7 +8703,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PrismCuttle</defName>
     <label>prism kingfisher</label>
-    <description>A kingfisher as big as a goose, whose feathers hold no colour at all, only split light, so that it flashes blue and green and copper as it turns. It sits very still on a crystal in the cesspit's prism caves, then drops like a stone; out of the caves its feathers are only grey.</description>
+    <description>A kingfisher as big as a goose, whose feathers hold no colour at all, only split light, so that it flashes blue and green and copper as it turns. It sits very still on a crystal in the cesspit's prism caves, then drops like a stone; out of the caves its feathers are only grey. Its tail is a forked fin, a dorsal fin runs along its back and gills open behind its beak, so it drops like a stone and swims back up like a fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PrismCuttle</texPath>
     </graphicData>
@@ -8727,7 +8727,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WishingStar</defName>
     <label>wishing tanuki</label>
-    <description>A tanuki, a round soft raccoon dog with a black mask, glowing faintly from inside like a coal, as if it had swallowed a fallen star. It pads over the cesspit's starry dust leaving a shining track, and divers who touch one say they made a wish without meaning to.</description>
+    <description>A tanuki, a round soft raccoon dog with a black mask, glowing faintly from inside like a coal, as if it had swallowed a fallen star. It pads over the cesspit's starry dust leaving a shining track, and divers who touch one say they made a wish without meaning to. Its tail is a glowing lunate fin, a dorsal fin runs along its back and gill slits open behind its mask.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishingStar</texPath>
     </graphicData>
@@ -8775,7 +8775,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThunderRay</defName>
     <label>thunder teratorn</label>
-    <description>A teratorn, the biggest bird that ever flew, black, with wings as wide as a boat and white sparks crackling along its feathers. The old stories called it the thunderbird. It comes very rarely into the cesspit's drowned sky, and the water smells of storms for days after.</description>
+    <description>A teratorn, the biggest bird that ever flew, black, with wings as wide as a boat and white sparks crackling along its feathers. The old stories called it the thunderbird. It comes very rarely into the cesspit's drowned sky, and the water smells of storms for days after. Its tail is a great forked fin, a dorsal fin rises between its wings and gill slits open in its neck; its wings are as much fins as wings now.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThunderRay</texPath>
     </graphicData>
@@ -8895,7 +8895,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BroodEel</defName>
     <label>brood oviraptor</label>
-    <description>A feathered dinosaur the size of a man lying down, with a parrot's beak and a blue-grey crest. Its kind were named egg thieves by people who found one lying over a nest, when it was keeping the eggs warm; these lie over the egg orchard's fallen eggs, arms spread.</description>
+    <description>A feathered dinosaur the size of a man lying down, with a parrot's beak and a blue-grey crest. Its kind were named egg thieves by people who found one lying over a nest, when it was keeping the eggs warm; these lie over the egg orchard's fallen eggs, arms spread. Its tail feathers have become a broad tail fin, its back carries a dorsal fin and gill slits open under its crest; it lies over the eggs without ever needing to come up.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BroodEel</texPath>
     </graphicData>
@@ -8907,7 +8907,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EggWarden</defName>
     <label>egg warden bush dog</label>
-    <description>A low, heavy wild dog, like a badger on a dog's frame, dark red-brown and short in the leg. They patrol the egg orchard by night in twos and threes, keeping in touch through the dark with high whistles.</description>
+    <description>A low, heavy wild dog, like a badger on a dog's frame, dark red-brown and short in the leg. They patrol the egg orchard by night in twos and threes, keeping in touch through the dark with high whistles. Its short tail ends in a forked fin, a dorsal fin runs along its back and it has gills behind its whistle.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EggWarden</texPath>
     </graphicData>
@@ -8979,7 +8979,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KeelShark</defName>
     <label>keel ogre-faced spider</label>
-    <description>A spider as long as a man, thin and grey as a twig, with two enormous round black eyes that make it seem always to be looking straight at whoever is there. It hangs head-down from the upside-down sea at night, a square of white silk held out between its front legs.</description>
+    <description>A spider as long as a man, thin and grey as a twig, with two enormous round black eyes that make it seem always to be looking straight at whoever is there. It hangs head-down from the upside-down sea at night, a square of white silk held out between its front legs. Its abdomen ends in a tail fin and a fin runs along its back like a keel, and it hangs from the sea above as a fish hangs under a ledge.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KeelShark</texPath>
     </graphicData>
@@ -9111,7 +9111,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LadleEel</defName>
     <label>ladle shoveler</label>
-    <description>A duck with a glossy green head and a long black beak that widens at the tip like a ladle. In the drowned kitchen they paddle round and round in the great pots, two or three to a pot, so that every pot is always being stirred.</description>
+    <description>A duck with a glossy green head and a long black beak that widens at the tip like a ladle. In the drowned kitchen they paddle round and round in the great pots, two or three to a pot, so that every pot is always being stirred. Its tail is a forked fin, a dorsal fin runs along its back and gill slits open behind its green head; it stirs the pots from under the surface as well as on it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LadleEel</texPath>
     </graphicData>
@@ -9147,7 +9147,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SteamJelly</defName>
     <label>steam luna moth</label>
-    <description>A pale green moth as broad as two hands, its hind wings drawn out into long curling tails. At night they come down to the drowned kitchen's stoves for the warmth and rise off them in clouds that look, from across the room, like steam.</description>
+    <description>A pale green moth as broad as two hands, its hind wings drawn out into long curling tails. At night they come down to the drowned kitchen's stoves for the warmth and rise off them in clouds that look, from across the room, like steam. Its body has grown a small tail fin and a fringe of fin under its wings, and its long tails trail behind it in the water like streamers.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SteamJelly</texPath>
     </graphicData>
@@ -9267,7 +9267,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BucketCrab</defName>
     <label>bucket sandgrouse</label>
-    <description>A plump, sandy, pigeon-like bird with an orange face, whose kind carry water home in their soaked belly feathers. On the wishing floor they wade into any bucket that comes down out of the dark, then fly off to whichever of their kind is thirsty.</description>
+    <description>A plump, sandy, pigeon-like bird with an orange face, whose kind carry water home in their soaked belly feathers. On the wishing floor they wade into any bucket that comes down out of the dark, then fly off to whichever of their kind is thirsty. Its tail is a forked fin and gill slits open behind its orange face; its belly feathers hold water, and so do the gills.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BucketCrab</texPath>
     </graphicData>
@@ -9375,7 +9375,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TankJelly</defName>
     <label>tank barn owl</label>
-    <description>A pale barn owl with a white heart-shaped face. At night they perch on the upturned aquarium's dry tanks and press their faces to the glass for hours, watching the lit lamps, the chairs and the little painted town inside.</description>
+    <description>A pale barn owl with a white heart-shaped face. At night they perch on the upturned aquarium's dry tanks and press their faces to the glass for hours, watching the lit lamps, the chairs and the little painted town inside. Its tail is a pale forked fin, a dorsal fin runs along its back and gill slits open behind its heart-shaped face, so it is as much a fish as anything inside the tanks.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TankJelly</texPath>
     </graphicData>
@@ -9627,7 +9627,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GhostLightJelly</defName>
     <label>ghost-light fennec</label>
-    <description>A cream-coloured fox no bigger than a cat, with ears half the size of the rest of it. At night one sits alone on the drowned theatre's empty stage, its eyes shining like a ghost light and its great ears turning; people say it hears the ghosts perform.</description>
+    <description>A cream-coloured fox no bigger than a cat, with ears half the size of the rest of it. At night one sits alone on the drowned theatre's empty stage, its eyes shining like a ghost light and its great ears turning; people say it hears the ghosts perform. Its brush of a tail is a pale lunate fin, a dorsal fin runs along its back and gills open below its great ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GhostLightJelly</texPath>
     </graphicData>
@@ -9639,7 +9639,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Understudy</defName>
     <label>understudy margay</label>
-    <description>A slender spotted cat with huge dark eyes that has learned every voice in every play in the drowned theatre. When it is not hunting it performs every part, alone, to an empty house, and seems to want somebody to stay to the end and clap.</description>
+    <description>A slender spotted cat with huge dark eyes that has learned every voice in every play in the drowned theatre. When it is not hunting it performs every part, alone, to an empty house, and seems to want somebody to stay to the end and clap. Its long tail ends in a spotted forked fin, a dorsal fin runs along its back and gill slits open behind its jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Understudy</texPath>
     </graphicData>
@@ -9651,7 +9651,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FootlightSnail</defName>
     <label>footlight firefly</label>
-    <description>A soft dark beetle as long as a hand, its belly a lantern that glows warm amber. At night they settle in a line along the front of the drowned theatre's stage, lanterns down, and light it from below as footlights do, flashing all together when one is touched.</description>
+    <description>A soft dark beetle as long as a hand, its belly a lantern that glows warm amber. At night they settle in a line along the front of the drowned theatre's stage, lanterns down, and light it from below as footlights do, flashing all together when one is touched. Its abdomen ends in a small tail fin with a fringe of fin along its back, so a line of them can swim into place along the stage.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FootlightSnail</texPath>
     </graphicData>
@@ -9663,7 +9663,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Diva</defName>
     <label>diva indri</label>
-    <description>An indri, the biggest of the lemurs, black and white like a dress for the opera, with great green eyes. Very rarely she climbs onto the drowned theatre's stage, holds out her long arms and sings, and everything in the place stops to listen; some of the creatures weep.</description>
+    <description>An indri, the biggest of the lemurs, black and white like a dress for the opera, with great green eyes. Very rarely she climbs onto the drowned theatre's stage, holds out her long arms and sings, and everything in the place stops to listen; some of the creatures weep. In the water she is half a fish, with a scaled tail and a fan of a tail fin, a dorsal fin and gills, and she swims up to the stage.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Diva</texPath>
     </graphicData>
@@ -10083,7 +10083,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CalliopeWhale</defName>
     <label>calliope iguana</label>
-    <description>A vast old marine iguana, longer than a cart, its scales patched with gold like a carousel dragon's paintwork. Very rarely it comes to the drowned fairground, and when it snorts out salt its nose plays a wheezing steam-organ tune, and every carousel starts to turn.</description>
+    <description>A vast old marine iguana, longer than a cart, its scales patched with gold like a carousel dragon's paintwork. Very rarely it comes to the drowned fairground, and when it snorts out salt its nose plays a wheezing steam-organ tune, and every carousel starts to turn. Its long tail ends in a pale fin, a pale dorsal fin runs down its back and it breathes through gills; the salt it snorts comes out of them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CalliopeWhale</texPath>
     </graphicData>
@@ -10131,7 +10131,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Escapologist</defName>
     <label>escapologist spiny mouse</label>
-    <description>A sandy mouse no longer than a finger, with big pink ears and a back of stiff pale spines. At night in the drowned menagerie it lets itself out of every cage in turn, by the lock if it must, and by morning it is asleep in the straw of a different one.</description>
+    <description>A sandy mouse no longer than a finger, with big pink ears and a back of stiff pale spines. At night in the drowned menagerie it lets itself out of every cage in turn, by the lock if it must, and by morning it is asleep in the straw of a different one. Its long tail ends in a tiny forked fin, its spines rise into a dorsal fin and gill slits open behind its ears, so it is out of every tank as well as every cage.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Escapologist</texPath>
     </graphicData>
@@ -10143,7 +10143,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TigerShark</defName>
     <label>man-eater dhole</label>
-    <description>A rust-red wild dog with a black bushy tail, whose kind whistle to each other like a keeper calling. This was the drowned menagerie's man-eater: its board said so, and it was kept behind a double row of bars and fed at seven every evening. Now it is out.</description>
+    <description>A rust-red wild dog with a black bushy tail, whose kind whistle to each other like a keeper calling. This was the drowned menagerie's man-eater: its board said so, and it was kept behind a double row of bars and fed at seven every evening. Now it is out. Its bushy tail ends in a forked fin, a dorsal fin runs along its back and gill slits open behind its jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TigerShark</texPath>
     </graphicData>
@@ -10287,7 +10287,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StairEel</defName>
     <label>stair wallcreeper</label>
-    <description>A grey bird the size of a sparrow with crimson wings it flicks half open at every hop, like a little red flame along a wall. It goes down the drowned lighthouse's spiral stair step by step, always down; those who follow and count find one more step than last time.</description>
+    <description>A grey bird the size of a sparrow with crimson wings it flicks half open at every hop, like a little red flame along a wall. It goes down the drowned lighthouse's spiral stair step by step, always down; those who follow and count find one more step than last time. Its tail is a small forked fin and it has gills behind its beak; it hops down the stair and swims down the well of it.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StairEel</texPath>
     </graphicData>
@@ -10419,7 +10419,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Lifeguard</defName>
     <label>lifeguard capybara</label>
-    <description>A capybara the size of a pony, square-nosed and utterly calm, that very rarely sits up in the drowned lido's high lifeguard chair and watches the pools. When anything looks like making trouble it whistles, PHWEEE, and the thing thinks better of it.</description>
+    <description>A capybara the size of a pony, square-nosed and utterly calm, that very rarely sits up in the drowned lido's high lifeguard chair and watches the pools. When anything looks like making trouble it whistles, PHWEEE, and the thing thinks better of it. Its rump is scaled, its stub of a tail is a broad fin, a dorsal fin stands along its back and gill slits open behind its square face; it could swim to anyone in trouble.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Lifeguard</texPath>
     </graphicData>
@@ -10467,7 +10467,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LiftAngler</defName>
     <label>lift-operator spider</label>
-    <description>A diving bell spider as big as a dog, velvet maroon banded with brass, that spins a shining bell of air as big as a lift car in the drowned department store's lift shaft, and calls the floors in a voice like bubbles.</description>
+    <description>A diving bell spider as big as a dog, velvet maroon banded with brass, that spins a shining bell of air as big as a lift car in the drowned department store's lift shaft, and calls the floors in a voice like bubbles. Its abdomen ends in a tail fin with a fringe of fin along its back, so it rides its bell up and down the shaft and swims out at every floor.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LiftAngler</texPath>
     </graphicData>
@@ -10479,7 +10479,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FurCuttle</defName>
     <label>fur-coat sloth</label>
-    <description>A shaggy sloth, green with the weed in its fur, that hangs by its long claws from the drowned department store's rails among the old fur coats and looks exactly like one. It comes slowly over to anyone who stands still nearby, as if to see what kind of coat they are.</description>
+    <description>A shaggy sloth, green with the weed in its fur, that hangs by its long claws from the drowned department store's rails among the old fur coats and looks exactly like one. It comes slowly over to anyone who stands still nearby, as if to see what kind of coat they are. Its back carries a weedy dorsal fin, its rump a small tail fin and gills open in its fur; it moves as slowly in the water as on the rails.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FurCuttle</texPath>
     </graphicData>
@@ -10539,7 +10539,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrreryFish</defName>
     <label>orrery whirligig</label>
-    <description>A glossy blue-black whirligig beetle spotted gold like a little planet. A dozen go round the drowned planetarium's projectors together, each in its own orbit, near ones fast and far ones slow, and anyone who stands still among them is orbited instead.</description>
+    <description>A glossy blue-black whirligig beetle spotted gold like a little planet. A dozen go round the drowned planetarium's projectors together, each in its own orbit, near ones fast and far ones slow, and anyone who stands still among them is orbited instead. Each has a little tail fin and a fringe of fin along its back, and they swim their orbits rather than skate them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrreryFish</texPath>
     </graphicData>
@@ -10671,7 +10671,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WallflowerWhale</defName>
     <label>wallflower tapir</label>
-    <description>A shy lilac-grey tapir as big as a carriage that very rarely comes into the drowned ballroom and sits all night on a little gold chair by the wall, much too big for it, while everybody dances. If anyone ever asked it, it would look behind itself to see who they meant.</description>
+    <description>A shy lilac-grey tapir as big as a carriage that very rarely comes into the drowned ballroom and sits all night on a little gold chair by the wall, much too big for it, while everybody dances. If anyone ever asked it, it would look behind itself to see who they meant. Its hind quarters are scaled, with a broad tail fin and a dorsal fin, and gill slits open behind its short trunk.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WallflowerWhale</texPath>
     </graphicData>
@@ -10755,7 +10755,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DryerSeal</defName>
     <label>dryer bear</label>
-    <description>A big bear with thick cream fur, fluffy as a towel straight out of the dryer and warm all through, found very rarely asleep in the drowned launderette's biggest dryer. How a bear came to the bottom of the cesspit nobody knows. It should not, on any account, be woken.</description>
+    <description>A big bear with thick cream fur, fluffy as a towel straight out of the dryer and warm all through, found very rarely asleep in the drowned launderette's biggest dryer. How a bear came to the bottom of the cesspit nobody knows. It should not, on any account, be woken. Under the fluffy fur it has a broad tail fin, a dorsal fin and gills, which is how it sleeps on at the bottom of the cesspit.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DryerSeal</texPath>
     </graphicData>
@@ -10791,7 +10791,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HopscotchSnail</defName>
     <label>hopscotch frog</label>
-    <description>A frog from the drowned school, pale grey-green, marked across the back with a hopscotch grid half rubbed out. It goes round the playground one hop to a square, never treading on a line, and on sports day, nobody sees how, it sometimes wins.</description>
+    <description>A frog from the drowned school, pale grey-green, marked across the back with a hopscotch grid half rubbed out. It goes round the playground one hop to a square, never treading on a line, and on sports day, nobody sees how, it sometimes wins. Its hind end is a fish's tail and fin, and it has a dorsal fin and gills; it hops the squares and swims the lines.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HopscotchSnail</texPath>
     </graphicData>
@@ -10827,7 +10827,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HeadmasterShark</defName>
     <label>headmaster marabou</label>
-    <description>A marabou stork as tall as a man, black like a gown behind and white like a collar in front, with a great long bill for looking down at people along. It comes down the drowned school's corridors at night with a sound like a gown swishing.</description>
+    <description>A marabou stork as tall as a man, black like a gown behind and white like a collar in front, with a great long bill for looking down at people along. It comes down the drowned school's corridors at night with a sound like a gown swishing. Its tail is a black forked fin, its back carries a dorsal fin and gill slits open in its bare neck; it swims the corridors as gravely as it walked them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HeadmasterShark</texPath>
     </graphicData>
@@ -10839,7 +10839,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LollipopWhale</defName>
     <label>lollipop elephant</label>
-    <description>A vast white elephant spotted bright yellow like a crossing patrol's coat, that very rarely comes and waits at the drowned school's gate, quite still, as if for the bell. Elephants swim, and remember everyone.</description>
+    <description>A vast white elephant spotted bright yellow like a crossing patrol's coat, that very rarely comes and waits at the drowned school's gate, quite still, as if for the bell. Elephants swim, and remember everyone. Its hind quarters are scaled, with a tail fin and a dorsal fin, and gill slits open behind its great ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LollipopWhale</texPath>
     </graphicData>
@@ -10887,7 +10887,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HawkmothSquid</defName>
     <label>hawkmoth bat</label>
-    <description>A nectar bat, dusty brown and soft as a moth, that comes into the drowned greenhouse only at night and hovers at the glass, looking up at the colony's lamps far above as if they were flowers.</description>
+    <description>A nectar bat, dusty brown and soft as a moth, that comes into the drowned greenhouse only at night and hovers at the glass, looking up at the colony's lamps far above as if they were flowers. Its wings are its fins now, with a small tail fin behind and gills at its throat, and it hovers at the glass as a fish hangs in a current.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HawkmothSquid</texPath>
     </graphicData>
@@ -10911,7 +10911,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThornShark</defName>
     <label>thorn shrike</label>
-    <description>A shrike as big as a man, the butcher bird, ash-grey with a black mask through its eyes, that comes down the drowned greenhouse's aisles at night. What it finds among the beds it hangs on the thorns of the roses, to keep.</description>
+    <description>A shrike as big as a man, the butcher bird, ash-grey with a black mask through its eyes, that comes down the drowned greenhouse's aisles at night. What it finds among the beds it hangs on the thorns of the roses, to keep. Its tail is a grey forked fin, a dorsal fin runs along its back and gill slits open behind its mask.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThornShark</texPath>
     </graphicData>
@@ -10923,7 +10923,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_OrchidWhale</defName>
     <label>orchid armadillo</label>
-    <description>A pink fairy armadillo grown as long as the house, its shell so thin the light comes through it, flushed orchid pink. Very rarely it lies along the drowned greenhouse's glass roof, and the whole house goes pink.</description>
+    <description>A pink fairy armadillo grown as long as the house, its shell so thin the light comes through it, flushed orchid pink. Very rarely it lies along the drowned greenhouse's glass roof, and the whole house goes pink. Behind its shell it has a fish's scaled tail and tail fin, with a dorsal fin and gills.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OrchidWhale</texPath>
     </graphicData>
@@ -10971,7 +10971,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NewsreelSquid</defName>
     <label>newsreel parrot</label>
-    <description>A grey parrot scalloped paler like film grain, that perches before the drowned cinema's screen at night, does the fanfare itself, and reads the news in the clipped bright voice of an old newsreel, as if it had heard it all long ago.</description>
+    <description>A grey parrot scalloped paler like film grain, that perches before the drowned cinema's screen at night, does the fanfare itself, and reads the news in the clipped bright voice of an old newsreel, as if it had heard it all long ago. Its tail is a forked fin, a dorsal fin runs along its back and it has gills behind its beak; the news comes out in bubbles.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NewsreelSquid</texPath>
     </graphicData>
@@ -11019,7 +11019,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TinSoldierCrab</defName>
     <label>tin soldier ant</label>
-    <description>A soldier ant as long as a finger, enamelled like a tin soldier in red, brass and blue. They march in columns along the drowned toyshop's shelves, stiffly and in step, and turn about smartly at the end.</description>
+    <description>A soldier ant as long as a finger, enamelled like a tin soldier in red, brass and blue. They march in columns along the drowned toyshop's shelves, stiffly and in step, and turn about smartly at the end. Each has a small tail fin and a fringe of fin along its abdomen, and the columns swim in step as well as march.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TinSoldierCrab</texPath>
     </graphicData>
@@ -11043,7 +11043,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpinningTopSnail</defName>
     <label>spinning top phalarope</label>
-    <description>A phalarope, a small neat wading bird with a red band round its neck, that spins on the spot all day in the drowned toyshop, tight as a top and faintly humming, and never falls over.</description>
+    <description>A phalarope, a small neat wading bird with a red band round its neck, that spins on the spot all day in the drowned toyshop, tight as a top and faintly humming, and never falls over. Its tail is a small forked fin, a dorsal fin runs along its back and it has gills in its neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpinningTopSnail</texPath>
     </graphicData>
@@ -11067,7 +11067,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PuppetCuttle</defName>
     <label>puppet chameleon</label>
-    <description>A chameleon, rosy pink striped in blue like a puppet's painted coat, that walks the drowned toyshop at night in little jerks, as if somebody above were working its strings. It looks at a visitor with one eye, and then the other.</description>
+    <description>A chameleon, rosy pink striped in blue like a puppet's painted coat, that walks the drowned toyshop at night in little jerks, as if somebody above were working its strings. It looks at a visitor with one eye, and then the other. Its curled tail ends in a fin, a dorsal fin runs along its back and gill slits open behind its turret eyes; it swims as jerkily as it walks.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PuppetCuttle</texPath>
     </graphicData>
@@ -11079,7 +11079,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NutcrackerShark</defName>
     <label>nutcracker hyena</label>
-    <description>A spotted hyena, high in the shoulder and low in the haunch, with the strongest jaw of anything. It patrols the drowned toyshop at night and cracks whatever it catches, bones and all, like a nutcracker at Christmas.</description>
+    <description>A spotted hyena, high in the shoulder and low in the haunch, with the strongest jaw of anything. It patrols the drowned toyshop at night and cracks whatever it catches, bones and all, like a nutcracker at Christmas. Its tail ends in a forked fin, a dorsal fin stands along its sloping back and gill slits open behind its jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NutcrackerShark</texPath>
     </graphicData>
@@ -11091,7 +11091,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TeddySeal</defName>
     <label>teddy koala</label>
-    <description>A koala the size of a wardrobe, the warm brown of an old teddy bear and worn paler on the tummy where it has been held. Very rarely it comes into the drowned toyshop and sits on the bottom shelf, waiting to be picked.</description>
+    <description>A koala the size of a wardrobe, the warm brown of an old teddy bear and worn paler on the tummy where it has been held. Very rarely it comes into the drowned toyshop and sits on the bottom shelf, waiting to be picked. Under the worn fur it has a broad tail fin, a dorsal fin and gills, so it can wait on the shelf as long as it likes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TeddySeal</texPath>
     </graphicData>
@@ -11103,7 +11103,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CrustyCrab</defName>
     <label>crusty sparrow</label>
-    <description>A house sparrow, plump and quarrelsome, brown as a baked crust and flecked with flour, that hops along the drowned bakery's counters after crumbs and nests in the warm behind ovens nobody has looked behind in years.</description>
+    <description>A house sparrow, plump and quarrelsome, brown as a baked crust and flecked with flour, that hops along the drowned bakery's counters after crumbs and nests in the warm behind ovens nobody has looked behind in years. Its tail is a little brown forked fin and it has gills in its neck; it hops along the counters and swims between them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrustyCrab</texPath>
     </graphicData>
@@ -11115,7 +11115,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DoughJelly</defName>
     <label>dough camel</label>
-    <description>A dromedary the colour of risen dough, its one hump swelling and settling like a loaf proving. It wanders the drowned bakery and kneels down wherever it likes, as camels do, and gets up again, and kneels.</description>
+    <description>A dromedary the colour of risen dough, its one hump swelling and settling like a loaf proving. It wanders the drowned bakery and kneels down wherever it likes, as camels do, and gets up again, and kneels. Its rump is scaled, its tail ends in a fin and a dorsal fin rises behind the hump; gill slits open in its neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DoughJelly</texPath>
     </graphicData>
@@ -11127,7 +11127,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BunSnail</defName>
     <label>bun hedgehog</label>
-    <description>A hedgehog from the drowned bakery, brown and glossy as a glazed bun, that rolls up tight among the real buns whenever anything comes near. More than one diver has picked it up meaning to eat it.</description>
+    <description>A hedgehog from the drowned bakery, brown and glossy as a glazed bun, that rolls up tight among the real buns whenever anything comes near. More than one diver has picked it up meaning to eat it. Under its glazed spines it has a stubby round tail fin, a small dorsal fin and gill slits, and when it unrolls it swims off like a little bun-shaped fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BunSnail</texPath>
     </graphicData>
@@ -11151,7 +11151,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FlourCuttle</defName>
     <label>flour rabbit</label>
-    <description>A white rabbit, whiter still with flour, that lives in the drowned bakery's flour sacks and comes thumping out at night in a cloud of it, leaving everyone it passes white from head to foot.</description>
+    <description>A white rabbit, whiter still with flour, that lives in the drowned bakery's flour sacks and comes thumping out at night in a cloud of it, leaving everyone it passes white from head to foot. Its tail is a white forked fin, a dorsal fin runs along its back and gills open behind its long ears, flour coming out of them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FlourCuttle</texPath>
     </graphicData>
@@ -11175,7 +11175,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WeddingCakeWhale</defName>
     <label>wedding cake swan</label>
-    <description>A swan the size of a cart, its white feathers laid in smooth tiers like the icing of a wedding cake, pink here and there like sugar roses. Very rarely it sits along the drowned bakery's counter, as if waiting to be cut. Swans keep one mate all their lives.</description>
+    <description>A swan the size of a cart, its white feathers laid in smooth tiers like the icing of a wedding cake, pink here and there like sugar roses. Very rarely it sits along the drowned bakery's counter, as if waiting to be cut. Swans keep one mate all their lives. Its tail is a broad tiered fin, a dorsal fin rises along its back and gill slits open in its long neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeddingCakeWhale</texPath>
     </graphicData>
@@ -11187,7 +11187,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TripodCrab</defName>
     <label>tripod giraffe</label>
-    <description>A giraffe gone grey as a lens cap with age, that stands in the drowned photographer's studio with its legs braced out like a tripod, not moving, not blinking, for hours, as if waiting for somebody to say smile.</description>
+    <description>A giraffe gone grey as a lens cap with age, that stands in the drowned photographer's studio with its legs braced out like a tripod, not moving, not blinking, for hours, as if waiting for somebody to say smile. Its rump is scaled like a fish's, with a tail fin and a dorsal fin, and gill slits open in its long neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TripodCrab</texPath>
     </graphicData>
@@ -11211,7 +11211,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SepiaSnail</defName>
     <label>sepia moth</label>
-    <description>A moth as big as a hand, brown faded to cream at the edges like an old photograph, that settles on anything cloth in the drowned photographer's studio and leaves it a little browner and a little older.</description>
+    <description>A moth as big as a hand, brown faded to cream at the edges like an old photograph, that settles on anything cloth in the drowned photographer's studio and leaves it a little browner and a little older. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it drifts through the studio more like a fish than a moth.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SepiaSnail</texPath>
     </graphicData>
@@ -11235,7 +11235,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DarkroomCuttle</defName>
     <label>darkroom mole</label>
-    <description>A star-nosed mole, velvet-black and almost blind, the star on its nose glowing a deep safelight red. It goes along the drowned photographer's developing trays at night, and where its nose passes the pictures come up.</description>
+    <description>A star-nosed mole, velvet-black and almost blind, the star on its nose glowing a deep safelight red. It goes along the drowned photographer's developing trays at night, and where its nose passes the pictures come up. Its rump is scaled, its tail is a small black fin and gill slits open behind its glowing star, so it never comes up into the light.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DarkroomCuttle</texPath>
     </graphicData>
@@ -11247,7 +11247,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShutterShark</defName>
     <label>shutter owl</label>
-    <description>An eagle owl as big as a man, mottled black-brown as an old camera body, its huge orange eyes ringed like lenses in their barrels. When it blinks they shut with a click, like a shutter. It hunts the drowned photographer's studio at night.</description>
+    <description>An eagle owl as big as a man, mottled black-brown as an old camera body, its huge orange eyes ringed like lenses in their barrels. When it blinks they shut with a click, like a shutter. It hunts the drowned photographer's studio at night. Lying along the water it swims like a great fish, with a mottled tail fin, a dorsal fin and gills under its feathers.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShutterShark</texPath>
     </graphicData>
@@ -11271,7 +11271,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BellhopCrab</defName>
     <label>bellhop raccoon</label>
-    <description>A raccoon with a black bandit's mask and a patch of red on its crown like a bellhop's pillbox cap, that scurries about the drowned grand hotel's lobby with its clever black hands full, carrying things nobody asked it to carry.</description>
+    <description>A raccoon with a black bandit's mask and a patch of red on its crown like a bellhop's pillbox cap, that scurries about the drowned grand hotel's lobby with its clever black hands full, carrying things nobody asked it to carry. Its ringed tail ends in a forked fin, a dorsal fin stands along its back and it has gills behind its mask, so it carries its things about without ever coming up for air.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellhopCrab</texPath>
     </graphicData>
@@ -11355,7 +11355,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RollerCrab</defName>
     <label>roller stoat</label>
-    <description>A stoat gone cherry red with a white front like a skating dress and a black tail tip like a pompom, that goes about the drowned roller rink so low and so smooth on its little legs that it seems to be on wheels.</description>
+    <description>A stoat gone cherry red with a white front like a skating dress and a black tail tip like a pompom, that goes about the drowned roller rink so low and so smooth on its little legs that it seems to be on wheels. Its black-tipped tail ends in a forked fin, a dorsal fin runs along its back and gill slits open behind its ears; it glides round the rink as smoothly as a fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RollerCrab</texPath>
     </graphicData>
@@ -11403,7 +11403,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SkateKeyCuttle</defName>
     <label>skate-key cricket</label>
-    <description>A cricket as big as a mouse, the steel grey and silver of an old skate key, with a chirp like a key turning, click, click. It comes out at night in the drowned roller rink and goes about tightening whatever has come loose.</description>
+    <description>A cricket as big as a mouse, the steel grey and silver of an old skate key, with a chirp like a key turning, click, click. It comes out at night in the drowned roller rink and goes about tightening whatever has come loose. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it swims from loose wheel to loose wheel.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SkateKeyCuttle</texPath>
     </graphicData>
@@ -11415,7 +11415,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpeedSkateShark</defName>
     <label>speed-skate wolf</label>
-    <description>A wolf, long and lean and black, its yellow eyes and the tips of its ears and tail like the trim on a racing skater's suit. It goes round the drowned roller rink at night, faster and faster, always the same way round, and never once turns back.</description>
+    <description>A wolf, long and lean and black, its yellow eyes and the tips of its ears and tail like the trim on a racing skater's suit. It goes round the drowned roller rink at night, faster and faster, always the same way round, and never once turns back. Its tail is a black forked fin, a dorsal fin runs along its back and gill slits open behind its jaw; it goes round the rink like a shark round a tank.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpeedSkateShark</texPath>
     </graphicData>
@@ -11439,7 +11439,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SundaeCrab</defName>
     <label>sundae guinea pig</label>
-    <description>A guinea pig, round as a scoop and patched in strawberry, cream and chocolate like a sundae, with a tuft of cherry-red hair on its crown. It potters about under the little wire chairs of the drowned ice-cream parlour, squeaking.</description>
+    <description>A guinea pig, round as a scoop and patched in strawberry, cream and chocolate like a sundae, with a tuft of cherry-red hair on its crown. It potters about under the little wire chairs of the drowned ice-cream parlour, squeaking. It has a stubby fan of a tail fin, a dorsal fin along its patched back and gill slits behind its ears, and it paddles about under the chairs.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SundaeCrab</texPath>
     </graphicData>
@@ -11475,7 +11475,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrainFreezeSquid</defName>
     <label>brain-freeze arctic fox</label>
-    <description>An arctic fox, small and round and white as a scoop of vanilla, from the drowned ice-cream parlour. Its pale ice-blue eyes are so cold that anyone it passes close to feels a brain freeze coming on, both hands to the head.</description>
+    <description>An arctic fox, small and round and white as a scoop of vanilla, from the drowned ice-cream parlour. Its pale ice-blue eyes are so cold that anyone it passes close to feels a brain freeze coming on, both hands to the head. A fish's tail fin, white as sorbet, ends its brush, with a dorsal fin along its back and gill slits behind its ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrainFreezeSquid</texPath>
     </graphicData>
@@ -11487,7 +11487,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ScoopCuttle</defName>
     <label>scoop beaver</label>
-    <description>A beaver, sleek and chocolate brown, with a broad flat tail scaled silver like the bowl of an ice-cream scoop. It comes out at night in the drowned ice-cream parlour and goes along the tubs, patting each one smooth with its tail.</description>
+    <description>A beaver, sleek and chocolate brown, with a broad flat tail scaled silver like the bowl of an ice-cream scoop. It comes out at night in the drowned ice-cream parlour and goes along the tubs, patting each one smooth with its tail. Its flat tail ends in a true fish's fin now, a dorsal fin runs along its back and gill slits open behind its ears, so it never has to come up from the tubs.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScoopCuttle</texPath>
     </graphicData>
@@ -11499,7 +11499,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KnickerbockerShark</defName>
     <label>knickerbocker badger</label>
-    <description>A honey badger as big as a pig, layered over the back in cream and strawberry pink like a knickerbocker glory in its tall glass. It prowls the drowned ice-cream parlour at night, the only thing there that is not sweet, though it has a sweet tooth.</description>
+    <description>A honey badger as big as a pig, layered over the back in cream and strawberry pink like a knickerbocker glory in its tall glass. It prowls the drowned ice-cream parlour at night, the only thing there that is not sweet, though it has a sweet tooth. Its short tail ends in a fin, a dorsal fin stands along its layered back and gill slits open behind its jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnickerbockerShark</texPath>
     </graphicData>
@@ -11667,7 +11667,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PoisonShark</defName>
     <label>poison komodo</label>
-    <description>A komodo dragon as long as a boat, bottle green mottled purple like a poison bottle, its yellow forked tongue tasting the air. It hunts the drowned chemist's shop at night by the coloured light from the carboys, heavier than it looks and not slow at all.</description>
+    <description>A komodo dragon as long as a boat, bottle green mottled purple like a poison bottle, its yellow forked tongue tasting the air. It hunts the drowned chemist's shop at night by the coloured light from the carboys, heavier than it looks and not slow at all. Its long tail ends in a fin, a dorsal fin runs along its back and gill slits open behind its jaw.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PoisonShark</texPath>
     </graphicData>
@@ -11703,7 +11703,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TapeJelly</defName>
     <label>tape-measure bird-of-paradise</label>
-    <description>A small velvety bird-of-paradise with a yellow cape, trailing two tail ribbons longer than a man, marked off in little bars like a tailor's tape. In the drowned tailor's shop it lays them gently across whoever passes: chest, waist and inside leg.</description>
+    <description>A small velvety bird-of-paradise with a yellow cape, trailing two tail ribbons longer than a man, marked off in little bars like a tailor's tape. In the drowned tailor's shop it lays them gently across whoever passes: chest, waist and inside leg. Its tail ribbons rise from a small forked tail fin, a dorsal fin runs along its back and gills open behind its beak.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TapeJelly</texPath>
     </graphicData>
@@ -11751,7 +11751,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_NeedleShark</defName>
     <label>needle hornet</label>
-    <description>A hornet as big as a dog, banded silver and thread-red, with a sting drawn out as fine as a darning needle. It hunts the drowned tailor's shop at night along the seams of the floor, droning, and it knows a thimble when it sees one.</description>
+    <description>A hornet as big as a dog, banded silver and thread-red, with a sting drawn out as fine as a darning needle. It hunts the drowned tailor's shop at night along the seams of the floor, droning, and it knows a thimble when it sees one. Its abdomen ends in a tail fin with a fringe of fin along its back, so it swims the seams as well as droning along them.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NeedleShark</texPath>
     </graphicData>
@@ -11775,7 +11775,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CornetCrab</defName>
     <label>cornet goose</label>
-    <description>A goose of the sort that has always owned the park, with a shining brass-yellow bill flared like the bell of a cornet. They go about the drowned bandstand's folding chairs in a gaggle and honk fanfares, very brassy and a little out of tune.</description>
+    <description>A goose of the sort that has always owned the park, with a shining brass-yellow bill flared like the bell of a cornet. They go about the drowned bandstand's folding chairs in a gaggle and honk fanfares, very brassy and a little out of tune. Its tail is a forked fin, a dorsal fin runs along its back and gill slits open behind its brassy bill; it honks under water as well as anywhere.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CornetCrab</texPath>
     </graphicData>
@@ -11787,7 +11787,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SheetMusicJelly</defName>
     <label>sheet-music butterfly</label>
-    <description>A butterfly with cream wings thin as rice paper, ruled across with dark veins like a stave and spotted like notes. It floats about the drowned bandstand and settles on the music stands, as if it were the music.</description>
+    <description>A butterfly with cream wings thin as rice paper, ruled across with dark veins like a stave and spotted like notes. It floats about the drowned bandstand and settles on the music stands, as if it were the music. Its body has grown a small tail fin and a fringe of fin under its raised wings, and it floats about in the water as lightly as it ever did in air.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SheetMusicJelly</texPath>
     </graphicData>
@@ -11811,7 +11811,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BatonSquid</defName>
     <label>baton mantis</label>
-    <description>A praying mantis as long as an arm, black as a conductor's tails, its two white forelegs held up like batons. It comes out at night in the drowned bandstand and beats time on the water, very strictly, to a band nobody else can hear.</description>
+    <description>A praying mantis as long as an arm, black as a conductor's tails, its two white forelegs held up like batons. It comes out at night in the drowned bandstand and beats time on the water, very strictly, to a band nobody else can hear. Its abdomen ends in a small black tail fin and a fringe of fin runs along its back, so between beats it sculls itself round the bandstand like a fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BatonSquid</texPath>
     </graphicData>
@@ -11835,7 +11835,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TubaShark</defName>
     <label>tuba lion</label>
-    <description>A lion, brass-gold all over, its dark mane whorled round its head and shoulders like the coiled tubing of a tuba. It walks the drowned park at night grunting as it goes, slow and deep, oom-pah, oom-pah, and cannot stop; it is never hard to find.</description>
+    <description>A lion, brass-gold all over, its dark mane whorled round its head and shoulders like the coiled tubing of a tuba. It walks the drowned park at night grunting as it goes, slow and deep, oom-pah, oom-pah, and cannot stop; it is never hard to find. Its tail ends in a brass-gold fin, a dorsal fin stands along its back and gill slits open under its whorled mane.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TubaShark</texPath>
     </graphicData>
@@ -11847,7 +11847,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EuphoniumWhale</defName>
     <label>euphonium parasaurolophus</label>
-    <description>A parasaurolophus, a duck-billed dinosaur as long as a bus, silver-grey like a polished euphonium, with a hollow crest curving back like brass tubing. Very rarely it goes round the drowned bandstand singing through it, so low and warm that everyone who hears it sits down.</description>
+    <description>A parasaurolophus, a duck-billed dinosaur as long as a bus, silver-grey like a polished euphonium, with a hollow crest curving back like brass tubing. Very rarely it goes round the drowned bandstand singing through it, so low and warm that everyone who hears it sits down. Its tail ends in a great fin, a dorsal fin runs along its back and gill slits open below its crest; it sings through gills as well as crest.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EuphoniumWhale</texPath>
     </graphicData>
@@ -11931,7 +11931,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TrunkCallWhale</defName>
     <label>trunk-call macrauchenia</label>
-    <description>A macrauchenia, a beast of the old world long gone, tall as a house, with a camel's neck and a short trunk. Very rarely it goes along the drowned telephone exchange calling down its trunk, a call that has been on its way for years, and every lamp on every board lights at once.</description>
+    <description>A macrauchenia, a beast of the old world long gone, tall as a house, with a camel's neck and a short trunk. Very rarely it goes along the drowned telephone exchange calling down its trunk, a call that has been on its way for years, and every lamp on every board lights at once. Its hind quarters are scaled, with a broad tail fin and a dorsal fin, and gill slits open in its long neck below the trunk.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TrunkCallWhale</texPath>
     </graphicData>
@@ -11955,7 +11955,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_InkJelly</defName>
     <label>ink skunk</label>
-    <description>A skunk, glossy black with two white stripes like the margins either side of a column, that ambles about the drowned printing works. When it sprays, it is not the stink of a skunk but a cloud of printer's ink that will not come off the hands for days.</description>
+    <description>A skunk, glossy black with two white stripes like the margins either side of a column, that ambles about the drowned printing works. When it sprays, it is not the stink of a skunk but a cloud of printer's ink that will not come off the hands for days. Its plume of a tail is a black forked fin, a dorsal fin stands along its back and it has gill slits behind its ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_InkJelly</texPath>
     </graphicData>
@@ -11967,7 +11967,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GalleySnail</defName>
     <label>galley Surinam toad</label>
-    <description>A Surinam toad, flat and square as a page, its back pitted in neat little cells, each holding a piece of type. It creeps along the drowned printing works' benches with a whole page set on its back, a headline nobody ever printed, back to front.</description>
+    <description>A Surinam toad, flat and square as a page, its back pitted in neat little cells, each holding a piece of type. It creeps along the drowned printing works' benches with a whole page set on its back, a headline nobody ever printed, back to front. Its hind end is a fish's tail and fin, and gill slits open behind its flat head; it swims as flat and square as it creeps.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GalleySnail</texPath>
     </graphicData>
@@ -12099,7 +12099,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EffigyWhale</defName>
     <label>effigy moa</label>
-    <description>A moa, a giant wingless bird of the old world, twice as tall as a man, its long hair-like feathers pale as old wax. Very rarely it goes along the drowned waxworks' gallery so slowly and so still that it might have been made, and every figure turns its head to watch.</description>
+    <description>A moa, a giant wingless bird of the old world, twice as tall as a man, its long hair-like feathers pale as old wax. Very rarely it goes along the drowned waxworks' gallery so slowly and so still that it might have been made, and every figure turns its head to watch. Lying along the water it swims like a great fish, with a pale tail fin, a dorsal fin and gills under its waxen plumes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EffigyWhale</texPath>
     </graphicData>
@@ -12171,7 +12171,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AlarmShark</defName>
     <label>alarm terror bird</label>
-    <description>A terror bird, a great flightless hunter of the old world, taller than a man, with a mane of grey feathers and a huge hooked beak the red of a fire engine. It runs down what it hunts in the drowned fire station, and has been known to set off the alarm bell on its way past.</description>
+    <description>A terror bird, a great flightless hunter of the old world, taller than a man, with a mane of grey feathers and a huge hooked beak the red of a fire engine. It runs down what it hunts in the drowned fire station, and has been known to set off the alarm bell on its way past. Down here its hind end has gone to fish: a grey forked tail where its tail feathers were, a sail of a fin along the spine and gill slits under the mane, so it runs on the floor and swims when it must.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AlarmShark</texPath>
     </graphicData>
@@ -12219,7 +12219,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ThreeBallJelly</defName>
     <label>three-ball golden lion tamarin</label>
-    <description>A golden lion tamarin, a little bright gold monkey with a mane round its dark face, that goes about the drowned pawnshop in threes, like the three gold balls over the door. Now and then three hang together just like the sign, and juggle.</description>
+    <description>A golden lion tamarin, a little bright gold monkey with a mane round its dark face, that goes about the drowned pawnshop in threes, like the three gold balls over the door. Now and then three hang together just like the sign, and juggle. Its long tail ends in a forked fin, a dorsal fin runs along its back and gill slits open under its golden mane.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ThreeBallJelly</texPath>
     </graphicData>
@@ -12279,7 +12279,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TenpinCrab</defName>
     <label>tenpin crane</label>
-    <description>A red-crowned crane, snow-white with a band of black low on its neck like the stripe on a tenpin. They stand in rows at the far ends of the drowned bowling alley's lanes, very still and upright, just where the pins would stand.</description>
+    <description>A red-crowned crane, snow-white with a band of black low on its neck like the stripe on a tenpin. They stand in rows at the far ends of the drowned bowling alley's lanes, very still and upright, just where the pins would stand. Its tail is a white forked fin, a dorsal fin runs along its back and gill slits open in its banded neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TenpinCrab</texPath>
     </graphicData>
@@ -12291,7 +12291,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BallSnail</defName>
     <label>ball dung beetle</label>
-    <description>A dung beetle, round and glossy black as a bowling ball, that rolls a ball bigger than itself about the drowned bowling alley, backwards, head down, and up the ball return. Whatever goes down a lane, it brings back up in the end.</description>
+    <description>A dung beetle, round and glossy black as a bowling ball, that rolls a ball bigger than itself about the drowned bowling alley, backwards, head down, and up the ball return. Whatever goes down a lane, it brings back up in the end. The cesspit has given it a tail fin, a ridge of a fin down its wing cases and gill slits at the neck, and it swims after its ball when the ball gets away.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BallSnail</texPath>
     </graphicData>
@@ -12303,7 +12303,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShoeJelly</defName>
     <label>shoe shrew</label>
-    <description>A shrew, tiny and busy, red-brown above and cream below like a hired bowling shoe. It lives in the pigeonholes of the drowned bowling alley where the shoes were kept, and runs about the boards in twos and fours, always a size too big.</description>
+    <description>A shrew, tiny and busy, red-brown above and cream below like a hired bowling shoe. It lives in the pigeonholes of the drowned bowling alley where the shoes were kept, and runs about the boards in twos and fours, always a size too big. Its tail ends in a tiny forked fin and gill slits open behind its whiskers; it runs the boards and swims the gutters.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShoeJelly</texPath>
     </graphicData>
@@ -12363,7 +12363,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BedpanCrab</defName>
     <label>bedpan spoonbill</label>
-    <description>A spoonbill, tall and rose-pink, its long bill ending in a broad spoon of white enamel rimmed with blue like a hospital bedpan. It walks the drowned cottage hospital's green-and-cream linoleum sweeping its bill side to side, as a nurse sweeps under the beds.</description>
+    <description>A spoonbill, tall and rose-pink, its long bill ending in a broad spoon of white enamel rimmed with blue like a hospital bedpan. It walks the drowned cottage hospital's green-and-cream linoleum sweeping its bill side to side, as a nurse sweeps under the beds. Its tail is a pink forked fin, its back carries a dorsal fin and gill slits open in its neck feathers; it wades, but it can swim off like a fish when startled.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BedpanCrab</texPath>
     </graphicData>
@@ -12411,7 +12411,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StarchCuttle</defName>
     <label>starch mountain goat</label>
-    <description>A mountain goat, white and shaggy and crisp as starch, with a long beard like a starched bib. It comes out at night in the drowned cottage hospital and walks briskly down the middle of the dark wards, as a nurse does on her round, clattering a little on the linoleum.</description>
+    <description>A mountain goat, white and shaggy and crisp as starch, with a long beard like a starched bib. It comes out at night in the drowned cottage hospital and walks briskly down the middle of the dark wards, as a nurse does on her round, clattering a little on the linoleum. Its rump is scaled under the shaggy coat, its tail is a crisp white fin, a dorsal fin runs along its back and gill slits open behind its beard.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarchCuttle</texPath>
     </graphicData>
@@ -12435,7 +12435,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LinenWhale</defName>
     <label>linen chalicothere</label>
-    <description>A chalicothere, a beast of the old world with a horse's head and great hooked claws, white all over as a starched sheet. Very rarely it goes down the drowned cottage hospital's wards, and every bed it passes is made up fresh behind it, with hospital corners.</description>
+    <description>A chalicothere, a beast of the old world with a horse's head and great hooked claws, white all over as a starched sheet. Very rarely it goes down the drowned cottage hospital's wards, and every bed it passes is made up fresh behind it, with hospital corners. Its hind quarters are scaled like a fish's, with a great tail fin and a dorsal fin, and gill slits open behind its long head.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LinenWhale</texPath>
     </graphicData>
@@ -12483,7 +12483,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_IsobarEel</defName>
     <label>isobar orb-weaver</label>
-    <description>An orb-weaver as big as a hand, pale grey with fine white lines, that spins its web flat on the boards of the drowned weather station at night, round and round in the long curving lines of a weather chart, drawn tight here and there like isobars round a low.</description>
+    <description>An orb-weaver as big as a hand, pale grey with fine white lines, that spins its web flat on the boards of the drowned weather station at night, round and round in the long curving lines of a weather chart, drawn tight here and there like isobars round a low. Its abdomen ends in a small tail fin with a fringe of fin along its back, and it swims its web like a chart-maker going round the lines.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_IsobarEel</texPath>
     </graphicData>
@@ -12519,7 +12519,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RainbowWhale</defName>
     <label>rainbow megatherium</label>
-    <description>A megatherium, a giant ground sloth as big as an elephant, its pale coat banded very faintly down the back in the colours of a rainbow. Very rarely it rears up once in the drowned weather station, its back curved over it like a rainbow, and afterwards, they say, it always clears.</description>
+    <description>A megatherium, a giant ground sloth as big as an elephant, its pale coat banded very faintly down the back in the colours of a rainbow. Very rarely it rears up once in the drowned weather station, its back curved over it like a rainbow, and afterwards, they say, it always clears. Its hind quarters are scaled, with a broad tail fin and a dorsal fin banded faintly like the rest of it, and gill slits open behind its head.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RainbowWhale</texPath>
     </graphicData>
@@ -12543,7 +12543,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BallotSnail</defName>
     <label>ballot wild dog</label>
-    <description>An African wild dog, blotched black, tan and white like a ballot paper that has been through a great many hands. They keep in packs in the drowned town hall's council chamber, and, as painted dogs do, they vote on what to do next by sneezing.</description>
+    <description>An African wild dog, blotched black, tan and white like a ballot paper that has been through a great many hands. They keep in packs in the drowned town hall's council chamber, and, as painted dogs do, they vote on what to do next by sneezing. Its tail ends in a blotched forked fin, a dorsal fin stands up from its shoulders and gill slits open behind its big round ears; a pack can stay under all day.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BallotSnail</texPath>
     </graphicData>
@@ -12555,7 +12555,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BuntingJelly</defName>
     <label>bunting bee-eater</label>
-    <description>A bee-eater, slim and carmine-red with a turquoise crown and long tail streamers. They perch in rows along the lines strung from lamp post to lamp post across the drowned town hall's square, close together, so that the square looks dressed for a fete.</description>
+    <description>A bee-eater, slim and carmine-red with a turquoise crown and long tail streamers. They perch in rows along the lines strung from lamp post to lamp post across the drowned town hall's square, close together, so that the square looks dressed for a fete. Its tail streamers end in a long forked fin and gill slits open behind its eye stripe; a row of them taking off swims away like a shoal.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BuntingJelly</texPath>
     </graphicData>
@@ -12579,7 +12579,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MinuteCuttle</defName>
     <label>minute secretary bird</label>
-    <description>A secretary bird, tall and grey, with a crest of black quills like a clerk's pens tucked behind an ear. It stands at the end of the council table in the drowned town hall at night, taking the minutes of everything that has happened.</description>
+    <description>A secretary bird, tall and grey, with a crest of black quills like a clerk's pens tucked behind an ear. It stands at the end of the council table in the drowned town hall at night, taking the minutes of everything that has happened. Its tail is a long forked fin, a dorsal fin runs along its back and gills open behind its quill crest.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MinuteCuttle</texPath>
     </graphicData>
@@ -12603,7 +12603,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ChainOfOfficeWhale</defName>
     <label>chain-of-office deinotherium</label>
-    <description>A deinotherium, an elephant of the old world bigger than any now, with tusks curving down from its lower jaw and pale gold patches round its shoulders like a mayor's chain. Very rarely it goes over the drowned town hall, slow and grand, and every notice in the porch comes loose.</description>
+    <description>A deinotherium, an elephant of the old world bigger than any now, with tusks curving down from its lower jaw and pale gold patches round its shoulders like a mayor's chain. Very rarely it goes over the drowned town hall, slow and grand, and every notice in the porch comes loose. Its hind quarters are scaled, with a tail fin and a tall dorsal fin, and gill slits open behind its great ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ChainOfOfficeWhale</texPath>
     </graphicData>
@@ -12615,7 +12615,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SpannerCrab</defName>
     <label>spanner kea</label>
-    <description>A kea, a big olive-green mountain parrot with a flash of orange under its wings, that hops about the drowned motor garage's workshop and cannot leave anything mechanical alone. Keas will take a car to pieces in a car park; these go over every buckle and strap they find.</description>
+    <description>A kea, a big olive-green mountain parrot with a flash of orange under its wings, that hops about the drowned motor garage's workshop and cannot leave anything mechanical alone. Keas will take a car to pieces in a car park; these go over every buckle and strap they find. Its tail is a forked fin, a dorsal fin runs along its back and it has gills behind its hooked beak, so it can stay under the cars as long as it likes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SpannerCrab</texPath>
     </graphicData>
@@ -12627,7 +12627,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SumpSnail</defName>
     <label>sump oilbird</label>
-    <description>An oilbird, dark rufous and freckled white, that roosts in the inspection pit of the drowned motor garage. It is so full of oil, they used to boil them down for it, that it leaves a slick black trail across the concrete, and when startled it screams in the dark.</description>
+    <description>An oilbird, dark rufous and freckled white, that roosts in the inspection pit of the drowned motor garage. It is so full of oil, they used to boil them down for it, that it leaves a slick black trail across the concrete, and when startled it screams in the dark. Its tail is a dark forked fin, a dorsal fin runs along its back and gill slits open behind its hooked beak.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SumpSnail</texPath>
     </graphicData>
@@ -12663,7 +12663,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_GoggleCuttle</defName>
     <label>goggle tree frog</label>
-    <description>A red-eyed tree frog, bright leaf-green, its great red eyes ringed in gold like a motorist's brass goggles. It clings to the cars and walls of the drowned motor garage at night, eyes shut and colours folded away, until it opens them all at once, like headlamps.</description>
+    <description>A red-eyed tree frog, bright leaf-green, its great red eyes ringed in gold like a motorist's brass goggles. It clings to the cars and walls of the drowned motor garage at night, eyes shut and colours folded away, until it opens them all at once, like headlamps. Its hind end has grown a fish's tail and fin, a dorsal fin runs along its back and gill slits open behind its goggles.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoggleCuttle</texPath>
     </graphicData>
@@ -12711,7 +12711,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TarSnail</defName>
     <label>tar stingless bee</label>
-    <description>A stingless bee, small and glossy black with a sweet resiny smell, that gathers tar and pitch from the hulls of the drowned boatyard and daubs it, warm and sticky, on everything it lands on. It cannot sting, and has never seemed to mind.</description>
+    <description>A stingless bee, small and glossy black with a sweet resiny smell, that gathers tar and pitch from the hulls of the drowned boatyard and daubs it, warm and sticky, on everything it lands on. It cannot sting, and has never seemed to mind. Its abdomen ends in a tiny tail fin with a fringe of fin along its back, and it swims home heavy with pitch.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TarSnail</texPath>
     </graphicData>
@@ -12771,7 +12771,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_FigureheadWhale</defName>
     <label>figurehead thylacoleo</label>
-    <description>A thylacoleo, the marsupial lion long gone, vast here, navy-dark and flecked with gilt, its head as proud and still as a ship's figurehead. Very rarely it goes down the slipway of the drowned boatyard as if being launched, and every name board in the shed comes loose behind it.</description>
+    <description>A thylacoleo, the marsupial lion long gone, vast here, navy-dark and flecked with gilt, its head as proud and still as a ship's figurehead. Very rarely it goes down the slipway of the drowned boatyard as if being launched, and every name board in the shed comes loose behind it. Its hind quarters are scaled, with a great slate-blue tail fin and a dorsal fin, and gill slits open behind its proud head.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FigureheadWhale</texPath>
     </graphicData>
@@ -12783,7 +12783,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MillstoneCrab</defName>
     <label>millstone harvest mouse</label>
-    <description>A harvest mouse, russet-gold and smaller than a thumb, that lives in the meal dust of the drowned watermill. It climbs into the eye of the runner stone and runs round inside it like a treadmill, and the stone, slowly, goes round with it.</description>
+    <description>A harvest mouse, russet-gold and smaller than a thumb, that lives in the meal dust of the drowned watermill. It climbs into the eye of the runner stone and runs round inside it like a treadmill, and the stone, slowly, goes round with it. Its long tail ends in a tiny forked fin and gill slits open behind its ears; it runs the stone round and swims home.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillstoneCrab</texPath>
     </graphicData>
@@ -12795,7 +12795,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SackSnail</defName>
     <label>sack aardvark</label>
-    <description>An aardvark from the drowned watermill, its bristly hide the colour and roughness of hessian. It sleeps curled against the wall among the grain sacks, usually with an old paper tag stuck to it, and more than one diver has gone to lift it.</description>
+    <description>An aardvark from the drowned watermill, its bristly hide the colour and roughness of hessian. It sleeps curled against the wall among the grain sacks, usually with an old paper tag stuck to it, and more than one diver has gone to lift it. Its rump is scaled, its thick tail ends in a fin, a dorsal fin stands along its bristly back and gill slits open behind its long ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SackSnail</texPath>
     </graphicData>
@@ -12831,7 +12831,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HopperCuttle</defName>
     <label>hopper flying fox</label>
-    <description>A flying fox with a golden ruff, that hangs at night from the beams of the drowned watermill wrapped in its wings, broad at the top and narrow at the bottom like a wooden hopper over the stones. It smells faintly of sweet mash.</description>
+    <description>A flying fox with a golden ruff, that hangs at night from the beams of the drowned watermill wrapped in its wings, broad at the top and narrow at the bottom like a wooden hopper over the stones. It smells faintly of sweet mash. Laid along the water it swims like a fish, its wings for fins, a small tail fin behind and gills at its throat.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HopperCuttle</texPath>
     </graphicData>
@@ -12867,7 +12867,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ClayCrab</defName>
     <label>clay potter wasp</label>
-    <description>A potter wasp, slim and banded clay-yellow, that works by day in the drowned pottery building nests of tiny flared clay pots. Sometimes it sets one in the corner of a slab on the wedging bench and waits, as if for someone to leave their mark beside it.</description>
+    <description>A potter wasp, slim and banded clay-yellow, that works by day in the drowned pottery building nests of tiny flared clay pots. Sometimes it sets one in the corner of a slab on the wedging bench and waits, as if for someone to leave their mark beside it. Its slim abdomen ends in a tiny tail fin, with a fringe of fin along its back, and it swims rather than flies from pot to pot.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClayCrab</texPath>
     </graphicData>
@@ -12915,7 +12915,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SaggerCuttle</defName>
     <label>sagger malleefowl</label>
-    <description>A malleefowl of the drowned pottery, barred like kiln bricks, of a kind that keeps its egg mound at just the right heat all year. At night it spreads its wings round a diver the way a sagger closes round a pot, and its booming call carries through every room.</description>
+    <description>A malleefowl of the drowned pottery, barred like kiln bricks, of a kind that keeps its egg mound at just the right heat all year. At night it spreads its wings round a diver the way a sagger closes round a pot, and its booming call carries through every room. Its tail is a barred forked fin, a dorsal fin runs along its back and gill slits open in its neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaggerCuttle</texPath>
     </graphicData>
@@ -12975,7 +12975,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HorseshoeSnail</defName>
     <label>horseshoe gecko</label>
-    <description>A gecko the colour of rusted iron, with great golden eyes, that rests on the door of the drowned smithy curled the right way up, like a horseshoe hung so the luck does not run out. Divers touch it on the way in, for luck, and it lets them.</description>
+    <description>A gecko the colour of rusted iron, with great golden eyes, that rests on the door of the drowned smithy curled the right way up, like a horseshoe hung so the luck does not run out. Divers touch it on the way in, for luck, and it lets them. Its curled tail ends in a little fin, and it has a dorsal fin along its back and gills behind its golden eyes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HorseshoeSnail</texPath>
     </graphicData>
@@ -13023,7 +13023,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ShireWhale</defName>
     <label>shire brontotherium</label>
-    <description>A brontotherium, a thunder beast of the old world long gone, as big as an elephant, with great feathered feet like a shire horse's. Very rarely it comes into the drowned smithy and stands patient in the doorway, as the big horses once waited to be shod.</description>
+    <description>A brontotherium, a thunder beast of the old world long gone, as big as an elephant, with great feathered feet like a shire horse's. Very rarely it comes into the drowned smithy and stands patient in the doorway, as the big horses once waited to be shod. Its hind quarters are scaled like a fish's, with a broad tail fin and a dorsal fin, and gill slits open behind its horn.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ShireWhale</texPath>
     </graphicData>
@@ -13083,7 +13083,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CopperCuttle</defName>
     <label>copper snub-nosed monkey</label>
-    <description>A snub-nosed monkey with long fur of copper and gold, like the brewery copper polished, and a pale blue face. It lives through the cold nights of the drowned brewery the way its kind lived through the snows, by huddling against whatever is nearest.</description>
+    <description>A snub-nosed monkey with long fur of copper and gold, like the brewery copper polished, and a pale blue face. It lives through the cold nights of the drowned brewery the way its kind lived through the snows, by huddling against whatever is nearest. Its long tail ends in a copper fin, a dorsal fin runs along its back and it has gill slits behind its blue face.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CopperCuttle</texPath>
     </graphicData>
@@ -13167,7 +13167,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_ButterCuttle</defName>
     <label>butter squirrel</label>
-    <description>A squirrel, butter-gold all over with a great plume of a tail, that comes down at night onto the cool slate butter-worker of the drowned dairy and lies splayed out flat on it, belly to the slate, slow and soft, the way the butter-hands smoothed a pat.</description>
+    <description>A squirrel, butter-gold all over with a great plume of a tail, that comes down at night onto the cool slate butter-worker of the drowned dairy and lies splayed out flat on it, belly to the slate, slow and soft, the way the butter-hands smoothed a pat. Its plume of a tail is a golden fan of a fin, with a dorsal fin down its back and gill slits behind its ears, all of it soft as butter.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ButterCuttle</texPath>
     </graphicData>
@@ -13203,7 +13203,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HempCrab</defName>
     <label>hemp prairie dog</label>
-    <description>A prairie dog, straw-gold as hemp in the hank, that sits up at the top of the drowned ropewalk and chatters in long runs of little calls its neighbours answer. Its kind has a word for everything it sees, and the old spinners swore it was spinning a yarn.</description>
+    <description>A prairie dog, straw-gold as hemp in the hank, that sits up at the top of the drowned ropewalk and chatters in long runs of little calls its neighbours answer. Its kind has a word for everything it sees, and the old spinners swore it was spinning a yarn. Its stubby tail ends in a fin, a dorsal fin runs along its back and it has gill slits behind its cheeks; it chatters in bubbles.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HempCrab</texPath>
     </graphicData>
@@ -13251,7 +13251,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_KnotCuttle</defName>
     <label>knot raven</label>
-    <description>A raven, glossy black with a purple sheen, that sits at night on the knotting bench of the drowned ropewalk tying and untying the ends of rope, slowly, in knots nobody living has seen. A raven forgets nothing: not a face, nor a place, nor a knot.</description>
+    <description>A raven, glossy black with a purple sheen, that sits at night on the knotting bench of the drowned ropewalk tying and untying the ends of rope, slowly, in knots nobody living has seen. A raven forgets nothing: not a face, nor a place, nor a knot. Its tail is a black forked fin, a dorsal fin runs along its back and it has gills behind its beak, so it ties its knots without coming up.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_KnotCuttle</texPath>
     </graphicData>
@@ -13287,7 +13287,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CombCrab</defName>
     <label>comb hamerkop</label>
-    <description>A hamerkop, a dull-brown wading bird with a head shaped like a hammer, that builds among the skeps of the drowned apiary a great dome of thousands of sticks, each fitted to the last, and never stops building. They say it is bad luck to disturb one.</description>
+    <description>A hamerkop, a dull-brown wading bird with a head shaped like a hammer, that builds among the skeps of the drowned apiary a great dome of thousands of sticks, each fitted to the last, and never stops building. They say it is bad luck to disturb one. Its tail is a dull forked fin, a dorsal fin stands along its back and gill slits open under its hammer of a head.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CombCrab</texPath>
     </graphicData>
@@ -13311,7 +13311,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PropolisSnail</defName>
     <label>propolis honey possum</label>
-    <description>A honey possum no bigger than a mouse, with three dark stripes down its back and a tongue tipped with a brush. It goes over the hive boxes of the drowned apiary by day, slow and thorough, and where it has licked they shine with propolis and wax.</description>
+    <description>A honey possum no bigger than a mouse, with three dark stripes down its back and a tongue tipped with a brush. It goes over the hive boxes of the drowned apiary by day, slow and thorough, and where it has licked they shine with propolis and wax. Its long tail ends in a tiny forked fin, with a dorsal fin along its striped back and gill slits behind its ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PropolisSnail</texPath>
     </graphicData>
@@ -13371,7 +13371,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WindlassCrab</defName>
     <label>windlass bilby</label>
-    <description>A bilby, soft blue-grey with long pink rabbit's ears, that digs in the drowned canal lock in a slow steady spiral, never snatching and never stopping, the way the navvies dug the cut and the lock-keepers wound the paddles. The soil comes up behind it in a neat heap.</description>
+    <description>A bilby, soft blue-grey with long pink rabbit's ears, that digs in the drowned canal lock in a slow steady spiral, never snatching and never stopping, the way the navvies dug the cut and the lock-keepers wound the paddles. The soil comes up behind it in a neat heap. Its long tail ends in a forked fin, a dorsal fin runs along its back and gill slits open behind its long ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WindlassCrab</texPath>
     </graphicData>
@@ -13395,7 +13395,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PuddleSnail</defName>
     <label>puddle flamingo</label>
-    <description>A flamingo caked blue-grey to the knees in the clay of the drowned canal lock's bed, where it builds its nest piled up like a little chimney. It dabs the cool clay about with its beak as the boat people once dabbed it on a horse's galls.</description>
+    <description>A flamingo caked blue-grey to the knees in the clay of the drowned canal lock's bed, where it builds its nest piled up like a little chimney. It dabs the cool clay about with its beak as the boat people once dabbed it on a horse's galls. Its tail is a pink forked fin, a dorsal fin runs along its back and gill slits open in its long neck.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PuddleSnail</texPath>
     </graphicData>
@@ -13431,7 +13431,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PaddleShark</defName>
     <label>paddle shoebill</label>
-    <description>A shoebill, a huge slate-grey stork with a pale staring eye and a beak like a wooden clog, that stands stock-still for hours in the rush of an opened sluice in the drowned canal lock. Then it lunges, all at once, and takes what it wants by the ankle.</description>
+    <description>A shoebill, a huge slate-grey stork with a pale staring eye and a beak like a wooden clog, that stands stock-still for hours in the rush of an opened sluice in the drowned canal lock. Then it lunges, all at once, and takes what it wants by the ankle. Its tail is a slate-grey forked fin, a dorsal fin runs along its back and gill slits open behind its clog of a beak, so it can stand in the sluice as long as it likes.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PaddleShark</texPath>
     </graphicData>
@@ -13467,7 +13467,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DownJelly</defName>
     <label>down eider</label>
-    <description>An eider, a heavy sea duck lined with the softest down there is, the down an eiderdown is filled with. They settle by the nest boxes of the drowned pigeon loft by day, and the whole loft is quieter for them, as if it were sitting on eggs.</description>
+    <description>An eider, a heavy sea duck lined with the softest down there is, the down an eiderdown is filled with. They settle by the nest boxes of the drowned pigeon loft by day, and the whole loft is quieter for them, as if it were sitting on eggs. Its tail is a forked fin and it has gill slits behind the bill; under the down it is scaled like a fish.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DownJelly</texPath>
     </graphicData>
@@ -13479,7 +13479,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_RingSnail</defName>
     <label>ring-tailed lemur</label>
-    <description>A ring-tailed lemur with great amber eyes and a tail ringed black and white like the rings on a pigeon's leg. It sits on the landing board of the drowned pigeon loft sunning its belly, and lets itself be picked up as a fancier picks up a bird, both hands round it.</description>
+    <description>A ring-tailed lemur with great amber eyes and a tail ringed black and white like the rings on a pigeon's leg. It sits on the landing board of the drowned pigeon loft sunning its belly, and lets itself be picked up as a fancier picks up a bird, both hands round it. Its ringed tail ends in a forked fin, a dorsal fin runs along its back and gill slits open behind its ears.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RingSnail</texPath>
     </graphicData>
