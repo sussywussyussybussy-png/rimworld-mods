@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of nineteen.
+  are a minority: two of twenty.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -611,6 +611,44 @@ before it. The leviathan's road was not given one, because it already has its ow
   its eater eyes like its own for a day (`OS_PitVesperEyes`: sight +0.2); the cloak gives them its slow blood, the
   slowest of any squid's (`OS_PitVesperSlow`: hunger rate x0.6).
 - **Built (14 Dec, cloud):** `Vesper` in `PitVesper.cs`. Art `tools/cesspit-art/art_vesper.py`.
+
+### 18. The Clearblood — the brinicle field
+
+- **What it is:** what comes up through the salt crust of the brinicle field: a crocodile icefish the size of a whale,
+  long flat crocodile jaws, a body as white and clear as frosted glass with its bones showing through it (the backbone,
+  the ribs, the gill arches, the slow pale heart), a tall dark spiny first dorsal, great fan pectorals. There is no red
+  in it anywhere: its blood is as clear as water, with antifreeze in it, and its heart beats twice a minute. The field's
+  little icefish are its own kind.
+- **Why it comes:** a natural leviathan, not summoned, and ruled by the season. It stirs while divers are on the field,
+  0.012 a check, twice that in winter and none at all in summer, and faster when its larder is robbed: the fish frozen
+  into the ice or the bubbles it keeps there, 1; a fishing hole cut in its field, 2. At 6 (4 once it has been driven
+  off), the omen.
+- **Omen:** every brinicle on the field creaks at once, a long sound like a ship's timbers, and every icefish on the salt
+  turns the same way, towards something coming under it.
+- **How it moves, the slide:** when the nearest diver is more than 11 off, or one move in four, it goes under the salt
+  and slides straight through where they stand and up to 5 past them (a lane, half-width 1.3, warned 120: blunt 10-14,
+  a stun of 40), and comes up at the end. The water it went through freezes behind it, struck three times 55 apart
+  (frostbite 3-5, a stun of 25). Step out of its line, and do not step back in.
+- **Moves:** *the jaws* (a diver within 4.5: it snaps straight at them, a lane of 7, half-width 1.5, warned 90, and
+  again 35 later swung 28 degrees to one side: cut 14-22, a stun of 30; go back, not sideways), *the rings* (a diver
+  within 11: the water round it freezes in four rings, inner to outer, each 1.6 wide with 1.8 between, warned 110 and 26
+  apart: frostbite 6-10, a stun of 30; stand in a gap), *the brinicles* (further off: brine pours down on them in a
+  cross, four lanes of 9 from where they stand, half-width 0.8, warned 110: frostbite 5-9, a stun of 50; enraged, a
+  second cross turned 45 degrees 45 later; stand between the arms).
+- **Signature, the clear blood:** its heart beats once, and the cold goes out of it in three arms (four at its last
+  stand) that wind out round its target in a spiral, nine points an arm, each 34 degrees round and 1.15 further out,
+  18 apart from 160 (discs of 1.2: frostbite 6-10, a stun of 30). Watch the arms come round and step through behind one.
+- **Volley:** a trail, *the frost follows you*. **Desperation:** a cross, *every brinicle falls*. **Surge:** *it comes
+  up through the salt*. **Brood:** it beats its heart once, slow, and the field's icefish come in to it out of the white.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its jaw (`OS_PitClearbloodJaw`: a crocodile's jaw of bone as clear as glass on two iron trestles, frost on
+  its teeth; the trophy of its trophy night), and what was frozen in its gut: icefish 6-12, silver 20-50, sea pearls 1-2.
+- **Dishes (14 Dec):** *clearblood sashimi* (raw: sliced so thin and clear the plate's pattern shows through, laid in
+  overlapping circles with grains of brine salt) and *salt-baked clearblood* (cooked, also on a stove, with two of sea
+  salt: a side baked whole in a crust of salt and cracked open at the table, the flesh gone white in great flakes). The
+  sashimi gives its eater its cold blood for a day (`OS_PitClearbloodCold`: ComfyTemperatureMin -20); the salt-baked
+  side its slow heart, which nothing hurries (`OS_PitClearbloodHeart`: mental break threshold -0.08).
+- **Built (14 Dec, cloud):** `Clearblood` in `PitClearblood.cs`. Art `tools/cesspit-art/art_clearblood.py`.
 
 ## The summoned
 

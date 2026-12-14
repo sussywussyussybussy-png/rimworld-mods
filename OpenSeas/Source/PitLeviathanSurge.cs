@@ -51,6 +51,7 @@ namespace OpenSeas
                 case "Smasher": return "it darts";
                 case "Shroud": return "it sinks over you";
                 case "Vesper": return "its eyes open beside you";
+                case "Clearblood": return "it comes up through the salt";
                 default: return "it surges";
             }
         }

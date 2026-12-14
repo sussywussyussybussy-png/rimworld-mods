@@ -128,6 +128,11 @@
 //    the blue of its lights) gives its eater eyes like its own for a day (OS_PitVesperEyes: sight +0.2); braised cloak
 //    (OS_Dish_Signature_VesperCloak, cooked, a stove too, with sea salt: its webbing braised slow and soft in red wine)
 //    gives them its slow blood for a day, the slowest of any squid's (OS_PitVesperSlow: hunger rate x0.6).
+//  - THE CLEARBLOOD (14 Dec): clearblood sashimi (OS_Dish_Signature_Clearblood, raw: its flesh sliced so thin and clear
+//    the plate shows through) gives its eater its cold blood for a day (OS_PitClearbloodCold: comfortable in the cold,
+//    ComfyTemperatureMin -20); salt-baked clearblood (OS_Dish_Signature_ClearbloodSalt, cooked, a stove too, with two
+//    sea salt: a side baked whole in a crust of brine salt) gives them its slow heart, which nothing hurries
+//    (OS_PitClearbloodHeart: mental break threshold -0.08).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -188,6 +193,7 @@ namespace OpenSeas
         public const string BlackSashimiDef = "OS_Dish_Signature_PitchWyrm", KabayakiDef = "OS_Dish_Signature_WyrmKabayaki", PitchSkinDef = "OS_PitPitchSkin", WyrmStaminaDef = "OS_PitWyrmStamina";
         public const string RainbowSashimiDef = "OS_Dish_Signature_Smasher", ClubGrillDef = "OS_Dish_Signature_SmasherClaw", SixteenColoursDef = "OS_PitSixteenColours", SmasherFistDef = "OS_PitSmasherFist";
         public const string VesperSashimiDef = "OS_Dish_Signature_Vesper", BraisedCloakDef = "OS_Dish_Signature_VesperCloak", VesperEyesDef = "OS_PitVesperEyes", VesperSlowDef = "OS_PitVesperSlow";
+        public const string ClearSashimiDef = "OS_Dish_Signature_Clearblood", SaltBakedDef = "OS_Dish_Signature_ClearbloodSalt", ClearColdDef = "OS_PitClearbloodCold", ClearHeartDef = "OS_PitClearbloodHeart";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
@@ -230,6 +236,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_ShroudNoodles", "Shroud" },
             { "OS_Dish_Signature_Vesper", "Vesper" },
             { "OS_Dish_Signature_VesperCloak", "Vesper" },
+            { "OS_Dish_Signature_Clearblood", "Clearblood" },
+            { "OS_Dish_Signature_ClearbloodSalt", "Clearblood" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -314,6 +322,7 @@ namespace OpenSeas
             if (dn == RainbowSashimiDef || dn == ClubGrillDef) { SmasherAte(p, dn == RainbowSashimiDef); return; }
             if (dn == JellySaladDef || dn == CurtainNoodlesDef) { ShroudAte(p, dn == JellySaladDef); return; }
             if (dn == VesperSashimiDef || dn == BraisedCloakDef) { VesperAte(p, dn == VesperSashimiDef); return; }
+            if (dn == ClearSashimiDef || dn == SaltBakedDef) { ClearbloodAte(p, dn == ClearSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -554,6 +563,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Vesper's cloak, braised slow in red wine until it is soft, and for a day they have its slow blood, the slowest of any squid's: they hardly get hungry at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Vesper's dishes: " + e, 81241439); }
+        }
+
+        // the Clearblood's dishes: the sashimi's cold blood, the salt-baked side's slow heart
+        static void ClearbloodAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ClearColdDef : ClearHeartDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten clearblood sashimi, sliced so thin the plate showed through, and for a day they have the Clearblood's cold blood, with antifreeze in it: they do not mind the cold.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten salt-baked clearblood, the crust cracked open at the table, and for a day they have the Clearblood's slow heart, which beats twice a minute and which nothing hurries: they are hard to upset.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Clearblood's dishes: " + e, 81241455); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -804,7 +830,8 @@ namespace OpenSeas
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
-            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef }
+            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
+            { "Clearblood", ClearSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

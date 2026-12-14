@@ -247,7 +247,7 @@ namespace OpenSeas
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -2430,6 +2430,7 @@ namespace OpenSeas
                 case "Smasher": kind = VolTrail; name = "the bubbles follow you"; how = DamageDefOf.Blunt; col = new Color(0.65f, 0.92f, 1f); return;
                 case "Shroud": kind = VolTrail; name = "the jellies follow you"; how = DamageDefOf.Burn; col = new Color(1f, 0.45f, 0.55f); return;
                 case "Vesper": kind = VolFan; name = "the spines fly"; how = DamageDefOf.Cut; col = new Color(0.45f, 0.7f, 1f); return;
+                case "Clearblood": kind = VolTrail; name = "the frost follows you"; how = DamageDefOf.Frostbite; col = new Color(0.82f, 0.94f, 1f); return;
                 default: kind = VolFan; name = "a volley"; how = DamageDefOf.Blunt; col = new Color(1f, 0.6f, 0.4f); return;
             }
         }
@@ -2541,6 +2542,7 @@ namespace OpenSeas
                 case "Smasher": kind = DespRipples; name = "the water breaks"; how = DamageDefOf.Blunt; col = new Color(0.65f, 0.92f, 1f); return;
                 case "Shroud": kind = DespSpiral; name = "the curtains sweep"; how = DamageDefOf.Burn; col = new Color(1f, 0.45f, 0.55f); return;
                 case "Vesper": kind = DespRain; name = "the snow lights up"; how = DamageDefOf.Burn; col = new Color(0.45f, 0.7f, 1f); return;
+                case "Clearblood": kind = DespCross; name = "every brinicle falls"; how = DamageDefOf.Frostbite; col = new Color(0.82f, 0.94f, 1f); return;
                 default: kind = DespCross; name = "everything at once"; how = DamageDefOf.Blunt; col = new Color(1f, 0.4f, 0.3f); return;
             }
         }
