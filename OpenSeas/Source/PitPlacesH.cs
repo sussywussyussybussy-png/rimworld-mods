@@ -3050,6 +3050,68 @@ namespace OpenSeas
                     GenSpawn.Spawn(barbD, c, p.map);
                 }
             }
+            // (round 605) still only ten kinds of thing in the whole mouth. Now: anchors it has swallowed, hooked fast in the
+            // gum ridges beside the great teeth, their chains trailing off down the lanes, the way a pike keeps the lures it
+            // has broken off; knots of hagfish tied up in their own slime beside the picked skeletons, the maw's cleaners;
+            // and in the throat, between the milk teeth, bezoars, balls of hair and bone and swallowed gold it has coughed
+            // up and could not keep down. Laid last, so nothing before them moves; none of them shuts a way
+            ThingDef anchorD = F("SwallowedAnchor"), knotD = F("SlimeKnot"), bezD = F("Bezoar");
+            if (anchorD != null)
+            {
+                List<IntVec3> anchors = new List<IntVec3>();
+                int wantA = Rand.RangeInclusive(6, 9);
+                for (int t = 0; t < 900 && anchors.Count < wantA; t++)
+                {
+                    IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(36f, p.Reach * 1.2f)).ToIntVec3();
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 6 || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.hi || c.GetEdifice(p.map) != null) continue;
+                    bool byTooth = false;
+                    for (int dx = -2; dx <= 2 && !byTooth; dx++)
+                        for (int dz = -2; dz <= 2 && !byTooth; dz++)
+                        {
+                            IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!n.InBounds(p.map)) continue;
+                            Building e = n.GetEdifice(p.map);
+                            if (e != null && e.def == tooth) byTooth = true;
+                        }
+                    if (!byTooth) continue;
+                    bool apart = true;
+                    foreach (IntVec3 o in anchors) if (o.InHorDistOf(c, 16f)) apart = false;
+                    if (!apart || !G_Room(p, anchorD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, anchorD, c.x, c.z);
+                    anchors.Add(c);
+                }
+            }
+            if (knotD != null && bones != null)
+            {
+                List<Thing> skel = new List<Thing>(p.map.listerThings.ThingsOfDef(bones));
+                foreach (Thing b in skel)
+                {
+                    if (!Chance(0.3f)) continue;
+                    for (int t = 0; t < 8; t++)
+                    {
+                        IntVec3 c = b.Position + new IntVec3(Rand.RangeInclusive(-3, 3), 0, Rand.RangeInclusive(-3, 3));
+                        if (c == b.Position || !p.In(c) || p.Middle(c) || p.Solid(c) || c.GetTerrain(p.map) != p.main || c.GetEdifice(p.map) != null) continue;
+                        if (!G_Room(p, knotD, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, knotD, c.x, c.z);
+                        break;
+                    }
+                }
+            }
+            if (bezD != null)
+            {
+                List<IntVec3> bez = new List<IntVec3>();
+                int wantB = Rand.RangeInclusive(3, 5);
+                for (int t = 0; t < 400 && bez.Count < wantB; t++)
+                {
+                    IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(17f, 34f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    bool apart = true;
+                    foreach (IntVec3 o in bez) if (o.InHorDistOf(c, 10f)) apart = false;
+                    if (!apart || !G_Room(p, bezD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, bezD, c.x, c.z);
+                    bez.Add(c);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the drowned sky

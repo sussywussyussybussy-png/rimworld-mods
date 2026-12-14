@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 605 of the perfect cesspit: the black maw, still only ten kinds of thing in the whole mouth (PitPlacesH.cs, the end of MawLayout): anchors it has swallowed, hooked fast in the gum ridges beside the great teeth; knots of hagfish tied up in their own slime beside the picked skeletons; and bezoars it has coughed up in the throat. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SwallowedAnchor</defName>
+    <label>swallowed anchor</label>
+    <description>A ship's anchor, iron, rusted black, hooked fast by one fluke in the gum ridge beside one of the great teeth and grown over there, the gum swollen up round it in a pink lip, and its chain trailing off down the lane in a long rust-red line until it ends, bitten through. The maw swallowed the ship it was dropped from, or tried to, and kept the anchor, the way a pike keeps the lures it has broken off. Taken apart: the anchor and as much of the chain as can be hauled.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SwallowedAnchor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SlimeKnot</defName>
+    <label>slime knot</label>
+    <description>Three or four hagfish, pink-grey and eyeless, tied up in knots in a cloud of their own slime beside a picked skeleton: a hagfish ties itself in an overhand knot and slides the knot down its body to strip itself clean, or to get the purchase to tear a bite off a carcass, and these have been at the skeletons. The slime is in long clear threads, finer than silk, and stronger; people have tried spinning it. Taken apart: the threads, wound off on a stick, and a hagfish or two.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SlimeKnot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Bezoar</defName>
+    <label>bezoar</label>
+    <description>A ball as big as a barrel, round and hard and brown-grey, lying in the throat between the milk teeth where the maw coughed it up: hair and fishbone and sinew and swallowed rope, rolled tight in its gut for years and polished smooth, and here and there in the crust the glint of what else it swallowed, rings, coins, a watch. Kings used to keep bezoars as a cure for poison. Taken apart: the gold and silver out of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Bezoar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+  </ThingDef>
+
+</Defs>

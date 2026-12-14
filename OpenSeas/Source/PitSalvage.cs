@@ -485,6 +485,9 @@ namespace OpenSeas
             { "Fumaroles",      new[] { Y("Chemfuel", 2, 4) } },                                  // round 601: the sulphur round the cone's fumaroles
             { "Lavacicles",     new[] { Y("OS_PitGlass", 1, 3) } },                               // round 601: the lava tubes' glazed drips
             { "OtterAnvils",    new[] { Y("BlocksGranite", 4, 8), Y("Silver", 1, 2), Y("@snack", 0, 1) } },   // round 603: the otters' anvil stones in the wild kelp, and the pearliest of their shells
+            { "SwallowedAnchor", new[] { Y("Steel", 15, 30) } },                                  // round 605: the black maw's swallowed anchors, chain and all
+            { "SlimeKnot",      new[] { Y("Cloth", 3, 6), Y("@snack", 1, 2) } },                 // round 605: hagfish knotted in their slime, the slime spun out into thread
+            { "Bezoar",         new[] { Y("Gold", 2, 5), Y("Silver", 8, 15) } },                 // round 605: the maw's coughed-up bezoars, and what was swallowed in them
             { "PeleTears",      new[] { Y("OS_PeleTears", 2, 5) } },                             // round 434: the lava field's Pele's tears (bar 337)
             { "PeleTearsLit",   new[] { Y("OS_PeleTears", 2, 5) } },                             // and their night twin
             { "AshDrifts",      new[] { Y("OS_PitAsh", 2, 4) } },                                // round 434: the lava field's ash drifts (bar 336)
