@@ -591,6 +591,46 @@
     <fillPercent>0.05</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 528: concert programmes and hopscotch on the gravel walks (BandstandLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Programmes</defName>
+    <label>concert programmes</label>
+    <description>Printed programmes for the band's last concert, a sheet folded twice, that the wind off the water took out of the audience's hands and blew down the walks: the order of the marches, the name of the cornet soloist, an advertisement for the refreshment pavilion's ices on the back. Pressed flat into the gravel by the water and gone the colour of weak tea. Taken apart: a little rag pulp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Programmes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Hopscotch</defName>
+    <label>hopscotch grid</label>
+    <description>A hopscotch grid chalked on the gravel walk, out where the nannies sat on the benches and the children were sent to play: the squares numbered one to ten in a careful hand, a half moon at the top, and a flat stone still lying in the square where somebody's turn ended. The water has not quite taken the chalk off. Taken apart: the throwing stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Hopscotch</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DaisyChains</defName>
+    <label>daisies</label>
+    <description>Daisies in the lawn, out where the mowers turned and missed a strip, white with pink-tipped petals and closed up tight as if it were always evening down here. A child picked a few dozen of them, split the stalks with a thumbnail, threaded them into a chain and dropped it on the grass beside the rest. Taken apart: a handful of stalks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DaisyChains</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_FairyRings</defName>
     <label>fairy ring</label>

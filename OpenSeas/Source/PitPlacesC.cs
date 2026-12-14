@@ -292,6 +292,52 @@ namespace OpenSeas
                         Put(p, what, c.x, c.z);
                     }
             }
+            // (round 528) the gravel walks themselves were the barest ground left: down them now the concert programmes
+            // the wind took out of people's hands, near the bandstand and along the grass beside the walks, and further
+            // out, where the nannies sat, the hopscotch grids the children chalked on the gravel. Never on a bed, the
+            // lake or near the middle, never crowding anything down
+            {
+                ThingDef progD = F("Programmes"), hopD = F("Hopscotch");
+                Vector3 band = B;
+                for (int z = 6; z < p.H - 6; z += 5)
+                    for (int x = 6; x < p.W - 6; x += 5)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        float fromBand = (p.V(c) - band).magnitude;
+                        ThingDef what = null;
+                        if (tt == gravel)
+                        {
+                            if (fromBand > 48f && Chance(0.2f)) what = hopD;
+                            else if (Chance(fromBand < 48f ? 0.45f : 0.2f)) what = progD;
+                        }
+                        else if (tt == p.main && fromBand < 60f && Chance(0.15f))
+                        {
+                            bool byWalk = false;
+                            foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 3f, true))
+                                if (o.InBounds(p.map) && o.GetTerrain(p.map) == gravel) { byWalk = true; break; }
+                            if (byWalk) what = progD;
+                        }
+                        if (what == null || H_Near(p, c, 1) > 0 || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+                // and out on the open lawns where there was still nothing within six cells, the daisies the mowers left
+                // round the edge of the low patches, a chain of them made and dropped
+                ThingDef daisyD = F("DaisyChains");
+                for (int z = 6; z < p.H - 6; z += 4)
+                    for (int x = 6; x < p.W - 6; x += 4)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 4f) || wet(p.V(c))) continue;
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        if (tt != p.main && tt != p.lo) continue;
+                        if (H_Near(p, c, 6) > 0 || !Chance(0.7f) || !G_Room(p, daisyD, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, daisyD, c.x, c.z);
+                    }
+            }
         }
 
         // a line of wax figures on their plinths against a wall at z (dz: into the room), a velvet rope in front of them,

@@ -866,6 +866,9 @@ namespace OpenSeas
             { "PicnicRugLit", new[] { Y("Cloth", 2, 4), Y("WoodLog", 0, 1) } },  // round 351: its night twin
             { "LostProperty",  new[] { Y("Cloth", 1, 2), Y("Silver", 0, 4) } },   // round 398: the drowned bandstand
             { "WormCasts",     new[] { Y("OS_PitEggs", 0, 1) } },
+            { "Programmes",    new[] { Y("Cloth", 0, 1) } },                                                  // round 528: the bandstand's walks
+            { "Hopscotch",     new[] { Y("BlocksSandstone", 0, 1) } },                                        // round 528: its chalk and a flagstone
+            { "DaisyChains",   new[] { Y("Hay", 1, 2) } },                                                    // round 528: the open lawns
             { "TilefishBurrows", new[] { Y("BlocksSlate", 0, 1), Y("OS_SeaSalt", 0, 1) } },   // round 400: the twilight slope
             { "SunkHouses",    new[] { Y("InsectJelly", 0, 1) } },
             { "SunkHousesLit", new[] { Y("InsectJelly", 0, 1) } }, // round 403: its night twin
