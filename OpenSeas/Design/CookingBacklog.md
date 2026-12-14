@@ -6606,6 +6606,7 @@ Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evenin
 Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gossip: the word of the town goes on the board as ever, but on the day nobody is in fact asking for it (Regulars.NewsTaste gives -1). The morning after, the board says it was only gossip, and the first bar to tick judges the cook once: a plate of that kind sold anyway gives its cook OS_GossipSoldAnyway (+2, 2 days); otherwise a plate of that kind still in a bar's stock ring gives its cook OS_GossipPotForNobody (-2, 2 days). BarWorld newsGossip/newsSold/newsCook/newsJudged, saved as osNewsGossip/osNewsSold/osNewsCook/osNewsJudged. ErrorOnce 81241368. Idea 367 added.
 369. **The card lost.** A keeper of a gold-stamped card who dies on the colony's land has it found on them: it is put up behind the bar in a little frame, and the regulars who knew them take a sad memory and a better opinion of the bar for keeping it.
 370. **The letter answered.** A bar that has had three letters from one regular may write back: the host writes, the next trader of their people takes it, and that regular's next visit comes a few days sooner, and they bring the letter with them to show.
+371. **The slate framed.** A bar whose slate has read PAID UP three times keeps a chalk copy of the words framed over the door: a new visitor's first meal there is a quarter star kinder, and a regular who lets their tab run past the limit under it is quietly asked to step outside and think about it.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6618,6 +6619,10 @@ Backlog 320. A regular whose card shows BarKeptCard.KeptAt (fifty, not a hundred
 ### Cloud bar round (14 Dec), the trader's letter
 
 Backlog 314. A tab paid by post (PostTick) brings a letter (LetterSent: letterFrom, letterFaction, letterDay, saved as osLetterFrom/osLetterFaction/osLetterDay; a quiet message). The first diner of that faction (not the writer) served at that bar that day or the next is read it in the review (LetterRead): +0.25 star, the review names the writer, a mote. The backlog's "a little more patient" is a review bonus here, since PatienceAt is by seat. ErrorOnce 81241374. Idea 370 added.
+
+### Cloud bar round (14 Dec), the slate's last name
+
+Backlog 365. When a regular's settling up leaves Regulars.TabTotal() at nothing, the host writes PAID UP across the slate for PaidUpDays (7): a message and a mote, and that regular's meal is paid in cash (no new tab). While it stands, every diner reviewed at that bar gets +0.25 star (PaidUpSeen). The first regular to put a meal on a tab there under it is ribbed (OS_ChaffedUnderPaidUp, -1, a day) and it comes down (PaidUpBroken). paidUpUntil saved as osPaidUpUntil. ErrorOnce 81241377, 81241378. Idea 371 added.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7078,7 +7083,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
 364. **The stool kept.** The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
-365. **The slate's last name.** When the last name on a bar's slate is rubbed off and nobody owes anything at all, the host writes PAID UP across it in big letters and leaves it a week: diners who see it think the bar honest, and a regular who runs a new tab in that week is chaffed for it by the others.
+365. ~~**The slate's last name.**~~ Done 14 Dec (cloud): BarPaidUp.cs. The settling regular pays that meal in cash; diners at that bar get +0.25 star for the week; the first new tab gets OS_ChaffedUnderPaidUp (-1) and takes PAID UP down.
 366. **The lantern walk home.** On a settling up evening under the lanterns, the regulars who settled their slate leave together at closing, each taking a lantern from the bar to light the way: the lanterns come back the next morning, left on the step, with a few silver in one of them.
 367. **The runner's own taste.** A runner whose word turned out to be gossip twice is known at the bar for it: the board marks their news "(that runner again)", and the cook may let it pass; a runner who has been right five times running is trusted, and their news sells a quarter star better.
 368. **The red cup's own jar.** A bar whose red cup has been asked for three times keeps a jar of syrup back for it: never sold over the counter, only poured for a child, and the pane says how many are left in it.

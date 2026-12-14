@@ -9094,6 +9094,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- PAID UP (BarPaidUp.cs, backlog 365): the first to run a tab under it. -->
+  <ThoughtDef>
+    <defName>OS_ChaffedUnderPaidUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>first under PAID UP</label>
+        <description>The slate at the bar said PAID UP in big letters, and I was the first to put a meal on it after. They all had something to say about that. All of them.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CHILD'S RED CUP (BarRedCup.cs, backlog 310). -->
   <ThoughtDef>
     <defName>OS_TheRedCup</defName>

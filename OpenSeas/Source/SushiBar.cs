@@ -6329,6 +6329,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref iceBellSilver, "osIceBellSilver", 0);
             Scribe_Values.Look(ref postPaid, "osPostPaid", 0);
             LetterExpose();      // THE TRADER'S LETTER (BarTradersLetter.cs)
+            PaidUpExpose();      // PAID UP (BarPaidUp.cs, backlog 365)
             Scribe_Values.Look(ref postSilver, "osPostSilver", 0);
             Scribe_Values.Look(ref slateTopId, "osSlateTopId", -1);
             Scribe_Values.Look(ref slateTopSince, "osSlateTopSince", -1);
@@ -16005,6 +16006,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] thanks for the interest waived: " + e, 81241154); }
             try { LetterRead(diner, ref stars, ref why); }      // THE TRADER'S LETTER (BarTradersLetter.cs, backlog 314)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the trader's letter: " + e, 81241374); }
+            try { PaidUpSeen(ref stars, ref why); }      // PAID UP (BarPaidUp.cs, backlog 365)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] paid up, seen: " + e, 81241377); }
             try
             {
                 // SWEETS FOR THE CHILDREN (backlog 45, cloud bar round, 13 Dec): a visiting child is given a matcha sweet
@@ -16359,6 +16362,7 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] making it right: " + e, 81223625); }
             }
             int settled = 0;
+            bool paidUpNow = false;
             if (onTab)
             {
                 int owed = Regulars.Tab(diner);
@@ -16383,12 +16387,19 @@ namespace OpenSeas
                     {
                         try { if (RubbedOff(diner, owed)) why += ", and asked for their name to be rubbed off the slate there and then"; }       // RUBBED OFF THE SLATE (backlog 317)
                         catch (Exception e) { Log.ErrorOnce("[Open Seas] rubbed off the slate: " + e, 81241356); }
+                        try { if (PaidUpNow(diner, owed)) { paidUpNow = true; why += ", the last name on the slate, and paid for the meal in cash under PAID UP"; } }      // PAID UP (backlog 365)
+                        catch (Exception e) { Log.ErrorOnce("[Open Seas] paid up: " + e, 81241378); }
                     }
                 }
-                int room = Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
+                int room = paidUpNow ? 0 : Mathf.Max(0, Mathf.Clamp(tabLimit, 50, 500) - Regulars.Tab(diner));
                 int cash = Mathf.Max(0, silver - room);
+                if (!paidUpNow && silver - cash > 0)
+                {
+                    try { PaidUpBroken(diner); }      // PAID UP: the first new tab under it
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] paid up: " + e, 81241378); }
+                }
                 if (silver - cash > 0) Regulars.AddTab(diner, silver - cash);
-                if (cash > 0) { Pay(cash); why += ", with " + cash + " silver paid down, being past the limit of their tab"; }
+                if (cash > 0) { Pay(cash); if (!paidUpNow) why += ", with " + cash + " silver paid down, being past the limit of their tab"; }
                 Regulars.SetCarried(diner, carryTabs && Regulars.Tab(diner) > 0);
             }
             else if (Reviewers.Drowned(diner)) why += ", and paid in nothing but sea water";
