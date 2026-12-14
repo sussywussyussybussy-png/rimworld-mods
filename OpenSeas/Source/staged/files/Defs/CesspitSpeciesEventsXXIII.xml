@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXIII (PitSpeciesEventsXXIII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PurpleBroadside</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the purple broadside</label>
+        <description>A sea hare inked a forme in the drowned printworks and the press printed us one sheet, purple, from the week the town went under. A fair on the green. A dog called Biscuit, lost. A great sale of hats. I hope somebody found the dog.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
