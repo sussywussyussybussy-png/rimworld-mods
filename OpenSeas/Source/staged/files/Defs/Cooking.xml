@@ -8908,6 +8908,48 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE CRATE THAT DID NOT GO UP (backlog 362, BarCrateSaved.cs). -->
+  <ThoughtDef>
+    <defName>OS_GotTheCrateOut</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>I got the crate out</label>
+        <description>The fire was coming along the wall and the crate of fireworks was right in its way. I picked it up and walked it out, and it never caught. Nobody got hurt.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_StoodADrinkForTheCrate</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>6</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>stood a drink for the crate</label>
+        <description>They had heard about the crate before I got to the bar, and every one of the regulars bought me a drink for it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_CrateSaverRespected</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>got the crate out</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- FIREWORKS TO ORDER (backlog 32, SushiBar.cs): a crate of fireworks in the bar's stock lets them go up at four stars. -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_FireworksCrate</defName>

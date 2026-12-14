@@ -10302,6 +10302,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out: " + e, 81241351); }
             try { StoolPlateTick(); }      // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty stool's plate: " + e, 81241392); }
+            try { BarCrateSaved.Tick(this); }      // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate that did not go up: " + e, 81241399); }
             try { BarRunnerGossip.Tick(this); }      // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's gossip: " + e, 81241368); }
             try { SettlingLanternsTold(); }      // SETTLING UP LANTERNS (BarSettlingLanterns.cs, backlog 62)

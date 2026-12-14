@@ -6613,6 +6613,7 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 373. **The frame's anniversary.** On the day a year after a gold card was framed, the host takes it down, dusts it and sets it on the counter for the evening; a diner who asks whose it was is told, and a regular who knew them orders their usual in their name.
 
 374. **The plate's recipe kept.** A host who has set the empty stool's plate three years running writes the dish down on a card and pins it by the kept stool: a cook who makes that dish on the anniversary cooks it a quality better, and a new regular who orders it is told whose it was and takes it as their own usual.
+375. **The crate's rescuer lights the first.** A colonist who got a crate out of the fire is asked to light the first rocket of the next festival night with a crate in stock: the crowd counts them down, and the night's fame rises a quarter point more for the story told over it.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6641,6 +6642,10 @@ Backlog 369. When Regulars.Tidy strikes off a dead regular who held a gold card 
 ### Cloud bar round (14 Dec), the empty stool's plate
 
 Backlog 372. When a gone regular's cup goes out, BarCupLeftOut.Gone keeps their usual (BarWorld.goneUsual, saved, osGoneUsual, the last twenty) and StoolKeptStart picks it up for the kept stool (stoolKeptUsual). On an anniversary of the cup, if no regular has sat on the stool by 20:00, StoolPlateTick (from the bar's tick) sets a small plate of that usual at it, with a message and a mote. A stranger the seating puts there eats it: OS_AteTheEmptyPlate (-3, seven days) for them, and OS_AteTheEmptyPlateSocial (-10 opinion, seven days) towards them from every regular within 14 cells. A regular who sits there eats it, which is what it was for. Otherwise whoever closes up clears it untouched and takes OS_ClearedTheEmptyPlate (+1, two days). Saved: osStoolKeptUsual, osStoolPlateDay, osStoolPlateDone. The pane says when the plate is out. ErrorOnce 81241392/93. Idea 374 added.
+
+### Cloud bar round (14 Dec), the crate that did not go up
+
+Backlog 362 (BarCrateSaved.cs): a colonist carrying a crate of fireworks near a fire has got it out, and takes a good memory; that evening the regulars at the bar each stand them a drink and think the better of them. New idea 375.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7098,7 +7103,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 359. **The grave kept.** A slayer's grave that has had the bowl set on it three years running grows a little cairn of the leviathan's smaller bones; a visitor who sees it asks who lies there, and the bar's name rises when they are told.
 360. ~~**The jaw that bites back.**~~ Done 14 Dec (cloud): in a thunderstorm, at night, once a night (one bar check in twelve), the best grudge jaw by a bar clacks shut: the nearest person within six cells is stunned a second and takes OS_JawClacked (-2, half a day); the cook it hunted, if on the map and they have cooked more of its kind since it died, takes OS_JawKnowsMe (-3, two days). Nothing lets a fish go, so leaving its kind alone stands in for releasing one. Jaws now keep their fish's def (older jaws: no cook memory).
 361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
-362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
+362. ~~**The crate that did not go up.**~~ Done 14 Dec (cloud): BarCrateSaved.cs. A colonist seen carrying a crate of fireworks with a fire within six cells has got it out: OS_GotTheCrateOut (+5, six days) and a message at once. That evening (18 to 23, the same day or the next), the first bar they stand within fourteen cells of with a regular there cheers them: each regular (up to six) stands them a drink (OS_StoodADrinkForTheCrate, +2 each, stacking at 0.75) and a little joy (0.05 each, 0.3 at most), and thinks the better of them (OS_CrateSaverRespected, social +6, twenty days). Kept in BarWorld (osCrateSaver, osCrateSaverName, osCrateSavedDay).
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
 364. ~~**The stool kept.**~~ Done 14 Dec (cloud): BarStoolKept.cs. The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 365. ~~**The slate's last name.**~~ Done 14 Dec (cloud): BarPaidUp.cs. The settling regular pays that meal in cash; diners at that bar get +0.25 star for the week; the first new tab gets OS_ChaffedUnderPaidUp (-1) and takes PAID UP down.
