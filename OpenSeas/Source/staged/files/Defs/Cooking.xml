@@ -9577,4 +9577,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheYearsCard</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wrote the year's card</label>
+        <description>The cards came out of the drawer under the counter tonight and went all the way down it, and when they were done I wrote this year's, in my best hand, and put it in with the others. Somebody will read it at the counter long after I've gone.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

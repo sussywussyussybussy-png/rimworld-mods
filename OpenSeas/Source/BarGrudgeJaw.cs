@@ -137,6 +137,15 @@
 // TakenFame, and the winner sends one more fish with that winter's crate, by way of thanks (it comes at once). If they
 // leave some, nobody says anything, the bar's name rises by half, and they take the card home in a pocket. Saved on the
 // jaw (osTakenYear, osTakenUntil, osTakenDone). ErrorOnce 81241669.
+//
+// The drawer under the counter (backlog 417, Drawer, DrawerNight, DrawerShut, DrawerLine): once the winner's card is in
+// the drawer, every winter after, on an evening (6 to 8pm), the bar's oldest regular asks to see the cards, and the host
+// takes them out and lays them along the counter: the winner's name, the old man's slab's name if he left it, the
+// girl's first fish weighed if she brought one, and every year's card written since. For DrawerHours every diner served
+// reads them down the counter one by one (DrawerStars, and DrawerPerCard more for each card, to DrawerMax). When the
+// night is over the youngest at the bar who can cook writes that year's card, whatever the year's story was, and puts
+// it in with the others (OS_TheYearsCard for them); the bar's name rises by DrawerFame. Saved on the jaw
+// (osDrawerYear, osDrawerUntil, osDrawerCards, osDrawerWriter). ErrorOnce 81241678.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -215,6 +224,10 @@ namespace OpenSeas
         public int takenYear = -1;      // THE NAME TAKEN DOWN: the winter the loser came to take it down
         public int takenUntil;          // the tick that supper ends
         public int takenDone;           // 1 the plate cleared and the card in the drawer, 2 some left and the card taken home
+        public int drawerYear = -1;     // THE DRAWER UNDER THE COUNTER: the last winter the cards were laid out
+        public int drawerUntil;         // the cards are on the counter until then
+        public int drawerCards;         // the year's cards the cooks have written and put in
+        public string drawerWriter;     // who wrote the last one
         public override void ExposeData()
         {
             base.ExposeData();
@@ -296,6 +309,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref takenYear, "osTakenYear", -1);
             Scribe_Values.Look(ref takenUntil, "osTakenUntil", 0);
             Scribe_Values.Look(ref takenDone, "osTakenDone", 0);
+            Scribe_Values.Look(ref drawerYear, "osDrawerYear", -1);
+            Scribe_Values.Look(ref drawerUntil, "osDrawerUntil", 0);
+            Scribe_Values.Look(ref drawerCards, "osDrawerCards", 0);
+            Scribe_Values.Look(ref drawerWriter, "osDrawerWriter");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -395,6 +412,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting at the bar: " + e, 81241660); }
             try { stars += TakenNight(bar, j, ref why); }           // THE NAME TAKEN DOWN (backlog 416)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the name taken down: " + e, 81241669); }
+            try { stars += DrawerNight(bar, j, ref why); }          // THE DRAWER UNDER THE COUNTER (backlog 417)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the drawer under the counter: " + e, 81241678); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -483,6 +502,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting at the bar: " + e, 81241660); }
                 try { TakeDown(bar, j); }      // THE NAME TAKEN DOWN (backlog 416)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the name taken down: " + e, 81241669); }
+                try { Drawer(bar, j); }      // THE DRAWER UNDER THE COUNTER (backlog 417)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the drawer under the counter: " + e, 81241678); }
                 if (j.retired) return;      // THE KNIVES GO TO THE APPRENTICES (backlog 406): the old man has stopped coming
                 try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
@@ -1434,9 +1455,84 @@ namespace OpenSeas
         static string TakenLine(Building_GrudgeJaw j)
         {
             if (j.takenUntil > 0 && Find.TickManager.TicksGame < j.takenUntil && j.takenDone == 0) return "; tonight " + Loser(j) + " has come to take the name down, and is eating " + Winner(j) + "'s fish without being told (+" + TakenStars.ToString("0.0#") + " stars a diner)";
-            if (j.takenDone == 1) return "; when the year was up " + Loser(j) + " came to take the name down, cleared a plate of " + Winner(j) + "'s fish without knowing whose, and the card is in the drawer under the counter";
+            if (j.takenDone == 1) return "; when the year was up " + Loser(j) + " came to take the name down, cleared a plate of " + Winner(j) + "'s fish without knowing whose, and the card is in the drawer under the counter" + DrawerLine(j);
             if (j.takenDone == 2) return "; when the year was up " + Loser(j) + " came to take the name down, left a little of " + Winner(j) + "'s fish on the plate, and took the card home";
             return "";
+        }
+
+        // THE DRAWER UNDER THE COUNTER (backlog 417)
+        public const int DrawerHours = 4;
+        public const float DrawerStars = 0.15f, DrawerPerCard = 0.02f, DrawerMax = 0.3f, DrawerFame = 0.5f;
+        public const string DrawerThought = "OS_TheYearsCard";
+
+        static readonly string[] YearStories = {
+            "the winter the crate came late, through the snow, and every fish in it was perfect",
+            "the night the rice caught on the bottom of the pot and the whole bar said it was the best they had had",
+            "the year someone left an umbrella that is still standing in the corner, and nobody has come back for it",
+            "the night the jaw clacked during the toast and everyone pretended it had been meant",
+            "the summer the children sat along the counter and counted the bones on every plate out loud",
+            "the winter the whole bar sang, and nobody can remember what, or who started it",
+            "the year the trader brought the letters for both slabs on the one day, and they had crossed",
+            "the night the lamps went out and the host cut the fish by feel, and nobody could tell",
+        };
+
+        static int Cards(Building_GrudgeJaw j) { return 1 + (j.slabLeft ? 1 : 0) + (j.girlYear >= 0 ? 1 : 0) + j.drawerCards; }
+
+        static string CardList(Building_GrudgeJaw j)
+        {
+            string s = Winner(j) + "'s name in " + Loser(j) + "'s hand";
+            if (j.slabLeft) s += ", the name of the old man's slab";
+            if (j.girlYear >= 0) s += ", the weight of the girl's first fish on his scales";
+            if (j.drawerCards > 0) s += ", and " + j.drawerCards + " year" + (j.drawerCards == 1 ? "'s card" : "s' cards") + " in the cooks' hands";
+            return s;
+        }
+
+        // from the bar's tick: the cards come out one winter evening a year; and go back in, with one more
+        static void Drawer(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int now = Find.TickManager.TicksGame;
+            if (j.drawerUntil > 0 && now >= j.drawerUntil) { DrawerShut(bar, j); return; }
+            if (j.takenDone != 1 || j.drawerUntil > 0) return;
+            int year = GenLocalDate.Year(map);
+            if (year <= j.takenYear || j.drawerYear >= year) return;
+            if (BarProgress.SeasonIndex(map) != 3) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < 18 || h > 19) return;
+            j.drawerYear = year;
+            j.drawerUntil = now + DrawerHours * GenDate.TicksPerHour;
+            Messages.Message("The bar's oldest regular asked " + bar.LabelCap + "'s host tonight if they might see the cards, as they do every winter now, and the host took them out of the drawer under the counter and laid them along it end to end: " + CardList(j) + ". Every diner tonight is reading them down the counter, one by one.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw: reading the cards down the counter
+        static float DrawerNight(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.drawerUntil <= 0 || Find.TickManager.TicksGame >= j.drawerUntil) return 0f;
+            int n = Cards(j);
+            why += ", and read the " + n + " cards laid out along the counter from the drawer underneath it, one by one, all the way down";
+            return Mathf.Min(DrawerMax, DrawerStars + DrawerPerCard * n);
+        }
+
+        // the night is over: the youngest cook writes this year's card
+        static void DrawerShut(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            j.drawerUntil = 0;
+            Pawn w = Youngest(bar.Map);
+            string story = YearStories[j.drawerCards % YearStories.Length];
+            j.drawerCards++;
+            j.drawerWriter = w != null ? w.LabelShort : null;
+            bar.reputation = Mathf.Min(100f, bar.reputation + DrawerFame);
+            if (w != null) Remember(w, DrawerThought);
+            Messages.Message("When the cards had gone all the way down the counter at " + bar.LabelCap + ", " + (w != null ? w.LabelShort + ", the youngest at the bar who cooks," : "the host") + " wrote this year's card, in their best hand, with the year at the top: " + story + ". It went into the drawer with the others, " + Cards(j) + " now. The bar's name has risen a little.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static string DrawerLine(Building_GrudgeJaw j)
+        {
+            if (j.drawerUntil > 0 && Find.TickManager.TicksGame < j.drawerUntil) return "; tonight the cards are out of it and laid along the counter, " + Cards(j) + " of them, and every diner is reading them (+" + DrawerStars.ToString("0.0#") + " stars and more for each card)";
+            if (j.drawerCards > 0) return "; every winter the oldest regular asks to see the cards, and the youngest cook writes the year's (" + Cards(j) + " in the drawer now" + (j.drawerWriter.NullOrEmpty() ? "" : ", the last in " + j.drawerWriter + "'s hand") + ")";
+            return "; every winter after, the cards are to come out of it one evening and be read down the counter";
         }
 
         // in the review, with the jaw, while the loser sulks under it
