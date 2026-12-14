@@ -676,6 +676,33 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 508) what was left bare between: on the pale churned silt, the ink the kraken let go settled into it
+            // in dark blots; on the plain floor, the strings of eggs a she-kraken hangs from a stone and leaves
+            ThingDef inkD = F("SettledInk"), eggD = F("EggFestoons");
+            for (int z = 9; inkD != null && eggD != null && z < p.H - 9; z += 5)
+                for (int x = 9; x < p.W - 9; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < holes.Count && ok; i++) if ((holes[i] - v).magnitude < holeR[i] + 2.5f) ok = false;
+                    if (!ok) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (tf == p.hi) { if (Chance(0.4f)) what = inkD; }
+                    else if (tf != p.lo && Chance(0.22f)) what = eggD;
+                    if (what == null) continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the pearl beds

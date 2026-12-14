@@ -148,4 +148,32 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 508: the kraken's ink, settled into the pale silt. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SettledInk</defName>
+    <label>settled ink</label>
+    <description>Where an arm was startled, or something got too close, the kraken let go its ink; and the cloud hung in the water a day or two and then came down on the pale churned silt and soaked into it, a blot as dark as a bruise with feathered edges, a fainter ring round it where it spread before it sank. Old ones go brown, then grey. A new one still smells sharp, of iron and something sweet. Taken apart: nothing; it is only a stain.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SettledInk</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 508: the strings of eggs a she-kraken leaves on a stone. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EggFestoons</defName>
+    <label>kraken egg strings</label>
+    <description>Strings of eggs, each the size of a grape and as clear, hung in long drooping festoons from a stone where a she-kraken fixed them and left. In every egg, curled up round its yolk, is a tiny kraken with two dark eyes too big for it, and the arms already there, folded in; and some of them, if you hold a lamp close, turn to look at it. Taken apart: the eggs, gathered off the stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EggFestoons</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
