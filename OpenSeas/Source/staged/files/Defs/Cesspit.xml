@@ -13658,7 +13658,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13691,7 +13691,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13747,7 +13747,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13788,7 +13788,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13973,7 +13973,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
           </thingDefs>
         </filter>
         <count>0.1</count>
@@ -14000,7 +14000,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -14131,7 +14131,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14164,7 +14164,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14294,7 +14294,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14327,7 +14327,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14396,7 +14396,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_GlassKelp</li>
           </thingDefs>
         </filter>
@@ -14424,7 +14424,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -14494,7 +14494,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14527,7 +14527,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14600,7 +14600,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14633,7 +14633,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14714,7 +14714,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14747,7 +14747,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14820,7 +14820,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14861,7 +14861,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14993,7 +14993,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -15034,7 +15034,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -15164,7 +15164,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_BellKelp</li>
           </thingDefs>
         </filter>
@@ -15191,7 +15191,7 @@
             <li>OS_PitHarvest_Gumroot</li>
             <li>OS_PitHarvest_SeaGrapes</li>
             <li>OS_PitHarvest_AuroraVeil</li>
-            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li>
+            <li>OS_PitHarvest_RailingIvy</li><li>OS_PitHarvest_Shroudweed</li><li>OS_PitHarvest_Chainbloom</li><li>OS_PitHarvest_Spinewort</li><li>OS_PitHarvest_Rimefern</li><li>OS_PitHarvest_Starwort</li><li>OS_PitHarvest_Gulfweed</li>
             <li>OS_PitHarvest_BellKelp</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -17500,7 +17500,7 @@
       <feature>OS_PitFeature_Brinicle</feature>
       <features>70</features>
       <featureCluster>4</featureCluster>
-      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plant>OS_PitPlant_Rimefern</plant>
       <plantPatches>5</plantPatches>
     </genStep>
   </GenStepDef>
@@ -18177,7 +18177,7 @@
       <feature>OS_PitFeature_Starstone</feature>
       <features>0</features>
       <featureCluster>2</featureCluster>
-      <plant>OS_PitPlant_DeepLantern</plant>
+      <plant>OS_PitPlant_Starwort</plant>
       <plantPatches>5</plantPatches>
     </genStep>
   </GenStepDef>
@@ -19008,7 +19008,7 @@
       <feature>OS_PitFeature_Keel</feature>
       <features>0</features>
       <featureCluster>1</featureCluster>
-      <plant>OS_PitPlant_BellKelp</plant>
+      <plant>OS_PitPlant_Gulfweed</plant>
       <plantPatches>4</plantPatches>
     </genStep>
   </GenStepDef>

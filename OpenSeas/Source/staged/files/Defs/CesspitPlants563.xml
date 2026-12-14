@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 563 (14 Dec): rimefern for the brinicle field, starwort for the fallen stars, gulfweed for the upside-down sea, each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Rimefern</defName>
+    <label>rimefern</label>
+    <description>A feathery sea fern that stands up out of the brinicle field's salt flat in a fan of fronds, every leaflet sheathed in a skin of brine ice and furred white with salt crystals, so that it looks like frost on a window grown up into the water. It creaks when touched, like the brinicles.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Rimefern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Rimefern</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Rimefern</defName>
+    <label>rimefern tips</label>
+    <description>The soft tips of rimefern fronds, broken off with their salt crust still on. They need no seasoning: they are crisp and briny, like samphire with ice in it, and the cold stays on the tongue a long while after.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Rimefern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Starwort</defName>
+    <label>starwort</label>
+    <description>A cushion of black moss that grows in the little craters where the fallen stars came down, and sends up wiry stalks each tipped with a silver flower shaped exactly like a star, that gives off a faint cold light. Divers say each flower is a speck of the star that made the crater.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Starwort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Starwort</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>10</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Starwort</defName>
+    <label>starwort flowers</label>
+    <description>A handful of starwort's silver flowers, still faintly lit. Strewn over a dish they taste of cold and of iron, like snow off a railing, and for a while after the plate glitters.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Starwort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>32</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Gulfweed</defName>
+    <label>gulfweed</label>
+    <description>In the upside-down sea the gulfweed grows the right way up for once: it lies in mats on the bright underside of the surface, which here is the floor, and hangs its branches down into the dark below, toothed little leaves and round golden floats like berries. Seen from the divers' side it is a weed growing down from the floor.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Gulfweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Gulfweed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>5</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Gulfweed</defName>
+    <label>gulfweed sheets</label>
+    <description>Gulfweed pressed flat and dried into crisp golden sheets, the way nori is made, with a few of its float berries left on. Crumbled over rice it is sweet and salty; wrapped round it, it holds.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Gulfweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.06</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
