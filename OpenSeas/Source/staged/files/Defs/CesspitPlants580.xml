@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 580 (14 Dec): four drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): the sea tomato for the drowned greenhouse, roe wheat for the drowned bakery, honey heather for the drowned apiary and the cucumber rush for the drowned canal. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaTomato</defName>
+    <label>sea tomato</label>
+    <description>A tomato vine gone feral in the drowned greenhouse, still climbing the canes somebody stuck in for it. Its leaves have gone ragged and frond-like, cut deep like a sea lettuce, and its fruit has given up being tomatoes: each truss is a cluster of glassy red beads, like sea grapes, that pop between the teeth.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaTomato</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaTomato</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaTomato</defName>
+    <label>sea tomatoes</label>
+    <description>Trusses of the sea tomato's red beads, picked off the vine. Each bead pops between the teeth, salt and then sweet, like a tomato that has learned about the sea; the greenhouse keepers used to say they were better than the ones they grew on purpose.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaTomato</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_RoeWheat</defName>
+    <label>roe wheat</label>
+    <description>Wheat that went to seed in the drowned bakery's yard and then went to sea grass. Its ears have swollen into golden roe: pairs of soft beads up the stalk, with long pale awns trailing off them like feelers. It sways all together when the water moves, like a field does in the wind.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>6</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/RoeWheat</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_RoeWheat</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_RoeWheat</defName>
+    <label>roe grain</label>
+    <description>The golden beads of the roe wheat, stripped off the ears. They are soft and taste of bread and the sea both; ground wet, they make a dough that rises on its own, which the bakers would have liked to see.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/RoeWheat</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_HoneyHeather</defName>
+    <label>honey heather</label>
+    <description>Low, wiry heather in the drowned apiary, round as a cushion, hung all over with purple bells. The bells are full of something thick and sweet, and the little heather shrimp go from bell to bell for it, like bees; drops of it hang off the bell mouths like amber.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/HoneyHeather</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_HoneyHeather</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_HoneyHeather</defName>
+    <label>honey bells</label>
+    <description>The purple bells of the honey heather, each one still full of the thick sweet stuff the heather shrimp come for. Sucked one at a time they taste of honey and a bit of salt; nobody has worked out who makes it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/HoneyHeather</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CucumberRush</defName>
+    <label>cucumber rush</label>
+    <description>Bulrushes along the drowned canal's towpath, where the brown heads have gone soft and velvet and warty, like sea cucumbers on sticks, each with a ring of little pale feeding tentacles on top. The flat blades lean over the water the way rushes always have.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CucumberRush</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CucumberRush</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CucumberRush</defName>
+    <label>rush hearts</label>
+    <description>The soft heads of the cucumber rush, cut off their stalks and bundled. Peeled, the inside is white and crisp and tastes of cucumber and of the canal; the old boat people pickled them by the barrel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CucumberRush</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
