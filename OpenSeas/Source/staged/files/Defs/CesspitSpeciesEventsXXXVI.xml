@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events XXXVI (PitSpeciesEventsXXXVI.cs): the glass forest. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BellChord</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bellfish chord</label>
+        <description>Three bellfish rang together right round me in the glass forest, three notes that made a chord, and the glass trees all rang it back. I could feel it in my teeth. I keep humming it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LanternLent</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a fish lent me its lamp</label>
+        <description>I was lost in the dark between the glass spires and a little fish with a light under its eye turned it on my feet and swam beside me until I could see again. I did not ask it to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
