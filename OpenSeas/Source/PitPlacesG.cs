@@ -563,6 +563,62 @@ namespace OpenSeas
                     if (H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 579) the kelp cutter that went down mowing: out in the wild kelp, one or two sunk kelp-harvesting
+            // barges, and behind each the swath it was mowing when it sank, a lane of stubble cut straight through the wild
+            // kelp, with the bales it had cut and dropped lying along both sides of it
+            ThingDef hullD = F("KelpCutterHull"), baleD = F("KelpBale"), bellsD = F("BullKelpBells");
+            int wrecks = Rand.RangeInclusive(1, 2);
+            List<IntVec3> hulls = new List<IntVec3>();
+            for (int t = 0; t < 240 && hullD != null && baleD != null && hulls.Count < wrecks; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 22, 30f).ToIntVec3();
+                if (inside(c) || c.DistanceToEdge(p.map) < 20) continue;
+                bool near = false;
+                foreach (IntVec3 o in hulls) if (o.InHorDistOf(c, 50f)) near = true;
+                foreach (IntVec3 o in anchors) if (o.InHorDistOf(c, 8f)) near = true;
+                if (near) continue;
+                Vector3 dir = Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f));
+                float len = Rand.Range(26f, 40f);
+                Vector3 from = p.V(c);
+                bool ok = true;
+                for (float d = -3f; d <= len && ok; d += 1f)          // the swath and the hull's own cells: all wild kelp
+                    for (int w = -3; w <= 3 && ok; w++)
+                    {
+                        IntVec3 q = (from - dir * d + new Vector3(-dir.z, 0f, dir.x) * w).ToIntVec3();
+                        if (!q.InBounds(p.map) || q.DistanceToEdge(p.map) < 6 || inside(q) || q.InHorDistOf(p.mid, p.keep + 6f)) ok = false;
+                    }
+                if (!ok) continue;
+                Vector3 side = new Vector3(-dir.z, 0f, dir.x);
+                for (float d = 2f; d <= len; d += 0.5f)                // cut it: trunks and boulders gone, stubble left
+                    for (float w = -2.5f; w <= 2.5f; w += 0.5f)
+                    {
+                        IntVec3 q = (from - dir * d + side * w).ToIntVec3();
+                        p.Clear(q);
+                        if (Mathf.Abs(w) < 2.2f || Chance(0.5f)) p.Floor(q, p.lo);
+                    }
+                foreach (IntVec3 q in GenAdj.OccupiedRect(c, Rot4.North, hullD.size).ExpandedBy(1)) { p.Clear(q); p.Floor(q, p.lo); }
+                Put(p, hullD, c.x, c.z);
+                hulls.Add(c);
+                for (float d = 5f; d <= len - 2f; d += Rand.Range(4.5f, 7.5f))     // the bales, dropped to either side
+                {
+                    float w = Rand.Bool ? 2f : -2f;
+                    IntVec3 q = (from - dir * d + side * w).ToIntVec3();
+                    if (Free(p, q)) Put(p, baleD, q.x, q.z);
+                }
+            }
+            // (round 579) and at the two ends of the transept, where the light comes in sideways, bull kelp grown in at the
+            // doors with its floats hanging in bunches, like bells
+            for (int s = -1; s <= 1 && bellsD != null; s += 2)
+            {
+                int n = Rand.RangeInclusive(3, 5);
+                for (int t = 0; t < 40 && n > 0; t++)
+                {
+                    int x = s < 0 ? Rand.RangeInclusive(8, 14) : p.W - 1 - Rand.RangeInclusive(8, 14);
+                    IntVec3 c = new IntVec3(x, 0, tz + Rand.RangeInclusive(-6, 6));
+                    if (H_Near(p, c, 2) > 0 || !G_Room(p, bellsD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, bellsD, c.x, c.z); n--;
+                }
+            }
             G_End(p, 3f);
         }
 

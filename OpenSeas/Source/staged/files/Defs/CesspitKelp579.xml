@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 579 of the perfect cesspit: the kelp cathedral's sunk kelp cutters, the bales along their swaths, and the bull kelp grown in at the transept's doors (PitPlacesG.cs, KelpLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KelpCutterHull</defName>
+    <label>sunk kelp cutter</label>
+    <description>A flat-bottomed kelp-harvesting barge lying on the bed of the wild kelp, upright, as if it had only stopped: a broad rusted hull, a little wheelhouse at the stern with its glass gone, a conveyor up the middle still heaped with cut blades, and out in front of the bow the cutter bar, a long row of reaping teeth, lowered into the stubble. Behind it runs the swath it was mowing when it sank, straight as a ruled line, and the kelp either side of that swath has grown back no closer than it was. Taken apart: its steel, its timbers, the motor's parts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KelpCutterHull</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,3.6)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <Beauty>6</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KelpBale</defName>
+    <label>kelp bale</label>
+    <description>A bale of cut kelp, the blades folded and pressed square and tied round twice with wire, dropped off the side of the kelp cutter as it mowed and left lying in its swath. The outside has gone dark and slick; the inside is still gold. Taken apart: the floats out of it, good to eat, and the rest good fodder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KelpBale</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BullKelpBells</defName>
+    <label>bull kelp bells</label>
+    <description>Bull kelp grown in at the end of the transept, where the light comes in sideways: one thick whip of a stalk from a holdfast on the floor, ending overhead in a bunch of round golden floats the size of church bells, its blades streaming off them on the current. The light comes through the floats amber. When the current sways them they knock together, and they make a sound under water, low and hollow, that the fish come to. Taken apart: the floats, good to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BullKelpBells</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <statBases>
+      <Beauty>10</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,190,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
