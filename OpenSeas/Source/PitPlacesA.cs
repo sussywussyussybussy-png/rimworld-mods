@@ -259,6 +259,36 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 530) still bare: the platform ends from the last bench under the roof out to where the coal starts,
+            // and the rough ground round the town. A water crane stands at each end of every platform, for the engines
+            // that took water there; under and near the roof the green glass panes that have fallen out of it lie broken
+            // on the platforms and the tracks; out on the rough ground and round the yard the gangers' stacks of old
+            // sleepers. The sleepers go wherever nothing is within six cells, the panes wherever nothing is within four
+            ThingDef craneD = F("WaterCrane"), glassD = F("RoofGlass"), sleepD = F("SleeperStack");
+            if (craneD != null)
+                foreach (int pz in plats)
+                    foreach (IntVec3 c in new[] { new IntVec3(sx1 - 4, 0, pz + 6), new IntVec3(sx0 + 4, 0, pz + 1) })
+                    {
+                        if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 4f) || H_Near(p, c, 1) > 0) continue;
+                        if (!G_Room(p, craneD, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, craneD, c.x, c.z);
+                    }
+            for (int sx = 6; glassD != null && sleepD != null && sx < p.map.Size.x - 6; sx += 4)
+                for (int sz = 6; sz < p.map.Size.z - 6; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || !Chance(0.7f)) continue;
+                    bool inRoom = false;
+                    for (int k = 0; k < rooms.Length; k++) if (rooms[k].Contains(c)) { inRoom = true; break; }
+                    if (inRoom || con.Contains(c)) continue;
+                    bool shed = c.z >= plats[0] - 1 && c.z <= lastTrack + 12 && c.x >= sx0 - 10 && c.x <= sx1 + 10;
+                    if (H_Near(p, c, shed ? 4 : 6) > 0) continue;                                   // the platforms are busy: the glass goes in the gaps between
+                    ThingDef what = shed ? glassD : sleepD;
+                    if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED LIGHTHOUSE. "A lighthouse, drowned whole and standing on its rock ... and it is upside down: its door

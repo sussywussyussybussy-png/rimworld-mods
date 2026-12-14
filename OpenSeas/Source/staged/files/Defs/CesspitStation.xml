@@ -62,4 +62,45 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Round 530: the platform ends and the rough ground round the town (PitPlacesA.cs, StationLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WaterCrane</defName>
+    <label>water crane</label>
+    <description>An iron water column at the end of the platform, where the engines stopped to take water: a fluted green post with a swinging arm on top and a leather hose hanging from the arm's end, its wheel valve rusted open. A little water still runs out of the hose, which is odd, under the sea. Taken apart: iron, and perhaps the hose's leather.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WaterCrane</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RoofGlass</defName>
+    <label>fallen roof glass</label>
+    <description>Panes of the train shed's roof glass, gone green, that have dropped out of their iron glazing bars one by one and lie broken on the platform and across the rails in long slivers, with the putty still on their edges. Taken apart: a little glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RoofGlass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SleeperStack</defName>
+    <label>sleeper stack</label>
+    <description>Old railway sleepers, taken up by the gangers and stacked crossways to wait for a cart that never came: black with creosote, the chair bolts still in some of them, a ganger's shovel left leaning on the stack. Taken apart: wood, enough for a fire or two.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SleeperStack</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

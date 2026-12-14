@@ -1095,6 +1095,9 @@ namespace OpenSeas
             { "CoalSpill",     new[] { Y("WoodLog", 1, 2) } },                                              // round 472: coal off the tenders, as fuel
             { "CoalSpillLit", new[] { Y("WoodLog", 1, 2) } },                                                // round 475: its night twin
             { "PlaneLeaves",   new[] { Y("Hay", 0, 1) } },                                                  // round 472: the station approach
+            { "WaterCrane",    new[] { Y("Steel", 6, 10), Y("Leather_Plain", 0, 1) } },                     // round 530: the station's water cranes, and the hose
+            { "RoofGlass",     new[] { Y("OS_PitGlass", 1, 2) } },                                          // round 530: panes fallen out of the train shed's roof
+            { "SleeperStack",  new[] { Y("WoodLog", 4, 8) } },                                              // round 530: the gangers' old sleepers
             { "PracticeKnots", new[] { Y("Cloth", 1, 2) } },                                                // round 473: the ropewalk yard's knots, picked apart
             { "LayingTops",    new[] { Y("WoodLog", 2, 4) } },                                              // round 473: the old laying tops
             { "WildHemp",      new[] { Y("Cloth", 0, 1), Y("Hay", 1, 2) } },                                // round 473: hemp gone wild
