@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 597 of the perfect cesspit: the drowned bathhouse's weighing chairs, the paybox's tray of things handed in, the shower roses in the great hall and the crates of carbolic soap in the towel store (PitPlaces15.cs, the end of BathLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BathScales</defName>
+    <label>weighing chair</label>
+    <description>At the back of a changing room, the bathhouse's brass weighing chair: a cane seat hung from a beam on a brass column, a sliding weight on the beam and a dial with a needle, where bathers sat in their towels to be weighed before the hot room and after it, to see what they had sweated off. The needle is stuck at a weight. Nobody is sitting in the chair. Taken apart: the brass, and something gold that was wedged under the seat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BathScales</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HandedInTray</defName>
+    <label>tray of things handed in</label>
+    <description>Behind the paybox counter, a shallow wooden tray of the things bathers left behind and the attendants handed in: wedding rings taken off for the hot room, spectacles, a wristwatch, a locket, a set of false teeth, keys on a string, each with a paper ticket tied to it with the date it was found. The last tickets all have the same date. Nobody came back for any of it. Taken apart: the silver, a little gold, and the keys.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HandedInTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ShowerRose</defName>
+    <label>shower rose</label>
+    <description>Beside a pool in the great hall, a shower on a column of green-painted pipe, with a brass rose as big as a plate at the top and a chain to pull, where bathers were made to rinse before they went into the pools. A puddle of tile under it is still dark, as if it ran a moment ago. Pull the chain and the pipe knocks, all the way down, and something comes up through it and does not come out. Taken apart: the pipe and the brass rose.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ShowerRose</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SoapCrate</defName>
+    <label>crate of carbolic soap</label>
+    <description>In the towel store, a crate of carbolic soap, the bathhouse's own, red bars each wrapped in paper printed with a wave, packed in straw. The smell of it is still strong enough to make your eyes water, tar and clean, the smell of every public bath there ever was. Taken apart: the crate, and the soap, which is good for little now but burning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SoapCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

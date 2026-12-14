@@ -662,6 +662,10 @@ namespace OpenSeas
             { "SawnStarIron",   new[] { Y("Steel", 12, 20), Y("Plasteel", 1, 3), Y("WoodLog", 2, 4) } },  // round 596: an iron stone sawn on a trestle
             { "FindFlags",      new[] { Y("Steel", 1, 2), Y("Cloth", 1, 1) } },                       // round 596: a collector's flag
             { "StarWatchersChair", new[] { Y("WoodLog", 4, 8), Y("Cloth", 2, 4) } },                  // round 596: the star-watcher's deckchair
+            { "BathScales",     new[] { Y("Steel", 6, 10), Y("Gold", 0, 1) } },                       // round 597: the bathhouse's weighing chair (brass)
+            { "HandedInTray",   new[] { Y("Silver", 3, 8), Y("Gold", 0, 2), Y("Steel", 1, 2) } },     // round 597: the paybox's tray of things handed in
+            { "ShowerRose",     new[] { Y("Steel", 5, 9) } },                                          // round 597: a shower rose on its pipe
+            { "SoapCrate",      new[] { Y("WoodLog", 2, 4), Y("Chemfuel", 1, 3) } },                   // round 597: a crate of carbolic soap
             { "ProspectHoleLit", new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 267: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin

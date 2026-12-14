@@ -194,6 +194,67 @@ namespace OpenSeas
                 p.Floor(c, white);
             }
             Unshut(p);
+
+            // (round 597) In each changing room, the bathhouse's brass weighing chair, where bathers sat in their towels
+            // to be weighed before and after the hot room. Behind the paybox counters, the tray of what was handed in:
+            // rings, spectacles, a wristwatch, a set of false teeth. Out in the great hall, by a pool here and there, a
+            // shower rose on its column of pipe, where bathers rinsed before the pools. And in the towel store, the crates
+            // of carbolic soap, red and wrapped in paper. Never near the middle, never crowding what is up, never
+            // closing a way.
+            {
+                ThingDef scalesD = F("BathScales"), trayD = F("HandedInTray"), showerD = F("ShowerRose"), soapD = F("SoapCrate");
+                Func<IntVec3, ThingDef, int, bool> fits597 = delegate(IntVec3 c, ThingDef d, int m)
+                {
+                    return d != null && c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 7 && !c.InHorDistOf(p.mid, p.keep + 4f) && c.GetEdifice(p.map) == null && G_Room(p, d, c, m) && G_Joined(p, c, 40);
+                };
+                // the weighing chairs, one to a changing room, against the back of the room
+                for (int s = -1; s <= 1; s += 2)
+                {
+                    if (scalesD == null || !Chance(0.85f)) continue;
+                    int x0 = s < 0 ? b.minX + 3 : mx + hallW + 3, x1 = s < 0 ? mx - hallW - 3 : b.maxX - 3;
+                    for (int t = 0; t < 40; t++)
+                    {
+                        IntVec3 c = new IntVec3(Rand.RangeInclusive(x0, x1), 0, Rand.RangeInclusive(front - 4, front - 2));
+                        if (!fits597(c, scalesD, 0)) continue;
+                        Put(p, scalesD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) break;
+                    }
+                }
+                // the tray of things handed in, behind the counters on the paybox side
+                bool tray = Chance(0.9f);
+                for (int t = 0; t < 20 && trayD != null && tray; t++)
+                {
+                    IntVec3 c = new IntVec3(mx + (Rand.Bool ? 1 : -1) * Rand.RangeInclusive(4, hallW - 1), 0, b.minZ + Rand.RangeInclusive(1, 3));
+                    if (!fits597(c, trayD, 0)) continue;
+                    Put(p, trayD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) break;
+                }
+                // the shower roses, beside one pool in fourteen, on the corner away from the pillar
+                if (showerD != null)
+                    for (int z = hall.minZ + 6; z <= hall.maxZ - 4; z += 10)
+                        for (int x = hall.minX + 6; x <= hall.maxX - 4; x += 10)
+                        {
+                            if (new IntVec3(x, 0, z).InHorDistOf(p.mid, p.keep + 10f)) continue;
+                            if (Mathf.Abs(x - mx) <= 6 || Mathf.Abs(z - mz) <= 6) continue;
+                            if (!Chance(0.07f)) continue;
+                            foreach (IntVec3 o in new[] { new IntVec3(-4, 0, 4), new IntVec3(4, 0, -4), new IntVec3(-4, 0, -4) })
+                            {
+                                IntVec3 c = new IntVec3(x, 0, z) + o;
+                                if (!fits597(c, showerD, 0)) continue;
+                                Put(p, showerD, c.x, c.z);
+                                if (c.GetEdifice(p.map) != null) break;
+                            }
+                        }
+                // the soap crates, stacked here and there among the towels in the store
+                int crates = Rand.RangeInclusive(3, 5);
+                for (int t = 0; t < 60 && crates > 0 && soapD != null; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.RangeInclusive(store.minX + 2, store.maxX - 2), 0, Rand.RangeInclusive(store.minZ + 2, store.maxZ - 2));
+                    if (Mathf.Abs(c.x - mx) <= 4 || !fits597(c, soapD, 0)) continue;
+                    Put(p, soapD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) crates--;
+                }
+            }
         }
     }
 }
