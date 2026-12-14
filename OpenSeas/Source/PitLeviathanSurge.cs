@@ -62,6 +62,7 @@ namespace OpenSeas
                 case "RoadMother": return "she comes along the road through you, lamps first";
                 case "Bloodletter": return "it reaches for you sucker first and loops straight through you";
                 case "Shusher": return "it darts straight through you and back across, too fast to see";
+                case "OldBlue": return "it flips at you all at once, the way a lobster flips, right along the line and through you";
                 case "Midnight": return "it comes on along the line to you in jerks, tick, tick, tick, and lands";
                 case "Sounder": return "the floor goes from under you and it comes up through the hole";
                 case "Skyhorn": return "it breaches straight up through you, tusk first";

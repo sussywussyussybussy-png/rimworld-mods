@@ -1368,6 +1368,33 @@ than the rest, stiff and black, with a clock hand's spade and ring at each tip. 
 - **Slain:** the face of its shell in a brass frame, its two black arms pinned across it as hands (OS_PitMidnightDial),
   and what it had swallowed of the clockworks: steel, gold, components.
 
+### 37. Old Blue — the drowned kitchen
+
+A lobster as long as a cart, the one that got out of the pot: blue-black and speckled all over the way a live lobster
+is, but scalded red down one side and along its cutter claw, where the water was already on the boil when it went over
+the rim. A crusher claw like an anvil, a cutter claw like a cleaver, long red feelers, a fan of a tail. It has lived
+among the kitchen's pots ever since, and has never forgiven a cook.
+
+- **Why it comes:** by itself while divers are in the kitchen, faster in the dinner rush (18:00 to 21:00); sooner when
+  they take the kitchen's things (a stockpot, a prep table, a plate rack: the pots are being got ready); soonest when
+  they kill the cleaver prawns, its own kind. Omen: every pot in the kitchen comes to the boil at once, and the lids
+  rattle.
+- **The tail-flip:** far off, it flips at the diver the way a lobster flips, all at once along a lane through them and
+  past, and it is at the end (blunt, a stun). Step off the lane.
+- **The claws:** near, the crusher comes down where the diver stands (blunt, a long stun) and the cutter snaps just
+  ahead of where they are going (cut), three pairs (four enraged), each turned. Keep moving, not in a straight line.
+- **The lids:** a fan of five spinning lanes at the diver, three volleys (four enraged), each turned a little. Find the
+  gap.
+- **The boil:** rings of scalding water out from it, every other one (burn). Stand between them.
+- **Signature, boiling over:** every pot round the diver boils over, eight splashes in a ring about them one after
+  another and then the spot (burn): keep moving round the other way. Enraged, a second, wider ring the other way round.
+  At its last stand, the boil too. Volley: the lids fly. Last stand: everything on the stove boils over.
+- **It fights to the end.**
+- **Dishes:** old blue thermidor (cooked; CookSpeed +0.3 for a day) and old blue odori (raw; ArmorRating_Blunt +0.15
+  for a day).
+- **Slain:** its crusher claw mounted on a copper pot lid (OS_PitOldBlueClaw), and what had settled in its gut from the
+  kitchen: steel (pot handles, spoons), silver (the good cutlery), a lavish meal or two.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1461,5 +1488,5 @@ than the rest, stiff and black, with a clock hand's spade and ring at each tip. 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the kitchen, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec). The rest of the strata (the drowned hall, the glass garden, the bell field, the orchard, the underside, the salt cathedral...)
    are still without one.

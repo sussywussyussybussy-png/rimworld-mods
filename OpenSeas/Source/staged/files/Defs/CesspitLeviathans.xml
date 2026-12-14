@@ -8169,4 +8169,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ Old Blue (the drowned kitchen, sooner by taking the pots and tables or killing the cleaver prawns; PitOldBlue.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OldBlue</defName>
+    <label>Old Blue</label>
+    <description>A lobster as long as a cart, the one that got out of the pot: blue-black all over the way a live lobster is, but scalded red down one side and along one claw, where the water was already on the boil when it went over the rim. A crusher claw like an anvil, a cutter claw like a cleaver, long red feelers, a fan of a tail. It has lived among the drowned kitchen's pots ever since, and has never forgiven a cook. Its tail meat makes a thermidor in its own half-shell; raw, it is sliced in the shell, still blue.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OldBlue</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOldBlueClaw</defName>
+    <label>Old Blue's claw</label>
+    <description>Old Blue's crusher claw, as big as an anvil and blue-black with a red scald down one edge, mounted open on a great copper pot lid polished up as a plaque, the lid's handle left on top to hang it by. The claw's teeth are worn flat from cracking things it should not have. A brass plate on the lid gives the date, and the depth, and says: it got out once.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOldBlueClaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldBlue</defName>
+    <label>old blue thermidor</label>
+    <description>Old Blue's tail meat, poached and cut in thick rounds and put back in its own half-shell, still blue-black on the outside, under a mustard cream with a dash of brandy and a crust of cheese browned hard under the salamander, served on a copper platter. Whoever eats it cooks a third faster for a day, as if the whole kitchen were behind them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldBlue</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldBlueOdori</defName>
+    <label>old blue odori</label>
+    <description>Old Blue's tail raw, cut from the shell and sliced and laid back in it in a fan, the flesh glassy white and the shell still deep blue, on a bed of crushed ice with lemon and a little soy; the feelers are laid over it. Whoever eats it has a shell of their own for a day: knocks glance off them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldBlueOdori</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitOldBlueThermidor</defName>
+    <label>quick hands</label>
+    <description>Old Blue thermidor, and for a day the eater cooks a third faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.55, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CookSpeed>0.3</CookSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitOldBlueShell</defName>
+    <label>a shell of one's own</label>
+    <description>Old blue odori, and for a day knocks glance off the eater.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.4, 0.55, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldBlue</defName>
+    <label>make old blue thermidor</label>
+    <description>Poach Old Blue's tail, cut it in rounds, put it back in its own half-shell under a mustard cream and cheese, and brown it hard. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making old blue thermidor.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldBlue</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldBlue</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldBlue>1</OS_Dish_Signature_OldBlue>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldBlueOdori</defName>
+    <label>make old blue odori</label>
+    <description>Cut Old Blue's tail raw from the shell, slice it, and lay it back in the shell in a fan on ice. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making old blue odori.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldBlue</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldBlue</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldBlueOdori>1</OS_Dish_Signature_OldBlueOdori>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
