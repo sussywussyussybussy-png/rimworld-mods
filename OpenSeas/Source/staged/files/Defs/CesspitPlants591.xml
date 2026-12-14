@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 591 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): candyfloss weed for the drowned fairground, sea lace for the drowned department store, orrery weed for the drowned planetarium and ballgown weed for the drowned ballroom. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CandyflossWeed</defName>
+    <label>candyfloss weed</label>
+    <description>Soft pink tufts of feathery red seaweed, each on its own bare dark stalk, standing up out of the drowned fairground's trodden ground among the dropped paper cones like candyfloss on sticks that nobody came back for. Pinch a tuft and it squeaks. It smells, very faintly, of the sea and of burnt sugar.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CandyflossWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CandyflossWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CandyflossWeed</defName>
+    <label>candyfloss weed tufts</label>
+    <description>A handful of the candyfloss weed's pink feathery tufts, pinched off their stalks. They taste strongly of the sea, salty and deep, with a sweetness after; a little goes a long way, torn over rice or into a broth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CandyflossWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaLace</defName>
+    <label>sea lace</label>
+    <description>A crumpled golden-brown net of seaweed full of round holes, grown over the edge of the drowned department store's haberdashery counter and down onto the red carpet in folds, like a bolt of lace somebody pulled off the shelf to look at and dropped. The brass measuring rule along the counter's edge shows through it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaLace</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaLace</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaLace</defName>
+    <label>sea lace</label>
+    <description>A sheet of the sea lace, folded. Thin and crisp, it fries in a moment into a lattice of golden crackling; raw, it is chewy, and tastes of the sea and a little of tea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaLace</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_OrreryWeed</defName>
+    <label>orrery weed</label>
+    <description>Dark green velvet balls of seaweed set about the drowned planetarium's floor, every size from a pea to a fist, like the planets of an orrery laid out on the dark; the projector's stars catch on their nap as they wheel round the dome. One of the middling ones always seems to have a ring of tiny white shells round it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/OrreryWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_OrreryWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_OrreryWeed</defName>
+    <label>orrery weed globes</label>
+    <description>A few of the orrery weed's velvet green globes, pulled off the floor. Cut one and it is solid inside, packed with pale green threads; sliced thin, it is crisp and mild, like a cucumber that grew up in the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/OrreryWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_BallgownWeed</defName>
+    <label>ballgown weed</label>
+    <description>Peacock's tail weed standing up off the drowned ballroom's parquet: on every stalk, two or three fans of cream and tan, banded in curves and rolled at the rim, one over another like the skirts of gowns caught mid-turn. When anything swims by, the whole patch sways together, a little behind the beat.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>10</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/BallgownWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_BallgownWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_BallgownWeed</defName>
+    <label>ballgown weed fans</label>
+    <description>A handful of the ballgown weed's banded fans. Too tough to eat as they are, but simmered they give a broth a mellow sweetness, and fried until they curl they are crisp as wafers.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/BallgownWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
