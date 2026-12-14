@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 569 (14 Dec): saucer polyp for the jellyfish bloom and prismwort for the prism caves (both were glass kelp), grotto ice plant for the ice grotto (was snow anemone) and cinderbloom for the lava gardens (was smoke fern), each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SaucerPolyp</defName>
+    <label>saucer polyp</label>
+    <description>A clump of pink stalked polyps that grows on the jellyfish bloom's silt, each topped with a stack of little saucers like a pile of plates. The saucers are baby jellyfish: one by one they come off the top of the stack, turn over and swim away, and the whole bloom overhead began as stacks like these.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>6</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SaucerPolyp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SaucerPolyp</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SaucerPolyp</defName>
+    <label>saucer buds</label>
+    <description>Stacks of the little pink saucers picked off a saucer polyp before they could swim away, still faintly pulsing. Blanched they go crisp and glassy, like jellyfish salad, and taste of the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SaucerPolyp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>17</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Prismwort</defName>
+    <label>prismwort</label>
+    <description>A plant of the prism caves with clear, faceted leaves like cut glass on thin grey stems. Every edge of every leaf splits the light into colours, so that the cave floor round a clump of it is laid with bands of red and gold and violet that move when the water moves.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>10</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Prismwort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Prismwort</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Prismwort</defName>
+    <label>prismwort leaves</label>
+    <description>Clear faceted leaves of prismwort, still throwing little rainbows. They crunch like ice and taste green and sharp, a little like sorrel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Prismwort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>19</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_GrottoIcePlant</defName>
+    <label>grotto ice plant</label>
+    <description>A low rosette of thick blue-white leaves that grows on the ice grotto's floor among the icicles, every leaf crusted with clear glittering beads so it looks frosted even in warm water, with little white star flowers in the middle. It grows so slowly that the oldest in the grotto are wider than a man.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/GrottoIcePlant</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_GrottoIcePlant</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_GrottoIcePlant</defName>
+    <label>ice plant leaves</label>
+    <description>Thick blue-white leaves of grotto ice plant, still glittering with their beads. They are cold to the touch even out of the water, crisp and juicy, and taste of salt and cucumber.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/GrottoIcePlant</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Cinderbloom</defName>
+    <label>cinderbloom</label>
+    <description>A bush of crooked black stalks that look burnt to charcoal, growing out of the lava gardens' cracked basalt, tipped all over with flowers that glow orange like embers and shed sparks into the water. It is not burnt; it is that colour. Touching the flowers is a mistake.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Cinderbloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Cinderbloom</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Cinderbloom</defName>
+    <label>cinder pods</label>
+    <description>The charred black seed pods of cinderbloom, split open on the glowing seed inside, still warm. Roasted they pop and taste smoky and nutty, like chestnuts done in the fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Cinderbloom</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
