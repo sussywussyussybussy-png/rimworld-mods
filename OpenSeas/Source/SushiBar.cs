@@ -16079,6 +16079,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the gloves on the wall: " + e, 81241479); }
                     try { if (apprentice != null && glowWhy.Length > 0) why += ThornCup(diner, apprentice, ref stars); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's cup: " + e, 81241445); }
+                    try { if (glowWhy.Length > 0) why += KnifeNotchesSeen(diner); }      // THE KNIFE'S NOTCHES (BarThornCutter.cs, backlog 395)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the knife's notches: " + e, 81241527); }
                 }
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
