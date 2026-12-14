@@ -57,6 +57,8 @@ DEF = dict(
 
 # Settings per creature. The fin colours keep each animal's own palette.
 CFG = {
+    'Fish_Pit_PressSquid': dict(rot=-90),          # the gibbon hangs by its arms: laid down swimming
+    'Fish_Pit_ThermometerSnail': dict(rot=-90),    # the tarsier clings upright: laid down swimming
     'Fish_Pit_SnowballSunfish': dict(fin=(196, 214, 226), caudal='round', csize=0.9, dorsal=0.8),
     'Fish_Pit_WishingStar':     dict(fin=(214, 170, 96), rim=(255, 236, 160), caudal='lunate', thin=2),
     'Fish_Pit_Tuskwhale':       dict(fin=(128, 92, 64), caudal='fork', csize=0.8),
