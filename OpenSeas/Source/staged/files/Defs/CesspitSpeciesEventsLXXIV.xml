@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXIV (PitSpeciesEventsLXXIV.cs, 14 Dec): the velvet whalefish's pulse. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HeartInTime</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heart in time</label>
+        <description>A soft red fish held its side against my chest until my heart was beating in time with the floor of that place. Everything there beat together, me as well. I can still feel it, slow and sure.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
