@@ -45,6 +45,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lash Viper's lashes: " + e, 81241108); }
             try { SteepleCrab.Taken(previousMap, parent.Position); }      // a shell the Steeple Crab might have moved into (PitSteepleCrab.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's city: " + e, 81241118); }
+            try { Hoardmother.Robbed(previousMap, parent.Position, parent.def.defName); }      // taken from the Hoardmother's garden (PitHoardmother.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Hoardmother's garden: " + e, 81241379); }
             try
             {
                 IntVec3 at = parent.Position;

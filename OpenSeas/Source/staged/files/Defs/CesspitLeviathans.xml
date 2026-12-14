@@ -3127,4 +3127,76 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- ============================================================ the Hoardmother (the kraken's garden, brought by robbing it; PitHoardmother.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Hoardmother</defName>
+    <label>Hoardmother</label>
+    <description>The she-kraken of the kraken's garden, whose arms are the arms that curl up out of its floor: pale as a drowned candle with a flush of rose along her arms, her mantle the size of a house, gold-ringed eyes as big as cartwheels with a bar of black across each, and strings of her own eggs hung in the webbing between her arms. The garden is hers, the hoard round its holes and the eggs on its stones and the little krakens among its arms. Under the pale skin her flesh is white and sweet, like the best of squid.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Hoardmother</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what she leaves: her beak, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHoardmotherBeak</defName>
+    <label>Hoardmother's beak</label>
+    <description>The beak of the Hoardmother, the she-kraken of the kraken's garden: two great hooked blades of horn that close one inside the other like a parrot's, black at the tips and shading to amber gold where they sat in her, as big as a ship's figurehead and still sharp. Everything she ever took into her garden went through it. People look at it and then, for some reason, at their own hands.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHoardmotherBeak</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>45</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- her ink (PitHoardmother.cs) -->
+  <HediffDef>
+    <defName>OS_PitInked</defName>
+    <label>inked</label>
+    <description>Caught in the Hoardmother's ink: a cloud of it in the mask and the eyes and the water all round, violet-black, so that everything more than an arm's length off is a shape at best. It thins in a while.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.45, 0.75)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900~1100</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.6</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
 </Defs>

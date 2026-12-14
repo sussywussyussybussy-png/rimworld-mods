@@ -43,6 +43,7 @@ namespace OpenSeas
                 case "Listener": return "it comes for the sound";
                 case "ZodiacRay": return "it falls on you";
                 case "TheOther": return "it steps through the glass";
+                case "Hoardmother": return "she hauls herself across the floor";
                 default: return "it surges";
             }
         }

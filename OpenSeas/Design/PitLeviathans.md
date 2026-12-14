@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of eleven.
+  are a minority: two of twelve.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -318,6 +318,33 @@ before it. The leviathan's road was not given one, because it already has its ow
   every seat: the music's patience is half as much again (`PitLeviathanDishes.EarMusicPct`, in `MusicPct`). While
   nobody plays, the room is so still that the diners put their own ears to it and hear the hollow moon: +0.3 stars
   (`PitLeviathanDishes.Ear`). So it is worth having whether or not the bar keeps a musician.
+
+### 10. The Hoardmother — the kraken's garden
+
+- **What she is:** the arms that curl up out of the kraken's garden, that seem to belong to nothing, are hers. A
+  she-kraken older than the colony's world, pale as a drowned candle with a flush of rose along her arms, her mantle
+  the size of a house, gold eyes barred black under heavy hoods, strings of her own eggs hung in the webbing between her
+  arms. The garden is hers: the hoard laid out round the holes (KrakenHoard), the eggs on the stones (EggFestoons), the
+  krakenlings among the arms.
+- **Why she comes:** her garden is robbed. Every piece of her hoard taken apart there counts 2, every string of her eggs
+  1.5, every kraken or krakenling that dies there 1. She forgets slowly. At 7 (5 once she has been driven off) the omen.
+- **Omen:** every arm in the garden curls at once, the same way, towards the same hole; the krakenlings go down into
+  the holes and do not come out.
+- **On the layer, the garden fights for her:** while she is here the arms in the floor lash at any diver who comes near
+  them: every 600 ticks (380 enraged) a disc round each arm within reach of a diver, three at once (five enraged),
+  warned 110: blunt 5-9, a stun of 45. Take the arms down and they cannot.
+- **Moves:** *Grasp* (a disc under a diver 6-18 off, warned 130: an arm comes up and takes them, blunt 6-10, a stun of
+  90, and she pulls them in to her side), *Beak* (a short lane at a diver within 3.5, warned 70: bite 20-30), *Ink*
+  (once she has lost 12% of her health since her last ink: a ring of 6.5 round her, warned 90: everyone in it is
+  inked, `OS_PitInked`, sight -60% for 15-18 seconds, and she slips away 8 cells inside the cloud).
+- **Signature, the garden closes:** lanes from up to six of the floor's arms near the diver (eight at her last stand)
+  through where they stand; with fewer than three arms near, a fan of five lanes from her own.
+- **Volley:** a trail, *her arms follow you*. **Desperation:** a spiral, *all her arms sweep*. **Surge:** *she hauls
+  herself across the floor*. **Brood:** she spreads her arms over the holes and her children come up.
+- **Leaves:** her beak (`OS_PitHoardmotherBeak`, a trophy, and the trophy of her trophy night), and the best of her
+  hoard pressed into the folds of her arms (silver 120-220, gold 8-16, sea pearls 2-4).
+- **Dishes:** to come.
+- **Built (14 Dec, cloud):** `Hoardmother` in `PitHoardmother.cs`. Art `tools/cesspit-art/art_hoardmother.py`.
 
 ## The summoned
 

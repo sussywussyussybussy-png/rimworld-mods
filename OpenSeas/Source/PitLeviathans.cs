@@ -247,7 +247,7 @@ namespace OpenSeas
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -2422,6 +2422,7 @@ namespace OpenSeas
                 case "Listener": kind = VolTrail; name = "it has your sound"; how = DamageDefOf.Blunt; col = new Color(0.6f, 0.8f, 1f); return;
                 case "ZodiacRay": kind = VolTrail; name = "a star for every step"; how = DamageDefOf.Burn; col = new Color(1f, 0.9f, 0.5f); return;
                 case "TheOther": kind = VolFan; name = "the shards"; how = DamageDefOf.Cut; col = new Color(0.85f, 0.8f, 1f); return;
+                case "Hoardmother": kind = VolTrail; name = "her arms follow you"; how = DamageDefOf.Blunt; col = new Color(1f, 0.55f, 0.6f); return;
                 default: kind = VolFan; name = "a volley"; how = DamageDefOf.Blunt; col = new Color(1f, 0.6f, 0.4f); return;
             }
         }
@@ -2525,6 +2526,7 @@ namespace OpenSeas
                 case "Listener": kind = DespRipples; name = "the great ping"; how = DamageDefOf.Blunt; col = new Color(0.6f, 0.8f, 1f); return;
                 case "ZodiacRay": kind = DespRain; name = "the sky falls"; how = DamageDefOf.Burn; col = new Color(1f, 0.9f, 0.5f); return;
                 case "TheOther": kind = DespSpiral; name = "the mirror turns"; how = DamageDefOf.Cut; col = new Color(0.85f, 0.8f, 1f); return;
+                case "Hoardmother": kind = DespSpiral; name = "all her arms sweep"; how = DamageDefOf.Blunt; col = new Color(1f, 0.55f, 0.6f); return;
                 default: kind = DespCross; name = "everything at once"; how = DamageDefOf.Blunt; col = new Color(1f, 0.4f, 0.3f); return;
             }
         }
