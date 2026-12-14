@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXIV (PitSpeciesEventsLXIV.cs, 14 Dec): the salt blessing and a letter for you. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SaltBlessed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>blessed with salt</label>
+        <description>A great grey sea hare in the salt cathedral licked my faceplate clean, slowly, all over, until the glass tasted of salt, the way they used to salt the doorposts against harm. I don't believe in that sort of thing. I feel blessed all the same.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LetterForMe</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter for me</label>
+        <description>A little red fish in the sea's post office brought me a letter with my name on it, in a hand I nearly know, and inside it said only: thinking of you. I don't know who. I don't mind not knowing.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
