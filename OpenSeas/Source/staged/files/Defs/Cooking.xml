@@ -9080,6 +9080,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE CHILD'S RED CUP (BarRedCup.cs, backlog 310). -->
+  <ThoughtDef>
+    <defName>OS_TheRedCup</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the red cup</label>
+        <description>At the sushi bar they gave me shaved ice, and it was red all through with berry syrup, and cold, and sweet. It was the best thing of the whole visit. I want to go back.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- RUBBED OFF THE SLATE (BarRubbedOff.cs, backlog 317). -->
   <ThoughtDef>
     <defName>OS_RubbedOffTheSlate</defName>

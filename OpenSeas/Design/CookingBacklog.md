@@ -6605,6 +6605,10 @@ Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evenin
 
 Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gossip: the word of the town goes on the board as ever, but on the day nobody is in fact asking for it (Regulars.NewsTaste gives -1). The morning after, the board says it was only gossip, and the first bar to tick judges the cook once: a plate of that kind sold anyway gives its cook OS_GossipSoldAnyway (+2, 2 days); otherwise a plate of that kind still in a bar's stock ring gives its cook OS_GossipPotForNobody (-2, 2 days). BarWorld newsGossip/newsSold/newsCook/newsJudged, saved as osNewsGossip/osNewsSold/osNewsCook/osNewsJudged. ErrorOnce 81241368. Idea 367 added.
 
+### Cloud bar round (14 Dec), the child's red cup
+
+Backlog 310. A visiting child given shaved ice red with berry syrup takes OS_TheRedCup (+4, 6 days), and their faction is written down with the year (BarWorld redCupFactions/redCupYears, saved as osRedCupFactions/osRedCupYears; 12 at most). In a later year, in summer, the first diner of that faction served at any bar asks for it: red ice in reach gives +0.5 star, +0.25 tip (carried down by the bar's redCupTip) and a message; none gives -0.25 star. Either way the entry is spent. Idea 368 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -7009,7 +7013,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 307. **The apprentice pours.** An apprentice who has had tea before opening ten days running may pour the ceremony themselves on a night the host is away: the same as the host's, less a quarter star, and a good deal of Social for them.
 308. ~~**A cup left out.**~~ Done 14 Dec (cloud): BarCupLeftOut.cs. A regular with their own cup who dies or is struck off for good (not by joining) leaves their cup in BarWorld.cupsOut; from the next evening (17-23) a bar with the jade set and a regular within 14 cells sets it out: OS_CupLeftOut (-2, 3 days) for every regular there, and each thinks better of the others (OS_CupLeftOutTogether, +6 opinion, 15 days). Forgotten after 15 days if nobody came.
 309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
-310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
+310. ~~**The child's red cup.**~~ Done 14 Dec (cloud): BarRedCup.cs; OS_TheRedCup (+4) for the child, and their people come asking for it in a later summer. A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
 312. ~~**Warm stones.**~~ Done 13 Dec (cloud).
 313. ~~**The ice for the children.**~~ Done 13 Dec (cloud).
@@ -7067,6 +7071,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 365. **The slate's last name.** When the last name on a bar's slate is rubbed off and nobody owes anything at all, the host writes PAID UP across it in big letters and leaves it a week: diners who see it think the bar honest, and a regular who runs a new tab in that week is chaffed for it by the others.
 366. **The lantern walk home.** On a settling up evening under the lanterns, the regulars who settled their slate leave together at closing, each taking a lantern from the bar to light the way: the lanterns come back the next morning, left on the step, with a few silver in one of them.
 367. **The runner's own taste.** A runner whose word turned out to be gossip twice is known at the bar for it: the board marks their news "(that runner again)", and the cook may let it pass; a runner who has been right five times running is trusted, and their news sells a quarter star better.
+368. **The red cup's own jar.** A bar whose red cup has been asked for three times keeps a jar of syrup back for it: never sold over the counter, only poured for a child, and the pane says how many are left in it.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

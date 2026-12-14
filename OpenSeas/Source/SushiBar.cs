@@ -12928,6 +12928,7 @@ namespace OpenSeas
         public const string IceName = "OS_ShavedIce";
         public const string SyrupName = "OS_BerrySyrup";        // SYRUP ON THE ICE: one jar reddens one cup
         public int syrupCups;                                   // cups of shaved ice gone out red, all told
+        float redCupTip;                                        // THE CHILD'S RED CUP (backlog 310): a quarter more in the tip, carried down to it (not saved)
         public bool lastMatcha;                     // the ceremony BeginCeremony last began was whisked from matcha (not saved)
         public bool CeremonyHost
         {
@@ -15942,6 +15943,17 @@ namespace OpenSeas
                 Thing syrup = summer ? InReach(SyrupName) : null;
                 Thing ice = summer && (purse <= Diners.Ordinary || syrup != null) ? InReach(IceName) : null;
                 if (ice == null) syrup = null;
+                int cupYear = GenLocalDate.Year(Map);
+                redCupTip = 0f;
+                if (summer && BarRedCup.Asks(diner, cupYear))      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310): their people come back asking for it
+                {
+                    if (ice != null && syrup != null)
+                    {
+                        stars = Mathf.Min(5f, stars + 0.5f); redCupTip = 0.25f; why += ", and they had come back for the red cup a child of theirs remembered";
+                        if (diner.Faction != null) Messages.Message(diner.LabelShort + "'s people have come back to " + Label + " asking for the red cup: one of their children was given shaved ice red with syrup here, and has talked of nothing else since.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                    else { stars = Mathf.Max(0.5f, stars - 0.25f); why += ", and they had come asking for the red cup a child of theirs remembered, and there was none"; }
+                }
                 if (ice != null)
                 {
                     price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f);
@@ -15956,6 +15968,7 @@ namespace OpenSeas
                         if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
                         syrupCups++;
                         cup = "a cup of shaved ice after, red with berry syrup";
+                        if (diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
                     }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
                     if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
@@ -15970,6 +15983,7 @@ namespace OpenSeas
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the gold card's seat: " + e, 81223630); }
             float tip = stars >= 5f ? 0.4f : stars >= 4.5f ? 0.3f : stars >= 4f ? 0.2f : stars >= 3.5f ? 0.1f : 0f;
+            tip += redCupTip; redCupTip = 0f;      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
             try { tip += PitFeast.Tip(def); }        // THE PIT'S RARE ONES: something to tell of
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a rare one of the pit, tipped for: " + e, 81223991); }
             bool slateDay = runTabs && regular && Regulars.SettlingDay(Map) && Regulars.Tab(diner) > 0 && !Regulars.CashOnly(diner);      // SETTLING UP DAY

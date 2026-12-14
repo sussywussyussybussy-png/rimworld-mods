@@ -117,6 +117,7 @@ namespace OpenSeas
         public List<int> teaHonoured = new List<int>();            // regulars who have been given the ceremony
         public List<string> cupsOut = new List<string>();           // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308): the names
         public List<int> cupsOutDay = new List<int>();              // and the day each was gone
+        public List<int> redCupFactions = new List<int>(), redCupYears = new List<int>();   // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
         public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
@@ -1007,6 +1008,15 @@ namespace OpenSeas
             Scribe_Values.Look(ref newsSold, "osNewsSold", 0);
             Scribe_Values.Look(ref newsJudged, "osNewsJudged", -1);
             Scribe_Values.Look(ref newsCook, "osNewsCook", null);
+            Scribe_Collections.Look(ref redCupFactions, "osRedCupFactions", LookMode.Value);      // THE CHILD'S RED CUP (backlog 310)
+            Scribe_Collections.Look(ref redCupYears, "osRedCupYears", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (redCupFactions == null) redCupFactions = new List<int>();
+                if (redCupYears == null) redCupYears = new List<int>();
+                while (redCupYears.Count < redCupFactions.Count) redCupYears.Add(0);
+                while (redCupYears.Count > redCupFactions.Count) redCupYears.RemoveAt(redCupYears.Count - 1);
+            }
             Scribe_Collections.Look(ref cupsOut, "osCupsOut", LookMode.Value);
             Scribe_Collections.Look(ref cupsOutDay, "osCupsOutDay", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
