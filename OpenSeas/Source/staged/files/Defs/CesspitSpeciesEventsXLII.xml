@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLII (PitSpeciesEventsXLII.cs, 14 Dec): the hush ray's hush. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Hush</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the hush</label>
+        <description>A ray went over me in the dark and for a moment there was no sound at all, not the rock, not my air, not my own blood. I don't know how long it lasted. I came out of it as if I had slept the whole night through.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
