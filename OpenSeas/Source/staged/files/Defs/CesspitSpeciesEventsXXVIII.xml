@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXVIII (PitSpeciesEventsXXVIII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ThePhotograph</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a photograph of me</label>
+        <description>A photograph came up in the developing tray in the drowned studio, and it was of me, in the velvet chair, looking out. It is old. It was taken before I ever came here. I don't remember sitting for it.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CouplesSkate</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the couples skate</label>
+        <description>The organ in the drowned roller rink played, and the mirrorball turned, and we skated together round and round while the pipefish watched from the rail. I didn't know I could skate.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
