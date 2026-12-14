@@ -571,6 +571,10 @@ namespace OpenSeas
             { "Fish_Pit_VioletSnail", Shy },                 // it lets go its dye and drifts off under its raft
             { "Fish_Pit_Schoolmaster", Curious },            // it comes to see who is out of their seat
             { "Fish_Pit_SeaGooseberry", Shy },               // it draws in its threads and sinks away among the vines
+            { "Fish_Pit_SodaShrimp", Shy },                  // it fizzes off up the soda fountain's spout
+            { "Fish_Pit_Blobfish", Shy },                    // it slumps off between the figures, slowly
+            { "Fish_Pit_MagpieWrasse", Curious },            // it comes to see if you have anything bright
+            { "Fish_Pit_NurseShark", Curious },              // it comes to see who is not in their bed
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXIII (PitStratumLifeXXXIII.cs, 14 Dec): four creatures by day. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SodaShrimp</defName>
+    <label>soda shrimp</label>
+    <description>A soda shrimp of the drowned ice-cream parlour: a little curled shrimp striped red and white exactly like a soda straw, with feelers longer than itself. They sit in the soda fountain's brass taps in a row, and every so often one of them fizzes: a thin stream of bubbles goes up off it and it shoots up the spout and down again, delighted with itself.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SodaShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Blobfish</defName>
+    <label>blobfish</label>
+    <description>A blobfish of the drowned waxworks: a soft pink blob of a fish with a hanging nose and a mouth turned down, whose face has run exactly the way the wax figures' faces have run in the water. It sits among the figures on their plinths, and from across the gallery you cannot tell it from them, except that now and then it sighs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Blobfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MagpieWrasse</defName>
+    <label>magpie wrasse</label>
+    <description>A magpie wrasse of the drowned pawnshop: a wrasse pied black and white, with a blue-green sheen on its back like a magpie's, that picks bright things off the pawnbroker's shelves, rings and buttons and coins, and carries them about in its lips. Now and then it drops one at somebody's feet, as if redeeming it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MagpieWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NurseShark</defName>
+    <label>nurse shark</label>
+    <description>A nurse shark of the drowned cottage hospital: a tawny, slow, gentle shark, rounded at every fin, with two barbels hanging at its nostrils, that goes from bed to bed down the drowned wards by day and looks at each chart. It will come to anyone who is hurt and lie close beside them, and the wound eases.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NurseShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
