@@ -367,5 +367,5 @@ def smith_top():
 
 
 save_all('Fish_Pit_Barrelfish', barrel_side(), barrel_top())
-save_all('Fish_Pit_Blacksmith', smith_side(), smith_top())
+# (redrawn in art_redraw594.py) save_all('Fish_Pit_Blacksmith', smith_side(), smith_top())
 print('ok')

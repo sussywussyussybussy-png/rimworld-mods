@@ -403,6 +403,6 @@ def barrel_top():
 
 save_all('Fish_Pit_Bannerfish', banner_side(), banner_top())
 save_all('Fish_Pit_PotterAngel', potter_side(), potter_top())
-save_all('Fish_Pit_Blacksmith', smith_side(), smith_top())
+# (redrawn in art_redraw594.py) save_all('Fish_Pit_Blacksmith', smith_side(), smith_top())
 save_all('Fish_Pit_Barrelfish', barrel_side(), barrel_top())
 print('ok')

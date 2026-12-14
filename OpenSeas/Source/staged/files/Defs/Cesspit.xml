@@ -12159,7 +12159,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_EmberCuttle</defName>
     <label>ember binturong</label>
-    <description>A binturong, shaggy black, the tips of its fur glowing orange like the coals in the station stove. It comes out at night in the drowned fire station, warm to the touch even in this water, and smells, as binturongs do, of buttered popcorn.</description>
+    <description>A binturong gone to sea: a long otter body in shaggy black fur, the tips of it glowing orange like the coals in the station stove, webbed paddles in front, its hind legs grown into the long prehensile tail with a little fluke curled at the end, and a crest of lionfish spines down its back with an ember at every tip. It comes out at night in the drowned fire station, warm to the touch even in this water, and smells, as binturongs do, of buttered popcorn.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_EmberCuttle</texPath>
     </graphicData>
@@ -12855,7 +12855,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WaterwheelWhale</defName>
     <label>waterwheel arsinoitherium</label>
-    <description>An arsinoitherium, a great beast of the old world long gone, with two hollow horns over its nose like wheel paddles. Very rarely it comes rolling past the drowned watermill, and the dry wheel catches from it and turns as if the river were back.</description>
+    <description>An arsinoitherium, a great beast of the old world long gone, that went back into the water like the sea cows did: a heavy manatee body with paddle flippers and a dugong's fluke, a fringed fin down its back, its nostrils up on top of its snout, and two hollow horns over its nose ribbed across like wheel paddles, with weed growing in the ribs. Very rarely it comes rolling past the drowned watermill, and the dry wheel catches from it and turns as if the river were back.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaterwheelWhale</texPath>
     </graphicData>

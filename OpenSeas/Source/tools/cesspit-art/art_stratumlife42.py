@@ -380,5 +380,5 @@ save_all('Fish_Pit_MudlarkCrab', mud_top().rotate(-90, resample=Image.BICUBIC), 
 sw = swarm_top()
 save_all('Fish_Pit_CarrionAmphipod', sw.rotate(-90, resample=Image.BICUBIC), sw)
 save_all('Fish_Pit_SalmonShark', shark_side(), shark_top())
-save_all('Fish_Pit_Spookfish', spook_side(), spook_top())
+# (redrawn in art_redraw594.py) save_all('Fish_Pit_Spookfish', spook_side(), spook_top())
 print('ok')

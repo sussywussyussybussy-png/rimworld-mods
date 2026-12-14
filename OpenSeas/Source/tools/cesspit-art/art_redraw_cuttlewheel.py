@@ -398,5 +398,5 @@ def arsino_top():
 
 
 save_all('Fish_Pit_MoonCuttle', cuttle_side(), cuttle_top())
-save_all('Fish_Pit_WaterwheelWhale', arsino_side(), arsino_top())
+# (redrawn in art_redraw594.py) save_all('Fish_Pit_WaterwheelWhale', arsino_side(), arsino_top())
 print('ok')
