@@ -111,7 +111,17 @@ namespace OpenSeas
         }
 
         // ---- the stock pot that never empties: the bowl's bones go into the master stock, and the bowl remembers it all
-        static List<PitLeviathan> Pot(Building_SushiBar bar, List<PitLeviathan> on, ref string why)
+        // what a bowl remembers, the master stock with it (THE PATIENT'S BOWL, PitPatientsBowl.cs, uses it at a sickbed)
+        public static List<PitLeviathan> Remembers(Thing bowl, Thing at)
+        {
+            List<PitLeviathan> on = PitLeviathanDishes.OnBoard(bowl);
+            string unused = "";
+            try { on = Pot(at, on, ref unused); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stock pot that never empties: " + e, 81241300); }
+            return PitLeviathanDishes.InSlainOrder(on);
+        }
+
+        static List<PitLeviathan> Pot(Thing bar, List<PitLeviathan> on, ref string why)
         {
             PitLeviathans g = PitLeviathans.Get;
             if (g == null) return on;

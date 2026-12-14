@@ -2633,4 +2633,46 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The patient's bowl (PitPatientsBowl.cs, backlog 356). -->
+  <JobDef>
+    <defName>OS_CarryDeepBowl</defName>
+    <driverClass>OpenSeas.JobDriver_CarryDeepBowl</driverClass>
+    <reportString>carrying a bowl of the deep to TargetB.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <HediffDef>
+    <defName>OS_PitPatientsBowl</defName>
+    <label>leviathan stock, in bed</label>
+    <description>A bowl of the pit bar's leviathan stock, carried to the sickbed and drunk lying down. Wounds close faster for it, for a day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.75, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <InjuryHealingFactor>1.25</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>OS_PitThought_PatientsBowl</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>brought me the leviathan stock in bed</label>
+        <description>I was lying hurt in the sickbed and they carried me a bowl of the stock from the pit bar and held it while I drank. I could feel it doing me good.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
