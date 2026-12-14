@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLIII (PitStratumLifeXLIII.cs, 14 Dec): a fifth creature by day for the jellyfish bloom, the amber trench, the aurora shelf and the brine vents. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VenusGirdle</defName>
+    <label>Venus's girdle</label>
+    <description>A Venus's girdle of the jellyfish bloom: a comb jelly a yard long and as thin as a ribbon, clear as glass with a faint lilac tinge, that swims by rippling along its length. Down both its edges run rows of tiny beating combs, and the combs break the light, so that rainbows run down it over and over, red into violet and round again. It is almost nothing to eat, and it is hard to stop watching.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VenusGirdle</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaLily</defName>
+    <label>sea lily</label>
+    <description>A sea lily of the amber trench: a crinoid, a starfish's cousin, standing on a long jointed stalk with whorls of little hooks along it, and at the top a cup and ten feathered amber arms spread like a fan to catch whatever drifts past. It is the same shape exactly as the ones set in the trench's stone, and has been for longer than anything else alive. When it sheds its old stalk the joints come apart into little stone stars.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaLily</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BeardedSeal</defName>
+    <label>bearded seal</label>
+    <description>A bearded seal of the aurora shelf: a big grey-brown seal with a small square head, square fore flippers, and a great white moustache that curls when it dries. Under the ice it sings, a long falling trill like a whistle spun down a well that goes on for a minute at a time, then a moan, then the trill again, and the song carries for miles. Its meat is dark and rich and its blubber is thick.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BeardedSeal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>40.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_VentMussel</defName>
+    <label>vent mussels</label>
+    <description>A clump of vent mussels from the brine vents: long brown mussels, yellow at the lip, holding on to the vent stone by pale threads. They keep bacteria in their gills that live on the sulphur in the vent water, and the bacteria feed them, so they never go hungry and grow fat in the dark. Inside they are orange and sweet, and they taste faintly of the sea's bad breath.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_VentMussel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitHeardSealSong</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a bearded seal sing</label>
+        <description>Under the aurora shelf a seal was singing, a long falling trill that went on and on, then a moan, then the trill again. It sounded like something far off and very old being glad about something. I keep humming it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

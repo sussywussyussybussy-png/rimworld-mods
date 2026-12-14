@@ -611,6 +611,10 @@ namespace OpenSeas
             { "Fish_Pit_CarrionAmphipod", Shy },              // a swarm keeps to the dead
             { "Fish_Pit_SalmonShark", Curious },               // it comes up against a cold diver
             { "Fish_Pit_Spookfish", Shy },                     // it watches from the dark
+            { "Fish_Pit_VenusGirdle", Shy },                   // it ripples off, rainbows and all
+            { "Fish_Pit_SeaLily", Shy },                       // it folds its arms and creeps off on them
+            { "Fish_Pit_BeardedSeal", Curious },               // it comes to sing at you
+            { "Fish_Pit_VentMussel", Shy },                     // it shuts
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
