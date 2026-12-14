@@ -146,6 +146,14 @@
 // night is over the youngest at the bar who can cook writes that year's card, whatever the year's story was, and puts
 // it in with the others (OS_TheYearsCard for them); the bar's name rises by DrawerFame. Saved on the jaw
 // (osDrawerYear, osDrawerUntil, osDrawerCards, osDrawerWriter). ErrorOnce 81241678.
+//
+// The one who asks (backlog 418, Asker, AskerGone, in Drawer and DrawerShut): the regular who asks to see the cards is
+// remembered (by id and name). The winter they are no longer among the bar's regulars (lapsed, or dead, or gone), nobody
+// asks at six: the evening goes by and the cards stay in the drawer, until at nine (QuietUntil) the next-oldest regular
+// clears their throat at the end of the counter and asks instead, and the cards are out for the rest of the night
+// (QuietHours). That year's card is about the one who used to ask, and the youngest cook leaves a space at the end of
+// the row where it is laid (drawerSpaces, one for each asker gone). Saved on the jaw (osDrawerAskerId,
+// osDrawerAskerName, osDrawerQuiet, osDrawerFor, osDrawerSpaces).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -228,6 +236,11 @@ namespace OpenSeas
         public int drawerUntil;         // the cards are on the counter until then
         public int drawerCards;         // the year's cards the cooks have written and put in
         public string drawerWriter;     // who wrote the last one
+        public string drawerAskerId;    // THE ONE WHO ASKS: the regular who asks to see the cards (ThingID), and their name
+        public string drawerAskerName;
+        public int drawerQuiet = -1;    // the winter nobody asked at six
+        public string drawerFor;        // this year's card is to be about them
+        public int drawerSpaces;        // spaces left at the end of the row, one for each who used to ask
         public override void ExposeData()
         {
             base.ExposeData();
@@ -313,6 +326,11 @@ namespace OpenSeas
             Scribe_Values.Look(ref drawerUntil, "osDrawerUntil", 0);
             Scribe_Values.Look(ref drawerCards, "osDrawerCards", 0);
             Scribe_Values.Look(ref drawerWriter, "osDrawerWriter");
+            Scribe_Values.Look(ref drawerAskerId, "osDrawerAskerId");
+            Scribe_Values.Look(ref drawerAskerName, "osDrawerAskerName");
+            Scribe_Values.Look(ref drawerQuiet, "osDrawerQuiet", -1);
+            Scribe_Values.Look(ref drawerFor, "osDrawerFor");
+            Scribe_Values.Look(ref drawerSpaces, "osDrawerSpaces", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -1484,6 +1502,7 @@ namespace OpenSeas
             if (j.slabLeft) s += ", the name of the old man's slab";
             if (j.girlYear >= 0) s += ", the weight of the girl's first fish on his scales";
             if (j.drawerCards > 0) s += ", and " + j.drawerCards + " year" + (j.drawerCards == 1 ? "'s card" : "s' cards") + " in the cooks' hands";
+            if (j.drawerSpaces > 0) s += (j.drawerSpaces == 1 ? ", with a space left in the row a card wide" : ", with " + j.drawerSpaces + " spaces left in the row, each a card wide");
             return s;
         }
 
@@ -1498,11 +1517,73 @@ namespace OpenSeas
             if (year <= j.takenYear || j.drawerYear >= year) return;
             if (BarProgress.SeasonIndex(map) != 3) return;
             int h = GenLocalDate.HourOfDay(map);
+            Pawn asker = Asker(null);
+            // THE ONE WHO ASKS (backlog 418): the one who always asked is not among the regulars any more
+            if (AskerGone(j))
+            {
+                if (j.drawerQuiet != year)
+                {
+                    if (h < 18 || h > 19) return;
+                    j.drawerQuiet = year;
+                    Messages.Message("Nobody asked to see the cards at " + bar.LabelCap + " tonight. " + j.drawerAskerName + ", who always asked, was not there to, and the host did not like to take them out without being asked. The evening went by, and the drawer under the counter stayed shut.",
+                        new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                    return;
+                }
+                if (h < QuietUntil || h > QuietUntil + 1) return;
+                Pawn next = Asker(j.drawerAskerId);
+                j.drawerFor = j.drawerAskerName;
+                j.drawerYear = year;
+                j.drawerUntil = now + QuietHours * GenDate.TicksPerHour;
+                string who = next != null ? next.LabelShort : "an old regular";
+                Messages.Message("Late in the evening at " + bar.LabelCap + ", " + who + " cleared their throat at the end of the counter, and asked, not very loud, if they might see the cards, the way " + j.drawerAskerName + " always used to. The host had them out of the drawer before they had finished asking, and laid them along the counter: " + CardList(j) + ". Every diner tonight is reading them down the counter.",
+                    new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                SetAsker(j, next);
+                return;
+            }
             if (h < 18 || h > 19) return;
+            if (j.drawerAskerId == null) SetAsker(j, asker);
             j.drawerYear = year;
             j.drawerUntil = now + DrawerHours * GenDate.TicksPerHour;
-            Messages.Message("The bar's oldest regular asked " + bar.LabelCap + "'s host tonight if they might see the cards, as they do every winter now, and the host took them out of the drawer under the counter and laid them along it end to end: " + CardList(j) + ". Every diner tonight is reading them down the counter, one by one.",
+            Messages.Message((j.drawerAskerName != null ? j.drawerAskerName + ", the bar's oldest regular," : "The bar's oldest regular") + " asked " + bar.LabelCap + "'s host tonight if they might see the cards, as they do every winter now, and the host took them out of the drawer under the counter and laid them along it end to end: " + CardList(j) + ". Every diner tonight is reading them down the counter, one by one.",
                 new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        public const int QuietUntil = 21, QuietHours = 3;
+
+        // the oldest of the bar's regulars still about (but the one gone), by age
+        static Pawn Asker(string notId)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return null;
+            Pawn best = null;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn p = w.regulars[i];
+                if (p == null || p.Dead || p.Destroyed || p.ageTracker == null || !p.RaceProps.Humanlike) continue;
+                if (notId != null && p.ThingID == notId) continue;
+                if (best == null || p.ageTracker.AgeBiologicalTicks > best.ageTracker.AgeBiologicalTicks) best = p;
+            }
+            return best;
+        }
+
+        static void SetAsker(Building_GrudgeJaw j, Pawn p)
+        {
+            j.drawerAskerId = p != null ? p.ThingID : null;
+            j.drawerAskerName = p != null ? p.LabelShort : null;
+        }
+
+        // the one who always asked is no longer a regular of the bar (lapsed, or dead, or gone)
+        static bool AskerGone(Building_GrudgeJaw j)
+        {
+            if (j.drawerAskerId == null || j.drawerAskerName == null) return false;
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.regulars == null) return false;
+            for (int i = 0; i < w.regulars.Count; i++)
+            {
+                Pawn p = w.regulars[i];
+                if (p != null && p.ThingID == j.drawerAskerId) return p.Dead || p.Destroyed;
+            }
+            return true;
         }
 
         // in the review, with the jaw: reading the cards down the counter
@@ -1520,18 +1601,25 @@ namespace OpenSeas
             j.drawerUntil = 0;
             Pawn w = Youngest(bar.Map);
             string story = YearStories[j.drawerCards % YearStories.Length];
+            bool space = !j.drawerFor.NullOrEmpty();
+            if (space)
+            {
+                story = "the winter " + j.drawerFor + " stopped coming, who asked to see these cards every winter, and nobody else liked to";
+                j.drawerSpaces++;
+                j.drawerFor = null;
+            }
             j.drawerCards++;
             j.drawerWriter = w != null ? w.LabelShort : null;
             bar.reputation = Mathf.Min(100f, bar.reputation + DrawerFame);
             if (w != null) Remember(w, DrawerThought);
-            Messages.Message("When the cards had gone all the way down the counter at " + bar.LabelCap + ", " + (w != null ? w.LabelShort + ", the youngest at the bar who cooks," : "the host") + " wrote this year's card, in their best hand, with the year at the top: " + story + ". It went into the drawer with the others, " + Cards(j) + " now. The bar's name has risen a little.",
+            Messages.Message("When the cards had gone all the way down the counter at " + bar.LabelCap + ", " + (w != null ? w.LabelShort + ", the youngest at the bar who cooks," : "the host") + " wrote this year's card, in their best hand, with the year at the top: " + story + "." + (space ? " Laying it out at the end of the row, they left a space after it, a card wide, and the host saw, and did not move it up." : "") + " It went into the drawer with the others, " + Cards(j) + " now. The bar's name has risen a little.",
                 new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static string DrawerLine(Building_GrudgeJaw j)
         {
             if (j.drawerUntil > 0 && Find.TickManager.TicksGame < j.drawerUntil) return "; tonight the cards are out of it and laid along the counter, " + Cards(j) + " of them, and every diner is reading them (+" + DrawerStars.ToString("0.0#") + " stars and more for each card)";
-            if (j.drawerCards > 0) return "; every winter the oldest regular asks to see the cards, and the youngest cook writes the year's (" + Cards(j) + " in the drawer now" + (j.drawerWriter.NullOrEmpty() ? "" : ", the last in " + j.drawerWriter + "'s hand") + ")";
+            if (j.drawerCards > 0) return "; every winter " + (j.drawerAskerName.NullOrEmpty() ? "the oldest regular" : j.drawerAskerName) + " asks to see the cards, and the youngest cook writes the year's (" + Cards(j) + " in the drawer now" + (j.drawerWriter.NullOrEmpty() ? "" : ", the last in " + j.drawerWriter + "'s hand") + (j.drawerSpaces > 0 ? ", and a space in the row for each one who used to ask" : "") + ")";
             return "; every winter after, the cards are to come out of it one evening and be read down the counter";
         }
 
