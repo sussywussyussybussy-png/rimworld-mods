@@ -737,6 +737,10 @@ namespace OpenSeas
             { "Fish_Pit_SaltDoctor", Curious },   // packed with salt
             { "Fish_Pit_Dreamfish", Curious },   // what you wished for
             { "Fish_Pit_GlassPleco", Curious },   // the glass wiped
+            { "Fish_Pit_FinderGoatfish", Curious },   // found it
+            { "Fish_Pit_HotWaterCowfish", Curious },   // a hot-water bottle
+            { "Fish_Pit_PromptWrasse", Curious },   // line!
+            { "Fish_Pit_PendulumJelly", Curious },   // tick... tock...
             { "Fish_Pit_RainbowRunner", Curious }, // this way
             { "Fish_Pit_Belemnite", Curious }, // draw
             { "Fish_Pit_Brittlestar", Curious }, // that one

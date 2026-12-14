@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXVI (PitStratumLifeLXXVI.cs, 14 Dec): a fifth creature by night for the lost property office, the drowned bathhouse, the drowned theatre and the drowned clockworks. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FinderGoatfish</defName>
+    <label>finder goatfish</label>
+    <description>A finder of the lost property office: a goatfish, red along the back and gold beneath with a gold stripe down each flank, and under its chin two long white barbels that it runs through the drifts of lost things on the floor, gloves and tickets and buttons, the way goatfish run them through the sand. It turns up what was lost and leaves it where a diver will find it. Sweet white flesh; the old coasts grilled it whole with its liver in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FinderGoatfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HotWaterCowfish</defName>
+    <label>hot-water cowfish</label>
+    <description>A hot-water cowfish of the drowned bathhouse: a longhorn cowfish, a little yellow box of a fish spotted blue, with two short horns over its eyes and two more behind, that keeps warm as a stone bottle filled out of the copper and wrapped in flannel, and presses itself against a cold diver till they are warm through. Bathers used to bring them in under their towels. Its box is poison to cook carelessly; the little meat inside is fine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HotWaterCowfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PromptWrasse</defName>
+    <label>prompt wrasse</label>
+    <description>A prompt wrasse of the drowned theatre: a little wrasse no longer than a finger, electric blue with a black stripe from snout to tail, that lives in the prompt box at the front of the stage the way cleaner wrasses keep their station on a reef, and puts its head out and whispers the next line, very fast, to whoever stands there. Too small to eat, really.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PromptWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PendulumJelly</defName>
+    <label>pendulum jelly</label>
+    <description>A pendulum jelly of the drowned clockworks: a long jelly the colour of old brass, a heavy round bell at the bottom of one long thread, that hangs between the wheels and swings, slow and even, from one side to the other, keeping the same time as the great pendulum of the case. A diver who stops to watch it loses the time. Dried and shredded, the bell is eaten cold with vinegar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PendulumJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

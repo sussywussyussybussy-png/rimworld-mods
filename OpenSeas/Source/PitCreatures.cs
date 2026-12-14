@@ -124,6 +124,7 @@ namespace OpenSeas
             "Fish_Pit_Tonguefish", "Fish_Pit_Halosaur", "Fish_Pit_Flapjack", "Fish_Pit_Lancetfish",
             "Fish_Pit_Kitefin", "Fish_Pit_VelvetWhalefish", "Fish_Pit_Armorhead", "Fish_Pit_Glassfish",
             "Fish_Pit_Sunbather", "Fish_Pit_SaltDoctor", "Fish_Pit_Dreamfish", "Fish_Pit_GlassPleco",
+            "Fish_Pit_FinderGoatfish", "Fish_Pit_HotWaterCowfish", "Fish_Pit_PromptWrasse", "Fish_Pit_PendulumJelly",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -763,6 +764,10 @@ namespace OpenSeas
                 case "Fish_Pit_SaltDoctor": return i == 0 ? "rose stripe" : "sucker lips";
                 case "Fish_Pit_Dreamfish": return i == 0 ? "gold stripes" : "dream liver";
                 case "Fish_Pit_GlassPleco": return i == 0 ? "sucker mouth" : "sail fin";
+                case "Fish_Pit_FinderGoatfish": return i == 0 ? "barbels" : "gold stripe";
+                case "Fish_Pit_HotWaterCowfish": return i == 0 ? "little horns" : "warm box";
+                case "Fish_Pit_PromptWrasse": return i == 0 ? "whispering mouth" : "blue flank";
+                case "Fish_Pit_PendulumJelly": return i == 0 ? "brass bell" : "single thread";
                 case "Fish_Pit_RainbowRunner": return i == 0 ? "striped flank" : "forked tail";
                 case "Fish_Pit_Belemnite": return i == 0 ? "stone guard" : "ink sac";
                 case "Fish_Pit_Brittlestar": return i == 0 ? "glowing arm" : "central disc";
