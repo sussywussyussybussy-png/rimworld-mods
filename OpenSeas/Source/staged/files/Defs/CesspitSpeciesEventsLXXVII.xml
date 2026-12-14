@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXVII (PitSpeciesEventsLXXVII.cs, 14 Dec): the thoughts of the grand parade and the window. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GrandParade</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the grand parade</label>
+        <description>A lionfish cracked its spines in the drowned menagerie and everything came out of the cages and went round the ring behind it, in the dark, just for me. Then they all went back in.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WindowDressed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>best-dressed in the window</label>
+        <description>A blue lobster posed beside me in the window of the drowned department store, and I posed too, and for a moment I was the best-dressed thing in it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

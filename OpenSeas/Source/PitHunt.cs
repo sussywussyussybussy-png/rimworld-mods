@@ -504,6 +504,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events, LXXV: " + e, 81241762); }
             try { PitSpeciesEventsLXXVI.Tick(map); }  // the shooting star, the cot, the parcel, the prize, the full moon, the pearl, the copperplate, the hall of mirrors (PitSpeciesEventsLXXVI.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events, LXXVI: " + e, 81241770); }
+            try { PitSpeciesEventsLXXVII.Tick(map); }  // the grand parade, the buffet, the medal, no sale, the key, the waiting room, the lengths, the window (PitSpeciesEventsLXXVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events, LXXVII: " + e, 81241780); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)
