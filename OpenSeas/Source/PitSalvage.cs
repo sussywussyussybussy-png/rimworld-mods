@@ -542,6 +542,9 @@ namespace OpenSeas
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
             { "DitchedTank",    new[] { Y("Steel", 6, 10) } },                                 // round 564: the pressing dark's squeezes
             { "CrushedLantern", new[] { Y("Steel", 1, 3), Y("OS_PitGlass", 1, 2) } },
+            { "SpentFlares",    new[] { Y("Chemfuel", 1, 3) } },                              // round 592: the pressing dark's flares, gauges and moults
+            { "PinnedGauge",    new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 1) } },
+            { "CrayfishMoults", new[] { Y("OS_CrabChitin", 2, 4) } },
             { "LastWords",      new[] { Y("BlocksSlate", 8, 14), Y("Steel", 1, 2) } },
             { "SaltFont",         new[] { Y("OS_PitSalt", 12, 20) } },                           // round 567: the salt cathedral's furnishings
             { "SaltConfessional", new[] { Y("OS_PitSalt", 8, 14), Y("Steel", 1, 3) } },

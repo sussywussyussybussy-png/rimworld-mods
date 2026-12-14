@@ -4108,6 +4108,47 @@ namespace OpenSeas
                     Put(p, feelers, c.x, c.z); marks.Add(c); holes--; break;
                 }
             }
+            // (round 592) spent flares stuck in the silt along the main tunnels, one still glowing; handprints along the
+            // walls of the branches where divers felt their way; a depth gauge, its needle pinned past the last number,
+            // far down a branch; and in the dead ends, the white shells the blind crayfish leave when they moult
+            ThingDef flare = F("SpentFlares"), hands = F("Handprints"), gauge = F("PinnedGauge"), moult = F("CrayfishMoults");
+            int flares = Rand.RangeInclusive(5, 8);
+            for (int tries = 0; tries < 200 && flare != null && flares > 0 && trunk > 0; tries++)
+            {
+                IntVec3 c = path[Rand.Range(0, trunk)].ToIntVec3();
+                if (!G_DarkSpot(p, c, laid, 16f, 10f)) continue;
+                Put(p, flare, c.x, c.z); laid.Add(c); flares--;
+            }
+            int prints = Rand.RangeInclusive(6, 10);
+            for (int tries = 0; tries < 400 && hands != null && prints > 0 && path.Count > trunk; tries++)
+            {
+                IntVec3 c0 = path[Rand.Range(trunk, path.Count)].ToIntVec3();
+                if ((c0.ToVector3() - p.MidV).magnitude < 18f) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 1.9f, false))
+                {
+                    if (!G_DarkWall(p, c, marks, 9f)) continue;
+                    Put(p, hands, c.x, c.z); marks.Add(c); prints--; break;
+                }
+            }
+            int gauges = Rand.RangeInclusive(2, 3);
+            for (int tries = 0; tries < 300 && gauge != null && gauges > 0 && path.Count > trunk; tries++)
+            {
+                IntVec3 c = path[Rand.Range(trunk, path.Count)].ToIntVec3();
+                if (!G_DarkSpot(p, c, laid, 34f, 20f)) continue;
+                Put(p, gauge, c.x, c.z); laid.Add(c); gauges--;
+            }
+            int moults = Rand.RangeInclusive(3, 4);
+            foreach (int e in far)
+            {
+                if (moult == null || moults <= 0) break;
+                if (usedEnds.Contains(e)) continue;
+                for (int k = e; k > e - 8 && k >= 0; k--)
+                {
+                    IntVec3 c = path[k].ToIntVec3();
+                    if (!G_DarkSpot(p, c, laid, 24f, 8f)) continue;
+                    Put(p, moult, c.x, c.z); laid.Add(c); moults--; break;
+                }
+            }
         }
 
         // (round 574) a free, joined cell against the rock wall, for something flat on the floor or the wall

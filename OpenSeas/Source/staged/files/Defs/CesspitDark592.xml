@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 592 of the perfect cesspit: the pressing dark's spent flares, handprints, pinned gauge and crayfish moults (PitPlacesG.cs, the end of DarkLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpentFlares</defName>
+    <label>spent flares</label>
+    <description>Three red flares stuck upright in the silt in a row along the tunnel, burned down to their stubs, the way divers plant them to light the way back. Two are black and cold. The third has a coal of red still in it, after however long, enough to see your own hand by and no more. Taken apart: a little chemfuel left in the stubs.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpentFlares</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(200,60,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Handprints</defName>
+    <label>handprints</label>
+    <description>Handprints in the silt on the rock wall, at shoulder height, one after another along the tunnel: the prints of a gloved hand feeling its way, now the left, now the right, as far as the light goes. Here and there two hands together, flat, where someone stopped to rest their forehead against the stone. Some go the other way. Taken apart: a sweep of a hand and they are gone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Handprints</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PinnedGauge</defName>
+    <label>pinned depth gauge</label>
+    <description>A diver's depth gauge on its wrist strap, lying face up in the silt, its glass starred with cracks. The needle has gone all the way round past the last number on the dial and bent itself against the pin. The strap is still buckled. Taken apart: its brass case and the cracked glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PinnedGauge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>-2</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrayfishMoults</defName>
+    <label>crayfish moults</label>
+    <description>A drift of empty white shells at the end of the tunnel, whole and perfect down to the feelers and the tiny joints of the legs: the moults of the blind white crayfish, which come to the dead ends to shed them where nothing can reach them while they are soft. Thin as paper. They lift and settle when you breathe out. Taken apart: chitin, a lot of it, very light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrayfishMoults</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>4</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>
