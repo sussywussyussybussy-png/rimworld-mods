@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLVIII (PitStratumLifeXLVIII.cs, 14 Dec): a fifth creature by day for the lava gardens, the tar pits, the leviathan's road and the beating heart. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ScalyfootSnail</defName>
+    <label>scaly-foot snail</label>
+    <description>A scaly-foot snail of the lava gardens: a snail the size of a fist whose foot is armoured in hundreds of little overlapping scales of iron, and its shell plated in iron too, black and shining, grown out of the water that boils up through the cracks. It is heavy for its size. The meat inside is sweet, if you can get at it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ScalyfootSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeepMussel</defName>
+    <label>seep mussel</label>
+    <description>A seep mussel of the tar pits: a long brown mussel that grows in beds on the black tar where it seeps, with something living in its gills that eats oil, so that the water round a bed of them is clear when all the rest is brown. Cooked, it tastes faintly of smoke.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeepMussel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Osedax</defName>
+    <label>osedax</label>
+    <description>An osedax of the leviathan's road: a bone-eating worm, nothing to see but a little red plume like a flower growing out of a bone, with roots down inside the bone that dissolve it from within. The road's bones are thick with them. There is next to nothing to eat on one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Osedax</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SinusRay</defName>
+    <label>sinus ray</label>
+    <description>A sinus ray of the beating heart: a little electric ray, flat and round and as red as the floor, that lies in the wall of the heart and gives off a spark every few seconds, and every time it does the whole layer swells and settles. It is what sets the beat. It tingles in the hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SinusRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CleanWater</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the water cleared</label>
+        <description>A bed of mussels on the tar cleaned the water round me until I could see again, and the stink of the tar was gone. Just for a moment, the tar pits were clean.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_InStep</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in step with the heart</label>
+        <description>A little red ray in the wall of the heart set the beat, and my own heart fell into step with it, slow and sure. I have not felt so calm in a long time.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

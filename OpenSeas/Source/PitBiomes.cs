@@ -96,9 +96,9 @@ namespace OpenSeas
                 A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm", "Fish_Pit_SarcasticFringehead", "Fish_Pit_VentMussel"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab", "Fish_Pit_VentShrimp")),
             // Fish_Pit_CinderCrab is a cinder bombardier beetle and Fish_Pit_MagmaWyrm a magma giant centipede since redesign 54 (9 Dec).
             new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.",
-                A("Fish_Pit_CinderCrab", "Fish_Pit_EmberIsopod", "Fish_Pit_PumiceFish", "Fish_Pit_MarineIguana"), A("Fish_Pit_LavaNewt", "Fish_Pit_MagmaWyrm", "Fish_Pit_ObsidianRay", "Fish_Pit_Hammerhead")),
+                A("Fish_Pit_CinderCrab", "Fish_Pit_EmberIsopod", "Fish_Pit_PumiceFish", "Fish_Pit_MarineIguana", "Fish_Pit_ScalyfootSnail"), A("Fish_Pit_LavaNewt", "Fish_Pit_MagmaWyrm", "Fish_Pit_ObsidianRay", "Fish_Pit_Hammerhead")),
             new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.",
-                A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch", "Fish_Pit_SpikeSalmon", "Fish_Pit_PetroleumFly"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus", "Fish_Pit_PitchLamprey", "Fish_Pit_Hagfish")),
+                A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch", "Fish_Pit_SpikeSalmon", "Fish_Pit_PetroleumFly", "Fish_Pit_SeepMussel"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus", "Fish_Pit_PitchLamprey", "Fish_Pit_Hagfish")),
             // Fish_Pit_BrimstoneShrimp is a brimstone alkali fly and Fish_Pit_SulphurBell a sulphur fire beetle since redesign 55 (9 Dec).
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus", "Fish_Pit_GiantTubeworm", "Fish_Pit_SulphurEel"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
@@ -143,7 +143,7 @@ namespace OpenSeas
                 A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel", "Fish_Pit_MeteorSnail", "Fish_Pit_Stargazer", "Fish_Pit_Ratfish"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel", "Fish_Pit_Constellation", "Fish_Pit_SeaFirefly")),
             // Fish_Pit_BoneScorpion is a bone giant petrel since redesign 67 (9 Dec).
             new PitBiome(8, 1, "Leviathan", "the leviathan's road", "A trench worn through the stone by something enormous that still passes along it, with the bones of what it has eaten on either side.",
-                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora", "Fish_Pit_WhaleLouse"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark")),
+                A("Fish_Pit_BoneScorpion", "Fish_Pit_Pilotfish", "Fish_Pit_Remora", "Fish_Pit_WhaleLouse", "Fish_Pit_Osedax"), A("Fish_Pit_Leviathan", "Fish_Pit_SpiderCrab", "Fish_Pit_BlackSwallower", "Fish_Pit_BaskingShark")),
             // Fish_Pit_MoonSpider is a silver moonrat and Fish_Pit_CraterCrab a crater lugworm since redesign 68 (9 Dec).
             new PitBiome(8, 2, "Hollow", "the hollow moon", "A pale floor of fine grey dust, pitted with craters, under black water. It looks like the moon, and it is quieter than anywhere.",
                 A("Fish_Pit_MoonSpider", "Fish_Pit_DustBear", "Fish_Pit_CraterCrab", "Fish_Pit_CirclePuffer", "Fish_Pit_TripodFish"), A("Fish_Pit_MoonJelly", "Fish_Pit_Moonfish", "Fish_Pit_Earthshine", "Fish_Pit_Flounder")),
@@ -156,7 +156,7 @@ namespace OpenSeas
                 A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale", "Fish_Pit_FlyingFish", "Fish_Pit_ContrailSwift"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish", "Fish_Pit_MurmurSprat")),
             // Fish_Pit_PulseCrab is a pulse flea, Fish_Pit_Corpuscle a corpuscle water penny, Fish_Pit_HeartJelly a bleeding-heart dove and Fish_Pit_VeinEel a vein Gila monster since redesign 71 (9 Dec).
             new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
-                A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle", "Fish_Pit_HeartUrchin"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell", "Fish_Pit_ValveClam")),
+                A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle", "Fish_Pit_HeartUrchin", "Fish_Pit_SinusRay"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell", "Fish_Pit_ValveClam")),
             // Fish_Pit_MarbleCrab is a marble fairy tern, Fish_Pit_MosaicFish a mosaic quail, Fish_Pit_HallWarden a hall entelodont, Fish_Pit_PlinthOctopus a plinth baboon and Fish_Pit_Sexton a sexton naked mole-rat since redesign 72 (9 Dec).
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
                 A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish", "Fish_Pit_Stonefish"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton", "Fish_Pit_VigilPinecone")),

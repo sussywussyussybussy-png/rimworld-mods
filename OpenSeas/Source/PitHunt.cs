@@ -290,6 +290,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLVI: " + e, 81241470); }
             try { PitStratumLifeXLVII.Tick(map); } // the choir pipefish, the pelagothuria, the argonaut, the prism goby (PitStratumLifeXLVII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLVII: " + e, 81241478); }
+            try { PitStratumLifeXLVIII.Tick(map); } // the scaly-foot snail, the seep mussel, the osedax, the sinus ray (PitStratumLifeXLVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLVIII: " + e, 81241491); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
