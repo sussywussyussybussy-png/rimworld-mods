@@ -2537,6 +2537,48 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 519) the plains still had bare stretches between the snow and the pools: near the rift, clumps of vent
+            // mussels packed among the bacteria's white threads; further out, where only a little warm water seeps, soft
+            // rust-orange mats of iron bacteria, on the black silt and the deep patches alike; and here and there out on
+            // the plain, somebody's survey of the vents long ago, a banded steel probe stuck in the silt with its box and
+            // cable. Never on the crust or in the rift, nor by the hole, nor beside anything standing, and only where
+            // little else lies near
+            ThingDef musselD = F("VentMussels"), rustD = F("RustMats"), probeD = F("SurveyProbes");
+            int probes = 0;
+            for (int sx = 7; musselD != null && rustD != null && probeD != null && sx < p.W - 7; sx += 4)
+                for (int sz = 7; sz < p.H - 7; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf != p.main && tf != deep) continue;
+                    float off = Mathf.Abs(G_Dot(p.V(c) - o, side));
+                    if (off < 13f) continue;
+                    if (!Chance(0.35f)) continue;
+                    ThingDef what;
+                    if (tf == p.main && off < 36f) what = musselD;
+                    else if (tf == p.main && probes < 7 && off > 40f && Chance(0.12f)) what = probeD;
+                    else what = rustD;
+                    int near = 0;
+                    for (int dx = -4; dx <= 4 && near < 2; dx++)
+                        for (int dz = -4; dz <= 4 && near < 2; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near++;
+                        }
+                    if (near >= 2) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                    if (what == probeD) probes++;
+                }
         }
 
         // ---------------------------------------------------------------- the lava gardens

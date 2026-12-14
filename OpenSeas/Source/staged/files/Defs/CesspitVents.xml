@@ -265,4 +265,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 519: vent mussels on the vent plains (PitPlacesG.cs, VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VentMussels</defName>
+    <label>vent mussels</label>
+    <description>A clump of mussels packed together by the rift, long dark shells with a blue-grey sheen, gaping cream at the lip, among the white threads of the bacteria they live on. They have no use for the sun; the rift feeds them. Taken: now and then a small pearl, and the shells' tough beards.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VentMussels</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 519: rust mat on the vent plains (PitPlacesG.cs, VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RustMats</defName>
+    <label>rust mat</label>
+    <description>A soft patch of rust-orange fluff on the silt, far out from the rift where only a little warm water seeps up: iron bacteria, making rust out of what the water brings, a grain at a time. It comes apart at a touch into a cloud. Scraped up: a little iron, near enough steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RustMats</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 519: survey probe on the vent plains (PitPlacesG.cs, VentsLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SurveyProbes</defName>
+    <label>survey probe</label>
+    <description>Somebody came down here long ago to measure the vents: a steel probe banded red and white stuck into the silt, a little yellow instrument box beside it and a black cable coiling away from it to nowhere. The box's lamp is dead. Taken apart: steel, and sometimes the box's works still good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SurveyProbes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

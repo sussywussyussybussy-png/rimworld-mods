@@ -607,6 +607,9 @@ namespace OpenSeas
             { "BentPins",       new[] { Y("Steel", 1, 2) } },                                    // round 518: the wishing floor's pins
             { "LostRings",      new[] { Y("Gold", 1, 2), Y("Silver", 2, 6) } },                  // round 518: a ring among the coins
             { "VerdigrisBloom", new[] { Y("Silver", 4, 10) } },                                  // round 518: coins grown together; chip them out
+            { "VentMussels",    new[] { Y("OS_SeaPearl", 0, 1), Y("Leather_Plain", 0, 1) } },    // round 519: the vents' mussels, by the rift
+            { "RustMats",       new[] { Y("Steel", 1, 3) } },                                    // round 519: iron bacteria's rust, scraped up
+            { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake
