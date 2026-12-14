@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LVIII (PitStratumLifeLVIII.cs, 14 Dec): a fifth creature by day for the drowned chemist's shop, the drowned tailor's shop, the drowned bandstand and the drowned telephone exchange, and the cornetfish's thought. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TinctureSeahorse</defName>
+    <label>tincture seahorse</label>
+    <description>A tincture seahorse of the drowned chemist's shop: a seahorse that looks blown from brown medicine-bottle glass, lit amber right through so that its insides show as shadows, with a cork for a coronet and a long snout ending in a rubber-tipped dropper. It lives on the shelves among the bottles and sees to divers' cuts. It tastes of cough mixture.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TinctureSeahorse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PinstripeGoby</defName>
+    <label>pinstripe goby</label>
+    <description>A pinstripe goby of the drowned tailor's shop: a small charcoal goby with fine chalk-white stripes down it like a good suit, a tailor's chalk cross on its side where somebody marked it for taking in, and a yellow dorsal fin ticked off in inches like a tape measure. It darns. A mouthful, and a good one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PinstripeGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BandsmanCornetfish</defName>
+    <label>bandsman cornetfish</label>
+    <description>A bandsman cornetfish of the drowned bandstand: a long, thin cornetfish in bandsman's red, braided in gold across its back, with brass buttons all down its side and its long tube of a snout flared at the end like a cornet's bell, and a long whip of a tail filament like a tasselled cord. It plays. Thin eating, but sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BandsmanCornetfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LineCatfish</defName>
+    <label>line catfish</label>
+    <description>A line catfish of the drowned telephone exchange: a catfish black and glossy as Bakelite, a row of little amber lamps down its side that light one at a time, and for barbels four long coiled cream telephone cords with brass jacks on the ends. It plugs them into the board. Fat and white-fleshed under the black.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LineCatfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Cornetfish</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a tune at the bandstand</label>
+        <description>A cornetfish in a bandsman's red got up on the drowned bandstand and played me a march through its snout. It was flat. It was the best thing I've heard in weeks.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
