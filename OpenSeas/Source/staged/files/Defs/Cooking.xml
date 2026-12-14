@@ -9053,6 +9053,33 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316): the runner's word of the town was only gossip. -->
+  <ThoughtDef>
+    <defName>OS_GossipSoldAnyway</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sold it anyway</label>
+        <description>The runner's word of the town was only gossip, and nobody was asking for what I made. It sold all the same.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_GossipPotForNobody</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cooked for nobody</label>
+        <description>The runner said the whole town wanted it, so I made it. It was only gossip. It's still sitting there.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- RUBBED OFF THE SLATE (BarRubbedOff.cs, backlog 317). -->
   <ThoughtDef>
     <defName>OS_RubbedOffTheSlate</defName>

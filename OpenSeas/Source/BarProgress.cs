@@ -149,6 +149,7 @@ namespace OpenSeas
         public List<int> cardIds = new List<int>(), cardVisits = new List<int>(), cardSpent = new List<int>(), cardFirst = new List<int>(), cardLast = new List<int>();     // THE CARD IN THE HAND (backlog 64): by id, visits, silver spent, first and last plate noted
         public List<float> cardBest = new List<float>();                                                     // and the best stars given     // INTEREST WAIVED (backlog 60): let off, by id, until when; and who has yet to say so
         public int newsTaste = -1, newsDay = -1;                   // THE RUNNER'S NEWS (backlog 57): what the town is hungry for, and on which day
+        public bool newsGossip; public int newsSold, newsJudged = -1; public string newsCook;   // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
         public List<int> debtIds = new List<int>(), debtAmts = new List<int>();     // MAKING IT RIGHT: what was written off for each, by id
         public List<int> rightIds = new List<int>(), rightRuns = new List<int>();   // five-star visits running of those who pay in advance
         public List<int> houseFriends = new List<int>();                            // friends of the house, by id
@@ -1002,6 +1003,10 @@ namespace OpenSeas
                 if (teaHonoured == null) teaHonoured = new List<int>();
                 while (teaVisits.Count < teaIds.Count) teaVisits.Add(0);
             }
+            Scribe_Values.Look(ref newsGossip, "osNewsGossip", false);      // THE RUNNER GETS IT WRONG (backlog 316)
+            Scribe_Values.Look(ref newsSold, "osNewsSold", 0);
+            Scribe_Values.Look(ref newsJudged, "osNewsJudged", -1);
+            Scribe_Values.Look(ref newsCook, "osNewsCook", null);
             Scribe_Collections.Look(ref cupsOut, "osCupsOut", LookMode.Value);
             Scribe_Collections.Look(ref cupsOutDay, "osCupsOutDay", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -2379,6 +2384,7 @@ namespace OpenSeas
             for (int i = 0; i < newsKinds.Length; i++) { roll -= newsWeights[i]; if (roll <= 0f) { pick = newsKinds[i]; break; } }
             w.newsTaste = pick;
             w.newsDay = GenDate.DaysPassed + 1;
+            BarRunnerGossip.Rolled(w);         // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316): one in ten is only gossip
             return "The runner came back with word of the town: everybody is talking of " + Diners.TasteLabel(pick) + ", and tomorrow those who would eat anything will want it. It is on the catch board.";
         }
 
@@ -2386,7 +2392,7 @@ namespace OpenSeas
         public static int NewsTaste()
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || w.newsTaste <= Diners.Any || w.newsDay != GenDate.DaysPassed) return -1;
+            if (w == null || w.newsTaste <= Diners.Any || w.newsDay != GenDate.DaysPassed || BarRunnerGossip.Gossip(w)) return -1;
             return w.newsTaste;
         }
 
@@ -2398,7 +2404,7 @@ namespace OpenSeas
             int today = GenDate.DaysPassed;
             if (w.newsDay == today + 1) return "WORD OF THE TOWN (the runner's): tomorrow everybody wants " + Diners.TasteLabel(w.newsTaste) + "; the diners who would eat anything will ask for it.";
             if (w.newsDay == today) return "WORD OF THE TOWN (the runner's): today everybody wants " + Diners.TasteLabel(w.newsTaste) + "; the diners who would eat anything are asking for it.";
-            return null;
+            return BarRunnerGossip.Line(w);      // THE RUNNER GETS IT WRONG (backlog 316)
         }
 
         // PAID BY POST (backlog 58, cloud bar round, 13 Dec; Posting, PostFor; the bar's PostTick and postPaid,

@@ -10294,6 +10294,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jaw that bites back: " + e, 81241345); }
             try { BarCupLeftOut.Tick(this); }      // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out: " + e, 81241351); }
+            try { BarRunnerGossip.Tick(this); }      // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's gossip: " + e, 81241368); }
             try { SettlingLanternsTold(); }      // SETTLING UP LANTERNS (BarSettlingLanterns.cs, backlog 62)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] settling up lanterns: " + e, 81241361); }
             try { MarketStall(now); }      // STALL ON MARKET DAY
@@ -14791,6 +14793,7 @@ namespace OpenSeas
             int inSeason = BarProgress.SeasonStyle(Map);
             if (inSeason != Diners.Any && Diners.StyleOf(def) == inSeason) { stars += 0.5f; why += ", in season"; }
             Sold(def, taste, feast || taste == Diners.Any || request || Diners.StyleOf(def) == taste);
+            BarRunnerGossip.Sold(def, lastCook);      // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
             bool regular = Regulars.Is(diner);
             bool seasonTreat = false;               // SEASON'S CHANGE
             if (tookSet && regular && !BanquetOn && !seasonTreated && seasonDay == GenDate.DaysPassed && SetOfSeason)

@@ -6601,6 +6601,10 @@ Backlog 317 (BarRubbedOff.cs): a full settling at the bar is rubbed off in front
 
 Backlog 62 (BarSettlingLanterns.cs): lanterns on settling up day make the evening a small festival, an hour longer, a quarter star better, the stall open to the guests. Idea 366 added.
 
+### Cloud bar round (14 Dec), the runner gets it wrong
+
+Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gossip: the word of the town goes on the board as ever, but on the day nobody is in fact asking for it (Regulars.NewsTaste gives -1). The morning after, the board says it was only gossip, and the first bar to tick judges the cook once: a plate of that kind sold anyway gives its cook OS_GossipSoldAnyway (+2, 2 days); otherwise a plate of that kind still in a bar's stock ring gives its cook OS_GossipPotForNobody (-2, 2 days). BarWorld newsGossip/newsSold/newsCook/newsJudged, saved as osNewsGossip/osNewsSold/osNewsCook/osNewsJudged. ErrorOnce 81241368. Idea 367 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -7011,7 +7015,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 313. ~~**The ice for the children.**~~ Done 13 Dec (cloud).
 314. **The trader's letter.** A tab paid by post comes with a few lines from the regular, read out at the bar: the first diner of their people that day is told how they are getting on, and is a little more patient for it.
 315. **The guest's own guest.** A regular won as a friend of the house's guest brings somebody of their own the next season, and the chain is remembered in the ledger: who brought whom, back to the first friend.
-316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
+316. ~~**The runner gets it wrong.**~~ Done 14 Dec (cloud): BarRunnerGossip.cs; the morning-after line on the board, OS_GossipSoldAnyway (+2) or OS_GossipPotForNobody (-2) for the cook. One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
 317. ~~**Rubbed off the slate.**~~ Done 14 Dec (cloud): BarRubbedOff.cs. A regular who settles a tab of 20 silver or more in full asks for their name rubbed off (OS_RubbedOffTheSlate, +2, a day); every other regular on the map with a tab running pays a tenth of it down on the spot (1 to 40 silver each). Once a day at each bar.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
 319. ~~**The two of them together.**~~ Done 14 Dec (cloud), the teller's half star at any bar that day. A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
@@ -7062,6 +7066,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 364. **The stool kept.** The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 365. **The slate's last name.** When the last name on a bar's slate is rubbed off and nobody owes anything at all, the host writes PAID UP across it in big letters and leaves it a week: diners who see it think the bar honest, and a regular who runs a new tab in that week is chaffed for it by the others.
 366. **The lantern walk home.** On a settling up evening under the lanterns, the regulars who settled their slate leave together at closing, each taking a lantern from the bar to light the way: the lanterns come back the next morning, left on the step, with a few silver in one of them.
+367. **The runner's own taste.** A runner whose word turned out to be gossip twice is known at the bar for it: the board marks their news "(that runner again)", and the cook may let it pass; a runner who has been right five times running is trusted, and their news sells a quarter star better.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
