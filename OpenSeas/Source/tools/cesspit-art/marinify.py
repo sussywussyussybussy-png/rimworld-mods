@@ -50,6 +50,7 @@ DEF = dict(
     ntail=None,        # the same for the north picture
     thin=0,            # cut threads this thin off the animal before looking for its tail
     east=True,         # False: leave the east picture as it is (a pose the fins cannot go on)
+    box=None,          # (x0, y0, x1, y1) in the east picture: look for the body only in there (wings raised over it)
     rot=0,             # turn the east picture this many degrees first (-90: an upright animal laid belly-down, swimming)
     north=True,        # the same for the north picture
 )
@@ -70,13 +71,13 @@ CFG = {
     'Fish_Pit_EffigyWhale':     dict(rot=-90),           # upright birds, laid belly-down, swimming
     'Fish_Pit_PickledPlesiosaur': dict(rot=-90),
     'Fish_Pit_ShutterShark':    dict(rot=-90),
-    'Fish_Pit_BallSnail':       dict(east=False, north=False),   # its ball reads as the body: hand redraw
-    'Fish_Pit_BrimstoneShrimp': dict(east=False),
-    'Fish_Pit_SheetMusicJelly': dict(east=False),           # raised wings: the fins land on the wing
-    'Fish_Pit_SteamJelly':      dict(east=False),
+    'Fish_Pit_BallSnail':       dict(box=(105, 70, 215, 135), north=False),   # its ball is bigger than it is
+    'Fish_Pit_BrimstoneShrimp': dict(box=(75, 98, 140, 118)),                 # in its bubble
+    'Fish_Pit_SheetMusicJelly': dict(box=(40, 100, 150, 124)),                # raised wings: the body is under them
+    'Fish_Pit_SteamJelly':      dict(box=(80, 104, 128, 124)),
     'Fish_Pit_TillerCuttle':    dict(east=False),           # stands upright; laid down, its limbs go everywhere
-    'Fish_Pit_BroadsheetWhale': dict(east=False),           # spread wings / upright poses
-    'Fish_Pit_DiscoBallJelly':  dict(east=False),
+    'Fish_Pit_BroadsheetWhale': dict(box=(80, 100, 140, 140)),                # its wing is bigger than its body
+    'Fish_Pit_DiscoBallJelly':  dict(east=False),           # its body is a string of separate beads
     'Fish_Pit_JackCrab':        dict(rot=-90),
     'Fish_Pit_JackInTheBoxSquid': dict(rot=-90),
     'Fish_Pit_PulseCrab':       dict(thin=4),               # its legs reach further back than its tail
@@ -365,6 +366,11 @@ def apply_scales(arr, dark, light, k):
 def east_view(im, c):
     arr = np.array(im)
     main = main_of(arr, c)
+    if c['box']:
+        x0, y0, x1, y1 = c['box']
+        inbox = np.zeros_like(main)
+        inbox[int(y0):int(y1) + 1, int(x0):int(x1) + 1] = True
+        main = largest(main & inbox)
     body = body_of(main, c['open'], 0)
     ys, xs = np.nonzero(body)
     bx0, bx1, by0, by1 = xs.min(), xs.max(), ys.min(), ys.max()
@@ -594,6 +600,8 @@ def view_big(im, fn, c):
     for k in ('tail', 'ntail'):
         if c[k]:
             c[k] = (c[k][0] + off, c[k][1] + off)
+    if c['box']:
+        c['box'] = tuple(v + off for v in c['box'])
     return fitted(fn(pad, c))
 
 
