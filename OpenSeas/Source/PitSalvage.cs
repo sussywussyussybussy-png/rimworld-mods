@@ -51,6 +51,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Stormwing's sky: " + e, 81241387); }
             try { Cantor.Taken(previousMap, parent.Position, parent.def.defName); }      // taken from what was tuned to the Cantor (PitCantor.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's choir: " + e, 81241396); }
+            try { Lightcatcher.Taken(previousMap, parent.Position, parent.def.defName); }      // a piece of the Lightcatcher's forest taken (PitLightcatcher.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lightcatcher's forest: " + e, 81241402); }
             try
             {
                 IntVec3 at = parent.Position;
@@ -352,6 +354,10 @@ namespace OpenSeas
             { "FrozenTentLit",  new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 168: its night twin
             { "SpireStump",     new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },           // round 169: the glass forest
             { "SpireStumpLit", new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },        // round 255: its night twin
+            { "GlassLitter",    new[] { Y("OS_PitGlass", 1, 3) } },                              // the glass forest's shed flakes (taking them wakes the Lightcatcher)
+            { "SpireShoots",    new[] { Y("OS_PitGlass", 2, 4) } },                              // new spires, broken off at the root
+            { "StreamGlass",    new[] { Y("OS_PitGlass", 1, 3) } },                              // the cold stream's glass pebbles
+            { "StreamGlassLit", new[] { Y("OS_PitGlass", 1, 3) } },                              // and its night twin
             { "PaneRack",       new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },
             { "PaneRackLit", new[] { Y("OS_PitGlass", 14, 26), Y("WoodLog", 3, 5) } },   // round 208: its night twin
             { "SpentHarpoon",   new[] { Y("Steel", 3, 6), Y("Cloth", 1, 3) } },                 // round 170: the whale fall

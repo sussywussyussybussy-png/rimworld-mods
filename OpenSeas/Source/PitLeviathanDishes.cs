@@ -103,6 +103,11 @@
 //    the choir's stalls) steadies its eater for a day (OS_PitSteadied: blunt armour +0.35, against its notes); choir broth
 //    (OS_Dish_Signature_ChoirBroth, cooked, a stove too, with sea salt: its bones boiled a day till the broth goes white)
 //    puts them in tune with it (OS_PitInTune: its intake cannot draw them, Cantor.InTune; social impact +0.15).
+//  - THE LIGHTCATCHER (14 Dec): glass sashimi (OS_Dish_Signature_Lightcatcher, raw: its clear flesh cut in cubes like cut crystal and
+//    set on shaved ice) makes its eater clear-eyed for a day (OS_PitClearEyed: sight +0.15, and the glass spires do not
+//    throw its light at them, Lightcatcher.ClearEyed); smoked-glass yaki (OS_Dish_Signature_SmokedGlass, cooked, a stove too,
+//    with sea salt: grilled over charcoal till it goes dark and smoky like smoked glass) smokes them like a lens for a
+//    day (OS_PitSmokedGlass: heat armour +0.35, against its beams).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -159,6 +164,7 @@ namespace OpenSeas
         public const string PearlFlowerDef = "OS_Dish_Signature_Hoardmother", TakoyakiDef = "OS_Dish_Signature_Takoyaki", InkSlickDef = "OS_PitInkSlick", ManyHandsDef = "OS_PitManyHands";
         public const string StormSashimiDef = "OS_Dish_Signature_Stormwing", EiHireDef = "OS_Dish_Signature_EiHire", GroundedDef = "OS_PitGrounded", WindborneDef = "OS_PitWindborne";
         public const string ChoirSashimiDef = "OS_Dish_Signature_Cantor", ChoirBrothDef = "OS_Dish_Signature_ChoirBroth", SteadiedDef = "OS_PitSteadied", InTuneDef = "OS_PitInTune";
+        public const string GlassSashimiDef = "OS_Dish_Signature_Lightcatcher", SmokedGlassDef = "OS_Dish_Signature_SmokedGlass", ClearEyedDef = "OS_PitClearEyed", SmokedLensDef = "OS_PitSmokedGlass";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -190,6 +196,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_EiHire", "Stormwing" },
             { "OS_Dish_Signature_Cantor", "Cantor" },
             { "OS_Dish_Signature_ChoirBroth", "Cantor" },
+            { "OS_Dish_Signature_Lightcatcher", "Lightcatcher" },
+            { "OS_Dish_Signature_SmokedGlass", "Lightcatcher" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -269,6 +277,7 @@ namespace OpenSeas
             if (dn == PearlFlowerDef || dn == TakoyakiDef) { HoardAte(p, dn == PearlFlowerDef); return; }
             if (dn == StormSashimiDef || dn == EiHireDef) { StormAte(p, dn == StormSashimiDef); return; }
             if (dn == ChoirSashimiDef || dn == ChoirBrothDef) { CantorAte(p, dn == ChoirSashimiDef); return; }
+            if (dn == GlassSashimiDef || dn == SmokedGlassDef) { LightcatcherAte(p, dn == GlassSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -418,6 +427,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has drunk choir broth, the Cantor's bones boiled for a day till the broth went white, and for a day they are in tune with it: its breath cannot draw them in, and they sing better than they ever have.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's dishes: " + e, 81241398); }
+        }
+
+        // the Lightcatcher's dishes: the sashimi makes them clear-eyed, the yaki smokes them like a lens
+        static void LightcatcherAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ClearEyedDef : SmokedLensDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten glass sashimi, the Lightcatcher's clear flesh cut in cubes like cut crystal on shaved ice, and for a day they are clear-eyed: they see the light coming before it comes, and the glass spires do not throw it at them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten smoked-glass yaki, the Lightcatcher's flesh grilled over charcoal till it went dark and smoky like a smoked lens, and for a day the light goes through them dimmed: its beams burn them less.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Lightcatcher's dishes: " + e, 81241404); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -667,7 +693,7 @@ namespace OpenSeas
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
-            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }
+            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

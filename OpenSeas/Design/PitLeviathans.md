@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of fourteen.
+  are a minority: two of fifteen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -419,6 +419,43 @@ before it. The leviathan's road was not given one, because it already has its ow
   them in tune with it (`OS_PitInTune`: its intake cannot draw them, and social impact +0.15).
 - **Built (14 Dec, cloud):** `Cantor` in `PitCantor.cs`. Art `tools/cesspit-art/art_cantor.py`,
   `tools/cesspit-art/art_cantordishes.py`.
+
+### 13. The Lightcatcher — the glass forest
+
+- **What it is:** why the light in the glass forest comes down in pieces. A ray of living glass as wide as a clearing and
+  as clear as water, its body angular and faceted like cut crystal, a row of little crystal spires down its back and a
+  long glass tail with a crystal barb, lying among the spires so still that divers have walked over the edge of it for
+  years. The light bends through it into every colour there is.
+- **Why it comes:** a natural leviathan, not summoned. The light gathers in it by itself while divers are on the layer
+  (0.004 a check, about a point a day), faster when they break its forest: every piece of glass taken off the floor there
+  (glass litter, spire shoots, a stump, stream glass) 1, the old pane rack 2. It never forgets. At 8 (6 once it has been
+  driven off) the omen.
+- **Omen:** the light stops coming down in pieces. Every shaft of it bends the same way, toward one place among the
+  spires, and the spires round the divers go dark.
+- **On the layer, the forest answers it:** the glass spires near a diver catch its light and throw it: every 640 ticks
+  (400 enraged), for up to two divers (four enraged) with a spire within 6, a beam from that spire through the diver, 12
+  long, warned 120: burn 6-10, a stun of 20. A diver who has eaten its glass sashimi is never thrown at.
+- **Moves:** *the beam* (a diver 4-30 off: a narrow beam from it through them, 32 long, warned 110: burn 12-18, a stun
+  of 30; and where they stood the light splits, two beams out from that spot 55 degrees either side, 12 long, 45 ticks
+  later: burn 10-14; step off the line, then off the spot), *the spectrum* (a diver 8 or more off: seven beams fanned
+  12 degrees apart, one of every colour, 22 long, warned 130 from the middle out: burn 8-12; one move in three when it
+  could beam), *the shatter* (a diver within 6: a disc of 4.2 round it warned 100: cut 14-22, a stun of 60; then the
+  shards fly out in a ring from 4.2 to 7.5, 40 ticks later: cut 8-12).
+- **Signature, the crown of light:** beams out from it all round, 24 long (eight, twelve at the last stand), and a
+  second crown turned half a step 60 ticks later: burn 9-15, a stun of 40.
+- **Volley:** a fan, *the light splits*. **Desperation:** a spiral, *the prism turns*. **Surge:** *it lifts off the
+  floor in a flash*. **Brood:** it flashes every colour at once, and the forest's creatures come out from among the
+  spires to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** the lens of its eye (`OS_PitLightcatcherLens`, a trophy that glows and throws colours, and the trophy of
+  its trophy night), and what the forest's light had caught on, gathered up in it (glass 40-80, silver 50-110, gold
+  6-16). The light in the forest comes down whole when it dies.
+- **Dishes (14 Dec):** *glass sashimi* (raw: its clear flesh cut in faceted cubes like cut crystal on shaved ice, yuzu,
+  sea salt) and *smoked-glass yaki* (cooked, also on a stove, with one of sea salt: slabs grilled over charcoal till they
+  go dark and smoky like a smoked lens, grated daikon, soy). Before its fight: the sashimi makes its eater clear-eyed for
+  a day (`OS_PitClearEyed`: sight +0.15, and the spires do not throw its light at them); the yaki smokes them like a
+  lens (`OS_PitSmokedGlass`: heat armour +0.35, against its beams).
+- **Built (14 Dec, cloud):** `Lightcatcher` in `PitLightcatcher.cs`. Art `tools/cesspit-art/art_lightcatcher.py`.
 
 ## The summoned
 

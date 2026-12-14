@@ -64,7 +64,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_GlassLitter</defName>
     <label>glass litter</label>
-    <description>What the spires of the glass forest shed, the way a wood sheds leaves: thin curved flakes of pale glass, some clear, some frosted, lying over each other under the spires with a line of light along each edge. It crunches underfoot like frost. Nobody has seen a spire drop one.</description>
+    <description>What the spires of the glass forest shed, the way a wood sheds leaves: thin curved flakes of pale glass, some clear, some frosted, lying over each other under the spires with a line of light along each edge. It crunches underfoot like frost. Nobody has seen a spire drop one. Gathered up: a little glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/GlassLitter</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -77,7 +77,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_StreamGlass</defName>
     <label>stream glass</label>
-    <description>Pebbles of glass along the cold stream, rolled smooth and frosted by the water: pale green, white, now and then a blue one or a brown, in little drifts where the current lets them go. They are spire glass, broken and carried. They feel warm in the hand, which glass should not.</description>
+    <description>Pebbles of glass along the cold stream, rolled smooth and frosted by the water: pale green, white, now and then a blue one or a brown, in little drifts where the current lets them go. They are spire glass, broken and carried. They feel warm in the hand, which glass should not. Gathered up: a little glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/StreamGlass</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -90,7 +90,7 @@
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_SpireShoots</defName>
     <label>spire shoots</label>
-    <description>New spires coming up out of the glass sand in the clearings, finger-tall, in a clump: clear at their points and milky at the root, each with a ring of disturbed sand round it as if it had pushed up through. Come back in a year and they are knee-high.</description>
+    <description>New spires coming up out of the glass sand in the clearings, finger-tall, in a clump: clear at their points and milky at the root, each with a ring of disturbed sand round it as if it had pushed up through. Come back in a year and they are knee-high. Broken off: a little glass.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Features/SpireShoots</texPath>
       <graphicClass>Graphic_Random</graphicClass>

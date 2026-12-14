@@ -46,6 +46,7 @@ namespace OpenSeas
                 case "Hoardmother": return "she hauls herself across the floor";
                 case "Stormwing": return "it comes down out of the banks";
                 case "Cantor": return "it rises through the floor";
+                case "Lightcatcher": return "it lifts off the floor in a flash";
                 default: return "it surges";
             }
         }
