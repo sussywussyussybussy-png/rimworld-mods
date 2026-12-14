@@ -365,7 +365,7 @@ namespace OpenSeas
             { "Fish_Pit_SeaMouse", new[] { 0.938f, 0.938f, 0.353f, 0.670f, 0.938f } },
             { "Fish_Pit_FlashlightFish", new[] { 0.946f, 0.906f, 0.509f, 0.500f, 0.946f } },
             { "Fish_Pit_Wentletrap", new[] { 0.946f, 0.513f, 0.946f, 0.929f, 0.929f } },
-            { "Fish_Pit_PelicanEel", new[] { 0.951f, 0.946f, 0.446f, 0.438f, 0.951f } },
+            { "Fish_Pit_PelicanEel", new[] { 0.955f, 0.955f, 0.446f, 0.509f, 0.951f } },
             { "Fish_Pit_TelescopeOctopus", new[] { 0.946f, 0.661f, 0.946f, 0.946f, 0.946f } },
             { "Fish_Pit_CockatooSquid", new[] { 0.955f, 0.955f, 0.509f, 0.393f, 0.955f } },
             { "Fish_Pit_Bloodbelly", new[] { 0.938f, 0.799f, 0.938f, 0.938f, 0.786f } },
