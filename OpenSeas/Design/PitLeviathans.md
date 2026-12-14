@@ -1582,6 +1582,39 @@ the top board the day the town went under and has been going off it ever since, 
   and the rings dropped off the high board).
 - **Built (14 Dec, cloud):** `HighDiver` in `PitHighDiver.cs`. Art: `tools/cesspit-art/art_highdiver.py`.
 
+### 44. The Leading Lady — the drowned theatre
+
+A lionfish longer than the theatre's stage is deep: banded cream and claret from nose to tail like a striped costume,
+her pectoral fins two great fans of feathered rays held out like a boa, a crown of long venomous spines down her back,
+a plume over each eye like an aigrette. She had top billing the night the town went under and has been waiting in the
+wings for her cue ever since. (The understudies, the creatures that would go on in her place, are hers.)
+
+- **Why she comes:** by herself while divers are on the layer, more in the evening (seven to eleven), when the curtain
+  would have gone up; sooner when they take apart the seats or the boxes; much sooner if they take down the great
+  curtain, hers; soonest when they kill an understudy. Omen: the house lights go down, the great curtain goes up by
+  itself, a single spotlight finds the empty stage, and the understudies hide.
+- **The fan dance:** a diver within 11, three times in five: the rays of her two fans come out at the diver in a
+  half-circle of seven spokes (cut, a stun), then behind her a beat later; enraged, the first half again, turned half
+  a gap. Stand between the rays.
+- **The spines:** a diver within 26, three times in five: she turns her back and lets fly a fan of five spine darts at
+  the diver (stab, a short stun, and venom: toxic buildup); enraged, a second volley fanned between the first. Step
+  between the darts.
+- **The curtain:** otherwise: the great curtain comes down at the diver in three folds, one after another (walls across
+  the way to them, blunt, a stun), each with one gap where its halves meet, never in the same place twice; enraged,
+  five folds. Find the gap.
+- **Signature, the showstopper:** the spotlight finds the diver (a disc of 4.5, burn, a long stun), then the applause
+  rolls out from her in three rings with safe bands between; from the second phase her spines fly all round her
+  (eight darts, ten at the last stand, venomous); at her last stand the curtain too. Get out of the light, time the
+  rings, stand between the spines.
+- **Volley:** "the spines scatter", a fan (stab). **Desperation:** "the whole house rises", the ripples (blunt).
+- **She fights to the end.**
+- **Dishes:** leading lady karaage (cooked; social impact +0.2 for a day, star quality) and leading lady usuzukuri (raw;
+  negotiation ability +0.15 for a day, poise).
+- **Slain:** one of her fans spread on a gilt frame with her name card off the dressing room door
+  (OS_PitLeadingLadyFan), and from the wings cloth 30-50, silver 50-80, gold 3-6 and chocolate 6-12 (her costumes, the
+  box office's takings, her stage jewellery, and the boxes of chocolates left at the stage door for her).
+- **Built (14 Dec, cloud):** `LeadingLady` in `PitLeadingLady.cs`. Art: `tools/cesspit-art/art_leadinglady.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1675,5 +1708,5 @@ the top board the day the town went under and has been going off it ever since, 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
    are still without one.

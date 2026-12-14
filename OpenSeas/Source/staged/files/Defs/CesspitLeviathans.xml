@@ -9467,4 +9467,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Leading Lady (the drowned theatre, sooner by taking apart its seats, boxes and great curtain or killing an understudy; PitLeadingLady.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LeadingLady</defName>
+    <label>the Leading Lady</label>
+    <description>A lionfish longer than the drowned theatre's stage is deep: banded cream and claret from nose to tail like a striped costume, her pectoral fins two great fans of feathered rays held out like a boa, a crown of long venomous spines down her back, a plume over each eye like an aigrette. She had top billing the night the town went under and has been waiting in the wings for her cue ever since. Her white flesh makes karaage, with her fried fins fanned round the plate; raw, it is sliced so thin the plate shows through.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LeadingLady</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitLeadingLadyFan</defName>
+    <label>the Leading Lady's fan</label>
+    <description>One of the Leading Lady's great pectoral fans, spread to its full width on a gilt frame the way a lady's fan is hung in a theatre foyer, every feathered ray of it banded cream and claret. Under it, in a little brass holder, is her name card off the dressing room door, the ink run but still readable, and a star drawn after it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitLeadingLadyFan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LeadingLady</defName>
+    <label>leading lady karaage</label>
+    <description>The Leading Lady's white flesh in fillets, her spines snipped off, dusted in potato starch and fried till it crackles, and her fins fried crisp and fanned out round the plate like the skirts of her costume, with a dish of ponzu. Sweet, light, a little showy. Whoever eats it has star quality for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLeadingLady</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_LeadingLadyUsu</defName>
+    <label>leading lady usuzukuri</label>
+    <description>The Leading Lady's white flesh raw, sliced so thin the painted plate shows through every slice, and laid out round it in a fan like hers, with a dab of momiji oroshi and a dish of ponzu. Delicate and very composed. Whoever eats it knows how to work a room for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureLeadingLadyUsu</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitLeadingLadyLimelight</defName>
+    <label>star quality</label>
+    <description>Leading lady karaage, and for a day the eater has star quality: when they speak, people turn to listen.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.78, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitLeadingLadyPoise</defName>
+    <label>poise</label>
+    <description>Leading lady usuzukuri, and for a day the eater knows how to work a room: when they ask for something, they tend to get it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.1, 0.18)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <NegotiationAbility>0.15</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LeadingLady</defName>
+    <label>make leading lady karaage</label>
+    <description>Fillet the Leading Lady, snip off her spines, and fry her flesh and her fins. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Making leading lady karaage.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LeadingLady</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LeadingLady</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LeadingLady>1</OS_Dish_Signature_LeadingLady>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_LeadingLadyUsu</defName>
+    <label>make leading lady usuzukuri</label>
+    <description>Slice the Leading Lady's white flesh raw, so thin the plate shows through, and lay it out in a fan. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Making leading lady usuzukuri.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_LeadingLady</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_LeadingLady</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_LeadingLadyUsu>1</OS_Dish_Signature_LeadingLadyUsu>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
