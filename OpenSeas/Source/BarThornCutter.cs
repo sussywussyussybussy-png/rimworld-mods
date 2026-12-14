@@ -54,6 +54,13 @@
 // host cuts it in their name), and goes out on the house to the oldest regular at the bar (the diner, if no regular is
 // near): BladeJoy joy, and a memory (OS_PitBladeCup, +4, three days). A message; bladeCups counts them.
 // A diner asking about the frames then hears of the blade too. The pane shows it. ErrorOnce 81241548.
+// THE WHETSTONE'S TURN (14 Dec, backlog 401): the whetstone that wore the old blade thin is still under the counter. Once
+// the blade is hung, the name with the most notches, at the bar after dark (a glow-cup night) with Crafting WhetSkill or
+// better, asks for it (BarWorld.whetKeeper, whetName; a message, a memory, OS_PitWhetstone). From then on, each time the
+// knife changes hands (and the day the stone is given, if somebody has it), the keeper hones it on the stone first
+// (hones; honedUntil): for HoneDays after, a thicket cut with it loses no sloes at all (HoneSloes more again, a mote).
+// After HoneCrack honings the stone cracks clean across, and goes up under the old blade (stoneHung; a message): a diner
+// asking about the frames then hears of the stone too (StoneStars more). The pane shows the stone. ErrorOnce 81241575.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -108,7 +115,7 @@ namespace OpenSeas
 
         // THE THORN-CUTTER'S KNIFE (backlog 392): cut with the old knife, fewer sloes are lost, and now and then the
         // next thicket comes apart in the same stroke
-        public const int KnifeSloes = 2, KnifeOdds = 3;
+        public const int KnifeSloes = 2, KnifeOdds = 3, HoneSloes = 2;
         public const float KnifeReach = 3f;
         static bool knifeStroke;
         static void KnifeCut(Map map, Thing thorn, Pawn by, BarWorld w)
@@ -121,7 +128,14 @@ namespace OpenSeas
                 t.stackCount = KnifeSloes;
                 GenPlace.TryPlaceThing(t, thorn.Position, map, ThingPlaceMode.Near);
             }
-            MoteMaker.ThrowText(thorn.DrawPos, map, "*the old knife*", new Color(0.6f, 0.78f, 1f), 2.5f);
+            bool honed = w.honedUntil > Find.TickManager.TicksGame;      // THE WHETSTONE'S TURN (backlog 401): a fresh edge loses no sloes at all
+            if (honed && sloe != null)
+            {
+                Thing h = ThingMaker.MakeThing(sloe);
+                h.stackCount = HoneSloes;
+                GenPlace.TryPlaceThing(h, thorn.Position, map, ThingPlaceMode.Near);
+            }
+            MoteMaker.ThrowText(thorn.DrawPos, map, honed ? "*a fresh edge*" : "*the old knife*", new Color(0.6f, 0.78f, 1f), 2.5f);
             if (!Rand.Chance(1f / KnifeOdds)) return;
             Thing next = null;
             foreach (IntVec3 c in GenRadial.RadialCellsAround(thorn.Position, KnifeReach, false))
@@ -374,6 +388,9 @@ namespace OpenSeas
                 try { notched = Notch(w, from, year); }      // THE KNIFE'S NOTCHES (backlog 395)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the knife's notches: " + e, 81241527); }
             }
+            string honed = "";
+            try { honed = Honed(w, to); }      // THE WHETSTONE'S TURN (backlog 401)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the whetstone's turn: " + e, 81241575); }
             w.knifeHolder = to.thingIDNumber;
             w.knifeName = to.LabelShort;
             w.knifeYear = year;
@@ -383,10 +400,10 @@ namespace OpenSeas
             if (t != null && to.needs != null && to.needs.mood != null) to.needs.mood.thoughts.memories.TryGainMemory(t);
             MoteMaker.ThrowText(to.DrawPos, Map, "*the old knife*", new Color(0.6f, 0.78f, 1f), 4f);
             if (from == null)
-                Messages.Message("The bar has drunk to " + to.LabelShort + " as the thorn-cutter " + w.toastRun + " winters running, and tonight the host took the old pruning knife down from its nail behind the bar and gave it to them. Its handle is worn to the shape of a grip by every thorn-cutter before them. With it " + to.LabelShort + " will lose fewer sloes on the thorn, and cut it faster.",
+                Messages.Message("The bar has drunk to " + to.LabelShort + " as the thorn-cutter " + w.toastRun + " winters running, and tonight the host took the old pruning knife down from its nail behind the bar and gave it to them. Its handle is worn to the shape of a grip by every thorn-cutter before them. With it " + to.LabelShort + " will lose fewer sloes on the thorn, and cut it faster." + honed,
                     new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
             else
-                Messages.Message(from.LabelShort + " has had the old pruning knife " + KnifeYears + " winters and more, and tonight at " + Label + " they gave it up, in front of everyone, to " + to.LabelShort + "." + notched + " " + to.LabelShort + " tried the handle; it fits.",
+                Messages.Message(from.LabelShort + " has had the old pruning knife " + KnifeYears + " winters and more, and tonight at " + Label + " they gave it up, in front of everyone, to " + to.LabelShort + "." + notched + " " + to.LabelShort + " tried the handle; it fits." + honed,
                     new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -534,6 +551,11 @@ namespace OpenSeas
             if (w.bladeHung)      // THE BLADE OUTLIVES THEM ALL (backlog 398): the old blade hung bare across the frames
             {
                 stars = Mathf.Min(5f, stars + HandleStars * 2f);
+                if (w.stoneHung)      // THE WHETSTONE'S TURN (backlog 401): the cracked stone under the blade
+                {
+                    stars = Mathf.Min(5f, stars + StoneStars);
+                    return ", and asked about the thin old blade hung bare across the frames over the syrup, and the cracked whetstone under it that wore it thin, and the " + w.knifeHandles + " notched handles beside the gloves, and whose names were burnt into the frames, and heard about the thorn and the gloves and the knife and the stone";
+                }
                 return ", and asked about the thin old blade hung bare across the frames over the syrup, and the " + w.knifeHandles + " notched handles beside the gloves, and whose names were burnt into the frames, and heard about the thorn and the gloves and the knife that outlived them";
             }
             if (w.knifeHandles > 0)      // THE KNIFE'S NOTCHES (backlog 395): an old handle in the frame beside the gloves
@@ -560,11 +582,75 @@ namespace OpenSeas
             return p.Spawned && p.Map == Map && !p.Dead && !p.Downed && p.Awake() && p.Position.InHorDistOf(Position, ThornCutterNear);
         }
 
+        // THE WHETSTONE'S TURN (backlog 401)
+        public const int WhetSkill = 12, HoneDays = 15, HoneCrack = 3;
+        public const float StoneStars = 0.05f;
+        public const string WhetMemory = "OS_PitWhetstone";
+
+        static Pawn Keeper(BarWorld w)
+        {
+            if (w.whetKeeper < 0) return null;
+            foreach (Pawn p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                if (p.thingIDNumber == w.whetKeeper) return p;
+            return null;
+        }
+
+        // the name with the most notches, at the bar on a glow-cup night with the craft for it, asks for the old stone
+        void WhetstoneAsked(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.bladeHung || w.stoneHung || !Spawned || !GlowHour()) return;
+            if (w.whetKeeper >= 0 && Keeper(w) != null) return;
+            string name = NotchLeader(w);
+            if (name == null) return;
+            Pawn who = null;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p.LabelShort == name && AtBar(p, diner)) { who = p; break; }
+            if (who == null || who.skills == null) return;
+            SkillRecord craft = who.skills.GetSkill(SkillDefOf.Crafting);
+            if (craft == null || craft.TotallyDisabled || craft.Level < WhetSkill) return;
+            bool again = w.whetKeeper >= 0;
+            w.whetKeeper = who.thingIDNumber;
+            w.whetName = who.LabelShort;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(WhetMemory);
+            if (t != null && who.needs != null && who.needs.mood != null) who.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText(who.DrawPos, Map, "*the whetstone*", new Color(0.75f, 0.8f, 0.9f), 4f);
+            string now = "";
+            if (w.knifeHolder >= 0) now = Honed(w, null);
+            Messages.Message(who.LabelShort + (again ? " has asked the host for the whetstone, since the one who kept it is gone," : " asked the host tonight for the whetstone under the counter, the one that wore the old blade thin as a leaf,") + " and the host fished it out and gave it to them across the bar. From now on, whenever the old pruning knife changes hands, " + who.LabelShort + " will hone it on the stone first, and for " + HoneDays + " days after, it will lose no sloes on the thorn at all." + now,
+                new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // the keeper hones the knife before it is handed over; returns a sentence for the message
+        string Honed(BarWorld w, Pawn to)
+        {
+            if (w.stoneHung || w.whetKeeper < 0) return "";
+            Pawn k = Keeper(w);
+            if (k == null) return "";
+            w.hones++;
+            w.honedUntil = Find.TickManager.TicksGame + HoneDays * GenDate.TicksPerDay;
+            string s = to == null ? " " + k.LabelShort + " honed the knife there and then, while " + w.knifeName + " waited." : " Before it changed hands " + k.LabelShort + " honed it on the old whetstone, slow and even, and tested the edge on a hair.";
+            if (w.hones >= HoneCrack)
+            {
+                w.stoneHung = true;
+                s += " On the last stroke the stone cracked clean across, worn through at last after all those blades; the host has put the two halves up on the shelf under the old blade, where they belong.";
+                MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*the stone cracks*", new Color(0.75f, 0.8f, 0.9f), 4f);
+            }
+            return s;
+        }
+
+        string WhetPane(BarWorld w)
+        {
+            if (w.stoneHung) return " The cracked whetstone sits under it" + (w.whetName != null ? " (kept by " + w.whetName + ", " + w.hones + " blades honed)" : "") + ".";
+            if (w.whetKeeper >= 0) return " " + w.whetName + " keeps the whetstone (" + w.hones + " of " + HoneCrack + " honings before it cracks)" + (w.honedUntil > Find.TickManager.TicksGame ? "; the knife has a fresh edge" : "") + ".";
+            return " The whetstone is under the counter, for the most notches and Crafting " + WhetSkill + ".";
+        }
+
         string BladePane(BarWorld w)
         {
             if (!w.bladeHung) return w.knifeHandles > 0 ? " The blade is retired when the " + Ordinal(BladeHandles) + " handle is framed." : "";
             string name = NotchLeader(w);
-            return " The old blade hangs across the frames; the first glow cup of winter is cut with it" + (name != null ? " (most notches: " + name + ")" : "") + (w.bladeYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? ", poured this winter" : "") + (w.bladeCups > 0 ? ", " + w.bladeCups + " poured" : "") + ".";
+            return " The old blade hangs across the frames; the first glow cup of winter is cut with it" + (name != null ? " (most notches: " + name + ")" : "") + (w.bladeYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? ", poured this winter" : "") + (w.bladeCups > 0 ? ", " + w.bladeCups + " poured" : "") + "." + WhetPane(w);
         }
 
         void ThornCutterPane(StringBuilder sb)

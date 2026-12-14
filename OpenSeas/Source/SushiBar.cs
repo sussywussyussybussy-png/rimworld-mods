@@ -16073,6 +16073,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's winter toast: " + e, 81241499); }
                     try { BladeCup(diner); }      // THE BLADE OUTLIVES THEM ALL (BarThornCutter.cs, backlog 398): the first glow cup of winter, cut with the old blade
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the old blade: " + e, 81241548); }
+                    try { WhetstoneAsked(diner); }      // THE WHETSTONE'S TURN (BarThornCutter.cs, backlog 401): the one with the most notches asks for the stone
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the whetstone's turn: " + e, 81241575); }
                     try { apprentice = GlowHour() && InReach(GlowName) != null && InReach(IceName) != null ? ApprenticeHere(diner) : null; }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's apprentice: " + e, 81241446); }
                     string glowWhy = GlowCup(diner, ref price, ref stars, apprentice != null && apprentice == diner);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious

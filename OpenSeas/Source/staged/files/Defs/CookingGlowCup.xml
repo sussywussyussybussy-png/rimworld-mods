@@ -173,4 +173,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitWhetstone</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given the whetstone</label>
+        <description>The host gave me the old whetstone from under the counter, the one that wore the old blade thin. It is smooth as soap in the middle and heavier than it looks. Every knife that bar has had has been on it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
