@@ -1549,6 +1549,39 @@ bathhouse towel striped green and white stuck across its back for good. It does 
   pool steel 25-40, cloth 30-60 and silver 30-60 (the pipes, the towels, the coins out of the lockers).
 - **Built (14 Dec, cloud):** `OldSoak` in `PitOldSoak.cs`. Art: `tools/cesspit-art/art_oldsoak.py`.
 
+### 43. The High Diver — the drowned lido
+
+A devil ray wider than the lido's top diving board is long: deep sea blue above with the black T of a lane marking down
+its back, chlorine white below, its two horn fins curled forward either side of its mouth, a whip of a tail. It went off
+the top board the day the town went under and has been going off it ever since, and it does not like to be watched.
+(The lengths mackerel, the shoal that swims lengths of the empty pools, are the ones it swims with.)
+
+- **Why it comes:** by itself while divers are on the layer, more at midday (eleven to three), when the sun would have
+  been on the water; sooner when they take apart the sun loungers or the turnstiles; much sooner if they take apart the
+  diving board itself; soonest when they kill the lengths mackerel. Omen: the top board twangs with nobody on it, every
+  lane rope in the pool draws taut at once, and the lengths mackerel stop dead and scatter.
+- **The downstroke:** a diver within 10, three times in five: both wings come down and the water is driven down under
+  it (a disc of 5 round it, blunt, a stun) and then out (a ring from 5 to 9, blunt). Enraged, the disc again after the
+  ring. Get clear of it, then come back in under it.
+- **The skip:** a diver within 26, three times in five: it skims like a flat stone, touching down three times in a line
+  through the diver (discs, blunt, a stun), each a beat after the last; enraged, two more, zigzagging. Step out of the
+  line, sideways.
+- **The lengths:** otherwise: it swims lengths at the diver, five lanes swept across them one after another, each the
+  other way to the last (blunt, a stun); enraged it turns at the end and sweeps back. Cross into a lane it has just swum.
+- **Signature, the high dive:** it goes up off the top board out of sight and its shadow grows round the diver (a disc
+  of 6, blunt, a long stun), then the splash runs out in two rings and the water comes back down in eight spokes all
+  round (ten, then twelve, at the later phases). Get out from under the shadow, then stand between the spokes. At its
+  last stand the lengths too.
+- **Volley:** "the splash comes over", a fan (blunt). **Desperation:** "it dives off every board at once", the rain
+  (blunt).
+- **It fights to the end.**
+- **Dishes:** high diver ei-hire (cooked; move speed +0.25 for a day, a spring in the step) and high diver sashimi (raw;
+  mental break threshold -0.05 for a day, a high diver's nerve).
+- **Slain:** its horn fins mounted on the end of the top board's plank with the 10 METRES plate (OS_PitHighDiverHorns),
+  and from the deep end steel 20-35, cloth 20-40, silver 40-70 and gold 3-6 (the boards' springs, the towels, the coins
+  and the rings dropped off the high board).
+- **Built (14 Dec, cloud):** `HighDiver` in `PitHighDiver.cs`. Art: `tools/cesspit-art/art_highdiver.py`.
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1642,5 +1675,5 @@ bathhouse towel striped green and white stuck across its back for good. It does 
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec). The rest of the strata (the drowned hall, the glass garden, the orchard, the underside, the salt cathedral...)
    are still without one.

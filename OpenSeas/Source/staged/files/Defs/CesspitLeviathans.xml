@@ -9286,4 +9286,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The High Diver (the drowned lido, sooner by taking apart its loungers, turnstiles and diving board or killing the lengths mackerel; PitHighDiver.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HighDiver</defName>
+    <label>the High Diver</label>
+    <description>A devil ray wider than the drowned lido's top diving board is long: deep sea blue above with the black T of a lane marking down its back, chlorine white below, its two horn fins curled forward either side of its mouth, a whip of a tail. It went off the top board the day the town went under and has been going off it ever since, and it does not like to be watched doing it. Its wing makes ei-hire, dried in strips and grilled till it curls; raw, it is sliced across the grain and laid on crushed ice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HighDiver</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitHighDiverHorns</defName>
+    <label>the High Diver's horns</label>
+    <description>The High Diver's two horn fins, the curled lobes either side of its mouth, each as long as a diver's forearm, mounted as they were on the end of the plank off the drowned lido's top diving board, worn smooth by a thousand bare feet. The brass number plate off the board is screwed on beneath: 10 METRES. Under it someone has scratched the date, and the depth.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitHighDiverHorns</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_HighDiver</defName>
+    <label>high diver ei-hire</label>
+    <description>The High Diver's wing, cut in long strips and dried in the sun on the lido's white terraces, then grilled over charcoal until it curls and goes amber at the edges, served in a heap on a paper boat with a squeeze of mayonnaise and a shake of shichimi, the way ei-hire is eaten in every izakaya. Chewy, sweet, smoky. Whoever eats it has a spring in their step for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureHighDiver</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_HighDiverSashimi</defName>
+    <label>high diver sashimi</label>
+    <description>The High Diver's wing raw, sliced across the grain so that every slice shows the pale fan of its rays like the tiles at the bottom of a pool, laid out on crushed ice with a dish of ponzu and a curl of yuzu peel. Clean and cold as a dive into the deep end. Whoever eats it has a high diver's nerve for a day: they do not look down.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureHighDiverSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitHighDiverSpring</defName>
+    <label>a spring in the step</label>
+    <description>High diver ei-hire, and for a day the eater has a spring in their step, as if they were always just about to go off the top board. They move faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.95, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.25</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitHighDiverNerve</defName>
+    <label>a high diver's nerve</label>
+    <description>High diver sashimi, and for a day the eater has a high diver's nerve: they do not look down. It takes more to break them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.45, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_HighDiver</defName>
+    <label>make high diver ei-hire</label>
+    <description>Cut the High Diver's wing in strips, dry them, and grill them over charcoal till they curl. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making high diver ei-hire.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_HighDiver</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_HighDiver</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_HighDiver>1</OS_Dish_Signature_HighDiver>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_HighDiverSashimi</defName>
+    <label>make high diver sashimi</label>
+    <description>Slice the High Diver's wing raw, across the grain, and lay it on crushed ice. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making high diver sashimi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_HighDiver</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_HighDiver</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_HighDiverSashimi>1</OS_Dish_Signature_HighDiverSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

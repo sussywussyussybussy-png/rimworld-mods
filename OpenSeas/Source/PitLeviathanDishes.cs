@@ -237,6 +237,12 @@
 //    a cold (OS_PitOldSoakWarm: immunity gain speed +0.15); old soak sashimi (OS_Dish_Signature_OldSoakSashimi, the dark
 //    meat raw in slices on a frosted wave tile, ginger and soy; raw), a cold plunge after the hot, and its eater is
 //    thick-skinned for a day (OS_PitOldSoakHide: pain shock threshold +0.1).
+//  - THE HIGH DIVER (14 Dec): high diver ei-hire (OS_Dish_Signature_HighDiver, its wing cut in strips, dried on the lido's
+//    terraces and grilled over charcoal till it curls, with mayonnaise and shichimi; cooked, a stove too) and its eater
+//    has a spring in their step for a day (OS_PitHighDiverSpring: move speed +0.25); high diver sashimi
+//    (OS_Dish_Signature_HighDiverSashimi, the wing raw, sliced across the grain to show its fan of rays, on crushed ice
+//    with ponzu and yuzu; raw) and its eater has a high diver's nerve for a day (OS_PitHighDiverNerve: mental break
+//    threshold -0.05).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -313,6 +319,7 @@ namespace OpenSeas
         public const string OldLightYakiDef = "OS_Dish_Signature_OldLight", OldLightSomenDef = "OS_Dish_Signature_OldLightSomen", OldLightWatchDef = "OS_PitOldLightWatch", OldLightEyeDef = "OS_PitOldLightEye";
         public const string KnellNabeDef = "OS_Dish_Signature_Knell", KnellKurageDef = "OS_Dish_Signature_KnellKurage", KnellHumDef = "OS_PitKnellHum", KnellBeatDef = "OS_PitKnellBeat";
         public const string ShowcaseKorokkeDef = "OS_Dish_Signature_Showcase", ShowcaseSashimiDef = "OS_Dish_Signature_ShowcaseSashimi", ShowcaseStarDef = "OS_PitShowcaseStar", ShowcaseGlassDef = "OS_PitShowcaseGlass";
+        public const string HighDiverEihireDef = "OS_Dish_Signature_HighDiver", HighDiverSashimiDef = "OS_Dish_Signature_HighDiverSashimi", HighDiverSpringDef = "OS_PitHighDiverSpring", HighDiverNerveDef = "OS_PitHighDiverNerve";
         public const string OldSoakNabeDef = "OS_Dish_Signature_OldSoak", OldSoakSashimiDef = "OS_Dish_Signature_OldSoakSashimi", OldSoakWarmDef = "OS_PitOldSoakWarm", OldSoakHideDef = "OS_PitOldSoakHide";
         public const string LastExpressKabayakiDef = "OS_Dish_Signature_LastExpress", LastExpressUsuDef = "OS_Dish_Signature_LastExpressUsu", LastExpressTimeDef = "OS_PitLastExpressTime", LastExpressLampDef = "OS_PitLastExpressHeadlamp";
         public const string MidnightBraiseDef = "OS_Dish_Signature_Midnight", MidnightSashimiDef = "OS_Dish_Signature_MidnightSashimi", MidnightWorkDef = "OS_PitMidnightBraise", MidnightAwakeDef = "OS_PitMidnightAwake";
@@ -405,6 +412,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_ShowcaseSashimi", "Showcase" },
             { "OS_Dish_Signature_OldSoak", "OldSoak" },
             { "OS_Dish_Signature_OldSoakSashimi", "OldSoak" },
+            { "OS_Dish_Signature_HighDiver", "HighDiver" },
+            { "OS_Dish_Signature_HighDiverSashimi", "HighDiver" },
             { "OS_Dish_Signature_MidnightSashimi", "Midnight" },
             { "OS_Dish_Signature_Sounder", "Sounder" },
             { "OS_Dish_Signature_SounderSashimi", "Sounder" },
@@ -519,6 +528,7 @@ namespace OpenSeas
             if (dn == KnellNabeDef || dn == KnellKurageDef) { KnellAte(p, dn == KnellKurageDef); return; }
             if (dn == ShowcaseKorokkeDef || dn == ShowcaseSashimiDef) { ShowcaseAte(p, dn == ShowcaseSashimiDef); return; }
             if (dn == OldSoakNabeDef || dn == OldSoakSashimiDef) { OldSoakAte(p, dn == OldSoakSashimiDef); return; }
+            if (dn == HighDiverEihireDef || dn == HighDiverSashimiDef) { HighDiverAte(p, dn == HighDiverSashimiDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
@@ -1004,6 +1014,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Soak's dishes: " + e, 81241682); }
         }
 
+        // the High Diver's dishes: the ei-hire's spring, the sashimi's nerve
+        static void HighDiverAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? HighDiverNerveDef : HighDiverSpringDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten high diver sashimi, the wing raw and sliced across the grain so every slice shows its fan of rays, on crushed ice with ponzu, and for a day they have a high diver's nerve: they do not look down.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten high diver ei-hire, strips of the wing dried in the sun and grilled till they curl, with mayonnaise and shichimi, and for a day they have a spring in their step, as if they were always about to go off the top board.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the High Diver's dishes: " + e, 81241689); }
+        }
+
         // the Showcase's dishes: the korokke's star turn, the sashimi's clean glass
         static void ShowcaseAte(Pawn p, bool raw)
         {
@@ -1440,7 +1467,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 
