@@ -2386,6 +2386,8 @@ namespace OpenSeas
         {
             int now = Find.TickManager.TicksGame;
             if (now % 90 == 13) PitLoreNotes.Tick(map);      // LORE NOTES: the pages that give a summoning away (PitLoreNotes.cs)
+            if (now % 2500 == 77)                              // THE BOWL AT THE GRAVESIDE (PitSlayer.cs, backlog 357)
+                try { PitSlayer.Graveside(map); } catch (Exception e) { Log.ErrorOnce("[Open Seas] the bowl at the graveside: " + e, 81241324); }
             if (strikes.Count > 0)
             {
                 try { TickStrikes(now); }

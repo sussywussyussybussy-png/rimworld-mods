@@ -6555,6 +6555,15 @@ The first summoned leviathan's dishes, made to be eaten before her fight the way
 
 The second summoned leviathan's dishes, like the Zodiac Ray's taken before its fight (PitLeviathanDishes.OtherAte, Unreflected, OtherFace; CesspitLeviathans.xml). Kagami-zukuri (raw, at either sushi counter): two mirrored fans of its flesh with a seam of sesame. It gives OS_PitUnreflected for a day: the Other watches the eater only when no other diver is there, its echo stops following them (TheOther.Watched, EveryTick), and mental break threshold -0.05. Silverskin tempura (counter or stove, with sea salt) gives OS_PitSilverskin for a day: sharp armour +0.15. Both count as its own, and the kagami-zukuri is its taste on the moriawase. Its face by the counter: every diner sees their own face (+0.15 stars), and one in eight sees someone else's behind it and turns round to nobody (+0.5, with a message once a day at a bar). It counts for the hall of the deep and the trophy's night. ErrorOnce 81241314/15. Not tested in game.
 
+### Cloud bar round (14 Dec), the bowl at the graveside
+Backlog 357 (PitSlayer.Graveside, from PitLeviathanMap every 2500 ticks on a home map). On the day a year (or two, or
+more) from a leviathan's first slaying, if its slayer lies dead in a grave on that map and a bowl of the deep with that
+leviathan's bones in it is there, unforbidden, the colonist up and about with the best opinion of the slayer carries
+one bowl out and sets it on the grave: the bowl is used up, every colonist on the map remembers it
+(OS_Bar_GravesideBowl, +4, two days), every sushi bar on the map gains a point of name, and a message. Once a year for
+each leviathan ("Grave:leviathan:years" in PitLeviathans.barServed). ErrorOnce 81241324. New idea added: 359, the
+grave kept.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -7006,8 +7015,9 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 354. ~~**Broth for the sick bay.**~~ Moved to 356, made smaller. A bowl of the deep fed to a colonist in a medical bed by whoever is tending them: the warmth for a day and a little faster healing, once a day; the patient remembers who brought it.
 355. ~~**The slayer's bowl.**~~ Done 14 Dec (cloud), not halved when carried up: it is the slayer's tongue, not the bar's. When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
 356. ~~**The patient's bowl.**~~ Done 14 Dec (cloud): carried by a doctor, as the broth is; injury healing x1.25 for a day, the warmth only if it is the bowl of the deep. (Was 354, made smaller.) The bowl of the deep can be carried to a colonist in a medical bed as a meal by whoever is tending them; eaten in bed it gives the warmth and a little faster healing (a day's hediff); once a day.
-357. **The bowl at the graveside.** A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
+357. ~~**The bowl at the graveside.**~~ Done 14 Dec (cloud): carried by whoever thought most of the slayer, all colonists on the map remember it, every bar on the map gains a point. A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
 358. ~~**The stock pot that never empties.**~~ Done 14 Dec (cloud): the bones go in when a bowl is served, not made, and the legendary bowl is a third of a star better. The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
+359. **The grave kept.** A slayer's grave that has had the bowl set on it three years running grows a little cairn of the leviathan's smaller bones; a visitor who sees it asks who lies there, and the bar's name rises when they are told.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

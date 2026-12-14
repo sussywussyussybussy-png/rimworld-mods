@@ -2853,6 +2853,19 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- Backlog 357: the bowl at the graveside (PitSlayer.Graveside). -->
+  <ThoughtDef>
+    <defName>OS_Bar_GravesideBowl</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a bowl on the slayer's grave</label>
+        <description>A year to the day since the leviathan was slain, and someone carried a bowl of the deep out to the grave of the diver who slew it, its bones in the stock, and set it there still warm. The steam went up off it into the cold for a long time.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- THE EYE IN BRINE (PitEyeInBrine.cs, backlog 346, 13 Dec). -->
   <ThingDef>
     <defName>OS_PitLeviathanEyeJar</defName>

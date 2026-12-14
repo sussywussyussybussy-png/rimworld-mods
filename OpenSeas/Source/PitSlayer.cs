@@ -34,7 +34,15 @@
 // trader of another faction, not hostile, is within StoryNear of the bar, the trader buys the story to tell at other
 // fires: StorySilverMin to StorySilverMax silver at the slayer's feet, the leviathan heard of in that faction's
 // settlements (StoryGoodwill with it), and a message. Once for each trader ("Story:trader id" in
-// PitLeviathans.barServed). Inside the slayer-at-the-counter call, ErrorOnce 81241232. C# 5.
+// PitLeviathans.barServed). Inside the slayer-at-the-counter call, ErrorOnce 81241232.
+//
+// THE BOWL AT THE GRAVESIDE (14 Dec, backlog 357). On the day a year (or two, or more) from a leviathan's first slaying,
+// if its slayer is dead and lies in a grave on a home map, and a bowl of the deep with that leviathan's bones in it is
+// on that map (not carried), the colonist up and about who thought most of the slayer carries one bowl out and sets it
+// on the grave: the bowl is gone, every colonist on the map remembers it (OS_Bar_GravesideBowl, +4, two days), every
+// sushi bar on the map gains GraveFame on its name, and a message. Once each year for each leviathan
+// ("Grave:leviathan:years" in PitLeviathans.barServed). Checked every 2500 ticks from PitLeviathanMap. ErrorOnce
+// 81241324. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -55,6 +63,68 @@ namespace OpenSeas
         public const string PlaceThought = "OS_Bar_PlaceLaid";
         public const float StoryNear = 12f;
         public const int StorySilverMin = 60, StorySilverMax = 120, StoryGoodwill = 5;
+        public const float GraveFame = 1f;
+        public const string GraveThought = "OS_Bar_GravesideBowl";
+
+        // THE BOWL AT THE GRAVESIDE: on a home map, every 2500 ticks
+        public static void Graveside(Map map)
+        {
+            if (map == null || !map.IsPlayerHome) return;
+            PitLeviathans g = PitLeviathans.Get;
+            if (g == null) return;
+            if (g.barServed == null) g.barServed = new List<string>();
+            int now = Find.TickManager.TicksGame;
+            ThingDef bowlDef = DefDatabase<ThingDef>.GetNamedSilentFail(PitDeepBowl.BowlDef);
+            if (bowlDef == null) return;
+            for (int i = 0; i < PitLeviathan.All.Count; i++)
+            {
+                PitLeviathan l = PitLeviathan.All[i];
+                PitLeviathanRecord r = PitLeviathans.Rec(l.Key);
+                if (r == null || r.firstSlainTick < 0 || r.slayerId <= 0) continue;
+                int since = now - r.firstSlainTick, years = since / GenDate.TicksPerYear;
+                if (years < 1 || since - years * GenDate.TicksPerYear >= GenDate.TicksPerDay) continue;
+                string k = "Grave:" + l.Key + ":" + years;
+                if (g.barServed.Contains(k)) continue;
+                // the grave
+                Building_Grave grave = null;
+                foreach (Building b in map.listerBuildings.allBuildingsColonist)
+                {
+                    Building_Grave gr = b as Building_Grave;
+                    if (gr != null && gr.Corpse != null && gr.Corpse.InnerPawn != null && gr.Corpse.InnerPawn.thingIDNumber == r.slayerId) { grave = gr; break; }
+                }
+                if (grave == null) continue;
+                // the bowl, with this leviathan's bones in it
+                Thing bowl = null;
+                foreach (Thing t in map.listerThings.ThingsOfDef(bowlDef))
+                    if (t.Spawned && !t.IsForbidden(Faction.OfPlayer) && PitLeviathanDishes.OnBoard(t).Contains(l)) { bowl = t; break; }
+                if (bowl == null) continue;
+                // who carries it: whoever up and about thought most of the slayer
+                Pawn dead = grave.Corpse.InnerPawn, by = null;
+                int best = int.MinValue;
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p.Downed || p.Dead || p.InMentalState || p.relations == null) continue;
+                    int o = p.relations.OpinionOf(dead);
+                    if (o > best) { best = o; by = p; }
+                }
+                if (by == null) continue;
+                g.barServed.Add(k);
+                Thing one = bowl.stackCount > 1 ? bowl.SplitOff(1) : bowl;
+                if (!one.Destroyed) one.Destroy(DestroyMode.Vanish);
+                ThoughtDef th = DefDatabase<ThoughtDef>.GetNamedSilentFail(GraveThought);
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                    if (th != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(th);
+                foreach (Building b in map.listerBuildings.allBuildingsColonist)
+                {
+                    Building_SushiBar bar = b as Building_SushiBar;
+                    if (bar != null) bar.reputation = Mathf.Min(100f, bar.reputation + GraveFame);
+                }
+                MoteMaker.ThrowText(grave.DrawPos + new Vector3(0f, 0f, 0.8f), map, "*a bowl of the deep*", new Color(0.85f, 0.8f, 0.6f), 4f);
+                string who = string.IsNullOrEmpty(r.slayerName) ? dead.LabelShort : r.slayerName;
+                Messages.Message("It is " + (years == 1 ? "a year" : years + " years") + " to the day since " + who + " slew " + l.Name + ". " + by.LabelShort + " carried a bowl of the deep, with its bones in the stock, out to " + who + "'s grave and set it there, still warm. Everyone in the colony knows whose it is. The bars' names rise a little.",
+                    new LookTargets(grave), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
 
         // at the slaying, before the record lets go of the dead leviathan
         public static void Record(PitLeviathanRecord r, Map map, Pawn dead, int now)
