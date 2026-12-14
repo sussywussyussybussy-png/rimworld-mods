@@ -163,4 +163,45 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 544: the amber windows on the ledges and the great inclusion in an empty cave (PitPlacesG.cs, AmberLayout); the window's night twin (PitNightShift.cs). Breaking a waking one, or the great inclusion, lets out what is inside (PitAmberWaking.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AmberWindow</defName>
+    <label>amber window</label>
+    <description>A face of the trench wall worn smooth into a window of amber, honey-coloured at the edge and dark cherry deep in, and caught in it, as clear as if it were under glass, one of the things that lived here a very long time ago: an armoured fish, a sea scorpion, a coiled shell. A few bubbles of air are held in with it. The pickers will not work these; they say some of them move. Taken apart: the amber, which works like jade.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AmberWindow</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AmberWindowWaking</defName>
+    <label>amber window, the thing in it awake</label>
+    <description>An amber window at night, and the thing caught in it is not where it was this morning: there is a ghost of its shape in the amber where it lay, and it lies a little way off now, with its eye open and lit a pale cold green, and a crack of the same light all round the edge of the window. Break it out and it will not stay where it is put. Taken apart: the amber, which works like jade, and whatever was in it, which goes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AmberWindowWaking</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(170,255,190,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GreatInclusion</defName>
+    <label>great inclusion</label>
+    <description>A boulder of clear amber the size of a cart, fallen out of the wall of a cave the pickers never worked, and curled up inside it a whole fish-lizard as long as a boat: the long jaw full of teeth, the ribs, the paddles, the crescent of the tail, and the great eye in its ring of bone, which seems to follow whoever walks round it. The pickers left this cave alone. Taken apart: a great deal of amber, which works like jade, and the fish-lizard.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GreatInclusion</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.8</fillPercent>
+    <size>(2,2)</size>
+  </ThingDef>
 </Defs>

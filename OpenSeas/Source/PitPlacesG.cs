@@ -2035,6 +2035,40 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 544) "shapes in it that were alive a very long time ago. Some of them still are": on the ledges, against
+            // the trench wall, faces of the wall worn smooth to windows of amber with a creature caught in each (at night
+            // some have moved, PitNightShift); spaced out along the trench, clear of the hole, the caves and the gullies.
+            // And in one cave the pickers never worked, a boulder of clear amber with a whole fish-lizard curled up in it
+            ThingDef window = F("AmberWindow"), great = F("GreatInclusion");
+            List<Vector3> wins = new List<Vector3>();
+            int wantW = Mathf.RoundToInt(p.Reach * 0.12f);
+            for (int t = 0; t < 400 && window != null && spine.Count > 0 && wins.Count < wantW; t++)
+            {
+                int i = Rand.Range(0, spine.Count);
+                Vector3 at = spine[i] + side * (width[i] - Rand.Range(1f, 2.6f)) * (Chance(0.5f) ? 1f : -1f);
+                IntVec3 c = at.ToIntVec3();
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || gully.Contains(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, 18f)) continue;
+                if (c.GetTerrain(p.map) != p.hi || !Near(p, c, 1)) continue;
+                bool ok = true;
+                foreach (Vector3 o in wins) if ((o - p.V(c)).magnitude < 10f) ok = false;
+                foreach (Vector3 o in caves) if ((o - p.V(c)).magnitude < 7f) ok = false;
+                foreach (Vector3 o in stumps) if ((o - p.V(c)).magnitude < 3f) ok = false;
+                if (!ok || G_Pinch(p, c) || !G_Joined(p, c, 60)) continue;
+                Put(p, window, c.x, c.z);
+                wins.Add(p.V(c));
+            }
+            foreach (Vector3 cave in caves)
+            {
+                if (great == null) break;
+                IntVec3 c = cave.ToIntVec3();
+                if (c.x < 14 || c.z < 14 || c.x > p.W - 15 || c.z > p.H - 15 || !G_Room(p, great, c, 1)) continue;
+                bool worked2 = false;
+                foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 5f, true))
+                    if (o.InBounds(p.map) && o.GetEdifice(p.map) != null && !p.Solid(o)) { worked2 = true; break; }
+                if (worked2 || !G_Joined(p, c, 60)) continue;
+                PutBig(p, great, c);
+                break;
+            }
             G_FreeSlots(p);         // (round 484) two stones together sealed a nook on 2 of 24 maps
         }
 

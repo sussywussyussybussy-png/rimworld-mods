@@ -393,6 +393,7 @@ namespace OpenSeas
             new Shift("PickedSkeletons", "PickedSkeletonsLit", 0.5f, false, null, null),        // round 483: the bones phosphoresce, a cold green-white
             new Shift("NettleBeds", "NettleBedsLit", 0.5f, false, null, null),                  // round 483: glow-worms up the stems, yellow-green
             new Shift("ResinSeeps", "ResinSeepsLit", 0.5f, false, null, null),                  // round 485: the resin glows from inside, a coal under ash
+            new Shift("AmberWindow", "AmberWindowWaking", 0.35f, false, null, null),           // round 544: the thing in the amber has moved, its eye lit
             new Shift("FernPrints", "FernPrintsLit", 0.5f, false, null, null),                  // round 485: foxfire in the old fronds, cold green
             new Shift("SplitGeodes", "SplitGeodesLit", 0.5f, false, null, null),                // round 485: the crystal hollows glow violet
             new Shift("PearlOfferings", "PearlOfferingsLit", 0.5f, false, null, null),          // round 488: every pearl a little moon, the rings drawn in light

@@ -85,6 +85,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Widower's cathedral: " + e, 81241550); }
             try { Tongue.Taken(previousMap, parent.Position, parent.def.defName); }      // what the maw has had, taken out of its mouth (PitTongue.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Tongue's maw: " + e, 81241559); }
+            try { PitAmberWaking.Broken(previousMap, parent.Position, parent.def.defName); }      // round 544: what was in the amber, awake, gets out (PitAmberWaking.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the amber windows: " + e, 81241576); }
             try { Groundskeeper.Taken(previousMap, parent.Position, parent.def.defName); }      // its garden taken apart (PitGroundskeeper.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Groundskeeper's garden: " + e, 81241568); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
@@ -720,6 +722,9 @@ namespace OpenSeas
             { "WatchersHidesLit", new[] { Y("Leather_Plain", 1, 2) } },                            // round 505: its night twin
             { "ResinSeeps",     new[] { Y("Jade", 0, 1) } },                                   // round 484: a bead hard enough to keep
             { "ResinSeepsLit", new[] { Y("Jade", 0, 1) } },                                     // round 485: its night twin
+            { "AmberWindow", new[] { Y("Jade", 1, 2) } },                                      // round 544: the amber window, and what is in it
+            { "AmberWindowWaking", new[] { Y("Jade", 1, 2) } },                                // round 544: its night twin (and what is in it gets out, PitAmberWaking)
+            { "GreatInclusion", new[] { Y("Jade", 4, 7) } },                                   // round 544: the great inclusion (and what is in it, PitAmberWaking)
             { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
             { "ShearedTeeth",   new[] { Y("Steel", 2, 4) } },                                    // round 344: the clockworks' fallen teeth
             { "FallenJewel",    new[] { Y("Gold", 1, 2), Y("Jade", 0, 1) } },                   // round 344: a jewel bearing (Jade for the stone)
