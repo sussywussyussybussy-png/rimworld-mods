@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 595 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): cornet weed for the drowned bandstand, vane weed for the drowned weather station, oakum moss for the drowned boatyard and hose kelp for the drowned fire station. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CornetWeed</defName>
+    <label>cornet weed</label>
+    <description>A crowd of little brass-gold bells standing up out of the drowned bandstand's boards, each one the flared mouth of a sea squirt on a curved stalk like the bell of a cornet, a tuba, a sousaphone, all their mouths turned outward to an audience that isn't there. When the current goes through them they draw it in and let it out together, almost in time.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CornetWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CornetWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CornetWeed</defName>
+    <label>cornet bells</label>
+    <description>A handful of the cornet weed's bells cut off at the stalk, firm and gold and gelatinous. Sliced thin and dressed with vinegar they have a clean, sweet, faintly metallic taste, like the mouthpiece of a horn.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CornetWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_VaneWeed</defName>
+    <label>vane weed</label>
+    <description>Little translucent stalked jellyfish standing up on their stalks out of the drowned weather station's turf, each holding out four arms flat with a cup on the end of every one, exactly like the cups of an anemometer, and turning slowly in the current as if they were measuring it. They turn faster before the water above changes.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/VaneWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_VaneWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_VaneWeed</defName>
+    <label>vane weed cups</label>
+    <description>The cupped heads of the vane weed picked off their stalks, soft and clear with a little pink showing through. Eaten raw they are cold and briny and gone almost at once, like a breath of weather.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/VaneWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_OakumMoss</defName>
+    <label>oakum moss</label>
+    <description>Thick twisted hanks of dark brown hair weed standing up out of the seams of the drowned boatyard's slipway, coarse and tarry and frayed at the ends, exactly like the oakum a caulker rolls on his knee and hammers into a hull's seams with a mallet. The tar along the boards has seeped up into it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/OakumMoss</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_OakumMoss</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_OakumMoss</defName>
+    <label>oakum moss hanks</label>
+    <description>A skein of the oakum moss pulled off the boards and twisted, wiry and dark, smelling of pine tar and the bottom of a boat. Washed and boiled long it softens into a dark green, chewy, faintly smoky mess that sailors would have eaten without complaint.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/OakumMoss</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_HoseKelp</defName>
+    <label>hose kelp</label>
+    <description>Long flat strap kelp gone red as canvas fire hose growing over the drowned fire station's floor, some of it coiled flat in tight rolls the way a fireman rolls a hose, some run out across the concrete and up into the water, every strap ending in a swollen brassy bladder like a nozzle. Nobody has turned it on.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/HoseKelp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_HoseKelp</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_HoseKelp</defName>
+    <label>hose kelp straps</label>
+    <description>A coil of the hose kelp cut at the holdfast, flat and red and rubbery, with its brassy bladder at one end. Shredded and stewed it tastes sweet and of iodine; the bladder is crisp and pops.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/HoseKelp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
