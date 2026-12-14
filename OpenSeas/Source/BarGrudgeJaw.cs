@@ -20,6 +20,13 @@
 // again, and he gives up, and out of respect sends the bar a crate of his best fish every winter (WinterCrate: once a
 // year in winter, CrateCount of one of the CrateBest dearest sea fish that are not the pit's, at the bar, a message).
 // Saved on the jaw (osTurnedDown, osKeptAt, osCrateYear). ErrorOnce 81241440 (the crate), 81241441 (selling, second).
+// The fishmonger's slab (backlog 382, Sketch): under the ice in his first winter crate is a paper, his own pencil
+// drawing of his slab with the grudge jaw drawn hanging over it where he wanted it, and "next year?" written under it
+// (OS_FishmongerSketch, a little framed picture, minified, by the crate; a message). Hung within the bar's reach with
+// the jaw, it is a joke to anyone who has been to his town, about one diner in SketchOdds: they laugh, and the review
+// is SketchStars better, and a little more for every stormy night the jaw has clacked since the sketch came
+// (SketchPerStorm each, to SketchCap all told), since everyone knows his jaw never clacks. Saved on the jaw
+// (osSketchGiven, osSketchClacks). ErrorOnce 81241456 (the sketch in the crate).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -40,6 +47,8 @@ namespace OpenSeas
         public int turnedDown;          // THE FISHMONGER COMES BACK: how many times he has been turned down
         public int keptAt;              // when he was first turned down
         public int crateYear = -1;      // the last winter his crate came
+        public bool sketchGiven;        // THE FISHMONGER'S SLAB: his drawing has come in a crate
+        public int sketchClacks;        // and how many times the jaw had clacked when it came
         public override void ExposeData()
         {
             base.ExposeData();
@@ -51,6 +60,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref turnedDown, "osTurnedDown", 0);
             Scribe_Values.Look(ref keptAt, "osKeptAt", 0);
             Scribe_Values.Look(ref crateYear, "osCrateYear", -1);
+            Scribe_Values.Look(ref sketchGiven, "osSketchGiven", false);
+            Scribe_Values.Look(ref sketchClacks, "osSketchClacks", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
             Scribe_Values.Look(ref cook, "osCook");
@@ -126,6 +137,7 @@ namespace OpenSeas
             bool his = !cook.NullOrEmpty() && cook == j.cook;
             if (his) stars += JawCookStars;
             if (j.kept) { stars += KeptStars; why += ", the jaw the house would not sell to the fishmonger"; }
+            if (j.kept) stars += SketchLaugh(bar, j, ref why);      // THE FISHMONGER'S SLAB (backlog 382)
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -301,6 +313,46 @@ namespace OpenSeas
                     new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's winter crate: " + e, 81241440); }
+            try { if (!j.sketchGiven) Sketch(bar, j); }      // THE FISHMONGER'S SLAB (backlog 382): his drawing, under the ice
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's sketch: " + e, 81241456); }
+        }
+
+        // THE FISHMONGER'S SLAB (backlog 382)
+        public const string SketchDef = "OS_FishmongerSketch";
+        public const float SketchOdds = 2f, SketchStars = 0.1f, SketchPerStorm = 0.02f, SketchCap = 0.3f;
+
+        static void Sketch(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SketchDef);
+            if (def == null) return;
+            Thing made = ThingMaker.MakeThing(def);
+            made.SetFactionDirect(Faction.OfPlayer);
+            Thing put = MinifyUtility.MakeMinified(made);
+            if (put == null || !GenPlace.TryPlaceThing(put, bar.Position, bar.Map, ThingPlaceMode.Near)) return;
+            j.sketchGiven = true; j.sketchClacks = j.clacks;
+            Messages.Message("Under the ice in the fishmonger's crate, at the bottom, there was a folded paper: a pencil drawing of his own slab, the fish laid out in rows and the scales hung up, and over it all, drawn in carefully where he wanted it, the grudge jaw. Under it he has written \"next year?\". Frame it and hang it by the jaw, and anyone who has been to his town will laugh.",
+                new LookTargets(put), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static bool SketchNear(Building_SushiBar bar)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(SketchDef);
+            if (def == null) return false;
+            List<Thing> all = bar.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+                if (all[i].Spawned && !all[i].IsForbidden(Faction.OfPlayer) && all[i].Position.InHorDistOf(bar.Position, Building_SushiBar.StockRadius)) return true;
+            return false;
+        }
+
+        // in the review, with the jaw: one in SketchOdds diners has been to his town
+        static float SketchLaugh(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (!j.sketchGiven || !Rand.Chance(1f / SketchOdds) || !SketchNear(bar)) return 0f;
+            int storms = Mathf.Max(0, j.clacks - j.sketchClacks);
+            why += storms > 0
+                ? ", and they laughed at the fishmonger's drawing by it, having been to his town, where his own jaw has not clacked once in all the " + storms + " storm" + (storms == 1 ? "" : "s") + " this one has"
+                : ", and they laughed at the fishmonger's drawing by it, having been to his town and seen his slab";
+            return Mathf.Min(SketchCap, SketchStars + SketchPerStorm * storms);
         }
 
         static void Remember(Pawn p, string def)
@@ -315,7 +367,7 @@ namespace OpenSeas
             Building_GrudgeJaw j = Best(bar);
             if (j == null) return null;
             return "The jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook) + " hangs in reach: diners love the story (+" + JawStars.ToString("0.0#") + " stars, +" + JawCookStars.ToString("0.0#") + " more for " + (j.cook ?? "its cook") + "'s dishes)."
-                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
+                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" + (j.sketchGiven ? "; his drawing of his slab, the jaw drawn over it and \"next year?\" under it, makes those who know his town laugh" + (SketchNear(bar) ? "" : ", if it is hung by the bar") : "") : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
         }
     }
 }

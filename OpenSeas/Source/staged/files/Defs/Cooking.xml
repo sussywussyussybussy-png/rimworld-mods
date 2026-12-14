@@ -8594,6 +8594,36 @@
     <passability>PassThroughOnly</passability>
   </ThingDef>
 
+  <!-- THE FISHMONGER'S SLAB (backlog 382; BarGrudgeJaw.Sketch): his drawing, under the ice in his first winter crate; made, not built. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_FishmongerSketch</defName>
+    <label>fishmonger's sketch</label>
+    <description>A pencil drawing on a sheet of the fishmonger's wrapping paper, a little water-stained, in a plain wooden frame: his slab in the market, the fish laid out in rows on the ice, the scales and the chalked prices, and over it all, drawn in very carefully where he wanted it to hang, your bar's grudge jaw. Under it, in his hand: "next year?". Hung by the jaw, it makes anyone who has been to his town laugh, the more so for every storm the real jaw clacks through.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/FishmongerSketch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>6</Beauty>
+      <MarketValue>40</MarketValue>
+      <Mass>1</Mass>
+    </statBases>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <fillPercent>0.1</fillPercent>
+    <pathCost>6</pathCost>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+
 
   <!-- THE TRICK SHOWS (round 498; BarWorld.TrickShown): a dish made after one's trick went on the scroll of names. -->
   <ThoughtDef>
