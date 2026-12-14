@@ -390,4 +390,47 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 499 (PitPlacesH.BrineLakeLayout): the jetty, the shore sand, the far pan. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JettyCreels</defName>
+    <label>jetty creels</label>
+    <description>Creels stacked on the jetty boards where the brine-shrimpers left them, round wicker traps with a funnel in one end, their netting gone stiff and white with salt and a few pink shrimp still inside, pickled. Taken apart: the cord off them is still good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JettyCreels</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CystWindrows</defName>
+    <label>cyst windrows</label>
+    <description>Long wavering lines of something brown as rust along the sand above the shore: brine shrimp eggs, millions of them, each smaller than a grain of salt, piled up by a wind that does not blow down here. Every one is alive, and waiting for the water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CystWindrows</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DustDevilScars</defName>
+    <label>dust devil scars</label>
+    <description>Spiral scuffs in the salt of the far pan, round and round and in to a point, where a dust devil went over. There is no wind down here and no heat, but the scars are fresh, and sometimes, far off across the pan, something tall and thin and turning goes along the horizon.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DustDevilScars</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>

@@ -975,6 +975,7 @@ namespace OpenSeas
             { "StarPlates",    new[] { Y("Silver", 1, 3) } },
             { "DomeSheets",    new[] { Y("Steel", 2, 5) } },
             { "SaltVotives",   new[] { Y("Silver", 1, 4) } },
+            { "JettyCreels",   new[] { Y("Cloth", 1, 3), Y("WoodLog", 1, 2) } },               // round 499: the brine-shrimpers' creels
             { "Kneelers",      new[] { Y("Cloth", 1, 3) } },                                   // round 496: a hassock's embroidered cover
             { "KneelersLit", new[] { Y("Cloth", 1, 3) } },                                      // round 498: its night twin
             { "CenserAsh",     new[] { Y("Silver", 2, 6) } },                                  // round 496: a censer, silver-plated

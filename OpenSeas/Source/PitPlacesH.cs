@@ -502,6 +502,51 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 499) still 6% bare: the jetty itself, the open pan far back from the lake, and the sand just above the
+            // shore. On the jetty's boards, the creels the brine-shrimpers left, stacked, their netting gone stiff and
+            // white (JettyCreels); on the sand by the shore, the windrows of brine shrimp eggs the wind piles up, brown
+            // as rust, in long wavering lines (CystWindrows); far out on the pan, where the dust devils go round in the
+            // heat that is not there, the spiral scars they scuff in the salt (DustDevilScars). Never beside anything
+            // standing
+            ThingDef creelD = F("JettyCreels"), cystD = F("CystWindrows"), devilD = F("DustDevilScars");
+            if (creelD != null)
+            {
+                float len = (j1 - j0).magnitude;
+                int sideOf = 1;
+                for (float u = 12f; u < len - 4f; u += 5f)
+                {
+                    if (!Chance(0.55f)) continue;
+                    IntVec3 c = (j0 + dir * u + side * (1.1f * sideOf)).ToIntVec3();
+                    sideOf = -sideOf;
+                    if (!c.InBounds(p.map) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || c.GetTerrain(p.map) != p.hi) continue;
+                    if (!G_Room(p, creelD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, creelD, c.x, c.z);
+                }
+            }
+            for (int sx = 9; cystD != null && devilD != null && sx < p.W - 7; sx += 5)
+                for (int sz = 9; sz < p.H - 7; sz += 5)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    Vector3 v = p.V(c), off = v - p.MidV;
+                    if (G_Dot(off, dir) > 0f && Mathf.Abs(G_Dot(off, side)) < 6f) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf == brine || tf == p.lo || tf == p.hi) continue;
+                    float fromLake = (v - lake).magnitude;
+                    ThingDef what;
+                    if (fromLake < R + 40f) { if (!Chance(0.25f)) continue; what = cystD; }
+                    else { if (!Chance(0.2f)) continue; what = devilD; }
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the kraken's garden
