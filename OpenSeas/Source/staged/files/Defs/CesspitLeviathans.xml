@@ -3530,4 +3530,189 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Cantor (the bone choir, brought by the hum; PitCantor.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cantor</defName>
+    <label>Cantor</label>
+    <description>The singer under the bone choir, as long as the choir itself: a pale fish whose skin is so thin the ribs show through it, a throat that swells like the bellows of an organ, and down its back a row of hollow bone spines that sound like organ pipes when it breathes. The choir's hum, that never stops, is it, singing in its sleep. Its flesh is white and dense, like the throat of a great cod, and its bones would make a broth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cantor</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: one of its back spines, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitCantorPipe</defName>
+    <label>Cantor's pipe</label>
+    <description>One of the hollow bone spines from down the Cantor's back, as long as a man, ivory, ridged in rings like the joints of a reed, open at the top like an organ pipe and cut at the foot with a mouth. Set upright on its stand it is never quite silent: whenever a door opens or someone walks past it sounds, very low, the note the bone choir used to hum.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitCantorPipe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Cantor's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the broth on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Cantor</defName>
+    <label>choir usuzukuri</label>
+    <description>The Cantor's white throat meat, dense as the best cod, cut so thin it is nearly clear and laid in rows on a long bone-white plate like the stalls of the choir, an aisle of grated daikon down the middle, a leaf of shiso at the head where the organ stands, and a little dish of ponzu. It is very clean and very cold. Whoever eats it is steadied for a day: the Cantor's notes go through them and do not shake them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCantor</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>440</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ChoirBroth</defName>
+    <label>choir broth</label>
+    <description>The Cantor's bones, which are hollow, boiled at a roll for a whole day with sea salt till the marrow is out of them and the broth has gone white and thick as milk, served in a deep bowl with noodles and a slice of its throat laid over them. The pot hums while it boils. Whoever drinks it is in tune with the Cantor for a day: its breath cannot draw them in, and they sing better than they ever have.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureChoirBroth</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSteadied</defName>
+    <label>steadied</label>
+    <description>Choir usuzukuri, and for a day the eater is steadied: the Cantor's notes, and the humming shells', go through them and do not shake them, and blows land softer.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.9, 0.78)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitInTune</defName>
+    <label>in tune</label>
+    <description>Choir broth, and for a day the drinker is in tune with the Cantor: when it draws breath they breathe with it instead of being drawn in, and they sing, and talk, better than they ever have.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.78, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.15</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Cantor</defName>
+    <label>make choir usuzukuri</label>
+    <description>Cut the Cantor's throat meat nearly clear and lay it in rows like the choir's stalls. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making choir usuzukuri.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Cantor>1</OS_Dish_Signature_Cantor>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ChoirBroth</defName>
+    <label>make choir broth</label>
+    <description>Boil the Cantor's hollow bones a whole day with sea salt till the broth goes white, and serve it over noodles. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Boiling choir broth.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Cantor</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Cantor</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ChoirBroth>1</OS_Dish_Signature_ChoirBroth>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirteen.
+  are a minority: two of fourteen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -383,6 +383,42 @@ before it. The leviathan's road was not given one, because it already has its ow
   the usuzukuri grounds its eater for a day (`OS_PitGrounded`: heat armour +0.4, against its lightning and the ball
   lightning's); the ei-hire makes them windborne (`OS_PitWindborne`: move speed +0.15, and its gust cannot throw them).
 - **Built (14 Dec, cloud):** `Stormwing` in `PitStormwing.cs`. Art `tools/cesspit-art/art_stormwing.py`.
+
+### 12. The Cantor — the bone choir
+
+- **What it is:** what the bone choir hums for. The hum, that never stops, is something under the floor singing in its
+  sleep: a pale fish as long as the choir, its ivory skin thin enough to see the ribs through, a great head with a throat
+  that swells below it in pleats like an organ's bellows, a small eye with a violet iris, and down its back a row of
+  hollow bone spines standing up like organ pipes, tallest at the head, each open at the top and cut with a mouth. The
+  bone organ at the head of the choir was built by people who heard it, to answer it.
+- **Why it comes:** a natural leviathan, not summoned. The hum gathers by itself while divers are on the layer (0.006 a
+  check, about 1.4 a day), faster when they take what was tuned to it: every fallen organ pipe taken out of the sand 1.5,
+  every sounding plate pulled off its pegs 1. It never forgets. At 8 (6 once it has been driven off) the omen.
+- **Omen:** the hum stops. For the first time since anyone came down the choir is silent, every humming shell with it,
+  and the quiet rings in the divers' ears.
+- **On the layer, the choir answers it:** the humming shells near a diver ring with its voice: every 600 ticks (380
+  enraged) a ring round each shell within 7 of a diver (1.2 to 3.4 out), three at once (five enraged), warned 120: blunt
+  5-9, a stun of 30. Right at the shell is safe; a step out is not.
+- **Moves:** *the note* (a diver 5-28 off: a ring round it exactly as far out as they are, 1.3 either side, warned 140:
+  blunt 10-16, a stun of 60; step in or out), *the chord* (a diver 8 or more off: three long lanes from it, at them and
+  16 degrees either side, 24 long, warned 130 and 145: blunt 12-18, a stun of 45; one move in three when it could sing
+  the note), *the intake* (a diver within 7: it draws breath, and 40 ticks on every diver within 10 is drawn up to 3
+  cells toward it; then its mouth closes on the floor round it, a disc of 3.6 warned 110: bite 14-22, a stun of 60).
+- **Signature, the anthem:** rings going out from it one after another, 4 to 13.6 out, each 28 ticks after the last,
+  four of them (six at the last stand): blunt 9-15, a stun of 45.
+- **Volley:** a trail, *the note follows you*. **Desperation:** ripples, *the last hymn*. **Surge:** *it rises through
+  the floor*. **Brood:** it sings one low note, and the choir's creatures come up out of the bone sand to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** one of its pipes (`OS_PitCantorPipe`, a trophy that hums, and the trophy of its trophy night), and what lay
+  under the choir in its belly (silver 60-130, gold 8-20, jade 10-25). Every humming shell gives one last note when it
+  dies, and the choir does not hum again.
+- **Dishes (14 Dec):** *choir usuzukuri* (raw: its white throat cut nearly clear and laid in two rows like the stalls, an
+  aisle of grated daikon, shiso at the head, ponzu) and *choir broth* (cooked, also on a stove, with one of sea salt: its
+  hollow bones boiled a day till the broth goes white, noodles, a slice of its throat). Before its fight: the usuzukuri
+  steadies its eater for a day (`OS_PitSteadied`: blunt armour +0.35, against its notes and the shells'); the broth puts
+  them in tune with it (`OS_PitInTune`: its intake cannot draw them, and social impact +0.15).
+- **Built (14 Dec, cloud):** `Cantor` in `PitCantor.cs`. Art `tools/cesspit-art/art_cantor.py`,
+  `tools/cesspit-art/art_cantordishes.py`.
 
 ## The summoned
 

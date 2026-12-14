@@ -99,6 +99,10 @@
 //    Before its fight: whoever eats the usuzukuri is grounded for a day (OS_PitGrounded: heat armour +0.4, so its
 //    lightning goes through them into the floor); whoever eats the ei-hire is windborne for a day (OS_PitWindborne:
 //    move speed +0.15, and its gust cannot throw them, Stormwing.Windborne).
+//  - THE CANTOR (14 Dec): choir usuzukuri (OS_Dish_Signature_Cantor, raw: its white throat cut thin and laid in rows like
+//    the choir's stalls) steadies its eater for a day (OS_PitSteadied: blunt armour +0.35, against its notes); choir broth
+//    (OS_Dish_Signature_ChoirBroth, cooked, a stove too, with sea salt: its bones boiled a day till the broth goes white)
+//    puts them in tune with it (OS_PitInTune: its intake cannot draw them, Cantor.InTune; social impact +0.15).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -154,6 +158,7 @@ namespace OpenSeas
         public const float FaceStars = 0.15f, FaceSaw = 0.5f, FaceOdds = 8f;
         public const string PearlFlowerDef = "OS_Dish_Signature_Hoardmother", TakoyakiDef = "OS_Dish_Signature_Takoyaki", InkSlickDef = "OS_PitInkSlick", ManyHandsDef = "OS_PitManyHands";
         public const string StormSashimiDef = "OS_Dish_Signature_Stormwing", EiHireDef = "OS_Dish_Signature_EiHire", GroundedDef = "OS_PitGrounded", WindborneDef = "OS_PitWindborne";
+        public const string ChoirSashimiDef = "OS_Dish_Signature_Cantor", ChoirBrothDef = "OS_Dish_Signature_ChoirBroth", SteadiedDef = "OS_PitSteadied", InTuneDef = "OS_PitInTune";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -183,6 +188,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_Takoyaki", "Hoardmother" },
             { "OS_Dish_Signature_Stormwing", "Stormwing" },
             { "OS_Dish_Signature_EiHire", "Stormwing" },
+            { "OS_Dish_Signature_Cantor", "Cantor" },
+            { "OS_Dish_Signature_ChoirBroth", "Cantor" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -261,6 +268,7 @@ namespace OpenSeas
             if (dn == KagamiDef || dn == TempuraDef) { OtherAte(p, dn == KagamiDef); return; }
             if (dn == PearlFlowerDef || dn == TakoyakiDef) { HoardAte(p, dn == PearlFlowerDef); return; }
             if (dn == StormSashimiDef || dn == EiHireDef) { StormAte(p, dn == StormSashimiDef); return; }
+            if (dn == ChoirSashimiDef || dn == ChoirBrothDef) { CantorAte(p, dn == ChoirSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -393,6 +401,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten storm ei-hire, the Stormwing's wing dried in the wind and grilled till it curled, and for a day they are windborne: quicker on their feet, and no gust can throw them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Stormwing's dishes: " + e, 81241389); }
+        }
+
+        // the Cantor's dishes: the usuzukuri steadies them, the broth puts them in tune with it
+        static void CantorAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? SteadiedDef : InTuneDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten choir usuzukuri, the Cantor's white throat cut thin and laid in rows like the stalls, and for a day they are steadied: its notes go through them and do not shake them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has drunk choir broth, the Cantor's bones boiled for a day till the broth went white, and for a day they are in tune with it: its breath cannot draw them in, and they sing better than they ever have.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cantor's dishes: " + e, 81241398); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -642,7 +667,7 @@ namespace OpenSeas
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
-            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }
+            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 
