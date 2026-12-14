@@ -490,6 +490,7 @@ namespace OpenSeas
             { "ShuckingBenchLit", new[] { Y("WoodLog", 3, 5), Y("Steel", 1, 1), Y("OS_SeaPearl", 0, 1) } },   // round 205: its night twin
             { "DiveStone",      new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },   // round 269: the pearl divers' stones
             { "DiveStoneLit", new[] { Y("BlocksMarble", 3, 6), Y("Cloth", 0, 1), Y("OS_SeaPearl", 0, 1) } },      // round 271: its night twin
+            { "PearlOfferings", new[] { Y("OS_SeaPearl", 1, 2) } },                               // round 486: the divers' offering, seed pearls
             { "SeedTrays",      new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },
             { "SeedTraysLit",    new[] { Y("WoodLog", 4, 7), Y("Cloth", 1, 3) } },   // round 245: its night twin
             { "SandDollars",    new[] { Y("Silver", 2, 5) } },                                   // round 235: the pearl beds' open sand

@@ -201,6 +201,33 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 486: round the hole, and in the beds' gaps (PitPlacesH.cs, PearlLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PearlOfferings</defName>
+    <label>pearl offering</label>
+    <description>A ring of seed pearls laid out in the sand near the hole, each pressed in a little way so the current would not take it: the pearl divers' offering. Before each dive they laid one for whatever is down there, small pearls, the ones not worth selling, so it would take those and leave the diver. It never took a single one. The rings are still here, some of them very old, the pearls gone dull. Taken apart: a few seed pearls, which feels like a mistake.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PearlOfferings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OysterSpat</defName>
+    <label>oyster spat</label>
+    <description>Clumps of young oysters, the spat, no bigger than a thumbnail each, set on old shell the farmers spread in the gaps of the beds for them to settle on: dozens to a shell, grey and frilled, crowding over each other for room, and every one of them a pearl oyster in twenty years if nobody comes. Nobody comes. Taken apart: nothing worth keeping; the spat are too young for anything.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OysterSpat</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <!-- Round 447: the NacreChips's night twin (PitNightShift.cs). -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_NacreChipsLit</defName>
