@@ -5984,6 +5984,7 @@ namespace OpenSeas
             SeasonSyrupExpose();                                       // THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309)
             RedCupJarExpose();                                         // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
             GlowCupExpose();                                           // THE GLOW CUP (BarGlowCup.cs, backlog 377)
+            JarRunsDryExpose();                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -15990,7 +15991,8 @@ namespace OpenSeas
                 }
                 if (ice != null)
                 {
-                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar ? 2f : 1f);
+                    bool owed = (syrup != null || fromJar) && OwedSpring(diner, season);      // THE JAR RUNS DRY (backlog 378): the first of the spring's syrup, on the house
+                    if (!owed) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
@@ -16008,11 +16010,13 @@ namespace OpenSeas
                         cup = "a cup of shaved ice after, " + SyrupCup(syrupKind) + (fromJar ? " from the jar kept back for the red cup" : "");
                         if (syrupKind == SyrupCitron && taste == Diners.Raw) { stars = Mathf.Min(5f, stars + 0.25f); cup += ", and they like it sour"; }
                         if (syrupKind == SyrupBerry && diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
+                        if (owed) cup += PaidOwed(diner, ref stars);      // THE JAR RUNS DRY (backlog 378)
                     }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
                     if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
                     else why += ", and " + cup;
                 }
+                else if (!feast && !rival && BerryCupFor(diner, season)) why += BerryCup(diner, ref price, ref stars);      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378): a single berry, in winter
                 else if (!feast && !rival) why += GlowCup(diner, ref price, ref stars);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
@@ -17067,6 +17071,8 @@ if (BarProgress.FishOfDay != null)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the red cup's jar line: " + e, 81241418); }
             try { GlowCupPane(sb); }      // THE GLOW CUP (BarGlowCup.cs, backlog 377)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the glow cup line: " + e, 81241428); }
+            try { JarRunsDryPane(sb); }      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the single berry line: " + e, 81241434); }
             if (Spawned && pourSake && HotSake)
             {
                 Thing pot = null;
