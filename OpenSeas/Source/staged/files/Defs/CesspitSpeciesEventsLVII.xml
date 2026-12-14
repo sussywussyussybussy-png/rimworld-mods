@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LVII (PitSpeciesEventsLVII.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LookedDown</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked down into the dark</label>
+        <description>I lay beside one of the upside-down jellies on the underside of the sea and looked down with it, where the bottom should have been. There was nothing there. Nothing at all, all the way down.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SaltfinPillar</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a pillar for the saltfins</label>
+        <description>The little white saltfins took me for one of the cathedral's pillars and came and licked the salt off me, all over, very gently. I stood as still as I could. I would do it again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KakapoBoom</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>boomed at by a glass kakapo</label>
+        <description>A fat green parrot in the glass garden pulled my air hose, blew itself up like a ball and boomed at me until the glass rang. I think it liked me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
