@@ -73,14 +73,14 @@ namespace OpenSeas
             // ---- layer 2
             // Fish_Pit_GhostShrimp is a ghost glass lizard since redesign 50 (9 Dec): it was a shrimp swarm like the frost krill.
             new PitBiome(2, 0, "Glass", "the glass forest", "Spires of pale stone stand up out of the floor like a wood of glass trees, and the water between them is colder. The light comes down in pieces.",
-                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod", "Fish_Pit_PistolShrimp", "Fish_Pit_GlasswingButterfly"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp", "Fish_Pit_Flashlightfish", "Fish_Pit_SeaButterfly")),
+                A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod", "Fish_Pit_PistolShrimp", "Fish_Pit_GlasswingButterfly"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp", "Fish_Pit_Flashlightfish", "Fish_Pit_SeaButterfly", "Fish_Pit_WeddingShrimp")),
             // Fish_Pit_CobbleCrab is a cobble crab (a guineafowl from redesign 51 till redraw 560) and Fish_Pit_GargoyleRay a gargoyle flying dragon since redesign 51 (9 Dec).
             new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
-                A("Fish_Pit_CobbleCrab", "Fish_Pit_Archelon", "Fish_Pit_SergeantMajor", "Fish_Pit_CleanerShrimp", "Fish_Pit_MudlarkCrab"), A("Fish_Pit_LamplighterOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_SpanishDancer", "Fish_Pit_QueueLobster")),
+                A("Fish_Pit_CobbleCrab", "Fish_Pit_Archelon", "Fish_Pit_SergeantMajor", "Fish_Pit_CleanerShrimp", "Fish_Pit_MudlarkCrab"), A("Fish_Pit_LamplighterOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_SpanishDancer", "Fish_Pit_QueueLobster", "Fish_Pit_WatchmanGrouper")),
             new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",
-                A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark", "Fish_Pit_SquatLobster", "Fish_Pit_BoneFlower", "Fish_Pit_CarrionAmphipod"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon", "Fish_Pit_Rattail", "Fish_Pit_GiantIsopod")),
+                A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark", "Fish_Pit_SquatLobster", "Fish_Pit_BoneFlower", "Fish_Pit_CarrionAmphipod"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon", "Fish_Pit_Rattail", "Fish_Pit_GiantIsopod", "Fish_Pit_BlubberSquatLobster")),
             new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.",
-                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay", "Fish_Pit_Icefish", "Fish_Pit_WeddellSeal", "Fish_Pit_SalmonShark"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal", "Fish_Pit_GiantSeaSpider", "Fish_Pit_EmperorPenguin")),
+                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay", "Fish_Pit_Icefish", "Fish_Pit_WeddellSeal", "Fish_Pit_SalmonShark"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal", "Fish_Pit_GiantSeaSpider", "Fish_Pit_EmperorPenguin", "Fish_Pit_HoarfrostAnemone")),
             // ---- layer 3
             new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
                 A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Hatchetfish", "Fish_Pit_OrangeRoughy", "Fish_Pit_Spookfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_SixgillShark", "Fish_Pit_DumboOctopus")),

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXVII (PitStratumLifeLXVII.cs, 14 Dec): a fifth creature by night for the glass forest, the sunken city, the whale fall and the brinicle field. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WeddingShrimp</defName>
+    <label>wedding shrimp</label>
+    <description>A pair of wedding shrimps of the glass forest: little pale pink shrimps, see-through but for their eggs and their stomachs, that went into a glass sponge on one of the spires when they were small and grew too big to get out. They live in it together until they die. Taking them out of it means breaking the sponge. Barely a mouthful each.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WeddingShrimp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WatchmanGrouper</defName>
+    <label>watchman grouper</label>
+    <description>A watchman grouper of the sunken city: a big, heavy, dark grouper with a pale band behind its eyes like the brim of a hat, that goes up and down the streets at night and booms once at every corner, the way groupers boom, like a watchman calling the hour. A lot of good white fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WatchmanGrouper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BlubberSquatLobster</defName>
+    <label>blubber squat lobster</label>
+    <description>A blubber squat lobster of the whale fall: a pale, blind, spiny little lobster with its tail tucked under it and claws twice as long as its body, that strips the last blubber off the bones at night. It will offer a strip to a hungry diver. Sweet, if small.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BlubberSquatLobster</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HoarfrostAnemone</defName>
+    <label>hoarfrost anemone</label>
+    <description>A hoarfrost anemone of the brinicle field: a white anemone that grows on the brinicles' tips, its tentacles furred with frost crystals, whose sting is so cold that it numbs instead of hurting. Divers in pain go and stand under them. Not food.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HoarfrostAnemone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WeddingShrimp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the wedding shrimps</label>
+        <description>Two little shrimps in a glass sponge in the glass forest. They went in young and can't get out, and they'll live in there together until they die. They didn't look as if they minded at all.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_PitWatchmanCalm</defName>
+    <label>watched over</label>
+    <description>A grouper went booming down the sunken city's streets like a watchman calling the hour. The streets feel watched over, and so do they.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>OS_PitFrostNumb</defName>
+    <label>frost-numbed</label>
+    <description>A hoarfrost anemone stung them, and the sting was so cold it numbed. Whatever was hurting is a long way off.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.97, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.6</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

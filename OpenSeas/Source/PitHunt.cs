@@ -328,6 +328,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXV: " + e, 81241659); }
             try { PitStratumLifeLXVI.Tick(map); } // the moonflower nudibranch, the veil parrotfish, the cradle wrasse, the rimecoat snailfish (PitStratumLifeLXVI.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXVI: " + e, 81241668); }
+            try { PitStratumLifeLXVII.Tick(map); } // the wedding shrimp, the watchman grouper, the blubber squat lobster, the hoarfrost anemone (PitStratumLifeLXVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXVII: " + e, 81241677); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
