@@ -104,6 +104,7 @@ namespace OpenSeas
             "Fish_Pit_FrankedRemora", "Fish_Pit_StrongmanGrouper", "Fish_Pit_ZebraShark", "Fish_Pit_SignalmanJack",
             "Fish_Pit_LampOilBlenny", "Fish_Pit_DivingFlyingfish", "Fish_Pit_HaberdasherSole", "Fish_Pit_LecturerLanternfish",
             "Fish_Pit_DebutanteMandarin", "Fish_Pit_SoapBoxfish", "Fish_Pit_SchoolTetra", "Fish_Pit_BumblebeeGoby",
+            "Fish_Pit_MatineeFlashlightfish", "Fish_Pit_ClockworkSeahorse", "Fish_Pit_CrumbBlenny", "Fish_Pit_DaguerreHatchetfish",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -669,6 +670,10 @@ namespace OpenSeas
                 case "Fish_Pit_SoapBoxfish": return i == 0 ? "pout" : "box";
                 case "Fish_Pit_SchoolTetra": return i == 0 ? "mouth" : "ink-blot";
                 case "Fish_Pit_BumblebeeGoby": return i == 0 ? "mouth" : "sucker";
+                case "Fish_Pit_MatineeFlashlightfish": return i == 0 ? "mouth" : "light organ";
+                case "Fish_Pit_ClockworkSeahorse": return i == 0 ? "snout" : "wind-up key";
+                case "Fish_Pit_CrumbBlenny": return i == 0 ? "mouth" : "tufts";
+                case "Fish_Pit_DaguerreHatchetfish": return i == 0 ? "mouth" : "keel";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";

@@ -663,6 +663,10 @@ namespace OpenSeas
             { "Fish_Pit_SoapBoxfish", Shy | Venom },            // it backs away in a froth, and its skin is poison
             { "Fish_Pit_SchoolTetra", Curious },                // the class turns to face you
             { "Fish_Pit_BumblebeeGoby", Shy },                  // it bumbles off to the next flower
+            { "Fish_Pit_MatineeFlashlightfish", Curious },      // it comes to show you the picture
+            { "Fish_Pit_ClockworkSeahorse", Curious },          // it runs down in front of you to be wound
+            { "Fish_Pit_CrumbBlenny", Curious },                // it leads you to the oven
+            { "Fish_Pit_DaguerreHatchetfish", Shy },            // it holds still, and then it is gone
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

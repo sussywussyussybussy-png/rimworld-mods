@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LVI (PitStratumLifeLVI.cs, 14 Dec): a fifth creature by day for the drowned cinema, the drowned toyshop, the drowned bakery and the drowned photographer's studio. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MatineeFlashlightfish</defName>
+    <label>matinee flashlight fish</label>
+    <description>A matinee flashlight fish of the drowned cinema: a deep little fish no longer than a hand, velvet black all over, with a great bean of cold blue-white light under each eye, lit by the glowing things that live in it, and a black lid it blinks up and down over the light like a projector's shutter. It turns to the screen and blinks at it until the stuck reel runs again. Its flesh is dark and oily; the light goes out when it dies.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MatineeFlashlightfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClockworkSeahorse</defName>
+    <label>clockwork seahorse</label>
+    <description>A clockwork seahorse of the drowned toyshop: a seahorse of painted tin, red and gold, riveted down every ring, with a little gold crown, a long tin snout and a wind-up key in its back that turns, slowly, as it bobs along the shelves, until it runs down and has to be wound. There is a little hatch in its side. Under the tin it is a seahorse after all, and there is a mouthful of meat in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClockworkSeahorse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CrumbBlenny</defName>
+    <label>crumb blenny</label>
+    <description>A crumb blenny of the drowned bakery: a blunt little blenny, golden-brown and speckled dark and light like the crust of a loaf, dusted all over with flour, with feathery tufts over its eyes and a long low fin all down its back. It knows which of the ovens has a loaf done in it. Fried, it is sweet and crisp, and tastes, everyone says, faintly of bread.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CrumbBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DaguerreHatchetfish</defName>
+    <label>daguerreotype hatchetfish</label>
+    <description>A daguerreotype hatchetfish of the drowned photographer's studio: a thin deep hatchet of a fish, hardly thicker than a coin, its sides a mirror toned sepia and scratched like an old silver plate, tube eyes looking straight up and a row of little blue lights along its keel. It holds quite still in front of the velvet chair, as long as it takes. Almost nothing to eat; fried crisp by the handful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DaguerreHatchetfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>
