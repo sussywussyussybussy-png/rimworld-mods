@@ -2482,6 +2482,51 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 526) still bare: the sunlit floors of the craters, and stretches of the grey plain. On a crater's lit
+            // floor, the green glass the strike melted out of the dust, splashed and pooled and set; out on the grey, the
+            // twin ruts of the walkers' cart, going off between the craters. Never on a peak, the frost's side, a rim, nor
+            // beside anything standing
+            ThingDef glassD = F("ImpactGlass"), ruts = F("RoverTracks");
+            for (int i = 0; glassD != null && i < pits.Count; i++)
+            {
+                int want = pitR[i] > 12f ? Rand.RangeInclusive(3, 5) : Rand.RangeInclusive(1, 2), got = 0;
+                for (int t = 0; t < want * 12 && got < want; t++)
+                {
+                    Vector3 v = pits[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (pitR[i] * Rand.Range(0.25f, 0.75f));
+                    IntVec3 c = v.ToIntVec3();
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != p.main) continue;
+                    if (H_Dot(p.V(c) - pits[i], light) > 0f) continue;                       // the shadowed side has its frost
+                    if (H_Near(p, c, 2) > 0 || !G_Room(p, glassD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, glassD, c.x, c.z);
+                    got++;
+                }
+            }
+            for (int z = 9; ruts != null && z < p.H - 7; z += 7)
+                for (int x = 9; x < p.W - 7; x += 7)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != p.main || !Chance(0.4f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int i = 0; i < pits.Count && ok; i++) if ((pits[i] - v).magnitude < pitR[i] + 2f) ok = false;
+                    if (!ok || H_Near(p, c, 3) > 0 || !G_Room(p, ruts, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, ruts, c.x, c.z);
+                }
+        }
+
+        // (round 526) how many things stand within r of c
+        static int H_Near(PitPlan p, IntVec3 c, int r)
+        {
+            int n = 0;
+            for (int dx = -r; dx <= r; dx++)
+                for (int dz = -r; dz <= r; dz++)
+                {
+                    IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                    if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) n++;
+                }
+            return n;
         }
 
         // ---------------------------------------------------------------- the black maw

@@ -307,4 +307,32 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 526: the moonlit hollow's crater floors and grey plain (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ImpactGlass</defName>
+    <label>impact glass</label>
+    <description>On the sunlit floor of a crater, glass: bottle-green and black, splashed out in drops and threads and little pools where the strike that made the crater melted the dust, and it set before it could run. Some of the drops are perfect beads, some are dumbbells, some are teardrops with a tail. They crunch underfoot. Taken apart: a handful of the glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ImpactGlass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 526: the moonlit hollow's crater floors and grey plain (PitPlacesH.cs, the end of HollowLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RoverTracks</defName>
+    <label>cart ruts</label>
+    <description>Two parallel ruts pressed into the grey dust of the hollow, the width of a cart apart, with the chevron tread of wire-mesh wheels in the bottom of them, crisp as the day the walkers drove them. They go off between the craters and come back. Nothing here fills them in. Taken apart: now and then a bolt that shook loose.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RoverTracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
