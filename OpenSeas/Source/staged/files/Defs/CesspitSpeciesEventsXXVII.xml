@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXVII (PitSpeciesEventsXXVII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RaceHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>at the tumblers' race home</label>
+        <description>The tumblers in the drowned pigeon loft all went up at once and came down tumbling together, and the old racing clock rang for the first one home. We cheered. I don't know which one won. I don't think it matters.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_StaredDown</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stared down a pupilfish</label>
+        <description>A pupilfish on the open eye looked at me and I looked back and I did not blink, and in the end it did. The whole eye looked away. I won a staring contest with an eye.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BlinkedFirst</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>blinked first</label>
+        <description>A pupilfish on the open eye held my gaze and I blinked first. It kept looking at me afterwards as if it had learnt something about me.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
