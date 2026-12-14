@@ -5982,6 +5982,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref iceCups, "iceCups");
             Scribe_Values.Look(ref syrupCups, "osSyrupCups", 0);
             SeasonSyrupExpose();                                       // THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309)
+            RedCupJarExpose();                                         // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -10310,6 +10311,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate that did not go up: " + e, 81241399); }
             try { LanternsBack(); }      // THE LANTERN WALK HOME (BarLanternWalk.cs, backlog 366): the lanterns back in the morning
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lanterns back: " + e, 81241408); }
+            try { RedJarTick(); }      // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the red cup's jar: " + e, 81241417); }
             try { BarRunnerGossip.Tick(this); }      // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's gossip: " + e, 81241368); }
             try { SettlingLanternsTold(); }      // SETTLING UP LANTERNS (BarSettlingLanterns.cs, backlog 62)
@@ -15966,12 +15969,15 @@ namespace OpenSeas
                 bool summer = !feast && !rival && season == 1, spring = !feast && !rival && season == 0;
                 int syrupKind = 0;
                 Thing syrup = summer || spring ? SeasonSyrup(season, out syrupKind) : null;
-                Thing ice = (summer && (purse <= Diners.Ordinary || syrup != null)) || (spring && syrup != null) ? InReach(IceName) : null;
-                if (ice == null) { syrup = null; syrupKind = 0; }
+                bool fromJar = !feast && !rival && RedJarFor(diner);      // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368): a child's ice from the jar kept back
+                if (fromJar) { syrup = null; syrupKind = SyrupBerry; }
+                Thing ice = fromJar || (summer && (purse <= Diners.Ordinary || syrup != null)) || (spring && syrup != null) ? InReach(IceName) : null;
+                if (ice == null) { syrup = null; syrupKind = 0; fromJar = false; }
                 int cupYear = GenLocalDate.Year(Map);
                 redCupTip = 0f;
                 if (summer && BarRedCup.Asks(diner, cupYear))      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310): their people come back asking for it
                 {
+                    RedCupAskedHere();      // THE RED CUP'S OWN JAR (backlog 368)
                     if (ice != null && syrupKind == SyrupBerry)
                     {
                         stars = Mathf.Min(5f, stars + 0.5f); redCupTip = 0.25f; why += ", and they had come back for the red cup a child of theirs remembered";
@@ -15981,18 +15987,22 @@ namespace OpenSeas
                 }
                 if (ice != null)
                 {
-                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f);
+                    price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
                     string cup = "a cup of shaved ice after";
-                    if (syrup != null)
+                    if (syrup != null || fromJar)
                     {
-                        UseNote(syrup);
-                        Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
-                        if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+                        if (fromJar) redJar--;
+                        else
+                        {
+                            UseNote(syrup);
+                            Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
+                            if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+                        }
                         SyrupCounted(syrupKind);
-                        cup = "a cup of shaved ice after, " + SyrupCup(syrupKind);
+                        cup = "a cup of shaved ice after, " + SyrupCup(syrupKind) + (fromJar ? " from the jar kept back for the red cup" : "");
                         if (syrupKind == SyrupCitron && taste == Diners.Raw) { stars = Mathf.Min(5f, stars + 0.25f); cup += ", and they like it sour"; }
                         if (syrupKind == SyrupBerry && diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
                     }
@@ -17049,6 +17059,8 @@ if (BarProgress.FishOfDay != null)
                     sb.AppendLine((si == 1 ? "Summer" : "Spring") + ", ice and syrup in reach: the shaved ice goes out " + SyrupCup(sk) + (si == 1 ? ", to every purse," : "") + " at double.");
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the syrup line: " + e, 81241128); }
+            try { RedJarPane(sb); }      // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the red cup's jar line: " + e, 81241418); }
             if (Spawned && pourSake && HotSake)
             {
                 Thing pot = null;

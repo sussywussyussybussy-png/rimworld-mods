@@ -6616,6 +6616,7 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 375. **The crate's rescuer lights the first.** A colonist who got a crate out of the fire is asked to light the first rocket of the next festival night with a crate in stock: the crowd counts them down, and the night's fame rises a quarter point more for the story told over it.
 376. **A lantern not brought back.** A lantern taken home on the lantern walk that does not come back the next morning means its regular has had a bad night: their people are asked after by the next trader, and if the regular comes again within the season they bring the lantern mended and a dish of their own cooking for the house.
 377. **The glow cup.** Berries from the pit's drowned garden, boiled down, make a syrup that glows faintly blue in the jar: a cup of shaved ice with it on glows on the counter after dark, sold to the curious at triple, and a diner who drinks it by night sees the bar's lanterns ringed with light until morning.
+378. **The jar runs dry.** A child who asks at a bar whose red cup's jar is empty, in winter with no berry syrup anywhere, is given a cup of ice with a single berry on top by the host instead, worth a quarter star where the red cup is worth half; the child remembers the berry, and the next spring's first jar of syrup is poured for them before anyone.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6656,6 +6657,10 @@ Backlog 366 (BarLanternWalk.cs): the regulars who settle their slate under the l
 ### Cloud bar round (14 Dec), the syrup of the season
 
 Backlog 309 (BarSeasonSyrup.cs): citron syrup for the spring ice, and an agave syrup that keeps a year and stands in for the others. New idea 377.
+
+### Cloud bar round (14 Dec), the red cup's own jar
+
+Backlog 368 (BarRedCupJar.cs): a jar of berry syrup kept back for the children after the red cup has been asked for three times. New idea 378.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7119,7 +7124,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 365. ~~**The slate's last name.**~~ Done 14 Dec (cloud): BarPaidUp.cs. The settling regular pays that meal in cash; diners at that bar get +0.25 star for the week; the first new tab gets OS_ChaffedUnderPaidUp (-1) and takes PAID UP down.
 366. ~~**The lantern walk home.**~~ Done 14 Dec (cloud): BarLanternWalk.cs. Every regular who settles their slate under the settling up lanterns is remembered for the evening; at closing, if any did, they go home together with a lantern each (a message naming them, OS_LanternWalkHome +3 for a day to those still on the map), and the lanterns are out for the night (saved). From six the next morning they are back on the step, with 4 silver a lantern and up to 10 over in one of them.
 367. **The runner's own taste.** A runner whose word turned out to be gossip twice is known at the bar for it: the board marks their news "(that runner again)", and the cook may let it pass; a runner who has been right five times running is trusted, and their news sells a quarter star better.
-368. **The red cup's own jar.** A bar whose red cup has been asked for three times keeps a jar of syrup back for it: never sold over the counter, only poured for a child, and the pane says how many are left in it.
+368. ~~**The red cup's own jar.**~~ Done 14 Dec (cloud): BarRedCupJar.cs. Once the red cup has been asked for three times at a bar (counted there, whether it went out or not), the host keeps a jar back under the counter: once a day a jar of berry syrup goes from the stock into it, up to three cups. A child at the bar has their ice poured red from it in any season, with ice in reach and nothing on the shelf, at double. The pane says how many cups are left. A colony child counts as well as a visiting one. New idea 378.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
