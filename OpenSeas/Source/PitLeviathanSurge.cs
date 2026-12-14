@@ -44,6 +44,7 @@ namespace OpenSeas
                 case "ZodiacRay": return "it falls on you";
                 case "TheOther": return "it steps through the glass";
                 case "Hoardmother": return "she hauls herself across the floor";
+                case "Stormwing": return "it comes down out of the banks";
                 default: return "it surges";
             }
         }

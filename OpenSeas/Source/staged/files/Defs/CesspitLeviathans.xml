@@ -3339,4 +3339,55 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Stormwing (the drowned sky, brought by the gathering storm; PitStormwing.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Stormwing</defName>
+    <label>Stormwing</label>
+    <description>The storm ray of the drowned sky, as wide as a cloudbank: slate grey above, the white of a thunderhead's top along the leading edges of its wings, its belly lit from inside by the storm it carries, and a long whip of a tail that ends in a barb like a lightning rod. The weathervanes in the banks all point at wherever it is. Its flesh under the grey skin is pale and close-grained, like the best skate, and smells of rain.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Stormwing</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its barb, a trophy -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitStormwingBarb</defName>
+    <label>Stormwing's barb</label>
+    <description>The barb from the end of the Stormwing's tail: a spike of grey horn as long as a man, ridged like a lightning rod and shot through its length with a vein of something like copper. It is never quite still on its stand. A lamp brought near it flickers, and on a stormy night there is a little blue light at its point.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitStormwingBarb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(150,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

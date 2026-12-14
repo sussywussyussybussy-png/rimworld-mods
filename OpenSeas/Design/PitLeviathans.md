@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twelve.
+  are a minority: two of thirteen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -348,6 +348,36 @@ before it. The leviathan's road was not given one, because it already has its ow
   the pearl flower makes its eater ink-slick for a day (`OS_PitInkSlick`: her grasp slides off them, her ink cannot
   blind them, move speed +0.1); the takoyaki gives many hands (`OS_PitManyHands`: work speed +0.15).
 - **Built (14 Dec, cloud):** `Hoardmother` in `PitHoardmother.cs`. Art `tools/cesspit-art/art_hoardmother.py`.
+
+### 11. The Stormwing — the drowned sky
+
+- **What it is:** what the weathervanes in the drowned sky's banks all point at. A ray as wide as a cloudbank, its wings
+  swept back to points; slate grey above, mottled like a storm seen from above, the white of a thunderhead heaped along
+  their leading edges; its belly lit from inside by the storm it carries, the forks of lightning showing through the
+  skin of its back; a long whip tail ending in a ridged barb with a blue spark at the point. The ball lightning in the
+  thunderheads is its, shed as it passes over; the rain is where it has been.
+- **Why it comes:** a natural leviathan, not summoned. The storm gathers by itself while divers are on the layer (0.006
+  a check, about 1.4 a day), faster when they meddle: every ball lightning taken 2.5, every weathervane taken down 1.
+  It never forgets. At 8 (6 once it has been driven off) the omen.
+- **Omen:** every weathervane on the layer swings round at once to point at the same bank, and the hair stands up on
+  every diver's arms.
+- **On the layer, the sky answers it:** ball lightning near a diver discharges: every 560 ticks (360 enraged) a disc
+  round each ball within 6 of a diver, three at once (five enraged), warned 120: burn 6-10, a stun of 30. Take the ball
+  lightning down and it cannot.
+- **Moves:** *Stoop* (a diver 8-30 off: a long lane from it through them and 6 on, up to 26, warned 150: it comes down
+  along it, blunt 14-22, a stun of 60, and ends where the lane ends), *Strike* (a disc under each of up to three divers
+  within 30, warned 110 and 20 more for each after the first: burn 10-16, a stun of 60; one move in three when it could
+  stoop), *Gust* (a diver within 7: a fan of five short lanes from it, warned 90: blunt 4-8, a stun of 30, and whoever is
+  caught is thrown 5 cells back).
+- **Signature, the anvil:** a ring of eight strikes round the diver (ten at the last stand), each 14 ticks after the
+  last, and from the second phase one more in the middle after them.
+- **Volley:** a trail, *the lightning walks after you*. **Desperation:** rain, *the whole storm breaks*. **Surge:** *it
+  comes down out of the banks*. **Brood:** it turns over with its belly alight, and the sky's creatures come down.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its barb (`OS_PitStormwingBarb`, a trophy that glows a little, and the trophy of its trophy night), and what
+  the storms took up and it swallowed (silver 60-140, components 3-6, plasteel 10-25). The ball lightning on the layer
+  dims when it dies.
+- **Built (14 Dec, cloud):** `Stormwing` in `PitStormwing.cs`. Art `tools/cesspit-art/art_stormwing.py`.
 
 ## The summoned
 

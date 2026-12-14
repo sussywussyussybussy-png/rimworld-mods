@@ -47,6 +47,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Steeple Crab's city: " + e, 81241118); }
             try { Hoardmother.Robbed(previousMap, parent.Position, parent.def.defName); }      // taken from the Hoardmother's garden (PitHoardmother.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Hoardmother's garden: " + e, 81241379); }
+            try { Stormwing.Taken(previousMap, parent.Position, parent.def.defName); }      // taken from the Stormwing's sky (PitStormwing.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Stormwing's sky: " + e, 81241387); }
             try
             {
                 IntVec3 at = parent.Position;
@@ -321,6 +323,7 @@ namespace OpenSeas
             { "LostKite",      new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },
             { "Weathervanes",  new[] { Y("Steel", 2, 4) } },              // round 512: the drowned sky's banks and bow
             { "SpiltColours",  new[] { Y("OS_PitGlass", 1, 2) } },
+            { "BallLightning", new[] { Y("ComponentIndustrial", 0, 1) } },  // a spark caught in a jar; the Stormwing feels it go
             { "LostKiteLantern", new[] { Y("Cloth", 1, 2), Y("WoodLog", 0, 1) } },          // round 95: its night twin
             { "Lash",          new[] { Y("Cloth", 2, 4) } },
             { "LashWet",       new[] { Y("Cloth", 2, 4) } },                                   // round 93: its night twin
