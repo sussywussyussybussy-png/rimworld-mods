@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXVIII (PitStratumLifeXXVIII.cs, 14 Dec): one creature more by night for four more places of the cesspit. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Butterfish</defName>
+    <label>butterfish</label>
+    <description>A butterfish of the drowned kitchen: a round flat fish as thin as a knife edge, the colour of butter going to silver along the back and freckled all over with tiny dark spots, with long soft fins above and below, a deep fork in its tail and no fins at all on its belly. At night it slips along the cold stoves and settles wherever the butter was kept.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Butterfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Cardinalfish</defName>
+    <label>cardinalfish</label>
+    <description>A cardinalfish of the salt cathedral: a little rose-red fish with great dark eyes, two dorsal fins standing well apart, a forked tail and a white bar at its root. At night they hang in the nave in rows facing the light under the floor, like a congregation, and the fathers keep the eggs in their mouths until they hatch.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Cardinalfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Goldfish</defName>
+    <label>goldfish</label>
+    <description>A goldfish of the wishing floor: a round fancy goldfish, red-gold with a white saddle over its back, a tall fin and a double tail trailing behind it in veils like a party dress. It comes up out of the coins at night as if somebody's wish had been for it, and perhaps it was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Goldfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Axolotl</defName>
+    <label>axolotl</label>
+    <description>An axolotl of the upturned aquarium: a pale pink salamander that never grew up, with three feathery red gills either side of its wide head, a smile, four small hands and a tail finned above and below. It has let itself into one of the dry rooms behind the glass, and whatever it loses, a hand, a gill, it grows back whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Axolotl</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Vespers</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>evensong in the salt cathedral</label>
+        <description>Little red fish hung in rows in the nave of the salt cathedral, facing the light under the floor, still as a congregation, and I stood at the end of a row with them until the light came round. I feel quiet all through.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
