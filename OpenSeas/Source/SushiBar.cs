@@ -4916,6 +4916,7 @@ namespace OpenSeas
         public int stallAt, stallSold, stallSilver; // FESTIVAL STALL: next sale's tick; plates and silver this festival
         public bool whiteWorks;                     // FIREWORKS FOR A WEDDING: the bursts still to go up are white and gold
         public bool finaleWorks;                    // THE FINALE: twenty bursts, the last all at once (backlog 301)
+        public bool crateWentUp;                    // A CRATE GONE UP: the next festival is the one where it went up (backlog 302, BarCrateWentUp.cs)
         public bool weddingCake;                    // the centrepiece has been served
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
@@ -6321,6 +6322,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref fireworks, "fireworks");
             Scribe_Values.Look(ref whiteWorks, "whiteWorks");
             Scribe_Values.Look(ref finaleWorks, "osFinaleWorks");
+            Scribe_Values.Look(ref crateWentUp, "osCrateWentUp");
             Scribe_Values.Look(ref stallAt, "stallAt");
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
             Scribe_Values.Look(ref iceBellSold, "osIceBellSold", 0);
@@ -13084,6 +13086,16 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
             }
             else Messages.Message("The festival night at " + Label + " is over: " + festivalPlates + " plates" + (festivalPlates > 0 ? ", " + avg.ToString("0.0") + " stars on average" : "") + ". No fireworks this time (four plates and 4.5 stars are wanted, or 4 stars with a crate of fireworks in the bar's stock).", new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+            try      // A CRATE GONE UP (BarCrateWentUp.cs, backlog 302): the one where the crate went up
+            {
+                if (crateWentUp)
+                {
+                    crateWentUp = false;
+                    reputation = Mathf.Min(100f, reputation + Thing_FireworksCrate.CrateTaleFame);
+                    Messages.Message("All evening at " + Label + " it was \"the one where the crate went up\": everybody who was there told it, and everybody who was not wished they had been, and a few came just to hear it. The bar's name rises a little.", new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                }
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the one where the crate went up: " + e, 81241341); }
             try { PitLeviathanDishes.JarAtFestival(this, fireworks > 0); }      // THE JAR AT THE FESTIVAL (PitLeviathanDishes.cs, backlog 330)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar at the festival: " + e, 81241198); }
         }

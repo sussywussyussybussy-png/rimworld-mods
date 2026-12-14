@@ -8867,9 +8867,24 @@
     </stages>
   </ThoughtDef>
 
+  <!-- A CRATE GONE UP (backlog 302, BarCrateWentUp.cs): near a crate of fireworks when fire reached it. -->
+  <ThoughtDef>
+    <defName>OS_CrateWentUp</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the crate went up</label>
+        <description>A whole crate of fireworks went off right beside me, rockets going sideways along the ground and bangs in both ears. My hands are still shaking.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- FIREWORKS TO ORDER (backlog 32, SushiBar.cs): a crate of fireworks in the bar's stock lets them go up at four stars. -->
   <ThingDef ParentName="ResourceBase">
     <defName>OS_FireworksCrate</defName>
+    <thingClass>OpenSeas.Thing_FireworksCrate</thingClass>
     <label>crate of fireworks</label>
     <description>A small slatted crate packed in straw with a dozen paper rockets standing up in it, red and gold and white and blue, each on its stick with its fuse twisted at the top, and a red burst stencilled on the side. Kept in a sushi bar's stock, it goes up over the bar at the end of a festival or a wedding night that was good, if not quite perfect: four stars will do in place of four and a half. Keep it away from fire.</description>
     <graphicData>

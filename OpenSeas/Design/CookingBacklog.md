@@ -6581,6 +6581,10 @@ eight at once in a ring over the bar with the gong; the bar's name rises by 6 in
 bar's text says when a finale is ready. Weddings clear the flag. ErrorOnce 81241335. New idea added: 361, the finale
 remembered.
 
+### Cloud bar round (14 Dec), a crate gone up
+
+Backlog 302. A crate of fireworks reached by fire or a blast goes off where it lies: bursts, the bang, a stun and a bad memory for anyone within three cells, and the bar it was stocked for has a story for its next festival. ErrorOnce 81241340/41.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6977,7 +6981,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 299. **Ink letters.** A pot of squid ink and a cook with the artistic touch write the menu board in ink: menus written so are read by diners further off, and the queue grows.
 300. **The ink fight.** A frenzied or ferocious inky creature hurt in melee squirts ink: everyone next to it is blinded for a few seconds (a short hediff that cuts sight).
 301. ~~**The finale.** Two crates of fireworks in stock on a festival night of four and a half stars make a finale: twenty bursts in place of ten, the last all at once, and the bar's name rises by six in place of four.~~ Done 14 Dec (cloud): SushiBar.cs, finaleWorks.
-302. **A crate gone up.** A crate of fireworks caught by fire goes off where it lies: bursts and a scare for anyone within three cells, and the bar's next festival is talked of as "the one where the crate went up".
+302. ~~**A crate gone up.**~~ Done 14 Dec (cloud): the crate is its own thing class (Thing_FireworksCrate, BarCrateWentUp.cs) and goes off at the first touch of flame or a blast, before it can burn away: three bursts a crate in the stack (twelve at most), stuns everyone within three cells for 90 ticks, OS_CrateWentUp (-3, a day) for people; in a bar's reach, that bar's next festival is "the one where the crate went up", +1 name, once.
 303. ~~**Mended with gold.**~~ Done 13 Dec (cloud).
 304. ~~**The steady hand.**~~ Done 13 Dec (cloud).
 305. **The cup on its hook.** The honoured regulars' own cups hang on a little rack drawn beside the jade set, one hook each; a regular who lapses has their cup turned down on its hook until they come back.
@@ -7037,6 +7041,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 359. **The grave kept.** A slayer's grave that has had the bowl set on it three years running grows a little cairn of the leviathan's smaller bones; a visitor who sees it asks who lies there, and the bar's name rises when they are told.
 360. **The jaw that bites back.** A grudge jaw hung by a bar where the cook it hunted is still cooking clacks shut on its own on a stormy night: a scare for the nearest diner, and the cook takes a small bad memory ("it still knows me"), unless they have since released a live fish of that kind.
 361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
+362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
