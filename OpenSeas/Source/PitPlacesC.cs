@@ -259,6 +259,39 @@ namespace OpenSeas
                         Put(p, t, c.x, c.z);
                     }
             }
+            // (round 478) still bare: the bed of the boating lake, the rose garden's beds and the slope by the keeper's
+            // hut, and patches of the open lawns. On the lake bed, the model yachts the children sailed, keeled over where the water left them, and the
+            // lilies dried flat on the mud; in the rose garden's beds, the roses run wild; and round the hut, the leaves
+            // the keeper raked into heaps and never carted. Never near the middle or crowding what is down
+            {
+                ThingDef yachtD = F("ModelYachts"), lilyD = F("DryLilies"), roseD = F("RoseBeds"), leafD = F("RakedLeaves"), dandD = F("Dandelions");
+                Vector3 isle = L + new Vector3(-4f, 0f, -2f), hutV = new Vector3(hut.CenterCell.x, 0f, hut.CenterCell.z);
+                bool roses = park.Contains(rg.ToIntVec3()) && rg.x - 16f > park.minX && rg.z + 16f < park.maxZ;
+                for (int z = 8; z < p.H - 8; z += 5)
+                    for (int x = 8; x < p.W - 8; x += 5)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                        Vector3 v = p.V(c);
+                        TerrainDef tt = c.GetTerrain(p.map);
+                        ThingDef what = null;
+                        if (wet(v) && tt == p.lo && (v - isle).magnitude > 5f) what = Chance(0.3f) ? yachtD : Chance(0.55f) ? lilyD : null;
+                        else if (roses && tt == p.lo && (v - rg).magnitude < 12f) { if (Chance(0.7f)) what = roseD; }
+                        else if ((v - hutV).magnitude < 26f && !hut.ExpandedBy(2).Contains(c) && (tt == p.main || tt == p.lo)) { if (Chance(0.5f)) what = leafD; }
+                        else if (tt == p.main && Chance(0.09f)) what = dandD;                         // and on the open lawns, the dandelions the mowers missed
+                        if (what == null) continue;
+                        bool ok = true;
+                        for (int dx = -1; dx <= 1 && ok; dx++)
+                            for (int dz = -1; dz <= 1 && ok; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                            }
+                        if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+            }
         }
 
         // a line of wax figures on their plinths against a wall at z (dz: into the room), a velvet rope in front of them,

@@ -634,4 +634,60 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ModelYachts</defName>
+    <label>model yachts</label>
+    <description>Model yachts on the bed of the boating lake, keeled over on the mud where the water left them: a white one with a red sail still set, a blue one with its mast broken, each with a name painted on its stern in a child's careful letters. Somebody was going to come back for them with a long stick. Taken apart: a little wood and sailcloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ModelYachts</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DryLilies</defName>
+    <label>dried water lilies</label>
+    <description>Water lilies dried flat on the cracked mud of the boating lake: the round pads gone brown and papery with their notch still in them, a white flower pressed among them like a flower in a book. Taken apart: dry leaves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DryLilies</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RoseBeds</defName>
+    <label>roses run wild</label>
+    <description>The roses in the rose garden's beds, gone wild: long briars arching over the edge of the bed, hips where the flowers were, and still, here and there, a rose open, dark red, with no scent at all down here. Taken apart: briars, and a handful of rose hips.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RoseBeds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 478: the bandstand's park (PitPlacesC.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RakedLeaves</defName>
+    <label>raked leaves</label>
+    <description>Leaves raked into heaps on the grass by the park keeper's hut and never carted off: plane and chestnut and lime, brown and gold, a rake left leaning on one heap and a barrow tipped by another. The keeper meant to burn them on a still day. Taken apart: dry leaves.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RakedLeaves</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
