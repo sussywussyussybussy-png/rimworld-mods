@@ -33,6 +33,14 @@
 // clacks while he is there (a stormy night; Storm), he laughs until he cries and pays double again (VisitPay * 2 more),
 // the bar's name rises by KeptFame, and from then on his drawing's laugh is worth twice as much in the review (to
 // SketchCapLaughed). Saved on the jaw (osVisitYear, osVisitUntil, osVisitLaughed). ErrorOnce 81241476 (the visit).
+// The fishmonger's apprentice (backlog 388, Apprentice): in any winter after the year he laughed, the crate comes on the
+// back of his apprentice, a nervous lad who has heard the story so often he will not sit under the jaw. The host
+// chooses (a dialog): seat him under it anyway, or by the door. By the door he eats and goes, and comes again next
+// winter. Under the jaw he sits out his supper (ApprenticeHours); if the jaw clacks over him before it is done (Storm)
+// he is out of the door with his plate in his hands and the regulars laugh (the bar's name +1), and he comes again next
+// winter; if he stays to the end he is the fishmonger's man for life (Sworn): the crates are half as big again from then
+// on (CrateCount * 3 / 2) and he carries them himself. Saved on the jaw (osLaughYear, osApprenticeYear,
+// osApprenticeUntil, osApprenticeSworn, osApprenticeFled). ErrorOnce 81241496 (the apprentice).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -58,6 +66,11 @@ namespace OpenSeas
         public int visitYear = -1;      // THE FISHMONGER'S VISIT: the last summer he came to eat
         public int visitUntil;          // he is at the bar until then
         public bool visitLaughed;       // the jaw clacked while he was there
+        public int laughYear = -1;      // THE FISHMONGER'S APPRENTICE: the year he laughed
+        public int apprenticeYear = -1; // the last winter the apprentice brought the crate
+        public int apprenticeUntil;     // the apprentice is at his supper under the jaw until then
+        public bool apprenticeSworn;    // he sat it out: the fishmonger's man for life
+        public int apprenticeFled;      // the times the jaw has clacked him out of the door
         public override void ExposeData()
         {
             base.ExposeData();
@@ -74,6 +87,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref visitYear, "osVisitYear", -1);
             Scribe_Values.Look(ref visitUntil, "osVisitUntil", 0);
             Scribe_Values.Look(ref visitLaughed, "osVisitLaughed", false);
+            Scribe_Values.Look(ref laughYear, "osLaughYear", -1);
+            Scribe_Values.Look(ref apprenticeYear, "osApprenticeYear", -1);
+            Scribe_Values.Look(ref apprenticeUntil, "osApprenticeUntil", 0);
+            Scribe_Values.Look(ref apprenticeSworn, "osApprenticeSworn", false);
+            Scribe_Values.Look(ref apprenticeFled, "osApprenticeFled", 0);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
             Scribe_Values.Look(ref cook, "osCook");
@@ -211,6 +230,7 @@ namespace OpenSeas
             }
             if (since) Remember(cook, "OS_JawKnowsMe");
             if (!j.visitLaughed && Find.TickManager.TicksGame < j.visitUntil) Laughed(bar, j);      // THE FISHMONGER'S VISIT (backlog 385)
+            if (j.apprenticeUntil > 0 && Find.TickManager.TicksGame < j.apprenticeUntil) Fled(bar, j);      // THE FISHMONGER'S APPRENTICE (backlog 388)
             MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 0.8f), bar.Map, "*CLACK*", new Color(0.9f, 0.9f, 1f), 3.5f);
             Messages.Message("The storm was right over " + bar.LabelCap + " when the jaw of the legendary " + j.fish + " on the wall clacked shut on its own, loud as a dropped tray" + (near != null ? ", and " + near.LabelShort + ", nearest to it, nearly went over backwards" : "") + "." + (cook == null ? "" : since ? " " + cook.LabelShort + " has gone on cooking its kind, and says it still knows them." : " " + cook.LabelShort + " has not cooked one of its kind since it died, and only smiled."),
                 new LookTargets(j), MessageTypeDefOf.NeutralEvent, false);
@@ -226,6 +246,8 @@ namespace OpenSeas
             if (j == null) return;
             if (j.turnedDown >= 2)
             {
+                try { if (j.apprenticeUntil > 0 && Find.TickManager.TicksGame >= j.apprenticeUntil) Sworn(bar, j); }      // THE FISHMONGER'S APPRENTICE (backlog 388)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's apprentice: " + e, 81241496); }
                 WinterCrate(bar, j);
                 try { if (j.sketchGiven) Visit(bar, j); }      // THE FISHMONGER'S VISIT (backlog 385)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's visit: " + e, 81241476); }
@@ -320,7 +342,9 @@ namespace OpenSeas
                 if (fish.Count == 0) return;
                 fish.Sort(delegate(ThingDef a, ThingDef b) { return b.BaseMarketValue.CompareTo(a.BaseMarketValue); });
                 ThingDef best = fish[Rand.Range(0, Mathf.Min(CrateBest, fish.Count))];
-                int n = CrateCount;
+                int count = j.apprenticeSworn ? CrateCount * 3 / 2 : CrateCount;
+                bool bringer = j.visitLaughed && !j.apprenticeSworn && GenLocalDate.Year(map) > j.laughYear;     // THE FISHMONGER'S APPRENTICE (backlog 388)
+                int n = count;
                 while (n > 0)
                 {
                     Thing t = ThingMaker.MakeThing(best);
@@ -328,7 +352,8 @@ namespace OpenSeas
                     n -= t.stackCount;
                     GenPlace.TryPlaceThing(t, bar.Position, map, ThingPlaceMode.Near);
                 }
-                Messages.Message("A crate of fish has come to the door of " + bar.LabelCap + ": " + CrateCount + " " + best.label + ", packed in ice and weed, the best on the fishmonger's slab, with his mark chalked on the lid. Every winter, out of respect, for the jaw the house would not sell him.",
+                if (bringer) Apprentice(bar, j, count, best.label);
+                else Messages.Message("A crate of fish has come to the door of " + bar.LabelCap + ": " + count + " " + best.label + ", packed in ice and weed, the best on the fishmonger's slab, with his mark chalked on the lid. Every winter, out of respect, for the jaw the house would not sell him." + (j.apprenticeSworn ? " His apprentice carried it in himself, sat down under the jaw for a bowl of something hot without being asked, and went home; the crate is half as big again since the lad became his man." : ""),
                     new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's winter crate: " + e, 81241440); }
@@ -377,12 +402,55 @@ namespace OpenSeas
         static void Laughed(Building_SushiBar bar, Building_GrudgeJaw j)
         {
             j.visitLaughed = true;
+            j.laughYear = GenLocalDate.Year(bar.Map);
             Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
             silver.stackCount = VisitPay * 2;
             GenPlace.TryPlaceThing(silver, bar.Position, bar.Map, ThingPlaceMode.Near);
             bar.reputation = Mathf.Min(100f, bar.reputation + KeptFame);
             MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), bar.Map, "*he laughs until he cries*", new Color(1f, 0.9f, 0.6f), 4f);
             Messages.Message("The jaw clacked shut over the fishmonger's head with the storm right overhead, and he went over backwards off his stool, and lay there on the floor of " + bar.LabelCap + " laughing until he cried. He has paid for his supper again, double, " + (VisitPay * 2) + " silver, \"for the show\", and he will tell it in his town for the rest of his life. From now on, everyone who has been to his town laughs twice as hard at his drawing. The bar's name has risen.",
+                new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE FISHMONGER'S APPRENTICE (backlog 388): the crate comes on the lad's back, and he will not sit under the jaw
+        public const int ApprenticeHours = 6;
+        public const float FledFame = 1f;
+        static void Apprentice(Building_SushiBar bar, Building_GrudgeJaw j, int count, string fishLabel)
+        {
+            Map map = bar.Map;
+            j.apprenticeYear = GenLocalDate.Year(map);
+            DiaNode root = new DiaNode("The fishmonger's crate has come to the door of " + bar.LabelCap + " on the back of his apprentice, a thin nervous lad with chapped hands: " + count + " " + fishLabel + ", packed in ice and weed. He has been sent to eat a supper on the house's account and come home with the crate's thanks. He has heard the story of the jaw so many times in his master's shop that he stands in the doorway and will not come any further in, and when he is shown to a seat he looks at the stool under the jaw of the legendary " + j.fish + " and goes white."
+                + (j.apprenticeFled > 0 ? "\n\nIt is the same lad as before. He remembers. So does the jaw." : ""));
+            DiaOption under = new DiaOption("Seat him under the jaw anyway");
+            under.action = delegate { j.apprenticeUntil = Find.TickManager.TicksGame + ApprenticeHours * GenDate.TicksPerHour; };
+            under.link = new DiaNode("He sits under it as if the stool were hot, and keeps his eyes on his bowl, and does not look up once. If he stays to the end of his supper, the regulars say, he is a man. If the jaw clacks over him first, the regulars say, they would not blame him.");
+            under.link.options.Add(DiaOption.DefaultOK);
+            DiaOption door = new DiaOption("Seat him by the door");
+            door.link = new DiaNode("He eats by the door with his coat on, fast, and thanks the host twice, and is gone before his bowl is cold. He will be back next winter with the next crate. The jaw watches him go.");
+            door.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(under);
+            root.options.Add(door);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The fishmonger's apprentice"));
+        }
+
+        // the jaw clacked over him before his supper was done
+        static void Fled(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            j.apprenticeUntil = 0;
+            j.apprenticeFled++;
+            bar.reputation = Mathf.Min(100f, bar.reputation + FledFame);
+            MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), bar.Map, "*out of the door*", new Color(1f, 0.9f, 0.6f), 4f);
+            Messages.Message("The jaw clacked shut over the fishmonger's apprentice before he had finished his supper, and he was out of the door of " + bar.LabelCap + " and halfway down the road with his bowl still in his hands before the noise had stopped. The regulars laughed until they had to sit down, and then went out to look for him. He will be back next winter with the next crate, and he will have to try again. The bar's name has risen a little.",
+                new LookTargets(j), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // he sat it out: the fishmonger's man for life
+        static void Sworn(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            j.apprenticeUntil = 0;
+            j.apprenticeSworn = true;
+            MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), bar.Map, "*he stayed*", new Color(0.9f, 1f, 0.8f), 4f);
+            Messages.Message("The fishmonger's apprentice sat out his whole supper under the jaw of the legendary " + j.fish + " at " + bar.LabelCap + ", to the last spoonful, and the jaw never moved. When he stood up the regulars clapped him to the door. His master will hear of it before he is home: a lad who will sit under that jaw is the fishmonger's man for life, and from now on the winter crates will be half as big again, and he will carry them himself.",
                 new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -420,7 +488,7 @@ namespace OpenSeas
             Building_GrudgeJaw j = Best(bar);
             if (j == null) return null;
             return "The jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook) + " hangs in reach: diners love the story (+" + JawStars.ToString("0.0#") + " stars, +" + JawCookStars.ToString("0.0#") + " more for " + (j.cook ?? "its cook") + "'s dishes)."
-                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" + (j.sketchGiven ? "; his drawing of his slab, the jaw drawn over it and \"next year?\" under it, makes those who know his town laugh" + (SketchNear(bar) ? "" : ", if it is hung by the bar") + (j.visitLaughed ? "; he came to eat one summer, and the jaw clacked over him, and he laughed until he cried" : j.visitYear >= 0 ? "; he came to eat one summer, under the jaw" : "") : "") : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
+                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" + (j.sketchGiven ? "; his drawing of his slab, the jaw drawn over it and \"next year?\" under it, makes those who know his town laugh" + (SketchNear(bar) ? "" : ", if it is hung by the bar") + (j.visitLaughed ? "; he came to eat one summer, and the jaw clacked over him, and he laughed until he cried" + (j.apprenticeSworn ? "; his apprentice sat out a supper under it, and is his man for life, and the crates are half as big again" : j.apprenticeFled > 0 ? "; his apprentice has been clacked out of the door " + (j.apprenticeFled == 1 ? "once" : j.apprenticeFled + " times") : "") : j.visitYear >= 0 ? "; he came to eat one summer, under the jaw" : "") : "") : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
         }
     }
 }
