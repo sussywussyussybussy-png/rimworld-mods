@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirty-two.
+  are a minority: two of thirty-three.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -1147,6 +1147,50 @@ before it. The leviathan's road was not given one, because it already has its ow
   - *Groundskeeper claw sashimi* (raw): the meat of its great claw, sweet and cold, in long strands over shaved ice.
     For a day the garden gives its eater more (`OS_PitGroundskeeperYield`: PlantHarvestYield +0.1).
 - **Built (14 Dec, cloud):** `Groundskeeper` in `PitGroundskeeper.cs`. Art `tools/cesspit-art/art_groundskeeper.py`.
+
+### 31. The Skyhorn — the aurora shelf
+
+- **What it is:** a narwhal as long as a ship, slate grey mottled white like old ice. Out of its head grows a spiral
+  tusk three men long that glows the green of the lights overhead, the aurora running up and down it in waves. It is
+  the old bull of the narwhal pods, and the shelf is its. The watchers who camped on the shelf cut its tally on their
+  stones, and the last line on every stone is the same: the horn came. Divers call it the Skyhorn.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are on the shelf, 0.01 a check.
+  It comes sooner when they rob the watchers' camp or break the floes (a tally stone, the light jars, a seal hole, a
+  sledge, lit or not: 1). It comes soonest when they kill one of its narwhals (2). At 6 (4 once it has been driven
+  off), the omen.
+- **Omen:** the lights overhead go still, every curtain at once. From far off under the ice comes a long whistle, the
+  sound narwhals make, but deeper than any narwhal. The pods go quiet and all turn one way.
+- **How it moves, the breach:** a diver more than 17 off, about one time in two, and a pool of light 3.2 across
+  gathers where they stand (blunt 10-15, a stun of 40, from 110). It dives and comes up there. A ring of ice bursts
+  round it 40 later, from 3.4 to 5.6 out (frostbite 5-8, a stun of 25, chilled). Get out of the pool, and then not
+  too far out.
+- **Moves:**
+  - *The tusk* (a diver within 10, three times in five): it lunges, its tusk a lance of light down a lane 18 long at
+    them, from 90. Stab 10-16, a stun of 30. Step off the line. Enraged, two more lances 35 later, 20 degrees either
+    side of the first.
+  - *The curtains* (a diver within 22): seven long curtains of light come down round them, parallel, 2.6 apart: the
+    odd ones, then the even ones 60 later, from 110. Frostbite 5-9, a stun of 25, chilled. Stand between two, then step
+    into a spent one. Enraged, the odd ones again.
+  - *The song* (otherwise): it sings, and the song goes out from it in four rings, 4 apart, one every 30 from 90. Blunt
+    3-6, a long stun of 60. Step through each ring as it passes. Enraged, eight rings 2 apart, one every 15.
+- **Signature, the corona:** the lights draw into a crown over the diver. Twelve rays strike down round them in a star
+  (from 1.6 to 13 out, from 130), then another star turned half between 45 later. Then the heart of the crown comes
+  down where they stood, 2.4 across (frostbite 6-10, a stun of 30, chilled). Get out between the rays and out of the
+  middle. Enraged, a third star. At its last stand the tusk lunges as well.
+- **Volley:** a trail, *the lights fall*. **Desperation:** ripples, *the whole song at once*. **Surge:** *it breaches
+  straight up through you, tusk first*. **Brood:** it whistles long and low under the ice, and the things of the
+  aurora shelf come out to it.
+- **Fights to the end:** it is provoked as it comes, so it never leaves.
+- **Leaves:** its tusk (`OS_PitSkyhornTusk`: upright in an iron shoe, still glowing faintly green deep in the spiral;
+  the trophy of its trophy night), and the watchers' things it had broken through the ice for: silver 15-30, glass
+  6-10 (the light jars), jade 2-4.
+- **Dishes (14 Dec):**
+  - *Seared skyhorn* (cooked, also on a stove): its dark loin seared hard at the edges and sliced thin, red in the
+    middle, fanned on slate with radish and citrus soy. For a day its eater's aim is quick (`OS_PitSkyhornAim`:
+    AimingDelayFactor -0.25).
+  - *Skyhorn muktuk* (raw): its skin and the fat under it, cut raw in cubes on ice, the old food of the far north. For a
+    day its eater hunts unseen, the way the watchers did (`OS_PitSkyhornStealth`: HuntingStealth +0.3).
+- **Built (14 Dec, cloud):** `Skyhorn` in `PitSkyhorn.cs`. Art `tools/cesspit-art/art_skyhorn.py`.
 
 ## The summoned
 

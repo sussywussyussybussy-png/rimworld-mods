@@ -7083,4 +7083,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Skyhorn (the aurora shelf, sooner by robbing the watchers' camp or killing its narwhals; PitSkyhorn.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Skyhorn</defName>
+    <label>the Skyhorn</label>
+    <description>What the narwhal pods of the aurora shelf follow: a narwhal as long as a ship, slate grey mottled white like old ice, and out of its head a spiral tusk three men long that glows the green of the lights overhead, the aurora running up and down it in waves. The watchers who camped on the shelf cut its tally on their stones, and the last line on every stone is the same: the horn came. Its meat is dark and rich: sear the loin, or cut the skin and fat raw in cubes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Skyhorn</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSkyhornTusk</defName>
+    <label>the Skyhorn's tusk</label>
+    <description>The Skyhorn's tusk, three men long, a single spiral of ivory set upright in an iron shoe. Deep in the twist of it there is still a faint green, and on dark nights it moves, slowly, up and down, the way the lights move over the aurora shelf.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSkyhornTusk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>26</Beauty>
+      <Mass>25</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Skyhorn</defName>
+    <label>seared skyhorn</label>
+    <description>The Skyhorn's dark loin, seared hard at the edges over a fierce flame and sliced thin, raw and deep red in the middle of every slice, fanned on a slate with grated radish and a pool of citrus soy. Whoever eats it, their aim is quick for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSkyhorn</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SkyhornMuktuk</defName>
+    <label>skyhorn muktuk</label>
+    <description>The Skyhorn's skin, mottled grey and white, with the pink fat under it, cut raw into neat cubes and set out on ice, the old food of the far north: chewy, nutty, and the cold goes right out of you. Whoever eats it hunts for a day the way the watchers did, unseen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSkyhornMuktuk</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSkyhornAim</defName>
+    <label>quick aim</label>
+    <description>Seared skyhorn, and for a day the eater's aim is quick.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.4, 1, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <AimingDelayFactor>-0.25</AimingDelayFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitSkyhornStealth</defName>
+    <label>the watchers' patience</label>
+    <description>Skyhorn muktuk, and for a day the eater hunts unseen.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.9, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <HuntingStealth>0.3</HuntingStealth>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Skyhorn</defName>
+    <label>sear skyhorn</label>
+    <description>Sear the Skyhorn's dark loin hard at the edges, slice it thin and fan it on slate with radish and citrus soy. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Searing skyhorn.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Skyhorn</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Skyhorn</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Skyhorn>1</OS_Dish_Signature_Skyhorn>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SkyhornMuktuk</defName>
+    <label>make skyhorn muktuk</label>
+    <description>Cut the Skyhorn's skin and the fat under it raw into cubes and set them out on ice. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making skyhorn muktuk.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Skyhorn</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Skyhorn</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SkyhornMuktuk>1</OS_Dish_Signature_SkyhornMuktuk>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
