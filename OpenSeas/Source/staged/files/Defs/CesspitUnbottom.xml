@@ -270,4 +270,33 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 497 (PitPlacesH.UnbottomLayout): round the hole, and out on the widest slabs. -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SinkRipples</defName>
+    <label>sink ripples</label>
+    <description>Ripples in the silt, ring inside ring, every one of them running downhill towards the hole, as if water drained that way. No water moves here. Nothing has moved here for a long time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SinkRipples</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EndingTracks</defName>
+    <label>ending tracks</label>
+    <description>A line of bare footprints in the grit, walking in from the edge of the slab to the middle of it. There they stop. They do not go on, and they do not come back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EndingTracks</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>

@@ -1827,6 +1827,36 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 497) still 7% bare, most of it round the hole where the floor steps down, and out on the middles of
+            // the widest slabs. Round the hole the silt is drawn into rings of ripples that all run downhill, towards it,
+            // though no water moves there (SinkRipples); out on the slabs, a line of footprints walks in from the edge of
+            // a slab to the middle of it, and stops, and does not go on, and does not come back (EndingTracks). Never by a
+            // false hole, nor beside anything standing
+            ThingDef ripD = F("SinkRipples"), trackD = F("EndingTracks");
+            for (int sx = 9; ripD != null && trackD != null && sx < p.W - 7; sx += 5)
+                for (int sz = 9; sz < p.H - 7; sz += 5)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    float r = (p.V(c) - p.MidV).magnitude;
+                    if (r < p.keep + 1.5f) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    ThingDef what;
+                    if (r < p.keep + 22f) { if (!Chance(0.4f)) continue; what = ripD; }
+                    else if (tf == p.hi) { if (!Chance(0.08f)) continue; what = trackD; }
+                    else continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    for (int h = 0; h < holes.Count && ok; h++) if ((holes[h] - v).magnitude < holeR[h] + 6f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the leviathan's road
