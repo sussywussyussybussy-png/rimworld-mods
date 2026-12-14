@@ -407,6 +407,9 @@ namespace OpenSeas
             new Shift("Kneelers", "KneelersLit", 0.5f, false, null, null),                      // round 498: the gold thread catches the moon through the rose
             new Shift("CenserAsh", "CenserAshLit", 0.5f, false, null, null),                    // round 498: the resin grains glow red in the ash
             new Shift("CushionStars", "CushionStarsLit", 0.5f, false, null, null),              // round 498: the cream knobs glow a cold green
+            new Shift("SinkRipples", "SinkRipplesLit", 0.5f, false, null, null),                // round 502: the rings hold a faint violet light
+            new Shift("ScarTissue", "ScarTissueLit", 0.5f, false, null, null),                  // round 502: the new vessels in the scars glow red
+            new Shift("JettyCreels", "JettyCreelsLit", 0.5f, false, null, null),                // round 502: a little lamp burns on the stack
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

@@ -433,4 +433,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 502: the JettyCreels's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JettyCreelsLit</defName>
+    <label>jetty creels, lamp-lit</label>
+    <description>The jetty creels at night: whoever set them hung a little lamp on the stack for the night's catch, and it still burns, a yellow point on the jetty that lights the salt on the wicker and the brine lapping under the boards. Taken apart: a wicker creel and a lamp-glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JettyCreelsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,210,120,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

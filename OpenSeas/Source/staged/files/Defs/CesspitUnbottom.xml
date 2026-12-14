@@ -299,4 +299,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 502: the SinkRipples's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SinkRipplesLit</defName>
+    <label>sink ripples, glowing</label>
+    <description>The sink ripples at night: whatever went down through the floor here went down lit, and the rings it left still hold a little of it, faint violet circles in the dark spreading out from nothing, as slow as breathing. Taken apart: nothing; the rings close up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SinkRipplesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,120,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

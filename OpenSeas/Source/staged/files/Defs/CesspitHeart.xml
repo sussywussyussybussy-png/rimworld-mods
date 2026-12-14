@@ -292,4 +292,24 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 502: the ScarTissue's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ScarTissueLit</defName>
+    <label>scar tissue, pulsing</label>
+    <description>The scar tissue at night: the old wounds in the heart's wall have healed over pale, but after dark the new vessels in them fill and glow a dull red, beating with the slow beat of the walls. Taken apart: nothing; the glow goes out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ScarTissueLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,70,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
