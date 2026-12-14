@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 567 of the perfect cesspit: the salt cathedral's furnishings (PitPlacesF.cs, SaltLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltFont</defName>
+    <label>salt font</label>
+    <description>A font just inside the salt cathedral's doors, on the line of the nave: a deep basin cut out of a single block of rose salt, its rim worn into a dip where the miners touched it on their way down to the face and crossed themselves with the brine. It is still full of brine, so salt it holds up a hand laid on it. Taken apart: a good deal of the rose salt.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltFont</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SaltConfessional</defName>
+    <label>salt confessional</label>
+    <description>A confessional cut into the salt in the cathedral's aisle, between two of the saints' niches: two narrow stalls side by side like sentry boxes, each with its own little arched door, and between them a grille of salt worked so thin the lamplight comes through it rose. Whatever the miners told it, the salt kept. Taken apart: the salt, and the hinges.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SaltConfessional</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MinersTools</defName>
+    <label>miners' tools</label>
+    <description>What a salt miner left against the gallery wall at the end of their last shift, as if they would be back for it in the morning: a pick with its haft worn pale where the hands went, a lamp on a hook, a dented lunch tin with the lid on. The salt has grown over all of it a little, in white fur. Taken apart: the iron, and the haft.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MinersTools</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.25</fillPercent>
+  </ThingDef>
+</Defs>

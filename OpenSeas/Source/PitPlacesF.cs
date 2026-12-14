@@ -496,6 +496,54 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+
+            // Round 567: the cathedral's furnishings. Inside the doors, on the line of the nave, the font: a basin cut out of one
+            // block of rose salt, still full of brine, that the miners crossed themselves at on the way down to the face. In
+            // the aisles, between the saints, a few confessionals cut out of the salt wall like sentry boxes, a grille between
+            // the two halves. Out in the old workings, against the gallery walls, the tools the miners left at the end of their
+            // last shift: a pick, a lamp, a lunch tin, hung or leaned as if they would be back for them in the morning.
+            ThingDef fontD = F("SaltFont"), confD = F("SaltConfessional"), toolsD = F("MinersTools");
+            for (int t = 0; fontD != null && t < 8; t++)
+            {
+                IntVec3 c = new IntVec3(mx + (t % 2 == 0 ? 0 : (t % 4 == 1 ? -1 : 1)), 0, mz - south - 4 - t / 2);
+                if (!p.In(c) || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null || !G_Room(p, fontD, c, 1) || !G_Joined(p, c, 60)) continue;
+                Put(p, fontD, c.x, c.z);
+                break;
+            }
+            List<IntVec3> confAt = new List<IntVec3>();
+            for (int z = mz - south + 15; z < mz + north - 4; z += 14)
+            {
+                if (Mathf.Abs(z - mz) < 24) continue;
+                foreach (int sd in new[] { -1, 1 }) confAt.Add(new IntVec3(mx + sd * 17, 0, z));
+            }
+            confAt.Shuffle();
+            int wantConf = Rand.RangeInclusive(2, 4);
+            foreach (IntVec3 c in confAt)
+            {
+                if (confD == null || wantConf <= 0) break;
+                if (!p.In(c) || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null || !G_Room(p, confD, c, 0) || !G_Joined(p, c, 60)) continue;
+                Put(p, confD, c.x, c.z);
+                wantConf--;
+            }
+            int wantTools = Rand.RangeInclusive(3, 5);
+            List<Vector3> toolsAt = new List<Vector3>();
+            foreach (int i in along)
+            {
+                if (toolsD == null || toolsAt.Count >= wantTools) break;
+                IntVec3 c = (path[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1f, 2.5f)).ToIntVec3();
+                if (!p.In(c) || p.Solid(c) || p.Middle(c) || c.GetEdifice(p.map) != null || c.DistanceToEdge(p.map) < 7) continue;
+                if (kirk.Contains(c) && (Mathf.Abs(c.x - mx) <= 23 || Mathf.Abs(c.z - mz) <= 14 || c.z < mz - south)) continue;
+                bool wall = false;
+                foreach (IntVec3 q in GenAdj.AdjacentCells) { IntVec3 e = c + q; if (e.InBounds(p.map) && p.Solid(e)) { wall = true; break; } }
+                if (!wall) continue;
+                bool ok = true;
+                foreach (Vector3 o in toolsAt) if ((o - p.V(c)).magnitude < 12f) ok = false;
+                foreach (Vector3 o in coneAt) if ((o - p.V(c)).magnitude < 3f) ok = false;
+                foreach (Vector3 o in rooms) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                if (!ok || !G_Room(p, toolsD, c, 0) || !G_Joined(p, c, 60)) continue;
+                Put(p, toolsD, c.x, c.z);
+                toolsAt.Add(p.V(c));
+            }
         }
 
         // ---------------------------------------------------------------- THE BONE CHOIR
