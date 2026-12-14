@@ -443,4 +443,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 516: diver's helmet in the field of bells (PitPlacesE.cs, BellFieldLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DiverHelmets</defName>
+    <label>diver's helmet</label>
+    <description>A brass diving helmet lying on its side in the dark silt, green with verdigris, its faceplate glass cracked across and dark inside. The bells in this field had divers in them, and some of the divers got out, and walked a little way in their helmets on their lines, and then were not wearing them any more. Nobody has found one of them. Taken apart: brass, which goes as steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DiverHelmets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 516: lifeline in the field of bells (PitPlacesE.cs, BellFieldLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LifelineCoils</defName>
+    <label>lifeline</label>
+    <description>A diver's lifeline lying in a loose flat coil on the silt, the hemp gone dark and soft, the free end trailing off with its brass snap hook still on it, unclipped. It was let down from a bell after somebody who had gone out of it, and coiled again when they did not come back on it. Taken apart: old hemp, which is cloth of a kind.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LifelineCoils</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 516: fallen chain in the field of bells (PitPlacesE.cs, BellFieldLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenChain</defName>
+    <label>fallen chain</label>
+    <description>A length of one of the bells' chains, parted somewhere far up in the black and come down in a heavy S on the silt, iron links as long as a hand, rusted orange at the joins. The rest of it is still up there, hanging from whatever it hung from. Taken apart: a good deal of iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenChain</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

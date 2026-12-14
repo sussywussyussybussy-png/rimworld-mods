@@ -842,6 +842,38 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 516) the open silt far from the drifts was still bare: what the divers who came out of the bells left
+            // there, a helmet lying on its side or a lifeline in a loose coil; and lengths of the bells' chains, parted far up
+            // and come down in a heavy S. Only on the plain dark silt, only where little else lies near, never beside
+            // anything standing
+            ThingDef helmD = F("DiverHelmets"), coilD = F("LifelineCoils"), fallD = F("FallenChain");
+            for (int sx = 7; helmD != null && coilD != null && fallD != null && sx < p.W - 7; sx += 4)
+                for (int sz = 7; sz < p.H - 7; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || !p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f) || c.InHorDistOf(p.mid, 14f) || c.GetTerrain(p.map) != p.main) continue;
+                    if (!Chance(0.35f)) continue;
+                    int near = 0;
+                    for (int dx = -4; dx <= 4 && near < 2; dx++)
+                        for (int dz = -4; dz <= 4 && near < 2; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near++;
+                        }
+                    if (near >= 2) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    float r = Rand.Value;
+                    ThingDef what = r < 0.3f ? helmD : r < 0.65f ? coilD : fallD;
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
