@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXIII (PitStratumLifeLXIII.cs, 14 Dec): a fifth creature by day and by night for the drowned canal lock and the drowned pigeon loft. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RosesTetra</defName>
+    <label>roses-and-castles tetra</label>
+    <description>A roses-and-castles tetra of the drowned canal lock: a little tetra painted all over in the narrowboat way, cream with a red rose and green leaves on each flank, a white castle with a red door on a blue ground on its tail, and every fin lined in gold. It lives on the cabin sides of the boats that were never let through, among the painted roses, and paints them on divers' helmets. One bite, but a pretty one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RosesTetra</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TowpathTench</defName>
+    <label>towpath tench</label>
+    <description>A towpath tench of the drowned canal lock: a fat, deep olive-gold tench with tiny scales sunk in a thick coat of slime, rounded fins, two little barbels and a small red eye. The old boatmen called it the doctor fish, and said any fish that rubbed against it was healed; it comes up out of the bottom pound at night and dresses divers' wounds with its slime. Muddy, unless it is kept clean a day first.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TowpathTench</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClockingGoby</defName>
+    <label>clocking goby</label>
+    <description>A clocking goby of the drowned pigeon loft: a little round goby, slate blue, with a racing clock's brass face on its side, its two hands stopped at the time the last bird came home, and a rubber race ring with a number on it round one fin. It bumps its face against divers the way a fancier punches a ring into the clock, and they feel timed, and hurry. A mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClockingGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FancierDragonet</defName>
+    <label>fancier's dragonet</label>
+    <description>A fancier's dragonet of the drowned pigeon loft: a dragonet coloured exactly like a racing pigeon's neck, slate grey shot through with green and violet that turns as it moves, with a white wattle over its little mouth, two bars across its pectoral fins like a pigeon's wing bars, and a tall sail of a dorsal fin. At night it goes in under the lid of the corn bin and feeds hungry divers out of it. Delicate meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FancierDragonet</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RosesAndCastles</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a rose on my helmet</label>
+        <description>A little painted tetra in the drowned canal lock nibbled a red rose onto my helmet, in the narrowboat way, with three green leaves. It is a very good rose. I keep catching sight of it in the glass.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_PitClockedIn</defName>
+    <label>clocked in</label>
+    <description>A little goby with a racing clock on its side bumped its face against them in the drowned pigeon loft, the way a fancier clocks a bird home, and there was a click. They feel timed, and are hurrying.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.75, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.12</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

@@ -688,6 +688,10 @@ namespace OpenSeas
             { "Fish_Pit_MillersThumb", Curious },      // feel that
             { "Fish_Pit_ThumbprintLoach", Curious },   // hands like this
             { "Fish_Pit_RaspFilefish", Curious },      // that edge wants truing
+            { "Fish_Pit_RosesTetra", Curious },        // hold still, a rose
+            { "Fish_Pit_TowpathTench", Curious },      // let me see that
+            { "Fish_Pit_ClockingGoby", Curious },      // you're late
+            { "Fish_Pit_FancierDragonet", Curious },   // home late, are you
             { "Fish_Pit_HopPipefish", Curious },       // shut your eyes
             { "Fish_Pit_SpinnersGunnel", Curious },    // walk it backwards
             { "Fish_Pit_HoneycombMoray", Curious },    // come in out of the cold
