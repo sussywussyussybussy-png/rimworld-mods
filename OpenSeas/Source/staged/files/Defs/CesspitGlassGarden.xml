@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 534 (14 Dec): the glass garden's toadstools, gourds and reeds (PitPlacesF.cs, GlassGardenLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassToadstools</defName>
+    <label>glass toadstools</label>
+    <description>A fairy ring of toadstools blown in glass between the flower beds, red caps spotted white, the stems milky, and under every cap a small light that shows the gills, each one drawn out thin as a hair. Whoever made them made them to be found. Taken up: a little glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassToadstools</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(255,220,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassGourds</defName>
+    <label>glass gourds</label>
+    <description>Gourds and pumpkins of blown glass lying in the sand where they were grown and left, ribbed and swollen, amber and green and smoky violet, their curled glass stems still on. Some have rolled together. One has a crack in it with sand inside. Taken up: glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassGourds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassReeds</defName>
+    <label>glass reeds</label>
+    <description>A clump of reeds drawn in glass, taller than a man, thin and green and bending a little, every one with a bead of light at its tip that was silvered once. When the water moves they knock together and ring, high and thin, like a glass being cleaned. Taken up: glass, and a little silver off the tips.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassReeds</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(200,255,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

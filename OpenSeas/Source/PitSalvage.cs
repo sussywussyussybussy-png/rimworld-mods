@@ -929,6 +929,9 @@ namespace OpenSeas
             { "GlassChimes",   new[] { Y("Steel", 0, 1), Y("Silver", 0, 3) } },
             { "GlassCloche",   new[] { Y("Steel", 0, 1) } },
             { "GlassSeedheads", new[] { Y("Silver", 0, 2) } },
+            { "GlassToadstools", new[] { Y("OS_PitGlass", 1, 2) } },                              // round 534: the glass garden's toadstools
+            { "GlassGourds",    new[] { Y("OS_PitGlass", 2, 4) } },                                // round 534: its glass gourds
+            { "GlassReeds",     new[] { Y("OS_PitGlass", 1, 3), Y("Silver", 0, 2) } },             // round 534: its glass reeds, silvered at the tips
             { "GlassSeedheadsLit", new[] { Y("Silver", 0, 2) } }, // round 395: its night twin
             { "FallenPanes",   new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } },
             { "FallenPanesLit", new[] { Y("Steel", 1, 2), Y("OS_PitGlass", 1, 3) } }, // round 399: its night twin

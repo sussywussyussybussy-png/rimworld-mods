@@ -1016,6 +1016,33 @@ namespace OpenSeas
                         Put(p, t, c.x, c.z);
                     }
             }
+            // (round 534) still a twentieth bare, the plain glass sand: between the petal beds inside the ring walk, glass
+            // toadstools in a ring, each with a light under its cap; out on the sand beyond the walk, glass gourds lying in
+            // patches where they were grown and left, and clumps of glass reeds with lit tips that ring when the water
+            // moves. Wherever nothing stands within six cells
+            {
+                ThingDef toad = F("GlassToadstools"), gourd = F("GlassGourds"), reed = F("GlassReeds");
+                for (int gz = 6; toad != null && gourd != null && reed != null && gz < p.map.Size.z - 6; gz += 4)
+                    for (int gx = 6; gx < p.map.Size.x - 6; gx += 4)
+                    {
+                        IntVec3 c = new IntVec3(gx + Rand.RangeInclusive(-1, 1), 0, gz + Rand.RangeInclusive(-1, 1));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != p.main) continue;
+                        float r = (p.V(c) - p.MidV).magnitude;
+                        if (r < 17f || (r > ring - 4f && r < ring + 5f)) continue;
+                        bool inBed = false;
+                        for (int k = 0; k < 8 && !inBed; k++)
+                        {
+                            Vector3 dir = Vector3Utility.FromAngleFlat(a0 + k * 45f), side = new Vector3(dir.z, 0f, -dir.x), d = p.V(c) - (p.MidV + dir * petalAt);
+                            float u = F_Dot(d, dir) / (len + 1f), v = F_Dot(d, side) / (wid + 1f);
+                            if (u * u + v * v <= 1f) inBed = true;
+                        }
+                        if (inBed || H_Near(p, c, r < ring ? 4 : 6) > 0 || !Chance(0.7f)) continue;
+                        ThingDef what = r < ring ? toad : Chance(0.5f) ? gourd : reed;
+                        if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+            }
         }
     }
 }
