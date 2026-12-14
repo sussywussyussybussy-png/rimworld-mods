@@ -1998,6 +1998,56 @@ at, in the floor: its reflection. The orrery brittle stars that walk the floor w
     - components 3-6 (the orreries' clockwork)
     - silver 30-50
 
+### 54. Old Bogey — the drowned nursery
+
+The thing under the bed. A frogfish the size of a cart, grey and loose-skinned and lumpy as an old blanket, that lies
+flat under the great cradle at the end of the nursery with only its eyes showing, and dangles over the cradle's edge,
+on a long stalk off its forehead, a lure that glows soft and orange like a nightlight. It walks on its fins like hands.
+The bogey frogfish that come out from under the cradles at night are its brood. Frogfish strike faster than anything
+else in the sea.
+
+- **Why it comes:**
+  - By itself while divers are in the nursery, and much more at night (eight in the evening to five in the morning),
+    when the lights are out. But not at night while the nursemaid is on the layer and up: she is humming, and it will
+    not wake.
+  - Sooner when divers lift a blanket out of a cradle: it wants its blanket back.
+  - Sooner when they take apart a cradle, the toy chest, the rocking chair, the nursery fire, the clothes horse or the
+    tin bath.
+  - Soonest when they kill a bogey frogfish, one of its brood.
+  - A lullaby sung at a cradle puts it back down a little, while it sleeps.
+  - Omen: every cradle in the room stops rocking at once, in the middle of a swing, and in the silence, from under the
+    great cradle, something breathes out, long and slow.
+- **The gulp:** a diver near, not in the light, three times in five. It strikes: lanes straight from its mouth out past
+  the diver, one after another, each a little to one side of the last (bite, a stun). Enraged, more strikes. Step off
+  each line as it comes.
+- **Afraid of the light:** it will not gulp at a diver in the light of a nightlight (a living nightlight oyster within
+  four cells, or a nightlight shell carried). It swings its lure at them instead.
+- **The lure:** a diver further off, three times in five. Its lure swings out on its stalk, a beam sweeping back and
+  forth across the diver (burn, a short stun). Enraged, once more. Get in close under the stalk, or out past the end.
+- **The mobile:** otherwise. The wooden fish come down off the nursery's mobiles in a turning spiral of four arms, out
+  from the diver and round (blunt, a stun). Enraged, six arms. Walk round with the gap, outward.
+- **Signature, lights out:** the whole nursery goes dark round the diver but for one nightlight a few steps off (a great
+  ring of dark), then it gulps the light. From the second phase, lights out twice, the second light somewhere else. At
+  its last stand, the mobile after. Run to the light, then out of it.
+- **Volley:** "it spits a trail of chewed blanket after you", a trail (blunt). **Desperation:** "every mobile in the
+  nursery spins at once", the spiral.
+- **It fights to the end.** A lullaby sung while it is up does not put it to sleep; it only blinks, drowsy, and holds
+  its next move off a little.
+- **Dishes:**
+  - Old bogey kawa. Its loose grey skin, raw, sliced thin as paper and laid in folds like a blanket, with ponzu and
+    grated daikon. Raw. For a day, mental break threshold -0.06: nothing in the dark frightens the eater.
+  - Old bogey anko nabe. Its liver steamed and melted into a hotpot of its own flesh with leeks and tofu, the way the
+    monkfish is eaten in winter. Cooked, a stove too. For a day, rest rate +25%: the eater sleeps like a child in a
+    cradle.
+- **Slain:**
+  - Its lure on its stalk, in a brass nursery-lamp stand; it goes on glowing soft and orange like a nightlight
+    (OS_PitOldBogeyLure).
+  - What it kept under the great cradle:
+    - cloth 40-70 (blankets, every blanket from every cradle, gone grey)
+    - wood 30-50 (cradle rockers, gnawed)
+    - silver 30-60 and gold 4-10 (christening spoons, rattles, lockets)
+    - three drowned blankets
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -2091,5 +2141,5 @@ at, in the floor: its reflection. The orrery brittle stars that walk the floor w
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec); the drowned observatory's is the Firmament (14 Dec). The rest of the strata (...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec); the lost property office's is the Unclaimed (14 Dec); the drowned observatory's is the Firmament (14 Dec); the drowned nursery's is Old Bogey (14 Dec). The rest of the strata (...)
    are still without one.

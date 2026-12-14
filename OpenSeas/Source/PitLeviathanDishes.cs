@@ -299,6 +299,11 @@
 //    sees as the stars do for a day (OS_PitFirmamentSight: sight +0.1); firmament tempura (OS_Dish_Signature_Firmament,
 //    its fine curled arm tips battered and fried and scattered over a black plate like a night sky; cooked, a stove too)
 //    and its eater's mind runs out among the stars for a day (OS_PitFirmamentMind: research +0.12).
+//  - OLD BOGEY (14 Dec): old bogey kawa (OS_Dish_Signature_OldBogeyKawa, its loose grey skin, raw, sliced thin as paper
+//    with ponzu and grated daikon; raw) and nothing in the dark frightens its eater for a day (OS_PitOldBogeyNerve:
+//    mental break threshold -0.06); old bogey anko nabe (OS_Dish_Signature_OldBogey, its liver steamed and melted into
+//    a hotpot of its own flesh with leeks and tofu; cooked, a stove too) and its eater sleeps like a child in a cradle
+//    for a day (OS_PitOldBogeySleep: rest rate +25%).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -379,6 +384,7 @@ namespace OpenSeas
         public const string SwallowTempuraDef = "OS_Dish_Signature_Swallow", SwallowSomenDef = "OS_Dish_Signature_SwallowSomen", SwallowProofDef = "OS_PitSwallowProof", SwallowLightDef = "OS_PitSwallowLight";
         public const string UnclaimedThermidorDef = "OS_Dish_Signature_Unclaimed", UnclaimedChirashiDef = "OS_Dish_Signature_UnclaimedChirashi", UnclaimedFoundDef = "OS_PitUnclaimedFound", UnclaimedAgainDef = "OS_PitUnclaimedFoundAgain";
         public const string FirmamentTempuraDef = "OS_Dish_Signature_Firmament", FirmamentGunkanDef = "OS_Dish_Signature_FirmamentGunkan", FirmamentSightDef = "OS_PitFirmamentSight", FirmamentMindDef = "OS_PitFirmamentMind";
+        public const string BogeyNabeDef = "OS_Dish_Signature_OldBogey", BogeyKawaDef = "OS_Dish_Signature_OldBogeyKawa", BogeyNerveDef = "OS_PitOldBogeyNerve", BogeySleepDef = "OS_PitOldBogeySleep";
         public const string GlazierGlazedDef = "OS_Dish_Signature_Glazier", GlazierSashimiDef = "OS_Dish_Signature_GlazierSashimi", GlazierClearDef = "OS_PitGlazierClear", GlazierHandsDef = "OS_PitGlazierHands";
         public const string BishopBakedDef = "OS_Dish_Signature_Bishop", BishopKobujimeDef = "OS_Dish_Signature_BishopKobujime", BishopPreservedDef = "OS_PitBishopPreserved", BishopCatechismDef = "OS_PitBishopCatechism";
         public const string MournerSoupDef = "OS_Dish_Signature_Mourner", MournerSashimiDef = "OS_Dish_Signature_MournerSashimi", MournerNumbDef = "OS_PitMournerNumb", MournerStillDef = "OS_PitMournerStill";
@@ -497,6 +503,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_UnclaimedChirashi", "Unclaimed" },
             { "OS_Dish_Signature_Firmament", "Firmament" },
             { "OS_Dish_Signature_FirmamentGunkan", "Firmament" },
+            { "OS_Dish_Signature_OldBogey", "OldBogey" },
+            { "OS_Dish_Signature_OldBogeyKawa", "OldBogey" },
             { "OS_Dish_Signature_Mourner", "Mourner" },
             { "OS_Dish_Signature_MournerSashimi", "Mourner" },
             { "OS_Dish_Signature_ChaperoneNigiri", "Chaperone" },
@@ -621,6 +629,7 @@ namespace OpenSeas
             if (dn == SwallowTempuraDef || dn == SwallowSomenDef) { SwallowAte(p, dn == SwallowSomenDef); return; }
             if (dn == UnclaimedThermidorDef || dn == UnclaimedChirashiDef) { UnclaimedAte(p, dn == UnclaimedChirashiDef); return; }
             if (dn == FirmamentTempuraDef || dn == FirmamentGunkanDef) { FirmamentAte(p, dn == FirmamentGunkanDef); return; }
+            if (dn == BogeyNabeDef || dn == BogeyKawaDef) { OldBogeyAte(p, dn == BogeyKawaDef); return; }
             if (dn == GlazierGlazedDef || dn == GlazierSashimiDef) { GlazierAte(p, dn == GlazierSashimiDef); return; }
             if (dn == BishopBakedDef || dn == BishopKobujimeDef) { BishopAte(p, dn == BishopKobujimeDef); return; }
             if (dn == MournerSoupDef || dn == MournerSashimiDef) { MournerAte(p, dn == MournerSashimiDef); return; }
@@ -1178,6 +1187,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Firmament's dishes: " + e, 81241775); }
         }
 
+        // Old Bogey's dishes: the kawa's nerve in the dark, the nabe's sleep like a child's
+        static void OldBogeyAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? BogeyNerveDef : BogeySleepDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten old bogey kawa, the thing under the bed's grey skin sliced thin as paper with ponzu, and for a day nothing in the dark frightens them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten old bogey anko nabe, its liver melted into a hotpot of its own flesh, and for a day they will sleep like a child in a cradle.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Bogey's dishes: " + e, 81241786); }
+        }
+
         // the Glazier's dishes: the glaze's clear sight, the sashimi's glassblower's hands
         static void GlazierAte(Pawn p, bool raw)
         {
@@ -1733,7 +1759,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "OrchardFather", OrchardFatherGunkanDef }, { "Chaperone", ChaperoneNigiriDef }, { "Mourner", MournerSashimiDef }, { "Bishop", BishopKobujimeDef }, { "Glazier", GlazierSashimiDef }, { "Swallow", SwallowSomenDef }, { "Unclaimed", UnclaimedChirashiDef }, { "Firmament", FirmamentGunkanDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "OrchardFather", OrchardFatherGunkanDef }, { "Chaperone", ChaperoneNigiriDef }, { "Mourner", MournerSashimiDef }, { "Bishop", BishopKobujimeDef }, { "Glazier", GlazierSashimiDef }, { "Swallow", SwallowSomenDef }, { "Unclaimed", UnclaimedChirashiDef }, { "Firmament", FirmamentGunkanDef }, { "OldBogey", BogeyKawaDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

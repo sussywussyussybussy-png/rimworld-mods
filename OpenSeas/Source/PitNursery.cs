@@ -355,7 +355,7 @@ namespace OpenSeas
         public const string NursemaidDef = "Fish_Pit_Nursemaid", BogeyDef = "Fish_Pit_BogeyShark", WhiskersDef = "OS_PitNursemaidWhiskers", RattleDef = "OS_PitRattle";
         public const int Hush = 400;
 
-        static FishPawn Nursemaid(Map map)
+        public static FishPawn Nursemaid(Map map)
         {
             foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
             {
@@ -386,6 +386,18 @@ namespace OpenSeas
         // from the light: it stops short (stunned a moment) and does not bite. A message the first time (toldShy).
         public const float ShyRange = 5f, LitRange = 4f;
         public const int Shy = 300;
+
+        // Old Bogey's (PitOldBogey.cs): is this diver in the light? Finds the living nightlight oysters itself.
+        public static bool Lit(Pawn p, Map map)
+        {
+            var snails = new List<FishPawn>();
+            foreach (Pawn x in map.mapPawns.AllPawnsSpawned)
+            {
+                FishPawn f = x as FishPawn;
+                if (f != null && !f.Dead && !f.Downed && f.Fish != null && f.Fish.defName == "Fish_Pit_NightlightSnail") snails.Add(f);
+            }
+            return Lit(p, map, snails);
+        }
 
         static bool Lit(Pawn p, Map map, List<FishPawn> snails)
         {
@@ -672,6 +684,8 @@ namespace OpenSeas
             if (def == null) return;
             GenPlace.TryPlaceThing(ThingMaker.MakeThing(def), p.Position, map, ThingPlaceMode.Near);
             MoteMaker.ThrowText(cradle.DrawPos, map, "*a blanket*", 3f);
+            try { OldBogey.BlanketTaken(map, cradle.Position); }      // it wants its blanket back (PitOldBogey.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Bogey's blanket: " + e, 81241781); }
             Messages.Message(p.LabelShort + " has lifted the faded blanket out of one of the drowned nursery's cradles. It is soft, still, after everything, and warm, which it should not be. The cradle stopped rocking.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -684,12 +698,15 @@ namespace OpenSeas
             {
                 FishPawn f = x as FishPawn;
                 if (f == null || f.Dead || f.stances == null || f.stances.stunner == null || !f.Position.InHorDistOf(cradle.Position, range)) continue;
+                if (OldBogey.IsIt(f)) continue;                     // it only blinks (OldBogey.Lullaby, below)
                 f.stances.stunner.StunFor(Asleep, null, false, false, false);
                 if (f.Fish != null && f.Fish.defName == "Fish_Pit_BogeyShark") bogey = true;
                 slept++;
             }
             PitThoughts.Give(p, "OS_PitThought_Lullaby");
             MoteMaker.ThrowText(p.DrawPos, map, "*hush now*", 4f);
+            try { OldBogey.Lullaby(map, cradle.Position); }           // asleep, it settles; up, it blinks (PitOldBogey.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Bogey's lullaby: " + e, 81241785); }
             if (cradle.def.defName != CradleDef)        // the rocking horse (round 1329)
             {
                 Messages.Message(p.LabelShort + " has climbed up onto the rocking horse in the drowned nursery and rocked, and every cradle in the room rocked with it, all at once, creaking together like a ship, and " + p.LabelShort + " found themselves singing the lullaby. " + (slept == 0 ? "There was nothing near to hear it." : (slept == 1 ? "The one creature" : "Every creature, " + slept + " of them,") + " within earshot has gone to sleep where it swam" + (bogey ? ", the bogey frogfish too" : "") + ", for about an hour." + (tune ? " They had the pipefish's tune exactly, and it carried a long way." : "")), new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);

@@ -11344,4 +11344,191 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ Old Bogey (the drowned nursery, much more at night unless the nursemaid is up, sooner by lifting a blanket out of a cradle or taking apart its cradles, toy chest, rocking chair, fire, clothes horse or tin bath, soonest by killing a bogey frogfish; a lullaby settles it; PitOldBogey.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OldBogey</defName>
+    <label>Old Bogey</label>
+    <description>A frogfish the size of a cart, grey and loose-skinned and lumpy as an old blanket, that walks on its fins like hands and lay flat under the drowned nursery's great cradle with only its eyes showing, dangling over the edge, on a long stalk off its forehead, a lure that glows like a nightlight. It is the thing under the bed. The bogey frogfish are its brood. Its liver is as rich as a monkfish's, and more.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OldBogey</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitOldBogeyLure</defName>
+    <label>Old Bogey's lure</label>
+    <description>Old Bogey's lure, cut free on its long stalk and set upright in a little brass stand off a nursery lamp: a soft round bulb of flesh at the end of a bent spine, and it goes on glowing, soft and orange, all night, like the nightlight it always pretended to be. Children sleep well near it. Nobody quite knows why.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitOldBogeyLure</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>4</Mass>
+      <MarketValue>950</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(255,170,90,0)</glowColor>
+      </li>
+    </comps>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldBogey</defName>
+    <label>old bogey anko nabe</label>
+    <description>Old Bogey's liver, steamed in a roll in a cloth and then melted into a clay pot of its own flesh with leeks and tofu and napa cabbage, until the broth goes the colour of cream and tastes like the sea and like foie gras, the way the frogfish's cousin the monkfish is eaten in winter. It is the warmest thing anyone has ever eaten. Whoever eats it sleeps like a child in a cradle for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldBogey</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_OldBogeyKawa</defName>
+    <label>old bogey kawa</label>
+    <description>Old Bogey's loose grey skin, raw, scraped clean and sliced thin as paper, laid out in folds like a blanket on a dark plate with ponzu, grated daikon with chilli in it, and spring onion. It is chewy and cool and tastes of almost nothing until the ponzu, and then of everything. Whoever eats it is afraid of nothing in the dark for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureOldBogeyKawa</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitOldBogeyNerve</defName>
+    <label>not afraid of the dark</label>
+    <description>Old bogey kawa, and for a day nothing in the dark frightens the eater.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.7, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitOldBogeySleep</defName>
+    <label>sleeping like a child</label>
+    <description>Old bogey anko nabe, and for a day the eater sleeps like a child in a cradle.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.75, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <RestRateMultiplier>0.25</RestRateMultiplier>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldBogey</defName>
+    <label>make old bogey anko nabe</label>
+    <description>Steam Old Bogey's liver rolled in a cloth, then melt it into a clay pot of its own flesh with leeks, tofu and cabbage until the broth goes the colour of cream. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Melting Old Bogey's liver into the nabe.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldBogey</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldBogey</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldBogey>1</OS_Dish_Signature_OldBogey>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_OldBogeyKawa</defName>
+    <label>make old bogey kawa</label>
+    <description>Scrape Old Bogey's loose grey skin clean, slice it raw and thin as paper, and lay it in folds on a dark plate with ponzu and grated daikon. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Slicing Old Bogey's skin.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldBogey</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldBogey</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_OldBogeyKawa>1</OS_Dish_Signature_OldBogeyKawa>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

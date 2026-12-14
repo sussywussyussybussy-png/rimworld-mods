@@ -74,6 +74,7 @@ namespace OpenSeas
                 case "OrchardFather": return "he comes stalking down the row at you on his long grey legs, and the trees either side of you lean in";
                 case "Unclaimed": return "it comes out from between the shelves at you at a run, the trunk banging on its back and every umbrella on it open";
                 case "Firmament": return "it comes down out of the dome at you all at once, every arm open and every tip of it lit";
+                case "OldBogey": return "it comes out from under the great cradle at you all at once, walking fast on its hand-fins, mouth wide";
                 case "Swallow": return "it comes across the bright floor at you on its back with its wings spread wide and the stolen stings in every finger of them";
                 case "Glazier": return "she comes across the beds at you all arms, and the flowers light up under her as she goes and you can see the sand through her";
                 case "Bishop": return "he comes down the nave at you low over the salt with his mitre up and his cope of fringe streaming, and every saltfin parts for him";
