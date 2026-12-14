@@ -13650,6 +13650,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13674,6 +13677,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13721,6 +13727,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13753,6 +13762,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -13929,6 +13941,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
           </thingDefs>
         </filter>
         <count>0.1</count>
@@ -13947,6 +13962,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -14069,6 +14087,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14093,6 +14114,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14214,6 +14238,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14238,6 +14265,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14298,6 +14328,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_GlassKelp</li>
           </thingDefs>
         </filter>
@@ -14317,6 +14350,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -14378,6 +14414,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14402,6 +14441,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14466,6 +14508,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14490,6 +14535,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14562,6 +14610,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14586,6 +14637,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14650,6 +14704,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14682,6 +14739,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14805,6 +14865,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14837,6 +14900,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_ChoirLily</li>
             <li>OS_PitHarvest_MirrorPearlweed</li>
             <li>OS_PitHarvest_DeepLantern</li>
@@ -14958,6 +15024,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_BellKelp</li>
           </thingDefs>
         </filter>
@@ -14976,6 +15045,9 @@
             <li>OS_PitHarvest_SuckerKelp</li>
             <li>OS_PitHarvest_RoeVine</li>
             <li>OS_PitHarvest_IrisBloom</li>
+            <li>OS_PitHarvest_BrineSamphire</li>
+            <li>OS_PitHarvest_SulphurCap</li>
+            <li>OS_PitHarvest_MoonCress</li>
             <li>OS_PitHarvest_BellKelp</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -17487,7 +17559,7 @@
       <feature>OS_PitFeature_SulphurChimney</feature>
       <features>28</features>
       <featureCluster>2</featureCluster>
-      <plant>OS_PitPlant_SmokeFern</plant>
+      <plant>OS_PitPlant_SulphurCap</plant>
       <plantPatches>6</plantPatches>
     </genStep>
   </GenStepDef>
@@ -17726,7 +17798,7 @@
       <boulders>5</boulders>
       <pools>9</pools>
       <poolFloor>OS_PitBrine</poolFloor>
-      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plant>OS_PitPlant_BrineSamphire</plant>
       <plantPatches>5</plantPatches>
     </genStep>
   </GenStepDef>
@@ -18030,7 +18102,7 @@
       <feature>OS_PitFeature_Starstone</feature>
       <features>10</features>
       <featureCluster>1</featureCluster>
-      <plant>OS_PitPlant_MirrorPearlweed</plant>
+      <plant>OS_PitPlant_MoonCress</plant>
       <plantPatches>5</plantPatches>
     </genStep>
   </GenStepDef>

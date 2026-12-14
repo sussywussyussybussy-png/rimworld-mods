@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 555 (14 Dec): brine samphire for the brine lake, sulphur caps for the sulphur springs, moon cress for the hollow moon, each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_BrineSamphire</defName>
+    <label>brine samphire</label>
+    <description>Plump jointed stems of glassy green, branching like little candelabra, that grow along the brine lake's shore where nothing else can stand the salt; they go red at the tips where the salt is thickest, and a crust of white crystals grows at every joint. It is the one green thing the brine does not pickle, because it is pickled already.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>2</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/BrineSamphire</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_BrineSamphire</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_BrineSamphire</defName>
+    <label>brine samphire tips</label>
+    <description>A heap of samphire sprigs snapped off at the joints, glassy green going red at the tips, with salt still on them. Crisp and juicy and salt as the lake; blanched a moment, they eat like a sea asparagus, and a cook puts them with any fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/BrineSamphire</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SulphurCap</defName>
+    <label>sulphur caps</label>
+    <description>Clusters of toadstools on pale twisted stalks that grow round the sulphur springs' vents, their caps crusted with yellow crystals of the springs' own sulphur; when anything brushes them they puff out clouds of yellow spores that hang in the warm water. They smell of bad eggs, and they thrive on it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SulphurCap</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SulphurCap</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SulphurCap</defName>
+    <label>sulphur caps</label>
+    <description>A handful of sulphur caps, the yellow crust brushed off their tops. Raw they are bitter and smell of the springs; boiled twice, the smell goes, and they are meaty and rich, and good in a stew.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SulphurCap</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_MoonCress</defName>
+    <label>moon cress</label>
+    <description>Low silvery rosettes of round leaves that grow in rings round the rims of the hollow moon's little craters. Each leaf is shaded dark over part of it, and no two on a plant alike, so that a rosette holds a whole month of moons from new to full; the light of the hollow moon is on them even when there is no light.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>5</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/MoonCress</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_MoonCress</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_MoonCress</defName>
+    <label>moon cress leaves</label>
+    <description>A dish of moon cress leaves, round and silver, a whole month of moons. Peppery and cool, like watercress grown in the dark; a few on a plate of raw fish, and the plate is beautiful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/MoonCress</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
