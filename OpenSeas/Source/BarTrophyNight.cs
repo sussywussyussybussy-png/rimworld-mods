@@ -26,6 +26,9 @@ namespace OpenSeas
             { "Hoardmother", Hoardmother.BeakDef }, { "Stormwing", Stormwing.BarbDef }, { "Cantor", Cantor.PipeDef }, { "Lightcatcher", Lightcatcher.LensDef }, { "PitchWyrm", PitchWyrm.SkullDef }, { "Smasher", Smasher.ClubDef }, { "Shroud", Shroud.StatolithDef }, { "Vesper", Vesper.LensDef }, { "Clearblood", Clearblood.JawDef }, { "Fleeceworm", Fleeceworm.CrownDef }, { "Skygazer", Skygazer.SkullDef }, { "Barrenmaker", Barrenmaker.LanternDef }, { "CinderIguana", CinderIguana.CrestDef }, { "Chainmother", Chainmother.FloatDef }, { "Quern", Quern.PlateDef }, { "Glory", Glory.CombDef }, { "Undertaker", Undertaker.HarpoonsDef }, { "Fourlegs", Fourlegs.CrownDef }, { "Widower", Widower.VeilDef }, { "Tongue", Tongue.HuskDef }, { "Groundskeeper", Groundskeeper.TopiaryDef }, { "Skyhorn", Skyhorn.TuskDef }, { "Sounder", Sounder.LeadDef }, { "RoadMother", RoadMother.ScaleDef }, { "Bloodletter", Bloodletter.JawsDef }, { "Shusher", Shusher.QuillsDef }, { "Midnight", Midnight.DialDef }, { "OldBlue", OldBlue.ClawDef }, { "LastExpress", LastExpress.LampDef }, { "OldLight", OldLight.LensDef }, { "Knell", Knell.ClapperDef }, { "Showcase", Showcase.CastleDef }, { "OldSoak", OldSoak.TusksDef }, { "HighDiver", HighDiver.HornsDef }, { "LeadingLady", LeadingLady.FanDef }, { "PaintedMare", PaintedMare.HeadDef }, { "OrchardFather", OrchardFather.HeadDef }, { "Chaperone", Chaperone.HeadDef }, { "Mourner", Mourner.HeadDef }, { "Bishop", Bishop.HeadDef }
         };
 
+        // every leviathan's trophy, for the hall of the deep (BarHallOfTheDeep.cs, bar 427)
+        public static IEnumerable<string> AllTrophies { get { return trophyOf.Values; } }
+
         // how many years it has been, today, since it was first slain; 0 if today is not the day
         public static int YearsToday(PitLeviathanRecord r, int now)
         {
