@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of seventeen.
+  are a minority: two of eighteen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -534,6 +534,43 @@ before it. The leviathan's road was not given one, because it already has its ow
   see sixteen colours for a day (`OS_PitSixteenColours`: sight +0.15, and its flash cannot dazzle them); the club gives
   them its fist for a day (`OS_PitSmasherFist`: melee damage x1.3).
 - **Built (14 Dec, cloud):** `Smasher` in `PitSmasher.cs`. Art `tools/cesspit-art/art_smasher.py`.
+
+### 16. The Shroud — the jellyfish bloom
+
+- **What it is:** what every jelly in the bloom is food to: a phantom jelly the size of a chapel, a bell as wide as a
+  house, dark red-brown like old wine, lit a little from inside, with radial canals and a scalloped rim, and under it
+  four broad arms like curtains trailing sixty feet, slow and soft, every inch of them stinging. It does not swim so
+  much as hang, and come down. The polyps on the bloom's floor are its young.
+- **Why it comes:** a natural leviathan, not summoned. It stirs by itself while divers are on the layer (0.004 a check,
+  about a point a day), faster when its bloom is torn up: a moon jelly drift, a salp chain or a stinger skein taken, 1;
+  a polyp bed, its young, 2. At 8 (6 once it has been driven off) the omen.
+- **Omen:** every jelly in the bloom stops pulsing at once and hangs still, and the light from above goes dim, as if
+  something very wide had come between the water and the sky.
+- **How it moves, the descent:** when the nearest diver is more than 14 off, or one move in four, it rises out of sight
+  and comes down beside them on its own side (3-5 off). The shadow of its bell is marked 140 ticks ahead (a disc of 3:
+  blunt 10-16, a stun of 60), and then it is there.
+- **Moves:** *the engulf* (a diver within 4.5, one time in two: the bell comes down on the spot they stand, a disc of
+  2.6 warned 110: blunt 14-20, a stun of 90, and it is there), *the curtains* (a diver within 9: its four arms sweep out
+  in a cross, the first arm at them, lanes of 9.5 and half-width 1, and the cross turns 30 degrees, 3 sets, 5 enraged,
+  26 apart, warned 110: burn 6-10, a stun of 20; step out of reach, or keep ahead of the turn), *the pulse* (a diver
+  further off: rings of stinging water go out from it one after another, 3, 4 enraged, each 1.6 wide and 3.6 apart from
+  2.5 out, warned 120 and 32 apart: burn 5-8, a stun of 15; move between them as they pass).
+- **Signature, the bloom:** the bell lights from inside, and stinging jellies come off it in spiral arms that turn as
+  they go out: three arms, five at its last stand, the first at its target, seven jellies to an arm (from 2.5 out, 1.9
+  apart, each 24 degrees further round, discs of 1.3), warned 200 and 14 apart: burn 6-10, a stun of 25. Find the gap
+  between two arms and go out along it.
+- **Volley:** a trail, *the jellies follow you*. **Desperation:** a spiral, *the curtains sweep*. **Surge:** *it sinks
+  over you*. **Brood:** it pulses once, slow and deep, and the bloom's own jellies come up out of the dark to sting.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its statolith (`OS_PitShroudStatolith`, the stone it kept its balance by: a faceted crystal as big as a
+  fist, flushed red, on black basalt; it hums when turned and throws a dim red light; the trophy of its trophy night),
+  and what it had swallowed: sea pearls 2-4, silver 30-70, gold 2-6.
+- **Dishes (14 Dec):** *phantom jelly salad* (raw: the bell cut in crunchy ribbons, dressed cold with sesame, black
+  vinegar and chilli oil over cucumber shreds) and *curtain noodles* (cooked, also on a stove, with one of sea salt: the
+  arms cut long like noodles in a hot chilli broth with scallions). The salad leaves its eater light as a drifting
+  jelly for a day (`OS_PitShroudDrift`: move speed +0.35); the noodles numb them the way its sting does
+  (`OS_PitShroudNumb`: pain shock threshold +0.25).
+- **Built (14 Dec, cloud):** `Shroud` in `PitShroud.cs`. Art `tools/cesspit-art/art_shroud.py`.
 
 ## The summoned
 

@@ -49,6 +49,7 @@ namespace OpenSeas
                 case "Lightcatcher": return "it lifts off the floor in a flash";
                 case "PitchWyrm": return "it comes up out of the pitch";
                 case "Smasher": return "it darts";
+                case "Shroud": return "it sinks over you";
                 default: return "it surges";
             }
         }

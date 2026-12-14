@@ -4297,4 +4297,195 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Shroud (the jellyfish bloom, brought by tearing up its bloom and its young; PitShroud.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Shroud</defName>
+    <label>Shroud</label>
+    <description>What every jelly in the bloom is food to: a phantom jelly the size of a chapel, its bell as wide as a house and dark red-brown like old wine, lit a little from inside, and under it four arms like curtains that trail sixty feet, slow and soft, every inch of them stinging. It does not swim so much as hang, and come down. Its bell is crunchy and clean, eaten cold in ribbons; its arms are cut long like noodles.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Shroud</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: the stone it kept its balance by -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitShroudStatolith</defName>
+    <label>Shroud's statolith</label>
+    <description>The stone the Shroud kept its balance by, from the rim of its bell: a clear crystal as big as a fist, faceted like a cut stone and flushed with the bell's red, set on a block of black basalt. It hums when it is turned, very low, and throws a dim red light, the colour of the bloom at the hour the Shroud came down.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitShroudStatolith</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(220,90,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- the Shroud's dishes, at either sushi counter, and the noodles on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Shroud</defName>
+    <label>phantom jelly salad</label>
+    <description>The Shroud's bell, cut in long ribbons, soaked and pressed till it is crunchy and clean, and dressed cold with sesame, black vinegar, a little chilli oil and shreds of cucumber, on a dark plate. It crunches like nothing else and tastes of the cold deep water. Whoever eats it is as light as a drifting jelly for a day, and moves the faster for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureShroud</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ShroudNoodles</defName>
+    <label>curtain noodles</label>
+    <description>The Shroud's arms, cut long and thin like noodles, wine-red and chewy, in a deep bowl of hot chilli broth with scallions and the red oil beading on top. They leave the lips tingling the way its sting does, and then numb. Whoever eats them is numb for a day the way its sting leaves a diver: pain does not drop them so easily.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureShroudNoodles</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitShroudDrift</defName>
+    <label>light as a jelly</label>
+    <description>Phantom jelly salad, and for a day the eater is as light as a drifting jelly: they move the faster for it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.55, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.35</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitShroudNumb</defName>
+    <label>numbed by the curtains</label>
+    <description>The Shroud's curtain noodles, and for a day the eater is numb the way its sting leaves a diver: pain does not drop them so easily.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.35, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PainShockThreshold>0.25</PainShockThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Shroud</defName>
+    <label>make phantom jelly salad</label>
+    <description>Cut the Shroud's bell in long ribbons, soak and press them till they are crunchy, and dress them cold with sesame and black vinegar. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making phantom jelly salad.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Shroud</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Shroud</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Shroud>1</OS_Dish_Signature_Shroud>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ShroudNoodles</defName>
+    <label>make curtain noodles</label>
+    <description>Cut the Shroud's arms long and thin like noodles and simmer them in a hot chilli broth with sea salt and scallions. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making curtain noodles.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Shroud</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Shroud</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ShroudNoodles>1</OS_Dish_Signature_ShroudNoodles>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

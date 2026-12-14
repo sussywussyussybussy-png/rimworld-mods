@@ -119,6 +119,11 @@
 //    +0.15, and its flash cannot dazzle them, Smasher.SeesColours); the club cracked and grilled with butter
 //    (OS_Dish_Signature_SmasherClaw, cooked, a stove too, with sea salt) gives them its fist for a day
 //    (OS_PitSmasherFist: melee damage x1.3).
+//  - THE SHROUD (14 Dec): phantom jelly salad (OS_Dish_Signature_Shroud, raw: its bell cut in crunchy ribbons and dressed
+//    cold with sesame and black vinegar) leaves its eater light as a drifting jelly for a day (OS_PitShroudDrift: move
+//    speed +0.35); curtain noodles (OS_Dish_Signature_ShroudNoodles, cooked, a stove too, with sea salt: its arms cut long
+//    like noodles in a hot chilli broth) numb them for a day the way its sting does (OS_PitShroudNumb: pain shock
+//    threshold +0.25).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -178,6 +183,7 @@ namespace OpenSeas
         public const string GlassSashimiDef = "OS_Dish_Signature_Lightcatcher", SmokedGlassDef = "OS_Dish_Signature_SmokedGlass", ClearEyedDef = "OS_PitClearEyed", SmokedLensDef = "OS_PitSmokedGlass";
         public const string BlackSashimiDef = "OS_Dish_Signature_PitchWyrm", KabayakiDef = "OS_Dish_Signature_WyrmKabayaki", PitchSkinDef = "OS_PitPitchSkin", WyrmStaminaDef = "OS_PitWyrmStamina";
         public const string RainbowSashimiDef = "OS_Dish_Signature_Smasher", ClubGrillDef = "OS_Dish_Signature_SmasherClaw", SixteenColoursDef = "OS_PitSixteenColours", SmasherFistDef = "OS_PitSmasherFist";
+        public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -215,6 +221,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_WyrmKabayaki", "PitchWyrm" },
             { "OS_Dish_Signature_Smasher", "Smasher" },
             { "OS_Dish_Signature_SmasherClaw", "Smasher" },
+            { "OS_Dish_Signature_Shroud", "Shroud" },
+            { "OS_Dish_Signature_ShroudNoodles", "Shroud" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -297,6 +305,7 @@ namespace OpenSeas
             if (dn == GlassSashimiDef || dn == SmokedGlassDef) { LightcatcherAte(p, dn == GlassSashimiDef); return; }
             if (dn == BlackSashimiDef || dn == KabayakiDef) { WyrmAte(p, dn == BlackSashimiDef); return; }
             if (dn == RainbowSashimiDef || dn == ClubGrillDef) { SmasherAte(p, dn == RainbowSashimiDef); return; }
+            if (dn == JellySaladDef || dn == CurtainNoodlesDef) { ShroudAte(p, dn == JellySaladDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -503,6 +512,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Smasher's club, cracked open and grilled with butter, and for a day they have its fist: what they hit, they hit the harder.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Smasher's dishes: " + e, 81241421); }
+        }
+
+        // the Shroud's dishes: the jelly salad's drift, the curtain noodles' numbness
+        static void ShroudAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ShroudDriftDef : ShroudNumbDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten phantom jelly salad, the Shroud's bell cut in crunchy ribbons and dressed cold with sesame and black vinegar, and for a day they are as light as a drifting jelly: they move the faster for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the Shroud's curtain noodles, its arms cut long in a hot chilli broth, and for a day they are numb the way its sting leaves a diver: pain does not drop them so easily.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Shroud's dishes: " + e, 81241431); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -753,7 +779,7 @@ namespace OpenSeas
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
-            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }
+            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 
