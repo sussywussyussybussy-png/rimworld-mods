@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXV (PitSpeciesEventsXXV.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SodaFloat</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a float at the soda fountain</label>
+        <description>A soda shrimp blew its fizz up the old fountain's tap in the drowned ice-cream parlour, and we all had a float out of the sundae glasses. Pink and foaming, at the bottom of the sea. It tasted of strawberries, somehow.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WaxworkBlinked</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the waxwork blinked</label>
+        <description>Someone leaned in close to look at one of the wax figures in the drowned waxworks and it blinked at them. It was a blobfish. The noise they made. I will be laughing about it for a week.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WaxworkStartled</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a waxwork blinked at me</label>
+        <description>I leaned in close to look at a wax figure, a sad sagging one, and it blinked. It was a blobfish. Everyone saw. Everyone is still laughing.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
