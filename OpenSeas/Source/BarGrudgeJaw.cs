@@ -56,6 +56,15 @@
 // StallCount of a good middling sea fish, his pick, not the master's), and one diner in StallOdds under the jaw knows
 // both towns and argues all supper which slab is better, both drawn under the same jaw (StallStars). Saved on the jaw
 // (osStallYear, osStallAsked, osStallAsks, osStallCrateYear, osStallArgued). ErrorOnce 81241520.
+// Two slabs, one jaw (backlog 397, Tasting): when both crates have come TastingRun winters running, the old fishmonger
+// and his man come together one summer evening and sit side by side under the jaw for a tasting. Until midnight
+// (TastingHours) every diner reviewed under the jaw is served a piece from each crate, side by side, and votes
+// (TastingStars). At the end the votes are counted: the loser buys the round (TastingRoundPer silver a vote, at least
+// TastingRoundMin, left on the counter; a draw, they go halves), the bar's name rises (TastingFame), and the jaw clacks
+// once, storm or no storm. The tally is kept, and a diner who argues which slab is better brings it up
+// (TastingScoreStars more). Each summer after, again. Saved on the jaw (osStallRun, osMasterFish, osManFish,
+// osTastingYear, osTastingUntil, osTastingMaster, osTastingMan, osMasterWins, osManWins, osTastingDraws).
+// ErrorOnce 81241539.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -95,6 +104,12 @@ namespace OpenSeas
         public int stallAsks;           // how many times he has asked (twice at most)
         public int stallCrateYear = -1; // the last winter his own crate came
         public int stallArgued;         // the diners who have argued which slab is better
+        public int stallRun;            // TWO SLABS, ONE JAW: winters running that both crates have come
+        public string masterFish, manFish;      // what was in this winter's crates
+        public int tastingYear = -1;    // the last summer they came for a tasting
+        public int tastingUntil;        // the tasting goes on until then
+        public int tastingMaster, tastingMan;   // tonight's votes
+        public int masterWins, manWins, tastingDraws;     // the tally
         public override void ExposeData()
         {
             base.ExposeData();
@@ -126,6 +141,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref stallAsks, "osStallAsks", 0);
             Scribe_Values.Look(ref stallCrateYear, "osStallCrateYear", -1);
             Scribe_Values.Look(ref stallArgued, "osStallArgued", 0);
+            Scribe_Values.Look(ref stallRun, "osStallRun", 0);
+            Scribe_Values.Look(ref masterFish, "osMasterFish");
+            Scribe_Values.Look(ref manFish, "osManFish");
+            Scribe_Values.Look(ref tastingYear, "osTastingYear", -1);
+            Scribe_Values.Look(ref tastingUntil, "osTastingUntil", 0);
+            Scribe_Values.Look(ref tastingMaster, "osTastingMaster", 0);
+            Scribe_Values.Look(ref tastingMan, "osTastingMan", 0);
+            Scribe_Values.Look(ref masterWins, "osMasterWins", 0);
+            Scribe_Values.Look(ref manWins, "osManWins", 0);
+            Scribe_Values.Look(ref tastingDraws, "osTastingDraws", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -207,6 +232,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's first fish: " + e, 81241507); }
             try { stars += StallArgument(bar, j, ref why); }        // THE APPRENTICE'S OWN STALL (backlog 394)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's stall: " + e, 81241520); }
+            try { stars += TastingVote(bar, j, ref why); }          // TWO SLABS, ONE JAW (backlog 397)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -289,6 +316,8 @@ namespace OpenSeas
                 WinterCrate(bar, j);
                 try { if (j.sketchGiven) Visit(bar, j); }      // THE FISHMONGER'S VISIT (backlog 385)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's visit: " + e, 81241476); }
+                try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
                 return;
             }
             bool back = j.kept && j.turnedDown == 1;
@@ -380,6 +409,7 @@ namespace OpenSeas
                 if (fish.Count == 0) return;
                 fish.Sort(delegate(ThingDef a, ThingDef b) { return b.BaseMarketValue.CompareTo(a.BaseMarketValue); });
                 ThingDef best = fish[Rand.Range(0, Mathf.Min(CrateBest, fish.Count))];
+                j.masterFish = best.label;      // TWO SLABS, ONE JAW (backlog 397)
                 int count = j.apprenticeSworn ? CrateCount * 3 / 2 : CrateCount;
                 bool bringer = j.visitLaughed && !j.apprenticeSworn && GenLocalDate.Year(map) > j.laughYear;     // THE FISHMONGER'S APPRENTICE (backlog 388)
                 int n = count;
@@ -605,6 +635,7 @@ namespace OpenSeas
             Map map = bar.Map;
             int year = GenLocalDate.Year(map);
             if (j.stallYear < 0 || year <= j.stallYear || j.stallCrateYear == year) return;
+            j.stallRun = j.stallCrateYear == year - 1 ? Mathf.Max(1, j.stallRun) + 1 : 1;      // TWO SLABS, ONE JAW (backlog 397): his comes with his master's
             j.stallCrateYear = year;
             List<ThingDef> fish = new List<ThingDef>();
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
@@ -613,6 +644,7 @@ namespace OpenSeas
             fish.Sort(delegate(ThingDef a, ThingDef b) { return b.BaseMarketValue.CompareTo(a.BaseMarketValue); });
             int lo = Mathf.Min(CrateBest, fish.Count - 1), hi = Mathf.Min(fish.Count, Mathf.Max(lo + 1, fish.Count / 3));
             ThingDef his = fish[Rand.Range(lo, hi)];       // good, but not the master's best: his own pick, off his own boat
+            j.manFish = his.label;
             int n = StallCount;
             while (n > 0)
             {
@@ -631,7 +663,10 @@ namespace OpenSeas
             if (j.stallYear < 0 || !Rand.Chance(1f / StallOdds)) return 0f;
             j.stallArgued++;
             why += ", and they argued all supper with the next stool whether the old fishmonger's slab or his man's new stall was the better, both of them with this jaw drawn over them";
-            return StallStars;
+            int held = j.masterWins + j.manWins + j.tastingDraws;
+            if (held == 0) return StallStars;
+            why += ", and brought up the tastings, " + Tally(j);     // TWO SLABS, ONE JAW (backlog 397)
+            return StallStars + TastingScoreStars;
         }
 
         // he sat it out: the fishmonger's man for life
@@ -667,6 +702,76 @@ namespace OpenSeas
             return j.visitLaughed ? Mathf.Min(SketchCapLaughed, 2f * (SketchStars + SketchPerStorm * storms)) : Mathf.Min(SketchCap, SketchStars + SketchPerStorm * storms);
         }
 
+        // TWO SLABS, ONE JAW (backlog 397): the old fishmonger and his man, side by side under the jaw, one summer evening
+        public const int TastingRun = 3, TastingHours = 6, TastingRoundPer = 12, TastingRoundMin = 60;
+        public const float TastingStars = 0.2f, TastingFame = 1f, TastingScoreStars = 0.05f;
+        static void Tasting(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int now = Find.TickManager.TicksGame;
+            if (j.tastingUntil > 0) { if (now >= j.tastingUntil) Tasted(bar, j); return; }
+            if (j.stallRun < TastingRun || now < j.visitUntil) return;
+            int year = GenLocalDate.Year(map);
+            if (j.tastingYear == year || BarProgress.SeasonIndex(map) != 1) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < VisitFrom || h > VisitTo || !Rand.Chance(1f / OfferOdds)) return;
+            bool first = j.masterWins + j.manWins + j.tastingDraws == 0;
+            j.tastingYear = year;
+            j.tastingUntil = now + TastingHours * GenDate.TicksPerHour;
+            j.tastingMaster = j.tastingMan = 0;
+            MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 0.8f), map, "*the tasting*", new Color(0.9f, 0.85f, 0.7f), 3.5f);
+            Messages.Message((first
+                ? "The old fishmonger and his man have come to " + bar.LabelCap + " together, in their good coats, and sat down side by side under the jaw of the legendary " + j.fish + ", drawn over both their slabs. Three winters running both crates have come, and the regulars have argued about them every one of them; tonight it is to be settled. Everyone at the counter until midnight gets a piece from each crate, side by side, and votes. The loser buys the round."
+                : "The old fishmonger and his man are back at " + bar.LabelCap + " for the summer's tasting, side by side under the jaw, " + Tally(j) + ". Everyone at the counter until midnight gets a piece from each crate, and votes. The loser buys the round.")
+                + " (" + Fish(j.masterFish, "the old shop's best") + " against " + Fish(j.manFish, "the stall's own pick") + ".)",
+                new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw, during the tasting: a piece from each crate, and a vote
+        static float TastingVote(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.tastingUntil <= 0 || Find.TickManager.TicksGame >= j.tastingUntil) return 0f;
+            bool old = Rand.Chance(0.5f);
+            if (old) j.tastingMaster++; else j.tastingMan++;
+            why += ", and tasted a piece from each crate side by side, the old fishmonger's " + Fish(j.masterFish, "fish") + " and his man's " + Fish(j.manFish, "fish") + ", and voted for the " + (old ? "old man's" : "young man's");
+            return TastingStars;
+        }
+
+        // midnight: the votes are counted, the loser buys the round, and the jaw clacks
+        static void Tasted(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int m = j.tastingMaster, n = j.tastingMan;
+            j.tastingUntil = 0;
+            int round = Mathf.Max(TastingRoundMin, (m + n) * TastingRoundPer);
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = round;
+            GenPlace.TryPlaceThing(silver, bar.Position, map, ThingPlaceMode.Near);
+            bar.reputation = Mathf.Min(100f, bar.reputation + TastingFame);
+            string how;
+            if (m > n) { j.masterWins++; how = "The old fishmonger's slab has it, " + m + " to " + n + ". His man paid for the round, " + round + " silver on the counter, and took it well, mostly."; }
+            else if (n > m) { j.manWins++; how = "His man's stall has it, " + n + " to " + m + ". The old fishmonger paid for the round, " + round + " silver on the counter, and said he had taught the lad everything he knows, which is true."; }
+            else { j.tastingDraws++; how = (m == 0 ? "Nobody came to the counter to vote, and they argued it out between themselves until they were hoarse, and called it a draw." : "It came out even, " + m + " to " + n + ".") + " They went halves on the round, " + round + " silver on the counter, and neither of them will admit it."; }
+            MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), map, "*CLACK*", new Color(0.9f, 0.9f, 1f), 4f);
+            Messages.Message("Midnight at " + bar.LabelCap + ", and the tasting is over. " + how + " As the votes were counted the jaw of the legendary " + j.fish + " clacked shut over the two of them, once, with not a cloud in the sky, and the regulars will never let either of them forget it. The bar's name has risen. (" + Tally(j) + ".)",
+                new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        static string Fish(string label, string otherwise) { return label.NullOrEmpty() ? otherwise : label; }
+
+        static string Tally(Building_GrudgeJaw j)
+        {
+            int held = j.masterWins + j.manWins + j.tastingDraws;
+            return "the old man " + j.masterWins + ", his man " + j.manWins + (j.tastingDraws > 0 ? ", " + j.tastingDraws + " drawn" : "") + " in " + held + " tasting" + (held == 1 ? "" : "s");
+        }
+
+        static string TastingLine(Building_GrudgeJaw j)
+        {
+            if (j.tastingUntil > 0 && Find.TickManager.TicksGame < j.tastingUntil) return "; tonight they are both here, side by side under it, for a tasting (+" + TastingStars.ToString("0.0#") + " stars a diner)";
+            if (j.masterWins + j.manWins + j.tastingDraws == 0) return j.stallRun >= TastingRun ? "; both crates have come " + j.stallRun + " winters running, and a tasting is talked of for the summer" : "";
+            return "; they hold a tasting under it every summer, " + Tally(j);
+        }
+
         static void Remember(Pawn p, string def)
         {
             ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(def);
@@ -679,7 +784,7 @@ namespace OpenSeas
             Building_GrudgeJaw j = Best(bar);
             if (j == null) return null;
             return "The jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook) + " hangs in reach: diners love the story (+" + JawStars.ToString("0.0#") + " stars, +" + JawCookStars.ToString("0.0#") + " more for " + (j.cook ?? "its cook") + "'s dishes)."
-                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" + (j.sketchGiven ? "; his drawing of his slab, the jaw drawn over it and \"next year?\" under it, makes those who know his town laugh" + (SketchNear(bar) ? "" : ", if it is hung by the bar") + (j.visitLaughed ? "; he came to eat one summer, and the jaw clacked over him, and he laughed until he cried" + (j.apprenticeSworn ? "; his apprentice sat out a supper under it, and is his man for life, and the crates are half as big again" + (j.firstFishDiners > 0 ? "; he told the story of his first fish under it, the night the house cooked it" : "") + (j.stallYear >= 0 ? "; it is drawn over his own stall now, in the next town, and his crate comes too" + (j.stallArgued > 0 ? ", and " + j.stallArgued + " diner" + (j.stallArgued == 1 ? " has" : "s have") + " argued which slab is better" : "") : "") : j.apprenticeFled > 0 ? "; his apprentice has been clacked out of the door " + (j.apprenticeFled == 1 ? "once" : j.apprenticeFled + " times") : "") : j.visitYear >= 0 ? "; he came to eat one summer, under the jaw" : "") : "") : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
+                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" + (j.sketchGiven ? "; his drawing of his slab, the jaw drawn over it and \"next year?\" under it, makes those who know his town laugh" + (SketchNear(bar) ? "" : ", if it is hung by the bar") + (j.visitLaughed ? "; he came to eat one summer, and the jaw clacked over him, and he laughed until he cried" + (j.apprenticeSworn ? "; his apprentice sat out a supper under it, and is his man for life, and the crates are half as big again" + (j.firstFishDiners > 0 ? "; he told the story of his first fish under it, the night the house cooked it" : "") + (j.stallYear >= 0 ? "; it is drawn over his own stall now, in the next town, and his crate comes too" + (j.stallArgued > 0 ? ", and " + j.stallArgued + " diner" + (j.stallArgued == 1 ? " has" : "s have") + " argued which slab is better" : "") + TastingLine(j) : "") : j.apprenticeFled > 0 ? "; his apprentice has been clacked out of the door " + (j.apprenticeFled == 1 ? "once" : j.apprenticeFled + " times") : "") : j.visitYear >= 0 ? "; he came to eat one summer, under the jaw" : "") : "") : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
         }
     }
 }
