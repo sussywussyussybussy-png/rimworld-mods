@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 604 (14 Dec): a second plant for four more natural layers (GenStep_CesspitLayer.plant2, Defs/Cesspit.xml's generators): gutterhorn (velvet horn) in the drowned city, tearfern in the amber layer, lumen grass under the aurora and sheen moss on the tar seeps. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Gutterhorn</defName>
+    <label>gutterhorn</label>
+    <description>Thick dark-green fingers of velvet, forking and forking again in twos, standing up out of a drowned storm drain like a hand reaching for the kerb. It is Codium, velvet horn, a seaweed that is one single enormous cell, and in the drowned city it has taken every gutter grate and window box the railing ivy left.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Gutterhorn</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Gutterhorn</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Gutterhorn</defName>
+    <label>a bundle of gutterhorn</label>
+    <description>A bundle of velvet horn fingers, spongy and squeaking when squeezed. Sliced thin and blanched they go bright green and taste of the sea and of samphire, with a bite like a mushroom.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Gutterhorn</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Tearfern</defName>
+    <label>tearfern</label>
+    <description>A spray of stiff, dark-bronze fronds arched up off a lump of resin, and on every frond, hanging from the tip of every leaflet, a single bead of clear golden amber that has wept out of it and not yet fallen. In the amber layer everything weeps resin, even the weed; look close and some of the old beads have a gnat inside.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Tearfern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Tearfern</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Tearfern</defName>
+    <label>a bundle of tearfern</label>
+    <description>A bundle of tearfern fronds, sticky to the fingers, the amber beads still on them. The beads crack off and melt into a sauce like burnt honey; the fronds themselves pickle well and smell of pine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Tearfern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_LumenGrass</defName>
+    <label>lumen grass</label>
+    <description>A tuft of long, narrow blades of seagrass, bending in the current, each one dark at the root and lit along its upper half with a cold glow that runs from green to rose at the tip, the colours of the aurora overhead. It is not the grass that shines but the film of luminous bacteria living on it, and it pulses when anything brushes past.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/LumenGrass</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_LumenGrass</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_LumenGrass</defName>
+    <label>a bundle of lumen grass</label>
+    <description>A bundle of seagrass blades, still faintly glowing at the tips for an hour after cutting. Sweet and grassy, like young eelgrass; cooks sometimes serve it in the dark for the look of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/LumenGrass</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Sheenmoss</defName>
+    <label>sheen moss</label>
+    <description>Low cushions of a black-green moss, dense as velvet, growing right on the tar where nothing should grow, every tuft holding up a little blister of oil that catches the light in a rainbow sheen. It feeds on the tar, slowly, the way the bacteria of the real asphalt seeps do, and leaves the ground under it clean and grey.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Sheenmoss</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Sheenmoss</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Sheenmoss</defName>
+    <label>a clump of sheen moss</label>
+    <description>A clump of black moss, the oil pressed out of it in the field. What is left is chewy and smoky, like dried laver that has been near a bonfire; it is best crumbled over rice.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Sheenmoss</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
