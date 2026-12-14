@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLIV (PitStratumLifeXLIV.cs, 14 Dec): a fifth creature by day for the fallen stars, the hollow moon, the black maw and the ship graveyard. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Ratfish</defName>
+    <label>ratfish</label>
+    <description>A ratfish of the fallen stars: a chimaera, a ghost shark, a cousin of the sharks older than any of them. Silver and brown with pale spots, a long whip of a tail, big green eyes like a cat's that shine back the starstones' light, a venomous spine in front of its first fin, and a mouth of tooth plates like a rabbit's that grind. It grinds the crust off the fallen stones for what lives in it. The flesh is white and soft.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Ratfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TripodFish</defName>
+    <label>tripod fish</label>
+    <description>A tripod fish of the hollow moon: a pale slim fish that stands on the grey dust on three long stiff fin rays, two from its belly and one from its tail, like a camera on its legs, facing into the current with its mouth open, and does not move at all until something small drifts in. It is nearly blind, and it has never needed to be anything but still.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TripodFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SabretoothFish</defName>
+    <label>sabretooth fish</label>
+    <description>A sabretooth fish of the black maw: a little dark fish with a big head, silver eyes that look up, and fangs so long for its face that it cannot close its mouth over them. It swallows what it can and some things it cannot, and when it cannot it spits them out whole.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SabretoothFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Wolffish</defName>
+    <label>wolffish</label>
+    <description>A wolffish of the ship graveyard: a long grey eel-ish fish with dark bands, a heavy head with a face like an old dog's, and a mouth of crushing teeth, canines in front and molars behind, that eats crabs, whelks and urchins shell and all. It bites the barnacle crust off the wrecks to get at them. The flesh is sweet and firm, like a lobster's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Wolffish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

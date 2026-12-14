@@ -282,6 +282,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLII: " + e, 81241416); }
             try { PitStratumLifeXLIII.Tick(map); } // Venus's girdle, the sea lily, the bearded seal, the vent mussel (PitStratumLifeXLIII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLIII: " + e, 81241427); }
+            try { PitStratumLifeXLIV.Tick(map); } // the ratfish, the tripod fish, the sabretooth fish, the wolffish (PitStratumLifeXLIV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLIV: " + e, 81241443); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
