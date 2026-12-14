@@ -460,6 +460,37 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 473) the yard round the hole and the ground at either end of it are paved with the high floor, which the
+            // scatter above leaves alone, and were bare (with worn patches of the main floor the scatter above only thinly
+            // covers); and so was the ground past the last of the cottage gardens. On the
+            // yard, the apprentices' practice knots dropped where they were shown; out at its ends, the old laying tops
+            // thrown aside; past the gardens, hemp gone wild from the seed the carts dropped. After the rim, never by the
+            // hole or beside anything standing
+            ThingDef knotD = F("PracticeKnots"), topD = F("LayingTops"), hempD = F("WildHemp");
+            int lastG = x0 + 20;
+            while (lastG + 26 < x1 - 15) lastG += 26;
+            for (int sx = 8; knotD != null && topD != null && hempD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    bool yardBand = c.z >= oz + 3 && c.z <= shed.minZ - 3;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f) || (c.GetTerrain(p.map) == p.main && !yardBand)) continue;   // on the yard, its worn patches too
+                    ThingDef what;
+                    if (yardBand && Mathf.Abs(c.x - cx) <= 34) { what = knotD; if (!Chance(0.5f)) continue; }
+                    else if (yardBand) { what = topD; if (!Chance(0.4f)) continue; }
+                    else if (c.z > lz + 2 && (c.x > lastG + 9 || c.x < x0 + 12)) { what = hempD; if (!Chance(0.4f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz2 = -1; oz2 <= 1 && ok; oz2++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz2);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED APIARY. "A cottage apiary sunk whole: a walled garden with lime trees, a row of straw skeps and white

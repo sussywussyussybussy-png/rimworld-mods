@@ -18,4 +18,46 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Round 473: the ropewalk yard's practice knots, the cast-off laying tops and the hemp gone wild (PitPlacesD.cs, the end of RopewalkLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PracticeKnots</defName>
+    <label>practice knots</label>
+    <description>The apprentices' knots, tied on short ends of new rope and dropped on the yard where they were shown to the foreman: a monkey's fist, a figure of eight, a Turk's head worked round a rope, a bowline. They are all well tied. Somebody passed. Taken apart: a little fibre, picked out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PracticeKnots</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LayingTops</defName>
+    <label>laying tops</label>
+    <description>Old laying tops thrown aside at the ends of the yard: grooved cones of hard wood that the strands ran in, one to a groove, as they were laid together into rope. These are split, or worn through in the grooves, and one still has its two handles. Taken apart: wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LayingTops</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WildHemp</defName>
+    <label>wild hemp</label>
+    <description>Hemp gone wild out past the cottage gardens, from the seed that dropped off the carts bringing the crop in: tall stems with hands of seven narrow leaves, gone to seed at the top. It grows here in the dark as if it were still wanted. Taken apart: a little fibre and some dry stalks.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WildHemp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>
