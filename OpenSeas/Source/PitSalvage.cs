@@ -661,6 +661,9 @@ namespace OpenSeas
             { "ListenersCandles", new[] { Y("Silver", 1, 3) } },                               // round 539: candle rings by the bone choir, coins pressed in
             { "Jawbones",       new[] { Y("BlocksLimestone", 1, 3), Y("Silver", 0, 2) } },       // round 539: jawbones at the feet of the outcrops
             { "WhaleSkulls",    new[] { Y("BlocksMarble", 2, 4) } },                             // round 539: skulls of the great dead, far out on the bone sand
+            { "FallenSlates",   new[] { Y("BlocksSlate", 1, 3) } },                              // round 540: slates off the weather station's roof
+            { "StormWrack",     new[] { Y("Hay", 1, 3), Y("WoodLog", 0, 1) } },                  // round 540: storm wrack thrown up over the cliff
+            { "SeaThrift",      new[] { Y("MedicineHerbal", 0, 1) } },                           // round 540: cushions of sea thrift on the headland turf
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down

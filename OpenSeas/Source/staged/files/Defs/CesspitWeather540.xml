@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 540 (14 Dec): the weather station's fallen slates, storm wrack and sea thrift (PitPlacesC.cs, WeatherLayout). -->
+<Defs>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenSlates</defName>
+    <label>fallen slates</label>
+    <description>Roof slates the gales took off the station house, one or two at a time over the years, lying in the turf where they came down, blue-grey and split, some still whole with the nail holes in them, one stood on its edge in the grass like a gravestone. Taken up: slates good enough to use again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenSlates</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StormWrack</defName>
+    <label>storm wrack</label>
+    <description>Weed the winter storms threw up over the top of the cliff and left on the turf: tangles of oarweed and bladderwrack gone black and crisp, a few stalks of kelp as thick as a wrist, a bleached stick of driftwood in among it, all lying in the line the sea flung it. Taken up: dry weed and a little wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StormWrack</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaThrift</defName>
+    <label>sea thrift</label>
+    <description>A cushion of sea thrift, tight and green as moss, with its pink flowers standing up out of it on bare stalks, round as pins in a pincushion, the way it grows on every headland that takes the salt wind. It is still flowering down here. Taken up: a few flowers worth drying.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaThrift</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

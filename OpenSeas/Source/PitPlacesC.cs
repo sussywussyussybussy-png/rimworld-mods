@@ -732,6 +732,33 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 540) the headland's turf was still the barest of it (806 of 1056 bare cells): round the house, the
+            // slates the gales took off its roof, lying where they came down; along the top of the cliff, the wrack the
+            // storms threw up over it; and everywhere else on the turf, cushions of sea thrift, pink, the way they grow on
+            // every headland. Flat in the turf, clear of the yard, the buildings, the paths and anything standing
+            ThingDef slateD = F("FallenSlates"), wrackD = F("StormWrack"), thriftD = F("SeaThrift");
+            for (int z = 6; slateD != null && wrackD != null && thriftD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != turf) continue;
+                    if (yardK.Contains(c) || houseK.Contains(c) || shedK.Contains(c) || lookK.Contains(c)) continue;
+                    ThingDef what;
+                    int room;
+                    if ((p.V(c) - p.V(house.CenterCell)).magnitude < 28f) { what = slateD; room = 4; }
+                    else if (c.z < cliff + 36) { what = wrackD; room = 4; }
+                    else { what = thriftD; room = 3; }
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == gravel) ok = false;
+                        }
+                    if (!ok || H_Near(p, c, room) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);
