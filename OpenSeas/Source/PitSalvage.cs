@@ -602,8 +602,10 @@ namespace OpenSeas
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
             { "FallenPipes",    new[] { Y("Steel", 3, 6) } },                                    // round 515: the organ's fallen pipes, tin
             { "DiverHelmets",   new[] { Y("Steel", 3, 5) } },                                    // round 516: the bell field's helmets, brass
+            { "DiverHelmetsLit", new[] { Y("Steel", 3, 5) } },                                    // round 520: its night twin
             { "LifelineCoils",  new[] { Y("Cloth", 2, 4) } },                                    // round 516: hemp lifelines
             { "FallenChain",    new[] { Y("Steel", 4, 8) } },                                    // round 516: a length of a bell's chain
+            { "FallenChainLit", new[] { Y("Steel", 4, 8) } },                                     // round 520: its night twin
             { "BentPins",       new[] { Y("Steel", 1, 2) } },                                    // round 518: the wishing floor's pins
             { "LostRings",      new[] { Y("Gold", 1, 2), Y("Silver", 2, 6) } },                  // round 518: a ring among the coins
             { "VerdigrisBloom", new[] { Y("Silver", 4, 10) } },                                  // round 518: coins grown together; chip them out

@@ -232,4 +232,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 520: the HymnSheets's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HymnSheetsLit</defName>
+    <label>hymn sheets, notes lit</label>
+    <description>The choir's hymn sheets at night: the paper has gone dark with the water, but every note on the staves is lit, a pale gold point each, as if the hymn were still being sung off them by somebody nobody can see. A diver who reads them in the dark finds they can follow the tune. Taken for the paper's rag.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HymnSheetsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,222,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

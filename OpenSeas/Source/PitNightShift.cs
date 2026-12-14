@@ -422,6 +422,9 @@ namespace OpenSeas
             new Shift("Thistles", "ThistlesLit", 0.5f, false, null, null),                      // round 517: glow-worms light the thistle heads
             new Shift("SeaCabbages", "SeaCabbagesLit", 0.5f, false, null, null),                // round 517: glowing sea slugs graze the cabbages
             new Shift("Vertebrae", "VertebraeLit", 0.5f, false, null, null),                    // round 517: the old spines glow along the cord
+            new Shift("HymnSheets", "HymnSheetsLit", 0.5f, false, null, null),                  // round 520: the hymn's notes light on the sheets
+            new Shift("FallenChain", "FallenChainLit", 0.5f, false, null, null),                // round 520: hydroids light along the chain
+            new Shift("DiverHelmets", "DiverHelmetsLit", 0.5f, false, null, null),              // round 520: a lanternfish lights the helmet's glass
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),
