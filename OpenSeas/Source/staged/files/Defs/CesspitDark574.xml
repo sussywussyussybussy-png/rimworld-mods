@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 574 of the perfect cesspit: the pressing dark's chalk arrows, air pockets and crayfish feelers (PitPlacesG.cs, the end of DarkLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ChalkArrows</defName>
+    <label>chalk arrows</label>
+    <description>Arrows scrawled in white chalk on the rock where a passage forks, by divers who knew they would be coming back this way in the dark by touch and by the last of their light: an arrow pointing back the way they came, to the hole, a tally of strokes for how many have passed, and initials. Some are crossed out and drawn again, pointing the other way. Taken apart: it rubs off.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ChalkArrows</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_AirPocket</defName>
+    <label>air pocket</label>
+    <description>In the roof of a hollow, where the rock domes up, air has gathered: a pocket of it pressed flat and silver against the stone, a mirror overhead wobbling when anything moves below. It is old air, breathed before, but it is air, and a diver can put their head up into it and take their mask off for a minute and hear their own breath. Somebody has scratched a line in the rock at its edge, to see if it is shrinking. Taken apart: there is nothing to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/AirPocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>8</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(170,180,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FeelerHoles</defName>
+    <label>crayfish holes</label>
+    <description>A run of little holes low in the rock wall, each the width of a thumb, and out of every one a pair of long white feelers waving, feeling the water for whatever goes by: the blind white crayfish of the pressing dark, which have never needed eyes. Brush against the wall and every feeler in the run goes still at once, and then, one by one, comes out again. Taken apart: the crayfish go deeper in.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FeelerHoles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

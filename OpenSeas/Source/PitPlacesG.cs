@@ -3886,9 +3886,12 @@ namespace OpenSeas
             List<int> starts = new List<int>(), ends = new List<int>();
             for (int i = 0; i < ways; i++) { starts.Add(path.Count); G_Tunnel(p, p.MidV, i * 360f / ways + Rand.Range(-20f, 20f), Mathf.RoundToInt(p.Reach * 1.5f), 2.4f, 3.8f, worn, path); ends.Add(path.Count - 1); }
             int trunk = path.Count;
+            List<Vector3> forks = new List<Vector3>();
             for (int b = 0; b < 16 && trunk > 0; b++)
             {
-                G_Tunnel(p, path[Rand.Range(0, trunk)], Rand.Range(0f, 360f), Mathf.RoundToInt(p.Reach * 0.6f), 2.2f, 3.2f, worn, path);
+                Vector3 from = path[Rand.Range(0, trunk)];
+                forks.Add(from);
+                G_Tunnel(p, from, Rand.Range(0f, 360f), Mathf.RoundToInt(p.Reach * 0.6f), 2.2f, 3.2f, worn, path);
                 ends.Add(path.Count - 1);
             }
             // the walls leaning in
@@ -3966,6 +3969,55 @@ namespace OpenSeas
                     Put(p, words, c.x, c.z); laid.Add(c); slates--; break;
                 }
             }
+            // (round 574) chalk arrows on the rock at the forks, pointing the way back to the hole; in the hollows, the air
+            // trapped silver against the roof where divers put their heads up to breathe; and along the walls, the holes
+            // of the blind white crayfish with their feelers out
+            ThingDef chalk = F("ChalkArrows"), pocket = F("AirPocket"), feelers = F("FeelerHoles");
+            List<IntVec3> marks = new List<IntVec3>();
+            foreach (Vector3 fk in forks)
+            {
+                if (chalk == null || !Chance(0.75f) || (fk - p.MidV).magnitude < 12f) continue;
+                IntVec3 c0 = fk.ToIntVec3();
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 2f, true))
+                {
+                    if (!G_DarkWall(p, c, marks, 8f)) continue;
+                    Put(p, chalk, c.x, c.z); marks.Add(c); break;
+                }
+            }
+            int pockets = Rand.RangeInclusive(3, 5);
+            List<IntVec3> cells = new List<IntVec3>();
+            for (int x = 6; x < p.W - 6; x += 2) for (int z = 6; z < p.H - 6; z += 2) cells.Add(new IntVec3(x, 0, z));
+            cells.Shuffle();
+            foreach (IntVec3 c in cells)
+            {
+                if (pocket == null || pockets <= 0) break;
+                int open = 0;
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (G_Open(p, new IntVec3(c.x + dx, 0, c.z + dz))) open++;
+                if (open < 21 || !G_DarkSpot(p, c, laid, 24f, 22f)) continue;      // a hollow, big enough to stand up in
+                Put(p, pocket, c.x, c.z); laid.Add(c); pockets--;
+            }
+            int holes = Rand.RangeInclusive(8, 12);
+            for (int tries = 0; tries < 400 && feelers != null && holes > 0 && path.Count > 0; tries++)
+            {
+                IntVec3 c0 = path[Rand.Range(0, path.Count)].ToIntVec3();
+                if ((c0.ToVector3() - p.MidV).magnitude < 16f) continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(c0, 1.9f, false))
+                {
+                    if (!G_DarkWall(p, c, marks, 10f)) continue;
+                    Put(p, feelers, c.x, c.z); marks.Add(c); holes--; break;
+                }
+            }
+        }
+
+        // (round 574) a free, joined cell against the rock wall, for something flat on the floor or the wall
+        static bool G_DarkWall(PitPlan p, IntVec3 c, List<IntVec3> laid, float apart)
+        {
+            if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 6 || !G_Open(p, c) || !Free(p, c) || p.Middle(c) || !G_Joined(p, c, 60)) return false;
+            bool wall = false;
+            for (int i = 0; i < 4; i++) { IntVec3 q = c + GenAdj.CardinalDirections[i]; if (q.InBounds(p.map) && p.Solid(q)) wall = true; }
+            if (!wall) return false;
+            for (int i = 0; i < laid.Count; i++) if (laid[i].InHorDistOf(c, apart)) return false;
+            return true;
         }
 
         // (round 564) a free, joined cell in the pressing dark, far enough from the middle and from what is already laid
