@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXV (PitStratumLifeLXXV.cs, 14 Dec): a fifth creature by night for the upside-down sea, the salt cathedral, the wishing floor and the upturned aquarium, and the dreamfish's thought. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Sunbather</defName>
+    <label>sunbather</label>
+    <description>A sunbather of the upside-down sea: an ocean sunfish, a round silver fish as wide as a cartwheel that is all head and fins and no tail to speak of, lying flat on its side on the bright rippling floor the way sunfish lie at the top of the sea to warm themselves, rolling one big eye up at the dark. It lets a tired diver lie on its warm side and rest. Its flesh is white and soft and much prized on the old eastern coasts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Sunbather</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SaltDoctor</defName>
+    <label>salt doctor</label>
+    <description>A salt doctor of the salt cathedral: a little doctor fish no longer than a finger, white as rock salt with a rose stripe from eye to tail and a sucker of a mouth, that goes over a diver's wounds the way the doctor fish of the hot springs go over a bather's feet, nibbling, and leaves them packed with salt. Tiny and bony, best fried whole and eaten crisp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SaltDoctor</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Dreamfish</defName>
+    <label>dreamfish</label>
+    <description>A dreamfish of the wishing floor: a salema, the fish of the old coasts whose flesh gives visions, silver and deep-bodied with gold stripes running from nose to tail and a yellow eye, that turns on its side over the coins and catches the light so that a diver who looks at it sees for a moment what they wished for. The old coasts do not eat it. Those who have, say the visions are not always the wish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Dreamfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassPleco</defName>
+    <label>glass pleco</label>
+    <description>A glass pleco of the upturned aquarium: a suckermouth catfish, the kind that keeps every aquarium's glass clean, armoured in rows of brown bony plates with a pale bulldog face, a round sucker of a mouth and a sail of a dorsal fin. It does the same for the divers, fastening on whatever they have on that is most worn and working over it until it comes off mended. Firm and pale under the armour, good in a stew.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassPleco</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WishSeen</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw what I wished for</label>
+        <description>A silver fish striped gold turned on its side over the coins and caught the light, and for a moment I saw what I wished for the last time I threw a coin down a well. Just for a moment. It was exactly as I wanted it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

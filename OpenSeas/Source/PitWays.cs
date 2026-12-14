@@ -733,6 +733,10 @@ namespace OpenSeas
             { "Fish_Pit_VelvetWhalefish", Curious },   // the heart's blood
             { "Fish_Pit_Armorhead", Curious },   // a name read aloud
             { "Fish_Pit_Glassfish", Curious },   // a glass seed
+            { "Fish_Pit_Sunbather", Curious },   // lain on in the light
+            { "Fish_Pit_SaltDoctor", Curious },   // packed with salt
+            { "Fish_Pit_Dreamfish", Curious },   // what you wished for
+            { "Fish_Pit_GlassPleco", Curious },   // the glass wiped
             { "Fish_Pit_RainbowRunner", Curious }, // this way
             { "Fish_Pit_Belemnite", Curious }, // draw
             { "Fish_Pit_Brittlestar", Curious }, // that one
