@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LI (PitStratumLifeLI.cs, 14 Dec): a fifth creature by day for the wishing floor, the upturned aquarium, the lost property office and the drowned bathhouse. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TributeDory</defName>
+    <label>tribute dory</label>
+    <description>A tribute dory of the wishing floor: a John Dory as tall as it is long and as thin as a plate, gold-grey and faintly lined, with a round black spot ringed pale on each side. The old story says that spot is the thumbprint of the fisherman who took a coin from its mouth, and these have never got out of the habit: they nose coins up off the wishing floor and spit them up spinning, and wait to see how they come down. Its jaws shoot out like a telescope. White, firm, and among the best of fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TributeDory</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NestGourami</defName>
+    <label>nest gourami</label>
+    <description>A nest gourami of the upturned aquarium: a paradise fish the length of a hand, banded electric blue and brick red, with long trailing fins that end in threads. It builds a raft of bubbles against the underside of the tanks' glass, each bubble blown with care and set where it will hold up the next, and guards it against all comers. Small, and better to watch than to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NestGourami</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FinderGurnard</defName>
+    <label>finder gurnard</label>
+    <description>A finder gurnard of the lost property office: a sea robin, red with a big bony square head and great blue pectoral fins it spreads like wings, under which it has three free rays on each side that it walks on, like fingers. It goes along the bottom shelves of the lost property office turning things over with them, as if it were looking for something of its own, and grunts. Good firm eating.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FinderGurnard</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SteamBlenny</defName>
+    <label>steam blenny</label>
+    <description>A steam blenny of the drowned bathhouse: a fat little blenny, flushed pink as if from the hot pools, with frilled tentacles over its eyes like bushy brows. It backs into the mouth of a hot-water pipe until only its head shows and sits there all day with its eyes half shut, the picture of a man in a hot bath. Small, soft and mild.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SteamBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CalledHeads</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a dory's coin came down heads</label>
+        <description>A fish with a thumbprint on its side spun me a coin off the wishing floor and it came down heads. I didn't even call it. My luck is in today.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -187,17 +187,17 @@ namespace OpenSeas
             // ---- round 618
             // Fish_Pit_BucketCrab is a bucket sandgrouse, Fish_Pit_RopeEel a rope gordian worm, Fish_Pit_WishJelly a wish puffin, Fish_Pit_PennyShark a penny gharial and Fish_Pit_Grubber a coin sengi since redesign 79 (9 Dec).
             new PitBiome(9, -1, "Wishes", "the wishing floor", "A floor of coins, ankle-deep, copper gone green and silver gone black and new brass shining, going on into the dark: every coin anybody ever threw down a well, and every one with a wish on it. Buckets hang down on ropes out of nowhere, and sometimes the ropes jerk.",
-                A("Fish_Pit_Coinfish", "Fish_Pit_BucketCrab", "Fish_Pit_RopeEel", "Fish_Pit_WishKoi"), A("Fish_Pit_WishJelly", "Fish_Pit_PennyShark", "Fish_Pit_Grubber", "Fish_Pit_Goldfish")),
+                A("Fish_Pit_Coinfish", "Fish_Pit_BucketCrab", "Fish_Pit_RopeEel", "Fish_Pit_WishKoi", "Fish_Pit_TributeDory"), A("Fish_Pit_WishJelly", "Fish_Pit_PennyShark", "Fish_Pit_Grubber", "Fish_Pit_Goldfish")),
             // ---- round 623
             // Fish_Pit_TankJelly is a tank barn owl and Fish_Pit_Turnkey a turnkey dimetrodon since redesign 80 (9 Dec).
             new PitBiome(9, -1, "Aquarium", "the upturned aquarium", "Here the fish keep the tanks. Long walls of glass run off into the dark, and behind the glass are dry rooms full of air, with chairs and lamps and a little painted town on the back wall, all empty, each with a label in no language. Crowds of fish drift along the glass, looking in. When a diver comes, they look at the diver instead.",
-                A("Fish_Pit_Gawper", "Fish_Pit_GlassLicker", "Fish_Pit_Docent", "Fish_Pit_Archerfish"), A("Fish_Pit_TankJelly", "Fish_Pit_Turnkey", "Fish_Pit_Snorer", "Fish_Pit_Axolotl")),
+                A("Fish_Pit_Gawper", "Fish_Pit_GlassLicker", "Fish_Pit_Docent", "Fish_Pit_Archerfish", "Fish_Pit_NestGourami"), A("Fish_Pit_TankJelly", "Fish_Pit_Turnkey", "Fish_Pit_Snorer", "Fish_Pit_Axolotl")),
             // ---- round 630
             new PitBiome(9, -1, "Lost", "the lost property office", "Shelves go up out of sight, and on them is everything the sea ever took: odd shoes, umbrellas, spectacles, anchors, a rocking horse, ten thousand single gloves, each with a brown paper tag tied on with string. A long counter with a brass bell on it runs off into the dark. Nobody is behind it.",
-                A("Fish_Pit_Tagfish", "Fish_Pit_SockEel", "Fish_Pit_ClerkCrab", "Fish_Pit_SeaMouse"), A("Fish_Pit_MothJelly", "Fish_Pit_NightPorter", "Fish_Pit_WatchSnail", "Fish_Pit_ThimbleHermit")),
+                A("Fish_Pit_Tagfish", "Fish_Pit_SockEel", "Fish_Pit_ClerkCrab", "Fish_Pit_SeaMouse", "Fish_Pit_FinderGurnard"), A("Fish_Pit_MothJelly", "Fish_Pit_NightPorter", "Fish_Pit_WatchSnail", "Fish_Pit_ThimbleHermit")),
             // ---- round 640
             new PitBiome(9, -1, "Bath", "the drowned bathhouse", "A bathhouse bigger than a town, tiled green and white in a pattern of waves, with round deep pools in rows going off into the dark. By day the water in the pools is hot, and steams, even down here, and the creatures of the place soak in it. At night the pools go cold and the pipes knock.",
-                A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay", "Fish_Pit_DoctorFish"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail", "Fish_Pit_BubbleEye")),
+                A("Fish_Pit_Soapfish", "Fish_Pit_LoofahCrab", "Fish_Pit_TowelRay", "Fish_Pit_DoctorFish", "Fish_Pit_SteamBlenny"), A("Fish_Pit_SteamEel", "Fish_Pit_ScaldShark", "Fish_Pit_PlugSnail", "Fish_Pit_BubbleEye")),
             // ---- round 650
             // Fish_Pit_CurtainJelly is a curtain golden pheasant, Fish_Pit_PromptCrab a prompt mockingbird, Fish_Pit_GhostLightJelly a ghost-light fennec, Fish_Pit_Understudy an understudy margay and Fish_Pit_FootlightSnail a footlight firefly since redesign 81 (9 Dec).
             new PitBiome(9, -1, "Stage", "the drowned theatre", "A theatre, sunk whole: rows and rows of red velvet seats going back and up into the dark, gilt boxes, a painted ceiling of clouds and cherubs, and, at the front, under a great hanging curtain, the stage. By day the creatures of the place come in and take their seats, as if waiting for something to start. At night the stage is empty but for one light.",

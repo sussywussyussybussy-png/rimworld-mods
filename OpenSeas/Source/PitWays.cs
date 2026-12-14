@@ -643,6 +643,10 @@ namespace OpenSeas
             { "Fish_Pit_Halfbeak", Shy | Alarm },               // it skips away, and the school with it
             { "Fish_Pit_LatticeFlounder", Shy },                // it slides off the tray
             { "Fish_Pit_SaltPuffer", Spines | ShellUp },        // it puffs up, crusted hard and prickly with salt
+            { "Fish_Pit_TributeDory", Curious },                // it comes to spin you a coin
+            { "Fish_Pit_NestGourami", Shy },                    // it hides under its raft
+            { "Fish_Pit_FinderGurnard", Curious },              // it walks over to see what you have dropped
+            { "Fish_Pit_SteamBlenny", Shy },                    // it backs into its pipe
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
