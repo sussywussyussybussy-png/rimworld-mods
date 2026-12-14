@@ -6615,7 +6615,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_Gulper</defName>
     <label>black gulper</label>
-    <description>A black eel that is mostly mouth, with red lights along it to draw things in. At night it comes out of the cesspit's black maw, and it has never yet met anything it thought too big to swallow.</description>
+    <description>A gulper of the black maw: a black eel that is mostly mouth, a tiny head with a little eye at the very tip of its snout and a jaw hinged so far back that the lower jaw is a great pouch of thin black skin, stretched so thin you can see what it last swallowed through it. Red lights run down the whip of its body to a glowing tail tip. At night it comes out of the maw, and it has never yet met anything it thought too big to swallow.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Gulper</texPath>
     </graphicData>
@@ -8475,7 +8475,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PhantomJelly</defName>
     <label>phantom jelly</label>
-    <description>A dark red jelly with a bell as big as a cart and four long arms like curtains trailing behind it, that rises now and then out of the cesspit's pressing dark and drifts by without a sound. It does not seem to notice divers at all.</description>
+    <description>A giant phantom jelly of the pressing dark: a bell of dark blood red as big as a cart with a ruffled translucent rim and a glow inside it, and four great arms like theatre curtains, folded and swaying, many times longer than the bell. A little brown fish lives among the arms, as the real one does. It rises now and then out of the pressing dark and drifts by without a sound, and does not seem to notice divers at all.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PhantomJelly</texPath>
     </graphicData>
@@ -8571,7 +8571,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_AsphaltSturgeon</defName>
     <label>asphalt sturgeon</label>
-    <description>A huge black sturgeon armoured in rows of bony plates, perhaps centuries old, that rises now and then out of the cesspit's tar pits and lies at the bottom of the water, coated in pitch. Its eggs are the blackest caviar there is.</description>
+    <description>A huge black sturgeon, perhaps centuries old, that rises now and then out of the cesspit's tar pits: a long shovel of a snout with four barbels hanging under it, five rows of pale bony scutes down its body like rivets, a tail whose top lobe the spine runs up into, and all of it coated in wet pitch that drips from its belly in strings. Its eggs are the blackest caviar there is.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AsphaltSturgeon</texPath>
     </graphicData>
@@ -10299,7 +10299,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WreckerAngler</defName>
     <label>wrecker angler</label>
-    <description>A long black angler with needle teeth that swings a false light off its head in the drowned lighthouse at night, warm and yellow like a lit window on a shore, to draw divers onto the rocks. Those who have seen the true lamp are not fooled.</description>
+    <description>A long black angler of the drowned lighthouse, mottled and ragged with skin tatters like weed on a wreck, with barnacles on its back, a length of ship's rope knotted round its middle and a jaw of long needle teeth. Its lure is a bent iron rod holding up a little four-paned window, lit warm and yellow like a cottage on a shore, that it swings at night to draw divers onto the rocks. Those who have seen the true lamp are not fooled.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckerAngler</texPath>
     </graphicData>

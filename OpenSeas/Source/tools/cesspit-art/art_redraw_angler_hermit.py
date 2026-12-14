@@ -340,6 +340,6 @@ def hermit_top():
     return out
 
 
-save_all('Fish_Pit_WreckerAngler', angler_side(), angler_top())
+# redrawn in art_redraw592.py: save_all('Fish_Pit_WreckerAngler', angler_side(), angler_top())
 save_all('Fish_Pit_PotHermit', hermit_side(), hermit_top())
 print('ok')

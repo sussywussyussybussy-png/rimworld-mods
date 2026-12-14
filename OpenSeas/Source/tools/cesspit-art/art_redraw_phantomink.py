@@ -320,6 +320,6 @@ def squid_top():
     return outlined(im, 1.1)
 
 
-save_all('Fish_Pit_PhantomJelly', jelly_side(), jelly_top(), flip=True)
+# redrawn in art_redraw592.py: save_all('Fish_Pit_PhantomJelly', jelly_side(), jelly_top(), flip=True)
 save_all('Fish_Pit_InkSquid', squid_side(), squid_top(), flip=True)
 print('ok')

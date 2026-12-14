@@ -394,5 +394,5 @@ def sturgeon_top():
 
 
 save_all('Fish_Pit_BlackoutShark', jaguar_side(), jaguar_top(), flip=True)
-save_all('Fish_Pit_AsphaltSturgeon', sturgeon_side(), sturgeon_top(), flip=True)
+# redrawn in art_redraw592.py: save_all('Fish_Pit_AsphaltSturgeon', sturgeon_side(), sturgeon_top(), flip=True)
 print('ok')
