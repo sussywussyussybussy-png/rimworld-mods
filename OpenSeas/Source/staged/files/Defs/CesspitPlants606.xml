@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 606 (14 Dec): a second plant for four more natural layers (GenStep_CesspitLayer.plant2, Defs/Cesspit.xml's generators): matchweed on the sulphur springs, hemweed under the glowing curtain, picklewort round the brine lake and altar lace in the sponge cathedral. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Matchweed</defName>
+    <label>matchweed</label>
+    <description>A tuft of stiff white threads standing up off the vent crust, each one tipped with a little bead of bright yellow, and here and there a red one, like a box of matches spilled head-up. The threads are sulphur bacteria, Beggiatoa and its kind, grown into ropes; they eat the stink of the springs and store what they cannot use as sulphur in their tips. Strike one on the crust and it fizzes.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Matchweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Matchweed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Matchweed</defName>
+    <label>a bundle of matchweed</label>
+    <description>A bundle of white sulphur threads with their yellow heads still on. Rinsed many times and fried hard they go crisp and pale, and taste of egg yolk and of struck matches; a little goes a long way.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Matchweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Hemweed</defName>
+    <label>hemweed</label>
+    <description>Broad ribbons of translucent violet rising off the dark floor and folding over at the top like the hem of a curtain, every edge lit a cold electric blue. Under the glowing curtain the weed has learned to glow like the siphonophores that hang there, and from a distance a patch of it is easy to take for one of them lying down.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Hemweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Hemweed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Hemweed</defName>
+    <label>a bundle of hemweed</label>
+    <description>A bundle of violet ribbons, still faintly lit along their edges for an hour after cutting. Thin as paper, they are wrapped round rice like nori and taste of the open sea and of violets.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Hemweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Picklewort</defName>
+    <label>picklewort</label>
+    <description>Fat glossy pods, green at the root and going a deep purple-red toward the tips, budding one off the end of another in crooked stems and crusted with flecks of white salt. It lives at the edge of the brine pools where nothing else can, and it has pickled itself: the pods are sour, crunchy and salty straight off the plant.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Picklewort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Picklewort</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Picklewort</defName>
+    <label>a handful of picklewort</label>
+    <description>A handful of glossy green and purple pods. They are already pickled in their own brine: crisp, sour and very salty, the best thing in the pit to eat alongside raw fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Picklewort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_AltarLace</defName>
+    <label>altar lace</label>
+    <description>A fan of cream-coloured lace stood on end in the glass sand, ribs radiating from a little stalk and threaded across with fine glass, a white bead of glass at the end of every rib. It is a sea fan whose skeleton is not horn but silica, like the glass sponges of the cathedral round it, and in the light of the candles it looks like an altar cloth.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/AltarLace</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_AltarLace</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_AltarLace</defName>
+    <label>a fan of altar lace</label>
+    <description>A folded fan of glass lace. It is not eaten as it is, but steeped for a day it gives up a clear, faintly sweet jelly that sets like agar.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/AltarLace</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
