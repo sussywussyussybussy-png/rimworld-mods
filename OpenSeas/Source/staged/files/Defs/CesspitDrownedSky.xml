@@ -240,4 +240,63 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 512: weathervanes stuck in the banks, colours spilt off the rainbow, puddles under the rain (PitPlacesH.cs, DrownedSkyLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Weathervanes</defName>
+    <label>fallen weathervane</label>
+    <description>A weathervane come down out of the sky point first and stuck upright in the top of a cloudbank: an iron cockerel on its arrow, the four letters under it, green with age. It still turns. Whatever wind it is pointing into is not one anybody down here can feel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Weathervanes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiltColours</defName>
+    <label>spilt colour</label>
+    <description>Where the colours of the rainbow have run off the edge of it in a little spill, the way paint runs off a board left out in the rain: a red pool and an orange and a yellow, side by side and not mixing. It dries to a glass as hard and clear as a lens and as bright.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiltColours</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RainPuddles</defName>
+    <label>sky puddle</label>
+    <description>A puddle under the curtain of rain, where it has rained so long the water stands, ringed by the drops still falling. The sky is in it, the right way up, with a cloud going over that is not over the layer at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RainPuddles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BallLightning</defName>
+    <label>ball lightning</label>
+    <description>A ball of lightning the size of a head, lying in the dark heart of a thunderhead where the storm left it, blue-white and humming, crawling with little threads of light. It does not burn, and it does not go out. Hair stands up a long way from it, and a lamp brought near it flickers in time.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BallLightning</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(150,190,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

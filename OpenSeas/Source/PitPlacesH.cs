@@ -2860,6 +2860,46 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 512) still bare: the tops of the cloudbanks, where weathervanes have come down out of the sky point first
+            // and stuck there, still turning; the rainbow, where its colours have run off the edges of it in little spills; and
+            // under the curtains of rain, where it has rained so long it stands in puddles that hold the sky; and in the dark
+            // hearts of the thunderheads, ball lightning, lying there humming. Never by the hole, nor beside anything standing
+            ThingDef vaneD = F("Weathervanes"), spillD = F("SpiltColours"), puddleD = F("RainPuddles"), ballD = F("BallLightning");
+            for (int sx = 7; vaneD != null && spillD != null && puddleD != null && ballD != null && sx < p.W - 7; sx += 4)
+                for (int sz = 7; sz < p.H - 7; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || !p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    Vector3 v = p.V(c);
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    float bowR = (v - bow).magnitude;
+                    bool inRain = false;
+                    for (int r = 0; r < rainy.Count && !inRain; r++)
+                    {
+                        Vector3 d = v - (rainy[r] + new Vector3(0f, 0f, -5f));
+                        float alongR = d.x * rainDir.x + d.z * rainDir.z, acrossR = Mathf.Abs(d.x * rainDir.z - d.z * rainDir.x);
+                        if (alongR > 1f && alongR < 15f && acrossR < rainW[r] * 0.7f + 1f) inRain = true;
+                    }
+                    bool onBank = false, inHead = false;
+                    foreach (Vector3 o in clouds) if ((o - v).magnitude < 17f) { onBank = true; break; }
+                    for (int hI = 0; hI < heads.Count && hI < nheads; hI++) if ((heads[hI] - v).magnitude < 15f) inHead = true;
+                    ThingDef what;
+                    if (bowR > 28.5f && bowR < 36.5f && Mathf.Abs(Mathf.DeltaAngle(bowTurn, (v - bow).AngleFlat())) < 80f) { what = spillD; if (!Chance(0.45f)) continue; }
+                    else if (inRain && tf == p.lo) { what = puddleD; if (!Chance(0.55f)) continue; }
+                    else if (onBank && tf == p.hi) { what = vaneD; if (!Chance(0.22f)) continue; }
+                    else if (inHead && !inRain && tf == p.lo) { what = ballD; if (!Chance(0.4f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the beating heart
