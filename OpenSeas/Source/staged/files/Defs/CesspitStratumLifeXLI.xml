@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLI (PitStratumLifeXLI.cs, 14 Dec): a fifth creature by day for the reef, the kelp, the ice and the glass forest. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NurseGoby</defName>
+    <label>nurse goby</label>
+    <description>A nurse goby of the blazing reef: a little goby no longer than a finger, striped electric blue and black from snout to tail, that keeps a cleaning station on a head of coral and comes out to clean whatever stops by: parasites off a grouper, the dead skin round a diver's wound. It is quick and careful and very small.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NurseGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DresserCrab</defName>
+    <label>dresser crab</label>
+    <description>A dresser crab of the kelp cathedral: a long-legged spider crab that cuts strips of kelp with its claws, chews the ends soft, and sews them onto the hooked bristles of its own shell, till it is dressed head to foot in gold and brown and looks like nothing but a clump of kelp walking. When it moults it takes its dress off the old shell and sews it on the new.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DresserCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ClearbloodFish</defName>
+    <label>clearblood fish</label>
+    <description>A clearblood fish of the ice grotto: an icefish as white as the ice it lives under, with a long crocodile snout and no red in its blood at all, so that every vessel in it and the beating heart show through its pale skin. Its blood does not freeze. Its flesh is white and sweet, like the best of the cold-water fish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ClearbloodFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlasswingButterfly</defName>
+    <label>glasswing butterfly</label>
+    <description>A glasswing butterfly of the glass forest: a butterflyfish whose fins are as clear as a glasswing butterfly's wings, edged in black, with a false eye set on each, so that it seems to be nothing but a little striped body hanging in the light among the spires. The light falling through its fins lays patterns on the sand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlasswingButterfly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

@@ -603,6 +603,10 @@ namespace OpenSeas
             { "Fish_Pit_ContrailSwift", Curious },           // it comes screaming round to look at you
             { "Fish_Pit_UdderJelly", Shy },                  // it drifts back up to the shelf
             { "Fish_Pit_CatchlightMinnow", Shy },             // the glint is gone, and then it is somewhere else
+            { "Fish_Pit_NurseGoby", Curious },                // it comes out to see if you need cleaning
+            { "Fish_Pit_DresserCrab", Shy },                   // it backs into the kelp and is a clump of kelp
+            { "Fish_Pit_ClearbloodFish", Shy },                // it goes white against the ice and is gone
+            { "Fish_Pit_GlasswingButterfly", Shy },            // the clear fins vanish against the spires
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

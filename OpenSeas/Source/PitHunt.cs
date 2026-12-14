@@ -276,6 +276,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XXXIX: " + e, 81241363); }
             try { PitStratumLifeXL.Tick(map); } // the topiary puffer, the contrail swift, the udder jelly, the catchlight minnow (PitStratumLifeXL.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XL: " + e, 81241391); }
+            try { PitStratumLifeXLI.Tick(map); } // the nurse goby, the dresser crab, the clearblood fish, the glasswing butterfly (PitStratumLifeXLI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, XLI: " + e, 81241406); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
