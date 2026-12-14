@@ -37720,4 +37720,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 518: bent pins on the wishing floor (PitPlaces14.cs, WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BentPins</defName>
+    <label>bent pins</label>
+    <description>The old wish, from before anyone had coins to throw: pins, bent double so they could never be used again and dropped down the well with a wish on each. They lie every way on the silt and among the coins, steel and brass, a few with heads of coloured glass, hundreds of years of them. Taken: a little steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BentPins</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 518: lost ring on the wishing floor (PitPlaces14.cs, WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostRings</defName>
+    <label>lost ring</label>
+    <description>A ring lying among the coins: a gold band, sometimes with a stone in it, thrown down a well after a love that went wrong, or right, or nowhere. Nobody throws a ring down a well without a reason, and the wish on a ring is a heavier one than on a coin. Taken: gold, and the silver round it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostRings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 518: verdigris bloom on the wishing floor (PitPlaces14.cs, WishesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VerdigrisBloom</defName>
+    <label>verdigris bloom</label>
+    <description>A patch of coins grown together into one lump under a crust of verdigris, blue-green and crystalline, the edges of the coins still showing round it like the edges of shingles. Nobody's wish can come out of that now. Chipped apart: the silver in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VerdigrisBloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

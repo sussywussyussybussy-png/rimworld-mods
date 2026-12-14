@@ -238,6 +238,43 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 518) the floor was still bare in the gaps, and on the damp silt: the older wishes, from before coins,
+            // pins bent double and dropped down the well, scattered on the silt and the coins alike; rings thrown down after
+            // a love gone wrong, lying among the coins; and patches of coins grown together under a crust of verdigris. Only
+            // where little else lies near, never by a well or the hole, nor beside anything standing
+            ThingDef pinD = F("BentPins"), ringD = F("LostRings"), verdD = F("VerdigrisBloom");
+            for (int sx = 7; pinD != null && ringD != null && verdD != null && sx < p.W - 7; sx += 4)
+                for (int sz = 7; sz < p.H - 7; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || !p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, 14f) || c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    TerrainDef tf = c.GetTerrain(p.map);
+                    if (tf != p.main && tf != p.lo) continue;
+                    if (!Chance(tf == p.lo ? 0.4f : 0.3f)) continue;
+                    Vector3 v = p.V(c);
+                    bool ok = true;
+                    foreach (Vector3 o in wells) if ((o - v).magnitude < 10f) { ok = false; break; }
+                    int near = 0;
+                    for (int dx = -4; dx <= 4 && ok && near < 2; dx++)
+                        for (int dz = -4; dz <= 4 && near < 2; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near++;
+                        }
+                    if (near >= 2) continue;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    ThingDef what;
+                    if (tf == p.lo) what = pinD;
+                    else { float r = Rand.Value; what = r < 0.15f ? ringD : r < 0.55f ? verdD : pinD; }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // One well's bottom: the bucket on its rope in the middle (on the coins, never on silt), the coins heaped round,

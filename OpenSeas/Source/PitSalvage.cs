@@ -600,10 +600,13 @@ namespace OpenSeas
             { "TarTracksLit", new[] { Y("Chemfuel", 0, 1) } },                                    // round 371: its night twin
             { "Knitbone",       new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },           // round 334: knitbone in the bone sand
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
-            { "FallenPipes",    new[] { Y("Steel", 3, 6) } },
+            { "FallenPipes",    new[] { Y("Steel", 3, 6) } },                                    // round 515: the organ's fallen pipes, tin
             { "DiverHelmets",   new[] { Y("Steel", 3, 5) } },                                    // round 516: the bell field's helmets, brass
             { "LifelineCoils",  new[] { Y("Cloth", 2, 4) } },                                    // round 516: hemp lifelines
-            { "FallenChain",    new[] { Y("Steel", 4, 8) } },                                    // round 516: a length of a bell's chain                                    // round 515: the organ's fallen pipes, tin
+            { "FallenChain",    new[] { Y("Steel", 4, 8) } },                                    // round 516: a length of a bell's chain
+            { "BentPins",       new[] { Y("Steel", 1, 2) } },                                    // round 518: the wishing floor's pins
+            { "LostRings",      new[] { Y("Gold", 1, 2), Y("Silver", 2, 6) } },                  // round 518: a ring among the coins
+            { "VerdigrisBloom", new[] { Y("Silver", 4, 10) } },                                  // round 518: coins grown together; chip them out
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake
