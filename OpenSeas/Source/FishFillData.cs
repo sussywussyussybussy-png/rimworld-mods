@@ -179,7 +179,7 @@ namespace OpenSeas
             { "Fish_Pit_DialSquid", new[] { 0.634f, 0.607f, 0.429f, 0.223f, 0.634f } },
             { "Fish_Pit_DipstickEel", new[] { 0.344f, 0.344f, 0.188f, 0.170f, 0.326f } },
             { "Fish_Pit_DiscoBallJelly", new[] { 0.938f, 0.674f, 0.402f, 0.938f, 0.625f } },
-            { "Fish_Pit_Diva", new[] { 0.455f, 0.268f, 0.375f, 0.455f, 0.281f } },
+            { "Fish_Pit_Diva", new[] { 0.955f, 0.589f, 0.946f, 0.955f, 0.527f } },
             { "Fish_Pit_Docent", new[] { 0.679f, 0.670f, 0.196f, 0.188f, 0.679f } },
             { "Fish_Pit_DodgemRay", new[] { 0.652f, 0.652f, 0.571f, 0.598f, 0.629f } },
             { "Fish_Pit_DomeJelly", new[] { 0.955f, 0.955f, 0.652f, 0.875f, 0.862f } },
