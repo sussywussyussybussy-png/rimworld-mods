@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 594 (14 Dec): four more drowned workshops that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): horseshoe weed for the drowned smithy, urn weed for the drowned pottery, millwheel weed for the drowned watermill and cord wrack for the drowned ropewalk. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_HorseshoeWeed</defName>
+    <label>horseshoe weed</label>
+    <description>Thick loops of dark red velvet weed standing up out of the drowned smithy's cobbles on both their ends, bent into U shapes exactly like horseshoes hung up to cool, each pocked along its arms with pale pores in a row where the nails would go. The smith's apprentice would have been told not to touch them yet.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/HorseshoeWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_HorseshoeWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_HorseshoeWeed</defName>
+    <label>horseshoe weed loops</label>
+    <description>A few loops of the horseshoe weed cut from the cobbles, spongy and dark red, the pores along them pale. Sliced and simmered they go soft and taste of iron and the sea, which is what a smith's broth ought to taste of.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/HorseshoeWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_UrnWeed</defName>
+    <label>urn weed</label>
+    <description>Great glossy green bubbles of alga swollen up out of the drowned pottery's brick floor, each one a single living cell the size of a fist, and each one thrown into a shape: a round belly, a narrowed neck, a flared lip, a jug, an urn, a vase, as if the potter had kept working after the water came in and glazed them all the same green. Little ones bead the floor round their feet like spilt slip.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/UrnWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_UrnWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_UrnWeed</defName>
+    <label>urn weed cells</label>
+    <description>A few of the urn weed's green bubbles, picked whole, cool and full. Pierced, each one gives up a mouthful of clear sweetish sap; the skins, crisped in a pan, crack like glaze.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/UrnWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_MillwheelWeed</defName>
+    <label>millwheel weed</label>
+    <description>A stand of mermaid's wineglass growing out of the drowned watermill's flags at every height: each a thin white stalk with a flat green disc on top, ribbed from the hub to the rim like the paddles of a little millwheel, dusted white at the edge with lime as if with meal. When the water moves they all turn a little, together, the way the wheel outside does not any more.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/MillwheelWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_MillwheelWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_MillwheelWeed</defName>
+    <label>millwheel weed caps</label>
+    <description>A bunch of the millwheel weed's ribbed green caps, the stalks broken off short. Dried and ground they make a pale green flour that thickens a stew and tastes faintly of grass and the sea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/MillwheelWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CordWrack</defName>
+    <label>cord wrack</label>
+    <description>Long brown hollow cords of dead man's rope rising out of the drowned ropewalk's boards, as long as a diver is tall and longer, and wound round each other in threes from the holdfast up as if somebody had started to lay a rope out of them and gone off for their dinner. A loose one or two stand by that were never laid in.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CordWrack</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CordWrack</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CordWrack</defName>
+    <label>cord wrack</label>
+    <description>A coil of the cord wrack, wound the way a ropemaker coils rope, the cords hollow and slippery. Cut into rounds and stir-fried they stay crisp and taste green; the ends, dried, are as tough as any rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CordWrack</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
