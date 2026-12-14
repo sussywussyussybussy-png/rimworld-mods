@@ -23,6 +23,13 @@
 // every apprentice whose name is not on the frame likes the bar the better for it when their cup is poured
 // (OS_PitThornFrame), and one glow-cup diner in FrameOdds asks whose names they are, hears the story and gives a better
 // review (FrameStars). The pane lists the names. ErrorOnce 81241479.
+// THE SECOND FRAME (14 Dec, backlog 389): the new pair goes round too, and when it has been handed on FrameAfter times it
+// goes up on the wall beside the first, with its own names burnt in (BarWorld.framedNames2, glovesFramed2; a message).
+// From then on, the first glow cup of each night costs one jar more: a glow cup is left on the shelf between the two
+// frames, lit, all night (BarWorld.framesLitNight); while it burns a diner asks about the names one glow cup in
+// LitFrameOdds instead of FrameOdds. And on the first night of every winter (after dark; BarWorld.thornToastYear) the
+// whole bar toasts whichever of the names on both frames has cut the most moon thorn: to their face if they are at the
+// bar (OS_PitThornToast, +5, three days), and to their name if they are not. A message. ErrorOnce 81241499.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -200,7 +207,8 @@ namespace OpenSeas
         {
             if (w.gloveNames.Count == 0 || w.gloveNames[w.gloveNames.Count - 1] != old.LabelShort) { w.gloveNames.Clear(); w.gloveNames.Add(old.LabelShort); }
             w.gloveNames.Add(now.LabelShort);
-            if (w.glovesFramed || w.gloveNames.Count < FrameAfter + 1) return false;
+            if (w.glovesFramed2 || w.gloveNames.Count < FrameAfter + 1) return false;
+            if (w.glovesFramed) return SecondFrame(w, now);      // THE SECOND FRAME (backlog 389)
             w.glovesFramed = true;
             w.framedNames = new List<string>(w.gloveNames);
             w.gloveNames.Clear();
@@ -209,6 +217,66 @@ namespace OpenSeas
             Messages.Message("At " + Label + " the torn gloves came down from beside the glow syrup for the last time. They have been worn by " + w.framedNames.Count + " apprentices now, " + Names(w.framedNames) + ", and there is nothing left of them to put on. So they have gone up on the wall over the syrup for good, in a frame with every one of those names burnt into the wood, and " + now.LabelShort + " has been given a new pair, to wear to rags in their turn.",
                 new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
             return true;
+        }
+
+        // THE SECOND FRAME (backlog 389): the next pair goes up beside the first
+        public const int LitFrameOdds = 2;
+        public const string ToastMemory = "OS_PitThornToast";
+        bool SecondFrame(BarWorld w, Pawn now)
+        {
+            w.glovesFramed2 = true;
+            w.framedNames2 = new List<string>(w.gloveNames);
+            w.gloveNames.Clear();
+            w.gloveNames.Add(now.LabelShort);
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*the second frame*", new Color(0.6f, 0.78f, 1f), 3.5f);
+            Messages.Message("At " + Label + " the second pair of thorn gloves has gone to rags too, worn by " + Names(w.framedNames2) + ", and it has gone up on the wall over the glow syrup beside the first, with their names burnt into its frame. From tonight a glow cup will be left lit on the shelf between the two frames, all night, every night; and on the first night of every winter the bar will toast whoever of all those names has cut the most moon thorn.",
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        // the first glow cup of the night: one jar more for the cup left lit between the frames
+        bool FramesLit(BarWorld w)
+        {
+            if (!w.glovesFramed2) return false;
+            int night = GlowNight();
+            if (w.framesLitNight == night) return true;
+            Thing glow = InReach(GlowName);
+            if (glow == null) return false;
+            UseNote(glow);
+            Thing oneJar = glow.stackCount > 1 ? glow.SplitOff(1) : glow;
+            if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
+            w.framesLitNight = night;
+            return true;
+        }
+
+        // the first night of winter: the whole bar toasts the name on the frames that cut the most thorn
+        void WinterToast(Pawn diner)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.glovesFramed2 || !Spawned || !GlowHour() || BarProgress.SeasonIndex(Map) != 3) return;
+            int year = GenLocalDate.Year(Map);
+            if (w.thornToastYear == year) return;
+            w.thornToastYear = year;
+            List<string> all = new List<string>(w.framedNames);
+            foreach (string n in w.framedNames2) if (!all.Contains(n)) all.Add(n);
+            Pawn best = null; int most = -1; string name = null;
+            foreach (Pawn p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                if (!all.Contains(p.LabelShort)) continue;
+                int c = BarThornCutter.CutsOf(p);
+                if (c > most) { most = c; best = p; }
+            }
+            name = best != null ? best.LabelShort : all.Count > 0 ? all[0] : null;
+            if (name == null) return;
+            bool here = best != null && AtBar(best, diner);
+            if (here)
+            {
+                ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(ToastMemory);
+                if (t != null && best.needs != null && best.needs.mood != null) best.needs.mood.thoughts.memories.TryGainMemory(t);
+                MoteMaker.ThrowText(best.DrawPos, Map, "*to the thorn-cutter!*", new Color(0.6f, 0.78f, 1f), 4f);
+            }
+            Messages.Message("It is the first night of winter at " + Label + ", and the whole bar stood up under the two frames of thorn gloves and drank to " + name + (most > 0 ? ", who has cut the moon thorn " + most + " times, more than any other name on them" : ", the first name on them") + (here ? ", and " + name + " did not know where to look." : best != null ? ", though " + name + " was not there to hear it." : ", who is not with the colony any more; a cup was poured out for them on the counter."),
+                new LookTargets(here ? (Thing)best : (Thing)this), MessageTypeDefOf.PositiveEvent, false);
         }
 
         static string Names(List<string> names)
@@ -221,8 +289,13 @@ namespace OpenSeas
         string FrameStory(ref float stars)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || !w.glovesFramed || w.framedNames.Count == 0 || !Rand.Chance(1f / FrameOdds)) return "";
+            if (w == null || !w.glovesFramed || w.framedNames.Count == 0) return "";
+            bool lit = false;
+            try { lit = FramesLit(w); }      // THE SECOND FRAME (backlog 389)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the second frame: " + e, 81241499); }
+            if (!Rand.Chance(1f / (lit ? LitFrameOdds : FrameOdds))) return "";
             stars = Mathf.Min(5f, stars + FrameStars);
+            if (w.glovesFramed2) return lit ? ", and asked about the glow cup burning on the shelf between the two frames over the syrup, and whose names were burnt into them, and heard about the thorn and the gloves" : ", and asked whose names were burnt into the two frames over the syrup, and heard about the thorn and the gloves";
             return ", and asked whose names were burnt into the frame over the syrup, and heard about the thorn and the gloves";
         }
 
@@ -230,7 +303,7 @@ namespace OpenSeas
         void FrameMemoryFor(Pawn a)
         {
             BarWorld w = BarWorld.Get;
-            if (w == null || !w.glovesFramed || a == null || w.framedNames.Contains(a.LabelShort)) return;
+            if (w == null || !w.glovesFramed || a == null || w.framedNames.Contains(a.LabelShort) || w.framedNames2.Contains(a.LabelShort)) return;
             ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(FrameMemory);
             if (t != null && a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(t);
         }
@@ -251,7 +324,8 @@ namespace OpenSeas
             if (w != null && (w.glovesHung || w.glovesGiven > 0))
                 sb.AppendLine((w.glovesHung ? "The old apprentice's torn gloves hang by the glow syrup (+" + GlovesPrice.ToString("0") + " silver a glow cup) until they are handed on." : "No gloves hang by the syrup.")
                     + (w.glovesGiven > 0 ? " Pairs handed on: " + w.glovesGiven + "." : "")
-                    + (w.glovesFramed && w.framedNames.Count > 0 ? " Over the syrup, the framed gloves of " + Names(w.framedNames) + " (+" + FrameStars.ToString("0.0#") + " stars, one glow cup in " + FrameOdds + ")." : ""));
+                    + (w.glovesFramed && w.framedNames.Count > 0 ? " Over the syrup, the framed gloves of " + Names(w.framedNames) + (w.glovesFramed2 && w.framedNames2.Count > 0 ? ", and beside them the framed gloves of " + Names(w.framedNames2) + ", a glow cup lit between them " + (w.framesLitNight == GlowNight() ? "tonight" : "each night (one jar)") : "") + " (+" + FrameStars.ToString("0.0#") + " stars, one glow cup in " + (w.glovesFramed2 && w.framesLitNight == GlowNight() ? LitFrameOdds : FrameOdds) + ")." : "")
+                    + (w.glovesFramed2 ? (w.thornToastYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? " The winter toast to the thorn-cutter has been drunk this year." : " The bar toasts the thorn-cutter on the first night of winter.") : ""));
         }
     }
 }

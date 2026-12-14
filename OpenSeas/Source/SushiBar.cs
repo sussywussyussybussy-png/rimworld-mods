@@ -16056,6 +16056,8 @@ namespace OpenSeas
                     Pawn apprentice = null;
                     try { GlovesHandedOn(diner); }      // THE THORN-CUTTER'S GLOVES (BarThornCutter.cs, backlog 383)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's gloves: " + e, 81241459); }
+                    try { WinterToast(diner); }      // THE SECOND FRAME (BarThornCutter.cs, backlog 389): the first night of winter
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's winter toast: " + e, 81241499); }
                     try { apprentice = GlowHour() && InReach(GlowName) != null && InReach(IceName) != null ? ApprenticeHere(diner) : null; }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's apprentice: " + e, 81241446); }
                     string glowWhy = GlowCup(diner, ref price, ref stars, apprentice != null && apprentice == diner);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious

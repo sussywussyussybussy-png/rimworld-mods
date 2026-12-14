@@ -124,6 +124,9 @@ namespace OpenSeas
         public List<string> gloveNames = new List<string>();                                // THE GLOVES ON THE WALL (backlog 386): who has worn the pair that is going round, in order
         public List<string> framedNames = new List<string>();                               // and the names burnt into the frame over the syrup, once a pair has gone up
         public bool glovesFramed;
+        public List<string> framedNames2 = new List<string>();                              // THE SECOND FRAME (BarThornCutter.cs, backlog 389): the names on the second
+        public bool glovesFramed2;
+        public int framesLitNight = -1, thornToastYear = -1;                                // the night the cup between the frames was last lit, and the winter of the last toast
         public int crateSaver, crateSavedDay = -1;                  // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362): who, by id (0 none), and the day
         public string crateSaverName;
         public List<int> redCupFactions = new List<int>(), redCupYears = new List<int>();   // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
@@ -1055,10 +1058,15 @@ namespace OpenSeas
             Scribe_Collections.Look(ref gloveNames, "osGloveNames", LookMode.Value);
             Scribe_Collections.Look(ref framedNames, "osFramedNames", LookMode.Value);
             Scribe_Values.Look(ref glovesFramed, "osGlovesFramed", false);
+            Scribe_Collections.Look(ref framedNames2, "osFramedNames2", LookMode.Value);
+            Scribe_Values.Look(ref glovesFramed2, "osGlovesFramed2", false);
+            Scribe_Values.Look(ref framesLitNight, "osFramesLitNight", -1);
+            Scribe_Values.Look(ref thornToastYear, "osThornToastYear", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (gloveNames == null) gloveNames = new List<string>();
                 if (framedNames == null) framedNames = new List<string>();
+                if (framedNames2 == null) framedNames2 = new List<string>();
             }
             Scribe_Values.Look(ref crateSaver, "osCrateSaver", 0);
             Scribe_Values.Look(ref crateSaverName, "osCrateSaverName");

@@ -134,4 +134,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitThornToast</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>toasted as the thorn-cutter</label>
+        <description>On the first night of winter the whole bar stood up under the two frames of old gloves and drank to me, because I have cut more of the moon thorn than anyone whose name is on them. I did not know where to look.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
