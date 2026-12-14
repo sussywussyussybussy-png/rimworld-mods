@@ -15982,7 +15982,17 @@ namespace OpenSeas
                 if (fromJar) { syrup = null; syrupKind = SyrupBerry; }
                 Thing ice = fromJar || (summer && (purse <= Diners.Ordinary || syrup != null)) || (spring && syrup != null) ? InReach(IceName) : null;
                 if (ice == null) { syrup = null; syrupKind = 0; fromJar = false; }
-                bool harvestCup = false;
+                bool harvestCup = false, ribbonCup = false;
+                try
+                {
+                    if (!feast && !rival) why += RibbonTied(diner, ref stars);      // THE NAMES ON THE BUSH (BarBerryBush.cs, backlog 390)
+                    if (!feast && !rival && !fromJar && RibbonCupFor(diner))      // THE NAMES ON THE BUSH: their own cup, kept back
+                    {
+                        if (ice == null) ice = InReach(IceName);
+                        if (ice != null) { ribbonCup = true; syrup = null; syrupKind = SyrupBerry; }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the names on the bush: " + e, 81241500); }
                 try
                 {
                     if (!feast && !rival && ice == null && HarvestJarFor(diner))      // THE CHILDREN'S HARVEST (BarBerryBush.cs, backlog 387): a cup from the children's jar
@@ -15998,7 +16008,7 @@ namespace OpenSeas
                     if (!feast && !rival && KeptBackFor(diner, season))      // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381): grown up, they ask for the berry cup
                     {
                         string kept = BerryKeptBack(diner, ref stars);
-                        if (kept.Length > 0) { why += kept; keptBack = true; ice = null; syrup = null; syrupKind = 0; fromJar = false; harvestCup = false; }
+                        if (kept.Length > 0) { why += kept; keptBack = true; ice = null; syrup = null; syrupKind = 0; fromJar = false; harvestCup = false; ribbonCup = false; }
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry kept back: " + e, 81241450); }
@@ -16021,15 +16031,16 @@ namespace OpenSeas
                     try { picked = ChildPicks(diner); }      // THE BERRY BUSH BY THE DOOR (BarBerryBush.cs, backlog 384): a child picks their own berry, and the cup is free
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry bush by the door: " + e, 81241467); }
                     bool childFree = harvestCup && diner.DevelopmentalStage == DevelopmentalStage.Child;
-                    if (!owed && !picked && !childFree) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar || harvestCup ? 2f : 1f);
+                    if (!owed && !picked && !childFree) price += ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null || fromJar || harvestCup || ribbonCup ? 2f : 1f);
                     UseNote(ice);
                     Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
                     if (!oneIce.Destroyed) oneIce.Destroy(DestroyMode.Vanish);
                     string cup = "a cup of shaved ice after";
-                    if (syrup != null || fromJar || harvestCup)
+                    if (syrup != null || fromJar || harvestCup || ribbonCup)
                     {
                         string harvestWhy = "";
                         if (fromJar) redJar--;
+                        else if (ribbonCup) harvestWhy = RibbonCup(diner, ref stars);      // THE NAMES ON THE BUSH (backlog 390)
                         else if (harvestCup) harvestWhy = HarvestCup(diner, ref stars);
                         else
                         {
@@ -16381,6 +16392,7 @@ namespace OpenSeas
             if (specimenPlate) silver *= 2;         // SPECIMEN OF THE DAY
             if (magnateTable) magnateTake += silver;      // THE MAGNATE'S TABLE
             if (shaved) silver += 3;
+            silver += RibbonSilverOut();      // THE NAMES ON THE BUSH (BarBerryBush.cs, backlog 390)
             if (dining != null && dining.menu)
             {
                 // THE TASTING MENU: paid for up front; what is paid now is the tip on it

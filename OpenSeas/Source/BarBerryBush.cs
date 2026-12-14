@@ -18,6 +18,13 @@
 // a grown one at the price of a syrup cup, who is told whose berries they were and tips HarvestTip and gives
 // HarvestStars better. Kept per bar: harvestYear ("osHarvestYear"), harvestJar ("osHarvestJar"), harvestNames
 // ("osHarvestNames"), harvestCups ("osHarvestCups"). ErrorOnce 81241486 (the harvest), 81241487 (the cup).
+//
+// THE NAMES ON THE BUSH (14 Dec, backlog 390). A child who picked from the bush and comes back grown, if the bush
+// still stands, asks to be shown it and ties a ribbon on it with their name (bushRibbons, "osBushRibbons"; a
+// message, RibbonStars better). From then on, every autumn the children's harvest keeps a cup of the jar back for each
+// name on a ribbon (ribbonKept, "osRibbonKept"), and the next time that grown picker comes it is poured for them over
+// shaved ice, ahead of any other syrup: RibbonStars better, and they tip RibbonSilver on top of the bill. ErrorOnce
+// 81241500.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -33,7 +40,10 @@ namespace OpenSeas
         public const float BushStars = 0.3f, BushGrowth = 0.15f;
         public const string BushPlant = "Plant_Berry";
         public const int HarvestFrom = 9, HarvestTo = 16, HarvestMin = 4, HarvestMax = 12, PickerNames = 6;
-        public const float HarvestStars = 0.25f, HarvestTip = 0.2f;
+        public const float HarvestStars = 0.25f, HarvestTip = 0.2f, RibbonStars = 0.5f;
+        public const int RibbonSilver = 10;
+        public List<string> bushRibbons = new List<string>(), ribbonKept = new List<string>();
+        int ribbonSilver;          // carried down to the bill (not saved)
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -56,6 +66,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref harvestCups, "osHarvestCups", 0);
             Scribe_Collections.Look(ref bushPickers, "osBushPickers", LookMode.Value);
             if (bushPickers == null) bushPickers = new List<string>();
+            Scribe_Collections.Look(ref bushRibbons, "osBushRibbons", LookMode.Value);
+            Scribe_Collections.Look(ref ribbonKept, "osRibbonKept", LookMode.Value);
+            if (bushRibbons == null) bushRibbons = new List<string>();
+            if (ribbonKept == null) ribbonKept = new List<string>();
         }
 
         // The berry cup asked for again: a cutting promised, unless there is a bush by the door already.
@@ -153,8 +167,15 @@ namespace OpenSeas
             b.DirtyMapMesh(Map);
             harvestJar = Mathf.Clamp(yield / 2 + 2, HarvestMin, HarvestMax);
             harvestNames = NameList(bushPickers);
+            string kept = "";
+            if (bushRibbons != null && bushRibbons.Count > 0)      // THE NAMES ON THE BUSH (backlog 390): a cup kept back for every ribbon
+            {
+                for (int i = 0; i < bushRibbons.Count; i++)
+                    if (!ribbonKept.Contains(bushRibbons[i])) ribbonKept.Add(bushRibbons[i]);
+                kept = " A cup is kept back on the shelf, too, for each name on a ribbon: " + NameList(bushRibbons) + ".";
+            }
             MoteMaker.ThrowText(b.DrawPos, Map, "*picked bare*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
-            Messages.Message("The berry bush by the door of " + Label + " has given its harvest, and the children who picked their berries off it all summer, " + harvestNames + ", were let pick the whole bush today, and did, and ate a good few. The host has boiled the rest down into a jar of syrup with their names on the label: " + harvestJar + " cups, the children's own, free to any child.",
+            Messages.Message("The berry bush by the door of " + Label + " has given its harvest, and the children who picked their berries off it all summer, " + harvestNames + ", were let pick the whole bush today, and did, and ate a good few. The host has boiled the rest down into a jar of syrup with their names on the label: " + harvestJar + " cups, the children's own, free to any child." + kept,
                 new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
         }
 
@@ -182,16 +203,58 @@ namespace OpenSeas
             return " from a jar with " + names + " on the label, and when they asked, they were told those were the children who picked the berries, and they tipped for it";
         }
 
+        // A child who picked from the bush, come back grown: if it still stands, they tie a ribbon on it with their name.
+        string RibbonTied(Pawn diner, ref float stars)
+        {
+            if (diner == null || diner.DevelopmentalStage != DevelopmentalStage.Adult || bushPickers == null || harvestYear < 0) return "";
+            string name = diner.LabelShort;
+            if (!bushPickers.Contains(name) || bushRibbons.Contains(name)) return "";
+            Plant b = Bush();
+            if (b == null) return "";
+            bushRibbons.Add(name);
+            stars = Mathf.Min(5f, stars + RibbonStars);
+            MoteMaker.ThrowText(b.DrawPos, Map, "*a ribbon*", new Color(0.9f, 0.3f, 0.45f), 3.5f);
+            Messages.Message(name + " picked berries off the bush by the door of " + Label + " as a child, and was one of the names on the children's jar. They have come back grown, and asked to be shown the bush, and it still stands; they tied a ribbon on it with their name. " +
+                (bushRibbons.Count == 1 ? "Every autumn from now on a cup of the jar will be kept back for them." : "That is " + bushRibbons.Count + " ribbons on it: " + NameList(bushRibbons) + ", and a cup kept back each autumn for every one."),
+                new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
+            return ", and afterwards they asked to be shown the berry bush by the door, which they picked from as a child, and tied a ribbon on it with their name";
+        }
+
+        // A grown picker with a ribbon on the bush, and a cup of the jar kept back for them.
+        bool RibbonCupFor(Pawn diner)
+        {
+            return diner != null && diner.DevelopmentalStage == DevelopmentalStage.Adult && ribbonKept != null && ribbonKept.Contains(diner.LabelShort) && InReach(IceName) != null;
+        }
+
+        string RibbonCup(Pawn diner, ref float stars)
+        {
+            ribbonKept.Remove(diner.LabelShort);
+            harvestCups++;
+            stars = Mathf.Min(5f, stars + RibbonStars);
+            ribbonSilver = RibbonSilver;
+            return " from the cup kept back on the shelf for them, out of the children's jar, the way it is every autumn for each name on a ribbon on the bush, and they tipped " + RibbonSilver + " silver for it";
+        }
+
+        // Taken once, by the bill.
+        int RibbonSilverOut()
+        {
+            int s = ribbonSilver;
+            ribbonSilver = 0;
+            return s;
+        }
+
         void BerryBushPane(StringBuilder sb)
         {
             Plant b = Spawned ? Bush() : null;
-            if (b == null && cuttingDue < 0 && bushCups == 0) return;
+            if (b == null && cuttingDue < 0 && bushCups == 0 && harvestCups == 0) return;
             string line = cuttingDue >= 0 ? "A berry bush cutting is promised by " + (cuttingFrom ?? "someone") + "'s people."
                 : b != null ? "The berry bush by the door: " + (b.HarvestableNow ? "bearing; children pick their own berry and the cup is free." : "growing (" + b.Growth.ToStringPercent() + ").")
                 : "The berry bush by the door is gone.";
             sb.AppendLine(line + (bushCups > 0 ? " Cups with a berry picked off it: " + bushCups + "." : ""));
             if (harvestJar > 0) sb.AppendLine("The children's jar (" + (harvestNames ?? "the children") + "): " + harvestJar + " cups left.");
             else if (harvestCups > 0) sb.AppendLine("Cups from the children's jar: " + harvestCups + ".");
+            if (bushRibbons != null && bushRibbons.Count > 0)
+                sb.AppendLine("Ribbons on the bush: " + NameList(bushRibbons) + "." + (ribbonKept != null && ribbonKept.Count > 0 ? " Cups kept back for " + NameList(ribbonKept) + "." : ""));
         }
     }
 }
