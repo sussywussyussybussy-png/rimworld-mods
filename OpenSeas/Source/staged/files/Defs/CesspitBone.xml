@@ -212,4 +212,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 517: the Vertebrae's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VertebraeLit</defName>
+    <label>vertebrae, marrow-lit</label>
+    <description>A vertebra of the long dead at night: in the hole the cord went through there is a pale violet light, as if something were still alive in the marrow, and when the choir hums it brightens; so that a whole backbone laid across the bone sand shows in the dark as a line of little lamps, going away to where it goes under.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VertebraeLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

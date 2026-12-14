@@ -323,4 +323,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 517: the SeaCabbages's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SeaCabbagesLit</defName>
+    <label>sea cabbages, slug-lit</label>
+    <description>The kitchen garden's sea cabbages at night: the snails asleep in them by day are awake, and they are not snails but little sea slugs that glow, aqua and soft, and they go over the frilled leaves eating, leaving trails of light behind them, so that each great cabbage is written all over with its own slow handwriting. Taken for the kelp.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SeaCabbagesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(110,255,210,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

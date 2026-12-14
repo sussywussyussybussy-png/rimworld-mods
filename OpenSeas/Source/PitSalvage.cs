@@ -499,6 +499,7 @@ namespace OpenSeas
             { "DrownedRoses", new[] { Y("WoodLog", 1, 2) } },                                   // round 510: the drowned garden's quarters
             { "DrownedRosesLit", new[] { Y("WoodLog", 1, 2) } },                                 // round 513: its night twin
             { "SeaCabbages", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },
+            { "SeaCabbagesLit", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } }, // round 517: its night twin
             { "WildTussocks", new[] { Y("Hay", 3, 8) } },
             { "WildTussocksLit", new[] { Y("Hay", 3, 8) } }, // round 513: its night twin
             { "ShedSuckerRingsLit", new[] { Y("OS_PitSuckerRing", 0, 1) } },                     // round 375: its night twin
@@ -933,6 +934,7 @@ namespace OpenSeas
             { "StrawWisps",     new[] { Y("Hay", 3, 6) } },                                      // round 450: the dairy farmyard's straw
             { "MilkingStools",  new[] { Y("WoodLog", 1, 2) } },                                  // round 514: left out in the dairy's pasture
             { "Thistles",       new[] { Y("Hay", 1, 2) } },
+            { "ThistlesLit", new[] { Y("Hay", 1, 2) } },    // round 517: its night twin
             { "BlownSheets",    new[] { Y("Cloth", 2, 4) } },                                    // round 448: the hospital laundry's blown sheets
             { "RopeOffcuts",   new[] { Y("Cloth", 2, 5) } },                                    // round 446: the ropewalk's cut ends
             { "TowDrifts",     new[] { Y("Cloth", 3, 6) } },                                    // and its drifts of tow
