@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXXII (PitSpeciesEventsXXXII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ShrimpWedding</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>always two</label>
+        <description>In the sponge cathedral we saw the two little shrimp who live shut up together in a glass sponge their whole lives. They give those sponges as wedding gifts, somewhere. I think it was meant for us.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_DumboHelmet</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>an octopus on my helmet</label>
+        <description>A little pink octopus with ears like an elephant's flew out of the dark to my lamp and sat on my helmet, flapping. I didn't move for a long time.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
