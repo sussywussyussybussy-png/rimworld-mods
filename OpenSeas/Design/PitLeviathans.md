@@ -377,6 +377,11 @@ before it. The leviathan's road was not given one, because it already has its ow
 - **Leaves:** its barb (`OS_PitStormwingBarb`, a trophy that glows a little, and the trophy of its trophy night), and what
   the storms took up and it swallowed (silver 60-140, components 3-6, plasteel 10-25). The ball lightning on the layer
   dims when it dies.
+- **Dishes (14 Dec):** *storm usuzukuri* (raw: its flesh cut so thin the slate shows through, fanned round in a ring
+  like a cloudbank, spring onion and citrus in the middle, sansho over it) and *storm ei-hire* (cooked, also on a stove,
+  with one of sea salt: its wing dried in the wind and grilled till it curls, in strips on a board). Before its fight:
+  the usuzukuri grounds its eater for a day (`OS_PitGrounded`: heat armour +0.4, against its lightning and the ball
+  lightning's); the ei-hire makes them windborne (`OS_PitWindborne`: move speed +0.15, and its gust cannot throw them).
 - **Built (14 Dec, cloud):** `Stormwing` in `PitStormwing.cs`. Art `tools/cesspit-art/art_stormwing.py`.
 
 ## The summoned

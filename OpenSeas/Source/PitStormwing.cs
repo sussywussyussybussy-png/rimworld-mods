@@ -22,11 +22,12 @@
 //  SIGNATURE (the framework's): THE ANVIL: a ring of strikes round the diver, each a little after the last, and at its
 //    second phase and after a last one in the middle.
 //  It fights to the end (provoked as it comes; the framework will not let it leave once provoked).
-//  ITS DISHES (PitLeviathanDishes.cs).
+//  ITS DISHES (PitLeviathanDishes.cs): storm usuzukuri grounds its eater for a day (heat armour, against its lightning);
+//    storm ei-hire makes them windborne (quicker, and its gust cannot throw them, Windborne).
 //  SLAIN: its barb (OS_PitStormwingBarb, a trophy), and what the storms took up and it swallowed (silver 60-140,
 //    components 3-6, plasteel 10-25).
 //
-// ErrorOnce 81241387 (taken, in PitSalvage), 81241388 (the sky answers). Not tested in the game. C# 5.
+// ErrorOnce 81241387 (taken, in PitSalvage), 81241388 (the sky answers); 81241389 its dishes. Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -53,6 +54,13 @@ namespace OpenSeas
         const int MoveStoop = 1;
         static readonly Color Slate = new Color(0.62f, 0.68f, 0.78f), Bolt = new Color(0.7f, 0.82f, 1f), Gale = new Color(0.85f, 0.92f, 1f);
         static int skyNext;
+
+        // whoever has eaten its ei-hire today: its gust cannot throw them
+        public static bool Windborne(Pawn v)
+        {
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(PitLeviathanDishes.WindborneDef);
+            return h != null && v != null && v.health != null && v.health.hediffSet.HasHediff(h);
+        }
 
         static bool Sky(Map map)
         {
@@ -253,6 +261,7 @@ namespace OpenSeas
         {
             if (by == null || v == null || !by.Spawned || !v.Spawned || v.Dead || by.Map != v.Map || !Ours(v)) return;
             Map map = v.Map;
+            if (Windborne(v)) { MoteMaker.ThrowText(v.DrawPos + new Vector3(0f, 0f, 1f), map, "*rides the gust*", Gale, 2.5f); return; }      // the ei-hire
             Vector3 d = v.DrawPos - by.DrawPos; d.y = 0f;
             if (d.sqrMagnitude < 0.01f) d = Vector3.forward;
             d.Normalize();

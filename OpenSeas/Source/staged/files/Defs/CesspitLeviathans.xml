@@ -3390,4 +3390,144 @@
     </comps>
   </ThingDef>
 
+  <!-- the Stormwing's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the ei-hire on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Stormwing</defName>
+    <label>storm usuzukuri</label>
+    <description>The Stormwing's flesh from under the grey skin, pale and close-grained, cut so thin the plate shows through every slice; the slices fanned round a grey slate in a ring that heaps up like a cloudbank, a curl of spring onion and a twist of citrus in the middle, and over all of it a pinch of sansho pepper that tingles on the tongue like the air before a storm. Whoever eats it is grounded for a day: its lightning goes through them and into the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureStormwing</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>440</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_EiHire</defName>
+    <label>storm ei-hire</label>
+    <description>A wing of the Stormwing hung on a line on the banks of the drowned sky and dried in the wind there till it is like card, then grilled over charcoal till it curls and goes amber at the edges, torn into strips and piled on a board with a pinch of sea salt and a little dish of something sharp to dip it in. It is chewy, and smoky, and it does not go off. Whoever eats it is windborne for a day: quicker on their feet, and no gust can throw them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureEiHire</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitGrounded</defName>
+    <label>grounded</label>
+    <description>Storm usuzukuri, and for a day the eater is grounded: the Stormwing's lightning, and the ball lightning's, goes through them and into the floor, and burns them less. Their tongue still tingles.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.82, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Heat>0.4</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitWindborne</defName>
+    <label>windborne</label>
+    <description>Storm ei-hire, and for a day the eater is windborne: quicker on their feet, and when the Stormwing beats its wings at them they ride the gust instead of being thrown by it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.92, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.15</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Stormwing</defName>
+    <label>make storm usuzukuri</label>
+    <description>Cut the Stormwing's flesh so thin the plate shows through, fan it round a slate like a cloudbank and finish it with sansho. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making storm usuzukuri.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Stormwing</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Stormwing</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Stormwing>1</OS_Dish_Signature_Stormwing>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_EiHire</defName>
+    <label>make storm ei-hire</label>
+    <description>Grill the Stormwing's wind-dried wing over charcoal till it curls, tear it in strips and salt it. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Grilling storm ei-hire.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Stormwing</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Stormwing</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_EiHire>1</OS_Dish_Signature_EiHire>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

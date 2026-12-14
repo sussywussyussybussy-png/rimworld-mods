@@ -92,6 +92,13 @@
 //    whoever eats the pearl flower is ink-slick for a day (OS_PitInkSlick: her grasp slides off them and her ink cannot
 //    blind them, Hoardmother.Slick; move speed +0.1); whoever eats the takoyaki has many hands for a day
 //    (OS_PitManyHands: work speed +0.15).
+//  - THE STORMWING (14 Dec): storm usuzukuri (OS_Dish_Signature_Stormwing, raw: its pale close-grained flesh cut so
+//    thin the plate shows through, fanned in a ring like a cloudbank on grey slate, a pinch of sansho that tingles on
+//    the tongue like the air before a storm) and storm ei-hire (OS_Dish_Signature_EiHire, cooked, also on a stove: its
+//    wing dried in the wind on the banks and grilled over charcoal till it curls, torn in strips, with sea salt).
+//    Before its fight: whoever eats the usuzukuri is grounded for a day (OS_PitGrounded: heat armour +0.4, so its
+//    lightning goes through them into the floor); whoever eats the ei-hire is windborne for a day (OS_PitWindborne:
+//    move speed +0.15, and its gust cannot throw them, Stormwing.Windborne).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -146,6 +153,7 @@ namespace OpenSeas
         public const string KagamiDef = "OS_Dish_Signature_TheOther", TempuraDef = "OS_Dish_Signature_SilverskinTempura", UnreflectedDef = "OS_PitUnreflected", SilverskinDef = "OS_PitSilverskin", OtherFaceDef = "OS_PitOtherFace";
         public const float FaceStars = 0.15f, FaceSaw = 0.5f, FaceOdds = 8f;
         public const string PearlFlowerDef = "OS_Dish_Signature_Hoardmother", TakoyakiDef = "OS_Dish_Signature_Takoyaki", InkSlickDef = "OS_PitInkSlick", ManyHandsDef = "OS_PitManyHands";
+        public const string StormSashimiDef = "OS_Dish_Signature_Stormwing", EiHireDef = "OS_Dish_Signature_EiHire", GroundedDef = "OS_PitGrounded", WindborneDef = "OS_PitWindborne";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -173,6 +181,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_SilverskinTempura", "TheOther" },
             { "OS_Dish_Signature_Hoardmother", "Hoardmother" },
             { "OS_Dish_Signature_Takoyaki", "Hoardmother" },
+            { "OS_Dish_Signature_Stormwing", "Stormwing" },
+            { "OS_Dish_Signature_EiHire", "Stormwing" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -250,6 +260,7 @@ namespace OpenSeas
             if (dn == HoshiDef || dn == CometSkewerDef) { RayAte(p, dn == HoshiDef); return; }
             if (dn == KagamiDef || dn == TempuraDef) { OtherAte(p, dn == KagamiDef); return; }
             if (dn == PearlFlowerDef || dn == TakoyakiDef) { HoardAte(p, dn == PearlFlowerDef); return; }
+            if (dn == StormSashimiDef || dn == EiHireDef) { StormAte(p, dn == StormSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -365,6 +376,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten garden takoyaki, a piece of the Hoardmother's arm in every ball, and for a day it is as if they had more hands than two: they work faster at everything.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Hoardmother's dishes: " + e, 81241381); }
+        }
+
+        // the Stormwing's dishes: the usuzukuri grounds them, the ei-hire makes them windborne
+        static void StormAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? GroundedDef : WindborneDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten storm usuzukuri, the Stormwing cut so thin the plate shows through, and their tongue still tingles with it: for a day they are grounded, and lightning goes through them into the floor.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten storm ei-hire, the Stormwing's wing dried in the wind and grilled till it curled, and for a day they are windborne: quicker on their feet, and no gust can throw them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Stormwing's dishes: " + e, 81241389); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -614,7 +642,7 @@ namespace OpenSeas
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
-            { "Hoardmother", PearlFlowerDef }
+            { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 
