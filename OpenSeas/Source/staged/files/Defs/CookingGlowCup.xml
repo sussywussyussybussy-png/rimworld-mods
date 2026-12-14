@@ -199,4 +199,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitFirstCupOnTheStone</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the first cup on the stone</label>
+        <description>I set the half of the old whetstone I was given against the other half tonight, the way they used to, and the host cut the first glow cup of the night on it for me. With sugar on top. That's how they took it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

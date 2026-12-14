@@ -66,6 +66,13 @@
 // both are at the bar after dark, they set the halves together on the counter under the old blade (mendedYear,
 // mendedNight; a message, OS_PitStoneMended for each): every glow cup that night is cut on the mended stone and spares its
 // jar of glow (BarGlowCup.cs; mendedCups). The pane and the frame story tell of it. ErrorOnce 81241603.
+// THE HALVES FOR THE GRANDCHILDREN (14 Dec, backlog 407): when one of the two who keep a half of the cracked stone dies,
+// their half goes to the child of the colony they were fondest of (by their opinion; checked at most once a day, when a
+// diner is served; BarWorld.halfHeir, halfHeirOf; a message). The child keeps it in their place, so the next winter night
+// the child and the other keeper are both at the bar, the halves are set together as before, and the child is given the
+// first glow cup cut on the mended stone, on the house, with a little sugar on top (OS_PitFirstCupOnTheStone, +4, three
+// days; recreation; a message). If the colony has no child, the half waits with the dead until there is one. Both halves
+// can pass down this way, one after the other. ErrorOnce 81241685.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -677,8 +684,75 @@ namespace OpenSeas
             foreach (Pawn p in new Pawn[] { a, b })
                 if (t != null && p.needs != null && p.needs.mood != null) p.needs.mood.thoughts.memories.TryGainMemory(t);
             MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*the stone mended*", new Color(0.75f, 0.8f, 0.9f), 4f);
-            Messages.Message("It is a winter night at " + Label + " and " + a.LabelShort + " and " + b.LabelShort + " are both at the bar, so each took out their half of the cracked whetstone and they set the two together on the counter under the old blade, where the crack all but vanished. Tonight every glow cup is cut on the mended stone, in their honour, and the edge is so true that each one spares a jar of glow.",
+            string heirs = "";
+            try { heirs = HeirsCup(a, b); }      // THE HALVES FOR THE GRANDCHILDREN (backlog 407)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the halves for the grandchildren: " + e, 81241685); }
+            Messages.Message("It is a winter night at " + Label + " and " + a.LabelShort + " and " + b.LabelShort + " are both at the bar, so each took out their half of the cracked whetstone and they set the two together on the counter under the old blade, where the crack all but vanished. Tonight every glow cup is cut on the mended stone, in their honour, and the edge is so true that each one spares a jar of glow." + heirs,
                 new LookTargets(a), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE HALVES FOR THE GRANDCHILDREN (backlog 407): a dead keeper's half goes to the child they were fondest of
+        public const string FirstCupMemory = "OS_PitFirstCupOnTheStone";
+        public const float FirstCupJoy = 0.2f;
+        static int heirCheckedDay = -1;
+        void HalfInherited()
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.halfA == null || w.halfB == null || !Spawned) return;
+            int day = GenDate.DaysPassed;
+            if (day == heirCheckedDay) return;
+            heirCheckedDay = day;
+            Pawn deadA = null, deadB = null;
+            foreach (Pawn x in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            {
+                if (x == null || !x.Dead || x.RaceProps == null || !x.RaceProps.Humanlike) continue;
+                if (x.LabelShort == w.halfA) deadA = x;
+                else if (x.LabelShort == w.halfB) deadB = x;
+            }
+            if (deadA == null && deadB == null) return;
+            // only a keeper who is not still alive somewhere (two pawns can share a short name)
+            foreach (Pawn x in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            {
+                if (x == null || x.Dead) continue;
+                if (deadA != null && x.LabelShort == w.halfA) deadA = null;
+                if (deadB != null && x.LabelShort == w.halfB) deadB = null;
+            }
+            Pawn dead = deadA ?? deadB;
+            if (dead == null) return;
+            string other = dead == deadA ? w.halfB : w.halfA;
+            Pawn child = null; int best = int.MinValue;
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p.DevelopmentalStage != DevelopmentalStage.Child || p.LabelShort == other) continue;
+                int o = 0;
+                try { if (dead.relations != null) o = dead.relations.OpinionOf(p); }
+                catch (Exception) { o = 0; }
+                if (child == null || o > best) { child = p; best = o; }
+            }
+            if (child == null) return;
+            string was = dead.LabelShort;
+            if (dead == deadA) w.halfA = child.LabelShort; else w.halfB = child.LabelShort;
+            w.halfHeir = child.LabelShort;
+            w.halfHeirOf = was;
+            w.mendedYear = -1;
+            MoteMaker.ThrowText(child.DrawPos, Map, "*the half*", new Color(0.75f, 0.8f, 0.9f), 4f);
+            Messages.Message(was + " kept one half of the cracked whetstone from under the old blade at " + Label + ", and " + was + " is gone. The host found it among their things, wrapped in a cloth, and has given it to " + child.LabelShort + ", the child at the bar " + was + " was fondest of. The next winter night " + child.LabelShort + " and " + other + " are both at the bar, they are to set the two halves together, the way " + was + " used to.",
+                new LookTargets(child), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // the night the heir first sets their half: the first glow cup cut on the mended stone is theirs, on the house
+        string HeirsCup(Pawn a, Pawn b)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || w.halfHeir == null) return "";
+            Pawn heir = a.LabelShort == w.halfHeir ? a : (b.LabelShort == w.halfHeir ? b : null);
+            if (heir == null) return "";
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(FirstCupMemory);
+            if (t != null && heir.needs != null && heir.needs.mood != null) heir.needs.mood.thoughts.memories.TryGainMemory(t);
+            if (heir.needs != null && heir.needs.joy != null) heir.needs.joy.CurLevel = Mathf.Min(1f, heir.needs.joy.CurLevel + FirstCupJoy);
+            string of = w.halfHeirOf ?? "the one before them";
+            w.halfHeir = null;
+            return " It was " + heir.LabelShort + "'s first time, with " + of + "'s half, and the host cut the first glow cup of the night on the mended stone for them, on the house, with a little sugar on top, the way " + of + " used to take it.";
         }
 
         // a glow cup tonight, cut on the mended stone: it spares its jar
@@ -693,7 +767,7 @@ namespace OpenSeas
         string WhetPane(BarWorld w)
         {
             if (w.stoneHung && w.halfA != null)
-                return " The cracked whetstone's halves are kept by " + w.halfA + " and " + w.halfB + "; the first winter night both are at the bar they set them together under the blade, and every glow cup that night is cut on it and spares a jar of glow" + (w.mendedYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? " (mended this winter)" : "") + (w.mendedCups > 0 ? ", " + w.mendedCups + " cut on it" : "") + ".";
+                return " The cracked whetstone's halves are kept by " + w.halfA + " and " + w.halfB + (w.halfHeir != null && w.halfHeirOf != null ? " (" + w.halfHeir + " has " + w.halfHeirOf + "'s)" : "") + "; the first winter night both are at the bar they set them together under the blade, and every glow cup that night is cut on it and spares a jar of glow" + (w.mendedYear == (Spawned ? GenLocalDate.Year(Map) : -2) ? " (mended this winter)" : "") + (w.mendedCups > 0 ? ", " + w.mendedCups + " cut on it" : "") + ".";
             if (w.stoneHung) return " The cracked whetstone sits under it" + (w.whetName != null ? " (kept by " + w.whetName + ", " + w.hones + " blades honed)" : "") + ".";
             if (w.whetKeeper >= 0) return " " + w.whetName + " keeps the whetstone (" + w.hones + " of " + HoneCrack + " honings before it cracks)" + (w.honedUntil > Find.TickManager.TicksGame ? "; the knife has a fresh edge" : "") + ".";
             return " The whetstone is under the counter, for the most notches and Crafting " + WhetSkill + ".";

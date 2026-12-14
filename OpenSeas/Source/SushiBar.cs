@@ -16075,6 +16075,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the old blade: " + e, 81241548); }
                     try { WhetstoneAsked(diner); }      // THE WHETSTONE'S TURN (BarThornCutter.cs, backlog 401): the one with the most notches asks for the stone
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the whetstone's turn: " + e, 81241575); }
+                    try { HalfInherited(); }      // THE HALVES FOR THE GRANDCHILDREN (BarThornCutter.cs, backlog 407): a dead keeper's half goes to a child
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the halves for the grandchildren: " + e, 81241685); }
                     try { StoneMended(diner); }      // THE STONE'S TWO HALVES (BarThornCutter.cs, backlog 404): the halves set together, a winter night
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the stone's two halves: " + e, 81241603); }
                     try { apprentice = GlowHour() && InReach(GlowName) != null && InReach(IceName) != null ? ApprenticeHere(diner) : null; }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)

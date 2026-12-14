@@ -134,6 +134,7 @@ namespace OpenSeas
         public bool bladeHung; public int bladeYear = -1, bladeCups;                    // the old blade retired across the frames, the winter of its last cup, its cups poured
         public string luckName; public int luckUntil = -1;      // THE TWO KNIVES ON THE WALL (BarGrudgeJaw.cs, backlog 403): who cut their notches with one, and until when their cuts are clean
         public int whetKeeper = -1, honedUntil = -1, hones; public string whetName; public bool stoneHung;
+        public string halfHeir, halfHeirOf;      // THE HALVES FOR THE GRANDCHILDREN (BarThornCutter.cs, backlog 407): the child given a dead keeper's half, and whose it was
         public string halfA, halfB; public int mendedYear = -1, mendedNight = -1, mendedCups;      // THE STONE'S TWO HALVES (BarThornCutter.cs, backlog 404): who has each half, the winter and night it was mended, cups cut on it      // THE WHETSTONE'S TURN (BarThornCutter.cs, backlog 401): who keeps the stone, by id, the honed knife's last tick, honings, the stone cracked and hung
         public int crateSaver, crateSavedDay = -1;                  // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362): who, by id (0 none), and the day
         public string crateSaverName;
@@ -1087,6 +1088,8 @@ namespace OpenSeas
             Scribe_Values.Look(ref stoneHung, "osStoneHung", false);
             Scribe_Values.Look(ref halfA, "osHalfA");
             Scribe_Values.Look(ref halfB, "osHalfB");
+            Scribe_Values.Look(ref halfHeir, "osHalfHeir");
+            Scribe_Values.Look(ref halfHeirOf, "osHalfHeirOf");
             Scribe_Values.Look(ref mendedYear, "osMendedYear", -1);
             Scribe_Values.Look(ref mendedNight, "osMendedNight", -1);
             Scribe_Values.Look(ref mendedCups, "osMendedCups", 0);
