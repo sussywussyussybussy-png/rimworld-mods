@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLVII (PitSpeciesEventsXLVII.cs, 14 Dec): the coffinfish's held breath, the cookiecutter's round bite, the eagle rays' squadron. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HeldBreath</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held my breath with a coffinfish</label>
+        <description>A little fish on the brine blew itself up round and held its breath, and I held mine with it, and it beat me by a mile. It looked very pleased.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BittenRound</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>bitten round</label>
+        <description>A shark no bigger than my hand took a plug out of me as round as a coin and was gone before I knew. It is a very neat hole, and it is in me.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RaySquadron</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the squadron went over</label>
+        <description>A squadron of eagle rays came over me in formation, dozens of them, wingtip to wingtip, beating as one. I will remember that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
