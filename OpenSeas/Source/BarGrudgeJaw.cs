@@ -14,6 +14,12 @@
 // back". Sell it for JawOffer silver and the bar loses the story with the jaw. Keep it and the bar's name rises by
 // KeptFame, and from then on every review under it is KeptStars better, the regulars liking the bar the better for not
 // selling it. Saved on the jaw (osClacks, osJawOffered, osJawKept). ErrorOnce 81241424, in SushiBar.cs.
+// The fishmonger comes back (backlog 379, Second): a fishmonger turned down comes back ReturnDays later (a year) in the
+// afternoon (OfferOdds again) with JawOffer2 silver and a story of his own: a jaw he bought elsewhere that never
+// clacked, and how his customers laughed. Sell it, or turn him down a second time: the bar's name rises by KeptFame
+// again, and he gives up, and out of respect sends the bar a crate of his best fish every winter (WinterCrate: once a
+// year in winter, CrateCount of one of the CrateBest dearest sea fish that are not the pit's, at the bar, a message).
+// Saved on the jaw (osTurnedDown, osKeptAt, osCrateYear). ErrorOnce 81241440 (the crate), 81241441 (selling, second).
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -31,6 +37,9 @@ namespace OpenSeas
         public int clackDay = -1;       // the last night it clacked
         public int clacks;              // A JAW FOR THE FISHMONGER: the stormy nights it has clacked
         public bool offered, kept;      // the fishmonger has asked for it; it was not sold
+        public int turnedDown;          // THE FISHMONGER COMES BACK: how many times he has been turned down
+        public int keptAt;              // when he was first turned down
+        public int crateYear = -1;      // the last winter his crate came
         public override void ExposeData()
         {
             base.ExposeData();
@@ -39,6 +48,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref clacks, "osClacks", 0);
             Scribe_Values.Look(ref offered, "osJawOffered", false);
             Scribe_Values.Look(ref kept, "osJawKept", false);
+            Scribe_Values.Look(ref turnedDown, "osTurnedDown", 0);
+            Scribe_Values.Look(ref keptAt, "osKeptAt", 0);
+            Scribe_Values.Look(ref crateYear, "osCrateYear", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
             Scribe_Values.Look(ref cook, "osCook");
             Scribe_Values.Look(ref cooked, "osCooked");
@@ -181,12 +194,17 @@ namespace OpenSeas
         // A JAW FOR THE FISHMONGER (backlog 363)
         public const int OfferClacks = 3, OfferOdds = 40, JawOffer = 800;
         public const float KeptFame = 2f, KeptStars = 0.1f;
+        public const int ReturnDays = 60, JawOffer2 = 1600, CrateCount = 24, CrateBest = 5;
         public static void Fishmonger(Building_SushiBar bar)
         {
             Building_GrudgeJaw j = Best(bar);
-            if (j == null || j.offered || j.clacks < OfferClacks) return;
+            if (j == null) return;
+            if (j.turnedDown >= 2) { WinterCrate(bar, j); return; }
+            bool back = j.kept && j.turnedDown == 1;
+            if (back ? Find.TickManager.TicksGame - j.keptAt < ReturnDays * GenDate.TicksPerDay : (j.offered || j.clacks < OfferClacks)) return;
             int h = GenLocalDate.HourOfDay(bar.Map);
             if (h < 13 || h > 17 || !Rand.Chance(1f / OfferOdds)) return;
+            if (back) { Second(bar, j); return; }
             j.offered = true;
             Map map = j.Map;
             IntVec3 at = bar.Position;
@@ -209,7 +227,7 @@ namespace OpenSeas
             DiaOption keep = new DiaOption("Keep it");
             keep.action = delegate
             {
-                j.kept = true;
+                j.kept = true; j.turnedDown = 1; j.keptAt = Find.TickManager.TicksGame;
                 bar.reputation = Mathf.Min(100f, bar.reputation + KeptFame);
             };
             keep.link = new DiaNode("He shrugs and says they will be sorry, and goes off with his empty barrow. But the regulars heard all of it, and by the evening everyone knows that the house was offered " + JawOffer + " silver for the jaw and would not sell. They like the place the better for it. The bar's name has risen.");
@@ -217,6 +235,72 @@ namespace OpenSeas
             root.options.Add(sell);
             root.options.Add(keep);
             Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "A jaw for the fishmonger"));
+        }
+
+        // THE FISHMONGER COMES BACK (backlog 379): a year on, a better offer, and his own story
+        static void Second(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = j.Map;
+            IntVec3 at = bar.Position;
+            j.keptAt = Find.TickManager.TicksGame;          // not again this year, whatever is answered
+            DiaNode root = new DiaNode("The fishmonger is back at " + bar.LabelCap + ", a year on, with his barrow and a better offer, and a story of his own. After he was turned down here he bought a jaw from a trader, a great toothy thing, and hung it over his slab and waited for a storm. It came, and the jaw hung there. It never clacked, not once, not in any storm all year, and his customers laughed at him for a season. He wants the real one, the jaw of the legendary " + j.fish + ".\n\nHe offers " + JawOffer2 + " silver for it, twice what he offered before.");
+            DiaOption sell = new DiaOption("Sell him the jaw (" + JawOffer2 + " silver)");
+            sell.action = delegate
+            {
+                try
+                {
+                    if (j.Destroyed) return;
+                    j.Destroy(DestroyMode.Vanish);
+                    Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    silver.stackCount = JawOffer2;
+                    GenPlace.TryPlaceThing(silver, at, map, ThingPlaceMode.Near);
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] selling the jaw, the second time: " + e, 81241441); }
+            };
+            sell.link = new DiaNode("He counts it out with shaking hands and takes the jaw down as if it were glass. The wall looks bare. Somewhere a slab will have a crowd round it in the next storm.");
+            sell.link.options.Add(DiaOption.DefaultOK);
+            DiaOption keep = new DiaOption("Turn him down again");
+            keep.action = delegate
+            {
+                j.turnedDown = 2;
+                bar.reputation = Mathf.Min(100f, bar.reputation + KeptFame);
+            };
+            keep.link = new DiaNode("He laughs, a long time, and shakes the host's hand over the counter, and gives up. A house that turns down " + JawOffer2 + " silver twice for a jaw on its wall, he says, deserves the jaw, and he will not forget it. Every winter, when the sea is hard and his slab is bare for everyone else, a crate of his best fish will come to the door. The regulars tell it all evening. The bar's name has risen again.");
+            keep.link.options.Add(DiaOption.DefaultOK);
+            root.options.Add(sell);
+            root.options.Add(keep);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The fishmonger comes back"));
+        }
+
+        // his crate, once every winter, out of respect
+        static void WinterCrate(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int year = GenLocalDate.Year(map);
+            if (j.crateYear == year || BarProgress.SeasonIndex(map) != 3) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < 7 || h > 11) return;
+            j.crateYear = year;
+            try
+            {
+                List<ThingDef> fish = new List<ThingDef>();
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                    if (FishKinds.IsFishItem(d) && !CesspitFish.IsPitFish(d) && !PitLeviathan.Is(d.defName) && d.defName != "Fish_Toxfish") fish.Add(d);
+                if (fish.Count == 0) return;
+                fish.Sort(delegate(ThingDef a, ThingDef b) { return b.BaseMarketValue.CompareTo(a.BaseMarketValue); });
+                ThingDef best = fish[Rand.Range(0, Mathf.Min(CrateBest, fish.Count))];
+                int n = CrateCount;
+                while (n > 0)
+                {
+                    Thing t = ThingMaker.MakeThing(best);
+                    t.stackCount = Mathf.Min(n, best.stackLimit);
+                    n -= t.stackCount;
+                    GenPlace.TryPlaceThing(t, bar.Position, map, ThingPlaceMode.Near);
+                }
+                Messages.Message("A crate of fish has come to the door of " + bar.LabelCap + ": " + CrateCount + " " + best.label + ", packed in ice and weed, the best on the fishmonger's slab, with his mark chalked on the lid. Every winter, out of respect, for the jaw the house would not sell him.",
+                    new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's winter crate: " + e, 81241440); }
         }
 
         static void Remember(Pawn p, string def)
@@ -231,7 +315,7 @@ namespace OpenSeas
             Building_GrudgeJaw j = Best(bar);
             if (j == null) return null;
             return "The jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook) + " hangs in reach: diners love the story (+" + JawStars.ToString("0.0#") + " stars, +" + JawCookStars.ToString("0.0#") + " more for " + (j.cook ?? "its cook") + "'s dishes)."
-                + (j.kept ? " Not for sale: the house turned down the fishmonger (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
+                + (j.kept ? " Not for sale: the house turned down the fishmonger" + (j.turnedDown >= 2 ? " twice, and his crate of fish comes every winter" : "") + " (+" + KeptStars.ToString("0.0#") + " stars)." : j.clacks > 0 ? " It has clacked on " + j.clacks + " stormy night" + (j.clacks == 1 ? "" : "s") + "." : "");
         }
     }
 }
