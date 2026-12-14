@@ -30,6 +30,15 @@
 // LitFrameOdds instead of FrameOdds. And on the first night of every winter (after dark; BarWorld.thornToastYear) the
 // whole bar toasts whichever of the names on both frames has cut the most moon thorn: to their face if they are at the
 // bar (OS_PitThornToast, +5, three days), and to their name if they are not. A message. ErrorOnce 81241499.
+// THE THORN-CUTTER'S KNIFE (14 Dec, backlog 392): the winter toast remembers whose name it was drunk to
+// (BarWorld.toastName, toastRun: the winters running). The name toasted KnifeAfter winters running, if they are at the
+// bar that night and nobody has the knife, is given the bar's old pruning knife, its handle worn to the grip by every
+// thorn-cutter before them (BarWorld.knifeHolder, knifeName, knifeYear; a memory, OS_PitThornKnife; a message). With it
+// they lose fewer sloes: every thicket they cut gives KnifeSloes more; and one cut in KnifeOdds takes the thicket next to
+// it (within KnifeReach) apart in the same stroke. When they have had it KnifeYears winters and are at the toast, they
+// give it up, and the player chooses who for them (a dialog, among the colonists here who have cut the thorn, most cuts
+// first), or they keep it one more winter. If they are dead or gone for good it goes back on its nail behind the bar,
+// and the toasts start counting again. The pane says who has it. ErrorOnce 81241510.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -62,6 +71,8 @@ namespace OpenSeas
                 if (d < best) { best = d; by = p; }
             }
             if (by == null) return;
+            try { KnifeCut(map, thorn, by, w); }      // THE THORN-CUTTER'S KNIFE (backlog 392)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's knife: " + e, 81241510); }
             Pawn before = Apprentice(null);
             int i = w.thornIds.IndexOf(by.thingIDNumber);
             if (i < 0) { w.thornIds.Add(by.thingIDNumber); w.thornCuts.Add(1); }
@@ -78,6 +89,36 @@ namespace OpenSeas
             if (after == by && before != by)
                 Messages.Message(by.LabelShort + " has cut more of the moon thorn than anyone, and at the bar they are saying " + by.LabelShort + " is the thorn-cutter's apprentice now. The first glow cup of a night they are there will be poured for them on the house.",
                     new LookTargets(by), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE THORN-CUTTER'S KNIFE (backlog 392): cut with the old knife, fewer sloes are lost, and now and then the
+        // next thicket comes apart in the same stroke
+        public const int KnifeSloes = 2, KnifeOdds = 3;
+        public const float KnifeReach = 3f;
+        static bool knifeStroke;
+        static void KnifeCut(Map map, Thing thorn, Pawn by, BarWorld w)
+        {
+            if (knifeStroke || w.knifeHolder < 0 || by.thingIDNumber != w.knifeHolder) return;
+            ThingDef sloe = DefDatabase<ThingDef>.GetNamedSilentFail("OS_PitMoonSloes");
+            if (sloe != null)
+            {
+                Thing t = ThingMaker.MakeThing(sloe);
+                t.stackCount = KnifeSloes;
+                GenPlace.TryPlaceThing(t, thorn.Position, map, ThingPlaceMode.Near);
+            }
+            MoteMaker.ThrowText(thorn.DrawPos, map, "*the old knife*", new Color(0.6f, 0.78f, 1f), 2.5f);
+            if (!Rand.Chance(1f / KnifeOdds)) return;
+            Thing next = null;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(thorn.Position, KnifeReach, false))
+            {
+                if (!c.InBounds(map)) continue;
+                Building b = c.GetEdifice(map);
+                if (b != null && b != thorn && !b.Destroyed && IsThorn(b.def.defName)) { next = b; break; }
+            }
+            if (next == null) return;
+            knifeStroke = true;
+            try { next.Destroy(DestroyMode.Deconstruct); }
+            finally { knifeStroke = false; }
         }
 
         public static int CutsOf(Pawn p)
@@ -256,6 +297,7 @@ namespace OpenSeas
             if (w == null || !w.glovesFramed2 || !Spawned || !GlowHour() || BarProgress.SeasonIndex(Map) != 3) return;
             int year = GenLocalDate.Year(Map);
             if (w.thornToastYear == year) return;
+            int lastToast = w.thornToastYear;
             w.thornToastYear = year;
             List<string> all = new List<string>(w.framedNames);
             foreach (string n in w.framedNames2) if (!all.Contains(n)) all.Add(n);
@@ -277,6 +319,77 @@ namespace OpenSeas
             }
             Messages.Message("It is the first night of winter at " + Label + ", and the whole bar stood up under the two frames of thorn gloves and drank to " + name + (most > 0 ? ", who has cut the moon thorn " + most + " times, more than any other name on them" : ", the first name on them") + (here ? ", and " + name + " did not know where to look." : best != null ? ", though " + name + " was not there to hear it." : ", who is not with the colony any more; a cup was poured out for them on the counter."),
                 new LookTargets(here ? (Thing)best : (Thing)this), MessageTypeDefOf.PositiveEvent, false);
+            try { KnifeAtToast(w, year, lastToast, name, best, here); }      // THE THORN-CUTTER'S KNIFE (backlog 392)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's knife: " + e, 81241510); }
+        }
+
+        // THE THORN-CUTTER'S KNIFE (backlog 392)
+        public const int KnifeAfter = 3, KnifeYears = 3, KnifeChoices = 5;
+        public const string KnifeMemory = "OS_PitThornKnife";
+        void KnifeAtToast(BarWorld w, int year, int lastToast, string name, Pawn best, bool here)
+        {
+            if (w.toastName == name && lastToast == year - 1) w.toastRun++;
+            else w.toastRun = 1;
+            w.toastName = name;
+            if (w.knifeHolder >= 0)
+            {
+                Pawn holder = null;
+                foreach (Pawn p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+                    if (p.thingIDNumber == w.knifeHolder) { holder = p; break; }
+                if (holder == null)
+                {
+                    Messages.Message("The old pruning knife " + w.knifeName + " had has come back to " + Label + ", and the host has hung it on its nail behind the bar again, until the bar has drunk to the same thorn-cutter " + KnifeAfter + " winters running.",
+                        new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    w.knifeHolder = -1;
+                    w.toastRun = 0;
+                    return;
+                }
+                if (year - w.knifeYear >= KnifeYears && holder.Spawned && holder.Map == Map && !holder.Downed && holder.Awake()) KnifeGiveUp(w, holder, year);
+                return;
+            }
+            if (w.toastRun < KnifeAfter || best == null || !here) return;
+            KnifeTo(w, best, year, null);
+        }
+
+        void KnifeTo(BarWorld w, Pawn to, int year, Pawn from)
+        {
+            w.knifeHolder = to.thingIDNumber;
+            w.knifeName = to.LabelShort;
+            w.knifeYear = year;
+            if (from != null) w.knifeHanded++;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(KnifeMemory);
+            if (t != null && to.needs != null && to.needs.mood != null) to.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText(to.DrawPos, Map, "*the old knife*", new Color(0.6f, 0.78f, 1f), 4f);
+            if (from == null)
+                Messages.Message("The bar has drunk to " + to.LabelShort + " as the thorn-cutter " + w.toastRun + " winters running, and tonight the host took the old pruning knife down from its nail behind the bar and gave it to them. Its handle is worn to the shape of a grip by every thorn-cutter before them. With it " + to.LabelShort + " will lose fewer sloes on the thorn, and cut it faster.",
+                    new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+            else
+                Messages.Message(from.LabelShort + " has had the old pruning knife " + KnifeYears + " winters and more, and tonight at " + Label + " they gave it up, in front of everyone, to " + to.LabelShort + ". " + to.LabelShort + " tried the handle; it fits.",
+                    new LookTargets(to), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        void KnifeGiveUp(BarWorld w, Pawn holder, int year)
+        {
+            List<Pawn> who = new List<Pawn>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+                if (p != holder && !p.Dead && BarThornCutter.CutsOf(p) > 0) who.Add(p);
+            if (who.Count == 0) return;      // nobody else has cut the thorn: they keep it
+            who.Sort(delegate(Pawn a, Pawn b) { return BarThornCutter.CutsOf(b).CompareTo(BarThornCutter.CutsOf(a)); });
+            if (who.Count > KnifeChoices) who.RemoveRange(KnifeChoices, who.Count - KnifeChoices);
+            DiaNode root = new DiaNode(holder.LabelShort + " has had the bar's old pruning knife for " + (year - w.knifeYear) + " winters now. Tonight, after the toast, they took it out and laid it on the counter, and said it was time it went to somebody else, and that they would choose who.\n\nWho does " + holder.LabelShort + " give it to?");
+            foreach (Pawn p in who)
+            {
+                Pawn to = p;
+                DiaOption o = new DiaOption(to.LabelShort + " (" + BarThornCutter.CutsOf(to) + " moon thorns cut)");
+                o.action = delegate { if (w.knifeHolder == holder.thingIDNumber) KnifeTo(w, to, GenLocalDate.Year(Map), holder); };
+                o.resolveTree = true;
+                root.options.Add(o);
+            }
+            DiaOption keep = new DiaOption("Nobody yet: keep it one more winter");
+            keep.action = delegate { w.knifeYear++; };
+            keep.resolveTree = true;
+            root.options.Add(keep);
+            Find.WindowStack.Add(new Dialog_NodeTree(root, true, false, "The thorn-cutter's knife"));
         }
 
         static string Names(List<string> names)
@@ -321,6 +434,9 @@ namespace OpenSeas
             sb.AppendLine((a != null ? "The thorn-cutter's apprentice: " + a.LabelShort + " (" + BarThornCutter.CutsOf(a) + " moon thorns cut). " + (thornNight == GlowNight() ? "Tonight's cup poured." : "Tonight's cup not poured yet.") : "No thorn-cutter's apprentice here.")
                 + (thornCups > 0 ? " Cups on the house: " + thornCups + "." : ""));
             BarWorld w = BarWorld.Get;
+            if (w != null && (w.knifeHolder >= 0 || w.toastRun > 0))      // THE THORN-CUTTER'S KNIFE (backlog 392)
+                sb.AppendLine(w.knifeHolder >= 0 ? "The old pruning knife: " + w.knifeName + " has it" + (w.knifeHanded > 0 ? " (handed on " + w.knifeHanded + " times)" : "") + "."
+                    : "The old pruning knife hangs behind the bar" + (w.toastName != null && w.toastRun > 0 ? "; the winter toast has gone to " + w.toastName + " " + w.toastRun + " winter" + (w.toastRun == 1 ? "" : "s") + " running (" + KnifeAfter + " to earn it)" : "") + ".");
             if (w != null && (w.glovesHung || w.glovesGiven > 0))
                 sb.AppendLine((w.glovesHung ? "The old apprentice's torn gloves hang by the glow syrup (+" + GlovesPrice.ToString("0") + " silver a glow cup) until they are handed on." : "No gloves hang by the syrup.")
                     + (w.glovesGiven > 0 ? " Pairs handed on: " + w.glovesGiven + "." : "")

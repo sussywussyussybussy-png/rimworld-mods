@@ -147,4 +147,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_PitThornKnife</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>given the thorn-cutter's knife</label>
+        <description>The bar's old pruning knife, the one every thorn-cutter before me has had. The handle is worn to a grip, and it is my grip, near enough.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -127,6 +127,8 @@ namespace OpenSeas
         public List<string> framedNames2 = new List<string>();                              // THE SECOND FRAME (BarThornCutter.cs, backlog 389): the names on the second
         public bool glovesFramed2;
         public int framesLitNight = -1, thornToastYear = -1;                                // the night the cup between the frames was last lit, and the winter of the last toast
+        public int knifeHolder = -1, knifeYear = -1, knifeHanded, toastRun;                 // THE THORN-CUTTER'S KNIFE (BarThornCutter.cs, backlog 392): who has it, by id, since when, hand-ons, the toasts running
+        public string knifeName, toastName;
         public int crateSaver, crateSavedDay = -1;                  // THE CRATE THAT DID NOT GO UP (BarCrateSaved.cs, backlog 362): who, by id (0 none), and the day
         public string crateSaverName;
         public List<int> redCupFactions = new List<int>(), redCupYears = new List<int>();   // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
@@ -1062,6 +1064,12 @@ namespace OpenSeas
             Scribe_Values.Look(ref glovesFramed2, "osGlovesFramed2", false);
             Scribe_Values.Look(ref framesLitNight, "osFramesLitNight", -1);
             Scribe_Values.Look(ref thornToastYear, "osThornToastYear", -1);
+            Scribe_Values.Look(ref knifeHolder, "osKnifeHolder", -1);
+            Scribe_Values.Look(ref knifeYear, "osKnifeYear", -1);
+            Scribe_Values.Look(ref knifeHanded, "osKnifeHanded", 0);
+            Scribe_Values.Look(ref toastRun, "osToastRun", 0);
+            Scribe_Values.Look(ref knifeName, "osKnifeName");
+            Scribe_Values.Look(ref toastName, "osToastName");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (gloveNames == null) gloveNames = new List<string>();
