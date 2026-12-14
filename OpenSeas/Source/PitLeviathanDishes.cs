@@ -114,6 +114,11 @@
 //    (OS_Dish_Signature_WyrmKabayaki, cooked, a stove too, with sea salt: grilled and glazed as eel is, eaten for
 //    stamina on the hottest day) gives them a day's stamina (OS_PitWyrmStamina: rest falls a third slower, work a tenth
 //    faster).
+//  - THE SMASHER (14 Dec): rainbow sashimi (OS_Dish_Signature_Smasher, raw: its sweet flesh cut and laid on the shell
+//    plates in the order of their colours) lets its eater see sixteen colours for a day (OS_PitSixteenColours: sight
+//    +0.15, and its flash cannot dazzle them, Smasher.SeesColours); the club cracked and grilled with butter
+//    (OS_Dish_Signature_SmasherClaw, cooked, a stove too, with sea salt) gives them its fist for a day
+//    (OS_PitSmasherFist: melee damage x1.3).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -172,6 +177,7 @@ namespace OpenSeas
         public const string ChoirSashimiDef = "OS_Dish_Signature_Cantor", ChoirBrothDef = "OS_Dish_Signature_ChoirBroth", SteadiedDef = "OS_PitSteadied", InTuneDef = "OS_PitInTune";
         public const string GlassSashimiDef = "OS_Dish_Signature_Lightcatcher", SmokedGlassDef = "OS_Dish_Signature_SmokedGlass", ClearEyedDef = "OS_PitClearEyed", SmokedLensDef = "OS_PitSmokedGlass";
         public const string BlackSashimiDef = "OS_Dish_Signature_PitchWyrm", KabayakiDef = "OS_Dish_Signature_WyrmKabayaki", PitchSkinDef = "OS_PitPitchSkin", WyrmStaminaDef = "OS_PitWyrmStamina";
+        public const string RainbowSashimiDef = "OS_Dish_Signature_Smasher", ClubGrillDef = "OS_Dish_Signature_SmasherClaw", SixteenColoursDef = "OS_PitSixteenColours", SmasherFistDef = "OS_PitSmasherFist";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -207,6 +213,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_SmokedGlass", "Lightcatcher" },
             { "OS_Dish_Signature_PitchWyrm", "PitchWyrm" },
             { "OS_Dish_Signature_WyrmKabayaki", "PitchWyrm" },
+            { "OS_Dish_Signature_Smasher", "Smasher" },
+            { "OS_Dish_Signature_SmasherClaw", "Smasher" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -288,6 +296,7 @@ namespace OpenSeas
             if (dn == ChoirSashimiDef || dn == ChoirBrothDef) { CantorAte(p, dn == ChoirSashimiDef); return; }
             if (dn == GlassSashimiDef || dn == SmokedGlassDef) { LightcatcherAte(p, dn == GlassSashimiDef); return; }
             if (dn == BlackSashimiDef || dn == KabayakiDef) { WyrmAte(p, dn == BlackSashimiDef); return; }
+            if (dn == RainbowSashimiDef || dn == ClubGrillDef) { SmasherAte(p, dn == RainbowSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -477,6 +486,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Pitch Wyrm's kabayaki, grilled and glazed as eel is on the hottest day of the year, and for a day they have the stamina of it: they tire a third slower and work a tenth faster.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Pitch Wyrm's dishes: " + e, 81241414); }
+        }
+
+        // the Smasher's dishes: the rainbow sashimi's sixteen colours, the grilled club's fist
+        static void SmasherAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? SixteenColoursDef : SmasherFistDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten rainbow sashimi, the Smasher's sweet flesh laid out on the plates of its shell in the order of their colours, and for a day they see sixteen colours where they saw three: its flash cannot dazzle them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the Smasher's club, cracked open and grilled with butter, and for a day they have its fist: what they hit, they hit the harder.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Smasher's dishes: " + e, 81241421); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -727,7 +753,7 @@ namespace OpenSeas
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
-            { "PitchWyrm", BlackSashimiDef }
+            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

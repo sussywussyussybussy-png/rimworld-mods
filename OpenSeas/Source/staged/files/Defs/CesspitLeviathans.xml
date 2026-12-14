@@ -4103,4 +4103,198 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Smasher (the blazing reef, brought by breaking its coral and raiding its larder; PitSmasher.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Smasher</defName>
+    <label>Smasher</label>
+    <description>What every mantis shrimp on the blazing reef is a little copy of: a peacock mantis shrimp as long as a boat, armoured green and red and blue, with eyes on stalks that turn on their own and see sixteen colours where we see three. It cracks the reef's giant clams and conchs with the clubs folded under its head, and it strikes so fast that the water boils where the club went through. Its flesh is sweet as lobster, and the meat of the clubs is the best of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Smasher</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: one of its clubs, in every colour of the reef -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSmasherClub</defName>
+    <label>Smasher's club</label>
+    <description>One of the Smasher's clubs, the fist of shell it cracked the reef's clams with, set on a block of brain coral: as big as a man's head, every colour of the reef in it, green at the knuckle and red and blue round it, and polished by a thousand blows. It still throws a little light of its own, a different colour from every side.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSmasherClub</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>18</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,220,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- the Smasher's dishes, at either sushi counter, and the club on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Smasher</defName>
+    <label>rainbow sashimi</label>
+    <description>The Smasher's flesh, sweet and translucent as lobster's, cut in thick slices and laid out on the plates of its own shell in the order of their colours, green and gold and red and blue, round a mound of rice. It tastes of the reef's clean warm water. Whoever eats it sees sixteen colours for a day where they saw three, and the Smasher's flash cannot dazzle them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSmasher</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>430</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SmasherClaw</defName>
+    <label>grilled smasher club</label>
+    <description>One of the Smasher's clubs, cracked open with a hammer and an hour's patience, and the meat inside grilled in the shell over charcoal with butter and sea salt until the butter browns, served in the cracked shell. It is the best of the beast, rich and sweet. Whoever eats it has the Smasher's fist for a day: what they hit, they hit the harder.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSmasherClaw</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSixteenColours</defName>
+    <label>sees sixteen colours</label>
+    <description>Rainbow sashimi, and for a day the eater sees as the Smasher does, sixteen colours where they saw three: everything is sharper and stranger, and the flash of its clubs cannot dazzle them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.9, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitSmasherFist</defName>
+    <label>smasher's fist</label>
+    <description>The Smasher's club, grilled with butter, and for a day the eater has its fist: what they hit, they hit the harder.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.5, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Smasher</defName>
+    <label>make rainbow sashimi</label>
+    <description>Cut the Smasher's sweet flesh in thick slices and lay them on the plates of its shell in the order of their colours. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making rainbow sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Smasher</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Smasher</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Smasher>1</OS_Dish_Signature_Smasher>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SmasherClaw</defName>
+    <label>grill a smasher club</label>
+    <description>Crack one of the Smasher's clubs open and grill the meat in the shell over charcoal with butter and sea salt until the butter browns. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Grilling a smasher club.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Smasher</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Smasher</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SmasherClaw>1</OS_Dish_Signature_SmasherClaw>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

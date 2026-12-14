@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of sixteen.
+  are a minority: two of seventeen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -496,6 +496,44 @@ before it. The leviathan's road was not given one, because it already has its ow
   has nothing to catch); the kabayaki, eaten as eel is on the hottest day of summer for strength, gives them its
   stamina (`OS_PitWyrmStamina`: rest falls a third slower, work a tenth faster).
 - **Built (14 Dec, cloud):** `PitchWyrm` in `PitPitchWyrm.cs`. Art `tools/cesspit-art/art_pitchwyrm.py`.
+
+### 15. The Smasher — the blazing reef
+
+- **What it is:** what every mantis shrimp on the reef is a little copy of: a peacock mantis shrimp as long as a boat,
+  a green carapace, the abdomen in plates banded green and teal with red dots, orange legs and swimmerets, a tail fan of
+  blue edged red, eyes on stalks with the dark midband across them (it sees sixteen colours where we see three), orange
+  antennal scales, and the raptorial clubs folded under its head, red with white leopard spots. It cracks the reef's
+  clams and conchs with them, and strikes so fast the water boils where the club went through.
+- **Why it comes:** a natural leviathan, not summoned. It stirs by itself while divers are on the layer (0.004 a check,
+  about a point a day), faster when its reef is broken up or its larder raided: a piece of coral or a sea fan taken off
+  the floor, 1; the giant clams or the conchs, its food, 2. At 8 (6 once it has been driven off) the omen.
+- **Omen:** every fish on the reef goes into the coral at once and the water stands empty; then, among the coral heads,
+  a crack like a rifle shot.
+- **How it moves, the dart:** when the nearest diver is more than 13 off, or one move in four, it shoots in a straight
+  line to a spot beside them on its own side (2.2-3.5 off). The lane is marked 95 ticks ahead (half-width 1.1: blunt
+  10-16, a stun of 30 to anyone on it), and then it is there.
+- **Moves:** *the strike* (a diver within 7: the club straight along a short lane to them, warned 80: blunt 18-26, a stun
+  of 45; and the cavitation bubble bursts where the club ended, 30 later, a disc of 2.3: blunt 8-12, a stun of 60.
+  Enraged, *the one-two*: a second strike 22 degrees to one side, 45 after the first), *the bubble field* (a diver
+  further off: it punches the water and the bubbles go out in a spiral closing on them, 9 of them, 13 enraged, warned 110
+  and 14 apart, the last on the spot they stood: discs of 1.5, blunt 5-9, a stun of 25), *the flash* (two divers within
+  7, or one and one time in three: the spots on its clubs flash every colour it can see, a disc of 7 warned 150: blunt
+  2-4 and dazzled, a stun of 150; whoever has eaten its sashimi is not dazzled).
+- **Signature, the cavitation storm:** it strikes out in every direction at once: six lanes of bubbles, nine at its last
+  stand, the first lane aimed at its target, six bubbles to a lane (from 2.5 out, 3.5 apart, discs of 1.4),
+  warned 210 and bursting outward 12 apart: blunt 7-11, a stun of 30. Stand between two lanes.
+- **Volley:** a trail, *the bubbles follow you*. **Desperation:** ripples, *the water breaks*. **Surge:** *it darts*.
+  **Brood:** it cracks its clubs together like a shot, and the reef's own creatures come out of the coral to fight.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** one of its clubs (`OS_PitSmasherClub`, a fist of shell ringed in every colour on a block of brain coral; it
+  throws a little light; the trophy of its trophy night), and what was in it: the pearls of the clams it cracked (sea
+  pearls 3-6), silver 40-90, gold 4-10.
+- **Dishes (14 Dec):** *rainbow sashimi* (raw: its sweet translucent flesh laid on eight plates of its own shell in the
+  order of their colours round a mound of rice) and *grilled smasher club* (cooked, also on a stove, with one of sea
+  salt: a club cracked open and the meat grilled in the shell with browned butter, a lemon). The sashimi lets its eater
+  see sixteen colours for a day (`OS_PitSixteenColours`: sight +0.15, and its flash cannot dazzle them); the club gives
+  them its fist for a day (`OS_PitSmasherFist`: melee damage x1.3).
+- **Built (14 Dec, cloud):** `Smasher` in `PitSmasher.cs`. Art `tools/cesspit-art/art_smasher.py`.
 
 ## The summoned
 
