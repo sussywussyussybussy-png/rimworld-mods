@@ -1068,6 +1068,9 @@ namespace OpenSeas
             { "PondMusselsLit", new[] { Y("Silver", 0, 2) } },                                              // round 471: its night twin
             { "EelTraps",      new[] { Y("WoodLog", 1, 3) } },                                              // round 469: the leat's eel traps
             { "GoneToSeed",    new[] { Y("RawPotatoes", 1, 4) } },                                          // round 469: the miller's garden
+            { "Watercress",    new[] { Y("Hay", 1, 3) } },                                                  // round 525: the leat's watercress
+            { "SpiltGrain",    new[] { Y("RawRice", 1, 4) } },                                              // round 525: the grain off the carts
+            { "Cowslips",      new[] { Y("Hay", 1, 2) } },                                                  // round 525: the cowslips on the bare ground
             { "BeeFlowers",    new[] { Y("MedicineHerbal", 0, 1) } },                                       // round 470: the apiary's flower beds
             { "BeeFlowersLit", new[] { Y("MedicineHerbal", 0, 1) } },                                        // round 471: its night twin
             { "LimeBracts",    new[] { Y("Hay", 1, 2) } },                                                  // round 470: under the limes

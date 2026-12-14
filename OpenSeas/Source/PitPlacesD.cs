@@ -186,6 +186,42 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 525) still bare: the leat west of the pond between the eel traps, the track south over the bridge, and
+            // the open ground between the yard and the country's fields. In the leat the watercress that took it over when
+            // the water stopped; along the track the grain shaken off the carts on the way to the mill; out on the bare
+            // ground the cowslips. Not on the river's bed, by the hole, or beside anything standing
+            ThingDef cressD = F("Watercress"), grainD = F("SpiltGrain"), slipD = F("Cowslips");
+            for (int sx = 7; cressD != null && grainD != null && slipD != null && sx < p.map.Size.x - 6; sx += 4)
+                for (int sz = 7; sz < p.map.Size.z - 6; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || Mathf.Abs(c.z - river[c.x]) <= 9) continue;
+                    bool inBuilt = false;
+                    for (int k = 0; k < built.Length; k++) if (built[k].Contains(c)) { inBuilt = true; break; }
+                    if (inBuilt || (p.V(c) - pond).magnitude < 17f) continue;
+                    int near = 0;
+                    for (int dx = -4; dx <= 4; dx++)
+                        for (int dz = -4; dz <= 4; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null) near++;
+                        }
+                    ThingDef what;
+                    if (leat.Contains(c)) { if (near >= 3 || !Chance(0.55f)) continue; what = cressD; }
+                    else if (Mathf.Abs(c.x - tx) <= 3 && c.z < mill.minZ - 10) { if (near >= 3 || !Chance(0.5f)) continue; what = grainD; }
+                    else if (near == 0) { if (!Chance(0.6f)) continue; what = slipD; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED POTTERY. "A country pottery sunk whole: a great bottle kiln, cold, its door bricked up for a firing

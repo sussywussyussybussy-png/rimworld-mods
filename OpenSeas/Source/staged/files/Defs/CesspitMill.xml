@@ -81,4 +81,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 525: the leat, the track over the bridge and the open ground were still bare (PitPlacesD.cs, the end of MillLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Watercress</defName>
+    <label>watercress</label>
+    <description>Watercress gone wild in the leat that fed the millpond: when the water stopped coming it stayed, dark green and round-leaved in clumps along the wet bed, flowering white at the tips, the old leat stones showing through between. The miller's wife used to cut it for the table. Taken apart: an armful, more stalk than leaf by now, good for nothing but bedding.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Watercress</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpiltGrain</defName>
+    <label>spilt grain</label>
+    <description>Grain shaken out of the farms' sacks along the track to the mill as the carts jolted over the ruts, lying where it fell in long gold drifts in the wheel tracks, with a split sack and a lost hoof pick. The birds never came down for it. Taken apart: a handful of good grain, swept up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpiltGrain</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Cowslips</defName>
+    <label>cowslips</label>
+    <description>Cowslips on the open ground between the mill and the fields: little nodding heads of yellow bells on pale stalks, a clump of them every few steps over the grass, the way they come up on old meadow nobody has ploughed. Taken apart: nothing but a posy, which wilts in a hand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Cowslips</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
