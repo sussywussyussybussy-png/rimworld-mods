@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXX (PitSpeciesEventsLXX.cs, 14 Dec): the chorister's note. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SangWithChoir</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sang with the bone choir</label>
+        <description>I was humming to myself in the bone choir and the choristers stopped, and found my note, and held it with me. The whole choir, on my note. I can still feel it in my chest.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
