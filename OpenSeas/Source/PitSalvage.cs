@@ -1135,6 +1135,9 @@ namespace OpenSeas
             { "ToyBlocks",     new[] { Y("WoodLog", 1, 2) } },                                              // round 532: the day nursery's rug
             { "Pram",          new[] { Y("Steel", 3, 6), Y("Cloth", 1, 2) } },                              // round 532: the nursery hall
             { "NappyBasket",   new[] { Y("Cloth", 2, 4) } },                                                // round 532: the kitchen and the linen room
+            { "CroquetHoops",  new[] { Y("Steel", 1, 2), Y("WoodLog", 1, 1) } },                            // round 533: the hospital's south lawns
+            { "DeckChairs",    new[] { Y("WoodLog", 2, 3), Y("Cloth", 1, 2) } },                            // round 533: the hospital's lawns
+            { "LavenderBed",   new[] { Y("MedicineHerbal", 0, 1), Y("Hay", 1, 1) } },                       // round 533: by the kitchen garden
             { "PickedSkeletons", new[] { Y("Steel", 0, 1) } },                                           // round 482: a hook still in a jaw
             { "PickedSkeletonsLit", new[] { Y("Steel", 0, 1) } },                                         // round 483: its night twin
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin

@@ -192,4 +192,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- round 533: the hospital's lawns -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CroquetHoops</defName>
+    <label>croquet hoops</label>
+    <description>The convalescents' croquet on the south lawn: white iron hoops pushed into the grass in their pattern, the striped winning peg, a mallet left lying where it was dropped and a ball or two in the grass, red, blue, black and yellow. The paint has gone soft. Taken apart: the hoops' iron and the mallet's wood.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CroquetHoops</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DeckChairs</defName>
+    <label>deckchairs</label>
+    <description>Deckchairs put out on the lawn in the sun for the patients and never taken in, striped canvas slung on folding wooden frames, two or three together facing the same way, one blown over. A tartan rug is still folded on the arm of one. Taken apart: the frames' wood and the canvas.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DeckChairs</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LavenderBed</defName>
+    <label>lavender bed</label>
+    <description>A bed of lavender grown by the kitchen garden for the wards, for the linen cupboards and the sickrooms: grey-green bushes in a row, the purple spikes still standing, bees' wax on the stems. It smells, faintly, through any helmet. Taken apart: a bundle of it, dried, which is good for a wound, and a little straw.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LavenderBed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

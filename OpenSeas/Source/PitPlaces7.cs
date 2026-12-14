@@ -284,6 +284,23 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 533) still a twentieth bare, the open lawns between the walk and the buildings: round the kitchen
+            // garden, lavender grown for the wards (for the linen and the sickrooms); on the lawns south of the main
+            // block, the hoops and pegs of the convalescents' croquet; and everywhere else, deckchairs put out in the
+            // sun for the patients and never taken in. Wherever nothing stands within six cells
+            ThingDef croquetD = F("CroquetHoops"), deckD = F("DeckChairs"), lavenderD = F("LavenderBed");
+            for (int z = 6; croquetD != null && deckD != null && lavenderD != null && z < p.H - 6; z += 4)
+                for (int x = 6; x < p.W - 6; x += 4)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 4f) || c.GetTerrain(p.map) != lawn || kg.ExpandedBy(1).Contains(c)) continue;
+                    bool byKg = kg.ExpandedBy(9).Contains(c);
+                    if (H_Near(p, c, byKg ? 3 : 6) > 0 || !Chance(0.7f)) continue;      // the kitchen garden's wall is near all of its margin
+                    ThingDef what = byKg ? lavenderD : c.z < p.mid.z - 10 && Chance(0.5f) ? croquetD : deckD;
+                    if (!G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
     }
 }
