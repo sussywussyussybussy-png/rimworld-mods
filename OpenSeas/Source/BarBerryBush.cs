@@ -83,6 +83,15 @@
 // three bushes (hedgeYear, "osHedgeYear"; a message). Every cup of that jar is HedgeStars better; and each child whose
 // name is on the label, served from it, is told whose berries are in it: OS_TheHedgesBerries (+2, a day; hedgeTold,
 // "osHedgeTold"). Once a bar. The pane says so. ErrorOnce 81241618.
+// THE JAR GOES BACK FULL (14 Dec, backlog 410): the spring after the hedge's berries came (JarFrom to JarTo o'clock), the
+// children whose names were on that label (those told whose berries were in it, or else the year's pickers) fill the
+// traveller's washed little jar with syrup off the big bush, JarBackCups out of the children's jar if it has any left,
+// write all their names on it and send it back by trader (jarSentYear, "osJarSentYear"; a message). The next summer a
+// trader from that way brings a child of the traveller's house, who has never been to the bar (jarChildDay,
+// "osJarChildDay"; a message): they are let go out and pick a berry off the bush by the door for their ice, like any
+// child of the bar, and tie a little ribbon on. All that day every child served picks theirs alongside them:
+// JarChildStars better, and OS_TheTravellersChild (+3, a day); jarChildCups counts them. Once a bar. The pane keeps the
+// little ribbon. ErrorOnce 81241628.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -140,6 +149,12 @@ namespace OpenSeas
         public const string HedgeMemory = "OS_TheHedgesBerries";
         public int leafYear = -1, hedgeYear = -1;
         public List<string> hedgeTold = new List<string>();
+        public const int JarBackCups = 2, JarFrom = 9, JarTo = 16;      // THE JAR GOES BACK FULL (backlog 410)
+        public const float JarChildStars = 0.15f;
+        public const string JarChildMemory = "OS_TheTravellersChild";
+        public int jarSentYear = -1, jarChildDay = -1, jarChildCups;
+        public string hedgeJarNames;
+        readonly List<string> jarChildServed = new List<string>();      // who has picked alongside them today (not saved)
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -197,6 +212,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref leafYear, "osLeafYear", -1);      // THE HEDGE'S FIRST BERRIES COME BACK (backlog 409)
             Scribe_Values.Look(ref hedgeYear, "osHedgeYear", -1);
             Scribe_Collections.Look(ref hedgeTold, "osHedgeTold", LookMode.Value);
+            Scribe_Values.Look(ref jarSentYear, "osJarSentYear", -1);      // THE JAR GOES BACK FULL (backlog 410)
+            Scribe_Values.Look(ref jarChildDay, "osJarChildDay", -1);
+            Scribe_Values.Look(ref jarChildCups, "osJarChildCups", 0);
+            Scribe_Values.Look(ref hedgeJarNames, "osHedgeJarNames");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (birthdayGiven == null) birthdayGiven = new List<string>();
@@ -247,6 +266,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the traveller's note answered: " + e, 81241606); }
             try { CuttingGoesBack(); }      // A CUTTING GOES BACK WITH THEM (backlog 408)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cutting goes back with them: " + e, 81241609); }
+            try { JarGoesBack(); }      // THE JAR GOES BACK FULL (backlog 410)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar goes back full: " + e, 81241628); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -337,6 +358,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cutting goes travelling: " + e, 81241585); }
             try { s += HomeRound(diner, ref stars); }      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the traveller's note answered: " + e, 81241606); }
+            try { s += JarChildBerry(diner, ref stars); }      // THE JAR GOES BACK FULL (backlog 410)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar goes back full: " + e, 81241628); }
             return s;
         }
 
@@ -663,6 +686,47 @@ namespace OpenSeas
             return s;
         }
 
+        // THE JAR GOES BACK FULL (backlog 410): in spring the children send the traveller's little jar back full; the next
+        // summer a child of the traveller's house comes, and picks their berry off the bush by the door
+        void JarGoesBack()
+        {
+            if (!Spawned || hedgeYear < 0 || travelFrom == null) return;
+            int year = GenLocalDate.Year(Map), hour = GenLocalDate.HourOfDay(Map), season = BarProgress.SeasonIndex(Map);
+            if (hour < JarFrom || hour > JarTo) return;
+            if (jarSentYear < 0)
+            {
+                if (season != 0 || year <= hedgeYear) return;
+                jarSentYear = year;
+                hedgeJarNames = hedgeTold != null && hedgeTold.Count > 0 ? NameList(hedgeTold) : harvestNames ?? "the children";
+                int poured = Mathf.Min(JarBackCups, harvestJar);
+                harvestJar -= poured;
+                MoteMaker.ThrowText(DrawPos, Map, "*sent back full*", new Color(0.9f, 0.3f, 0.45f), 4f);
+                Messages.Message("The children at " + Label + " whose names were on last autumn's label, " + hedgeJarNames + ", have taken " + travelFrom + "'s little washed jar down off the shelf and filled it to the brim with syrup off the big bush by the door" + (poured > 0 ? ", " + poured + " cups out of their own jar" : ", boiled up fresh from the berries in the larder") + ", and written all their names round it, and the host has given it to a trader going " + travelFrom + "'s way. It is going back full.",
+                    new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (jarChildDay >= 0 || season != 1 || year <= jarSentYear) return;
+            jarChildDay = GenDate.DaysPassed;
+            jarChildServed.Clear();
+            Plant b = Bush();
+            if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*a little ribbon*", new Color(0.9f, 0.3f, 0.45f), 4f);
+            Messages.Message("A trader from " + travelFrom + "'s way has stopped at " + Label + " with a child of " + travelFrom + "'s house beside them, who has never been here before and has come all that way because of a jar of syrup with children's names written round it. They have been let go out and pick a berry off the bush by the door for their ice, like any child of the bar" + (b != null && b.HarvestableNow ? "" : ", though they had to look hard for one") + ", and tie a little ribbon on it, low down, beside the others. All today, every child at the bar picks theirs alongside them.",
+                new LookTargets(b != null ? (Thing)b : this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        bool JarChildToday() { return jarChildDay >= 0 && GenDate.DaysPassed == jarChildDay; }
+
+        string JarChildBerry(Pawn diner, ref float stars)
+        {
+            if (diner == null || !JarChildToday() || diner.DevelopmentalStage != DevelopmentalStage.Child || jarChildServed.Contains(diner.LabelShort)) return "";
+            jarChildServed.Add(diner.LabelShort);
+            jarChildCups++;
+            stars = Mathf.Min(5f, stars + JarChildStars);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(JarChildMemory);
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            return ", and picked their berry off the bush by the door alongside the child of " + (travelFrom ?? "the traveller") + "'s house, come all that way because of a jar with children's names on it";
+        }
+
         // A child who picked from the bush, come back grown: if it still stands, they tie a ribbon on it with their name.
         string RibbonTied(Pawn diner, ref float stars)
         {
@@ -825,6 +889,8 @@ namespace OpenSeas
                     : secondGiven ? "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry has been given." + (homeNight >= 0 ? " " + travelFrom + " came home for a night and sat beside it (" + homeCups + " berry cups stood)." : noteSent ? " A letter has gone to " + travelFrom + " by trader." : "")
                         + (leafFramed ? " By the door, framed, a pressed leaf off the hedge its cutting grew into round " + travelFrom + "'s door, far off" + (grandTold > 0 ? " (" + grandTold + " told of the grandchild)." : ".") : cuttingBack ? " A cutting off it went home with " + travelFrom + "." : "")
                         + (HedgeYear() && harvestJar > 0 ? " This year's children's jar tastes of three bushes: a little jar of berries off " + travelFrom + "'s hedge went into it" + (hedgeTold.Count > 0 ? " (told: " + NameList(hedgeTold) + ")." : ".")
+                            : jarChildDay >= 0 ? " Low on the bush by the door, a little ribbon tied by a child of " + travelFrom + "'s house, who came the summer after the jar went back full" + (jarChildCups > 0 ? " (" + jarChildCups + " children picked alongside them)." : ".")
+                            : jarSentYear >= 0 ? " The little jar has gone back to " + travelFrom + " full of syrup, with " + (hedgeJarNames ?? "the children") + " written round it."
                             : hedgeYear >= 0 ? " On the shelf, washed, the little jar with " + travelFrom + "'s name on it that the hedge's first berries came in." : "")
                     : "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry waits in a saucer for " + (secondFor ?? "the next child") + ".");
         }

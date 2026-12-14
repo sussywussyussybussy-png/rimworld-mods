@@ -9510,4 +9510,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheTravellersChild</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>picked berries with the traveller's child</label>
+        <description>A child came to the bar today from the far place the hedge is, because of the jar we sent back full with our names on it. We went out and picked our berries off the bush by the door together, and they tied a little ribbon on, low down, by ours.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>
