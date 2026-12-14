@@ -635,6 +635,10 @@ namespace OpenSeas
             { "Fish_Pit_SeepMussel", ShellUp },                 // it clamps down
             { "Fish_Pit_Osedax", Shy },                         // the plume pulls back into the bone
             { "Fish_Pit_SinusRay", Shy },                       // it gives you a spark and flaps off
+            { "Fish_Pit_FriezeWrasse", Curious },               // it swims up to see if you need cleaning
+            { "Fish_Pit_CatalogueBlenny", Shy },                // it backs into its drawer
+            { "Fish_Pit_GlassComb", Shy },                      // it drifts off, running with rainbows
+            { "Fish_Pit_BellDrum", Shy },                       // it booms and goes back under its bell
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

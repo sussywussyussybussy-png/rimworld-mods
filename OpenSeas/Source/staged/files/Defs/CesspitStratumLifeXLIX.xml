@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLIX (PitStratumLifeXLIX.cs, 14 Dec): a fifth creature by day for the drowned hall, the drowned library, the glass garden and the field of bells. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FriezeWrasse</defName>
+    <label>frieze wrasse</label>
+    <description>A frieze wrasse of the drowned hall: a slim fish the length of a finger, electric blue with a black stripe from snout to tail and a pattern down its back like the hall's mosaic, that keeps a cleaning station at the foot of a column. Anything that comes to it, a grouper, a turtle, a diver with a cut, it picks clean, quick and neat. There is almost nothing to eat on one, and it would be a shame.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FriezeWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CatalogueBlenny</defName>
+    <label>catalogue blenny</label>
+    <description>A catalogue blenny of the drowned library: a little brown blenny with big eyes and feathered eyebrows that lives in the drawers of the card catalogue, one to a drawer, and spends its days looking out of it. Pull the drawer and it backs in among the cards. Sweet, but small.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CatalogueBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlassComb</defName>
+    <label>glass comb</label>
+    <description>A glass comb of the glass garden: a comb jelly as clear as the flowers it drifts among, the size of a plum, with eight rows of tiny combs down its sides that beat one after another as it swims and run with rainbows from end to end. It is not a jellyfish and does not sting. There is nothing in it but water and light.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlassComb</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BellDrum</defName>
+    <label>bell drum</label>
+    <description>A bell drum of the field of bells: a big silver drum fish the size of a dog, humped and heavy-chinned, that lives under the old brass diving bells and drums with its swim bladder, and inside a bell the boom rings it like a gong. Good white meat, and a lot of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BellDrum</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_CombLight</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rainbows in the glass garden</label>
+        <description>A clear jelly swam past me in the glass garden and its sides ran with rainbows, over and over, end to end. I followed it a long way just to watch.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_BellNote</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bell's note</label>
+        <description>A fish drummed under one of the old diving bells and the bell rang like a gong right beside me, a long deep note that came up through my boots. I can still feel it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
