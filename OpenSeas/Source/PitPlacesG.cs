@@ -1815,6 +1815,24 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 529) still bare in patches, wherever nothing lay within six cells: on the arms' pale silt, the
+            // ooze of the sea butterflies' shells, glassy little spirals the bloom's fall leaves in drifts; and on the
+            // pink silt between, a jelly fall: a great bell sunk whole and the brittle stars come to it from yards
+            // around, heaped on it. Flat on the silt, so the bloom stays open
+            {
+                ThingDef oozeD = F("ButterflyOoze"), fallD = F("JellyFall");
+                for (int z = 6; z < p.H - 6; z += 4)
+                    for (int x = 6; x < p.W - 6; x += 4)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 4f)) continue;
+                        TerrainDef under = c.GetTerrain(p.map);
+                        ThingDef what = under == p.main ? fallD : (under == p.hi || under == cloud) ? oozeD : null;
+                        if (what == null || H_Near(p, c, 6) > 0 || !Chance(0.7f) || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+            }
         }
 
         // ---------------------------------------------------------------- the amber trench

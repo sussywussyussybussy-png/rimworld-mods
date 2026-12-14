@@ -187,4 +187,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 529: sea butterflies' ooze on the arms and jelly falls on the pink silt (PitPlacesG.cs, the end of BloomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ButterflyOoze</defName>
+    <label>sea butterfly ooze</label>
+    <description>A drift of the shells of sea butterflies, the little swimming snails that flap through the bloom on two wings: each shell a glassy spiral no bigger than a grain of rice, gone milky, and in the bloom's fall they come down by the million and lie in drifts on the pale silt of the arms, crunching softly underfoot. In a long enough time this is how chalk is made. Taken apart: a pinch of the glassy shells.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ButterflyOoze</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_JellyFall</defName>
+    <label>jelly fall</label>
+    <description>A great jellyfish bell that stopped pulsing and sank whole onto the pink silt, as wide as a cart wheel and going cloudy, and the brittle stars have come to it from yards around, dozens of them, their thin arms wriggling over it and each other, eating. In a day there will be nothing left but a stain. Taken apart: a little of the clear jelly, before the stars get it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/JellyFall</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

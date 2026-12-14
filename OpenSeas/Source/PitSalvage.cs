@@ -601,6 +601,8 @@ namespace OpenSeas
             { "ConchShells",    new[] { Y("Silver", 1, 2) } },                                   // round 329: the bloom's conch shells
             { "ConchShellsLit", new[] { Y("Silver", 1, 2) } },                                    // round 331: its night twin
             { "PolypBed",       new[] { Y("InsectJelly", 0, 1) } },                              // round 372: the bloom's polyp beds
+            { "ButterflyOoze",  new[] { Y("OS_PitGlass", 0, 1) } },                                // round 529: the bloom's arms
+            { "JellyFall",      new[] { Y("InsectJelly", 1, 2) } },                                // round 529: the pink silt
             { "PolypBedLit", new[] { Y("InsectJelly", 0, 1) } },                                  // round 375: its night twin
             { "Dendrites",      new[] { Y("BlocksSlate", 2, 3) } },                              // round 330: the unbottom's dendrite flakes
             { "Travertine",     new[] { Y("BlocksLimestone", 2, 3) } },                          // round 332: the sulphur springs' travertine
