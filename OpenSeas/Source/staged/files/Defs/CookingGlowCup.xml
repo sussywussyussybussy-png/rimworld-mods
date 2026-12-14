@@ -120,4 +120,18 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE GLOVES ON THE WALL (BarThornCutter.cs, backlog 386): an apprentice poured their cup under the framed gloves -->
+  <ThoughtDef>
+    <defName>OS_PitThornFrame</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>under the framed gloves</label>
+        <description>My cup was poured under the old gloves on the wall, the ones with all the apprentices' names burnt into the frame. There is room on the wall for another frame. I like the place for that.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

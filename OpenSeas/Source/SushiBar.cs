@@ -16049,6 +16049,8 @@ namespace OpenSeas
                     why += glowWhy;
                     try { if (glowWhy.Length > 0 && !(apprentice != null && apprentice == diner)) why += GlovesDearer(ref price); }      // THE THORN-CUTTER'S GLOVES (backlog 383)
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's gloves, dearer: " + e, 81241460); }
+                    try { if (glowWhy.Length > 0) why += FrameStory(ref stars); }      // THE GLOVES ON THE WALL (BarThornCutter.cs, backlog 386)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the gloves on the wall: " + e, 81241479); }
                     try { if (apprentice != null && glowWhy.Length > 0) why += ThornCup(diner, apprentice, ref stars); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's cup: " + e, 81241445); }
                 }

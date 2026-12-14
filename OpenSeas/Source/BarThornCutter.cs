@@ -15,6 +15,14 @@
 // it and awake, or one of them the diner), the gloves are taken down and given to the new apprentice: a memory for
 // them (OS_PitThornGloves), a message, a mote, and the count of pairs handed on ("osGlovesGiven"). If the old
 // apprentice is gone for good, the gloves just go on hanging there. ErrorOnce 81241459.
+// THE GLOVES ON THE WALL (14 Dec, backlog 386): the pair that goes round remembers who has worn it (BarWorld.gloveNames,
+// saved "osGloveNames"). When it has been handed on FrameAfter times, so that FrameAfter + 1 apprentices have worn it,
+// it is too far gone to put on again, and instead of being handed on it goes up on the wall over the glow syrup for
+// good, in a frame with every wearer's name burnt into it (BarWorld.framedNames and glovesFramed, saved): a message,
+// and the new apprentice still takes the memory, and starts a new pair. Only one pair is ever framed. From then on,
+// every apprentice whose name is not on the frame likes the bar the better for it when their cup is poured
+// (OS_PitThornFrame), and one glow-cup diner in FrameOdds asks whose names they are, hears the story and gives a better
+// review (FrameStars). The pane lists the names. ErrorOnce 81241479.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -56,6 +64,7 @@ namespace OpenSeas
             {
                 w.glovesHung = true;
                 w.glovesFrom = before.thingIDNumber;
+                if (w.gloveNames.Count == 0 || w.gloveNames[w.gloveNames.Count - 1] != before.LabelShort) { w.gloveNames.Clear(); w.gloveNames.Add(before.LabelShort); }      // THE GLOVES ON THE WALL: the pair remembers
                 Messages.Message(before.LabelShort + " has been overtaken as the thorn-cutter's apprentice, and has brought their gloves to the bar, torn to rags on the thorn. They are hung by the glow syrup, for the story, until " + by.LabelShort + " and " + before.LabelShort + " are at the bar together after dark.",
                     new LookTargets(before), MessageTypeDefOf.NeutralEvent, false);
             }
@@ -96,6 +105,9 @@ namespace OpenSeas
         public const float ThornTip = 0.15f;
         public const float GlovesPrice = 4f;
         public const string GlovesMemory = "OS_PitThornGloves";
+        public const int FrameAfter = 3, FrameOdds = 3;
+        public const float FrameStars = 0.1f;
+        public const string FrameMemory = "OS_PitThornFrame";
         public int thornNight = -1, thornCups;
         float thornTip;          // carried down to the tip (not saved)
 
@@ -127,6 +139,8 @@ namespace OpenSeas
         {
             thornNight = GlowNight();
             thornCups++;
+            try { FrameMemoryFor(a); }      // THE GLOVES ON THE WALL (backlog 386)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the gloves on the wall: " + e, 81241479); }
             if (a != diner)
             {
                 Thing glow = InReach(GlowName), ice = InReach(IceName);
@@ -174,9 +188,51 @@ namespace OpenSeas
             w.glovesGiven++;
             ThoughtDef memory = DefDatabase<ThoughtDef>.GetNamedSilentFail(GlovesMemory);
             if (memory != null && now.needs != null && now.needs.mood != null) now.needs.mood.thoughts.memories.TryGainMemory(memory);
+            try { if (GlovesFramed(w, old, now)) return; }      // THE GLOVES ON THE WALL (backlog 386)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the gloves on the wall: " + e, 81241479); }
             MoteMaker.ThrowText(now.DrawPos, Map, "*the old gloves*", new Color(0.6f, 0.78f, 1f), 3.5f);
             Messages.Message("At " + Label + " the torn gloves were taken down from beside the glow syrup, and " + old.LabelShort + " gave them to " + now.LabelShort + ", the thorn-cutter's apprentice now, in front of everyone. " + now.LabelShort + " put them on, rags and all.",
                 new LookTargets(now), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE GLOVES ON THE WALL (backlog 386): the pair has been handed on FrameAfter times; it goes up on the wall
+        bool GlovesFramed(BarWorld w, Pawn old, Pawn now)
+        {
+            if (w.gloveNames.Count == 0 || w.gloveNames[w.gloveNames.Count - 1] != old.LabelShort) { w.gloveNames.Clear(); w.gloveNames.Add(old.LabelShort); }
+            w.gloveNames.Add(now.LabelShort);
+            if (w.glovesFramed || w.gloveNames.Count < FrameAfter + 1) return false;
+            w.glovesFramed = true;
+            w.framedNames = new List<string>(w.gloveNames);
+            w.gloveNames.Clear();
+            w.gloveNames.Add(now.LabelShort);          // a new pair, theirs
+            MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 1f), Map, "*up on the wall*", new Color(0.6f, 0.78f, 1f), 3.5f);
+            Messages.Message("At " + Label + " the torn gloves came down from beside the glow syrup for the last time. They have been worn by " + w.framedNames.Count + " apprentices now, " + Names(w.framedNames) + ", and there is nothing left of them to put on. So they have gone up on the wall over the syrup for good, in a frame with every one of those names burnt into the wood, and " + now.LabelShort + " has been given a new pair, to wear to rags in their turn.",
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            return true;
+        }
+
+        static string Names(List<string> names)
+        {
+            if (names.Count == 1) return names[0];
+            return string.Join(", ", names.GetRange(0, names.Count - 1).ToArray()) + " and " + names[names.Count - 1];
+        }
+
+        // a glow-cup diner asks whose names are on the frame
+        string FrameStory(ref float stars)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.glovesFramed || w.framedNames.Count == 0 || !Rand.Chance(1f / FrameOdds)) return "";
+            stars = Mathf.Min(5f, stars + FrameStars);
+            return ", and asked whose names were burnt into the frame over the syrup, and heard about the thorn and the gloves";
+        }
+
+        // an apprentice not on the frame, poured their cup under it
+        void FrameMemoryFor(Pawn a)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || !w.glovesFramed || a == null || w.framedNames.Contains(a.LabelShort)) return;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(FrameMemory);
+            if (t != null && a.needs != null && a.needs.mood != null) a.needs.mood.thoughts.memories.TryGainMemory(t);
         }
 
         bool AtBar(Pawn p, Pawn diner)
@@ -194,7 +250,8 @@ namespace OpenSeas
             BarWorld w = BarWorld.Get;
             if (w != null && (w.glovesHung || w.glovesGiven > 0))
                 sb.AppendLine((w.glovesHung ? "The old apprentice's torn gloves hang by the glow syrup (+" + GlovesPrice.ToString("0") + " silver a glow cup) until they are handed on." : "No gloves hang by the syrup.")
-                    + (w.glovesGiven > 0 ? " Pairs handed on: " + w.glovesGiven + "." : ""));
+                    + (w.glovesGiven > 0 ? " Pairs handed on: " + w.glovesGiven + "." : "")
+                    + (w.glovesFramed && w.framedNames.Count > 0 ? " Over the syrup, the framed gloves of " + Names(w.framedNames) + " (+" + FrameStars.ToString("0.0#") + " stars, one glow cup in " + FrameOdds + ")." : ""));
         }
     }
 }
