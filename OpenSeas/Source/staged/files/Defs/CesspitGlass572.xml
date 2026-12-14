@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 572 of the perfect cesspit: the glass forest's oldest spire, cutters' cairns, light splinters and glow-worms (PitPlacesG.cs, the end of GlassLayout; the glow-worms in PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OldestSpire</defName>
+    <label>stump of the oldest spire</label>
+    <description>In the middle of the ring of tall spires, the stump of the oldest spire in the glass forest, the one the ring grew up round: as wide as a well and hollow, broken off at head height long ago, its rim jagged. In the break the glass shows rings, thousands of them, fine as hairs, like the rings in a felled tree. The cold water is colder still inside it. Taken apart: a great deal of the old pale glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OldestSpire</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+    <statBases>
+      <Beauty>12</Beauty>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CuttersCairn</defName>
+    <label>cutters' cairn</label>
+    <description>A little cairn of glass offcuts beside the path, knee high, piled by the glass-cutters who worked the forest so they could find the way back to the hole when the light went: the bits too small to sell, stacked and wedged, with a strip of red rag tied round the top one. They stand along every path out from the hole. Taken apart: the offcuts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CuttersCairn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LightSplinters</defName>
+    <label>splinters of light</label>
+    <description>In a clearing of the glass forest the light comes down in pieces through the spires and lies on the floor in splinters, sharp-edged, white and every colour at their edges, shifting a little as the spires sway. Fish come and lie in them. Taken apart: there is nothing there to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LightSplinters</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>9</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(230,240,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlowwormThreads</defName>
+    <label>glow-worm threads</label>
+    <description>The same clearing at night: the glow-worms living on the spires round it have let down their threads, hundreds of them, each a fine line hung with beads of sticky silk lit blue from the worm at its top, like a curtain of little lamps, and whatever small thing swims into one stays there. Taken apart: some silk, and the light goes out of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlowwormThreads</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>12</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

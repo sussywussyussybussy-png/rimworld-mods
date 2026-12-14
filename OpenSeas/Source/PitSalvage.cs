@@ -399,6 +399,8 @@ namespace OpenSeas
             { "IceAxe",         new[] { Y("Steel", 2, 4), Y("Cloth", 2, 4) } },
             { "FrozenTentLit",  new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 168: its night twin
             { "SpireStump",     new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },           // round 169: the glass forest
+            { "OldestSpire",    new[] { Y("OS_PitGlass", 20, 34) } },                            // round 572: the glass forest
+            { "CuttersCairn",   new[] { Y("OS_PitGlass", 3, 6) } },
             { "SpireStumpLit", new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },        // round 255: its night twin
             { "GlassLitter",    new[] { Y("OS_PitGlass", 1, 3) } },                              // the glass forest's shed flakes (taking them wakes the Lightcatcher)
             { "SpireShoots",    new[] { Y("OS_PitGlass", 2, 4) } },                              // new spires, broken off at the root

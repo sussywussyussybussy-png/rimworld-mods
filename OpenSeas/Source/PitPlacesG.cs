@@ -796,6 +796,7 @@ namespace OpenSeas
             HashSet<IntVec3> open = new HashSet<IntVec3>();
             Action<IntVec3> keep = delegate(IntVec3 c) { open.Add(c); };
             p.Disc(p.MidV, 16f, keep);
+            List<Vector3> trail = new List<Vector3>();      // (round 572) every few steps of the paths, for the cutters' cairns
             // paths
             for (int i = 0; i < 5; i++)
             {
@@ -805,6 +806,7 @@ namespace OpenSeas
                     h += Rand.Range(-12f, 12f);
                     at += Vector3Utility.FromAngleFlat(h);
                     if (!p.In(at.ToIntVec3())) break;
+                    if (s % 11 == 6) trail.Add(at);
                     p.Disc(at, 1.6f, delegate(IntVec3 c) { open.Add(c); if (Chance(0.5f)) p.Floor(c, p.lo); });
                 }
             }
@@ -911,6 +913,68 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+
+            // (round 572) in the middle of the ring of tall spires, the stump of the oldest spire in the wood, the one the
+            // ring grew up round: as wide as a well, hollow, rings in its glass like a tree's. Along the paths out from the
+            // hole, the glass-cutters' cairns of offcuts every so often, to find the way back by. And in the clearings,
+            // where the light comes down in pieces, the pieces lying on the floor; at night, glow-worms let down their
+            // beaded threads from the spires there instead (PitNightShift.cs)
+            ThingDef oldD = F("OldestSpire"), cairnD = F("CuttersCairn"), splD = F("LightSplinters");
+            Func<IntVec3, int, bool> free = delegate(IntVec3 c, int m)
+            {
+                for (int dx = -m; dx <= m; dx++)
+                    for (int dz = -m; dz <= m; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!q.InBounds(p.map)) return false;
+                        if (!p.Solid(q) && q.GetEdifice(p.map) != null) return false;      // a thing already up; spires and rock are no bar
+                    }
+                return true;
+            };
+            {
+                IntVec3 rc = ring.ToIntVec3();
+                if (oldD != null && p.In(rc) && !p.Middle(rc) && G_Room(p, oldD, rc, 1) && free(rc, 1) && G_Joined(p, rc, 60)) Put(p, oldD, rc.x, rc.z);
+            }
+            List<IntVec3> cairns = new List<IntVec3>();
+            foreach (Vector3 t in trail)
+            {
+                if (cairnD == null || !Chance(0.4f)) continue;
+                IntVec3 c0 = t.ToIntVec3();
+                if (c0.InHorDistOf(p.mid, p.keep + 10f)) continue;
+                for (int k = 0; k < 8; k++)
+                {
+                    IntVec3 c = c0 + GenAdj.AdjacentCells[k];
+                    if (!G_Open(p, c) || p.Middle(c) || c.DistanceToEdge(p.map) < 7 || !free(c, 1) || !G_Room(p, cairnD, c, 0)) continue;
+                    bool far = true;
+                    foreach (IntVec3 o in cairns) if (o.InHorDistOf(c, 13f)) { far = false; break; }
+                    if (!far) break;
+                    Put(p, cairnD, c.x, c.z);
+                    cairns.Add(c);
+                    break;
+                }
+            }
+            List<IntVec3> spl = new List<IntVec3>();
+            int wantSpl = Rand.RangeInclusive(6, 9);
+            for (int t = 0; t < 400 && splD != null && spl.Count < wantSpl; t++)
+            {
+                IntVec3 c = PlaceSpot(p, 12, 16f).ToIntVec3();
+                if (!G_Open(p, c) || p.Middle(c) || c.InHorDistOf(p.mid, p.keep + 8f) || !free(c, 1) || !G_Room(p, splD, c, 0)) continue;
+                int spires = 0;
+                for (int dx = -3; dx <= 3; dx++)
+                    for (int dz = -3; dz <= 3; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!q.InBounds(p.map)) continue;
+                        Building e = q.GetEdifice(p.map);
+                        if (e != null && p.spire != null && e.def == p.spire) spires++;
+                    }
+                if (spires > 3) continue;      // a clearing, or near enough
+                bool far = true;
+                foreach (IntVec3 o in spl) if (o.InHorDistOf(c, 12f)) { far = false; break; }
+                if (!far) continue;
+                Put(p, splD, c.x, c.z);
+                spl.Add(c);
+            }
         }
 
         // ---------------------------------------------------------------- the whale fall
