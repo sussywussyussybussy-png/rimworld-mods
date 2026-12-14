@@ -403,6 +403,7 @@ namespace OpenSeas
             { "Fish_Pit_Skygazer", new[] { 0.946f, 0.946f, 0.545f, 0.723f, 0.946f } },
             { "Fish_Pit_CinderIguana", new[] { 0.955f, 0.951f, 0.339f, 0.429f, 0.955f } },
             { "Fish_Pit_Chainmother", new[] { 0.920f, 0.920f, 0.348f, 0.393f, 0.915f } },
+            { "Fish_Pit_Quern", new[] { 0.946f, 0.857f, 0.946f, 0.946f, 0.857f } },
             { "Fish_Pit_Barrenmaker", new[] { 0.946f, 0.946f, 0.625f, 0.902f, 0.946f } },
             { "Fish_Pit_ZodiacRay", new[] { 0.946f, 0.911f, 0.946f, 0.946f, 0.911f } },
             { "Fish_Pit_SleeperSkate", new[] { 0.946f, 0.946f, 0.786f, 0.786f, 0.946f } },

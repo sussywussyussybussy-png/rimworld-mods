@@ -247,7 +247,7 @@ namespace OpenSeas
             return LeviathanHealth;
         }
         public const int GraceTicks = 2500, OmenTicks = 2500;
-        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood(), new Fleeceworm(), new Skygazer(), new Barrenmaker(), new CinderIguana(), new Chainmother() };
+        public static readonly List<PitLeviathan> All = new List<PitLeviathan> { new LanternThief(), new GrottoBull(), new Ironfoot(), new AmberSleeper(), new WreckBorer(), new LashViper(), new SteepleCrab(), new OldJaw(), new Listener(), new ZodiacRay(), new TheOther(), new Hoardmother(), new Stormwing(), new Cantor(), new Lightcatcher(), new PitchWyrm(), new Smasher(), new Shroud(), new Vesper(), new Clearblood(), new Fleeceworm(), new Skygazer(), new Barrenmaker(), new CinderIguana(), new Chainmother(), new Quern() };
 
         public abstract string Key { get; }          // the record's key
         public abstract string Biome { get; }        // PitBiomes key of the one layer it lives on
@@ -2434,6 +2434,7 @@ namespace OpenSeas
                 case "Fleeceworm": kind = VolFan; name = "the crown flares"; how = DamageDefOf.Burn; col = new Color(1f, 0.38f, 0.32f); return;
                 case "CinderIguana": kind = VolFan; name = "it sneezes"; how = DamageDefOf.Blunt; col = new Color(0.95f, 0.95f, 0.9f); return;
                 case "Chainmother": kind = VolTrail; name = "the lights follow you"; how = DamageDefOf.Burn; col = new Color(0.45f, 0.75f, 1f); return;
+                case "Quern": kind = VolFan; name = "the pearls it spat"; how = DamageDefOf.Blunt; col = new Color(0.95f, 0.93f, 0.88f); return;
                 case "Barrenmaker": kind = VolFan; name = "its spines fan out"; how = DamageDefOf.Stab; col = new Color(0.85f, 0.75f, 1f); return;
                 case "Skygazer": kind = VolTrail; name = "the stars follow you"; how = DamageDefOf.Blunt; col = new Color(1f, 0.94f, 0.62f); return;
                 default: kind = VolFan; name = "a volley"; how = DamageDefOf.Blunt; col = new Color(1f, 0.6f, 0.4f); return;
@@ -2551,6 +2552,7 @@ namespace OpenSeas
                 case "Fleeceworm": kind = DespRain; name = "every spring boils"; how = DamageDefOf.Burn; col = new Color(1f, 0.9f, 0.35f); return;
                 case "CinderIguana": kind = DespRipples; name = "the whole floor steams"; how = DamageDefOf.Burn; col = new Color(1f, 0.45f, 0.2f); return;
                 case "Chainmother": kind = DespSpiral; name = "the chain whirls"; how = DamageDefOf.Burn; col = new Color(1f, 0.5f, 0.75f); return;
+                case "Quern": kind = DespRipples; name = "the beds snap shut"; how = DamageDefOf.Blunt; col = new Color(0.95f, 0.85f, 0.6f); return;
                 case "Barrenmaker": kind = DespCross; name = "it rolls every way at once"; how = DamageDefOf.Stab; col = new Color(0.62f, 0.4f, 0.85f); return;
                 case "Skygazer": kind = DespSpiral; name = "the sky turns"; how = DamageDefOf.Burn; col = new Color(0.75f, 0.88f, 1f); return;
                 default: kind = DespCross; name = "everything at once"; how = DamageDefOf.Blunt; col = new Color(1f, 0.4f, 0.3f); return;

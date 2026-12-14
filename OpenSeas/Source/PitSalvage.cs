@@ -73,6 +73,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cinder Iguana's vents: " + e, 81241493); }
             try { Chainmother.Taken(previousMap, parent.Position, parent.def.defName); }      // the curtain's chains broken, on the glowing curtain (PitChainmother.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Chainmother's chains: " + e, 81241504); }
+            try { Quern.Taken(previousMap, parent.Position, parent.def.defName); }      // the pearl beds robbed (PitQuern.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Quern's beds: " + e, 81241514); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try
@@ -717,7 +719,7 @@ namespace OpenSeas
             { "IslandThrift",   new[] { Y("EggChickenUnfertilized", 0, 2) } },                   // round 390: the lighthouse island's turf
             { "Oarweed",        new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                // round 390: the oarweed off its shore
             { "OarweedLit", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                     // round 391: its night twin
-            { "SpentMillstones", new[] { Y("BlocksGranite", 4, 8) } },                                     // round 392: the mill yard's spent stones
+            { "SpentQuerns", new[] { Y("BlocksGranite", 4, 8) } },                                     // round 392: the mill yard's spent stones
             { "MillMeadow",     new[] { Y("Hay", 1, 3) } },                                                // round 392: the corn weeds round the yard
             { "MillMeadowLit", new[] { Y("Hay", 1, 3) } },                                                  // round 395: its night twin
             { "LobsterPotsLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 347: its night twin

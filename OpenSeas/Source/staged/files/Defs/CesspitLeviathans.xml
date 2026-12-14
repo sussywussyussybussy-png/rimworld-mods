@@ -5812,4 +5812,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Quern (the pearl beds, by day and sooner by robbing the beds or killing its kin the eagle rays; PitQuern.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Quern</defName>
+    <label>Quern</label>
+    <description>What comes down onto the pearl beds to feed: an eagle ray as wide as a barn, dark on the back and dappled all over with spots as white as pearl, a bill of a snout and a tail like a whip, and in its mouth, instead of teeth, two ridged plates of tooth like millstones that crack the giant clams shell and all. Divers call it the Quern, for a hand-mill. Its wing is sliced as thin as paper and eaten raw; or its fin is dried and grilled over charcoal and torn into strips.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Quern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: one of its plates -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitQuernPlate</defName>
+    <label>Quern's plate</label>
+    <description>One of the two plates the Quern ground the giant clams of the pearl beds with: a slab of tooth as big as a millstone, made of rows of little six-sided tiles of tooth, worn smooth in the middle where it did the most grinding, its edge showing the layers it grew in. There are still crumbs of pearl and shell caught in the grooves. People run their hands over it without meaning to.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitQuernPlate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>30</Beauty>
+      <Mass>25</Mass>
+      <MarketValue>1300</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Quern's dishes, at either sushi counter, and the eihire on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Quern</defName>
+    <label>quern usuzukuri</label>
+    <description>The Quern's wing, sliced so thin that the gold waves painted on the dark plate show through every slice, laid in rings like the petals of a chrysanthemum round a knot of chopped scallion, with a little dish of ponzu and grated radish and chilli. Each slice is picked up on its own and dipped. Whoever eats it has the Quern's glide for a day: they go about as if the air held them up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureQuern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_QuernEihire</defName>
+    <label>quern eihire</label>
+    <description>The Quern's wing fin, dried in the wind until it is as stiff as a board, then grilled over charcoal until it curls and goes amber and smells of the sea, torn into strips and laid out with mayonnaise and shichimi for dipping. It is chewed slowly, with a drink, for a long time. Whoever eats it has the Quern's grind for a day: rock gives way to them like shell.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureQuernEihire</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitQuernGlide</defName>
+    <label>the Quern's glide</label>
+    <description>Quern usuzukuri, and for a day the eater goes about as if the air held them up.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.85, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.3</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitQuernGrind</defName>
+    <label>the Quern's grind</label>
+    <description>Quern eihire, and for a day rock gives way to the eater like shell.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MiningSpeed>0.2</MiningSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Quern</defName>
+    <label>make quern usuzukuri</label>
+    <description>Slice the Quern's wing as thin as paper and lay it in rings on a dark plate. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making quern usuzukuri.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Quern</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Quern</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Quern>1</OS_Dish_Signature_Quern>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_QuernEihire</defName>
+    <label>make quern eihire</label>
+    <description>Dry the Quern's wing fin stiff, grill it over charcoal until it curls and goes amber, and tear it into strips. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making quern eihire.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Quern</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Quern</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_QuernEihire>1</OS_Dish_Signature_QuernEihire>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-five.
+  are a minority: two of twenty-six.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -853,6 +853,44 @@ before it. The leviathan's road was not given one, because it already has its ow
   time). The salad gives its eater the curtain's light for a day (`OS_PitChainmotherLight`: sight +0.15); the
   shabu-shabu its many hands (`OS_PitChainmotherHands`: global work speed +0.1).
 - **Built (14 Dec, cloud):** `Chainmother` in `PitChainmother.cs`. Art `tools/cesspit-art/art_chainmother.py`.
+
+### 24. The Quern — the pearl beds
+
+- **What it is:** what comes down onto the pearl beds to feed: an eagle ray as wide as a barn, dark on the back and
+  dappled all over with spots as white as pearl, a bill of a snout and a tail like a whip, and in its mouth, instead of
+  teeth, two ridged plates of tooth like millstones that crack the giant clams shell and all. The beds' eagle rays are
+  its kin. Divers call it the Quern, for a hand-mill.
+- **Why it comes:** a natural leviathan, not summoned, and it comes by day. It stirs while divers are on the beds, 0.012
+  a check, twice that from the 7th hour to the 18th; faster when the beds are robbed (a clam, the pearl offerings or the
+  nacre chips taken apart, 1); fastest when its kin are killed (an eagle ray, 2). At 6 (4 once it has been driven off),
+  the omen.
+- **Omen:** every clam on the beds snaps shut at once, row after row, a sound like a thousand doors, and a shadow the
+  shape of a kite goes over the sand.
+- **How it moves, the pass:** when the nearest diver is more than 13 off, or one move in four when not close, it glides
+  over them and lands 6 beyond: its shadow sweeps the path a stretch at a time, a band 2.4 to either side (blunt 7-11,
+  a stun of 25, 110 then 5 a stretch), and the sand jumps where it lands (a disc of 2: blunt 4-7, a stun of 15). Get out
+  from under its wings.
+- **Moves:** *the grind* (a diver within 5.5: the sand under it, a disc of 3.4, warned 90, blunt 9-14, a stun of 30;
+  then 60 later the shell bursts out round it, a ring 3.4 to 8, cuts 5-9, a stun of 10; enraged it grinds again after
+  that: out, back in, out), *the pearls* (a diver within 14: three fans of five lanes 64 degrees wide and 18 long, four
+  fans enraged, each turned half a lane from the last, 32 apart from 90: blunt 6-10, a stun of 20; stand in a gap, then
+  step into the next), *the wingbeat* (further off: a wall of sand rolls at them, six rows 14 wide, eight enraged, 16
+  apart from 100: blunt 5-8, a stun of 30; get out of its width).
+- **Signature, the pearl grows:** nacre laid round the diver layer on layer, five rings of beads from 2.5 out, 2 apart,
+  each with a gap of 70 degrees that turns 55 from layer to layer, laid inside out 26 apart from 140 (blunt 6-10, a
+  stun of 25): follow the gap out. Enraged it lays them again from the outside in, the gaps turning back; at its last
+  stand it grinds where it lies as the last layer goes down.
+- **Volley:** a fan, *the pearls it spat*. **Desperation:** ripples, *the beds snap shut*. **Surge:** *it comes over
+  you like a kite's shadow*. **Brood:** it beats its wings once on the sand, and the beds' eagle rays glide in to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** one of its plates (`OS_PitQuernPlate`: a slab of ridged tooth like a millstone, worn smooth in the middle,
+  crumbs of pearl in its grooves; beauty 30; the trophy of its trophy night), and what was in it: sea pearls 4-8,
+  silver 20-40.
+- **Dishes (14 Dec):** *quern usuzukuri* (raw: its wing sliced so thin the plate's gold shows through, laid in rings
+  like a chrysanthemum, with ponzu) and *quern eihire* (cooked, also on a stove: its wing fin dried stiff, grilled over
+  charcoal until it curls, torn into strips, with mayonnaise and shichimi). The usuzukuri gives its eater its glide for
+  a day (`OS_PitQuernGlide`: move speed +0.3); the eihire its grind (`OS_PitQuernGrind`: mining speed +0.2).
+- **Built (14 Dec, cloud):** `Quern` in `PitQuern.cs`. Art `tools/cesspit-art/art_quern.py`.
 
 ## The summoned
 

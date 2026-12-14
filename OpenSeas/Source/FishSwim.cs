@@ -279,6 +279,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cinder Iguana's kin: " + e, 81241492); }
             try { Chainmother.Killed(this); }                      // a chain siphon killed, on the glowing curtain (PitChainmother.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Chainmother's kin: " + e, 81241503); }
+            try { Quern.Killed(this); }                        // an eagle ray killed, on the pearl beds (PitQuern.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Quern's kin: " + e, 81241513); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)
