@@ -69,11 +69,11 @@
     </comps>
   </ThingDef>
   <ThingDef ParentName="OS_PitFeatureBase">
-    <defName>OS_PitFeature_FrostFlowers</defName>
+    <defName>OS_PitFeature_IceFrostFlowers</defName>
     <label>frost flowers</label>
     <description>A patch of frost flowers on the grotto's bare blue ice: little feathery rosettes of ice crystals, each as big as a thumbnail, grown up out of the brine sweating through the ice, so many and so fine that the floor looks furred with white. They break at a breath. Taken apart: nothing but a little salt water.</description>
     <graphicData>
-      <texPath>OpenSeas/Cesspit/Features/FrostFlowers</texPath>
+      <texPath>OpenSeas/Cesspit/Features/IceFrostFlowers</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2.2,2.2)</drawSize>
     </graphicData>

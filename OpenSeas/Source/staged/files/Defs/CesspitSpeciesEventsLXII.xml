@@ -29,7 +29,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>OS_PitThought_RangTheBell</defName>
+    <defName>OS_PitThought_RangTheBellFish</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

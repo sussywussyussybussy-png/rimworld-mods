@@ -778,7 +778,7 @@ namespace OpenSeas
             // still on one. Out on the floor of the great grotto, shafts of blue light come down through the thin places
             // in the roof and lie on the ice in pools (moonlight at night, PitNightShift.cs). And on the bare blue ice,
             // frost flowers. Never near the middle, never against each other, never closing a way
-            ThingDef depotD = F("ExpeditionDepot"), axeD = F("IceAxe"), shaftD = F("IceLightShaft"), frostD = F("FrostFlowers");
+            ThingDef depotD = F("ExpeditionDepot"), axeD = F("IceAxe"), shaftD = F("IceLightShaft"), frostD = F("IceFrostFlowers");
             Func<IntVec3, int, bool> clear = delegate(IntVec3 c, int m)
             {
                 for (int dx = -m; dx <= m; dx++)

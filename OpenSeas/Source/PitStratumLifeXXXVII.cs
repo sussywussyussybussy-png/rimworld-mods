@@ -30,7 +30,7 @@ namespace OpenSeas
     public static class PitStratumLifeXXXVII
     {
         public const string Upfall = "Fish_Pit_UpfallJelly", Razor = "Fish_Pit_Razorfish", Darning = "Fish_Pit_DarningEel", Nocturne = "Fish_Pit_NocturneCarp";
-        public const string ShaveThought = "OS_PitThought_CloseShave";
+        public const string ShaveThought = "OS_PitThought_FishCloseShave";
         public const float Reach = 5f, UpfallJoy = 0.2f, DarnShare = 0.3f, NocturneRest = 0.15f;
         public const int PerQuarter = 15000, FishRest = 2500, Idle = 250;
         static readonly Dictionary<int, int> rest = new Dictionary<int, int>();       // creature id -> tick it may act again

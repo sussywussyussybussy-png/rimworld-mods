@@ -44,7 +44,7 @@ namespace OpenSeas
         public const string Grouper = "Fish_Pit_AldermanGrouper", Puffer = "Fish_Pit_BowlingPuffer", Tetra = "Fish_Pit_ForecastTetra",
             Wrasse = "Fish_Pit_MatronWrasse", Roses = "Fish_Pit_RosesTetra", Goby = "Fish_Pit_ClockingGoby",
             Tench = "Fish_Pit_TowpathTench", Dragonet = "Fish_Pit_FancierDragonet";
-        public const string FreedomThought = "OS_PitThought_FreedomOfTheTown", FrameThought = "OS_PitThought_LastFrame", HomeThought = "OS_PitThought_HomeLate";
+        public const string FreedomThought = "OS_PitThought_FreemanOfTheTown", FrameThought = "OS_PitThought_FishLastFrame", HomeThought = "OS_PitThought_HomeLate";
         public const float LogXp = 300f, PaintXp = 300f;
         public const int CasketSilver = 12, CupboardMedicine = 3, LampFuel = 12, CupSilver = 16;
         public const int Every = 2500;

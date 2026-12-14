@@ -3,7 +3,7 @@
   <!-- Species events XXXVI (PitSpeciesEventsXXXVI.cs): the glass forest. -->
 
   <ThoughtDef>
-    <defName>OS_PitThought_BellChord</defName>
+    <defName>OS_PitThought_BellfishChord</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

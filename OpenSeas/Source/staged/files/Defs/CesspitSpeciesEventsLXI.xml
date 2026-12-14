@@ -3,7 +3,7 @@
   <!-- Species events LXI (PitSpeciesEventsLXI.cs): the memories three of them leave. -->
 
   <ThoughtDef>
-    <defName>OS_PitThought_FreedomOfTheTown</defName>
+    <defName>OS_PitThought_FreemanOfTheTown</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -16,7 +16,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>OS_PitThought_LastFrame</defName>
+    <defName>OS_PitThought_FishLastFrame</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

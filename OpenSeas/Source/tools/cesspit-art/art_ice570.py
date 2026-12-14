@@ -6,7 +6,7 @@
 #                      hemp rope hung on it
 #   IceLightShaft      a pool of blue light on the ice from a thin place in the roof, motes turning in it
 #   IceLightShaftMoon  the same pool at night: faint silver moonlight with the roof's bubbles' shadows in it
-#   FrostFlowers       a patch of little feathery ice-crystal rosettes furring the blue ice
+#   IceFrostFlowers    a patch of little feathery ice-crystal rosettes furring the blue ice
 #   128x128 each, drawn at 4x and brought down.
 #   python art_ice570.py "<staged Textures>/OpenSeas/Cesspit/Features"
 import sys, os, math, random
@@ -147,5 +147,5 @@ save(depot(), 'ExpeditionDepot')
 save(axe(), 'IceAxe')
 save(shaft(), 'IceLightShaft')
 save(shaft(True), 'IceLightShaftMoon')
-save(frost(), 'FrostFlowers')
+save(frost(), 'IceFrostFlowers')
 print('ok')

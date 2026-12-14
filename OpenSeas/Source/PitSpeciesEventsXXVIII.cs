@@ -32,7 +32,7 @@ namespace OpenSeas
     public static class PitSpeciesEventsXXVIII
     {
         public const string Mermaid = "Fish_Pit_FeejeeMermaid", Safelight = "Fish_Pit_SafelightShrimp", Turndown = "Fish_Pit_TurndownRay", Pipe = "Fish_Pit_RailPipefish";
-        public const string PhotoThought = "OS_PitThought_ThePhotograph", SkateThought = "OS_PitThought_CouplesSkate";
+        public const string PhotoThought = "OS_PitThought_ThePhotograph", SkateThought = "OS_PitThought_FishCouplesSkate";
         public const int TakingsMin = 12, TakingsMax = 30, TurndownNeed = 3;
         public const float Wide = 8f, PhotoXp = 120f, BedsRest = 0.2f;
         public const int Every = 2500;

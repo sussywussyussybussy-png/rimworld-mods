@@ -26,7 +26,7 @@ namespace OpenSeas
     public static class PitSpeciesEventsXXXVI
     {
         public const string Bell = "Fish_Pit_Bellfish", Gar = "Fish_Pit_MirrorGar", Cod = "Fish_Pit_HollowCod", Lamp = "Fish_Pit_Flashlightfish";
-        public const string ChordThought = "OS_PitThought_BellChord", LampThought = "OS_PitThought_LanternLent";
+        public const string ChordThought = "OS_PitThought_BellfishChord", LampThought = "OS_PitThought_LanternLent";
         public const float Dark = 0.3f;
         public const int Every = 2500;
         static readonly HashSet<string> seen = new HashSet<string>();

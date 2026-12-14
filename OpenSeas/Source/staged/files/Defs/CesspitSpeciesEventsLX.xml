@@ -3,7 +3,7 @@
   <!-- Species events LX (PitSpeciesEventsLX.cs): the memories two of them leave. -->
 
   <ThoughtDef>
-    <defName>OS_PitThought_LastEdition</defName>
+    <defName>OS_PitThought_ReadLastEdition</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

@@ -51,7 +51,7 @@
   </ThingDef>
 
   <ThoughtDef>
-    <defName>OS_PitThought_WaxLikeness</defName>
+    <defName>OS_PitThought_MyLikeness</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

@@ -42,7 +42,7 @@ namespace OpenSeas
         public const string Seahorse = "Fish_Pit_ClockworkSeahorse", Mandarin = "Fish_Pit_DebutanteMandarin", Sole = "Fish_Pit_HaberdasherSole",
             Lantern = "Fish_Pit_LecturerLanternfish", Puffer = "Fish_Pit_PortraitPuffer", Tetra = "Fish_Pit_SchoolTetra",
             Jack = "Fish_Pit_SignalmanJack", Grouper = "Fish_Pit_StrongmanGrouper";
-        public const string WindingThought = "OS_PitThought_LastWinding", SittingThought = "OS_PitThought_SatForPortrait", BellThought = "OS_PitThought_RangTheBell";
+        public const string WindingThought = "OS_PitThought_LastWinding", SittingThought = "OS_PitThought_SatForPortrait", BellThought = "OS_PitThought_RangTheBellFish";
         public const float DanceXp = 300f, LectureXp = 300f;
         public const int BoltCloth = 30, StarGold = 3, BoxParts = 2;
         public const int Every = 2500;

@@ -42,7 +42,7 @@ namespace OpenSeas
         public const string Blenny = "Fish_Pit_CompositorBlenny", Angel = "Fish_Pit_WaxAngelfish", Molly = "Fish_Pit_FirehouseMolly",
             Goby = "Fish_Pit_LoupeGoby", Filefish = "Fish_Pit_RaspFilefish", Pipefish = "Fish_Pit_HopPipefish",
             Gunnel = "Fish_Pit_SpinnersGunnel", Moray = "Fish_Pit_HoneycombMoray";
-        public const string EditionThought = "OS_PitThought_LastEdition", BellThought = "OS_PitThought_RanTheBell";
+        public const string EditionThought = "OS_PitThought_ReadLastEdition", BellThought = "OS_PitThought_RanTheBell";
         public const float ShoeingXp = 300f, WalkXp = 300f;
         public const int WaxPots = 12, RingGold = 4, CaskBeer = 8, CombHoney = 6;
         public const int Every = 2500;

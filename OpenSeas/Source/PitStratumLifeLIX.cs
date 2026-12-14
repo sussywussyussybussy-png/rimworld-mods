@@ -33,7 +33,7 @@ namespace OpenSeas
     public static class PitStratumLifeLIX
     {
         public const string Blenny = "Fish_Pit_CompositorBlenny", Angel = "Fish_Pit_WaxAngelfish", Molly = "Fish_Pit_FirehouseMolly", Loupe = "Fish_Pit_LoupeGoby";
-        public const string LikenessThought = "OS_PitThought_WaxLikeness";
+        public const string LikenessThought = "OS_PitThought_MyLikeness";
         public const float Reach = 5f, SetXp = 180f, GreetJoy = 0.1f;
         public const int PledgeSilver = 6, PerQuarter = 15000, FishRest = 2500, Idle = 250;
         static readonly Dictionary<int, int> rest = new Dictionary<int, int>();       // creature id -> tick it may act again
