@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 592 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): film-strand weed for the drowned cinema, flashbulb weed for the drowned film studio, sea palms in the drowned hotel's brass planters and mirror weed on the drowned ice rink. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_FilmStrandWeed</defName>
+    <label>film-strand weed</label>
+    <description>Long dark cords of bootlace weed standing up out of the drowned cinema's red carpet and curling over at the top like film run off the end of a reel. Every hand-span along each cord is a pale ring where the weed pinched itself in, so the strands come out in frames. Held up to a lamp, nobody has yet seen a picture in one.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/FilmStrandWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_FilmStrandWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_FilmStrandWeed</defName>
+    <label>film-strand weed cords</label>
+    <description>A coil of the film-strand weed's cords, wound up the way a projectionist winds a reel. Chewy and mild, a little like noodles that taste of the sea; cut into lengths, they go into a broth and stay firm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/FilmStrandWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_FlashbulbWeed</defName>
+    <label>flashbulb weed</label>
+    <description>A cluster of glossy green bubbles of sea-pearl weed, each a single swollen cell the size of a thumb tip, sitting on the drowned film studio's floorboards where the lights used to stand. Now and again one of them lights up white for a moment, like a flashbulb going off, and the others all seem to turn toward it.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/FlashbulbWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_FlashbulbWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_FlashbulbWeed</defName>
+    <label>flashbulb weed pearls</label>
+    <description>A few of the flashbulb weed's green bubbles, plucked whole. They pop in the mouth with a burst of cold salt water and a faint taste of cucumber; they have to be eaten raw and quickly, before they go flat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/FlashbulbWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaPalm</defName>
+    <label>sea palm</label>
+    <description>Little rubbery palm trees of kelp, each a bendy stalk with a mop of drooping blades on top, grown up out of the drowned hotel's brass lobby planters as though somebody had planted them there on purpose. They sway all together with the water, like guests nodding at a joke.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaPalm</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaPalm</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaPalm</defName>
+    <label>sea palm fronds</label>
+    <description>The tops of a few sea palms, cut at the stalk. The blades are tender and a little sweet, best shredded and dressed with oil, and the stalks can be pickled; they keep their shape in the pot.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaPalm</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_MirrorWeed</defName>
+    <label>mirror weed</label>
+    <description>Broad wine-red blades of iridescent seaweed fanned out over the drowned ice rink's floor, each one throwing back a slick of blue and green as the light moves over it, so the whole patch shimmers like the rink's old mirror ball fell in and grew. Skate blades and lost gloves turn up underneath.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/MirrorWeed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_MirrorWeed</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_MirrorWeed</defName>
+    <label>mirror weed blades</label>
+    <description>A few blades of the mirror weed, still shimmering blue and green when turned in the hand and dull wine-red once cooked. Soft and a little peppery, they wrap rice or fish well and dry crisp over a fire.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/MirrorWeed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
