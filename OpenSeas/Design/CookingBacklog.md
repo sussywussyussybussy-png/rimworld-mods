@@ -6615,9 +6615,10 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 374. **The plate's recipe kept.** A host who has set the empty stool's plate three years running writes the dish down on a card and pins it by the kept stool: a cook who makes that dish on the anniversary cooks it a quality better, and a new regular who orders it is told whose it was and takes it as their own usual.
 375. **The crate's rescuer lights the first.** A colonist who got a crate out of the fire is asked to light the first rocket of the next festival night with a crate in stock: the crowd counts them down, and the night's fame rises a quarter point more for the story told over it.
 376. **A lantern not brought back.** A lantern taken home on the lantern walk that does not come back the next morning means its regular has had a bad night: their people are asked after by the next trader, and if the regular comes again within the season they bring the lantern mended and a dish of their own cooking for the house.
-377. **The glow cup.** Berries from the pit's drowned garden, boiled down, make a syrup that glows faintly blue in the jar: a cup of shaved ice with it on glows on the counter after dark, sold to the curious at triple, and a diner who drinks it by night sees the bar's lanterns ringed with light until morning.
+377. ~~**The glow cup.**~~ Done 14 Dec (cloud): BarGlowCup.cs. Not from the drowned garden but from the moonlit hollow: the moon thorn's sloes now come up as moon sloes (OS_PitMoonSloes, still eaten raw), and ten boiled make four jars of glow syrup (OS_PitGlowSyrup, which glows on the shelf). After dark (19h to 5h), with glow syrup and ice in reach and no other cup going out, one diner in two has a glow cup at triple the ice's price: a quarter star more, a blue glow on the counter, and a memory of the lanterns ringed with light (+4, half a day). The pane says when it can go out and how many have. New idea 380.
 378. **The jar runs dry.** A child who asks at a bar whose red cup's jar is empty, in winter with no berry syrup anywhere, is given a cup of ice with a single berry on top by the host instead, worth a quarter star where the red cup is worth half; the child remembers the berry, and the next spring's first jar of syrup is poured for them before anyone.
 379. **The fishmonger comes back.** A fishmonger turned down for a grudge jaw comes back a year later with a better offer and a story of his own: a jaw he bought elsewhere that never clacked, and how his customers laughed. Turn him down twice and he gives up and sends the bar a crate of his best fish every winter instead, out of respect.
+380. **The thorn-cutter's cup.** A colonist who has taken the moon thorn more than any other is said at the bar to be the thorn-cutter's apprentice: the first glow cup of a night they are at the bar is poured for them on the house, and a diner who hears the story tips a little more.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6666,6 +6667,10 @@ Backlog 368 (BarRedCupJar.cs): a jar of berry syrup kept back for the children a
 ### Cloud bar round (14 Dec), a jaw for the fishmonger
 
 Backlog 363 (BarGrudgeJaw.cs): a grudge jaw that has clacked on three stormy nights is asked after by a fishmonger. Sell it, or keep it and be liked the better for it. New idea 379.
+
+### Cloud bar round (14 Dec), the glow cup
+
+Backlog 377 (BarGlowCup.cs, CookingGlowCup.xml): moon sloes from the hollow's thorn, boiled into a syrup that glows, poured on shaved ice after dark for the curious at triple. New idea 380.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

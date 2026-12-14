@@ -5983,6 +5983,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref syrupCups, "osSyrupCups", 0);
             SeasonSyrupExpose();                                       // THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309)
             RedCupJarExpose();                                         // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
+            GlowCupExpose();                                           // THE GLOW CUP (BarGlowCup.cs, backlog 377)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -16012,6 +16013,7 @@ namespace OpenSeas
                     if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
                     else why += ", and " + cup;
                 }
+                else if (!feast && !rival) why += GlowCup(diner, ref price, ref stars);      // THE GLOW CUP (BarGlowCup.cs, backlog 377): after dark, for the curious
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the shaved ice: " + e, 81223624); }
             try
@@ -17063,6 +17065,8 @@ if (BarProgress.FishOfDay != null)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the syrup line: " + e, 81241128); }
             try { RedJarPane(sb); }      // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the red cup's jar line: " + e, 81241418); }
+            try { GlowCupPane(sb); }      // THE GLOW CUP (BarGlowCup.cs, backlog 377)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the glow cup line: " + e, 81241428); }
             if (Spawned && pourSake && HotSake)
             {
                 Thing pot = null;

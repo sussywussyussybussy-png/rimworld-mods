@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE GLOW CUP (BarGlowCup.cs, backlog 377, 14 Dec): the moonlit hollow's sloes, boiled down into a syrup that shines blue, poured on shaved ice after dark. -->
+<Defs>
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>OS_PitMoonSloes</defName>
+    <label>moon sloes</label>
+    <description>Sloes from the moon thorn up on the hollow's bright dust: small, round, blue-black under a pale frosted bloom, and in the dark they shine, faintly, as if they had drunk the hollow's light and kept a little of it. Raw they are sour enough to close the throat. Boiled down with sugar they make a syrup that glows.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMoonSloes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>2.2</MarketValue>
+    </statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>20</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_PitGlowSyrup</defName>
+    <label>glow syrup</label>
+    <description>A little stoppered jar of the moon sloes boiled down, thick and blue-violet, and lit faintly from inside, with motes in it that drift. It glows on the shelf at night. Poured over a cup of shaved ice after dark the whole cup shines blue on the counter, and the curious pay three times the price for it; whoever drinks it sees rings of light round every lantern until morning.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/GlowSyrup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>30</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(120,160,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>OS_BoilGlowSyrup</defName>
+    <label>boil glow syrup</label>
+    <description>Boil moon sloes down slowly until they are thick and blue-violet and shining, and jar the syrup. Ten sloes make four jars, enough for four glow cups after dark.</description>
+    <jobString>Boiling glow syrup.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_PitMoonSloes</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_PitMoonSloes</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_PitGlowSyrup>4</OS_PitGlowSyrup>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>OS_PitGlowCupDrunk</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>drank a glow cup</label>
+        <description>Shaved ice after dark with a syrup on it that shone blue, right there on the counter. Since I drank it every lantern has had a ring of light round it, soft, like a halo. I don't want it to wear off.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
