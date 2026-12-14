@@ -9564,4 +9564,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheNameTakenDown</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the name taken down</label>
+        <description>The one who lost the tasting at the bar came back after a year to take the winner's name down, and stayed to eat, and the host gave them the winner's fish without saying. They cleared the plate. The whole bar told them whose it was, all at once. I have not laughed like that in a long time.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

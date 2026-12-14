@@ -128,6 +128,15 @@
 // bar's name rises by BlindFame, and whoever lost has to hang the other's name under the old man's scales for a year,
 // which every diner sees (NameStars). Saved on the jaw (osBlindYear, osBlindUntil, osBlindHers, osBlindHis,
 // osBlindWinner, osNameUntil). ErrorOnce 81241660.
+//
+// The name taken down (backlog 416, TakeDown, TakenNight, TakenDone): when the year under the scales is up, the loser
+// comes in person on the first winter evening after to take the winner's name down, and stays to eat. The host serves
+// them the winner's fish without saying so, and for TakenHours the diners served watch to see whether they clear the
+// plate (TakenStars). If they do (CleanOdds), the diners say so out loud, the card goes into the drawer under the
+// counter with the others, every colonist on the map remembers it (OS_TheNameTakenDown), the bar's name rises by
+// TakenFame, and the winner sends one more fish with that winter's crate, by way of thanks (it comes at once). If they
+// leave some, nobody says anything, the bar's name rises by half, and they take the card home in a pocket. Saved on the
+// jaw (osTakenYear, osTakenUntil, osTakenDone). ErrorOnce 81241669.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -203,6 +212,9 @@ namespace OpenSeas
         public int blindHers, blindHis; // the bones on the left of the plate, that night
         public int blindWinner;         // 1 hers, 2 his, once counted
         public int nameUntil;           // the winner's name hangs under the scales until this tick
+        public int takenYear = -1;      // THE NAME TAKEN DOWN: the winter the loser came to take it down
+        public int takenUntil;          // the tick that supper ends
+        public int takenDone;           // 1 the plate cleared and the card in the drawer, 2 some left and the card taken home
         public override void ExposeData()
         {
             base.ExposeData();
@@ -281,6 +293,9 @@ namespace OpenSeas
             Scribe_Values.Look(ref blindHis, "osBlindHis", 0);
             Scribe_Values.Look(ref blindWinner, "osBlindWinner", 0);
             Scribe_Values.Look(ref nameUntil, "osNameUntil", 0);
+            Scribe_Values.Look(ref takenYear, "osTakenYear", -1);
+            Scribe_Values.Look(ref takenUntil, "osTakenUntil", 0);
+            Scribe_Values.Look(ref takenDone, "osTakenDone", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -378,6 +393,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the girl's own slab: " + e, 81241653); }
             try { stars += BlindNight(bar, j, ref why); }           // THE TASTING AT THE BAR (backlog 415)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting at the bar: " + e, 81241660); }
+            try { stars += TakenNight(bar, j, ref why); }           // THE NAME TAKEN DOWN (backlog 416)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the name taken down: " + e, 81241669); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -464,6 +481,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the old man's last crate: " + e, 81241637); }
                 try { Blind(bar, j); }      // THE TASTING AT THE BAR (backlog 415)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the tasting at the bar: " + e, 81241660); }
+                try { TakeDown(bar, j); }      // THE NAME TAKEN DOWN (backlog 416)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the name taken down: " + e, 81241669); }
                 if (j.retired) return;      // THE KNIVES GO TO THE APPRENTICES (backlog 406): the old man has stopped coming
                 try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
@@ -1356,7 +1375,68 @@ namespace OpenSeas
             if (j.blindWinner == 0) return j.girlYear >= 0 && j.girlHers + j.girlHis >= BlindAt ? "; the tally has reached " + (j.girlHers + j.girlHis) + ", and they are to come and settle it at the counter one winter evening" : "";
             string who = j.blindWinner == 1 ? "she" : "his man";
             return "; they settled it at the counter one winter night with a piece of each on every plate, and " + who + " won, " + Mathf.Max(j.blindHers, j.blindHis) + " to " + Mathf.Min(j.blindHers, j.blindHis)
-                + (j.nameUntil > now ? ", and " + (j.blindWinner == 1 ? "her" : "his") + " name hangs under the scales for the year (+" + NameStars.ToString("0.0#") + " stars)" : "");
+                + (j.nameUntil > now ? ", and " + (j.blindWinner == 1 ? "her" : "his") + " name hangs under the scales for the year (+" + NameStars.ToString("0.0#") + " stars)" : "")
+                + TakenLine(j);
+        }
+
+        // THE NAME TAKEN DOWN (backlog 416)
+        public const int TakenHours = 5;
+        public const float TakenStars = 0.2f, TakenFame = 1f, CleanOdds = 0.7f;
+        public const string TakenThought = "OS_TheNameTakenDown";
+
+        static string Loser(Building_GrudgeJaw j) { return j.blindWinner == 1 ? "the old man's man" : "the girl"; }
+        static string Winner(Building_GrudgeJaw j) { return j.blindWinner == 1 ? "the girl" : "the old man's man"; }
+
+        // from the bar's tick: the loser comes the first winter evening after the year is up; and the supper's end
+        static void TakeDown(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int now = Find.TickManager.TicksGame;
+            if (j.takenUntil > 0 && now >= j.takenUntil && j.takenDone == 0) { TakenDone(bar, j); return; }
+            if (j.blindWinner == 0 || j.nameUntil <= 0 || now < j.nameUntil || j.takenYear >= 0) return;
+            if (BarProgress.SeasonIndex(map) != 3) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < 17 || h > 19) return;
+            j.takenYear = GenLocalDate.Year(map);
+            j.takenUntil = now + TakenHours * GenDate.TicksPerHour;
+            ThingDef d = SecondBest();
+            if (d != null) Drop(bar, d, 1);
+            Messages.Message("The year is up, and " + Loser(j) + " has come to " + bar.LabelCap + " tonight in person, as is only right, to take " + Winner(j) + "'s name down from under the old man's scales, and has stayed to eat. The host is serving them " + Winner(j) + "'s fish, out of this winter's crate, and has not said whose it is. Every diner tonight is watching to see if they clear the plate.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw: the diners watching the loser's plate
+        static float TakenNight(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.takenUntil <= 0 || Find.TickManager.TicksGame >= j.takenUntil || j.takenDone != 0) return 0f;
+            why += ", and kept one eye on " + Loser(j) + " at the end of the counter, who has come to take the winner's name down and is eating the winner's fish without knowing it";
+            return TakenStars;
+        }
+
+        // the supper is over: did they clear the plate?
+        static void TakenDone(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            bool clean = Rand.Chance(CleanOdds);
+            j.takenDone = clean ? 1 : 2;
+            bar.reputation = Mathf.Min(100f, bar.reputation + (clean ? TakenFame : TakenFame * 0.5f));
+            if (clean)
+            {
+                foreach (Pawn p in bar.Map.mapPawns.FreeColonistsSpawned) Remember(p, TakenThought);
+                ThingDef d = SecondBest();
+                if (d != null) Drop(bar, d, 1);
+            }
+            Messages.Message(clean
+                ? Loser(j).CapitalizeFirst() + " cleared the plate at " + bar.LabelCap + ", every flake, and wiped it with the bread, and the diners told them, out loud, all together, whose fish it was. They put their head in their hands, and then laughed, and the card with " + Winner(j) + "'s name on it has gone into the drawer under the counter with the others. " + Winner(j).CapitalizeFirst() + ", told by the next trader, sent one more fish with this winter's crate than usual, by way of thanks. The bar's name has risen."
+                : Loser(j).CapitalizeFirst() + " left a little on the plate at " + bar.LabelCap + ", pushed to one side, and nobody said a word about whose fish it was. They took " + Winner(j) + "'s card down from under the scales, folded it once and put it in an inside pocket, and went home. The bar's name has risen a little.",
+                new LookTargets(bar), clean ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        static string TakenLine(Building_GrudgeJaw j)
+        {
+            if (j.takenUntil > 0 && Find.TickManager.TicksGame < j.takenUntil && j.takenDone == 0) return "; tonight " + Loser(j) + " has come to take the name down, and is eating " + Winner(j) + "'s fish without being told (+" + TakenStars.ToString("0.0#") + " stars a diner)";
+            if (j.takenDone == 1) return "; when the year was up " + Loser(j) + " came to take the name down, cleared a plate of " + Winner(j) + "'s fish without knowing whose, and the card is in the drawer under the counter";
+            if (j.takenDone == 2) return "; when the year was up " + Loser(j) + " came to take the name down, left a little of " + Winner(j) + "'s fish on the plate, and took the card home";
+            return "";
         }
 
         // in the review, with the jaw, while the loser sulks under it
