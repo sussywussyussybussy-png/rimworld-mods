@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXVI (PitSpeciesEventsXXVI.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Procession</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the bannerfishes' procession</label>
+        <description>The bannerfish in the drowned town hall formed up and went round the council chamber in procession, banners streaming, and out on to the balcony under the bunting, and I fell in at the back. I don't know what we were celebrating. It felt like something.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LastOrders</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>last orders at the drowned brewery</label>
+        <description>A barrelfish knocked the bung out of the last full cask in the drowned brewery and we drank a health to the place as it ran out into the sea. Last orders, at the bottom of the sea.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
