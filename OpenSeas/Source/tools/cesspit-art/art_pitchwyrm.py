@@ -1,5 +1,5 @@
 # The Pitch Wyrm (Design/PitLeviathans.md), the tar pits' leviathan, and its trophy and two dishes.
-#   Fish_Pit_PitchWyrm            a wyrm as black and glossy as pitch: a long salamander body in an S, a low rough
+#   Fish_Pit_PitchWyrm            (redrawn with fins for legs in art_redraw588.py) a wyrm as black and glossy as pitch: a long salamander body in an S, a low rough
 #                                 ridge down its back, stubby legs, red feathery frills behind a blunt head, a round
 #                                 hagfish mouth ringed with teeth, eyes like coals, pitch hanging off its belly in drips
 #   Cesspit/PitPitchWyrmSkull     its trophy: a long low skull black as jet on a block of asphalt, a coal in each eye

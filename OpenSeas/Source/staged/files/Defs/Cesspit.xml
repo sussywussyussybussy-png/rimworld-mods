@@ -6351,7 +6351,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CloakSquid</defName>
     <label>cloak spectral bat</label>
-    <description>A big blood-red hunting bat with huge ears and broad dark wings it wraps round itself like a cloak. At night it hangs among the chains of the cesspit's glowing curtain, wrapped and still, until something drifts too close. Its wings are its fins now, with a small tail fin behind and gills at the throat, and it swims through the curtain as a bat flies.</description>
+    <description>A blood-red bat-ray: a manta's flat body and broad wing-fins, rayed where a bat's finger bones would be and scalloped along the back edge, that it wraps round itself like a cloak. A bat's huge ears have grown into two rayed fins on its head, and it keeps a bat's nose-leaf and little fangs, with gill slits under the throat and a whip of a tail with a fin on it. At night it hangs among the chains of the cesspit's glowing curtain, wrapped and still, until something drifts too close, and it swims through the curtain as a bat flies.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloakSquid</texPath>
     </graphicData>
@@ -10023,7 +10023,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_HooplaCrab</defName>
     <label>hoopla penguin</label>
-    <description>A small round penguin with bright tufts over its eyes like the prizes on a stall's top shelf, that waddles about the drowned fairground with its flippers out, as if about to throw something and win. It comes up to divers to see what they have got.</description>
+    <description>A small round penguin-fish with bright tufts over its eyes like the prizes on a stall's top shelf. Its flippers have grown into rayed fins, its feet into a forked tail fin, and it has a little fin on its back, gill slits behind its head and fine scales on its white belly. It swims about the drowned fairground with its fins out, as if about to throw something and win, and wears a hoopla ring round its neck that it won once. It comes up to divers to see what they have got.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HooplaCrab</texPath>
     </graphicData>
