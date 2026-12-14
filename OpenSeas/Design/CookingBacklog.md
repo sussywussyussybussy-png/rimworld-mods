@@ -6573,6 +6573,14 @@ review tells it; the first review under each jaw raises the bar's name by 1.5 ("
 PitLeviathans.barServed) with a message. The bar's text says so. Art: tools/cesspit-art/art_grudgejaw.py. ErrorOnce
 81241329-81241331. New idea added: 360, the jaw that bites back.
 
+### Cloud bar round (14 Dec), the finale
+Backlog 301 (SushiBar.cs: finaleWorks, CratesInReach, the festival's end and Festival). On a festival night of four
+plates and 4.5 stars or more, with two or more crates of fireworks in the bar's reach (counted by stack), two are used
+and the fireworks are a finale: 20 bursts in place of 10, everyone near stopping to watch at the first, and at the end
+eight at once in a ring over the bar with the gong; the bar's name rises by 6 in place of 4, and a letter says so. The
+bar's text says when a finale is ready. Weddings clear the flag. ErrorOnce 81241335. New idea added: 361, the finale
+remembered.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6968,7 +6976,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 298. **Out of tune.** A sickly or scarred fish put in with the choir spoils it: the dreams that night are all bad and the diners say the tank "groaned".
 299. **Ink letters.** A pot of squid ink and a cook with the artistic touch write the menu board in ink: menus written so are read by diners further off, and the queue grows.
 300. **The ink fight.** A frenzied or ferocious inky creature hurt in melee squirts ink: everyone next to it is blinded for a few seconds (a short hediff that cuts sight).
-301. **The finale.** Two crates of fireworks in stock on a festival night of four and a half stars make a finale: twenty bursts in place of ten, the last all at once, and the bar's name rises by six in place of four.
+301. ~~**The finale.** Two crates of fireworks in stock on a festival night of four and a half stars make a finale: twenty bursts in place of ten, the last all at once, and the bar's name rises by six in place of four.~~ Done 14 Dec (cloud): SushiBar.cs, finaleWorks.
 302. **A crate gone up.** A crate of fireworks caught by fire goes off where it lies: bursts and a scare for anyone within three cells, and the bar's next festival is talked of as "the one where the crate went up".
 303. ~~**Mended with gold.**~~ Done 13 Dec (cloud).
 304. ~~**The steady hand.**~~ Done 13 Dec (cloud).
@@ -7028,6 +7036,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 358. ~~**The stock pot that never empties.**~~ Done 14 Dec (cloud): the bones go in when a bowl is served, not made, and the legendary bowl is a third of a star better. The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
 359. **The grave kept.** A slayer's grave that has had the bowl set on it three years running grows a little cairn of the leviathan's smaller bones; a visitor who sees it asks who lies there, and the bar's name rises when they are told.
 360. **The jaw that bites back.** A grudge jaw hung by a bar where the cook it hunted is still cooking clacks shut on its own on a stormy night: a scare for the nearest diner, and the cook takes a small bad memory ("it still knows me"), unless they have since released a live fish of that kind.
+361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

@@ -4915,6 +4915,7 @@ namespace OpenSeas
         public float weddingStars;
         public int stallAt, stallSold, stallSilver; // FESTIVAL STALL: next sale's tick; plates and silver this festival
         public bool whiteWorks;                     // FIREWORKS FOR A WEDDING: the bursts still to go up are white and gold
+        public bool finaleWorks;                    // THE FINALE: twenty bursts, the last all at once (backlog 301)
         public bool weddingCake;                    // the centrepiece has been served
         public string patronName;                   // the magnate who has become this bar's patron
         public Pawn patronPawn;                     // THE PATRON SITS: which of tonight's party is the patron
@@ -6319,6 +6320,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref festivalStage, "festivalStage");
             Scribe_Values.Look(ref fireworks, "fireworks");
             Scribe_Values.Look(ref whiteWorks, "whiteWorks");
+            Scribe_Values.Look(ref finaleWorks, "osFinaleWorks");
             Scribe_Values.Look(ref stallAt, "stallAt");
             Scribe_Values.Look(ref marketSold, "marketSold", 0);
             Scribe_Values.Look(ref iceBellSold, "osIceBellSold", 0);
@@ -6871,6 +6873,28 @@ namespace OpenSeas
         {
             if (stars >= 4.5f || stars < CrateFireworkStars) return null;
             return InReach(FireworksCrate);
+        }
+
+        // THE FINALE (backlog 301, cloud bar round, 14 Dec): two crates or more of fireworks in the bar's reach on a festival
+        // night of four and a half stars make a finale: FinaleBursts bursts in place of ten, the last FinaleVolley all at
+        // once over the bar, and the name rises by FinaleFame in place of four. Both crates are used.
+        public const int FinaleBursts = 20, FinaleVolley = 8, FinaleCrateNeed = 2;
+        public const float FinaleFame = 6f;
+        int CratesInReach(List<Thing> found)
+        {
+            if (!Spawned) return 0;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(FireworksCrate);
+            if (def == null) return 0;
+            int n = 0;
+            List<Thing> all = Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer) || !t.Position.InHorDistOf(Position, StockRadius)) continue;
+                n += t.stackCount;
+                if (found != null) found.Add(t);
+            }
+            return n;
         }
 
         static void UseCrate(Thing c)
@@ -12961,7 +12985,7 @@ namespace OpenSeas
             if (fireworks > 0 && Spawned)
             {
                 fireworks--;
-                if (fireworks == 9)
+                if (fireworks == (finaleWorks ? FinaleBursts - 1 : 9))
                 {
                     try { WatchFireworks(); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] watching the fireworks: " + e, 81223614); }
@@ -12975,6 +12999,20 @@ namespace OpenSeas
                         if (whiteWorks) BarMap.Of(Map).Burst(at, fireworks % 2 == 0 ? 3 : 1);
                         else BarMap.Of(Map).Burst(at);
                         Sound("OS_Bar_Firework");
+                    }
+                    if (finaleWorks && fireworks == 0)      // THE FINALE: the last all at once
+                    {
+                        finaleWorks = false;
+                        for (int k = 0; k < FinaleVolley; k++)
+                        {
+                            Vector3 v = DrawPos + Vector3Utility.FromAngleFlat(k * 360f / FinaleVolley + Rand.Range(-15f, 15f)) * Rand.Range(2.5f, 6f) + new Vector3(0f, 0f, 2f);
+                            if (!v.ToIntVec3().InBounds(Map)) continue;
+                            FleckMaker.ThrowLightningGlow(v, Map, Rand.Range(3.5f, 6f));
+                            BarMap.Of(Map).Burst(v);
+                        }
+                        Sound("OS_Bar_Firework");
+                        Sound("OS_Bar_Gong");
+                        MoteMaker.ThrowText(DrawPos + new Vector3(0f, 0f, 3f), Map, "*the finale*", new Color(1f, 0.85f, 0.4f), 5f);
                     }
                 }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fireworks: " + e, 81223418); }
@@ -13019,10 +13057,26 @@ namespace OpenSeas
             Thing festCrate = null;
             try { if (festivalPlates >= 4) festCrate = CrateForFireworks(avg); }      // FIREWORKS TO ORDER
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the crate of fireworks on a festival night: " + e, 81241106); }
-            if (festivalPlates >= 4 && (avg >= 4.5f || festCrate != null))
+            List<Thing> finaleCrates = new List<Thing>();
+            bool finale = false;
+            try { finale = festivalPlates >= 4 && avg >= 4.5f && CratesInReach(finaleCrates) >= FinaleCrateNeed; }      // THE FINALE
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the finale's crates: " + e, 81241335); }
+            if (finale)
+            {
+                int used = 0;
+                for (int i = 0; i < finaleCrates.Count && used < FinaleCrateNeed; i++)
+                    while (used < FinaleCrateNeed && finaleCrates[i] != null && !finaleCrates[i].Destroyed) { UseCrate(finaleCrates[i]); used++; }
+                fireworks = FinaleBursts; whiteWorks = false; finaleWorks = true;
+                reputation = Mathf.Min(100f, reputation + FinaleFame);
+                Sound("OS_Bar_Gong");
+                Find.LetterStack.ReceiveLetter("A finale over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average, a perfect night, and there were two crates of fireworks in the bar's stock as well as somebody's own. So it is a finale: twice as many as ever went up before, and at the end of it all of the last ones at once, so that the whole shore is lit as bright as day for a moment and every face on it is turned up. The bar's name rises a long way.", LetterDefOf.PositiveEvent, new LookTargets(this));
+                try { if (BarWorld.Get != null) BarWorld.Get.FestivalFireworks(Map, FestivalKind, this); }      // THE FESTIVAL YEAR (BarProgress.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival year: " + e, 81241039); }
+            }
+            else if (festivalPlates >= 4 && (avg >= 4.5f || festCrate != null))
             {
                 if (festCrate != null) UseCrate(festCrate);
-                fireworks = 10; whiteWorks = false;
+                fireworks = 10; whiteWorks = false; finaleWorks = false;
                 reputation = Mathf.Min(100f, reputation + 4f);
                 Sound("OS_Bar_Gong");
                 Find.LetterStack.ReceiveLetter("Fireworks over the bar", "The festival night at " + Label + " is over: " + festivalPlates + " plates, " + avg.ToString("0.0") + " stars on average. " + (festCrate != null ? "It was not quite a perfect night, but there was a crate of fireworks in the bar's stock, and up it went" : "Somebody has brought fireworks") + ", and the whole shore can see where the good evening was. The bar's name rises.", LetterDefOf.PositiveEvent, new LookTargets(this));
@@ -13358,7 +13412,7 @@ namespace OpenSeas
                 {
                     // FIREWORKS FOR A WEDDING
                     if (wedCrate != null) UseCrate(wedCrate);
-                    fireworks = 10; whiteWorks = true;
+                    fireworks = 10; whiteWorks = true; finaleWorks = false;
                     tally += wedCrate != null
                         ? " At " + mean.ToString("0.0") + " stars the bar's own crate of fireworks went up for them, white and gold."
                         : " At " + mean.ToString("0.0") + " stars the families sent up fireworks over the bar, white and gold.";
@@ -16807,7 +16861,7 @@ namespace OpenSeas
             catch (Exception) { }
             try { if (InReach(PitLeviathanDishes.ViperHeadDef) != null) sb.AppendLine("The Lash Viper's head stands by the counter: the seated diners stare at it longer than they mean to (patience x" + PitLeviathanDishes.ViperPatience.ToString("0.00") + ")."); }
             catch (Exception) { }
-            try { if (InReach(FireworksCrate) != null) sb.AppendLine("A crate of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5."); }      // FIREWORKS TO ORDER
+            try { int crates = CratesInReach(null); if (crates > 0) sb.AppendLine((crates >= FinaleCrateNeed ? crates + " crates of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5, and a perfect festival night ends in a finale." : "A crate of fireworks in stock: after a festival or a wedding they go up at " + CrateFireworkStars.ToString("0") + " stars in place of 4.5.")); }      // FIREWORKS TO ORDER, THE FINALE
             catch (Exception) { }
             try { string hall = BarHallOfTheDeep.Line(this); if (hall != null) sb.AppendLine(hall); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep in the bar's text: " + e, 81241272); }
