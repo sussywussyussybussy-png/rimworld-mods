@@ -3789,6 +3789,7 @@ namespace OpenSeas
             List<int> deadEnds = new List<int>(ends);
             deadEnds.Shuffle();
             int caches = Rand.RangeInclusive(3, 5);
+            List<int> usedEnds = new List<int>();
             foreach (int e in deadEnds)
             {
                 if (caches <= 0) break;
@@ -3796,9 +3797,51 @@ namespace OpenSeas
                 {
                     IntVec3 c = path[k].ToIntVec3();
                     if ((path[k] - p.MidV).magnitude < 30f || !G_Joined(p, c, 60) || !Free(p, c) || p.Middle(c)) continue;
-                    Put(p, cache, c.x, c.z); caches--; break;
+                    Put(p, cache, c.x, c.z); caches--; usedEnds.Add(e); break;
                 }
             }
+            // (round 564) the squeezes: in the branch tunnels, where the walls lean in, the tanks and weight belts divers shed
+            // to get through; along the main tunnels, lanterns the pressure got; and at the farthest dead end, a slate
+            // somebody scratched with their knife when the air ran out
+            List<IntVec3> laid = new List<IntVec3>();
+            ThingDef tank = F("DitchedTank"), lantern = F("CrushedLantern"), words = F("LastWords");
+            int tanks = Rand.RangeInclusive(4, 7);
+            for (int tries = 0; tries < 200 && tanks > 0 && path.Count > trunk; tries++)
+            {
+                IntVec3 c = path[Rand.Range(trunk, path.Count)].ToIntVec3();
+                if (!G_DarkSpot(p, c, laid, 26f, 9f)) continue;
+                Put(p, tank, c.x, c.z); laid.Add(c); tanks--;
+            }
+            int lanterns = Rand.RangeInclusive(6, 10);
+            for (int tries = 0; tries < 200 && lanterns > 0 && trunk > 0; tries++)
+            {
+                IntVec3 c = path[Rand.Range(0, trunk)].ToIntVec3();
+                if (!G_DarkSpot(p, c, laid, 18f, 8f)) continue;
+                Put(p, lantern, c.x, c.z); laid.Add(c); lanterns--;
+            }
+            List<int> far = new List<int>(ends);
+            far.Sort(delegate(int x, int y) { return (path[y] - p.MidV).sqrMagnitude.CompareTo((path[x] - p.MidV).sqrMagnitude); });
+            int slates = Chance(0.35f) ? 2 : 1;
+            foreach (int e in far)
+            {
+                if (slates <= 0) break;
+                if (usedEnds.Contains(e)) continue;
+                for (int k = e; k > e - 6 && k >= 0; k--)
+                {
+                    IntVec3 c = path[k].ToIntVec3();
+                    if (!G_DarkSpot(p, c, laid, 40f, 6f)) continue;
+                    Put(p, words, c.x, c.z); laid.Add(c); slates--; break;
+                }
+            }
+        }
+
+        // (round 564) a free, joined cell in the pressing dark, far enough from the middle and from what is already laid
+        static bool G_DarkSpot(PitPlan p, IntVec3 c, List<IntVec3> laid, float fromMid, float apart)
+        {
+            if (!c.InBounds(p.map) || !G_Open(p, c) || (c.ToVector3() - p.MidV).magnitude < fromMid || !G_Joined(p, c, 60) || !Free(p, c) || p.Middle(c)) return false;
+            for (int i = 0; i < laid.Count; i++) if (laid[i].InHorDistOf(c, apart)) return false;
+            for (int i = 0; i < 8; i++) if (!G_Open(p, c + GenAdj.AdjacentCells[i]) || !Free(p, c + GenAdj.AdjacentCells[i])) return false;      // never in a squeeze itself, so it never shuts one
+            return true;
         }
     }
 }

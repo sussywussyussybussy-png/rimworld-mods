@@ -502,6 +502,9 @@ namespace OpenSeas
             { "SulphurBarrowLit", new[] { Y("Chemfuel", 4, 8), Y("WoodLog", 2, 4), Y("Steel", 0, 1) } }, // round 259: its night twin
             { "GuideStake",     new[] { Y("Steel", 1, 2), Y("Cloth", 2, 4) } },                // round 180: the pressing dark
             { "DeadEndCache",   new[] { Y("Pemmican", 6, 12), Y("MedicineHerbal", 2, 4), Y("Steel", 1, 2) } },
+            { "DitchedTank",    new[] { Y("Steel", 6, 10) } },                                 // round 564: the pressing dark's squeezes
+            { "CrushedLantern", new[] { Y("Steel", 1, 3), Y("OS_PitGlass", 1, 2) } },
+            { "LastWords",      new[] { Y("BlocksSlate", 8, 14), Y("Steel", 1, 2) } },
             { "CaughtCrate",    new[] { Y("Cloth", 8, 16), Y("Steel", 2, 4), Y("WoodLog", 2, 4) } },   // round 181: the glowing curtain
             { "CrustedBottles", new[] { Y("@alcohol", 2, 4) } },
             { "SaltRakings",    new[] { Y("OS_SeaSalt", 15, 25) } },                          // round 182: the brine lake

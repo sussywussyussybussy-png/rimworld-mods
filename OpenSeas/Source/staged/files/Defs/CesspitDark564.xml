@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 564 of the perfect cesspit: the pressing dark's squeezes (PitPlacesG.cs, DarkLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_DitchedTank</defName>
+    <label>ditched tank</label>
+    <description>An air tank and a weight belt left at a squeeze in one of the pressing dark's side tunnels, where the walls lean in too close to pass with a tank on: a diver took them off to get through, and meant to come back the same way. The tank is dented and empty; the harness straps trail off it; the belt's lead blocks lie in a row on the silt. Taken apart: the tank's steel and the lead.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/DitchedTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrushedLantern</defName>
+    <label>crushed lantern</label>
+    <description>A diver's brass lantern that the weight of the water got: its glass has burst inward all at once into a glittering heap inside the cage, and the cage itself is bent in on one side as if a hand had closed on it. The wick still stands in the middle, black. Every diver who passes one checks their own. Taken apart: the brass and a little good glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrushedLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LastWords</defName>
+    <label>scratched slate</label>
+    <description>A slab of slate leaned against the wall at the very end of a tunnel in the pressing dark, scratched all over with the point of a knife in a hand that got faster and wilder towards the bottom: names, a message, a word ringed twice. The knife lies on the silt under it, and a dead hand light beside. Nobody has managed to read all of it. Taken apart: the slate, and the knife.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LastWords</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+</Defs>
