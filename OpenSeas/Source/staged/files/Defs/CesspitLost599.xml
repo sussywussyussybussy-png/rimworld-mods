@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 599 of the perfect cesspit: the lost property office's bicycles against the front wall, the porters' trolleys of suitcases in the store gangways, the baskets of odd gloves on the sorting floor and the ventriloquist's dummy waiting on the public side (PitPlaces2.cs, LostLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostBicycles</defName>
+    <label>unclaimed bicycles</label>
+    <description>Against the front wall of the lost property office, bicycles leant one on another, left at stations and in the racks of the drowned town and brought in on the handcart: a black roadster with a basket, a child's red one with a bell, a butcher's bike with its sign plate. A brown label hangs from every handlebar on a string, with a number and the place it was found. The tyres have long gone flat and something has made a nest in the basket. Taken apart: the steel frames and the rubber.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostBicycles</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LuggageTrolley</defName>
+    <label>porter's trolley</label>
+    <description>Stopped in a gangway between the shelves, a porter's flat trolley with iron wheels and a long handle, stacked with suitcases: a cardboard one tied with string, a pigskin one with hotel labels, a hatbox, a trunk with a name painted on the lid. Half of them are still on it. The porter went to get the next ladder. Taken apart: the trolley's iron, the wood of its bed, the leather of the cases, and whatever was packed in them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LuggageTrolley</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OddGloves</defName>
+    <label>basket of odd gloves</label>
+    <description>Beside a sorting table, a deep wicker basket heaped over with gloves: kid gloves, mittens on a string, a gardener's gauntlet, a child's knitted glove with a thumb, a white glove off a uniform. Thousands of them came in over the years and the clerks kept looking for the other of each pair. No two in the basket match. Taken apart: the leather and the wool.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OddGloves</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LostDummy</defName>
+    <label>ventriloquist's dummy</label>
+    <description>Propped against a bench on the public side, as if waiting to be called up to the counter, a ventriloquist's dummy in a little check suit and a bow tie, its painted eyes wide and its jaw hanging open on its string. A claim ticket hangs round its neck: found on a train, unclaimed. Divers say that when nobody is looking at it its head is turned a different way, towards whoever spoke last. Taken apart: the cloth of its suit, the wood of its head, and a silver tiepin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LostDummy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <fillPercent>0.2</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>

@@ -179,6 +179,78 @@ namespace OpenSeas
             T_Around(p, new List<CellRect> { b });
             ClearDoors(p);
             Unshut(p);
+
+            // (round 599) What else comes in and is never claimed. Against the front wall on the public side, between the
+            // doors, the bicycles: leant two or three together, a label on a string on each handlebar. Out in the gangways
+            // across the store halls, a porter's trolley stacked with suitcases, half unloaded. On the sorting floor, by a
+            // table, a basket of odd gloves, never two of one pair. And on one bench on the public side, waiting with its
+            // ticket round its neck, a ventriloquist's dummy that somebody left on a train. Never near the middle, never
+            // crowding what is up, never closing a way.
+            {
+                ThingDef bikeD = F("LostBicycles"), trolleyD = F("LuggageTrolley"), glovesD = F("OddGloves"), dummyD = F("LostDummy"), tableD = F("SortingTable");
+                Func<IntVec3, ThingDef, bool> fits599 = delegate(IntVec3 c, ThingDef d)
+                {
+                    return d != null && c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 7 && !c.InHorDistOf(p.mid, p.keep + 4f) && c.GetEdifice(p.map) == null && G_Room(p, d, c, 0) && G_Joined(p, c, 40);
+                };
+                // the bicycles, in twos and threes along the front wall, clear of the doors and their umbrella stands
+                int groups = Rand.RangeInclusive(3, 5);
+                for (int t = 0; t < 60 && groups > 0 && bikeD != null; t++)
+                {
+                    int x = Rand.RangeInclusive(b.minX + 4, b.maxX - 6);
+                    bool byDoor = false;
+                    foreach (int dx in doorsX) if (Mathf.Abs(x - dx) < 8) byDoor = true;
+                    if (byDoor) continue;
+                    int put = 0;
+                    for (int i = 0, n = Rand.RangeInclusive(2, 3); i < n; i++)
+                    {
+                        IntVec3 c = new IntVec3(x + i * 2, 0, b.minZ + 2);
+                        if (!fits599(c, bikeD)) break;
+                        Put(p, bikeD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) put++;
+                    }
+                    if (put > 0) groups--;
+                }
+                // the porters' trolleys, in the gangways across the halls, never in the aisle down the middle of a hall
+                int trolleys = Rand.RangeInclusive(3, 6);
+                for (int t = 0; t < 120 && trolleys > 0 && trolleyD != null; t++)
+                {
+                    int z = back + 24 * Rand.RangeInclusive(1, Mathf.Max(1, (b.maxZ - back) / 24 - 1)) + 1;
+                    int x = Rand.RangeInclusive(b.minX + 3, b.maxX - 3);
+                    bool bad = Mathf.Abs(x - s1) < 3 || Mathf.Abs(x - s2) < 3;
+                    foreach (int hm in hallMid) if (Mathf.Abs(x - hm) < 4) bad = true;
+                    IntVec3 c = new IntVec3(x, 0, z);
+                    if (bad || sorting.ExpandedBy(4).Contains(c) || !fits599(c, trolleyD)) continue;
+                    Put(p, trolleyD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) trolleys--;
+                }
+                // the baskets of odd gloves, beside a sorting table here and there
+                int baskets = Rand.RangeInclusive(2, 3);
+                for (int t = 0; t < 60 && baskets > 0 && glovesD != null; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.RangeInclusive(sorting.minX + 2, sorting.maxX - 2), 0, Rand.RangeInclusive(sorting.minZ + 2, sorting.maxZ - 2));
+                    bool byTable = false;
+                    for (int ox = -1; ox <= 1; ox++)
+                        for (int oz = -1; oz <= 1; oz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + ox, 0, c.z + oz);
+                            if (q.InBounds(p.map) && q.GetEdifice(p.map) != null && q.GetEdifice(p.map).def == tableD) byTable = true;
+                        }
+                    if (!byTable || !fits599(c, glovesD)) continue;
+                    Put(p, glovesD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) baskets--;
+                }
+                // the dummy, in the front row of the benches, once
+                if (dummyD != null && Chance(0.8f))
+                    for (int t = 0; t < 60; t++)
+                    {
+                        IntVec3 c = new IntVec3(Rand.RangeInclusive(b.minX + 6, b.maxX - 6), 0, b.minZ + 7);
+                        bool byDoor = false;
+                        foreach (int dx in doorsX) if (Mathf.Abs(c.x - dx) < 6) byDoor = true;
+                        if (byDoor || !fits599(c, dummyD)) continue;
+                        Put(p, dummyD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) break;
+                    }
+            }
             p.Rim(4f);
         }
 
