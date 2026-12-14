@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of eighteen.
+  are a minority: two of nineteen.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -571,6 +571,46 @@ before it. The leviathan's road was not given one, because it already has its ow
   jelly for a day (`OS_PitShroudDrift`: move speed +0.35); the noodles numb them the way its sting does
   (`OS_PitShroudNumb`: pain shock threshold +0.25).
 - **Built (14 Dec, cloud):** `Shroud` in `PitShroud.cs`. Art `tools/cesspit-art/art_shroud.py`.
+
+### 17. The Vesper — the twilight shelf
+
+- **What it is:** what comes up the shelf out of the abyss at dusk: a vampire squid the size of a barn, a black-red
+  mantle with two fins like ears, a cloak of webbing between eight arms lined with soft white spines and black at the
+  tips, lights at the fin bases and the arm tips, two long filaments kept coiled in pockets, and the largest eyes for
+  its body of anything in the sea, blue, the size of plates. It has no ink. It makes light, glowing mucus it throws in
+  clouds, and it can put out every light on itself at once and be gone.
+- **Why it comes:** a natural leviathan, not summoned, and the only one ruled by the hour. It stirs only in the vesper
+  hours (17:00 to 21:00) while divers are on the layer (0.016 a check then, about two thirds of a point a dusk), and
+  faster when what it lives on is taken: the larvaceans' sunk houses or the lanternfish's shed scales, 1; the squids'
+  spawning beds, its own kind's young, 2. At 6 (4 once it has been driven off), and only at dusk, the omen.
+- **Omen:** the blue light from above goes out, every lanternfish on the shelf goes dark at once, and far down the
+  slope over the abyss two blue eyes the size of plates open.
+- **How it moves, the dark:** when the nearest diver is more than 12 off, or one move in four, it puts out every light
+  on itself and is gone, and its eyes open again on the far side of them, 3-5.5 off (marked 120 ahead, a disc of 2.4:
+  blunt 8-12, a stun of 40). Where it was it leaves a cloud of glowing mucus hanging (a disc of 2.2, struck four times
+  60 apart: blunt 2-4, a stun of 30). Do not follow it in.
+- **Moves:** *the cloak* (a diver within 4: it turns itself inside out and the spines go out in two rings, a disc of 3.2
+  warned 100 and then a ring to 5.8 thirty later: cut 10-16, a stun of 30; get clear, and fast), *the filaments* (a
+  diver within 13: the two filaments go out 36 degrees either side of them and close in, four sets 22 apart, the last
+  one lane straight at them; lanes of 14, half-width 0.9, warned 110: blunt 6-10, a stun of 25; step out past where
+  the first pair fell, or back out of reach), *the glow* (further off: glowing clouds thrown at them one after another,
+  4, 6 enraged, the first where they stand and the rest within 3 of it, discs of 1.8, warned 100 and 34 apart: blunt
+  3-5, a stun of 60, the blinding; keep moving).
+- **Signature, the starfield:** it lights its whole body, and the water round its target fills with points of light
+  laid out like a chessboard, 3 apart out to 10 (discs of 1.25): the white squares flash at 180, the black 60 later,
+  and at its last stand the white again: burn 6-10, a stun of 25. Stand on a square that has just flashed.
+- **Volley:** a fan, *the spines fly*. **Desperation:** rain, *the snow lights up*. **Surge:** *its eyes open beside
+  you*. **Brood:** it flashes its lights once, all of them, and the shelf's own hunters come up out of the dark to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** the lens of one of its eyes (`OS_PitVesperLens`: a sphere of clear blue as big as a melon on a stand of
+  black slate, that throws a cold blue light; the trophy of its trophy night), and what had settled in its cloak: sea
+  pearls 1-3, silver 30-60, gold 2-5.
+- **Dishes (14 Dec):** *vesper sashimi* (raw: its mantle sliced thin as paper and fanned on a white plate, black-red at
+  the edge, flecked with the blue of its lights, with yuzu and salt) and *braised cloak* (cooked, also on a stove, with
+  one of sea salt: the webbing braised half a day in red wine with bay until it is soft as velvet). The sashimi gives
+  its eater eyes like its own for a day (`OS_PitVesperEyes`: sight +0.2); the cloak gives them its slow blood, the
+  slowest of any squid's (`OS_PitVesperSlow`: hunger rate x0.6).
+- **Built (14 Dec, cloud):** `Vesper` in `PitVesper.cs`. Art `tools/cesspit-art/art_vesper.py`.
 
 ## The summoned
 

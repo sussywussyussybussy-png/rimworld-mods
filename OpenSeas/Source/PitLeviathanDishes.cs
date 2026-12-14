@@ -124,6 +124,10 @@
 //    speed +0.35); curtain noodles (OS_Dish_Signature_ShroudNoodles, cooked, a stove too, with sea salt: its arms cut long
 //    like noodles in a hot chilli broth) numb them for a day the way its sting does (OS_PitShroudNumb: pain shock
 //    threshold +0.25).
+//  - THE VESPER (14 Dec): vesper sashimi (OS_Dish_Signature_Vesper, raw: its mantle sliced thin, black-red, flecked with
+//    the blue of its lights) gives its eater eyes like its own for a day (OS_PitVesperEyes: sight +0.2); braised cloak
+//    (OS_Dish_Signature_VesperCloak, cooked, a stove too, with sea salt: its webbing braised slow and soft in red wine)
+//    gives them its slow blood for a day, the slowest of any squid's (OS_PitVesperSlow: hunger rate x0.6).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -183,6 +187,7 @@ namespace OpenSeas
         public const string GlassSashimiDef = "OS_Dish_Signature_Lightcatcher", SmokedGlassDef = "OS_Dish_Signature_SmokedGlass", ClearEyedDef = "OS_PitClearEyed", SmokedLensDef = "OS_PitSmokedGlass";
         public const string BlackSashimiDef = "OS_Dish_Signature_PitchWyrm", KabayakiDef = "OS_Dish_Signature_WyrmKabayaki", PitchSkinDef = "OS_PitPitchSkin", WyrmStaminaDef = "OS_PitWyrmStamina";
         public const string RainbowSashimiDef = "OS_Dish_Signature_Smasher", ClubGrillDef = "OS_Dish_Signature_SmasherClaw", SixteenColoursDef = "OS_PitSixteenColours", SmasherFistDef = "OS_PitSmasherFist";
+        public const string VesperSashimiDef = "OS_Dish_Signature_Vesper", BraisedCloakDef = "OS_Dish_Signature_VesperCloak", VesperEyesDef = "OS_PitVesperEyes", VesperSlowDef = "OS_PitVesperSlow";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
@@ -223,6 +228,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_SmasherClaw", "Smasher" },
             { "OS_Dish_Signature_Shroud", "Shroud" },
             { "OS_Dish_Signature_ShroudNoodles", "Shroud" },
+            { "OS_Dish_Signature_Vesper", "Vesper" },
+            { "OS_Dish_Signature_VesperCloak", "Vesper" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -306,6 +313,7 @@ namespace OpenSeas
             if (dn == BlackSashimiDef || dn == KabayakiDef) { WyrmAte(p, dn == BlackSashimiDef); return; }
             if (dn == RainbowSashimiDef || dn == ClubGrillDef) { SmasherAte(p, dn == RainbowSashimiDef); return; }
             if (dn == JellySaladDef || dn == CurtainNoodlesDef) { ShroudAte(p, dn == JellySaladDef); return; }
+            if (dn == VesperSashimiDef || dn == BraisedCloakDef) { VesperAte(p, dn == VesperSashimiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -529,6 +537,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten the Shroud's curtain noodles, its arms cut long in a hot chilli broth, and for a day they are numb the way its sting leaves a diver: pain does not drop them so easily.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Shroud's dishes: " + e, 81241431); }
+        }
+
+        // the Vesper's dishes: the sashimi's eyes, the braised cloak's slow blood
+        static void VesperAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? VesperEyesDef : VesperSlowDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten vesper sashimi, the Vesper's mantle sliced thin and flecked with the blue of its lights, and for a day they have eyes like its own: they see the further and the sharper for it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the Vesper's cloak, braised slow in red wine until it is soft, and for a day they have its slow blood, the slowest of any squid's: they hardly get hungry at all.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Vesper's dishes: " + e, 81241439); }
         }
 
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
@@ -779,7 +804,7 @@ namespace OpenSeas
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
             { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }, { "TheOther", KagamiDef },
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
-            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }
+            { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

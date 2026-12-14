@@ -4488,4 +4488,197 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- ============================================================ the Vesper (the twilight shelf, brought at dusk, and sooner by taking the snow it eats and its kind's eggs; PitVesper.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Vesper</defName>
+    <label>Vesper</label>
+    <description>What comes up the twilight shelf out of the abyss at dusk: a vampire squid the size of a barn, a cloak of black-red webbing between eight arms lined with soft spines, two fins on its mantle like ears, and the largest eyes for its body of anything in the sea, blue, the size of plates. It has no ink; it makes light, and it can put out every light on itself at once and be gone. Its mantle is eaten raw, sliced thin; its cloak is braised slow until it is soft.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Vesper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: the lens of one of its eyes -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitVesperLens</defName>
+    <label>Vesper's lens</label>
+    <description>The lens of one of the Vesper's eyes: a sphere of clear blue as big as a melon, set on a stand of black slate. Look into it and the room is upside down and very small and very sharp, the way the Vesper saw your divers. It gives off a cold blue light, the colour of the twilight shelf at the hour it came up.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitVesperLens</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,140,230,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- the Vesper's dishes, at either sushi counter, and the braised cloak on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Vesper</defName>
+    <label>vesper sashimi</label>
+    <description>The Vesper's mantle, sliced thin as paper and laid in a fan on a white plate: black-red at the edge going to pink, and flecked all through with the blue of its lights, which still shine a little. A little yuzu, a little salt. It is sweet and very cold. Whoever eats it has eyes like the Vesper's for a day, and sees the further and the sharper for it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureVesper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_VesperCloak</defName>
+    <label>braised cloak</label>
+    <description>The Vesper's cloak, the webbing between its arms, braised half a day in red wine with sea salt and bay until it is soft as velvet, served in its dark glossy sauce with the soft spines still along the edge. Rich, and slow to eat. Whoever eats it has the Vesper's slow blood for a day, the slowest of any squid's, and hardly gets hungry at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureVesperCloak</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitVesperEyes</defName>
+    <label>the Vesper's eyes</label>
+    <description>Vesper sashimi, and for a day the eater has eyes like the Vesper's: they see the further and the sharper.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.7, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitVesperSlow</defName>
+    <label>the Vesper's slow blood</label>
+    <description>The Vesper's braised cloak, and for a day the eater has its slow blood, the slowest of any squid's: they hardly get hungry.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.25, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <hungerRateFactor>0.6</hungerRateFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Vesper</defName>
+    <label>make vesper sashimi</label>
+    <description>Slice the Vesper's mantle as thin as paper and lay it in a fan with a little yuzu and salt. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making vesper sashimi.</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Vesper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Vesper</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Vesper>1</OS_Dish_Signature_Vesper>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_VesperCloak</defName>
+    <label>make braised cloak</label>
+    <description>Braise the Vesper's cloak half a day in red wine with sea salt and bay until it is soft as velvet. Only its meat will do, and only a practised cook should try.</description>
+    <jobString>Making braised cloak.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Vesper</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Vesper</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_VesperCloak>1</OS_Dish_Signature_VesperCloak>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

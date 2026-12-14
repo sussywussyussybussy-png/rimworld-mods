@@ -50,6 +50,7 @@ namespace OpenSeas
                 case "PitchWyrm": return "it comes up out of the pitch";
                 case "Smasher": return "it darts";
                 case "Shroud": return "it sinks over you";
+                case "Vesper": return "its eyes open beside you";
                 default: return "it surges";
             }
         }
