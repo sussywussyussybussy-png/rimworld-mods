@@ -6519,6 +6519,10 @@ Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit i
 
 - **350, the trophy's night** (BarTrophyNight.cs; in the review after the slayer at the counter, ErrorOnce 81241273). A year to the day after a leviathan was first slain (firstSlainTick), and every year after, a bar with its trophy in reach keeps the night: that leviathan's dishes +0.5 stars and the review says how many years; the first served there that day raises the bar's name by 1 with a message ("Anniv:<bar>:<leviathan>:<year>"). Its slayer reviewed there that day is stood a drink by everyone: +0.5 stars, joy +0.3, OS_Bar_StoodADrink +5 for a day, a message, once. The half-price part of the idea was left out (the bar has no per-dish price hook that is safe to touch). Not tested in game.
 
+### Cloud bar round (14 Dec), named on the board
+
+- **352, named on the board** (BarNamedDish.cs; in the review after the trophy's night, ErrorOnce 81241278). The first time a leviathan's slayer is reviewed at a bar eating one of its dishes, the board names the dish after them ("Named:<bar>:<leviathan>:<name>" in barServed): OS_Bar_DishNamedForMe +4 for two days, the bar's name +1, a message. Ever after every diner served that leviathan's dishes there reads the name: +0.2 stars, and the review calls the dish by it. The cook's Cooking 15 and the free meal were left out (no cook is known at review time, and no safe price hook). Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6939,7 +6943,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 349. ~~**The hall of the deep.**~~ Done 14 Dec (cloud). Three or more leviathans' trophies in one bar's reach: a hall of the deep, more stars for each, and the bar's name rises the first time it shows each new number.
 350. ~~**The trophy's night.**~~ Done 14 Dec (cloud), without the half price.
 351. **The leviathan stock.** The bones left from a leviathan's butchering, boiled two days on the pit counter's stove, make a stock (a new ingredient): any soup at that bar made with it counts as that leviathan's dish for the first-serving fame, once.
-352. **Name the dish.** A cook of Cooking 15 who makes a leviathan's dish for the first time at a bar names it after the diver who slew it; the bar's menu calls it that afterwards, and that diver eats it there at no charge.
+352. ~~**Name the dish.**~~ Done 14 Dec (cloud), without the cook's skill or the free meal.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

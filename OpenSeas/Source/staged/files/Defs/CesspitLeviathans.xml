@@ -2608,4 +2608,16 @@
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>OS_Bar_DishNamedForMe</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a dish named after me</label>
+        <description>I sat down to a plate of the thing I slew, and the cook came out and chalked it up on the board again under my name. It is called that there now. People will ask why.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>
