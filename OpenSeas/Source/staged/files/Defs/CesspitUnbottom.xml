@@ -319,4 +319,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 505: the EndingTracks's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_EndingTracksLit</defName>
+    <label>ending tracks, glowing</label>
+    <description>The ending tracks at night: each footprint holds a faint cold light, brightest where they stop, as if whoever made them is still standing there, and only cannot be seen. Taken apart: nothing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/EndingTracksLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,220,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

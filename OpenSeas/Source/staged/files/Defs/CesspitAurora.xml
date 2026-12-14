@@ -353,4 +353,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 505: the WatchersHides's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersHidesLit</defName>
+    <label>watchers' hides, under the lights</label>
+    <description>The watchers' hides at night: the lights overhead are moving, and their green lies on the fur of every hide, in the hollows the watchers left, so that each hide seems to have somebody lying on it again, looking up. Taken apart: as by day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersHidesLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,255,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

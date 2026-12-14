@@ -605,6 +605,7 @@ namespace OpenSeas
             { "BlackCoralWhipsLit", new[] { Y("Silver", 2, 5) } },                                 // round 495: its night twin
             { "WhitewashSplashes", new[] { Y("Cloth", 0, 1) } },                                  // round 490: a whitewash brush, its bristles
             { "WatchersHides", new[] { Y("Leather_Plain", 1, 2) } },                              // round 489: the watchers' hides round the hole
+            { "WatchersHidesLit", new[] { Y("Leather_Plain", 1, 2) } },                            // round 505: its night twin
             { "ResinSeeps",     new[] { Y("Jade", 0, 1) } },                                   // round 484: a bead hard enough to keep
             { "ResinSeepsLit", new[] { Y("Jade", 0, 1) } },                                     // round 485: its night twin
             { "AmberPineStumpLit", new[] { Y("WoodLog", 1, 3), Y("Jade", 0, 1) } },           // round 343: its night twin
