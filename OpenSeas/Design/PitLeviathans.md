@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-eight.
+  are a minority: two of twenty-nine.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -970,6 +970,50 @@ before it. The leviathan's road was not given one, because it already has its ow
   poison for a day (`OS_PitUndertakerStomach`: toxic resistance +0.4); the thrice-boiled flesh something of its four
   hundred years (`OS_PitUndertakerYears`: immunity gain speed +0.25).
 - **Built (14 Dec, cloud):** `Undertaker` in `PitUndertaker.cs`. Art `tools/cesspit-art/art_undertaker.py`.
+
+### 27. Old Fourlegs — the brine lake
+
+- **What it is:** a coelacanth the size of a boat. It is steel-blue flecked with white, armoured in heavy old scales,
+  with a three-lobed tail and a great eye that shines back green-gold. Under it are four fleshy lobed fins it walks on
+  like legs. It has lain in the brine lake, which keeps whatever lies in it, since before there were fish with jaws
+  worth the name, and the lake's salt has grown on its head and down its back like a crown. The lake's coelacanths are
+  its kind. Divers call it Old Fourlegs.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are at the brine lake, 0.01 a
+  check. It comes sooner when they take what the lake has kept (a pickled seal, the picklers' crocks, the salt rakings
+  or a salt pillar: 1). It comes soonest when they kill its kind (a coelacanth: 2). At 6 (4 once it has been driven
+  off), the omen.
+- **Omen:** the mirror of the lake shivers with nothing touching it. The brine shrimp sink, the goblin sharks go off
+  into the dark, and far out on the floor under the brine something heavy walks, four steps and a pause, coming to the
+  shore.
+- **How it moves, the walk:** when a diver is within 4.5 or more than 17 off, it rears up on its four fins and walks at
+  them. Three footfalls fall toward the diver, left and right, 35 apart from 100 (blunt 8-13, a stun of 35; a disc of
+  2). It ends where the last foot fell. Step off its line, or between its feet.
+- **Moves:**
+  - *The brine spew* (a diver within 13, three times in five): it gulps the lake and spews it. Three lanes 11 long are
+    fanned at the diver, then four more in the gaps between them and outside them, 50 apart from 100. Enraged, the
+    first three come again. Burn 6-10 and a stun of 20, and the brine pickles: toxic buildup +0.05. Stand in a gap,
+    then step into the lane just spent.
+  - *The salt crust* (otherwise): salt crystals grow up out of the floor round the diver in a lattice 3 apart, the
+    middle and the four corners first, then the four edges 50 later, from 110. Enraged, a ring of eight 6 out comes
+    after. Cut 7-11, a stun of 30. Stand on an edge, then a corner.
+- **Signature, the lake turns over:** seven long waves of brine, 2 wide and 22 long, roll across the diver side by
+  side. Every other wave breaks first, from 140, and the rest 70 later (burn 7-12, a stun of 30, and the brine
+  pickles). Stand in a wave that has not broken, then step into the one that just has. Enraged, the lake turns over
+  twice, the second time square across the first. At its last stand the salt grows up under the divers as it does.
+- **Volley:** a trail, *the brine follows your feet*. **Desperation:** ripples, *the lake overflows*. **Surge:** *it
+  rears up on its four fins and walks straight through you*. **Brood:** it slaps the floor with its four lobed fins,
+  and the things of the brine lake come up out of the dark water to it.
+- **Fights to the end:** it is provoked as it comes, so it never leaves.
+- **Leaves:** the salt crown off its head (`OS_PitFourlegsCrown`: a shell of its scaled hide grown with tall white salt
+  crystals like the points of a crown, on a dark block; beauty 22; the trophy of its trophy night), and what the lake
+  had kept in it: silver 25-50 and jade 6-12.
+- **Dishes (14 Dec):**
+  - *Fourlegs rollmops* (raw): its fillets cured for a week in its own lake's brine and rolled round onion on picks.
+    The brine keeps its eater for a day as it keeps everything (`OS_PitFourlegsKept`: hunger rate x0.6).
+  - *Potted fourlegs* (cooked, also on a stove): a side cooked a whole day in its own oil, sealed in a pickler's crock
+    under it, and spread on dark bread. It puts four feet under its eater for a day (`OS_PitFourlegsFooting`: Moving
+    +0.12).
+- **Built (14 Dec, cloud):** `Fourlegs` in `PitFourlegs.cs`. Art `tools/cesspit-art/art_fourlegs.py`.
 
 ## The summoned
 

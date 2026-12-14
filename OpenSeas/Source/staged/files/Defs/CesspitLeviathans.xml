@@ -6355,4 +6355,186 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ Old Fourlegs (the brine lake, sooner by taking what the lake kept or killing its kind the coelacanths; PitFourlegs.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_OldFourlegs</defName>
+    <label>Old Fourlegs</label>
+    <description>What walks the floor under the brine lake: a coelacanth the size of a boat, steel-blue flecked with white, armoured in heavy old scales, with a three-lobed tail and a great eye that shines back green-gold. Under it are four fleshy lobed fins it walks on like legs. It has lain in the brine, which keeps whatever lies in it, since before there were fish with jaws worth the name, and the lake's salt has grown on its head and down its back like a crown. Its flesh is oily and rank fresh: cure it in the lake's own brine and roll it round onion, or cook it a whole day in its own oil and pot it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_OldFourlegs</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: the salt crown off its head -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitFourlegsCrown</defName>
+    <label>Old Fourlegs' salt crown</label>
+    <description>The crown of salt cut off Old Fourlegs' head, all of a piece with the shell of scaled blue hide it grew on: a ring of tall white crystals like the points of a crown, and between them a crust of smaller ones, set on a dark wooden block. The brine lake grew it, a grain at a time, over longer than anyone can count. It does not melt, and it does not dull, and in a dim room it seems to hold a little light of its own.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitFourlegsCrown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>22</Beauty>
+      <Mass>20</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- Old Fourlegs' dishes, at either sushi counter, and the potted on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Fourlegs</defName>
+    <label>fourlegs rollmops</label>
+    <description>Fillets of Old Fourlegs, cured for a week in brine drawn from its own lake until the rank oil has gone out of them and they have turned firm and pearly, then each rolled round a slice of onion and pinned with a wooden pick; served cold on a white plate with loose rings of onion and a little jar of the lake's brine to dip them in. Sharp and clean and very salt. Whoever eats them, the brine keeps for a day, as it keeps everything: they will hardly be hungry.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFourlegs</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_FourlegsPotted</defName>
+    <label>potted fourlegs</label>
+    <description>A side of Old Fourlegs cooked for a whole day in its own oil over the lowest fire, until it falls into soft white flakes, then packed into one of the picklers' stoneware crocks and sealed under a golden layer of the oil; served with the crock opened, a board of dark bread, and a knife to spread it thick. Rich and mild, nothing like the rank thing it was. Whoever eats it walks for a day as if they had four feet under them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureFourlegsPotted</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitFourlegsKept</defName>
+    <label>kept by the brine</label>
+    <description>Fourlegs rollmops, and for a day the brine keeps the eater as it keeps everything: they hardly get hungry.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.75, 0.88, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <hungerRateFactor>0.6</hungerRateFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitFourlegsFooting</defName>
+    <label>four feet under them</label>
+    <description>Potted fourlegs, and for a day the eater walks as if they had four feet under them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.7, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.12</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Fourlegs</defName>
+    <label>make fourlegs rollmops</label>
+    <description>Cure Old Fourlegs' fillets in its own lake's brine, roll each round onion and pin it. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making fourlegs rollmops.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldFourlegs</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldFourlegs</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Fourlegs>1</OS_Dish_Signature_Fourlegs>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_FourlegsPotted</defName>
+    <label>make potted fourlegs</label>
+    <description>Cook a side of Old Fourlegs a whole day in its own oil, pack it in a pickler's crock and seal it under the oil. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making potted fourlegs.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_OldFourlegs</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_OldFourlegs</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_FourlegsPotted>1</OS_Dish_Signature_FourlegsPotted>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
