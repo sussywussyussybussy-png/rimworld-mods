@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXXIII (PitSpeciesEventsXXXIII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MourningSong</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the mourning whale sang</label>
+        <description>At the whale fall the grey whale with the white streaks from its eyes sang over the dead one, long and low, and the whole layer went quiet. I don't know what it was saying. I know what it meant.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MourningSongGrief</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it sang for them</label>
+        <description>The mourning whale sang over the bones at the whale fall, and I stood in the dark and thought of the one I lost, and let it sing for them too, since I never could. I feel lighter. I didn't think I would.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_HundredMirrors</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a hundred mirrors</label>
+        <description>A shoal of little silver hatchetfish turned all at once round my lamp, and for a moment I was in a hundred mirrors at once, all flashing. It was like being in a dance hall made of fish.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
