@@ -69,6 +69,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Skygazer's stars: " + e, 81241473); }
             try { Barrenmaker.Taken(previousMap, parent.Position, parent.def.defName); }      // the cast kelp taken, in the kelp cathedral (PitBarrenmaker.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Barrenmaker's kelp: " + e, 81241483); }
+            try { CinderIguana.Taken(previousMap, parent.Position, parent.def.defName); }      // the vents it basks on broken, in the lava gardens (PitCinderIguana.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cinder Iguana's vents: " + e, 81241493); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try

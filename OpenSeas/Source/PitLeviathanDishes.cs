@@ -147,6 +147,10 @@
 //    band of nori) gives its eater its grip for a day (OS_PitBarrenmakerGrip: manipulation +0.10); barrenmaker roe
 //    steamed in its test (OS_Dish_Signature_BarrenmakerSteamed, cooked, a stove too, with two bell kelp, in a cup cut
 //    from its shell) gives them its prickles (OS_PitBarrenmakerSpines: ArmorRating_Sharp +0.10).
+//  - THE CINDER IGUANA (14 Dec): cinder iguana tataki (OS_Dish_Signature_CinderIguana, seared on a hot stone, raw
+//    inside, sliced) gives its eater its warmth for a day (OS_PitCinderIguanaWarmth: ComfyTemperatureMin -20); cinder
+//    iguana smoked over smoke fern (OS_Dish_Signature_CinderIguanaSmoked, cooked, a stove too, with two smoke fern)
+//    gives them its basking calm (OS_PitCinderIguanaCalm: MentalBreakThreshold -0.06).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -209,6 +213,7 @@ namespace OpenSeas
         public const string VesperSashimiDef = "OS_Dish_Signature_Vesper", BraisedCloakDef = "OS_Dish_Signature_VesperCloak", VesperEyesDef = "OS_PitVesperEyes", VesperSlowDef = "OS_PitVesperSlow";
         public const string ClearSashimiDef = "OS_Dish_Signature_Clearblood", SaltBakedDef = "OS_Dish_Signature_ClearbloodSalt", ClearColdDef = "OS_PitClearbloodCold", ClearHeartDef = "OS_PitClearbloodHeart";
         public const string PlumeSashimiDef = "OS_Dish_Signature_Fleeceworm", SpringBoiledDef = "OS_Dish_Signature_FleecewormBoiled", FleeceBreathDef = "OS_PitFleecewormBreath", FleeceHeatDef = "OS_PitFleecewormFleece";
+        public const string TatakiDef = "OS_Dish_Signature_CinderIguana", FernSmokedDef = "OS_Dish_Signature_CinderIguanaSmoked", IguanaWarmDef = "OS_PitCinderIguanaWarmth", IguanaCalmDef = "OS_PitCinderIguanaCalm";
         public const string UniDef = "OS_Dish_Signature_Barrenmaker", TestSteamedDef = "OS_Dish_Signature_BarrenmakerSteamed", UrchinGripDef = "OS_PitBarrenmakerGrip", UrchinSpinesDef = "OS_PitBarrenmakerSpines";
         public const string CheekSashimiDef = "OS_Dish_Signature_Skygazer", StarCrustDef = "OS_Dish_Signature_SkygazerCrust", SkyEyesDef = "OS_PitSkygazerSight", SkySparkDef = "OS_PitSkygazerSpark";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
@@ -261,6 +266,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_SkygazerCrust", "Skygazer" },
             { "OS_Dish_Signature_Barrenmaker", "Barrenmaker" },
             { "OS_Dish_Signature_BarrenmakerSteamed", "Barrenmaker" },
+            { "OS_Dish_Signature_CinderIguana", "CinderIguana" },
+            { "OS_Dish_Signature_CinderIguanaSmoked", "CinderIguana" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -349,6 +356,7 @@ namespace OpenSeas
             if (dn == PlumeSashimiDef || dn == SpringBoiledDef) { FleecewormAte(p, dn == PlumeSashimiDef); return; }
             if (dn == CheekSashimiDef || dn == StarCrustDef) { SkygazerAte(p, dn == CheekSashimiDef); return; }
             if (dn == UniDef || dn == TestSteamedDef) { BarrenmakerAte(p, dn == UniDef); return; }
+            if (dn == TatakiDef || dn == FernSmokedDef) { IguanaAte(p, dn == TatakiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -659,6 +667,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Barrenmaker's dishes: " + e, 81241485); }
         }
 
+        // the Cinder Iguana's dishes: the tataki's warmth, the fern-smoked side's calm
+        static void IguanaAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? IguanaWarmDef : IguanaCalmDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten the Cinder Iguana's tataki, seared black on a stone from the gardens and red inside, and for a day they have its warmth: the cold does not get into them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten cinder iguana smoked over smoke fern, slow, the way it basks, and for a day they have its calm: nothing much bothers them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Cinder Iguana's dishes: " + e, 81241495); }
+        }
+
         // the Old Jaw's dishes: the usuzukuri's deep time, the plate roast's hide
         static void JawAte(Pawn p, bool raw)
         {
@@ -909,7 +934,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

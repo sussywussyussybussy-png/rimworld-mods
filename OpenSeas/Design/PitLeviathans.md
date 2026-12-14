@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-three.
+  are a minority: two of twenty-four.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -771,6 +771,46 @@ before it. The leviathan's road was not given one, because it already has its ow
   day (`OS_PitBarrenmakerGrip`: manipulation +0.10); the steamed roe its prickles (`OS_PitBarrenmakerSpines`: sharp
   armour +0.10).
 - **Built (14 Dec, cloud):** `Barrenmaker` in `PitBarrenmaker.cs`. Art `tools/cesspit-art/art_barrenmaker.py`.
+
+### 22. The Cinder Iguana — the lava gardens
+
+- **What it is:** what basks on the black glass of the lava gardens: a marine iguana as long as a ship, black as the
+  glass, its crest a row of spines like the teeth of a saw, its blunt old face crusted white with the salt it sneezes
+  out of its glands, as all marine iguanas do. It grazes the red weed off the hot rock. It is what the little marine
+  iguanas of the gardens would be if they never stopped growing.
+- **Why it comes:** a natural leviathan, not summoned, and ruled by the clock: it basks. It stirs while divers are in
+  the gardens, 0.012 a check, twice that by day; faster when the vents it basks on are broken (a hornito or a volcanic
+  bomb taken apart, 1); fastest when its little kin are killed (a marine iguana, 2). At 6 (4 once it has been driven
+  off), the omen.
+- **Omen:** every marine iguana in the gardens lifts its head at once and sneezes, a white puff each, and then they all
+  go flat on the rock and stay there.
+- **How it moves, the wade:** when the nearest diver is more than 12 off, or one move in four, it slips into a crack
+  and swims under the glass to them side to side, the way an iguana swims: the rock boils over it along a weaving line
+  (discs of 1.0 every 1.5, 7 apart from 110: burns 3-6, a stun of 10), and it comes up 3.2 from them in a gout of steam
+  (a disc of 2.3: burns 8-14, a stun of 30). Step off the weave.
+- **Moves:** *the tail lash* (a diver within 5: its tail comes round in a sweep of 220 degrees, twelve lanes 8 long,
+  0.7 half-wide, 8 apart from 80: blunt 10-16, a stun of 40; step into where the tail has already been), *the salt
+  sneeze* (a diver within 13: three fans of seven lanes over 56 degrees, four enraged, 15 long, every other fan turned
+  half a gap, 30 apart from 90: blunt 4-8, a stun of 25; stand in a gap, then step into the next), *the cinder shake*
+  (further off: sixteen cinders, 22 enraged, discs of 0.9 within 6.5 of them, 5 apart from 100: burns 5-9, a stun of
+  15; keep moving).
+- **Signature, the bask:** it goes flat on the hot rock and the heat comes up out of the floor round it in six rings
+  of eighteen discs, 3 out and 2 more a ring, 26 apart from 150, each ring with a gap of three that turns 40 degrees a
+  ring (burns 6-10, a stun of 25); at its last stand it sneezes every way at once as the last ring goes (fourteen lanes
+  all round, 16 long). Follow the gap out.
+- **Volley:** a fan, *it sneezes*. **Desperation:** ripples, *the whole floor steams*. **Surge:** *it comes up out of
+  the cracks in a gout of steam*. **Brood:** it sneezes a white cloud, and the gardens' marine iguanas come scrambling
+  over the rocks to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** its crest (`OS_PitCinderIguanaCrest`: the row of saw-tooth spines in the ridge of hide they grew from,
+  upright on a slab of the black glass, warm to the touch; the trophy of its trophy night), and what was in it and on
+  it: sea salt 15-30 (its glands), black glass 6-12, slate blocks 10-20, gold 2-5.
+- **Dishes (14 Dec):** *cinder iguana tataki* (raw inside: a loin seared black for a moment on a stone brought hot from
+  the gardens, sliced and fanned with ponzu and grated radish) and *cinder iguana smoked over smoke fern* (cooked, also
+  on a stove, with two smoke fern: a side smoked slow, the way it basks, until it is dark gold and flakes). The tataki
+  gives its eater its warmth for a day (`OS_PitCinderIguanaWarmth`: ComfyTemperatureMin -20); the smoked side its calm
+  (`OS_PitCinderIguanaCalm`: MentalBreakThreshold -0.06).
+- **Built (14 Dec, cloud):** `CinderIguana` in `PitCinderIguana.cs`. Art `tools/cesspit-art/art_cinderiguana.py`.
 
 ## The summoned
 
