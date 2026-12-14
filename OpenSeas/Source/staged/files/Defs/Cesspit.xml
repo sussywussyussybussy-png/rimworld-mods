@@ -6459,7 +6459,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PearlStar</defName>
     <label>pearl oystercatcher</label>
-    <description>A stocky oystercatcher, black above and pearly white below, with a long orange-red beak flattened like a knife. Little parties of them walk the giant clams of the cesspit's pearl beds, and now and then one swallows a pearl along with its dinner.</description>
+    <description>An oystercatcher grown into a fish: a stocky body black above, with a belly of real nacre that shines pink and green like the inside of a shell, black wing-fins barred white, a forked black tail and pink webbed paddles. Its long orange-red beak is flattened like a knife. Little parties of them work the giant clams of the cesspit's pearl beds, and now and then one swims off with a pearl held in the tip of its beak.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PearlStar</texPath>
     </graphicData>
@@ -6555,7 +6555,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BoneScorpion</defName>
     <label>bone giant petrel</label>
-    <description>A huge heavy giant petrel, white as the bones it walks among, with a massive pale hooked beak. By day it follows the leviathan's road in the cesspit from carcass to carcass, and at each one puts its wings out and drives everything else off.</description>
+    <description>A giant petrel grown into a fish: a deep heavy body white as the bones it lives among, flecked grey, with a massive pale hooked beak and the petrel's nostril tube along the top of it, long stiff wing-fins it holds out like an albatross, a forked tail and pink webbed paddles. By day it follows the leviathan's road in the cesspit from carcass to carcass, and at each one spreads its wing-fins and drives everything else off.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BoneScorpion</texPath>
     </graphicData>
@@ -7011,7 +7011,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WreckWraith</defName>
     <label>wreck potoo</label>
-    <description>A potoo, a night bird the grey of old wet timber, that sits bolt upright on a broken mast in the cesspit's ship graveyard with its eyes shut, exactly like the splintered spar. At night it calls, a long falling wail that divers have taken for the drowned. Its tail is a grey forked fin, a dorsal fin runs along its back and it has gills behind its wide beak, so it can sit on the mast under water as well as above it.</description>
+    <description>A potoo grown into something like a frogfish: a thick body the grey of old wet timber, grained and knotted, its fins split at the edges like broken wood, so that sitting on a broken mast in the cesspit's ship graveyard by day it is exactly a splintered spar. Its gape is as wide as its head, with pale gill frills inside, and its two huge eyes shine cold blue. At night it calls, a long falling wail that divers have taken for the drowned.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WreckWraith</texPath>
     </graphicData>
