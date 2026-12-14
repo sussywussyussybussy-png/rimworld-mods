@@ -564,7 +564,7 @@ namespace OpenSeas
             { "Fish_Pit_LadleEel", new[] { 0.513f, 0.513f, 0.201f, 0.188f, 0.473f } },
             { "Fish_Pit_LadybirdSnail", new[] { 0.616f, 0.616f, 0.295f, 0.482f, 0.616f } },
             { "Fish_Pit_LampCuttle", new[] { 0.527f, 0.500f, 0.161f, 0.527f, 0.482f } },
-            { "Fish_Pit_LampJaw", new[] { 0.688f, 0.670f, 0.384f, 0.491f, 0.688f } },
+            { "Fish_Pit_LampJaw", new[] { 0.951f, 0.951f, 0.594f, 0.670f, 0.951f } },
             { "Fish_Pit_LamplighterOctopus", new[] { 0.625f, 0.491f, 0.246f, 0.625f, 0.625f } },
             { "Fish_Pit_Lanternfish", new[] { 0.638f, 0.638f, 0.228f, 0.196f, 0.625f } },
             { "Fish_Pit_LanternJelly", new[] { 0.518f, 0.518f, 0.277f, 0.420f, 0.420f } },
