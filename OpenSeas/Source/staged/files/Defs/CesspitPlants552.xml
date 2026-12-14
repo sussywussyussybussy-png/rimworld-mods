@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 552 (14 Dec): sucker kelp for the kraken's lair, roe vine for the egg orchard, iris bloom for the eye, each its biome's own plant instead of the ink moss they shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SuckerKelp</defName>
+    <label>sucker kelp</label>
+    <description>Broad olive-brown ribbons of kelp that curl at their tips like the arms of the thing in the lair, with rows of pale suckers down their undersides that close on a passing hand and let it go again. Whether it grew to look like the kraken or the kraken was named for it, nobody in the lair can say.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>3</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SuckerKelp</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SuckerKelp</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SuckerKelp</defName>
+    <label>sucker kelp strips</label>
+    <description>Strips of sucker kelp folded sucker side up, rubbery and briny. Sliced thin and dressed with vinegar it eats like octopus that never had a mind of its own.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SuckerKelp</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_RoeVine</defName>
+    <label>roe vine</label>
+    <description>A pale pinkish vine that arches up out of the orchard silt and hangs its bunches of glossy orange eggs like grapes, each egg with a dark eye in it. They are not its eggs; something lays them in it, and the vine feeds on what hatches late. The eggs are good while they are fresh.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>4</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/RoeVine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_RoeVine</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_RoeVine</defName>
+    <label>roe</label>
+    <description>Loose orange roe stripped from a roe vine, every egg a bright bead that pops sweet and salty on the tongue. A spoonful over rice is a dish on its own.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/RoeVine</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_IrisBloom</defName>
+    <label>iris bloom</label>
+    <description>Blue-green leaves round a few tall stems, each holding up a white flower with a coloured eye in its heart, ringed with black petals like lashes. They turn after anything that moves near them, slowly, all together, and every colony that has walked through the eye has a story of being followed by a bed of them.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>5</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/IrisBloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_IrisBloom</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_IrisBloom</defName>
+    <label>iris buds</label>
+    <description>Closed iris buds, the white showing under a green lid. Steamed, they go soft and sweet like a lychee; nobody likes to eat the first one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/IrisBloom</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Nutrition>0.04</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
