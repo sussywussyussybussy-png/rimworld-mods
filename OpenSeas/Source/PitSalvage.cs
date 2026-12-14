@@ -1020,6 +1020,9 @@ namespace OpenSeas
             { "RoseBeds",      new[] { Y("Hay", 0, 1), Y("MedicineHerbal", 0, 1) } },                     // round 478: the rose garden
             { "RakedLeaves",   new[] { Y("Hay", 1, 3) } },                                               // round 478: by the keeper's hut
             { "RakedLeavesLit", new[] { Y("Hay", 1, 3) } },                                               // round 479: its night twin
+            { "ClayDiggings",  new[] { Y("Steel", 0, 1), Y("WoodLog", 0, 1) } },                            // round 480: the spade left in the clay pit
+            { "TrimmingCurls", new[] { Y("Cloth", 0, 1) } },                                             // round 480: the thrower's rag
+            { "Molehills",     new[] { Y("Silver", 0, 2) } },                                            // round 480: a coin turned up in the fields
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin

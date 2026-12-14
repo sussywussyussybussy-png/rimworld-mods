@@ -349,6 +349,43 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 480) still a tenth bare: the clay pit's floor, the throwing house between the wheels, the fields
+            // round about and the yard round the hole. In the clay pit the face cut back in steps by the spade, water
+            // lying in the cuts; under the wheels the curls of clay turned off the pots; molehills in the fields; and
+            // across the yard round the hole, boot prints in red clay walked from the pit to the kiln
+            ThingDef digD = F("ClayDiggings"), curlsD = F("TrimmingCurls"), moleD = F("Molehills"), printsD = F("ClayFootprints");
+            CellRect wheels = thr.ContractedBy(2);
+            for (int z = 9; z < p.H - 8; z += 5)
+                for (int x = 9; x < p.W - 8; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    TerrainDef t = c.GetTerrain(p.map);
+                    ThingDef what = null;
+                    if (!works.Contains(c))
+                    {
+                        if (c.z > works.maxZ + 6 && t == p.lo) { if (Chance(0.5f)) what = digD; }
+                        else if (t == p.main && Chance(0.16f)) what = moleD;
+                    }
+                    else if (wheels.Contains(c)) { if (t == p.main && Chance(0.55f)) what = curlsD; }
+                    else if (yard.Contains(c) && t == p.hi)
+                    {
+                        bool inside = false;
+                        for (int h = 0; h < houses.Length && !inside; h++) if (houses[h].ExpandedBy(1).Contains(c)) inside = true;
+                        if (!inside && c.InHorDistOf(p.mid, p.keep + 20f) && Chance(0.55f)) what = printsD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED ROPEWALK. "The long low shed running away into the dark a quarter of a mile, the big spinning wheel

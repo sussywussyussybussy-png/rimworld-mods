@@ -421,4 +421,57 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- round 480: the clay pit, the throwing house, the fields and the yard round the hole -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClayDiggings</defName>
+    <label>clay diggings</label>
+    <description>The floor of the drowned pottery's clay pit, where the face was cut back in steps by the spade a spit at a time, the marks of the blade still in the clay like the scoops of a spoon in butter, and grey water lying in the bottom cut. In one, a spade left standing with its handle broken off short; whoever broke it went for another and never came back for this one.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClayDiggings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TrimmingCurls</defName>
+    <label>clay trimmings</label>
+    <description>Curls of red clay on the floor of the drowned throwing house, under the wheels, turned off the feet of the pots when they were leather-hard and let fall, as a carpenter lets the shavings fall. A sponge dropped among them, gone hard, and a cutting wire with a wooden toggle at each end for taking the pots off the wheel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TrimmingCurls</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Molehills</defName>
+    <label>molehills</label>
+    <description>Molehills in the fields round the drowned pottery, the dark crumbled earth thrown up in heaps, as fresh as if the moles had been at it last night, though nothing has dug here for a long time. In one a sherd of red ware has come up with the earth: the potters' rubbish went out on the fields with the muck.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Molehills</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ClayFootprints</defName>
+    <label>clay footprints</label>
+    <description>Boot prints in red clay walked across the cobbles of the drowned pottery's yard, from the gate by the clay pit towards the kiln, fainter as the clay wore off the boots; in one place a long smear where whoever it was slipped, and caught themselves, and went on. Nobody ever swept them up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ClayFootprints</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
