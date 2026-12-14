@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXIV (PitStratumLifeLXIV.cs, 14 Dec): a fifth creature by night for the drowned bakery, the drowned lighthouse, the drowned cottage hospital and the drowned brewery. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PeelFlounder</defName>
+    <label>peel flounder</label>
+    <description>A peel flounder of the drowned bakery: a flounder shaped and coloured like a baker's wooden peel, pale wood charred at the edges by the oven mouth and dusted all over with flour, its tail drawn out long and narrow like the peel's handle, a crooked mouth and both eyes on the one side. At night it slides in under divers and lifts, the way the baker lifted the first batch out at three in the morning, and for a moment the whole place smells of warm bread. Good white meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PeelFlounder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>11.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WickTrimmer</defName>
+    <label>wick-trimmer shrimp</label>
+    <description>A wick-trimmer shrimp of the drowned lighthouse: a shrimp as clear as lamp glass, so that you see straight through it to the stair behind, with a little wick burning inside its head and two claws shaped exactly like a keeper's wick scissors. At night it goes over divers' lamps, snip, snip, so that they burn clean and white. Barely a mouthful, and it tastes faintly of paraffin.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WickTrimmer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RoundsCardinal</defName>
+    <label>night-rounds cardinalfish</label>
+    <description>A night-rounds cardinalfish of the drowned cottage hospital: a little red cardinalfish with the great dark eye of a night fish, a white band across its head like a nurse's cap and a small lamp glowing under its chin. At night it does the rounds of the drowned ward, and when a diver is very tired it hovers by them with its lamp turned low until they doze. Sweet, delicate meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RoundsCardinal</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CooperWrasse</defName>
+    <label>cooper wrasse</label>
+    <description>A cooper wrasse of the drowned brewery: a deep barrel of a wrasse, oak-brown in staves from head to tail, with two iron-grey hoops riveted round its body and a blunt mallet of a mouth. At night it goes over divers' worn kit with that mallet, tap, tap, all round, the way a cooper drives the hoops down a cask, and it holds the better for it. Firm meat, tasting faintly of oak.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CooperWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FirstBatch</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the first batch</label>
+        <description>A flounder as flat as a baker's peel slid in under my feet in the drowned bakery and lifted, and for a moment, under all that sea, the whole place smelled of warm bread, the first batch at three in the morning. I can still nearly smell it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>OS_PitTrimmedWick</defName>
+    <label>trimmed wick</label>
+    <description>A glass-clear shrimp with wick scissors for claws trimmed their lamp in the drowned lighthouse, the way the keeper did every night. It burns clean and white now, and they see further by it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.8, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
