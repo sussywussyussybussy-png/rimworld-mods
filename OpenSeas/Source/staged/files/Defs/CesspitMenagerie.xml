@@ -97,4 +97,45 @@
     <passability>Standable</passability>
   </ThingDef>
 
+  <!-- Round 466: the menagerie's handbills, muck heaps and spangles (PitPlaces2.cs, MenagerieLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Handbills</defName>
+    <label>handbills</label>
+    <description>The show's handbills, dropped on the way in by the crowd coming to see it: cream and yellow and pink paper printed in red and black, THE GREATEST MENAGERIE ON THE SEA and a lion or an elephant under it, curled at the corners, one with a muddy boot across it. The date on them is torn off. Taken apart: now and then a coin dropped with them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Handbills</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MuckHeaps</defName>
+    <label>muck heap</label>
+    <description>What was forked out from under the beasts on the tethering line and thrown to the side of the lane: dung and soiled straw in a heap, the fork's marks still in it, and a fly or two that have found it even down here. It is warm in the middle. Taken apart: straw, if you are not particular.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MuckHeaps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Spangles</defName>
+    <label>spangles</label>
+    <description>Spangles shaken off the riders' costumes as they went round the ring, gold and silver and magenta and teal discs lying in the sawdust, and now and then a torn length of braid still sewn with them. They catch the light of anything at all. Taken apart: a little silver, and once in a while gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Spangles</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
 </Defs>

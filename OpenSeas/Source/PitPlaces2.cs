@@ -717,6 +717,33 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 466) still bare: the ring itself, round the middle, where the riders went round and shook the spangles
+            // off their costumes into the sawdust; the way in, south of the common, where the crowd coming in dropped the
+            // show's handbills; and the lane east of the tethering line, where the muck was forked out from under the
+            // beasts. Never beside anything standing
+            ThingDef billD = F("Handbills"), muckD = F("MuckHeaps"), spangD = F("Spangles");
+            for (int sx = 8; billD != null && muckD != null && spangD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    float r = (p.V(c) - p.MidV).magnitude;
+                    ThingDef what;
+                    if (r < 17f) { what = spangD; if (!Chance(0.7f)) continue; }                                    // the ring
+                    else if (c.z < gz - 3 && Mathf.Abs(c.x - p.mid.x) <= 24) { what = billD; if (!Chance(0.45f)) continue; }   // the way in
+                    else if (c.x > p.mid.x + 71 && c.x < p.mid.x + 92 && c.z > gz && c.z < p.mid.z + 62) { what = muckD; if (!Chance(0.45f)) continue; }   // the east lane
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             p.Rim(4f);
         }
     }

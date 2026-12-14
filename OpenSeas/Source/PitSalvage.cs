@@ -978,6 +978,9 @@ namespace OpenSeas
             { "IrisCrypts",    new[] { Y("InsectJelly", 1, 2) } },        // round 465: the open eye's iris
             { "IrisFreckles",  new[] { Y("OS_PitGlass", 0, 1), Y("InsectJelly", 0, 1) } },
             { "CatchLights",   new[] { Y("OS_PitGlass", 0, 1) } },
+            { "Handbills",     new[] { Y("Silver", 0, 3) } },              // round 466: the menagerie's way in, lane and ring
+            { "MuckHeaps",     new[] { Y("Hay", 2, 6) } },
+            { "Spangles",      new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
             // the canal
