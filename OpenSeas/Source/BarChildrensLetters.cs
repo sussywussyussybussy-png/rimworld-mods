@@ -8,6 +8,15 @@
 // the bar goes quiet for it: everyone at the bar within RoundNear cells, the reader too, has OS_TheLetterReadOut (+2, a
 // day). The pane counts the letters and what is pinned with them, and who read the last one out. Saved per bar
 // (osLetterSeason, osLetterDay, osLettersPinned, osLetterPressed, osLetterReadBy). ErrorOnce 81241694.
+//
+// THE PEN FRIEND COMES (14 Dec, backlog 421). Every child who reads a letter out is remembered (kidsReaders, by id). The
+// summer one of them is grown, in the early evening (PenFrom to PenTo o'clock, one check in PenOdds, once a summer), a
+// young adult of the far house comes in with a trader going that way and asks at the counter for them by name: one of
+// the children who wrote. The two sit together under the pinned letters all evening, with their old letters laid out
+// between them by the host (a message; the grown reader has OS_PenFriendCame, +6 for three days). Every diner served
+// that evening hears some of it and goes home with the story in their review (PenStars better). Each reader's pen friend
+// comes once (penCame). The pane names those whose pen friends have come. Saved per bar (osLetterReaders, osPenCame,
+// osPenNames, osPenDay, osPenFor, osPenYear). ErrorOnce 81241711.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -26,6 +35,13 @@ namespace OpenSeas
         public int kidsLetterSeason = -1, kidsLetterDay = -1, kidsLetters;
         public List<string> kidsPressed = new List<string>();
         public string kidsReadBy;
+        public const int PenFrom = 16, PenTo = 19, PenOdds = 6;
+        public const float PenStars = 0.05f;
+        public const string PenMemory = "OS_PenFriendCame";
+        public List<int> kidsReaders = new List<int>(), penCame = new List<int>();
+        public List<string> penNames = new List<string>();
+        public int penDay = -1, penYear = -1;
+        public string penFor;
 
         void LettersExpose()
         {
@@ -34,7 +50,16 @@ namespace OpenSeas
             Scribe_Values.Look(ref kidsLetters, "osLettersPinned", 0);
             Scribe_Collections.Look(ref kidsPressed, "osLetterPressed", LookMode.Value);
             Scribe_Values.Look(ref kidsReadBy, "osLetterReadBy");
+            Scribe_Collections.Look(ref kidsReaders, "osLetterReaders", LookMode.Value);      // THE PEN FRIEND COMES (backlog 421)
+            Scribe_Collections.Look(ref penCame, "osPenCame", LookMode.Value);
+            Scribe_Collections.Look(ref penNames, "osPenNames", LookMode.Value);
+            Scribe_Values.Look(ref penDay, "osPenDay", -1);
+            Scribe_Values.Look(ref penFor, "osPenFor");
+            Scribe_Values.Look(ref penYear, "osPenYear", -1);
             if (kidsPressed == null) kidsPressed = new List<string>();
+            if (kidsReaders == null) kidsReaders = new List<int>();
+            if (penCame == null) penCame = new List<int>();
+            if (penNames == null) penNames = new List<string>();
         }
 
         static readonly string[] KidsPressed = { "a pressed flower off the hedge, white, gone thin as paper", "a pressed leaf off the hedge, still green at the veins",
@@ -75,6 +100,7 @@ namespace OpenSeas
         {
             if (diner == null || kidsLetterDay < 0 || GenDate.DaysPassed != kidsLetterDay || kidsReadBy != null || diner.DevelopmentalStage != DevelopmentalStage.Child || !Spawned) return "";
             kidsReadBy = diner.LabelShort;
+            if (!kidsReaders.Contains(diner.thingIDNumber)) kidsReaders.Add(diner.thingIDNumber);
             stars = Mathf.Min(5f, stars + KidsLetterStars);
             ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(KidsLetterMemory);
             int heard = 0;
@@ -103,7 +129,48 @@ namespace OpenSeas
             var parts = new List<string>();
             for (int k = 0; k < 4; k++) if (n[k] > 0) parts.Add(n[k] + " " + (n[k] == 1 ? one[k] : many[k]));
             sb.AppendLine("Pinned behind the counter, " + kidsLetters + " letter" + (kidsLetters == 1 ? "" : "s") + " from the children of " + (travelFrom ?? "the far house") + "'s house, pressed in them " + NameList(parts) + " off their hedge."
-                + (kidsReadBy != null ? " The last was read out to the bar by " + kidsReadBy + "." : kidsLetterDay == GenDate.DaysPassed ? " Today's waits for the first child at the bar to read it out." : ""));
+                + (kidsReadBy != null ? " The last was read out to the bar by " + kidsReadBy + "." : kidsLetterDay == GenDate.DaysPassed ? " Today's waits for the first child at the bar to read it out." : "")
+                + (penNames.Count > 0 ? " Grown, " + NameList(penNames) + " " + (penNames.Count == 1 ? "has" : "have") + " had a pen friend from the far house come to sit with them under the letters." : ""));
+        }
+
+        // THE PEN FRIEND COMES (backlog 421): the summer a child who read a letter out is grown, one who wrote to them comes
+        void PenFriendTick()
+        {
+            if (!Spawned || kidsReaders.Count == 0 || travelFrom == null) return;
+            if (BarProgress.SeasonIndex(Map) != 1) return;     // summer
+            int year = GenLocalDate.Year(Map);
+            if (penYear == year) return;
+            int hour = GenLocalDate.HourOfDay(Map);
+            if (hour < PenFrom || hour > PenTo || !Rand.Chance(1f / PenOdds)) return;
+            Pawn grown = null;
+            List<Pawn> cols = Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                Pawn p = cols[i];
+                if (p.Dead || p.DevelopmentalStage != DevelopmentalStage.Adult || !kidsReaders.Contains(p.thingIDNumber) || penCame.Contains(p.thingIDNumber)) continue;
+                grown = p; break;
+            }
+            if (grown == null) return;
+            penYear = year;
+            penDay = GenDate.DaysPassed;
+            penFor = grown.LabelShort;
+            penCame.Add(grown.thingIDNumber);
+            penNames.Add(grown.LabelShort);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(PenMemory);
+            if (t != null && grown.needs != null && grown.needs.mood != null) grown.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText(DrawPos, Map, "*asks for " + grown.LabelShort + "*", new Color(0.9f, 0.85f, 0.7f), 4f);
+            Messages.Message("A trader going " + travelFrom + "'s way stopped at " + Label + " this evening, and with them came a young one of " + travelFrom + "'s house, grown, who came up to the counter and asked for " + grown.LabelShort + " by name. They were one of the children who wrote. " + grown.LabelShort.CapitalizeFirst() + " read their letters out at this bar standing on the rung of a stool. The two of them are sitting together under the pinned letters, and the host has taken the old letters down and laid them out between them (" + kidsLetters + " of them), and they will be there all evening.",
+                new LookTargets(grown), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // every diner served that evening hears some of it, and goes home with the story
+        string PenFriendStory(Pawn diner, ref float stars)
+        {
+            if (diner == null || penDay < 0 || GenDate.DaysPassed != penDay || penFor == null || !Spawned || GenLocalDate.HourOfDay(Map) < PenFrom) return "";
+            stars = Mathf.Min(5f, stars + PenStars);
+            if (diner.LabelShort == penFor)
+                return ", and they hardly ate it, for talking: the one who wrote to them all those years sat beside them under the pinned letters, and the old letters were laid out between them, and they kept picking one up and reading a line of it aloud and the two of them laughing";
+            return ", and at the end of the counter all evening " + penFor + " sat with a young one from " + (travelFrom ?? "the far house") + "'s house who wrote to them as a child, their old letters laid out between them, reading bits out and laughing; everyone at the bar heard some of it, and it went home with them";
         }
     }
 }

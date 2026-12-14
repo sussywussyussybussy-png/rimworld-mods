@@ -9524,6 +9524,19 @@
   </ThoughtDef>
 
   <ThoughtDef>
+    <defName>OS_PenFriendCame</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my pen friend came</label>
+        <description>One of the children from the far house who used to write to us, grown now, came in with a trader and asked for me by name at the counter. We sat under the old letters all evening and read bits of them out to each other. I'd forgotten half of what I wrote. They hadn't.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
     <defName>OS_TheTravellersChild</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
