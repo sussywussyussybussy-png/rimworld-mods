@@ -170,4 +170,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 515: fallen organ pipes in the bone choir (PitPlacesF.cs, BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FallenPipes</defName>
+    <label>fallen organ pipes</label>
+    <description>Two or three pipes of the bone organ, fallen out of it some time and lying in the sand behind it where nobody comes: grey tin tubes as long as a diver, each with its flue mouth cut near the foot, sand drifted against them. Laid in the sand they still sound, faintly, a little flat, whenever the organ plays the note they used to. Taken apart: tin, which is to say steel.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FallenPipes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 515: hymn sheets in the bone choir (PitPlacesF.cs, BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_HymnSheets</defName>
+    <label>hymn sheets</label>
+    <description>Sheets of a hymnal come loose and settled in the choir's aisles and between the stalls, yellowed and soft, overlapping where the water laid them, ruled in staves with the notes still on them. Nobody up top knows the tune. The listeners say it is the one the choir hums, written down by somebody who heard it once and went back up to write it, and came down again with the pages.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/HymnSheets</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 515: vertebrae in the bone choir (PitPlacesF.cs, BoneLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_Vertebrae</defName>
+    <label>vertebrae</label>
+    <description>One great vertebra of the long dead, ivory, half sunk in the bone sand: the round body of it, the two wings out to the sides, the spine up the back and the hole the cord went through, big enough to put an arm in. They lie out on the sand a couple of paces apart in long slow curves, so that you can follow a whole backbone across the floor to where it goes under, and wonder what it was.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/Vertebrae</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

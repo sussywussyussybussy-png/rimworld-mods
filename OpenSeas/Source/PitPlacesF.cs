@@ -666,6 +666,59 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 515) the choir was bare down its aisles, and so was the sand behind the organ: sheets of the hymnal come
+            // loose and settled in the aisles and between the stalls; pipes fallen out of the organ lying in the sand behind
+            // it. Never by the hole, nor beside anything standing
+            ThingDef hymnD = F("HymnSheets"), pipeD = F("FallenPipes"), vertD = F("Vertebrae");
+            for (int sx = 7; hymnD != null && pipeD != null && sx < p.W - 7; sx += 4)
+                for (int sz = 7; sz < p.H - 7; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!c.InBounds(p.map) || !p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f)) continue;
+                    ThingDef what;
+                    if (Mathf.Abs(c.x - mx) <= 24 && c.z >= mz - half && c.z <= mz + half - 15) { if (!Chance(0.3f)) continue; what = hymnD; }
+                    else if (Mathf.Abs(c.x - mx) <= 34 && c.z > mz + half + 3) { if (!Chance(0.45f)) continue; what = pipeD; }
+                    else continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
+            // (round 515) and out on the bone sand, the spines of the long dead: a vertebra every two cells along a slow
+            // curve, seven to twelve of them, half sunk; never in the choir, nor by the hole, nor beside anything standing
+            int nSpine = 0;
+            for (int t = 0; vertD != null && t < 80 && nSpine < 7; t++)
+            {
+                IntVec3 s0 = PlaceSpot(p, 10, 12f).ToIntVec3();
+                if (Mathf.Abs(s0.x - mx) < 40 && Mathf.Abs(s0.z - mz) < half + 10) continue;
+                float ang = Rand.Range(0f, 360f);
+                Vector3 at = p.V(s0);
+                int len = Rand.RangeInclusive(7, 12), laid = 0;
+                for (int k = 0; k < len; k++, at += F_Dir(ang) * 2.2f, ang += Rand.Range(-14f, 14f))
+                {
+                    IntVec3 c = at.ToIntVec3();
+                    if (!c.InBounds(p.map) || !p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f) || (Mathf.Abs(c.x - mx) < 40 && Mathf.Abs(c.z - mz) < half + 10)) continue;
+                    bool ok = true;
+                    foreach (Vector3 o in shellAt) if ((o - p.V(c)).magnitude < 4f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, vertD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, vertD, c.x, c.z);
+                    laid++;
+                }
+                if (laid >= 4) nSpine++;
+            }
         }
 
         // ---------------------------------------------------------------- THE DROWNED GARDEN

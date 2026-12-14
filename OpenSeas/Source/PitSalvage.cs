@@ -597,6 +597,7 @@ namespace OpenSeas
             { "TarTracksLit", new[] { Y("Chemfuel", 0, 1) } },                                    // round 371: its night twin
             { "Knitbone",       new[] { Y("MedicineHerbal", 1, 2), Y("Hay", 0, 1) } },           // round 334: knitbone in the bone sand
             { "SoundingPlate",  new[] { Y("Steel", 2, 4) } },                                    // round 356: the listeners' plates in the bone sand
+            { "FallenPipes",    new[] { Y("Steel", 3, 6) } },                                    // round 515: the organ's fallen pipes, tin
             { "SoundingPlateLit", new[] { Y("Steel", 2, 4) } },                                   // round 359: its night twin
             { "HopperSalt",     new[] { Y("OS_SeaSalt", 2, 3) } },                               // round 336: hopper salt on the brine lake
             { "SaltPolygon",    new[] { Y("OS_SeaSalt", 2, 4) } },                               // round 365: salt polygons back from the brine lake
