@@ -15939,7 +15939,7 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Zodiac Ray's chart on the wall: " + e, 81241311); }
             try { if (!feast) stars = PitLeviathanDishes.OtherFace(this, diner, stars, ref why); }      // THE OTHER'S FACE (PitLeviathanDishes.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Other's face by the counter: " + e, 81241315); }
-            try { if (!feast) stars = BarHallOfTheDeep.Review(this, stars, ref why); }      // THE HALL OF THE DEEP: three or more of their trophies (BarHallOfTheDeep.cs, backlog 349)
+            try { if (!feast) stars = BarHallOfTheDeep.Review(this, diner, stars, ref why); }      // THE HALL OF THE DEEP: three or more of their trophies (BarHallOfTheDeep.cs, backlog 349)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the hall of the deep: " + e, 81241271); }
             try { if (!feast) stars = BarGrudgeJaw.Review(this, setDriver == null ? null : setDriver.cookName, stars, ref why); }      // THE GRUDGE TROPHY: the jaw of a fish that hunted a cook (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw on the wall: " + e, 81241330); }

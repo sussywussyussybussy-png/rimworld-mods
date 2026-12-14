@@ -32,6 +32,13 @@
 // name rises by ChalkFame. Ever after, while one who can tell the story of every one is on the map, every diner reviewed
 // there is told one of them (ToldStars). Kept in PitLeviathans.barServed ("Chalk:<bar>:<cook id>:<names done>" for
 // each cook, "ChalkNight:<bar>:<day>:<leviathan>:<cook>" for the night's). ErrorOnce as the hall's.
+//
+// THE STORY ASKED FOR (backlog 430, 14 Dec): a teller tells each diner the stories in the book's order, never one twice
+// till they have heard them all ("Heard:<bar>:<diner id>:<count>:<first day>:<first leviathan>"). A diner who has heard
+// every one, reviewed at the bar on the anniversary of the day they heard the first (every year after, to the day),
+// asks for that one again, by name; the teller tells it slower, and the diner puts them right on one detail, and is
+// right (AskedStars instead of a story; the diner remembers it, OS_Bar_TheStoryAskedFor; a message). Once a year each
+// ("Asked:<bar>:<diner id>:<year>").
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -42,9 +49,9 @@ namespace OpenSeas
 {
     public static class BarHallOfTheDeep
     {
-        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f;
+        public const float HallStars = 0.3f, HallEach = 0.1f, HallCap = 1.5f, HallFame = 1f, WholeFame = 3f, HookStars = 0.05f, HookFame = 1f, ChalkStars = 0.05f, ChalkFame = 1f, ToldStars = 0.05f, AskedStars = 0.15f;
         public const int ChalkFrom = 17;
-        public const string ToldThought = "OS_Bar_TellsTheDeep";
+        public const string ToldThought = "OS_Bar_TellsTheDeep", AskedThought = "OS_Bar_TheStoryAskedFor";
         public const int HallFrom = 3;
         static readonly int[] Milestones = { 3, 5, 8, 12, 16, 20, 25, 30, 40 };
         static string[] trophies;
@@ -82,7 +89,7 @@ namespace OpenSeas
         public static float Bonus(int n) { return n < HallFrom ? 0f : Mathf.Min(HallCap, HallStars + HallEach * (n - HallFrom)); }
 
         // in the review
-        public static float Review(Building_SushiBar bar, float stars, ref string why)
+        public static float Review(Building_SushiBar bar, Pawn diner, float stars, ref string why)
         {
             int n = Count(bar);
             if (n < HallFrom) return stars;
@@ -90,7 +97,7 @@ namespace OpenSeas
             Fame(bar, n);
             stars += Bonus(n);
             if (n < All.Length) Hook(bar, ref stars, ref why);
-            else Chalk(bar, ref stars, ref why);
+            else Chalk(bar, diner, ref stars, ref why);
             return stars;
         }
 
@@ -218,7 +225,7 @@ namespace OpenSeas
             return null;
         }
 
-        static void Chalk(Building_SushiBar bar, ref float stars, ref string why)
+        static void Chalk(Building_SushiBar bar, Pawn diner, ref float stars, ref string why)
         {
             PitLeviathans g = PitLeviathans.Get;
             if (g == null || bar.Map == null) return;
@@ -278,10 +285,57 @@ namespace OpenSeas
             }
             if (teller != null && (!tonight || parts[2] != teller.LabelShort))
             {
-                PitLeviathan l = names[Rand.Range(0, names.Count)];
+                if (diner == null || diner == teller) { stars += ToldStars; why += ", and was told by " + teller.LabelShort + " the whole story of " + names[Rand.Range(0, names.Count)].Name; return; }
+                int first; string firstKey;
+                int heard = Heard(g, bar, diner, out first, out firstKey);
+                int year = GenDate.DaysPassed / GenDate.DaysPerYear;
+                PitLeviathan asked = firstKey != null ? ByKey(firstKey) : null;
+                if (heard >= names.Count && asked != null && day > first && (day - first) % GenDate.DaysPerYear == 0 && !Asked(g, bar, diner, year))
+                {
+                    // THE STORY ASKED FOR: the first one again, by name, slower; and put right on one detail
+                    g.barServed.Add("Asked:" + bar.thingIDNumber + ":" + diner.thingIDNumber + ":" + year);
+                    string[] details = { "which way it turned first", "how many beats there were between", "what hour it was when it came", "who saw it first", "what colour the light was", "how long the last of it took" };
+                    string detail = details[Rand.Range(0, details.Length)];
+                    stars += AskedStars;
+                    why += ", and asked " + teller.LabelShort + " for " + asked.Name + "'s story again, the first they ever heard here, a year ago to the day, and had them tell it slower, and put them right on " + detail;
+                    ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(AskedThought);
+                    if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+                    Messages.Message(diner.LabelShort + " came into " + bar.LabelCap + " a year to the day after " + teller.LabelShort + " first told them a leviathan's story, and asked, by name, for that one again: " + asked.Name + "'s. " + teller.LabelShort + " told it slower this time, and " + diner.LabelShort + " stopped them halfway and put them right on " + detail + ", and they were right. The room has heard every story there is from the two of them now.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+                    return;
+                }
+                PitLeviathan l = names[heard % names.Count];
+                SetHeard(g, bar, diner, heard + 1, heard == 0 ? day : first, heard == 0 ? l.Key : firstKey);
                 stars += ToldStars;
-                why += ", and was told by " + teller.LabelShort + " the whole story of " + l.Name;
+                why += ", and was told by " + teller.LabelShort + " the whole story of " + l.Name + (heard + 1 == names.Count ? ", the last of them all they had not heard" : "");
             }
+        }
+
+        static int Heard(PitLeviathans g, Building_SushiBar bar, Pawn diner, out int first, out string firstKey)
+        {
+            first = 0; firstKey = null;
+            string pre = "Heard:" + bar.thingIDNumber + ":" + diner.thingIDNumber + ":";
+            for (int i = 0; i < g.barServed.Count; i++)
+            {
+                if (!g.barServed[i].StartsWith(pre, StringComparison.Ordinal)) continue;
+                string[] p = g.barServed[i].Substring(pre.Length).Split(':');
+                int n;
+                if (p.Length < 3 || !int.TryParse(p[0], out n) || !int.TryParse(p[1], out first)) return 0;
+                firstKey = p[2];
+                return n;
+            }
+            return 0;
+        }
+
+        static void SetHeard(PitLeviathans g, Building_SushiBar bar, Pawn diner, int n, int first, string firstKey)
+        {
+            string pre = "Heard:" + bar.thingIDNumber + ":" + diner.thingIDNumber + ":";
+            g.barServed.RemoveAll(delegate(string k) { return k.StartsWith(pre, StringComparison.Ordinal); });
+            g.barServed.Add(pre + n + ":" + first + ":" + firstKey);
+        }
+
+        static bool Asked(PitLeviathans g, Building_SushiBar bar, Pawn diner, int year)
+        {
+            return g.barServed.Contains("Asked:" + bar.thingIDNumber + ":" + diner.thingIDNumber + ":" + year);
         }
 
         static void Fame(Building_SushiBar bar, int n)
@@ -347,8 +401,18 @@ namespace OpenSeas
                 if (d >= names) tellers = tellers == null ? ours[i].LabelShort : tellers + ", " + ours[i].LabelShort;
                 else if (d > most) { most = d; who = ours[i].LabelShort; }
             }
+            int heardAll = 0;
+            string hp = "Heard:" + bar.thingIDNumber + ":";
+            for (int i = 0; i < g.barServed.Count; i++)
+            {
+                if (!g.barServed[i].StartsWith(hp, StringComparison.Ordinal)) continue;
+                string[] p = g.barServed[i].Substring(hp.Length).Split(':');
+                int n;
+                if (p.Length >= 2 && int.TryParse(p[1], out n) && n >= names) heardAll++;
+            }
             return (tellers != null ? " " + tellers + " can tell the story of every leviathan on the walls." : "")
-                + (who != null ? " " + who + " has gone over " + most + " of the " + names + " chalked names." : "");
+                + (who != null ? " " + who + " has gone over " + most + " of the " + names + " chalked names." : "")
+                + (heardAll > 0 ? " " + heardAll + (heardAll == 1 ? " diner has" : " diners have") + " heard every one." : "");
         }
     }
 }

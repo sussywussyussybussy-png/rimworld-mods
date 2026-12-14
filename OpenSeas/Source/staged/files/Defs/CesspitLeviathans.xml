@@ -3073,6 +3073,19 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The story asked for (BarHallOfTheDeep.cs, backlog 430). -->
+  <ThoughtDef>
+    <defName>OS_Bar_TheStoryAskedFor</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>asked for the first story again</label>
+        <description>A year to the day since they first told me one of the leviathans' stories at the bar, I asked for that one again, by name. They told it slower. I put them right on a bit of it, and I was right, and they laughed and said so.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <!-- The slayer's bowl (PitDeepBowl.cs, backlog 355). -->
   <ThoughtDef>
     <defName>OS_Bar_SlayersBowl</defName>
