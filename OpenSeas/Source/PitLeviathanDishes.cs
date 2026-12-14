@@ -272,6 +272,12 @@
 //    eater feels pain for a day as if through stone (OS_PitMournerNumb: pain x0.8); mourner usuzukuri
 //    (OS_Dish_Signature_MournerSashimi, sliced so thin the plate shows through, fanned, with her blanched skin and her
 //    liver; raw) and its eater has the stillness of stone for a day (OS_PitMournerStill: mental break threshold -0.04).
+//  - THE BISHOP (14 Dec): salt-baked bishop (OS_Dish_Signature_Bishop, a whole side of him packed in a crust of the
+//    cathedral's own salt and baked, the crust cracked open at the table; cooked, a stove too) and its eater's blood
+//    keeps itself clean for a day the way nothing rots in the cathedral (OS_PitBishopPreserved: blood filtration +0.1);
+//    bishop kobujime (OS_Dish_Signature_BishopKobujime, his white flesh cured between sheets of kelp until it takes a
+//    faint rose, sliced thin; raw) and its eater takes everything in for a day like a novice at the catechism
+//    (OS_PitBishopCatechism: learning +0.1).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -349,6 +355,7 @@ namespace OpenSeas
         public const string KnellNabeDef = "OS_Dish_Signature_Knell", KnellKurageDef = "OS_Dish_Signature_KnellKurage", KnellHumDef = "OS_PitKnellHum", KnellBeatDef = "OS_PitKnellBeat";
         public const string ShowcaseKorokkeDef = "OS_Dish_Signature_Showcase", ShowcaseSashimiDef = "OS_Dish_Signature_ShowcaseSashimi", ShowcaseStarDef = "OS_PitShowcaseStar", ShowcaseGlassDef = "OS_PitShowcaseGlass";
         public const string PaintedMareKabayakiDef = "OS_Dish_Signature_PaintedMare", PaintedMareNamerouDef = "OS_Dish_Signature_PaintedMareNamerou", PaintedMareGallopDef = "OS_PitPaintedMareGallop", PaintedMareRoundDef = "OS_PitPaintedMareRound";
+        public const string BishopBakedDef = "OS_Dish_Signature_Bishop", BishopKobujimeDef = "OS_Dish_Signature_BishopKobujime", BishopPreservedDef = "OS_PitBishopPreserved", BishopCatechismDef = "OS_PitBishopCatechism";
         public const string MournerSoupDef = "OS_Dish_Signature_Mourner", MournerSashimiDef = "OS_Dish_Signature_MournerSashimi", MournerNumbDef = "OS_PitMournerNumb", MournerStillDef = "OS_PitMournerStill";
         public const string ChaperoneGrillDef = "OS_Dish_Signature_Chaperone", ChaperoneNigiriDef = "OS_Dish_Signature_ChaperoneNigiri", ChaperoneVoiceDef = "OS_PitChaperoneVoice", ChaperonePoiseDef = "OS_PitChaperonePoise";
         public const string OrchardFatherLegsDef = "OS_Dish_Signature_OrchardFather", OrchardFatherGunkanDef = "OS_Dish_Signature_OrchardFatherGunkan", OrchardFatherReachDef = "OS_PitOrchardFatherReach", OrchardFatherBroodDef = "OS_PitOrchardFatherBrood";
@@ -455,6 +462,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_OrchardFather", "OrchardFather" },
             { "OS_Dish_Signature_OrchardFatherGunkan", "OrchardFather" },
             { "OS_Dish_Signature_Chaperone", "Chaperone" },
+            { "OS_Dish_Signature_Bishop", "Bishop" },
+            { "OS_Dish_Signature_BishopKobujime", "Bishop" },
             { "OS_Dish_Signature_Mourner", "Mourner" },
             { "OS_Dish_Signature_MournerSashimi", "Mourner" },
             { "OS_Dish_Signature_ChaperoneNigiri", "Chaperone" },
@@ -576,6 +585,7 @@ namespace OpenSeas
             if (dn == LeadingLadyKaraageDef || dn == LeadingLadyUsuDef) { LeadingLadyAte(p, dn == LeadingLadyUsuDef); return; }
             if (dn == PaintedMareKabayakiDef || dn == PaintedMareNamerouDef) { PaintedMareAte(p, dn == PaintedMareNamerouDef); return; }
             if (dn == OrchardFatherLegsDef || dn == OrchardFatherGunkanDef) { OrchardFatherAte(p, dn == OrchardFatherGunkanDef); return; }
+            if (dn == BishopBakedDef || dn == BishopKobujimeDef) { BishopAte(p, dn == BishopKobujimeDef); return; }
             if (dn == MournerSoupDef || dn == MournerSashimiDef) { MournerAte(p, dn == MournerSashimiDef); return; }
             if (dn == ChaperoneGrillDef || dn == ChaperoneNigiriDef) { ChaperoneAte(p, dn == ChaperoneNigiriDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
@@ -1078,6 +1088,23 @@ namespace OpenSeas
                 else Messages.Message(p.LabelShort + " has eaten high diver ei-hire, strips of the wing dried in the sun and grilled till they curl, with mayonnaise and shichimi, and for a day they have a spring in their step, as if they were always about to go off the top board.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the High Diver's dishes: " + e, 81241689); }
+        }
+
+        // the Bishop's dishes: the salt-baked side's clean blood, the kobujime's catechism
+        static void BishopAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? BishopCatechismDef : BishopPreservedDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten bishop kobujime, his white flesh cured rose between sheets of kelp and sliced thin, and for a day they take everything in like a novice at the catechism.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten salt-baked bishop, the crust of the cathedral's salt cracked open at the table, and for a day their blood keeps itself as clean as the cathedral, where nothing rots.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Bishop's dishes: " + e, 81241742); }
         }
 
         // the Mourner's dishes: the soup's stone numbness, the usuzukuri's stillness
@@ -1601,7 +1628,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "OrchardFather", OrchardFatherGunkanDef }, { "Chaperone", ChaperoneNigiriDef }, { "Mourner", MournerSashimiDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "OrchardFather", OrchardFatherGunkanDef }, { "Chaperone", ChaperoneNigiriDef }, { "Mourner", MournerSashimiDef }, { "Bishop", BishopKobujimeDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

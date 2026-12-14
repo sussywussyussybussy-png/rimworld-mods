@@ -323,6 +323,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Painted Mare's barker: " + e, 81241703); }
             try { OrchardFather.Killed(this); }                      // a hatchling, one of his, killed in the egg orchard (PitOrchardFather.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Orchard Father's hatchling: " + e, 81241712); }
+            try { Bishop.Killed(this); }                             // a saltfin, one of his flock, killed in the salt cathedral (PitBishop.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Bishop's saltfin: " + e, 81241739); }
             try { Mourner.Killed(this); }                            // a stonefish, one of hers, killed in the drowned hall (PitMourner.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Mourner's stonefish: " + e, 81241730); }
             try { Chaperone.Killed(this); }                          // a debutante mandarin, one of hers, killed in the drowned ballroom (PitChaperone.cs)

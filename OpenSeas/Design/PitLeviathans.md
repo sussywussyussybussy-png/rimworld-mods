@@ -1771,6 +1771,51 @@ statues in a ring, and count again and get one more, call her the Mourner.
     - steel 30-50 (the helmets)
     - gold 5-15 (the gilt off the books' clasps)
 
+### 49. The Bishop — the salt cathedral
+
+The sea bishop of the old bestiaries: an angel shark as long as the nave is wide, flat and broad-winged. He is white as
+rock salt and blushed rose along every edge like the cathedral's own stone. His back is crusted with salt crystals that
+glitter in the light under the floor. A fringe of skin flaps hangs round his head like the fringe of a cope, and a tall
+cleft crest rises between his eyes exactly like a mitre. He lies in the salt before the altar with only his eyes
+showing, so still the saltfin lick him like a pillar. The saltfin are his flock.
+
+- **Why he comes:**
+  - By himself while divers are in the cathedral, and more at vespers (five to eight in the evening), when the light
+    under the floor goes low and rose.
+  - Sooner when divers take apart the altar, the font, the confessional, the votives, the kneelers, the salt lamps, the
+    censer ash or the saints in their niches.
+  - Soonest when they kill a saltfin, one of his flock.
+  - Omen: every saltfin in the cathedral turns at once to face the altar, the light under the floor goes out and comes
+    back rose, and somewhere up in the lost roof a bell rings once. The cathedral has no bell.
+- **The censer:** a diver within 12, three times in five. He swings his mitred head like a censer on its chain, and a
+  lane of salt smoke swings out across the line to the diver and back, seven beats (burn, a stun). Enraged, two censers
+  swinging opposite ways. Step through the lane just after it swings past.
+- **The salting:** a diver within 26, three times in five. Salt comes down out of the lost roof on a chequered grid round
+  the diver, the black squares first and then the white (cut, a stun). Enraged, the black squares again after. Step
+  onto a square that has just been salted.
+- **The procession:** otherwise. The faithful come down the nave at the diver in three files of discs that walk forward
+  a step a beat (blunt, a stun). Enraged, five files. Stand between the files.
+- **Signature, the benediction:** a cross of salt light laid on the diver, a lane along the nave and a lane across it
+  (burn, a long stun), and a beat later a ring going out from where they cross. From the second phase a second cross
+  turned half-way. At his last stand, the salting after it. Get off the cross, then out of the ring.
+- **Volley:** "salt follows you down the nave", a trail (cut). **Desperation:** "the whole cathedral is blessed at
+  once", the cross.
+- **He fights to the end.**
+- **Dishes:**
+  - Salt-baked bishop. A whole side of him packed in a crust of the cathedral's own rose salt and egg white and baked,
+    the crust cracked open at the table. Cooked, a stove too. For a day, blood filtration +0.1: the eater's blood keeps
+    itself clean the way nothing rots in the cathedral.
+  - Bishop kobujime. His white flesh pressed between sheets of kelp until it turns faintly rose, sliced and laid in
+    rows like pews. Raw. For a day, learning +0.1: the eater takes everything in like a novice at the catechism.
+- **Slain:**
+  - His mitred head on a block of rose salt cut from the cathedral floor, with gold cords hanging from it like a
+    mitre's lappets (OS_PitBishopHead).
+  - What he was lying on in front of the altar:
+    - rock salt 60-100
+    - silver 40-70 (the censers and the plate)
+    - cloth 30-50 (the vestments of whoever was here)
+    - gold 10-20 (the gilt off the altar)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1864,5 +1909,5 @@ statues in a ring, and count again and get one more, call her the Mourner.
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec). The rest of the strata (the glass garden, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec). The rest of the strata (the glass garden, the underside...)
    are still without one.

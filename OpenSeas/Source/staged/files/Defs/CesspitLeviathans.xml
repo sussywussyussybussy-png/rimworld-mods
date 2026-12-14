@@ -10379,4 +10379,189 @@
     </recipeUsers>
   </RecipeDef>
 
+
+  <!-- ============================================================ The Bishop (the salt cathedral, more at vespers, sooner by taking apart its altar, font, confessional, votives, kneelers, lamps, censer ash or salt saints, soonest by killing a saltfin; PitBishop.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Bishop</defName>
+    <label>the Bishop</label>
+    <description>The sea bishop of the old bestiaries, and here he is real: an angel shark as long as the salt cathedral's nave is wide, flat and broad-winged, white as rock salt and blushed rose at every edge, his back crusted with salt crystals like a cope sewn with pearls, a fringe of skin round his head that streams behind him like vestments, and a tall cleft crest between his eyes like a mitre. He lies buried in the salt floor before the altar with only his eyes showing, and comes up out of it all at once. The saltfin are his flock. Baked in a crust of the cathedral's own salt he is sweet and clean.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Bishop</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitBishopHead</defName>
+    <label>the Bishop's mitre</label>
+    <description>The Bishop's head with its cleft crest and its fringe of skin, laid on a block of rose salt cut from the cathedral floor the way a mitre is laid on a cushion. The salt in his skin has kept him: he does not rot and he does not smell, and in a dim room the white of him seems to give off its own light.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitBishopHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Bishop</defName>
+    <label>salt-baked bishop</label>
+    <description>A whole side of the Bishop packed in a crust of the cathedral's own rose salt mixed with egg white and baked, and the crust cracked open at the table with the back of a knife so the steam comes up. Under it the white flesh is moist and sweet and only as salty as the sea. Whoever eats it keeps their blood as clean for a day as the cathedral, where nothing rots.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBishop</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_BishopKobujime</defName>
+    <label>bishop kobujime</label>
+    <description>The Bishop's white flesh pressed between sheets of kelp overnight until it takes a faint rose and the kelp's sweetness, then sliced thin and laid out in rows like pews, with a pinch of the cathedral's salt and a little grated wasabi. Whoever eats it takes everything in for a day like a novice at the catechism.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureBishopKobujime</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitBishopPreserved</defName>
+    <label>salt-kept</label>
+    <description>Salt-baked bishop, and for a day the eater's blood keeps itself clean the way nothing rots in the salt cathedral.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.96, 0.92, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>BloodFiltration</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitBishopCatechism</defName>
+    <label>catechised</label>
+    <description>Bishop kobujime, and for a day the eater takes everything in like a novice at the catechism.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.72, 0.76)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.1</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Bishop</defName>
+    <label>make salt-baked bishop</label>
+    <description>Pack a side of the Bishop in rose salt and egg white and bake it whole. Only his flesh will do, and only a practised cook should try.</description>
+    <jobString>Salt-baking the Bishop.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Bishop</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Bishop</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Bishop>1</OS_Dish_Signature_Bishop>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_BishopKobujime</defName>
+    <label>make bishop kobujime</label>
+    <description>Press the Bishop's flesh between sheets of kelp overnight until it turns faintly rose, and slice it thin. Only his flesh will do, and only a practised cook should try.</description>
+    <jobString>Slicing bishop kobujime.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Bishop</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Bishop</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_BishopKobujime>1</OS_Dish_Signature_BishopKobujime>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
