@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 587 (14 Dec): four more drowned places that grew nothing get a plant of their own (Defs/Cesspit.xml's generators): cathedral glasswort for the salt cathedral, sea pennywort for the wishing floor, tank fern for the upturned aquarium and sea milkwort for the drowned dairy. -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_CathedralGlasswort</defName>
+    <label>cathedral glasswort</label>
+    <description>Marsh glasswort grown up the salt cathedral's floor in stands of jointed succulent spires, green at the foot and going red at the tips like the glass in the high windows, and crusted all over with salt from the walls, so that where the light comes down on a stand of it the whole thing glitters. The salt-makers called it the cathedral's candles.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>8</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/CathedralGlasswort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_CathedralGlasswort</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>7</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_CathedralGlasswort</defName>
+    <label>cathedral glasswort</label>
+    <description>Bundles of the glasswort's jointed spires, red-tipped and crusted with salt. Crisp and salt as the sea; eaten raw, or blanched and buttered the way the marsh folk did it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/CathedralGlasswort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaPennywort</defName>
+    <label>sea pennywort</label>
+    <description>Navelwort grown up out of the wishing floor's drifts of coins, its round leaves on their long stalks glossy and dimpled in the middle where the stalk meets them, so like coins that divers reach for them; some have gone copper with age, like old pennies. People threw their wishes in on top of it for years.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaPennywort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaPennywort</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaPennywort</defName>
+    <label>sea pennywort</label>
+    <description>A handful of the pennywort's round, dimpled leaves, some green, some gone copper. Fleshy and cool, with a taste like cucumber; eaten raw in a salad.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaPennywort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_TankFern</defName>
+    <label>tank fern</label>
+    <description>Java fern that got out of the upturned aquarium's tanks and took over the floor, its rhizome gripping the driftwood ornaments that fell out with it, its long dark lance-shaped leaves swaying in the slow water, little new plantlets budding off the leaf tips the way it does in a good tank. The fish here keep it trimmed.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>6</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/TankFern</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_TankFern</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>9</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_TankFern</defName>
+    <label>tank fern</label>
+    <description>Long dark lance leaves of the tank fern, bundled. Tough and bitter raw; boiled twice, it eats like spinach.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/TankFern</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaMilkwort</defName>
+    <label>sea milkwort</label>
+    <description>Sea milkwort spread in a low creeping mat over the drowned dairy's yard, little fleshy leaves in pairs all along its stems and tiny pale pink flowers in their angles, and on every flower, somehow, a bead of something white, like a drop of milk that will not wash off. The dairymaids said cows grazing on it gave the best milk in the county.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaMilkwort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaMilkwort</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaMilkwort</defName>
+    <label>sea milkwort</label>
+    <description>A butter dish heaped with the milkwort's little fleshy leaves and pink flowers. Mild and salt-sweet; good in a cream sauce.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaMilkwort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
