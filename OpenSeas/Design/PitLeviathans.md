@@ -74,6 +74,16 @@ They follow the same rules as the big bosses up top:
     (*the cave comes down*), the Old Jaw (*the bones fall*, bite), the Zodiac Ray (*the sky falls*, burn).
   - **Cross**, four lanes out from it, square on and then cornerwise, by turns: the Ironfoot (*every vent at once*,
     burn), the Wreck-Borer (*the hull splits*, cut).
+- **Its volley** (`PitLeviathanMap.Volley`, 14 Dec): once enraged, between its signatures, it throws something
+  smaller and aimed every 520 ticks (380 at its last stand), never while it is spent, about to be, or within 200 ticks
+  of a signature. 7-12 damage, a 30-tick stun. No opening after it. Two kinds:
+  - **Fan**: five lanes (seven at its last stand) spread 12 degrees apart at the nearest diver, and 55 ticks later a
+    second fan turned half a step, its lanes in the gaps of the first. The Grotto Bull (*the horns sweep*), the
+    Ironfoot (*the jets*), the Wreck-Borer (*the splinters fly*), the Lash Viper (*the lashes fan*), the Old Jaw (*the
+    teeth scatter*), the Other (*the shards*).
+  - **Trail**: a disc dropped where the diver stands every 45 ticks, five times (seven at its last stand), so whoever
+    stands still is hit. The Lantern Thief (*the light follows you*), the Amber Sleeper (*the resin drips*), the
+    Steeple Crab (*the bell follows you*), the Listener (*it has your sound*), the Zodiac Ray (*a star for every step*).
 - The Pit Log lists each leviathan once met: how it was met, driven off and slain.
 
 ## The roster

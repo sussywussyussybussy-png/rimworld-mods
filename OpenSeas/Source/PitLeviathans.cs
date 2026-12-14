@@ -2182,6 +2182,10 @@ namespace OpenSeas
         }
         readonly Dictionary<string, int> sigNext = new Dictionary<string, int>();     // when each leviathan's signature is next (not saved)
         readonly Dictionary<string, int> openAt = new Dictionary<string, int>(), openEnd = new Dictionary<string, int>();     // THE OPENING (not saved)
+        readonly Dictionary<string, int> volNext = new Dictionary<string, int>();     // THE VOLLEY: when each is next (not saved)
+        readonly HashSet<string> volTold = new HashSet<string>();
+        readonly List<TrailDrop> trail = new List<TrailDrop>();                       // THE VOLLEY: a trail's drops still to come (not saved)
+        class TrailDrop { public int at; public Pawn by, on; public DamageDef how; public Color col; }
         readonly HashSet<string> openTold = new HashSet<string>();
 
         // a blow of the framework's own: warned on the floor, landing at fire
@@ -2389,6 +2393,98 @@ namespace OpenSeas
             openTold.Add(l.Key);
             Messages.Message("That took everything " + l.Name + " had: for a few seconds after a blow like that it is spent, slow and open, and anything that hits it hurts it more. Learn the moment, and hit it then.",
                 new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE VOLLEY (14 Dec): once it is enraged, between its signatures, it throws something smaller and aimed, every
+        // VolGap2 ticks (VolGap3 at its last stand), never while it is spent, about to be, or near a signature. Two kinds:
+        // the FAN, lanes spread out from it at the nearest diver (five, seven at its last stand) and a second fan turned
+        // half a step a moment later, so the gaps of the first are the lanes of the second: step sideways twice, or get
+        // clear; and the TRAIL, a disc dropped where a diver stands every TrailStep ticks, TrailDrops times (more at its
+        // last stand), so whoever stands still is hit: keep moving. The bodily ones fan; the uncanny ones trail. No
+        // opening after it: it is not a great blow. ErrorOnce 81241354 (the volley), 81241355 (the trail).
+        public const int VolGap2 = 520, VolGap3 = 380, VolFirst = 360, VolDmin = 7, VolDmax = 12, VolStun = 30;
+        public const int FanWarn = 110, FanWarnLast = 90, FanSecond = 55, TrailStep = 45, TrailWarn = 70, TrailDrops = 5, TrailDropsLast = 7;
+        public const float FanStep = 12f, FanReach = 24f, TrailR = 1.6f;
+        const int VolFan = 0, VolTrail = 1;
+
+        static void VolOf(PitLeviathan l, out int kind, out string name, out DamageDef how, out Color col)
+        {
+            switch (l.GetType().Name)
+            {
+                case "LanternThief": kind = VolTrail; name = "the light follows you"; how = DamageDefOf.Burn; col = new Color(0.45f, 0.75f, 1f); return;
+                case "GrottoBull": kind = VolFan; name = "the horns sweep"; how = DamageDefOf.Blunt; col = new Color(0.75f, 0.9f, 1f); return;
+                case "Ironfoot": kind = VolFan; name = "the jets"; how = DamageDefOf.Burn; col = new Color(1f, 0.5f, 0.2f); return;
+                case "AmberSleeper": kind = VolTrail; name = "the resin drips"; how = DamageDefOf.Blunt; col = new Color(1f, 0.75f, 0.3f); return;
+                case "WreckBorer": kind = VolFan; name = "the splinters fly"; how = DamageDefOf.Cut; col = new Color(0.8f, 0.7f, 0.55f); return;
+                case "LashViper": kind = VolFan; name = "the lashes fan"; how = DamageDefOf.Cut; col = new Color(0.6f, 1f, 0.4f); return;
+                case "SteepleCrab": kind = VolTrail; name = "the bell follows you"; how = DamageDefOf.Blunt; col = new Color(1f, 0.85f, 0.5f); return;
+                case "OldJaw": kind = VolFan; name = "the teeth scatter"; how = DamageDefOf.Bite; col = new Color(0.9f, 0.85f, 0.7f); return;
+                case "Listener": kind = VolTrail; name = "it has your sound"; how = DamageDefOf.Blunt; col = new Color(0.6f, 0.8f, 1f); return;
+                case "ZodiacRay": kind = VolTrail; name = "a star for every step"; how = DamageDefOf.Burn; col = new Color(1f, 0.9f, 0.5f); return;
+                case "TheOther": kind = VolFan; name = "the shards"; how = DamageDefOf.Cut; col = new Color(0.85f, 0.8f, 1f); return;
+                default: kind = VolFan; name = "a volley"; how = DamageDefOf.Blunt; col = new Color(1f, 0.6f, 0.4f); return;
+            }
+        }
+
+        void Volley(PitLeviathan l, PitLeviathanRecord r, int now)
+        {
+            Pawn p = r.pawn;
+            if (p == null || !p.Spawned || p.Dead || p.Downed || r.state != PitLeviathanRecord.Here || r.inside != null || r.phase < 2) return;
+            int next;
+            if (!volNext.TryGetValue(l.Key, out next)) { volNext[l.Key] = now + VolFirst; return; }
+            if (now < next) return;
+            int sn;
+            bool busy = openAt.ContainsKey(l.Key) || openEnd.ContainsKey(l.Key) || (sigNext.TryGetValue(l.Key, out sn) && sn - now < 200);
+            if (busy) { volNext[l.Key] = now + 60; return; }
+            List<Pawn> ds = Divers(p, 30f);
+            if (ds.Count == 0) { volNext[l.Key] = now + 120; return; }
+            Pawn t = ds[0];
+            bool last = r.phase >= 3;
+            int kind; string name; DamageDef how; Color col;
+            VolOf(l, out kind, out name, out how, out col);
+            if (kind == VolFan)
+            {
+                Vector3 c = p.DrawPos, to = t.DrawPos - c; to.y = 0f;
+                float aim = to.sqrMagnitude < 0.01f ? Rand.Range(0f, 360f) : to.AngleFlat();
+                int n = last ? 7 : 5, warn = last ? FanWarnLast : FanWarn;
+                for (int pass = 0; pass < 2; pass++)
+                    for (int k = 0; k < n; k++)
+                    {
+                        float a = aim + (k - (n - 1) * 0.5f) * FanStep + pass * FanStep * 0.5f;
+                        Vector3 dir = Vector3Utility.FromAngleFlat(a);
+                        Lane(p, c + dir * 2.5f, c + dir * FanReach, 0.9f, warn + pass * FanSecond, how, VolDmin, VolDmax, VolStun, col);
+                    }
+            }
+            else
+            {
+                int drops = last ? TrailDropsLast : TrailDrops;
+                for (int k = 0; k < drops; k++)
+                {
+                    TrailDrop d = new TrailDrop();
+                    d.at = now + k * TrailStep; d.by = p; d.on = t; d.how = how; d.col = col;
+                    trail.Add(d);
+                }
+            }
+            volNext[l.Key] = now + (last ? VolGap3 : VolGap2) + Rand.Range(0, 120);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2.4f), map, "*" + name + "*", col, 3.5f);
+            if (volTold.Contains(l.Key)) return;
+            volTold.Add(l.Key);
+            Messages.Message(kind == VolFan
+                ? l.Name.CapitalizeFirst() + " throws a fan of blows at " + t.LabelShort + " (" + name + "), and a second fan after it set in the gaps of the first: step aside twice, or get well clear."
+                : l.Name.CapitalizeFirst() + " marks where " + t.LabelShort + " stands, and again, and again (" + name + "): whoever stands still under it is hit. Keep moving.",
+                new LookTargets(t), MessageTypeDefOf.ThreatSmall, false);
+        }
+
+        void Trail(int now)
+        {
+            for (int i = trail.Count - 1; i >= 0; i--)
+            {
+                TrailDrop d = trail[i];
+                if (now < d.at) continue;
+                trail.RemoveAt(i);
+                if (d.by == null || d.on == null || !d.by.Spawned || d.by.Dead || d.by.Map != map || !d.on.Spawned || d.on.Dead || d.on.Downed || d.on.Map != map) continue;
+                Disc(d.by, d.on.DrawPos, TrailR, TrailWarn, d.how, VolDmin, VolDmax, VolStun, d.col);
+            }
         }
 
         void Roar(PitLeviathan l, PitLeviathanRecord r, bool last)
@@ -2607,6 +2703,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's signature: " + e, 81241320); }
                     try { Opening(l, r, now); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's opening: " + e, 81241334); }
+                    try { Volley(l, r, now); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's volley: " + e, 81241354); }
                     continue;
                 }
                 if (r.state != PitLeviathanRecord.Asleep && r.state != PitLeviathanRecord.Omen)
@@ -2619,6 +2717,8 @@ namespace OpenSeas
                 if (now % 250 >= 30) continue;
                 l.BuildUp(map, r, this);
             }
+            try { Trail(now); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's trail: " + e, 81241355); }
             for (int i = marks.Count - 1; i >= 0; i--) if (now > marks[i].fire + 20) marks.RemoveAt(i);
         }
 
