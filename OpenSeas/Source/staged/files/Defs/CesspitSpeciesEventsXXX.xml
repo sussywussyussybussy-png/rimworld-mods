@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXX (PitSpeciesEventsXXX.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TheLaunch</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a boat launched</label>
+        <description>In the drowned boatyard the half-built boat, caulked tight at last, slid off her cradle and down the slipway into the dark with nobody touching her. We cheered her off. I hope she floats, wherever she has gone.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
