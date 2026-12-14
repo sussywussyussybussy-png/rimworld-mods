@@ -365,7 +365,7 @@ def smoker_top():
     return im
 
 
-save_all('Fish_Pit_MillstoneRay', millray(math.pi / 2), millray(0.0))
+# redrawn in art_redraw593.py: save_all('Fish_Pit_MillstoneRay', millray(math.pi / 2), millray(0.0))
 save_all('Fish_Pit_CreamSkimmer', skim_side(), skim_top())
 save_all('Fish_Pit_SplicingEel', splice_side(), splice_top())
 save_all('Fish_Pit_SmokerFish', smoker_side(), smoker_top())

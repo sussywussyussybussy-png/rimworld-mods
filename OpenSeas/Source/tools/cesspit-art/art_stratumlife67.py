@@ -325,6 +325,6 @@ def anemone_top(rnd):
 
 
 save_all('Fish_Pit_WeddingShrimp', wed_side(random.Random(6701)), wed_top(random.Random(6701)))
-save_all('Fish_Pit_WatchmanGrouper', grouper_side(random.Random(6702)), grouper_top(random.Random(6702)))
+# redrawn in art_redraw593.py: save_all('Fish_Pit_WatchmanGrouper', grouper_side(random.Random(6702)), grouper_top(random.Random(6702)))
 save_all('Fish_Pit_BlubberSquatLobster', lobster_side(random.Random(6703)), lobster_top(random.Random(6703)))
 save_all('Fish_Pit_HoarfrostAnemone', anemone_side(random.Random(6704)), anemone_top(random.Random(6704)))

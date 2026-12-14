@@ -392,5 +392,5 @@ def croc_top():
 
 
 save_all('Fish_Pit_StrikeShark', buffalo_side(), buffalo_top())
-save_all('Fish_Pit_TarCroc', croc_side(), croc_top())
+# redrawn in art_redraw593.py: save_all('Fish_Pit_TarCroc', croc_side(), croc_top())
 print('ok')

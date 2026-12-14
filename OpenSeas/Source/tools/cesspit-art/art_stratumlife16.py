@@ -270,6 +270,6 @@ def eider():
 
 k = velella(); save_all('Fish_Pit_Velella', rot90(rot90(rot90(k))), k)
 e = sprat(); save_all('Fish_Pit_MurmurSprat', e, rot90(e))
-k = clingfish(); save_all('Fish_Pit_Clingfish', rot90(rot90(rot90(k))), k)
+# redrawn in art_redraw593.py: k = clingfish(); save_all('Fish_Pit_Clingfish', rot90(rot90(rot90(k))), k)
 e = eider(); save_all('Fish_Pit_EiderDuck', e, rot90(e))
 print('ok')
