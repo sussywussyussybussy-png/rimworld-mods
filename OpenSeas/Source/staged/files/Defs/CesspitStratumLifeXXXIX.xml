@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXIX (PitStratumLifeXXXIX.cs, 14 Dec): four creatures by night. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MillstoneRay</defName>
+    <label>millstone ray</label>
+    <description>A millstone ray of the drowned watermill: a round grey ray, heavy and gritty to the touch, its back cut in furrows from the middle out exactly like the dressing of a millstone, with a hole in the middle where the spindle would go. At night it lies on the bedstone under the hopper and turns, slowly, as the wheel outside turns on no water at all.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MillstoneRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CreamSkimmer</defName>
+    <label>cream skimmer</label>
+    <description>A cream skimmer of the drowned dairy: a flat pale fish the colour of top-of-the-milk, with a long lower jaw shaped like a skimming ladle, holes and all. At night it goes along the cool slate shelves taking the cream off the milk pans, and leaves the pails full for whoever comes.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CreamSkimmer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SplicingEel</defName>
+    <label>splicing eel</label>
+    <description>A splicing eel of the drowned ropewalk: a long brown eel laid up in three strands from head to tail exactly like a hawser, the end of its snout frayed out into hemp. At night it takes a turn of yarn on the hook of the jack and walks backwards down the long shed, a quarter of a mile, paying it out.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SplicingEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SmokerFish</defName>
+    <label>smoker fish</label>
+    <description>A smoker fish of the drowned apiary: a little round fish the dull tin colour of a beekeeper's smoker, its sides pleated like bellows that work as it swims, and from the spout of its snout a thread of cool white smoke that smells of burnt sacking. The bees in the skeps go quiet in it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SmokerFish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

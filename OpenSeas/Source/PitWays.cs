@@ -595,6 +595,10 @@ namespace OpenSeas
             { "Fish_Pit_ForecastFlounder", Curious },        // it comes to be read
             { "Fish_Pit_OilCanPuffer", Spines | Venom },     // a puffer: it blows up into a ball of tin spines, and its flesh is poison
             { "Fish_Pit_CaulkingEel", Shy },                 // into the seam it came out of
+            { "Fish_Pit_MillstoneRay", Curious },            // it comes to grind you something
+            { "Fish_Pit_CreamSkimmer", Shy },                // back behind the milk pans
+            { "Fish_Pit_SplicingEel", Curious },             // it comes to walk the ropewalk with you
+            { "Fish_Pit_SmokerFish", Shy },                  // a puff of smoke and it is gone
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
