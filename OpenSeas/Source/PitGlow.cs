@@ -47,9 +47,9 @@ namespace OpenSeas
             { "Fish_Pit_Sunsucker", new ColorInt(255, 196, 90, 0) },         // round 1158: the sun it drank
             { "Fish_Pit_LamplighterOctopus", new ColorInt(255, 214, 140, 0) },     // round 1155: the lamps it carries
             { "Fish_Pit_AuroraStar", new ColorInt(120, 255, 190, 0) },
-            { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder bombardier beetle (redesign 54)
+            { "Fish_Pit_CinderCrab", new ColorInt(255, 120, 50, 0) },      // a cinder pistol shrimp (redesign 54, redraw 584)
             { "Fish_Pit_LavaNewt", new ColorInt(255, 110, 40, 0) },
-            { "Fish_Pit_SulphurBell", new ColorInt(240, 230, 110, 0) },     // a sulphur fire beetle (redesign 55)
+            { "Fish_Pit_SulphurBell", new ColorInt(240, 230, 110, 0) },     // a sulphur lantern squid (redesign 55, redraw 584)
             { "Fish_Pit_VeilJelly", new ColorInt(190, 150, 255, 0) },       // a veil gossamer worm (redesign 59)
             { "Fish_Pit_CloakSquid", new ColorInt(150, 120, 255, 0) },      // a cloak spectral bat: the curtain's light on it (redesign 59)
             { "Fish_Pit_CometCrab", new ColorInt(200, 230, 255, 0) },

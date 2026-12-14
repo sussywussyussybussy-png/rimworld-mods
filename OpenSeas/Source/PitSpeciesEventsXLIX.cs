@@ -239,7 +239,7 @@ namespace OpenSeas
             seen.Add("brine");
             Give(map, who.Position, "Kibble", CystFeed);
             MoteMaker.ThrowText(who.DrawPos, map, "*eggs*", new Color(0.8f, 0.6f, 0.4f), 3.5f);
-            Messages.Message("Along the shore of the brine lake the brine shrimp swarm has left a drift of its eggs, dry brown grains like sand that will keep for years and hatch the moment they are wet again. " + who.LabelShort + " has scooped up a sack of them. The colony's animals will eat them gladly.",
+            Messages.Message("Along the shore of the brine lake the brine fire amphipods' rafts have left a drift of their eggs, dry brown grains like sand that will keep for years and hatch the moment they are wet again. " + who.LabelShort + " has scooped up a sack of them. The colony's animals will eat them gladly.",
                 new LookTargets(who), MessageTypeDefOf.PositiveEvent, false);
         }
     }

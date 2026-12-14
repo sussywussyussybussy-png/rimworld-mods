@@ -17,7 +17,7 @@
 // LeadMin to LeadMax cells away (an unread one if there is one), and calls from it; when it comes within PitWays'
 // Curious reach of a diver it comes back to them, and goes off to the shelf again, as honeyguides do. For LeadTicks,
 // the first diver who comes within Found of that shelf finds, behind the books, the librarian's drawer of candle ends,
-// hidden there to read by after the lamps were out; the page cockroaches within Scatter of it all go at once in the
+// hidden there to read by after the lamps were out; the page sea slaters within Scatter of it all go at once in the
 // light, and the bird has the wax. The diver has "followed the honeyguide" (OS_PitThought_FollowedTheHoneyguide, +3).
 // The first time ever (PitLog.libraryCandle) one stub is still alight, and comes home with a letter: the librarian's
 // candle (OS_PitLibraryCandle, Building_PitLibraryCandle, minified, a small warm light that does not burn down). Every
@@ -260,7 +260,7 @@ namespace OpenSeas
             if (roaches > 0) MoteMaker.ThrowText(shelf.DrawPos, map, "*scatter*", new Color(0.8f, 0.7f, 0.55f), 2f);
             if (bird != null) MoteMaker.ThrowText(bird.DrawPos, map, "*the wax*", new Color(0.95f, 0.85f, 0.5f), 3f);
             PitThoughts.Give(p, GuideThought);
-            string roach = roaches > 0 ? " The page cockroaches eating the spines all went at once in the light, every way." : "";
+            string roach = roaches > 0 ? " The page sea slaters eating the spines all went at once in the light, every way." : "";
             string had = bird != null ? " The honeyguide has the wax: that was the arrangement." : " There was no bird to give the wax to.";
             PitLog log = PitLog.Get;
             ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail(CandleDef);

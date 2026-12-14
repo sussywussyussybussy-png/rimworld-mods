@@ -94,12 +94,12 @@ namespace OpenSeas
             // ---- layer 4
             new PitBiome(4, 0, "Vents", "the brine vents", "The water is hot. Crusts of rust-red mineral ring vents in the floor that breathe out a shimmer, and the stone is black.",
                 A("Fish_Pit_AshTetra", "Fish_Pit_BoilingBream", "Fish_Pit_PompeiiWorm", "Fish_Pit_SarcasticFringehead", "Fish_Pit_VentMussel"), A("Fish_Pit_VentEel", "Fish_Pit_EmberGoby", "Fish_Pit_YetiCrab", "Fish_Pit_VentShrimp")),
-            // Fish_Pit_CinderCrab is a cinder bombardier beetle and Fish_Pit_MagmaWyrm a magma giant centipede since redesign 54 (9 Dec).
+            // Fish_Pit_CinderCrab is a cinder bombardier beetle (a cinder pistol shrimp since redraw 584) and Fish_Pit_MagmaWyrm a magma giant centipede since redesign 54 (9 Dec).
             new PitBiome(4, 1, "Lava", "the lava gardens", "Black glass and glowing cracks; rock that is still deciding whether to be liquid. The water boils where it touches.",
                 A("Fish_Pit_CinderCrab", "Fish_Pit_EmberIsopod", "Fish_Pit_PumiceFish", "Fish_Pit_MarineIguana", "Fish_Pit_ScalyfootSnail"), A("Fish_Pit_LavaNewt", "Fish_Pit_MagmaWyrm", "Fish_Pit_ObsidianRay", "Fish_Pit_Hammerhead")),
             new PitBiome(4, 2, "Tar", "the tar pits", "Pools of black tar that seep up from below and hold on to whatever steps in, ringed with the bones of what did.",
                 A("Fish_Pit_TarBeetle", "Fish_Pit_PitchConch", "Fish_Pit_SpikeSalmon", "Fish_Pit_PetroleumFly", "Fish_Pit_SeepMussel"), A("Fish_Pit_TarCroc", "Fish_Pit_Basilosaurus", "Fish_Pit_PitchLamprey", "Fish_Pit_Hagfish")),
-            // Fish_Pit_BrimstoneShrimp is a brimstone alkali fly and Fish_Pit_SulphurBell a sulphur fire beetle since redesign 55 (9 Dec).
+            // Fish_Pit_BrimstoneShrimp is a brimstone alkali fly and Fish_Pit_SulphurBell a sulphur fire beetle since redesign 55 (9 Dec; a sulphur lantern squid since redraw 584).
             new PitBiome(4, 3, "Sulphur", "the sulphur springs", "Yellow crusts and springs of hot, sour water, and a smell that comes through any helmet.",
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus", "Fish_Pit_GiantTubeworm", "Fish_Pit_SulphurEel"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
@@ -118,7 +118,7 @@ namespace OpenSeas
             // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
                 A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish", "Fish_Pit_Bristlemouth", "Fish_Pit_Tubeshoulder"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw", "Fish_Pit_Atolla")),
-            // Fish_Pit_BrineShrimp is a brine fire ant, Fish_Pit_BrineCrab a brine sanderling and Fish_Pit_BrineSkater a brine basilisk since redesign 60 (9 Dec).
+            // Fish_Pit_BrineShrimp is a brine fire ant (a brine fire amphipod since redraw 584), Fish_Pit_BrineCrab a brine sanderling and Fish_Pit_BrineSkater a brine basilisk since redesign 60 (9 Dec).
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",
                 A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab", "Fish_Pit_Coffinfish", "Fish_Pit_CuskEel"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater", "Fish_Pit_SeaToad")),
             // Fish_Pit_LatticeCrab is a lattice carrier shell since redesign 61 (9 Dec).
@@ -160,7 +160,7 @@ namespace OpenSeas
             // Fish_Pit_MarbleCrab is a marble fairy tern, Fish_Pit_MosaicFish a mosaic quail, Fish_Pit_HallWarden a hall entelodont, Fish_Pit_PlinthOctopus a plinth baboon and Fish_Pit_Sexton a sexton naked mole-rat since redesign 72 (9 Dec). Redraw 565 (14 Dec) made the mosaic quail a round quail-fish tiled in square scales, with a plume of a dorsal fin.
             new PitBiome(9, -1, "Hall", "the drowned hall", "A hall of cut stone with no roof and no end, and statues standing in it in rows: of divers, in old suits, all facing down.",
                 A("Fish_Pit_MarbleCrab", "Fish_Pit_MosaicFish", "Fish_Pit_Batfish", "Fish_Pit_Stonefish", "Fish_Pit_FriezeWrasse"), A("Fish_Pit_HallWarden", "Fish_Pit_PlinthOctopus", "Fish_Pit_Sexton", "Fish_Pit_VigilPinecone")),
-            // Fish_Pit_PageLouse is a page cockroach, Fish_Pit_Archivist an archivist giant anteater (an archivist orangutan since redesign 76), Fish_Pit_ShelfMoray a shelf book scorpion and Fish_Pit_CandleJelly a candle honeyguide since redesign 73 (9 Dec).
+            // Fish_Pit_PageLouse is a page cockroach (a page sea slater since redraw 584), Fish_Pit_Archivist an archivist giant anteater (an archivist orangutan since redesign 76), Fish_Pit_ShelfMoray a shelf book scorpion and Fish_Pit_CandleJelly a candle honeyguide since redesign 73 (9 Dec).
             new PitBiome(9, -1, "Library", "the drowned library", "Shelves of books, toppled and standing, in aisles that go further than the light does. The books are swollen but whole, and written in nothing anyone can read.",
                 A("Fish_Pit_PageLouse", "Fish_Pit_Quillfish", "Fish_Pit_Archivist", "Fish_Pit_PaperNautilus", "Fish_Pit_CatalogueBlenny"), A("Fish_Pit_InkSquid", "Fish_Pit_ShelfMoray", "Fish_Pit_CandleJelly", "Fish_Pit_TelescopeOctopus", "Fish_Pit_BookmarkPipefish")),
             // Fish_Pit_GlassSnail is a glass kakapo, Fish_Pit_Jewelfish a jewel treehopper and Fish_Pit_Lighteater a light-eater aye-aye since redesign 74 (9 Dec).

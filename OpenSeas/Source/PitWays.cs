@@ -793,7 +793,7 @@ namespace OpenSeas
             { "Fish_Pit_EmberGoby", Scald },                 // a bite like a coal
             { "Fish_Pit_YetiCrab", Mend },                   // it waves its farmed arms over a hurt one
             // the lava gardens
-            { "Fish_Pit_CinderCrab", Ink },                  // a bombardier beetle's boiling spray in the face, and gone
+            { "Fish_Pit_CinderCrab", Ink },                  // a pistol shrimp's snap: a pop, a flash, boiling water in the face, and gone (redraw 584)
             { "Fish_Pit_EmberIsopod", ShellUp },             // it rolls up in its plates
             { "Fish_Pit_PumiceFish", Spines },               // a puffer swells up rough and spiny
             { "Fish_Pit_LavaNewt", Grip },                   // its jaws hold
@@ -812,7 +812,7 @@ namespace OpenSeas
             { "Fish_Pit_BrimstoneShrimp", Alarm },           // the swarm lets go of the crusts and goes up in bubbles
             { "Fish_Pit_SulphurSlug", Spines },              // the stings in its orange fingers
             { "Fish_Pit_VentOctopus", Shed },                // no ink: it leaves an arm instead
-            { "Fish_Pit_SulphurBell", Dazzle },              // a fire beetle flares both lamps in your face
+            { "Fish_Pit_SulphurBell", Dazzle },              // a lantern squid flares both lamps in your face (redraw 584)
             { "Fish_Pit_ScalyFoot", ShellUp },               // iron scales and an iron shell
             { "Fish_Pit_Eelpout", Shy },                     // it slides off into the cold water
             // redesign 56 (9 Dec): the pressing dark (all kept) and the bone choir (the choir sea spider, a copy of the giant

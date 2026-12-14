@@ -6046,8 +6046,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CinderCrab</defName>
-    <label>cinder bombardier beetle</label>
-    <description>A bombardier beetle as long as a hand, its wing cases black and blotched with glowing orange like coals not quite out. It picks at the cracks of the cesspit's lava gardens by day; those who have bothered one remember the pop, and the smell. Its abdomen ends in a small black tail fin with a fringe of fin along its back, so it swims from crack to crack.</description>
+    <label>cinder pistol shrimp</label>
+    <description>A pistol shrimp as long as a hand, black, its shell blotched with glowing orange like coals not quite out, with one great snapping claw nearly as big as the rest of it. It lives in the cracks of the cesspit's lava gardens; those who have bothered one remember the pop, and the flash, and the heat: it snaps the claw shut so fast that the water boils.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CinderCrab</texPath>
     </graphicData>
@@ -6106,8 +6106,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_SulphurBell</defName>
-    <label>sulphur fire beetle</label>
-    <description>A long brown fire beetle with two round lamps on its shoulders that shine a sulphur yellow-green. At night they climb up off the cesspit's springs in drifts, each a pair of eyes in the dark, and the floor seems to be watched from everywhere. Its abdomen ends in a small tail fin with a fringe of fin along its back, and the drifts swim up off the springs.</description>
+    <label>sulphur lantern squid</label>
+    <description>A small brown squid freckled darker, with two round lamps on the shoulders of its mantle that shine a sulphur yellow-green. At night they rise up off the cesspit's springs in drifts, each a pair of eyes in the dark, and the floor seems to be watched from everywhere.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SulphurBell</texPath>
     </graphicData>
@@ -6362,8 +6362,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_BrineShrimp</defName>
-    <label>brine fire ant</label>
-    <description>A little red-brown ant with a sting. On the cesspit's brine lake thousands of them lock their legs together into a raft, the queen and the young in the middle, and by day the rafts drift along the shore like red clouds. Each ant has a little tail fin and a fringe of fin along the abdomen, and gills at the waist; a raft that breaks up swims back together.</description>
+    <label>brine fire amphipod</label>
+    <description>A little red-brown amphipod, curled and flattened from side to side, with a spike at the end of its tail that stings. On the cesspit's brine lake thousands of them lock their legs together into a raft, the breeding females and the young in the middle, and by day the rafts drift along the shore like red clouds. A raft that breaks up swims back together.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BrineShrimp</texPath>
     </graphicData>
@@ -7286,8 +7286,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PageLouse</defName>
-    <label>page cockroach</label>
-    <description>A cockroach as long as an arm, grey-brown like old paper and leather, that eats the books of the cesspit's drowned library from the spine, for the glue. When a lamp falls on a shelf of them they all go at once, every way, over each other into the dark.</description>
+    <label>page sea slater</label>
+    <description>A sea slater as long as an arm, the sea's own cockroach: flat, oval and plated, grey-brown like old paper and leather, with long feelers and two forked prongs at the tail. It eats the books of the cesspit's drowned library from the spine, for the glue. When a lamp falls on a shelf of them they all go at once, every way, over each other into the dark.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PageLouse</texPath>
     </graphicData>
