@@ -76,14 +76,14 @@ namespace OpenSeas
                 A("Fish_Pit_MirrorGar", "Fish_Pit_Bellfish", "Fish_Pit_HollowCod", "Fish_Pit_PistolShrimp", "Fish_Pit_GlasswingButterfly"), A("Fish_Pit_ShardPike", "Fish_Pit_GhostShrimp", "Fish_Pit_Flashlightfish", "Fish_Pit_SeaButterfly")),
             // Fish_Pit_CobbleCrab is a cobble guineafowl and Fish_Pit_GargoyleRay a gargoyle flying dragon since redesign 51 (9 Dec).
             new PitBiome(2, 1, "City", "the sunken city", "Streets. Walls and squares of cut stone, doorways, a well: a town under the water that nobody has a name for.",
-                A("Fish_Pit_CobbleCrab", "Fish_Pit_Archelon", "Fish_Pit_SergeantMajor", "Fish_Pit_CleanerShrimp"), A("Fish_Pit_LamplighterOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_SpanishDancer", "Fish_Pit_QueueLobster")),
+                A("Fish_Pit_CobbleCrab", "Fish_Pit_Archelon", "Fish_Pit_SergeantMajor", "Fish_Pit_CleanerShrimp", "Fish_Pit_MudlarkCrab"), A("Fish_Pit_LamplighterOctopus", "Fish_Pit_GargoyleRay", "Fish_Pit_SpanishDancer", "Fish_Pit_QueueLobster")),
             new PitBiome(2, 2, "WhaleFall", "the whale fall", "The bones of a whale bigger than any ship lie across the floor in an arch, and everything down here has come to eat it.",
-                A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark", "Fish_Pit_SquatLobster", "Fish_Pit_BoneFlower"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon", "Fish_Pit_Rattail", "Fish_Pit_GiantIsopod")),
+                A("Fish_Pit_MourningWhale", "Fish_Pit_SleeperShark", "Fish_Pit_SquatLobster", "Fish_Pit_BoneFlower", "Fish_Pit_CarrionAmphipod"), A("Fish_Pit_GraveHag", "Fish_Pit_Megalodon", "Fish_Pit_Rattail", "Fish_Pit_GiantIsopod")),
             new PitBiome(2, 3, "Brinicle", "the brinicle field", "Icicles of brine hang down and freeze whatever they touch, standing in a white salt flat. It creaks.",
-                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay", "Fish_Pit_Icefish", "Fish_Pit_WeddellSeal"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal", "Fish_Pit_GiantSeaSpider", "Fish_Pit_EmperorPenguin")),
+                A("Fish_Pit_FrostshellTurtle", "Fish_Pit_FrostRay", "Fish_Pit_Icefish", "Fish_Pit_WeddellSeal", "Fish_Pit_SalmonShark"), A("Fish_Pit_RimeSerpent", "Fish_Pit_LeopardSeal", "Fish_Pit_GiantSeaSpider", "Fish_Pit_EmperorPenguin")),
             // ---- layer 3
             new PitBiome(3, 0, "Twilight", "the twilight shelf", "A long shelf under water so cold it aches. What little light reaches here is blue, and the floor is dark slate.",
-                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Hatchetfish", "Fish_Pit_OrangeRoughy"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_SixgillShark", "Fish_Pit_DumboOctopus")),
+                A("Fish_Pit_FrostHake", "Fish_Pit_GhostSole", "Fish_Pit_Hatchetfish", "Fish_Pit_OrangeRoughy", "Fish_Pit_Spookfish"), A("Fish_Pit_LampJaw", "Fish_Pit_Lumenfish", "Fish_Pit_SixgillShark", "Fish_Pit_DumboOctopus")),
             new PitBiome(3, 1, "Bloom", "the jellyfish bloom", "Open water over pink silt, and in it more jellyfish than there are stars, pulsing, drifting, lit from inside.",
                 A("Fish_Pit_LanternJelly", "Fish_Pit_Mola", "Fish_Pit_ManOWar", "Fish_Pit_BlanketOctopus"), A("Fish_Pit_LionsMane", "Fish_Pit_BoxJelly", "Fish_Pit_Leatherback", "Fish_Pit_SalpChain")),
             new PitBiome(3, 2, "Amber", "the amber trench", "A trench cut through old amber-coloured stone, with shapes in it that were alive a very long time ago. Some of them still are.",

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLII (PitStratumLifeXLII.cs, 14 Dec): a fifth creature by day for the sunken city, the whale fall, the brinicle field and the twilight shelf. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MudlarkCrab</defName>
+    <label>mudlark crab</label>
+    <description>A mudlark crab of the sunken city: a little grey crab, grey as the cobbles, that spends its days sifting the gutters and drains of a town nobody has a name for, and carries off anything bright: an old coin, a button, now and then a pearl. It does not seem to want them for anything. It gives them away.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MudlarkCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CarrionAmphipod</defName>
+    <label>carrion amphipods</label>
+    <description>A swarm of carrion amphipods at the whale fall: pale, curled, each no bigger than a grain of rice, and a million of them moving together like a cloud of dust. They come down on anything dead and strip it to clean bone in an hour, and then strip the bone. Caught in a net they are a heap of little shrimp, sweet and crunchy fried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CarrionAmphipod</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SalmonShark</defName>
+    <label>salmon shark</label>
+    <description>A salmon shark of the brinicle field: a stout little shark, dark grey above and white blotched below, that keeps its own blood warm in water cold enough to freeze a diver's breath, and is warm to the touch, as warm as a stove. It comes up against cold things to look at them. Its meat is dark and rich, like tuna.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SalmonShark</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Spookfish</defName>
+    <label>spookfish</label>
+    <description>A spookfish of the twilight shelf: a little dark fish with two pairs of eyes, one looking up and one looking down, and the ones looking down have mirrors in them, which gather the faint blue light from below and focus it, the only eyes in the sea that work so. In the blue they glint.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Spookfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

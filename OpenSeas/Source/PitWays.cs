@@ -607,6 +607,10 @@ namespace OpenSeas
             { "Fish_Pit_DresserCrab", Shy },                   // it backs into the kelp and is a clump of kelp
             { "Fish_Pit_ClearbloodFish", Shy },                // it goes white against the ice and is gone
             { "Fish_Pit_GlasswingButterfly", Shy },            // the clear fins vanish against the spires
+            { "Fish_Pit_MudlarkCrab", Curious },               // it brings you what it found
+            { "Fish_Pit_CarrionAmphipod", Shy },              // a swarm keeps to the dead
+            { "Fish_Pit_SalmonShark", Curious },               // it comes up against a cold diver
+            { "Fish_Pit_Spookfish", Shy },                     // it watches from the dark
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
