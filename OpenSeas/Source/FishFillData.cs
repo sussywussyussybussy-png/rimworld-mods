@@ -429,6 +429,7 @@ namespace OpenSeas
             { "Fish_Pit_Chaperone", new[] { 0.938f, 0.929f, 0.683f, 0.634f, 0.938f } },
             { "Fish_Pit_Mourner", new[] { 0.929f, 0.920f, 0.607f, 0.786f, 0.929f } },
             { "Fish_Pit_Bishop", new[] { 0.946f, 0.946f, 0.652f, 0.652f, 0.946f } },
+            { "Fish_Pit_Glazier", new[] { 0.938f, 0.929f, 0.853f, 0.616f, 0.938f } },
             { "Fish_Pit_Barrenmaker", new[] { 0.946f, 0.946f, 0.625f, 0.902f, 0.946f } },
             { "Fish_Pit_ZodiacRay", new[] { 0.946f, 0.911f, 0.946f, 0.946f, 0.911f } },
             { "Fish_Pit_SleeperSkate", new[] { 0.933f, 0.933f, 0.857f, 0.857f, 0.933f } },

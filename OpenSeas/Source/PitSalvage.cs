@@ -119,6 +119,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Painted Mare's taking: " + e, 81241704); }
             try { OrchardFather.Taken(previousMap, parent.Position, parent.def.defName); }     // the orchard's crates, grading tables, candling booth, brooding stoves and scare-thieves taken apart (PitOrchardFather.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Orchard Father's taking: " + e, 81241713); }
+            try { Glazier.Taken(previousMap, parent.Position, parent.def.defName); }    // the glass garden's flowers, jars, chimes, skeps, cans, baths, benches or glass plants taken apart (PitGlazier.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Glazier's taking: " + e, 81241748); }
             try { Bishop.Taken(previousMap, parent.Position, parent.def.defName); }     // the salt cathedral's altar, font, confessional, votives, kneelers, lamps, censer ash or saints taken apart (PitBishop.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Bishop's taking: " + e, 81241740); }
             try { Mourner.Taken(previousMap, parent.Position, parent.def.defName); }     // the hall's stone divers, plinths, tablets, braziers and offerings taken apart (PitMourner.cs)

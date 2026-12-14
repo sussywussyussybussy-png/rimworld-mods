@@ -10564,4 +10564,191 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Glazier (the glass garden, more at lamp-lighting, sooner by taking apart its glass flowers, bell jars, chimes, skeps, watering cans, birdbaths, glassblower's benches or glass plants, soonest by killing a petal angel; PitGlazier.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Glazier</defName>
+    <label>the Glazier</label>
+    <description>A glass octopus as big as one of the glass garden's petal beds, and so clear that the sand shows through her: all there is to see of her is what cannot be made clear, her two long eyes standing up off her head like the panes of a lantern, the dark spindle of her gut, and the silver threads of her nerves between. She keeps the garden. Her arms are always full of it, setting flowers back on their stems and wiping the bell jars, and every flower she touches lights up in its cup. The petal angels are her bees. Glazed and grilled, her arms are sweet and as clear as glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Glazier</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitGlazierHead</defName>
+    <label>the Glazier's eyes</label>
+    <description>The Glazier's two long lantern eyes and the silver knot of nerve between them, all that was ever to be seen of her, set on a plinth of glass sand under one of the garden's bell jars. The eyes still catch any light in the room and hold it, so that the jar seems to have a small lamp lit in it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitGlazierHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>26</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Glazier</defName>
+    <label>glazed glazier</label>
+    <description>The Glazier's arms grilled over charcoal and brushed with tare, and grilled, and brushed again, a dozen times, until the lacquer on them is as hard and clear as the garden's glass and cracks under the teeth like it. Under the glaze the flesh is sweet and tender. Whoever eats it sees for a day as clearly as anyone ever saw through her.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGlazier</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_GlazierSashimi</defName>
+    <label>glazier sashimi</label>
+    <description>The Glazier's arms sliced raw and thin and laid out on a sheet of the garden's own glass with a squeeze of yuzu, so clear that the only way to see where the slices are is by the glint of the light on them. Whoever eats it has the glassblower's hands for a day, steady enough to set a petal back on a glass stem.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureGlazierSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitGlazierClear</defName>
+    <label>clear-sighted</label>
+    <description>Glazed glazier, and for a day the eater sees as clearly as anyone ever saw through her.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.78, 0.95, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitGlazierHands</defName>
+    <label>glassblower's hands</label>
+    <description>Glazier sashimi, and for a day the eater's hands are as steady as a glassblower's.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.9, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Glazier</defName>
+    <label>make glazed glazier</label>
+    <description>Grill the Glazier's arms and brush them with tare, a dozen times over, until the glaze is clear and hard. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Glazing the Glazier.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Glazier</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Glazier</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Glazier>1</OS_Dish_Signature_Glazier>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_GlazierSashimi</defName>
+    <label>make glazier sashimi</label>
+    <description>Slice the Glazier's arms raw and thin and lay them on a sheet of glass with yuzu. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Slicing glazier sashimi.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Glazier</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Glazier</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_GlazierSashimi>1</OS_Dish_Signature_GlazierSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

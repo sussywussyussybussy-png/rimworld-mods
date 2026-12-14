@@ -1816,6 +1816,54 @@ showing, so still the saltfin lick him like a pillar. The saltfin are his flock.
     - cloth 30-50 (the vestments of whoever was here)
     - gold 10-20 (the gilt off the altar)
 
+### 50. The Glazier — the glass garden
+
+A glass octopus, the Vitreledonella of the deep water, grown as big as one of the garden's petal beds. She is so clear
+that the diver sees the glass sand through her. All there is of her to see is what cannot be made clear: her two long
+eyes standing up off her head like the panes of a lantern, the dark spindle of her gut, and the silver threads of her
+nerves between. She keeps the garden. Her eight arms are always busy with it, setting flowers back on their stems,
+wiping the bell jars and turning the chimes, and every flower she touches lights up in its cup. The petal angels are
+her bees.
+
+- **Why she comes:**
+  - By herself while divers are in the garden, and more at lamp-lighting (six to nine in the evening), when the lights
+    in the flowers come up.
+  - Sooner when divers take apart her flowers, the bell jars, the chimes, the skeps, the watering cans, the birdbaths,
+    the glassblower's benches, or the glass gourds, reeds, seedheads or toadstools.
+  - Soonest when they kill a petal angel, one of her bees.
+  - Omen: every glass flower in the garden goes dark at once, the chimes all ring together with no water moving, and the
+    lights come back on one bed at a time, round the garden like the hand of a clock.
+- **The shatter:** a diver within 12, three times in five. She claps a pane between two arms and it bursts, and shards
+  fly out from her all round in a fan of 8 lanes (cut, a stun), the first burst leaving a gap on the diver and a beat
+  later a second burst turned half a lane to close it. Enraged, 12 lanes. Stand in a gap, then step sideways into the
+  next.
+- **The panes:** a diver within 26, three times in five. She glazes the water round the diver, long bars across first
+  and then bars along, a grid like the glasshouse roofs (cut, a stun). Enraged, the bars across again after. Stand in
+  the middle of a pane.
+- **The bloom:** otherwise. The real glass flowers within 10 of the diver open at once (up to seven), a disc on each cup
+  and a beat later a ring of petals going out from it (burn, a stun). Where the garden has fewer than four flowers near,
+  she sets false ones of her own round the diver. Step off the flower, then stay off its petals.
+- **Signature, the kiln:** the heat of the glassblower's furnace comes down on the diver in a spiral of discs winding in,
+  two arms of it (burn, a stun). From the second phase a third arm. At her last stand, the panes after. Keep moving
+  round the spiral the way it winds.
+- **Volley:** "shards of a pane fly at you", a fan (cut). **Desperation:** "the whole glasshouse roof comes down at
+  once", the rain.
+- **She fights to the end.**
+- **Dishes:**
+  - Glazed glazier. Her arms grilled over charcoal and brushed with tare a dozen times, until the lacquer is as hard and
+    clear as the garden's glass. Cooked, a stove too. For a day, sight +0.1: the eater sees as clearly as anyone ever
+    saw through her.
+  - Glazier sashimi. Her arms sliced raw and thin and laid on a sheet of the garden's glass with yuzu, so clear only the
+    glint shows them. Raw. For a day, manipulation +0.08: the glassblower's hands.
+- **Slain:**
+  - Her two lantern eyes and the silver knot of nerve between them, on a plinth of glass sand under one of the garden's
+    bell jars (OS_PitGlazierHead).
+  - What she was tending:
+    - glass 60-100
+    - silver 30-50 (the cups the lights stood in)
+    - steel 30-50 (the glasshouse frames)
+    - gold 6-12 (the gilt off the finest flowers)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1909,5 +1957,5 @@ showing, so still the saltfin lick him like a pillar. The saltfin are his flock.
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec). The rest of the strata (the glass garden, the underside...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec). The rest of the strata (the underside...)
    are still without one.
