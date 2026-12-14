@@ -2114,7 +2114,7 @@ namespace OpenSeas
             for (int i = 0; i < spine.Count; i++) p.Disc(spine[i], width[i] - 3f, delegate(IntVec3 c) { p.Floor(c, p.main); });
             for (int i = 0; i < spine.Count; i++) p.Disc(spine[i], 2.6f, delegate(IntVec3 c) { if (Chance(0.85f)) p.Floor(c, dark); });
             // the gullies and their caves
-            List<Vector3> caves = new List<Vector3>();
+            List<Vector3> caves = new List<Vector3>(), mouths = new List<Vector3>();     // (round 580) where each cave's gully leaves the trench
             HashSet<IntVec3> gully = new HashSet<IntVec3>();
             for (int k = 0; k < 8 && spine.Count > 0; k++)
             {
@@ -2122,6 +2122,7 @@ namespace OpenSeas
                 if ((spine[i] - p.MidV).magnitude < 20f) continue;
                 float sgn = Chance(0.5f) ? 1f : -1f, h = ang + 90f * sgn + Rand.Range(-30f, 30f);
                 Vector3 at = spine[i] + side * sgn * (width[i] - 2f);
+                Vector3 mouth = at;
                 int len = Rand.RangeInclusive(16, 34);
                 for (int s = 0; s < len; s++)
                 {
@@ -2131,7 +2132,7 @@ namespace OpenSeas
                 }
                 if (!p.In(at.ToIntVec3())) continue;
                 G_Blob(p, at, Rand.Range(4f, 6f), 0.3f, delegate(IntVec3 c) { cut(c); p.Floor(c, p.hi); });
-                caves.Add(at);
+                caves.Add(at); mouths.Add(mouth);
             }
             // blocks fallen from the walls onto the trench floor
             for (int k = 0; k < 30 && spine.Count > 0; k++)
@@ -2144,6 +2145,7 @@ namespace OpenSeas
             // the basket of what they found, each with floor all round it, away from the rim
             ThingDef basket = F("AmberBasket"), cradle = F("SieveCradle");
             int worked = 0;
+            List<Vector3> workedAt = new List<Vector3>();     // (round 580) for the ladder
             foreach (Vector3 cave in caves)
             {
                 if (basket == null || cradle == null || (worked > 0 && !Chance(0.6f))) continue;
@@ -2158,6 +2160,7 @@ namespace OpenSeas
                     break;
                 }
                 worked++;
+                workedAt.Add(cave);
             }
             // amber in the walls; the caves' stones
             foreach (IntVec3 c in p.map.AllCells)
@@ -2257,6 +2260,48 @@ namespace OpenSeas
                 if (worked2 || !G_Joined(p, c, 60)) continue;
                 PutBig(p, great, c);
                 break;
+            }
+            // (round 580) the amber falls: here and there down the trench wall the old resin ran out of the stone once and
+            // set as it ran, a frozen cascade of amber from the lip to the ledge, lit from inside, and below it, fanned out
+            // across the floor the way a stream drops its gravel, the beads that broke off it, glowing in the silt. And at
+            // the mouth of the gully up to the pickers' worked cave, the rope ladder they came down by, still hanging
+            ThingDef fallD = F("AmberFall"), beadsD = F("AmberBeads"), ladderD = F("PickersLadder");
+            List<Vector3> falls = new List<Vector3>();
+            int wantF = Mathf.Max(2, Mathf.RoundToInt(p.Reach * 0.06f));
+            for (int t = 0; t < 400 && fallD != null && beadsD != null && spine.Count > 0 && falls.Count < wantF; t++)
+            {
+                int i = Rand.Range(0, spine.Count);
+                float sgn = Chance(0.5f) ? 1f : -1f;
+                IntVec3 c = (spine[i] + side * (width[i] - Rand.Range(1f, 2.2f)) * sgn).ToIntVec3();
+                if (!p.In(c) || c.DistanceToEdge(p.map) < 8 || p.Middle(c) || p.Solid(c) || gully.Contains(c) || c.GetEdifice(p.map) != null || c.InHorDistOf(p.mid, 20f)) continue;
+                if (!Near(p, c, 1) || H_Near(p, c, 1) > 3) continue;
+                bool ok = true;
+                foreach (Vector3 o in falls) if ((o - p.V(c)).magnitude < 24f) ok = false;
+                foreach (Vector3 o in wins) if ((o - p.V(c)).magnitude < 6f) ok = false;
+                foreach (Vector3 o in caves) if ((o - p.V(c)).magnitude < 8f) ok = false;
+                foreach (Vector3 o in mouths) if ((o - p.V(c)).magnitude < 5f) ok = false;
+                if (!ok || G_Pinch(p, c) || !G_Joined(p, c, 60)) continue;
+                Put(p, fallD, c.x, c.z);
+                falls.Add(p.V(c));
+                Vector3 inward = -side * sgn;
+                int beads = Rand.RangeInclusive(3, 5);
+                for (int k = 0; k < beads * 4 && beads > 0; k++)
+                {
+                    IntVec3 b = (p.V(c) + inward * Rand.Range(2.2f, 6.5f) + Vector3Utility.FromAngleFlat(Vector3Utility.AngleFlat(inward) + 90f) * Rand.Range(-3f, 3f)).ToIntVec3();
+                    if (!p.In(b) || p.Middle(b) || p.Solid(b) || gully.Contains(b) || b.GetEdifice(p.map) != null || b.InHorDistOf(p.mid, 18f)) continue;
+                    Put(p, beadsD, b.x, b.z); beads--;
+                }
+            }
+            for (int k = 0; k < caves.Count && ladderD != null; k++)
+            {
+                if (!workedAt.Contains(caves[k])) continue;
+                for (int t = 0; t < 12; t++)
+                {
+                    IntVec3 c = (mouths[k] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1.5f, 3.5f)).ToIntVec3();
+                    if (!p.In(c) || p.Middle(c) || p.Solid(c) || gully.Contains(c) || c.GetEdifice(p.map) != null || !Near(p, c, 1) || G_Pinch(p, c) || !G_Joined(p, c, 60)) continue;
+                    Put(p, ladderD, c.x, c.z);
+                    break;
+                }
             }
             G_FreeSlots(p);         // (round 484) two stones together sealed a nook on 2 of 24 maps
         }

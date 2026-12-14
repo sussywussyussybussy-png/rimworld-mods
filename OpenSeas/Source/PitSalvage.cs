@@ -412,6 +412,9 @@ namespace OpenSeas
             { "CaughtDiver",    new[] { Y("Steel", 10, 18), Y("Silver", 20, 45) } },      // round 577, the glowing curtain
             { "SurveyTripod",   new[] { Y("Steel", 6, 12), Y("ComponentIndustrial", 0, 1) } },      // round 578, the prism caves
             { "KelpCutterHull", new[] { Y("Steel", 25, 40), Y("WoodLog", 10, 20), Y("ComponentIndustrial", 1, 2) } },   // round 579, the kelp cathedral
+            { "AmberFall",      new[] { Y("Jade", 2, 4) } },                                       // round 580, the amber trench
+            { "AmberBeads",     new[] { Y("Jade", 0, 1) } },
+            { "PickersLadder",  new[] { Y("Cloth", 4, 8), Y("WoodLog", 2, 4) } },
             { "KelpBale",       new[] { Y("OS_PitHarvest_BellKelp", 2, 5), Y("Hay", 8, 16) } },
             { "BullKelpBells",  new[] { Y("OS_PitHarvest_BellKelp", 4, 8) } },
             { "SpireStumpLit", new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },        // round 255: its night twin
