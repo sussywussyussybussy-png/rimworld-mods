@@ -472,4 +472,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 523: the studio's props and broken negatives on the set, cabinet portraits in the hall (PitPlacesB.cs StudioLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PortraitProps</defName>
+    <label>portrait props</label>
+    <description>The things the sitters were given to hold, left on the boards of the set where they were put down: a painted rocking horse for the children, a lace parasol, a hoop and stick, a stuffed gull on a stand for the sailors, a book nobody could read in that light. The rocking horse still rocks when the water moves. Taken apart: a little wood and cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PortraitProps</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.05</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GlassNegatives</defName>
+    <label>glass negatives</label>
+    <description>Glass plates the size of a hand, dropped out of their box and broken on the boards, and in every piece of them, the wrong way round and the wrong colour, a piece of somebody: white hair on a black face, a hand, half a christening gown. Hold one up to the light and the person looks back at you, inside out. Taken apart: some good glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GlassNegatives</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CabinetCards</defName>
+    <label>cabinet portraits</label>
+    <description>Portraits on stiff card with the studio's name in gold along the bottom, ordered and paid for and never collected, fallen out of their pigeonholes into drifts on the hall floor: families in rows, a soldier, a bride, a dead baby dressed for sleeping. Somebody has stacked a few neatly, and given up. Taken apart: a handful of card, and the gold leaf off the names.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CabinetCards</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

@@ -240,6 +240,44 @@ namespace OpenSeas
             // (round 85) the studio stands in its town: the high street past its door, the terraces whose people sat for it
             tTheatre = true;                                                                       // (round 138) the picture studio stands in theatre-land
             T_Around(p, new List<CellRect> { b });
+            // (round 523) the set and the hall were still bare boards round the hole: on the set, the props the sitters held
+            // (a rocking horse, a parasol, a hoop, a stuffed gull) left where they were put down, and the glass negatives
+            // dropped and broken; in the hall, the cabinet portraits nobody came back for, fallen in drifts. Clear of the
+            // middle, the walls, the doors and anything standing
+            ThingDef propsDef = F("PortraitProps"), negsDef = F("GlassNegatives"), cardsDef = F("CabinetCards");
+            CellRect[] rooms = { studio, hall };
+            for (int ri = 0; ri < rooms.Length; ri++)
+            {
+                CellRect room = rooms[ri];
+                for (int z = room.minZ + 3; z <= room.maxZ - 3; z += 4)
+                    for (int x = room.minX + 3; x <= room.maxX - 3; x += 4)
+                    {
+                        IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-1, 1), 0, z + Rand.RangeInclusive(-1, 1));
+                        if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                        if (c.InHorDistOf(p.mid, p.keep + 3f)) continue;
+                        ThingDef what;
+                        if (ri == 1) what = Chance(0.5f) ? cardsDef : null;
+                        else { float r = Rand.Value; what = r < 0.3f ? propsDef : r < 0.62f ? negsDef : null; }
+                        if (what == null) continue;
+                        int near = 0;
+                        for (int dx = -4; dx <= 4; dx++)
+                            for (int dz = -4; dz <= 4; dz++)
+                            {
+                                IntVec3 n = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (n.InBounds(p.map) && n.GetEdifice(p.map) != null) near++;
+                            }
+                        if (near >= 3) continue;
+                        bool ok = true;
+                        for (int dx = -1; dx <= 1 && ok; dx++)
+                            for (int dz = -1; dz <= 1 && ok; dz++)
+                            {
+                                IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                                if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                            }
+                        if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, what, c.x, c.z);
+                    }
+            }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

@@ -622,6 +622,9 @@ namespace OpenSeas
             { "MiredFeathers",  new[] { Y("Chemfuel", 1, 2) } },                                 // round 522: the tar pits' mired wing
             { "MiredInsects",   new[] { Y("Chemfuel", 1, 2), Y("Silver", 2, 8) } },              // round 522: a beetle in pitch, for a collector
             { "SpentTorches",   new[] { Y("WoodLog", 2, 4), Y("Chemfuel", 0, 2) } },             // round 522: the skimmers' spent torches
+            { "PortraitProps",  new[] { Y("WoodLog", 1, 3), Y("Cloth", 1, 3) } },               // round 523: the studio's props, left on the set
+            { "GlassNegatives", new[] { Y("OS_PitGlass", 1, 3) } },                              // round 523: the studio's broken negatives
+            { "CabinetCards",   new[] { Y("Cloth", 0, 1), Y("Gold", 0, 1) } },                   // round 523: portraits never collected, the gold off the names
             { "SurveyProbes",   new[] { Y("Steel", 3, 6), Y("ComponentIndustrial", 0, 1) } },    // round 519: an old survey's probe and its box
             { "NetFloats",      new[] { Y("OS_PitGlass", 2, 4), Y("Cloth", 1, 2) } },            // round 521: glass floats in their nets, the underside
             { "HangingLines",   new[] { Y("Cloth", 1, 2), Y("Steel", 0, 1) } },                  // round 521: somebody's fishing line, let down
