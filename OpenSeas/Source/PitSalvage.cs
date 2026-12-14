@@ -893,6 +893,8 @@ namespace OpenSeas
             { "Anemometer",    new[] { Y("Steel", 2, 4), Y("ComponentIndustrial", 0, 1) } },
             { "WirelessSet",   new[] { Y("ComponentIndustrial", 1, 2), Y("Steel", 2, 4) } },
             { "RainGauge",     new[] { Y("Steel", 1, 2) } },
+            { "GrassThermometers", new[] { Y("Steel", 1, 1) } },                                  // round 503
+            { "BurstBalloons", new[] { Y("ComponentIndustrial", 0, 1), Y("Cloth", 1, 3) } },     // round 503: the radiosonde, the rubber
             { "SunshineRecorder",  new[] { Y("Steel", 1, 3), Y("Silver", 0, 2) } },
             { "Barometer",     new[] { Y("Steel", 1, 2), Y("ComponentIndustrial", 0, 1) } },
             { "LookoutGlass",  new[] { Y("Steel", 2, 4) } },

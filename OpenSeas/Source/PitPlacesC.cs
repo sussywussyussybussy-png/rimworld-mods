@@ -658,6 +658,34 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 503) the enclosure's turf was the barest of it: the grass minimum thermometers on their little pegs a
+            // hand above the grass, in rows inside the paling (0.45); and out on the turf of the headland, well away from the
+            // house, the weather balloons that came down: the burst rubber, the string, the radiosonde's white box (0.12).
+            // On a step-5 grid, never beside a thing down, a path or the middle
+            ThingDef thermoD = F("GrassThermometers"), balloonD = F("BurstBalloons");
+            CellRect yardIn = yard.ContractedBy(2);
+            for (int z = 9; z < p.H - 9; z += 5)
+                for (int x = 9; x < p.W - 9; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f) || houseK.Contains(c) || shedK.Contains(c) || lookK.Contains(c)) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if (under != turf) continue;
+                    ThingDef what = null;
+                    if (yardIn.Contains(c)) { if (Chance(0.45f)) what = thermoD; }
+                    else if (!yardK.Contains(c) && (p.V(c) - p.V(house.CenterCell)).magnitude > 30f && Chance(0.12f)) what = balloonD;
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null || q.GetTerrain(p.map) == gravel) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

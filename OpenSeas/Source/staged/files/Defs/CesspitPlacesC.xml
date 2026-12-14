@@ -615,6 +615,33 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 503: the weather station's turf (PitPlacesC.cs WeatherLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GrassThermometers</defName>
+    <label>grass thermometers</label>
+    <description>Grass minimum thermometers on their little wooden pegs, each laid a hand above the turf inside the paling, to read how cold it got at the grass in the night. The spirit in them is still blue; the little indices still mark the coldest night the station ever had, and nobody has reset them since.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GrassThermometers</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BurstBalloons</defName>
+    <label>burst weather balloon</label>
+    <description>A weather balloon that went up from the station and came down again out on the headland: the burst red rubber in rags, the long string tangled in the turf, and on the end of it the radiosonde's little white box, its card still asking whoever finds it to post it back.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BurstBalloons</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
   <!-- Round 443: the FairyRings's night twin (PitNightShift.cs). -->
   <ThingDef ParentName="OS_PitFeatureBase">
     <defName>OS_PitFeature_FairyRingsLit</defName>
