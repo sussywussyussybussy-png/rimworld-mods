@@ -1864,6 +1864,50 @@ her bees.
     - steel 30-50 (the glasshouse frames)
     - gold 6-12 (the gilt off the finest flowers)
 
+### 51. The Swallow — the upside-down sea
+
+A sea swallow, the blue dragon of the open ocean, Glaucus, grown as long as a lifeboat. Under the real sea it floats
+upside down on the skin of the water, eats the men o' war and the by-the-wind sailors, and keeps their stings for its
+own. Here it floats belly-up on the bright rippling floor of the upside-down sea, silver-blue and deep blue in bands.
+Out from its sides spread three pairs of great fans of finger-like cerata, each finger tipped with a stolen sting,
+spread like a swallow's wings. The blue dragons that drift on the floor are its brood.
+
+- **Why it comes:**
+  - By itself while divers are on the floor, and more at noon (eleven to two), when the floor is brightest.
+  - Sooner when divers take apart the by-the-wind sailors, the weed rafts, the pumice rafts, the net floats, the
+    trailing nets, the hung anchors, the keels, the goose barnacles, the dipped oars or the hanging lines.
+  - Soonest when they kill a blue dragon, one of its brood.
+  - Omen: every by-the-wind sailor on the floor turns its little sail the same way at once, the bright floor goes still
+    as glass, and the shadow of a swallow passes across it from side to side with nothing there to cast it.
+- **The wings:** a diver within reach, three times in five. It spreads the fans on one side and then the other, and the
+  stolen stings go out of them in two fans of lanes (burn, a stun), the left wing and then the right a beat later.
+  Enraged, a third beat with both. Stand where the wings are not.
+- **The ripples:** a diver within reach, three times in five. It rolls over on the bright floor and the floor ripples
+  out from it in rings a beat apart (blunt, a stun). Enraged, more rings and closer. Step over each ring just after it
+  passes.
+- **The stolen stings:** otherwise. It lets go the men o' war's tentacles it has kept, and they come down out of the
+  dark overhead onto the diver in long trailing lines of discs across the diver, each falling from one end to the other
+  (burn, a stun). Get out from under a line before its end reaches you.
+- **Signature, the fleet:** the by-the-wind sailors close round the diver in rings, shrinking in one after another
+  (cut, a stun). From the second phase, a disc of stings on the diver when the last ring closes. At its last stand, the
+  ripples after. Step out through each ring as it passes in.
+- **Volley:** "the stolen stings fan out of its wings", a fan (burn). **Desperation:** "the whole bright floor ripples
+  at once", the ripples.
+- **It fights to the end.**
+- **Dishes:**
+  - Sea swallow tempura. Its cerata stripped of the stings, every finger battered and fried crisp and fanned out on the
+    plate like a wing. Cooked, a stove too. For a day, toxic resistance +0.1: the eater shrugs off poison the way it
+    shrugs off a man o' war's.
+  - Swallow somen. Its blue flesh cut into noodles as fine as fishing line and laid in iced water. Raw. For a day, moving
+    +0.06: the eater moves as light as a swallow.
+- **Slain:**
+  - Its wings, the great fans of cerata, dried and spread in a driftwood frame (OS_PitSwallowWings).
+  - What it had drifted over:
+    - cloth 40-70 (rope off the trailing nets)
+    - steel 30-50 (the anchors and the oarlocks)
+    - wood 40-60 (the oars and the keels)
+    - silver 20-40 (what the drowned of the boats had in their pockets)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1957,5 +2001,5 @@ her bees.
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec). The rest of the strata (the underside...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec); the salt cathedral's is the Bishop (14 Dec); the glass garden's is the Glazier (14 Dec); the upside-down sea's is the Swallow (14 Dec). The rest of the strata (...)
    are still without one.

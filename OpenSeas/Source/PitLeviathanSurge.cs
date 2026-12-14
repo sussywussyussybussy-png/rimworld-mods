@@ -72,6 +72,7 @@ namespace OpenSeas
                 case "LeadingLady": return "she sweeps down off the stage over the orchestra pit straight at you, fans spread, and the house lights go out";
                 case "PaintedMare": return "she comes off the carousel at you at a gallop, mane flying, and the organ plays faster";
                 case "OrchardFather": return "he comes stalking down the row at you on his long grey legs, and the trees either side of you lean in";
+                case "Swallow": return "it comes across the bright floor at you on its back with its wings spread wide and the stolen stings in every finger of them";
                 case "Glazier": return "she comes across the beds at you all arms, and the flowers light up under her as she goes and you can see the sand through her";
                 case "Bishop": return "he comes down the nave at you low over the salt with his mitre up and his cope of fringe streaming, and every saltfin parts for him";
                 case "Mourner": return "she comes out of the ring of stone divers in one movement, no faster than a statue walks and then much faster, her thirteen spines up";

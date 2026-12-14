@@ -10751,4 +10751,188 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Swallow (the upside-down sea, more at noon, sooner by taking apart its wind sailors, rafts, floats, nets, anchors, keels, barnacles, oars or lines, soonest by killing a blue dragon; PitSwallow.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Swallow</defName>
+    <label>the Swallow</label>
+    <description>A sea swallow, the blue dragon of the open ocean that floats upside down on the skin of the sea and eats the men o' war, grown here as long as a lifeboat: floating belly-up on the bright floor of the upside-down sea, silver-blue and deep blue in bands, with three pairs of great fans of finger-like blue cerata spread from its sides like a swallow's wings, every finger tipped with the stings it stole from what it ate. The little blue dragons on the floor are its brood. Stripped of the stings and fried, its fingers are crisp and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Swallow</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>48.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitSwallowWings</defName>
+    <label>the Swallow's wings</label>
+    <description>The Swallow's three pairs of wings, the great fans of blue fingers, dried and spread flat in a long frame of driftwood the way a collector spreads a butterfly: deep blue and silver-blue, every finger still tipped, the stings gone harmless with drying. Hung on a bright wall the blue of them seems to ripple.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitSwallowWings</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>26</Beauty>
+      <Mass>8</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Swallow</defName>
+    <label>sea swallow tempura</label>
+    <description>The Swallow's fingers stripped one by one of their stolen stings, battered thin and fried crisp, and fanned out on the plate in the shape of a wing, with salt and a wedge of lime. They crackle and taste of the open sea. Whoever eats it shrugs off poison for a day the way a sea swallow shrugs off a man o' war.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSwallow</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_SwallowSomen</defName>
+    <label>swallow somen</label>
+    <description>The Swallow's blue flesh cut into noodles as fine as fishing line and laid in a glass bowl of iced water, with a cup of cold dipping broth and a little grated ginger. They are pale blue and slip off the chopsticks. Whoever eats them moves as light as a swallow for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureSwallowSomen</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitSwallowProof</defName>
+    <label>sting-proof</label>
+    <description>Sea swallow tempura, and for a day poison runs off the eater the way a man o' war's runs off a sea swallow.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.78, 0.95, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ToxicResistance>0.1</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitSwallowLight</defName>
+    <label>light as a swallow</label>
+    <description>Swallow somen, and for a day the eater moves as light as a swallow.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.9, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.06</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Swallow</defName>
+    <label>make sea swallow tempura</label>
+    <description>Strip the stings off the Swallow's fingers one by one, batter them thin and fry them crisp. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Frying the Swallow.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Swallow</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Swallow</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Swallow>1</OS_Dish_Signature_Swallow>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_SwallowSomen</defName>
+    <label>make swallow somen</label>
+    <description>Cut the Swallow's blue flesh into noodles as fine as fishing line and lay them in iced water. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Cutting swallow somen.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Swallow</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Swallow</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_SwallowSomen>1</OS_Dish_Signature_SwallowSomen>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>
