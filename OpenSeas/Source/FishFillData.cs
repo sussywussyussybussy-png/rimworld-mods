@@ -719,7 +719,7 @@ namespace OpenSeas
             { "Fish_Pit_QueenShark", new[] { 0.571f, 0.571f, 0.317f, 0.438f, 0.478f } },
             { "Fish_Pit_QuenchCuttle", new[] { 0.946f, 0.946f, 0.353f, 0.371f, 0.946f } },
             { "Fish_Pit_QuiffCuttle", new[] { 0.674f, 0.665f, 0.433f, 0.232f, 0.674f } },
-            { "Fish_Pit_Quillfish", new[] { 0.946f, 0.946f, 0.192f, 0.183f, 0.946f } },
+            { "Fish_Pit_Quillfish", new[] { 0.946f, 0.946f, 0.299f, 0.205f, 0.946f } },
             { "Fish_Pit_RainbowWhale", new[] { 0.714f, 0.674f, 0.402f, 0.429f, 0.714f } },
             { "Fish_Pit_RainGaugeSnail", new[] { 0.446f, 0.424f, 0.112f, 0.446f, 0.388f } },
             { "Fish_Pit_RainJelly", new[] { 0.504f, 0.504f, 0.210f, 0.170f, 0.469f } },
