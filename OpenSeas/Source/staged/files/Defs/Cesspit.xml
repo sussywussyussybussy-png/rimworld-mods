@@ -7227,7 +7227,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_StormEel</defName>
     <label>storm deinonychus</label>
-    <description>A lean hunting dinosaur, feathered storm-black and barred with jagged yellow like lightning, with one great curved claw held off the ground on each foot. In pairs it runs low over the cesspit's drowned sky at night, and what it catches it pins under that claw.</description>
+    <description>A lean hunting dinosaur gone to the water, an eel-raptor storm-black and barred with jagged yellow like lightning: a long toothed snout, its crest of feathers grown into a ragged dorsal fin, no legs, a tail running out into a fin fringe, and the great curved claw become a hooked spine on each pelvic fin. In pairs it streaks low over the cesspit's drowned sky at night, and what it catches it pins under those hooks.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StormEel</texPath>
     </graphicData>
@@ -7407,7 +7407,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_MosaicFish</defName>
     <label>mosaic quail</label>
-    <description>A small round quail with a nodding plume, its feathers in little squares of rust, cream, slate and ochre like tesserae. Coveys of them peck over the floor of the cesspit's drowned hall, and behind them the old mosaic comes up clean, picture by picture.</description>
+    <description>A small round quail-fish, puffer-plump, tiled all over with little square scales of rust, cream, slate and ochre like tesserae, with a curled dorsal plume where the quail's topknot was, a short stout beak of a mouth, round fan fins and a fanned tail. Coveys of them peck over the floor of the cesspit's drowned hall, and behind them the old mosaic comes up clean, picture by picture.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MosaicFish</texPath>
     </graphicData>
@@ -8247,7 +8247,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_CloudWhale</defName>
     <label>cloud ankylosaurus</label>
-    <description>An ankylosaurus, low and broad as an overturned boat, its back a pavement of white plates and grey knobs like cloud tops, its tail a bony club. It crops the cesspit's drowned sky so slowly that divers walk up to it thinking it is the floor.</description>
+    <description>An ankylosaurus gone to the water, low and broad as an overturned boat: a boxfish's body of white plates heaped with puffy knobs like cloud tops, a little beaked head with gill slits, broad paddle fins where its legs were, and its bony club grown into the middle of a fanned tail fin. It crops the cesspit's drowned sky so slowly that divers walk up to it thinking it is the floor.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CloudWhale</texPath>
     </graphicData>
