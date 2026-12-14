@@ -10016,4 +10016,188 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Chaperone (the drowned ballroom, sooner when divers dance under its chandeliers, by taking apart its gold chairs, gilt mirrors, chandeliers, band or stair, or killing a debutante mandarin; PitChaperone.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Chaperone</defName>
+    <label>the Chaperone</label>
+    <description>A mandarin dragonet as long as the drowned ballroom is wide: stubby and frog-faced, with no scales at all, her skin deep blue-green brocaded all over in swirls of orange like the silk of a ball gown, her first dorsal fin a tall fan she holds up the way a lady holds a fan, and two great gold-ringed eyes that have watched every dance on that floor. The debutante mandarins are hers. Her skin is thick with a bitter slime; scrubbed off with salt, the flesh under it grills sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Chaperone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitChaperoneHead</defName>
+    <label>the Chaperone's head</label>
+    <description>The Chaperone's frog-faced head and her tall fan of a fin, still brocaded blue-green and orange, mounted on the back of one of the drowned ballroom's little gold chairs, so that she seems to be sitting by the wall still, watching. People lower their voices in front of it without quite knowing why.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitChaperoneHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Chaperone</defName>
+    <label>the chaperone, salt-scrubbed and grilled</label>
+    <description>The Chaperone's flesh, her bitter slime scrubbed off it with coarse salt again and again until the water runs clear, then grilled over charcoal and glazed with sweet white miso until it is lacquered and dark at the edges. Whoever eats it has a voice that carries across a ballroom for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureChaperone</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ChaperoneNigiri</defName>
+    <label>chaperone brocade nigiri</label>
+    <description>Thin slices of the Chaperone's skin, blue-green brocaded with orange, cured in salt overnight to draw out the bitterness and laid over little fingers of rice so that each piece looks like a scrap of silk from a gown. Cool and faintly sweet. Whoever eats it carries themselves for a day as if a chaperone's eye were on them.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureChaperoneNigiri</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitChaperoneVoice</defName>
+    <label>a voice that carries</label>
+    <description>The chaperone, salt-scrubbed and grilled, and for a day the eater has a voice that carries across a ballroom: they speak clearly, and are heard.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.55, 0.2)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Talking</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitChaperonePoise</defName>
+    <label>the chaperone's poise</label>
+    <description>Chaperone brocade nigiri, and for a day the eater carries themselves as if a chaperone's eye were on them: people mind them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.2, 0.55, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.15</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Chaperone</defName>
+    <label>make the chaperone, salt-scrubbed and grilled</label>
+    <description>Scrub the Chaperone's bitter slime off her flesh with coarse salt until the water runs clear, then grill it over charcoal and glaze it with sweet miso. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Scrubbing and grilling the chaperone.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Chaperone</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Chaperone</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Chaperone>1</OS_Dish_Signature_Chaperone>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ChaperoneNigiri</defName>
+    <label>make chaperone brocade nigiri</label>
+    <description>Cure thin slices of the Chaperone's brocade skin in salt overnight to draw out the bitterness and lay them over fingers of rice. Only her skin will do, and only a practised cook should try.</description>
+    <jobString>Making chaperone brocade nigiri.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Chaperone</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Chaperone</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ChaperoneNigiri>1</OS_Dish_Signature_ChaperoneNigiri>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -261,6 +261,12 @@
 //    (OS_PitOrchardFatherReach: manipulation +0.06); orchard father roe gunkan (OS_Dish_Signature_OrchardFatherGunkan, the
 //    pink eggs off his egg-legs on rice in a band of nori; raw) and its eater shrugs off what would lay them low for a day
 //    (OS_PitOrchardFatherBrood: immunity gain speed +0.15).
+//  - THE CHAPERONE (14 Dec): the chaperone, salt-scrubbed and grilled (OS_Dish_Signature_Chaperone, her bitter slime
+//    scrubbed off with coarse salt again and again, the flesh grilled over charcoal and glazed with sweet miso; cooked, a
+//    stove too) and its eater has a voice that carries across a ballroom for a day (OS_PitChaperoneVoice: talking +0.1);
+//    chaperone brocade nigiri (OS_Dish_Signature_ChaperoneNigiri, thin slices of her blue and orange skin cured in salt
+//    to draw the bitterness, on rice; raw) and its eater carries themselves for a day as if a chaperone's eye were on
+//    them (OS_PitChaperonePoise: social impact +0.15).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -338,6 +344,7 @@ namespace OpenSeas
         public const string KnellNabeDef = "OS_Dish_Signature_Knell", KnellKurageDef = "OS_Dish_Signature_KnellKurage", KnellHumDef = "OS_PitKnellHum", KnellBeatDef = "OS_PitKnellBeat";
         public const string ShowcaseKorokkeDef = "OS_Dish_Signature_Showcase", ShowcaseSashimiDef = "OS_Dish_Signature_ShowcaseSashimi", ShowcaseStarDef = "OS_PitShowcaseStar", ShowcaseGlassDef = "OS_PitShowcaseGlass";
         public const string PaintedMareKabayakiDef = "OS_Dish_Signature_PaintedMare", PaintedMareNamerouDef = "OS_Dish_Signature_PaintedMareNamerou", PaintedMareGallopDef = "OS_PitPaintedMareGallop", PaintedMareRoundDef = "OS_PitPaintedMareRound";
+        public const string ChaperoneGrillDef = "OS_Dish_Signature_Chaperone", ChaperoneNigiriDef = "OS_Dish_Signature_ChaperoneNigiri", ChaperoneVoiceDef = "OS_PitChaperoneVoice", ChaperonePoiseDef = "OS_PitChaperonePoise";
         public const string OrchardFatherLegsDef = "OS_Dish_Signature_OrchardFather", OrchardFatherGunkanDef = "OS_Dish_Signature_OrchardFatherGunkan", OrchardFatherReachDef = "OS_PitOrchardFatherReach", OrchardFatherBroodDef = "OS_PitOrchardFatherBrood";
         public const string LeadingLadyKaraageDef = "OS_Dish_Signature_LeadingLady", LeadingLadyUsuDef = "OS_Dish_Signature_LeadingLadyUsu", LeadingLadyLimelightDef = "OS_PitLeadingLadyLimelight", LeadingLadyPoiseDef = "OS_PitLeadingLadyPoise";
         public const string HighDiverEihireDef = "OS_Dish_Signature_HighDiver", HighDiverSashimiDef = "OS_Dish_Signature_HighDiverSashimi", HighDiverSpringDef = "OS_PitHighDiverSpring", HighDiverNerveDef = "OS_PitHighDiverNerve";
@@ -441,6 +448,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_PaintedMareNamerou", "PaintedMare" },
             { "OS_Dish_Signature_OrchardFather", "OrchardFather" },
             { "OS_Dish_Signature_OrchardFatherGunkan", "OrchardFather" },
+            { "OS_Dish_Signature_Chaperone", "Chaperone" },
+            { "OS_Dish_Signature_ChaperoneNigiri", "Chaperone" },
             { "OS_Dish_Signature_MidnightSashimi", "Midnight" },
             { "OS_Dish_Signature_Sounder", "Sounder" },
             { "OS_Dish_Signature_SounderSashimi", "Sounder" },
@@ -559,6 +568,7 @@ namespace OpenSeas
             if (dn == LeadingLadyKaraageDef || dn == LeadingLadyUsuDef) { LeadingLadyAte(p, dn == LeadingLadyUsuDef); return; }
             if (dn == PaintedMareKabayakiDef || dn == PaintedMareNamerouDef) { PaintedMareAte(p, dn == PaintedMareNamerouDef); return; }
             if (dn == OrchardFatherLegsDef || dn == OrchardFatherGunkanDef) { OrchardFatherAte(p, dn == OrchardFatherGunkanDef); return; }
+            if (dn == ChaperoneGrillDef || dn == ChaperoneNigiriDef) { ChaperoneAte(p, dn == ChaperoneNigiriDef); return; }
             if (dn == SounderAspicDef || dn == SounderSashimiDef) { SounderAte(p, dn == SounderSashimiDef); return; }
             if (dn == SkySearedDef || dn == MuktukDef) { SkyhornAte(p, dn == MuktukDef); return; }
             if (dn == DressedDef || dn == ClawSashimiDef) { GroundskeeperAte(p, dn == ClawSashimiDef); return; }
@@ -1061,6 +1071,23 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the High Diver's dishes: " + e, 81241689); }
         }
 
+        // the Chaperone's dishes: the grill's carrying voice, the brocade nigiri's poise
+        static void ChaperoneAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? ChaperonePoiseDef : ChaperoneVoiceDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten chaperone brocade nigiri, her blue and orange skin cured in salt and sliced thin on rice, and for a day they carry themselves as if a chaperone's eye were on them.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten the chaperone, salt-scrubbed and grilled over charcoal with sweet miso, and for a day their voice carries across a ballroom.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Chaperone's dishes: " + e, 81241724); }
+        }
+
         // the Orchard Father's dishes: the steamed legs' long reach, the roe gunkan's brood
         static void OrchardFatherAte(Pawn p, bool raw)
         {
@@ -1548,7 +1575,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "OrchardFather", OrchardFatherGunkanDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }, { "Fourlegs", RollmopsDef }, { "Widower", AmaebiDef }, { "RoadMother", RoadTartareDef }, { "Bloodletter", CarpaccioDef }, { "Shusher", ShusherSashimiDef }, { "Midnight", MidnightSashimiDef }, { "OldBlue", OldBlueOdoriDef }, { "LastExpress", LastExpressUsuDef }, { "OldLight", OldLightSomenDef }, { "Knell", KnellKurageDef }, { "Showcase", ShowcaseSashimiDef }, { "OldSoak", OldSoakSashimiDef }, { "HighDiver", HighDiverSashimiDef }, { "LeadingLady", LeadingLadyUsuDef }, { "PaintedMare", PaintedMareNamerouDef }, { "OrchardFather", OrchardFatherGunkanDef }, { "Chaperone", ChaperoneNigiriDef }, { "Sounder", SounderSashimiDef }, { "Skyhorn", MuktukDef }, { "Groundskeeper", ClawSashimiDef }, { "Tongue", TongueNigiriDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

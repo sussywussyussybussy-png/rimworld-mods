@@ -184,6 +184,8 @@ namespace OpenSeas
         {
             mem.danceNear.Remove(p.thingIDNumber);
             mem.danced.Add(p.thingIDNumber);
+            try { Chaperone.Danced(map, p.Position); }      // nobody asked her (PitChaperone.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Chaperone's dance: " + e, 81241722); }
             if (with != null) { mem.danceNear.Remove(with.thingIDNumber); mem.danced.Add(with.thingIDNumber); }
             PitLog log = PitLog.Get;
             bool isNew;

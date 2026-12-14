@@ -1681,6 +1681,50 @@ hatchlings are his.)
   glass dome (OS_PitOrchardFatherHead), and steel 40-70, wood 40-60, cloth 20-35 and silver 30-50 (the brooding stoves'
   iron, crates and ladders, the candling booth's canvas, the packing shed's till).
 
+### 47. The Chaperone — the drowned ballroom
+
+A mandarin dragonet as long as the ballroom is wide. She is stubby and frog-faced, with no scales at all. Her skin is a
+deep blue-green brocaded all over with wavy orange lines edged in dark blue, like the silk of a ball gown. Her first
+dorsal fin is a tall sail she holds up the way a lady holds a fan. Her two great goggling eyes are ringed in gold, and
+she walks slowly across the parquet on her two broad pelvic fins. In place of scales she has a bitter slime that
+nothing in the sea will eat twice. The debutante mandarins are hers, every one. Mandarins pair at dusk and rise together
+in a slow spiral; she has seen every one of those dances and approved of very few.
+
+- **Why she comes:**
+  - By herself while divers are in the ballroom, and more in the evening (seven to eleven), when the ball would begin.
+  - Sooner when a diver dances under a chandelier without asking her.
+  - Sooner when divers take apart the gold chairs, the gilt mirrors, the chandeliers, the drowned band or the stair.
+  - Soonest when they kill a debutante mandarin.
+  - Omen: the band stops in the middle of a bar, every gold chair along the walls has been turned to face the floor, and
+    the debutantes have all gone to stand by the wall.
+- **The reel:** a diver within 14, three times in five. She turns on the spot with her fins out, and six lanes go out
+  from her like the spokes of a wheel, turning a little further each beat over three beats (blunt, a stun). The first
+  spokes miss the diver. Enraged, there are more spokes and one more beat. Stand between two spokes and turn with her.
+- **The rise:** a diver within 28, three times in five. A pair of her debutantes rise at the diver in a slow spiral, a
+  disc at a time, closing in (blunt, a stun). Enraged, a second pair spiral the other way. Step out across the spiral,
+  not along it.
+- **The fan:** otherwise. She lifts her fan and flicks her bitter slime at the diver, in a cone of five lanes (burn, a
+  stun), and a beat later each lane splashes where it ends (burn, a longer stun). Enraged, a second cone falls between
+  the first. Close in between the lanes; the splashes land far off.
+- **Signature, the grand march:** the couples come down the floor in nine rows across the line from her to the diver,
+  every other row first and then the others (blunt, a long stun). From the second phase her debutantes rise in a spiral
+  about the diver as well. At her last stand, the reel follows. Stand in a row that has just gone by.
+- **Volley:** "her bitter slime flies", a fan (burn). **Desperation:** "the whole ball turns at once", the spiral.
+- **She fights to the end.**
+- **Dishes:**
+  - The chaperone, salt-scrubbed and grilled. The slime is scrubbed off with coarse salt, again and again, then the
+    flesh is grilled over charcoal with a sweet miso glaze. Cooked. For a day, talking +0.1: a voice that carries
+    across a ballroom.
+  - Chaperone brocade nigiri. Thin slices with the blue and orange skin left on, cured in salt to draw out the
+    bitterness. Raw. For a day, social impact +0.15: the eater carries themselves as if a chaperone's eye were on them.
+- **Slain:**
+  - Her head and her tall fan of a fin, mounted on the back of one of the ballroom's gold chairs (OS_PitChaperoneHead).
+  - What she had gathered by the wall:
+    - gold 15-30 (the chairs' gilt)
+    - silver 40-70 (the dance cards' pencils and the band's cornets)
+    - cloth 30-50 (the ball gowns she sat on)
+    - steel 30-50 (the chandeliers' chains)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1774,5 +1818,5 @@ hatchlings are his.)
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec). The rest of the strata (the drowned hall, the glass garden, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec). The rest of the strata (the drowned hall, the glass garden, the underside, the salt cathedral...)
    are still without one.

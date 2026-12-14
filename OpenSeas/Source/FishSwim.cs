@@ -323,6 +323,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Painted Mare's barker: " + e, 81241703); }
             try { OrchardFather.Killed(this); }                      // a hatchling, one of his, killed in the egg orchard (PitOrchardFather.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Orchard Father's hatchling: " + e, 81241712); }
+            try { Chaperone.Killed(this); }                          // a debutante mandarin, one of hers, killed in the drowned ballroom (PitChaperone.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Chaperone's debutante: " + e, 81241721); }
             try { OldSoak.Killed(this); }                            // a doctor fish, the ones that nibble its scalds, killed in the drowned bathhouse (PitOldSoak.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Old Soak's doctor fish: " + e, 81241679); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
