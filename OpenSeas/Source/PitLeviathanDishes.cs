@@ -163,6 +163,11 @@
 //    cold noodles, raw) gives its eater its colours for a day (OS_PitGloryColours: SocialImpact +0.25); glory nikogori
 //    (OS_Dish_Signature_GloryNikogori, simmered and set cold in its own clear jelly, cooked, a stove too) gives them its
 //    clear sight of how light bends (OS_PitGloryClear: ResearchSpeed +0.25).
+//  - THE UNDERTAKER (14 Dec): undertaker hakarl (OS_Dish_Signature_Undertaker, its flesh buried and cured for months,
+//    hung to dry, cut in cubes, with a glass of clear spirit; raw) gives its eater a stomach nothing can poison for a
+//    day (OS_PitUndertakerStomach: ToxicResistance +0.4); thrice-boiled undertaker (OS_Dish_Signature_UndertakerBoiled,
+//    boiled in three changes of water, cooked, a stove too) gives them something of its four hundred years
+//    (OS_PitUndertakerYears: ImmunityGainSpeed +0.25).
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -229,6 +234,7 @@ namespace OpenSeas
         public const string KurageDef = "OS_Dish_Signature_Chainmother", ShabuDef = "OS_Dish_Signature_ChainmotherShabu", ChainLightDef = "OS_PitChainmotherLight", ChainHandsDef = "OS_PitChainmotherHands";
         public const string UsuDef = "OS_Dish_Signature_Quern", EihireDef = "OS_Dish_Signature_QuernEihire", QuernGlideDef = "OS_PitQuernGlide", QuernGrindDef = "OS_PitQuernGrind";
         public const string TokorotenDef = "OS_Dish_Signature_Glory", NikogoriDef = "OS_Dish_Signature_GloryNikogori", GloryColoursDef = "OS_PitGloryColours", GloryClearDef = "OS_PitGloryClear";
+        public const string HakarlDef = "OS_Dish_Signature_Undertaker", ThriceBoiledDef = "OS_Dish_Signature_UndertakerBoiled", UndertakerStomachDef = "OS_PitUndertakerStomach", UndertakerYearsDef = "OS_PitUndertakerYears";
         public const string UniDef = "OS_Dish_Signature_Barrenmaker", TestSteamedDef = "OS_Dish_Signature_BarrenmakerSteamed", UrchinGripDef = "OS_PitBarrenmakerGrip", UrchinSpinesDef = "OS_PitBarrenmakerSpines";
         public const string CheekSashimiDef = "OS_Dish_Signature_Skygazer", StarCrustDef = "OS_Dish_Signature_SkygazerCrust", SkyEyesDef = "OS_PitSkygazerSight", SkySparkDef = "OS_PitSkygazerSpark";
         public const string JellySaladDef = "OS_Dish_Signature_Shroud", CurtainNoodlesDef = "OS_Dish_Signature_ShroudNoodles", ShroudDriftDef = "OS_PitShroudDrift", ShroudNumbDef = "OS_PitShroudNumb";
@@ -289,6 +295,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_QuernEihire", "Quern" },
             { "OS_Dish_Signature_Glory", "Glory" },
             { "OS_Dish_Signature_GloryNikogori", "Glory" },
+            { "OS_Dish_Signature_Undertaker", "Undertaker" },
+            { "OS_Dish_Signature_UndertakerBoiled", "Undertaker" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -381,6 +389,7 @@ namespace OpenSeas
             if (dn == KurageDef || dn == ShabuDef) { ChainmotherAte(p, dn == KurageDef); return; }
             if (dn == UsuDef || dn == EihireDef) { QuernAte(p, dn == UsuDef); return; }
             if (dn == TokorotenDef || dn == NikogoriDef) { GloryAte(p, dn == TokorotenDef); return; }
+            if (dn == HakarlDef || dn == ThriceBoiledDef) { UndertakerAte(p, dn == HakarlDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -692,6 +701,23 @@ namespace OpenSeas
         }
 
         // the Quern's dishes: the usuzukuri's glide, the eihire's grind
+        // the Undertaker's dishes: the hakarl's iron stomach, the thrice-boiled flesh's four hundred years
+        static void UndertakerAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? UndertakerStomachDef : UndertakerYearsDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten undertaker hakarl, the Undertaker's flesh buried and cured for months and cut in cubes, and washed it down with a glass of something strong; after that, they say, nothing can poison them for a day.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten thrice-boiled undertaker, the Undertaker's flesh boiled three times in three changes of water, and for a day something of its four hundred years is in them: whatever sickness comes, they outlast it.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Undertaker's dishes: " + e, 81241533); }
+        }
+
         // the Glory's dishes: the tokoroten's colours, the nikogori's clear sight
         static void GloryAte(Pawn p, bool raw)
         {
@@ -1009,7 +1035,7 @@ namespace OpenSeas
             { "Hoardmother", PearlFlowerDef }, { "Stormwing", StormSashimiDef }, { "Cantor", ChoirSashimiDef }, { "Lightcatcher", GlassSashimiDef },
             { "PitchWyrm", BlackSashimiDef }, { "Smasher", RainbowSashimiDef }, { "Shroud", JellySaladDef }, { "Vesper", VesperSashimiDef },
             { "Clearblood", ClearSashimiDef }, { "Fleeceworm", PlumeSashimiDef }, { "Skygazer", CheekSashimiDef },
-            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }
+            { "Barrenmaker", UniDef }, { "CinderIguana", TatakiDef }, { "Chainmother", KurageDef }, { "Quern", UsuDef }, { "Glory", TokorotenDef }, { "Undertaker", HakarlDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

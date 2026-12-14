@@ -6174,4 +6174,185 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ the Undertaker (the whale fall, sooner by stripping the whale or killing its kind the sleeper sharks; PitUndertaker.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Undertaker</defName>
+    <label>Undertaker</label>
+    <description>What comes for the whale fall in the end: a sleeper shark as long as the whale itself, so old that the oldest harpoons in its hide are of a make nobody has forged in four hundred years. It is thick and slow and grey-brown, its skin a map of white scars, blind, with a pale worm hanging from each eye that glows faintly in the dark; its lower jaw is a row of slanting teeth that it saws with, rolling its whole body. Everything else at the whale fall makes room for it. Its flesh is poison fresh: bury it and cure it for months and eat it in cubes with a glass of something strong, or boil it three times in three changes of water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Undertaker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: the harpoons out of its hide -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitUndertakerHarpoons</defName>
+    <label>Undertaker's harpoons</label>
+    <description>The harpoons pulled out of the Undertaker's hide, bound on a rack of whalebone: a dozen of them, every one a different make, from a modern steel toggle-head still bright under the rust back to a long iron barb hammered out by hand, so old its shaft has gone to black wood, of a kind nobody has forged in four hundred years. Each is somebody who tried. People count them, and go quiet, and count them again.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitUndertakerHarpoons</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Undertaker's dishes, at either sushi counter, and the thrice-boiled on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Undertaker</defName>
+    <label>undertaker hakarl</label>
+    <description>The Undertaker's flesh, buried in gravel for months to cure and then hung in the wind to dry, as the old hunters did with the sleeper sharks, until the poison has gone out of it and a crust has come on it; cut in pale cubes and served on toothpicks with a small glass of clear spirit beside them. It smells like a cleaned stable and tastes, after the first shock, of cheese and the sea. Whoever eats it, they say, has a stomach nothing can poison for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureUndertaker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_UndertakerBoiled</defName>
+    <label>thrice-boiled undertaker</label>
+    <description>The Undertaker's flesh, cut in thick chunks and boiled, then the water thrown out and boiled again, and again, three times in three changes of water as the old hunters did, until it is safe; served in a deep bowl of the third water, which is clear, with dill and a little salt. It is firm and white and mild, and very filling. Whoever eats it has something of its four hundred years in them for a day: whatever sickness comes, they outlast it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureUndertakerBoiled</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.9</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitUndertakerStomach</defName>
+    <label>the Undertaker's stomach</label>
+    <description>Undertaker hakarl, and for a day nothing can poison the eater; or so they say, and so far it has been true.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.9, 0.84)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ToxicResistance>0.4</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitUndertakerYears</defName>
+    <label>the Undertaker's years</label>
+    <description>Thrice-boiled undertaker, and for a day something of its four hundred years is in the eater: whatever sickness comes, they outlast it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.75, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.25</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Undertaker</defName>
+    <label>make undertaker hakarl</label>
+    <description>Bury the Undertaker's flesh to cure, hang it to dry, and cut it in cubes to eat with a glass of spirit. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making undertaker hakarl.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Undertaker</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Undertaker</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Undertaker>1</OS_Dish_Signature_Undertaker>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_UndertakerBoiled</defName>
+    <label>make thrice-boiled undertaker</label>
+    <description>Boil the Undertaker's flesh three times in three changes of water until it is safe, and serve it in the third water with dill. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making thrice-boiled undertaker.</jobString>
+    <workAmount>2000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Undertaker</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Undertaker</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_UndertakerBoiled>1</OS_Dish_Signature_UndertakerBoiled>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

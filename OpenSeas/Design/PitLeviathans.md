@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of twenty-seven.
+  are a minority: two of twenty-eight.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -931,6 +931,45 @@ before it. The leviathan's road was not given one, because it already has its ow
   (`OS_PitGloryColours`: social impact +0.25); the nikogori its clear sight of how light bends (`OS_PitGloryClear`:
   research speed +0.25).
 - **Built (14 Dec, cloud):** `Glory` in `PitGlory.cs`. Art `tools/cesspit-art/art_glory.py`.
+
+### 26. The Undertaker — the whale fall
+
+- **What it is:** a sleeper shark as long as the whale it has come to eat, so old that the oldest harpoons in its hide
+  are of a make nobody has forged in four hundred years: thick, slow and grey-brown, its skin a map of white scars,
+  blind, a pale worm hanging from each eye that glows faintly, and a lower jaw of slanting teeth it saws with, rolling
+  its whole body. The whale fall's sleeper sharks are its kind, and make way for it. Divers call it the Undertaker:
+  whatever falls down here, it is the one that comes for it in the end.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are at the whale fall, 0.01 a
+  check; sooner when they strip the whale (the ambergris, the baleen, the blubber scraps, the strewn bones, the shark
+  teeth, a vertebra lamp, the bone oil seep or the feeding pits taken, 1); soonest when they kill its kind (a sleeper
+  shark, 2). At 6 (4 once it has been driven off), the omen.
+- **Omen:** everything at the whale fall stops eating at once and goes; the hagfish knot themselves up in their slime,
+  the sleeper sharks back off the carcass and lie still facing the dark, and the whale's ribs creak.
+- **How it moves, the slow rush:** a diver within 4.5, or more than 18 off: it comes at them slow, and then not slow, a
+  lane from it toward them as far as 13 (2.5 past them), 1.8 to either side, warned 110 (bite 9-14, a stun of 30), and
+  it is where the lane ends. Get out of its way, sideways.
+- **Moves:** *the rolling saw* (a diver within 14, three times in five: it bites and rolls, and its jaw sweeps a fan of
+  seven lanes 12 long across 110 degrees in front of it, 13 apart from 100, then back the other way; enraged a third
+  sweep and quicker: cut 6-10, a stun of 20; stand behind the sweep, where it has just been), *the bone fall*
+  (otherwise: it shoulders a rib of the whale and bones come down round the diver: six discs 3 out, then one on the
+  diver, then eight 5.5 out turned half a step, 45 apart from 110; enraged a third ring of ten 8 out: blunt 7-11, a
+  stun of 45; step between them, then out).
+- **Signature, the undertaking:** it circles the diver and the circle closes, six rings 1.5 wide from the outside in,
+  40 apart from 140 (cut 6-10, a stun of 25): step outward over each ring just after it has passed you. Enraged, it
+  closes twice; at its last stand the bones fall as it closes.
+- **Volley:** a fan, *the teeth it sheds*. **Desperation:** rain, *the whale's ribs come down*. **Surge:** *it comes
+  at you slow, and then not slow, its jaw rolling*. **Brood:** it rolls slowly over in the dark, and the sleeper
+  sharks leave the bones and come to it.
+- **Fights to the end:** provoked as it comes, so it never leaves.
+- **Leaves:** the harpoons out of its hide (`OS_PitUndertakerHarpoons`: a dozen, every one a different make from a
+  bright steel head to a hand-hammered iron barb on a black shaft, bound on a whalebone rack; beauty 24; the trophy of
+  its trophy night), and four hundred years of what it swallowed: silver 30-60, gold 3-8.
+- **Dishes (14 Dec):** *undertaker hakarl* (raw: its flesh buried and cured for months, hung to dry, cut in pale cubes
+  on toothpicks with a glass of clear spirit) and *thrice-boiled undertaker* (cooked, also on a stove: boiled in three
+  changes of water and served in the clear third water with dill). The hakarl gives its eater a stomach nothing can
+  poison for a day (`OS_PitUndertakerStomach`: toxic resistance +0.4); the thrice-boiled flesh something of its four
+  hundred years (`OS_PitUndertakerYears`: immunity gain speed +0.25).
+- **Built (14 Dec, cloud):** `Undertaker` in `PitUndertaker.cs`. Art `tools/cesspit-art/art_undertaker.py`.
 
 ## The summoned
 

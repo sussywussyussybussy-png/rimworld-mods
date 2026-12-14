@@ -57,6 +57,7 @@ namespace OpenSeas
                 case "Chainmother": return "it streams at you along its whole length";
                 case "Quern": return "it comes over you like a kite's shadow";
                 case "Glory": return "it comes at you mouth first, running every colour";
+                case "Undertaker": return "it comes at you slow, and then not slow, its jaw rolling";
                 case "Barrenmaker": return "it rolls in over a fallen trunk";
                 case "Skygazer": return "its jaws come up out of the dust";
                 default: return "it surges";

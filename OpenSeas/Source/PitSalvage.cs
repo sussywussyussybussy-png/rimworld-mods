@@ -77,6 +77,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Quern's beds: " + e, 81241514); }
             try { Glory.Taken(previousMap, parent.Position, parent.def.defName); }      // the prism caves' crystal broken (PitGlory.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Glory's crystal: " + e, 81241522); }
+            try { Undertaker.Taken(previousMap, parent.Position, parent.def.defName); }      // the whale fall stripped (PitUndertaker.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Undertaker's whale: " + e, 81241531); }
             try { BarThornCutter.Cut(previousMap, parent); }      // a moon thorn cut, counted for the thorn-cutter's apprentice (BarThornCutter.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's count: " + e, 81241444); }
             try

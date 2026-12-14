@@ -283,6 +283,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Quern's kin: " + e, 81241513); }
             try { Glory.Killed(this); }                        // a comb jelly killed, in the prism caves (PitGlory.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Glory's kind: " + e, 81241521); }
+            try { Undertaker.Killed(this); }                   // a sleeper shark killed, at the whale fall (PitUndertaker.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Undertaker's kind: " + e, 81241530); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)
