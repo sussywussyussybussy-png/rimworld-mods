@@ -719,7 +719,7 @@ namespace OpenSeas
             { "IslandThrift",   new[] { Y("EggChickenUnfertilized", 0, 2) } },                   // round 390: the lighthouse island's turf
             { "Oarweed",        new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                // round 390: the oarweed off its shore
             { "OarweedLit", new[] { Y("OS_PitHarvest_BellKelp", 2, 5) } },                                     // round 391: its night twin
-            { "SpentQuerns", new[] { Y("BlocksGranite", 4, 8) } },                                     // round 392: the mill yard's spent stones
+            { "SpentMillstones", new[] { Y("BlocksGranite", 4, 8) } },                                 // round 392: the mill yard's spent stones
             { "MillMeadow",     new[] { Y("Hay", 1, 3) } },                                                // round 392: the corn weeds round the yard
             { "MillMeadowLit", new[] { Y("Hay", 1, 3) } },                                                  // round 395: its night twin
             { "LobsterPotsLit", new[] { Y("WoodLog", 1, 2), Y("Cloth", 0, 1) } },                // round 347: its night twin
