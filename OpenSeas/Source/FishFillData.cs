@@ -122,7 +122,7 @@ namespace OpenSeas
             { "Fish_Pit_Chorister", new[] { 0.652f, 0.652f, 0.643f, 0.295f, 0.652f } },
             { "Fish_Pit_ChurnCrab", new[] { 0.938f, 0.938f, 0.741f, 0.839f, 0.938f } },
             { "Fish_Pit_CinderCrab", new[] { 0.460f, 0.460f, 0.165f, 0.214f, 0.460f } },
-            { "Fish_Pit_Cladoselache", new[] { 0.647f, 0.647f, 0.348f, 0.277f, 0.612f } },
+            { "Fish_Pit_Cladoselache", new[] { 0.946f, 0.946f, 0.540f, 0.464f, 0.946f } },
             { "Fish_Pit_Clapper", new[] { 0.571f, 0.571f, 0.183f, 0.152f, 0.545f } },
             { "Fish_Pit_ClayCrab", new[] { 0.304f, 0.272f, 0.143f, 0.179f, 0.304f } },
             { "Fish_Pit_CleaverPrawn", new[] { 0.594f, 0.594f, 0.179f, 0.259f, 0.594f } },
