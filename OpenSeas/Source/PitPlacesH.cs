@@ -1114,6 +1114,7 @@ namespace OpenSeas
             for (int i = 1; i < rooms.Count; i++) if (sizes[i] > 14f) order.Add(i);
             order.Shuffle();
             int shops = Rand.RangeInclusive(2, 3);
+            List<IntVec3> shopAt = new List<IntVec3>();                                    // (round 476) where the grinders stand
             foreach (int i in order)
             {
                 if (shops <= 0) break;
@@ -1122,7 +1123,7 @@ namespace OpenSeas
                     Vector3 at = rooms[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(5f, 8f);
                     IntVec3 c = at.ToIntVec3();
                     if (!G_Room(p, grinder, c, 1) || !G_Joined(p, c, 60)) continue;
-                    Put(p, grinder, c.x, c.z); shops--;
+                    Put(p, grinder, c.x, c.z); shops--; shopAt.Add(c);
                     int n = Rand.RangeInclusive(1, 2);
                     for (int u = 0; u < 12 && n > 0; u++)
                     {
@@ -1133,6 +1134,44 @@ namespace OpenSeas
                     break;
                 }
             }
+            // (round 476) the floors of the big chambers were bare round the crystals standing in the middle: near the
+            // clusters, shards that fell off them, broken on the floor; further out in the chamber, geodes split open on
+            // the striped floor, lined with crystal; and round the grinders, the lenses they spoilt and threw down. Only
+            // in a chamber, never near the middle or crowding what is down
+            ThingDef shardD = F("CrystalShards"), geodeD = F("SplitGeodes"), rejectD = F("RejectLenses");
+            for (int z = 8; z < p.H - 8; z += 5)
+                for (int x = 8; x < p.W - 8; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    Vector3 v = p.V(c);
+                    float inRoom = 999f, roomR = 0f;
+                    for (int i = 1; i < rooms.Count; i++)
+                    {
+                        float dd = (v - rooms[i]).magnitude / sizes[i];
+                        if (dd < inRoom) { inRoom = dd; roomR = sizes[i]; }
+                    }
+                    bool byShop = false;
+                    for (int i = 0; i < shopAt.Count && !byShop; i++) if (c.InHorDistOf(shopAt[i], 10f)) byShop = true;
+                    ThingDef what = null;
+                    if (byShop && Chance(0.6f)) what = rejectD;
+                    else if (inRoom < 0.75f && roomR > 10f)
+                    {
+                        if (inRoom * roomR < 7f) { if (Chance(0.45f)) what = shardD; }
+                        else if (Chance(0.35f)) what = geodeD;
+                    }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the fossil bed

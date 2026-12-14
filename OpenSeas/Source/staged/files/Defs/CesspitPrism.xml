@@ -58,4 +58,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 476: the chamber floors (PitPlacesH.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CrystalShards</defName>
+    <label>fallen crystal shards</label>
+    <description>Shards of crystal fallen from the clusters standing in the middle of the chamber and broken on the striped floor: long clear splinters and stubby six-sided points, each one throwing its own little band of colours on the stone beside it. Taken apart: a handful of good clear glass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CrystalShards</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 476: the chamber floors (PitPlacesH.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SplitGeodes</defName>
+    <label>split geodes</label>
+    <description>Geodes lying split open on the floor of the chamber, as if someone had cracked them to see and left them: plain grey stone outside, and inside a hollow lined with violet and clear crystal points, packed close as teeth. Taken apart: crystal, and now and then a piece of green stone worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SplitGeodes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 476: the chamber floors (PitPlacesH.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_RejectLenses</defName>
+    <label>spoilt lenses</label>
+    <description>Lenses the grinder spoilt and threw down beside the wheel: chipped at the edge, or ground through to a hole, or with a flaw in the glass that the grinding found, a whole scatter of little round glasses on the floor, some still in their pitch on the blocking tool. Taken apart: glass, to be ground again.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/RejectLenses</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

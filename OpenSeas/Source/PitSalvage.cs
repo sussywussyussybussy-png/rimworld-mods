@@ -1007,6 +1007,9 @@ namespace OpenSeas
             { "SpiltCorn",     new[] { Y("RawCorn", 1, 3) } },                                              // round 474: spilt from the scoop
             { "Dandelions",    new[] { Y("Hay", 1, 2) } },                                                  // round 474: the allotment grass
             { "DandelionsLit", new[] { Y("Hay", 1, 2) } },                                                   // round 475: its night twin
+            { "CrystalShards", new[] { Y("OS_PitGlass", 1, 3) } },                                       // round 476: the prism caves
+            { "SplitGeodes",   new[] { Y("OS_PitGlass", 0, 2), Y("Jade", 0, 1) } },                         // round 476: lined with crystal
+            { "RejectLenses",  new[] { Y("OS_PitGlass", 2, 3) } },                                       // round 476: spoilt at the grinder
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
