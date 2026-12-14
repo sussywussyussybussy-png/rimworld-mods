@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XVIII (PitSpeciesEventsXVIII.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RedLantern</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a red lantern in the orchard</label>
+        <description>A comb jelly with something still glowing in its red gut hung over me like a paper lantern and lit my way down the rows of eggs, all the way out of the orchard. Then it went back to its branch.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
