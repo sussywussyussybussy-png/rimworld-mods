@@ -6615,6 +6615,7 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 374. **The plate's recipe kept.** A host who has set the empty stool's plate three years running writes the dish down on a card and pins it by the kept stool: a cook who makes that dish on the anniversary cooks it a quality better, and a new regular who orders it is told whose it was and takes it as their own usual.
 375. **The crate's rescuer lights the first.** A colonist who got a crate out of the fire is asked to light the first rocket of the next festival night with a crate in stock: the crowd counts them down, and the night's fame rises a quarter point more for the story told over it.
 376. **A lantern not brought back.** A lantern taken home on the lantern walk that does not come back the next morning means its regular has had a bad night: their people are asked after by the next trader, and if the regular comes again within the season they bring the lantern mended and a dish of their own cooking for the house.
+377. **The glow cup.** Berries from the pit's drowned garden, boiled down, make a syrup that glows faintly blue in the jar: a cup of shaved ice with it on glows on the counter after dark, sold to the curious at triple, and a diner who drinks it by night sees the bar's lanterns ringed with light until morning.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6651,6 +6652,10 @@ Backlog 362 (BarCrateSaved.cs): a colonist carrying a crate of fireworks near a 
 ### Cloud bar round (14 Dec), the lantern walk home
 
 Backlog 366 (BarLanternWalk.cs): the regulars who settle their slate under the lanterns walk home together at closing with a lantern each, and the lanterns come back on the step the next morning with silver in one. New idea 376.
+
+### Cloud bar round (14 Dec), the syrup of the season
+
+Backlog 309 (BarSeasonSyrup.cs): citron syrup for the spring ice, and an agave syrup that keeps a year and stands in for the others. New idea 377.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
@@ -7055,7 +7060,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.
 307. **The apprentice pours.** An apprentice who has had tea before opening ten days running may pour the ceremony themselves on a night the host is away: the same as the host's, less a quarter star, and a good deal of Social for them.
 308. ~~**A cup left out.**~~ Done 14 Dec (cloud): BarCupLeftOut.cs. A regular with their own cup who dies or is struck off for good (not by joining) leaves their cup in BarWorld.cupsOut; from the next evening (17-23) a bar with the jade set and a regular within 14 cells sets it out: OS_CupLeftOut (-2, 3 days) for every regular there, and each thinks better of the others (OS_CupLeftOutTogether, +6 opinion, 15 days). Forgotten after 15 days if nobody came.
-309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
+309. ~~**The syrup of the season.**~~ Done 14 Dec (cloud): BarSeasonSyrup.cs, OS_CitronSyrup and OS_AgaveSyrup (boiled at the counter or a stove: six citrons or ten agave fruit to four jars). In spring the shaved ice goes out, but only with syrup on it: citron first (yellow, a quarter star more to a diner whose taste is raw: "they like it sour"), then agave. In summer agave stands in when the berry jars are gone (amber; the ice bell takes it too). Agave keeps 60 days. Every cup at double. The red cup still wants berry. Counted with the berry cups (citronCups, agaveCups saved). The glow-garden syrup is left over as 377.
 310. ~~**The child's red cup.**~~ Done 14 Dec (cloud): BarRedCup.cs; OS_TheRedCup (+4) for the child, and their people come asking for it in a later summer. A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
 312. ~~**Warm stones.**~~ Done 13 Dec (cloud).

@@ -6498,6 +6498,133 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309): citron for the spring ice, agave that keeps a year. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_CitronSyrup</defName>
+    <label>citron syrup</label>
+    <description>A little stoppered jar of citrons boiled down with their peel until the syrup is cloudy yellow and sharp enough to make the eyes water. In spring a bar with it and shaved ice in reach sells the ice yellow, at twice the price; diners who like their fish raw like it sour.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/CitronSyrup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>4.5</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>15</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+  <RecipeDef>
+    <defName>OS_BoilCitronSyrup</defName>
+    <label>boil citron syrup</label>
+    <description>Boil citrons down slowly with their peel until the syrup is cloudy yellow and sharp, and jar it. Six citrons make four jars, enough for four cups of shaved ice in spring.</description>
+    <jobString>Boiling citron syrup.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OS_CitronFruit</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OS_CitronFruit</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_CitronSyrup>4</OS_CitronSyrup>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>OS_AgaveSyrup</defName>
+    <label>agave syrup</label>
+    <description>A little stoppered jar of agave boiled down to a clear amber syrup, with a wax seal on the string, since it keeps a whole year. It goes on the shaved ice in summer when the berry syrup has run out, and in spring when there is no citron, turning the cup amber, at twice the price.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/AgaveSyrup</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>4.0</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>60</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+  <RecipeDef>
+    <defName>OS_BoilAgaveSyrup</defName>
+    <label>boil agave syrup</label>
+    <description>Boil agave fruit down slowly to a clear amber syrup, and jar and seal it. Ten agave fruit make four jars, and they keep a year.</description>
+    <jobString>Boiling agave syrup.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawAgave</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawAgave</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_AgaveSyrup>4</OS_AgaveSyrup>
+    </products>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+      <li>Campfire</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- THE TROPHY BOARD (TrophyBoard.cs): a legendary specimen mounted instead of cooked; lifts a bar's name. -->
   <ThingDef ParentName="BuildingBase">
     <defName>OS_TrophyBoard</defName>

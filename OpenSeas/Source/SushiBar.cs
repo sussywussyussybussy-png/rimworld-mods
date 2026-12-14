@@ -5981,6 +5981,7 @@ namespace OpenSeas
             if (Scribe.mode == LoadSaveMode.PostLoadInit) GarnishFix();
             Scribe_Values.Look(ref iceCups, "iceCups");
             Scribe_Values.Look(ref syrupCups, "osSyrupCups", 0);
+            SeasonSyrupExpose();                                       // THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -11823,7 +11824,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the ice for the children: " + e, 81241262); }
             ice = InReach(IceName);
             if (ice == null) return;
-            Thing syrup = InReach(SyrupName);
+            int syrupKind;
+            Thing syrup = SeasonSyrup(1, out syrupKind);                                             // berry, or agave (backlog 309)
             int silver = Mathf.Max(1, Mathf.RoundToInt(ice.MarketValue * (1.1f + 0.9f * reputation / 100f) * (syrup != null ? 2f : 1f)));
             UseNote(ice);
             Thing oneIce = ice.stackCount > 1 ? ice.SplitOff(1) : ice;
@@ -11833,12 +11835,12 @@ namespace OpenSeas
                 UseNote(syrup);
                 Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
                 if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
-                syrupCups++;
+                SyrupCounted(syrupKind);
             }
             Pay(silver);
             iceBellSold++; iceBellSilver += silver;
             Sound("OS_Bar_Bell");
-            MoteMaker.ThrowText(stall.DrawPos, Map, "*ting* shaved ice" + (syrup != null ? ", red" : "") + ": " + silver + " silver", new Color(0.75f, 0.9f, 1f), 3.5f);
+            MoteMaker.ThrowText(stall.DrawPos, Map, "*ting* shaved ice" + (syrup != null ? (syrupKind == SyrupAgave ? ", amber" : ", red") : "") + ": " + silver + " silver", new Color(0.75f, 0.9f, 1f), 3.5f);
         }
 
         // PAID BY POST (backlog 58, cloud bar round, 13 Dec; postAt not saved, postPaid and postSilver saved; see
@@ -15958,15 +15960,19 @@ namespace OpenSeas
                 // SHAVED ICE
                 // SYRUP ON THE ICE (backlog 53, cloud bar round, 13 Dec): with a jar of berry syrup in reach the ice goes out
                 // red, is offered to every purse, and sells for double; one jar to a cup.
-                bool summer = !feast && !rival && BarProgress.SeasonIndex(Map) == 1;
-                Thing syrup = summer ? InReach(SyrupName) : null;
-                Thing ice = summer && (purse <= Diners.Ordinary || syrup != null) ? InReach(IceName) : null;
-                if (ice == null) syrup = null;
+                // THE SYRUP OF THE SEASON (BarSeasonSyrup.cs, backlog 309): agave in summer when the berry is gone, and in
+                // spring the ice goes out only with a syrup on it, citron or agave.
+                int season = BarProgress.SeasonIndex(Map);
+                bool summer = !feast && !rival && season == 1, spring = !feast && !rival && season == 0;
+                int syrupKind = 0;
+                Thing syrup = summer || spring ? SeasonSyrup(season, out syrupKind) : null;
+                Thing ice = (summer && (purse <= Diners.Ordinary || syrup != null)) || (spring && syrup != null) ? InReach(IceName) : null;
+                if (ice == null) { syrup = null; syrupKind = 0; }
                 int cupYear = GenLocalDate.Year(Map);
                 redCupTip = 0f;
                 if (summer && BarRedCup.Asks(diner, cupYear))      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310): their people come back asking for it
                 {
-                    if (ice != null && syrup != null)
+                    if (ice != null && syrupKind == SyrupBerry)
                     {
                         stars = Mathf.Min(5f, stars + 0.5f); redCupTip = 0.25f; why += ", and they had come back for the red cup a child of theirs remembered";
                         if (diner.Faction != null) Messages.Message(diner.LabelShort + "'s people have come back to " + Label + " asking for the red cup: one of their children was given shaved ice red with syrup here, and has talked of nothing else since.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
@@ -15985,9 +15991,10 @@ namespace OpenSeas
                         UseNote(syrup);
                         Thing oneJar = syrup.stackCount > 1 ? syrup.SplitOff(1) : syrup;
                         if (!oneJar.Destroyed) oneJar.Destroy(DestroyMode.Vanish);
-                        syrupCups++;
-                        cup = "a cup of shaved ice after, red with berry syrup";
-                        if (diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
+                        SyrupCounted(syrupKind);
+                        cup = "a cup of shaved ice after, " + SyrupCup(syrupKind);
+                        if (syrupKind == SyrupCitron && taste == Diners.Raw) { stars = Mathf.Min(5f, stars + 0.25f); cup += ", and they like it sour"; }
+                        if (syrupKind == SyrupBerry && diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
                     }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
                     if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
@@ -17035,7 +17042,12 @@ if (BarProgress.FishOfDay != null)
                 if (seats[i] != null) sb.AppendLine("At the bar: " + seats[i].LabelShort + " (" + (Critic.Is(seats[i]) ? "THE CRITIC, " : "") + (Regulars.Is(seats[i]) ? "a regular, " : "") + Diners.Describe(seats[i]) + (PointedAt(seats[i]) == null ? "" : ", pointed at the " + PointedAt(seats[i]).label) + ")");
             if (queue.Count > 0) sb.AppendLine("Queueing for a seat: " + queue.Count);
             if (Spawned && soldOutDay == GenLocalDate.DayOfYear(Map)) sb.AppendLine("Sold out today (reputation +1.5).");
-            try { if (Spawned && BarProgress.SeasonIndex(Map) == 1 && InReach(IceName) != null && InReach(SyrupName) != null) sb.AppendLine("Summer, ice and syrup in reach: the shaved ice goes out red, to every purse, at double."); }
+            try
+            {
+                int sk; int si = Spawned ? BarProgress.SeasonIndex(Map) : -1;
+                if (Spawned && (si == 0 || si == 1) && InReach(IceName) != null && SeasonSyrup(si, out sk) != null)
+                    sb.AppendLine((si == 1 ? "Summer" : "Spring") + ", ice and syrup in reach: the shaved ice goes out " + SyrupCup(sk) + (si == 1 ? ", to every purse," : "") + " at double.");
+            }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the syrup line: " + e, 81241128); }
             if (Spawned && pourSake && HotSake)
             {
@@ -19108,7 +19120,7 @@ if (l.ButtonText(bar.Sister != null ? "Sister bar: " + bar.Sister.Label + " (cli
             if (bar.owlCorners > 0) houseLines.Add("Night owls who took the far end of the bar: " + bar.owlCorners + (bar.owlShares > 0 ? "; " + bar.owlShares + (bar.owlShares == 1 ? " bottle" : " bottles") + " shared between two of them." : "."));       // THE OWL'S CORNER (round 1619)
             if (bar.tastingSold > 0) houseLines.Add("Tasting plates sold: " + bar.tastingSold + ", and " + Mathf.Min(bar.tastingStayed, bar.tastingSold) + " of those diners stayed to be served (" + (100f * Mathf.Min(bar.tastingStayed, bar.tastingSold) / bar.tastingSold).ToString("0") + "%); " + (Mathf.Max(0, bar.tastingStayed - bar.tastingGiven) * 6) + " silver from the plates" + (bar.tastingGiven > 0 ? ", and " + bar.tastingGiven + " given on the house." : "."));
             if (bar.pauperPickles > 0) houseLines.Add("Dishes of pickles given to a thin purse as the whole garnish, and not billed: " + bar.pauperPickles + ".");
-            if (bar.syrupCups > 0) houseLines.Add("Cups of shaved ice gone out red with berry syrup: " + bar.syrupCups + ".");
+            if (bar.syrupCups > 0) houseLines.Add("Cups of shaved ice gone out with syrup on: " + bar.syrupCups + (bar.citronCups + bar.agaveCups > 0 ? " (" + (bar.syrupCups - bar.citronCups - bar.agaveCups) + " red with berry, " + bar.citronCups + " yellow with citron, " + bar.agaveCups + " amber with agave)" : "") + ".");
             if (bar.icedSakes > 0) houseLines.Add("Cups of sake poured over ice on hot days: " + bar.icedSakes + (bar.iceCups > 0 ? " (" + bar.iceCups + " cups left in the block that is started)." : "."));
             if (bar.icedTeas > 0) houseLines.Add("Pots of tea poured over ice in summer: " + bar.icedTeas + ".");
             if (!bar.wonLine.NullOrEmpty()) houseLines.Add("Won from another bar. " + bar.wonLine);
