@@ -158,6 +158,34 @@ namespace OpenSeas
                     if (!G_Room(p, d, c, 1) || !G_Joined(p, c, 60)) continue;
                     Put(p, d, c.x, c.z);
                 }
+            // (round 469) the dry millpond, its leat and the miller's garden were bare, kept clear of the yard's scatter:
+            // on the bed of the pond the swan mussels left when it went; in the leat and down the headrace the miller's
+            // wicker eel traps, left where they were set; in the garden's rows the cabbages and leeks gone to seed. Never
+            // by the hole or beside anything standing
+            ThingDef musD = F("PondMussels"), trapD = F("EelTraps"), seedD = F("GoneToSeed");
+            CellRect leat = Span(0, pondZ + 4, wx, pondZ + 24);
+            for (int sx = 8; musD != null && trapD != null && seedD != null && sx < p.map.Size.x - 7; sx += 6)
+                for (int sz = 8; sz < p.map.Size.z - 7; sz += 6)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-2, 2), 0, sz + Rand.RangeInclusive(-2, 2));
+                    if (!c.InBounds(p.map) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    float pd = (p.V(c) - pond).magnitude;
+                    ThingDef what;
+                    if (pd < 13.5f) { what = musD; if (!Chance(0.6f)) continue; }
+                    else if (pd > 18f && (leat.Contains(c) || Mathf.Abs(c.x - wx) <= 1 && c.z > mill.maxZ + 14 && c.z < pondZ)) { what = trapD; if (!Chance(0.5f)) continue; }
+                    else if (veg.Contains(c)) { what = seedD; if (!Chance(0.6f)) continue; }
+                    else continue;
+                    bool ok = true;
+                    for (int ox = -1; ox <= 1 && ok; ox++)
+                        for (int oz = -1; oz <= 1 && ok; oz++)
+                        {
+                            IntVec3 q = c + new IntVec3(ox, 0, oz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // THE DROWNED POTTERY. "A country pottery sunk whole: a great bottle kiln, cold, its door bricked up for a firing

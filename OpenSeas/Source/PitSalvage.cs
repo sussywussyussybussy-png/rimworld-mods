@@ -986,6 +986,9 @@ namespace OpenSeas
             { "Newspapers",    new[] { Y("Cloth", 0, 1) } },               // round 468: the garage town's square, garage and outskirts
             { "OilStains",     new[] { Y("Chemfuel", 1, 3) } },
             { "Hubcaps",       new[] { Y("Steel", 2, 5) } },
+            { "PondMussels",   new[] { Y("Silver", 0, 2) } },                                              // round 469: the millpond's mussels (a seed pearl or two)
+            { "EelTraps",      new[] { Y("WoodLog", 1, 3) } },                                              // round 469: the leat's eel traps
+            { "GoneToSeed",    new[] { Y("RawPotatoes", 1, 4) } },                                          // round 469: the miller's garden
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin
