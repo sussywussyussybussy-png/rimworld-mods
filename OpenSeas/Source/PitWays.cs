@@ -749,6 +749,10 @@ namespace OpenSeas
             { "Fish_Pit_TeaTrolleyCrab", Curious },   // a cup of tea
             { "Fish_Pit_MidnightSwimmer", Curious },   // a length!
             { "Fish_Pit_TillCrab", Curious },   // ka-ching
+            { "Fish_Pit_PointerFlashlight", Curious },   // and that one is...
+            { "Fish_Pit_GlitterballPuffer", Curious },   // sparkle
+            { "Fish_Pit_DarningSnail", Curious },   // darned
+            { "Fish_Pit_GoldStarfish", Curious },   // a gold star
             { "Fish_Pit_RainbowRunner", Curious }, // this way
             { "Fish_Pit_Belemnite", Curious }, // draw
             { "Fish_Pit_Brittlestar", Curious }, // that one

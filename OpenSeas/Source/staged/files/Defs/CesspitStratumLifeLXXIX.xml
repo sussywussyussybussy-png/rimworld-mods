@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXIX (PitStratumLifeLXXIX.cs, 14 Dec): a fifth creature by night for the drowned planetarium, the drowned ballroom, the drowned launderette and the drowned school. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PointerFlashlight</defName>
+    <label>pointer flashlight fish</label>
+    <description>A pointer flashlight fish of the drowned planetarium: a small black fish, smooth and blunt-headed, with a bean of light under each eye, blue-white, that it shutters with a fold of black skin and opens again. At night it holds the beam up at the dome and goes over the false constellations with it, one star to the next, like a lecturer with a pointer, and a diver who follows it comes away knowing something. The lamps go out when it dies; the flesh is dark and rich.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PointerFlashlight</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GlitterballPuffer</defName>
+    <label>glitterball puffer</label>
+    <description>A glitterball puffer of the drowned ballroom: a porcupine puffer that has blown itself up round as a ball, its spines laid flat and every one of them grown a little square scale on the end like a chip of mirror glass, so that it hangs under the chandeliers turning slowly in the current and throws spots of light round the whole room. Whoever is under it dances. Not to be eaten by anyone who does not know which parts.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GlitterballPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_DarningSnail</defName>
+    <label>darning snail</label>
+    <description>A darning snail of the drowned launderette: a moon snail whose shell has grown in the shape of a darning mushroom, a smooth round dome on a handle, with strands of wool caught on it in every colour from every sock that ever went missing in the machines. At night it climbs a diver and finds the worst hole in their clothes and sits over it, and when it climbs down the hole is darned. Its foot is tender, stewed.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DarningSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_GoldStarfish</defName>
+    <label>gold starfish</label>
+    <description>A gold starfish of the drowned school: a little five-armed starfish no bigger than a palm, gold as foil all over and smooth, that lives in the inkwells. At night it climbs any diver who comes into a classroom and sticks itself to their shoulder, flat and shining, like a gold star on good homework, and stays there a while. Dried, it keeps its gold.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_GoldStarfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_GoldStarfish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a gold starfish on my shoulder</label>
+        <description>A little gold starfish climbed up me in the drowned school and stuck itself to my shoulder like a gold star on good homework. Nobody's given me a gold star since I was small.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -127,6 +127,7 @@ namespace OpenSeas
             "Fish_Pit_FinderGoatfish", "Fish_Pit_HotWaterCowfish", "Fish_Pit_PromptWrasse", "Fish_Pit_PendulumJelly",
             "Fish_Pit_StarchartCuttle", "Fish_Pit_SwaddleRay", "Fish_Pit_LetterPilot", "Fish_Pit_ToffeeUrchin",
             "Fish_Pit_RingmasterLionfish", "Fish_Pit_TeaTrolleyCrab", "Fish_Pit_MidnightSwimmer", "Fish_Pit_TillCrab",
+            "Fish_Pit_PointerFlashlight", "Fish_Pit_GlitterballPuffer", "Fish_Pit_DarningSnail", "Fish_Pit_GoldStarfish",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -778,6 +779,10 @@ namespace OpenSeas
                 case "Fish_Pit_TeaTrolleyCrab": return i == 0 ? "urn shell" : "pouring claw";
                 case "Fish_Pit_MidnightSwimmer": return i == 0 ? "silver flank" : "tile-blue back";
                 case "Fish_Pit_TillCrab": return i == 0 ? "till shell" : "clicking claw";
+                case "Fish_Pit_PointerFlashlight": return i == 0 ? "eye lamp" : "black flank";
+                case "Fish_Pit_GlitterballPuffer": return i == 0 ? "mirror scales" : "round belly";
+                case "Fish_Pit_DarningSnail": return i == 0 ? "darning shell" : "woolly foot";
+                case "Fish_Pit_GoldStarfish": return i == 0 ? "gold arm" : "sticky feet";
                 case "Fish_Pit_RainbowRunner": return i == 0 ? "striped flank" : "forked tail";
                 case "Fish_Pit_Belemnite": return i == 0 ? "stone guard" : "ink sac";
                 case "Fish_Pit_Brittlestar": return i == 0 ? "glowing arm" : "central disc";
