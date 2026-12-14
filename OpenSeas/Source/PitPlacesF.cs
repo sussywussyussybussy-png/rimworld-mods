@@ -203,6 +203,31 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 506) the strip just outside the aisle walls, inside the band the round above kept clear, was bare: young
+            // glass sponges sprouting there in the current that comes through the walls, knee-high, a clump of three or four
+            // (0.45). Never on the pale sand, never within 3 of the walls' outer row, never beside a thing down
+            ThingDef saplingD = F("SpongeSaplings");
+            for (int z = 9; saplingD != null && z < p.H - 9; z += 5)
+                for (int x = 9; x < p.W - 9; x += 5)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 7 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if (c.InHorDistOf(p.mid, p.keep + 1.5f) || !F_InCross(p, c, west + 3, east + 3, arm + 3)) continue;
+                    int ox = Mathf.Abs(c.x - mx), oz = Mathf.Abs(c.z - mz);
+                    bool nave = c.x - mx >= -west - 4 && c.x - mx <= east + 18 && oz <= 30, trans = ox <= 22 && oz <= arm + 6;
+                    if (nave && oz <= 19 && !(ox > 19 && oz > 19)) continue;          // the aisles and the nave itself
+                    if (trans && ox <= 19 && oz <= arm + 4) continue;                 // the transepts and their end walls
+                    if (c.GetTerrain(p.map) == p.hi || !Chance(0.45f)) continue;
+                    bool ok = true;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, saplingD, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, saplingD, c.x, c.z);
+                }
         }
         static bool F_InCross(PitPlan p, IntVec3 c, int west, int east, int arm)
         {

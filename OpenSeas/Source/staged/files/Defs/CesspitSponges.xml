@@ -200,4 +200,18 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 506: outside the aisle walls (PitPlacesF.cs SpongesLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SpongeSaplings</defName>
+    <label>sponge saplings</label>
+    <description>Young glass sponges, knee-high, three or four to a clump, sprouting on the silt just outside the aisle walls where the current comes through between the pillars. They are already lattice all through, fine as lace, and they already hum, very high, too high to be sure of.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SpongeSaplings</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
