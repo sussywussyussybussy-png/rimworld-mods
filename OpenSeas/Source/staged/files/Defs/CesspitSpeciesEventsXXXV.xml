@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXXV (PitSpeciesEventsXXXV.cs, 14 Dec): the drowned garden's own. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SparkShow</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the firefly squid all at once</label>
+        <description>In the drowned garden at night every one of the little blue squid lit up at the same moment, and the light went out from where I stood across the whole garden like a ring on a pond. I do not know if they did it for me. It felt like it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
