@@ -347,7 +347,7 @@ namespace OpenSeas
             { "Fish_Pit_HorseshoeCrab", new[] { 0.946f, 0.946f, 0.679f, 0.679f, 0.946f } },
             { "Fish_Pit_SandDollar", new[] { 0.946f, 0.946f, 0.562f, 0.938f, 0.938f } },
             { "Fish_Pit_Cutlassfish", new[] { 0.955f, 0.946f, 0.161f, 0.062f, 0.955f } },
-            { "Fish_Pit_Bristlemouth", new[] { 0.938f, 0.938f, 0.312f, 0.205f, 0.938f } },
+            { "Fish_Pit_Bristlemouth", new[] { 0.946f, 0.946f, 0.250f, 0.223f, 0.946f } },
             { "Fish_Pit_FrilledShark", new[] { 0.946f, 0.946f, 0.205f, 0.232f, 0.946f } },
             { "Fish_Pit_VentShrimp", new[] { 0.946f, 0.946f, 0.375f, 0.455f, 0.946f } },
             { "Fish_Pit_BigfinSquid", new[] { 0.946f, 0.920f, 0.946f, 0.446f, 0.946f } },
