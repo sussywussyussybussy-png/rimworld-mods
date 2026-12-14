@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXVI (PitSpeciesEventsLXVI.cs, 14 Dec): claimed, and the hatching. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Claimed</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>claimed something</label>
+        <description>A shrimp at the bottom of the sea punched a ticket and handed me a parcel with my name on it. I don't remember losing it. Someone kept it all this time, safe, waiting for me to come and ask. Nobody asked them to.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_Hatching</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood in the hatching</label>
+        <description>Every egg on the tree over me hatched at once, and for a minute I was stood in a snowstorm of tiny blue fish, hundreds of them, bumping my visor. Then they were gone, all together. I keep thinking about it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
