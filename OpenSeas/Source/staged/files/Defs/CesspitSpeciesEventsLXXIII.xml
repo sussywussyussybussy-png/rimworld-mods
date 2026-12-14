@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events, LXXIII (PitSpeciesEventsLXXIII.cs, 14 Dec): the mirrorbelly's face. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MirrorbellyFace</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw my own face in a mirrorbelly</label>
+        <description>A little fish turned its silver belly up under my faceplate and lit it, and I saw my own face in it from below. Clean, and lit, and younger than I remembered. I'd like to look like that again.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
