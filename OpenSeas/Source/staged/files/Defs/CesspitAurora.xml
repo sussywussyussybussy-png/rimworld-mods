@@ -306,4 +306,31 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 489: round the hole and the watchers' ring, and out on the floor (PitPlacesG.AuroraLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_WatchersHides</defName>
+    <label>watchers' hides</label>
+    <description>Hides laid flat on the floor where the watchers lay on their backs to watch the lights, the hollow of a body still pressed into each, the fur worn off in a patch where the head went. A horn cup lies by one, a mitten by another. They lie thickest round the hole, where the whole sky is open overhead, and round the watchers' ring. Taken apart: leather, a little stiff.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/WatchersHides</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.02</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MeltPools</defName>
+    <label>meltwater pools</label>
+    <description>Shallow pools of meltwater lying in the hollows of the silt, so still that the lights overhead lie in them, a green fold and a rose one, moving when the curtains move. A skin of new ice round the edges. Taken apart: nothing. It is water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MeltPools</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>

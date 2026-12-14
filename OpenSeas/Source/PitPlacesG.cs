@@ -2134,6 +2134,38 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 489) still 0.07 bare: round the hole, where everything above keeps fourteen cells off, and round the
+            // watchers' ring, and in strips across the open floor. The watchers' hides, laid flat where they lay on their
+            // backs to watch, the hollow of a body pressed in each, a horn cup and a mitten left by them: round the hole
+            // (it is the best place to watch from, with the whole sky open over it) and round the ring. And out on the
+            // floor, off the ice, meltwater pools in the silt, shallow, holding the colours of the lights. Beside nothing
+            // standing, on a step-4 grid
+            ThingDef hideD = F("WatchersHides"), meltD = F("MeltPools");
+            for (int sx = 6; sx < p.W - 6; sx += 4)
+                for (int sz = 6; sz < p.H - 6; sz += 4)
+                {
+                    IntVec3 c = new IntVec3(sx + Rand.RangeInclusive(-1, 1), 0, sz + Rand.RangeInclusive(-1, 1));
+                    if (!p.In(c) || c.DistanceToEdge(p.map) < 6 || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if (under == ice) continue;
+                    Vector3 v = p.V(c);
+                    float dm = (v - p.MidV).magnitude, dr = (v - ring).magnitude;
+                    ThingDef what = null;
+                    if (dm > p.keep + 1.5f && dm < 16f) { if (Chance(0.5f)) what = hideD; }
+                    else if (dr > 9f && dr < 15f) { if (Chance(0.4f)) what = hideD; }
+                    else if (dr >= 15f && dm >= 16f) { if (Chance(under == glow ? 0.06f : 0.1f)) what = meltD; }
+                    if (what == null) continue;
+                    bool ok = true;
+                    for (int i = 0; i < floes.Count && ok; i++) if ((floes[i] - v).magnitude < floeR[i] + 1f) ok = false;
+                    for (int dx = -1; dx <= 1 && ok; dx++)
+                        for (int dz = -1; dz <= 1 && ok; dz++)
+                        {
+                            IntVec3 q = c + new IntVec3(dx, 0, dz);
+                            if (!q.InBounds(p.map) || q.GetEdifice(p.map) != null) ok = false;
+                        }
+                    if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
+                    Put(p, what, c.x, c.z);
+                }
         }
 
         // ---------------------------------------------------------------- the brine vents
