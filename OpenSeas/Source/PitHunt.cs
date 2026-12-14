@@ -312,6 +312,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LVII: " + e, 81241574); }
             try { PitStratumLifeLVIII.Tick(map); } // the tincture seahorse, the pinstripe goby, the bandsman cornetfish, the line catfish (PitStratumLifeLVIII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LVIII: " + e, 81241584); }
+            try { PitStratumLifeLIX.Tick(map); } // the compositor blenny, the wax angelfish, the firehouse molly, the loupe goby (PitStratumLifeLIX.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LIX: " + e, 81241593); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

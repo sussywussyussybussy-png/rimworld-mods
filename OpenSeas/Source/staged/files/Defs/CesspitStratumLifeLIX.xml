@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LIX (PitStratumLifeLIX.cs, 14 Dec): a fifth creature by day for the drowned printing works, the drowned waxworks, the drowned fire station and the drowned pawnshop, and the angelfish's thought. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CompositorBlenny</defName>
+    <label>compositor blenny</label>
+    <description>A compositor blenny of the drowned printing works: a little blenny speckled lead-grey all over like a case of type, with a long jaw like a composing stick and its fins inked black at the edges. It picks letters out of the type cases and sets them in lines, backwards. It tastes of ink, faintly.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CompositorBlenny</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_WaxAngelfish</defName>
+    <label>wax angelfish</label>
+    <description>A wax angelfish of the drowned waxworks: an angelfish that looks moulded in cream wax, its tall fins with a sheen of melt on them, its stripes and its little face painted on in the waxworks' colours, rouge and black. It makes likenesses of whoever comes. It tastes of honey and candles.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WaxAngelfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_FirehouseMolly</defName>
+    <label>firehouse molly</label>
+    <description>A firehouse molly of the drowned fire station: a dalmatian molly, white with black spots all over like the station dog, with a red collar of a fin round its neck and a little brass tag hanging off it. When the old bell rings in the current it goes round in circles. A good mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_FirehouseMolly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_LoupeGoby</defName>
+    <label>loupe goby</label>
+    <description>A loupe goby of the drowned pawnshop: a little brown goby with one great bulging eye ringed in brass like a jeweller's loupe, the other small and screwed up, and a pawn ticket stuck to its fin. It looks over everything that comes in and keeps what nobody redeems. A mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_LoupeGoby</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WaxLikeness</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my likeness in the waxworks</label>
+        <description>A fish made of wax made a little wax likeness of me and stuck it on the wall of the drowned waxworks, among all the famous people nobody remembers. It got my nose exactly.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
