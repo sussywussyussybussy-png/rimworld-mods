@@ -10200,4 +10200,183 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Mourner (the drowned hall, more at night while the braziers are lit, sooner by taking apart its stone divers, plinths, tablets, braziers or offerings, soonest by killing a stonefish; PitMourner.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Mourner</defName>
+    <label>the Mourner</label>
+    <description>A stonefish as big as a plinth: a squat, warty lump of a fish, mottled grey and white and the green of old bronze exactly like the weathered marble of the drowned hall, with a great upturned mouth like a slot cut in stone, two small eyes high on top nearly lost in the warts, broad fan fins she rests on like folded hands, and along her back thirteen thick grooved spines, each with a sac of venom at its root. She sits in the rings of stone divers round the hole so still the silt settles on her. The stonefish of the hall are hers. Boiled long with ginger the venom cooks to nothing and only the sweetness is left.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Mourner</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitMournerHead</defName>
+    <label>the Mourner on her plinth</label>
+    <description>The Mourner's great upturned mouth and her thirteen venom spines, set on one of the drowned hall's empty plinths with a stone diver's bronze helmet in her jaws. Grey and warty and still, she looks like one more statue, and people who walk past it count the statues in the room and get one more than they expected.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitMournerHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>12</Mass>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- its dishes -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Mourner</defName>
+    <label>mourner soup</label>
+    <description>The Mourner's flesh boiled down for hours with ginger and old rice wine, the way the stonefish soup of the old coasts is made, until the venom in the roots of her spines has cooked to nothing and only a clear, sweet, faintly gelatinous broth is left with white flakes of her in it. Whoever eats it feels pain for a day as if through stone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureMourner</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>415</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_MournerSashimi</defName>
+    <label>mourner usuzukuri</label>
+    <description>The Mourner's white flesh sliced so thin the pattern of the plate shows through, laid out in a fan like the petals of a flower, with strips of her warty skin blanched and chilled and a little of her liver on the side, with ponzu and grated radish. Firm, clean, almost sweet. Whoever eats it has the stillness of stone for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureMournerSashimi</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.8</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitMournerNumb</defName>
+    <label>numb as stone</label>
+    <description>Mourner soup, and for a day pain reaches the eater as if through stone.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.76)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.8</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitMournerStill</defName>
+    <label>still as stone</label>
+    <description>Mourner usuzukuri, and for a day the eater has the stillness of the stone divers in the drowned hall: very little shakes them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.72, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Mourner</defName>
+    <label>make mourner soup</label>
+    <description>Boil the Mourner's flesh for hours with ginger and old rice wine until the venom in the roots of her spines has cooked to nothing. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Boiling mourner soup.</jobString>
+    <workAmount>2400</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Mourner</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Mourner</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Mourner>1</OS_Dish_Signature_Mourner>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_MournerSashimi</defName>
+    <label>make mourner usuzukuri</label>
+    <description>Slice the Mourner's flesh thin enough to read the plate through, fan it, and blanch her skin and set out her liver beside it. Only her flesh will do, and only a practised cook should try.</description>
+    <jobString>Slicing mourner usuzukuri.</jobString>
+    <workAmount>1600</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Mourner</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Mourner</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_MournerSashimi>1</OS_Dish_Signature_MournerSashimi>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

@@ -1725,6 +1725,52 @@ in a slow spiral; she has seen every one of those dances and approved of very fe
     - cloth 30-50 (the ball gowns she sat on)
     - steel 30-50 (the chandeliers' chains)
 
+### 48. The Mourner — the drowned hall
+
+A stonefish as big as a plinth. She is a squat, warty lump, mottled grey and white and the green of old bronze exactly
+like the weathered marble of the hall. Her great mouth turns up like a slot cut in stone, her two small eyes sit high on
+top nearly lost in the warts, and she rests on her broad fan fins like folded hands. Along her back are thirteen thick
+grooved spines, each with a sac of venom at its root. She sits in the rings of stone divers round the hole, one more
+grey shape among them, so still that the silt settles on her. The hall's stonefish are hers. Divers who count the
+statues in a ring, and count again and get one more, call her the Mourner.
+
+- **Why she comes:**
+  - By herself while divers are in the hall, and more at night (eight to four), when the braziers are lit.
+  - Sooner when divers take apart the stone divers, the empty plinths, the tablets of names, the braziers, or what the
+    living left there (the votive lamps, the offered helmets, the books of names, the mason's benches).
+  - Soonest when they kill a stonefish.
+  - Omen: every brazier in the hall gutters at once, and when the flames stand up again every stone diver in the rings
+    has turned its helmet to look not down into the hole but at the divers, and one ring has one statue more in it.
+- **The strike:** a diver within 10, three times in five. Almost no warning: a wide lane from her through the diver
+  and on (bite, a stun), and at once a disc where the diver stands, the suck of her mouth opening (blunt, a stun).
+  Enraged, a second strike a beat later either side of the first. Do not stand in front of her when she is still.
+- **The spines:** a diver within 24, three times in five. She raises her thirteen spines and the venom goes out from her
+  in six rings, a beat apart, with gaps between (stab, a long stun). Enraged, a second set fills the gaps of the first.
+  Stand in a gap between two rings, then move.
+- **The colonnade:** otherwise. The columns of the hall come down one after another like dominoes: nine lanes along the
+  line from her to the diver, side by side, falling a beat apart from one side to the other (blunt, a stun). Enraged,
+  they fall back the other way. Step into a lane that has just fallen.
+- **Signature, the vigil:** every stone diver within 12 of the diver cracks and spines burst out of it (a disc on each;
+  stab, a long stun). Where fewer than six stand near, a ring of false ones rises round the diver instead. From the
+  second phase her spines go out in rings as well. At her last stand, the strike follows. Keep away from the statues.
+- **Volley:** "her spines fan out", a fan (stab). **Desperation:** "every stone diver in the rings turns to her", the
+  ripples.
+- **She fights to the end.**
+- **Dishes:**
+  - Mourner soup. Her flesh boiled for hours with ginger and old rice wine, as the stonefish soup of the old coasts is
+    made, until the venom in the spines' roots has cooked to nothing. Cooked. For a day, pain x0.8: pain reaches the
+    eater as if through stone.
+  - Mourner usuzukuri. Sliced so thin the plate's pattern shows through, fanned like a chrysanthemum, with her blanched
+    skin and her liver. Raw. For a day, mental break threshold -0.04: the stillness of stone.
+- **Slain:**
+  - Her great upturned mouth and her thirteen spines, set on one of the hall's empty plinths with a stone diver's
+    helmet in her jaws (OS_PitMournerHead).
+  - What was buried under her in the silt:
+    - marble blocks 40-70 (the stone divers she broke to make room)
+    - silver 30-60 (the coins the living left)
+    - steel 30-50 (the helmets)
+    - gold 5-15 (the gilt off the books' clasps)
+
 ### The Zodiac Ray (the drowned planetarium, summoned)
 
 - **Why:** the planetarium's dome showed nine constellations and was built for ten. The tenth was hers: the lecturer
@@ -1818,5 +1864,5 @@ in a slow spiral; she has seen every one of those dances and approved of very fe
 5. The layers still without one: the second layer's is the Steeple Crab of the sunken city (13 Dec); the seventh's is the Old Jaw of the
    fossil bed (13 Dec); the eighth's is still to come.
 6. The strata below the unbottom: the beating heart's is the Bloodletter (14 Dec); the drowned library's is the Shusher
-   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec). The rest of the strata (the drowned hall, the glass garden, the underside, the salt cathedral...)
+   (14 Dec); the drowned clockworks' is Old Midnight (14 Dec); the drowned kitchen's is Old Blue (14 Dec); the drowned railway station's is the Last Express (14 Dec); the drowned lighthouse's is the Old Light (14 Dec); the field of bells' is the Knell (14 Dec); the upturned aquarium's is the Showcase (14 Dec); the drowned bathhouse's is the Old Soak (14 Dec); the drowned lido's is the High Diver (14 Dec); the drowned theatre's is the Leading Lady (14 Dec); the drowned fairground's is the Painted Mare (14 Dec); the egg orchard's is the Orchard Father (14 Dec); the drowned ballroom's is the Chaperone (14 Dec); the drowned hall's is the Mourner (14 Dec). The rest of the strata (the glass garden, the underside, the salt cathedral...)
    are still without one.
