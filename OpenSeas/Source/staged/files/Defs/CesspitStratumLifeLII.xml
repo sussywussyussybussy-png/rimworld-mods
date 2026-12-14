@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LII (PitStratumLifeLII.cs, 14 Dec): a fifth creature by day for the drowned theatre, the drowned clockworks, the drowned observatory and the drowned nursery. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MatineeIdol</defName>
+    <label>matinee idol</label>
+    <description>A matinee idol of the drowned theatre: a Moorish idol, tall and flat as a playing card, banded white, black and yellow, with an orange saddle on its long tube of a snout and a white dorsal streamer three times its length that it trails behind it like a scarf. It keeps to where the footlights used to be, and when anyone stops to watch it turns to them, swims one slow figure, and bows. Bony, and too pretty to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MatineeIdol</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MetronomeSquirrelfish</defName>
+    <label>metronome squirrelfish</label>
+    <description>A metronome squirrelfish of the drowned clockworks: a red squirrelfish striped with silver, its dorsal a row of white-tipped spines, a spine on its gill cover that can cut a careless hand, and a great black eye made for the dark between the wheels. It clicks, steadily, and every click falls exactly on the tick of the escapement overhead; nobody knows which is keeping time for which. Good white flesh under a coat of mail.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MetronomeSquirrelfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_StarPuffer</defName>
+    <label>star puffer</label>
+    <description>A star puffer of the drowned observatory: a round pale puffer the size of a football, freckled all over with black, with a beak of a mouth and mild green eyes. When anything comes near it gulps water and blows itself up, and its freckles spread apart over it into the shapes of constellations, of some sky nobody here has ever seen. Its liver is deadly. Its flesh, cut by someone who knows how, is a delicacy.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_StarPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NurseDiscus</defName>
+    <label>nurse discus</label>
+    <description>A nurse discus of the drowned nursery: a fish as round and flat as a plate, brown-orange wormed all over with wavy turquoise lines, with a red eye. Its sides make a milk its fry graze on, and they follow it everywhere among the cradles in a little cloud; it never hurries them and it never seems to lose one. Thin, and kinder to watch than to eat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NurseDiscus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ReadTheStars</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read my stars on a puffer</label>
+        <description>A freckled puffer blew itself up in front of me and its freckles turned into stars, a whole sky of them, none I knew. I read my stars in them. They were good.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -647,6 +647,10 @@ namespace OpenSeas
             { "Fish_Pit_NestGourami", Shy },                    // it hides under its raft
             { "Fish_Pit_FinderGurnard", Curious },              // it walks over to see what you have dropped
             { "Fish_Pit_SteamBlenny", Shy },                    // it backs into its pipe
+            { "Fish_Pit_MatineeIdol", Curious },                // it comes to the footlights for its audience
+            { "Fish_Pit_MetronomeSquirrelfish", Shy },          // it keeps to the shadow of the wheels
+            { "Fish_Pit_StarPuffer", Shy },                     // it puffs and backs off
+            { "Fish_Pit_NurseDiscus", Shy },                    // it takes its fry away
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
