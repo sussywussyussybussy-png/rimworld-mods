@@ -559,6 +559,10 @@ namespace OpenSeas
             { "SquidEggMass",   new[] { Y("InsectJelly", 3, 6) } },
             { "SunkDiveBell",   new[] { Y("Steel", 12, 20), Y("ComponentIndustrial", 1, 2) } },
             { "LostLamp",       new[] { Y("ComponentIndustrial", 0, 1), Y("Chemfuel", 2, 4) } },
+            { "VotiveLamps",    new[] { Y("Chemfuel", 1, 2), Y("Silver", 3, 8) } },                               // round 595: the drowned hall's votive lamps, helmets, books and mason's benches
+            { "OfferedHelmet",  new[] { Y("Steel", 6, 10), Y("ComponentIndustrial", 0, 1) } },
+            { "BookOfNames",    new[] { Y("WoodLog", 6, 10), Y("Cloth", 3, 6), Y("Gold", 1, 2) } },
+            { "MasonsBench",    new[] { Y("BlocksMarble", 8, 14), Y("Steel", 2, 4) } },
             { "LastWords",      new[] { Y("BlocksSlate", 8, 14), Y("Steel", 1, 2) } },
             { "SaltFont",         new[] { Y("OS_PitSalt", 12, 20) } },                           // round 567: the salt cathedral's furnishings
             { "SaltConfessional", new[] { Y("OS_PitSalt", 8, 14), Y("Steel", 1, 3) } },

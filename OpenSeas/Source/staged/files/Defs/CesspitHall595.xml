@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 595 of the perfect cesspit: the drowned hall's votive lamps, offered helmets, books of names and mason's benches (PitPlaces13.cs, the end of HallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_VotiveLamps</defName>
+    <label>votive lamps</label>
+    <description>At the feet of a stone diver, on the side that faces the hole, three tin cups of oil with a wick floating in each, alight, and a little scatter of coins round them, green with the water. Nobody you have seen lights them. They are always lit, and the oil in them is always new. Taken apart: the oil, and the coins.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/VotiveLamps</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(255,190,110,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_OfferedHelmet</defName>
+    <label>offered helmet</label>
+    <description>A brass diving helmet set down on the flags at the foot of a tablet of names, the way a family leaves flowers: polished once, green now, its faceplate open, a wreath of dried sea-lavender threaded in through the window. Look up the tablet and one of the names at the bottom is a little sharper than the rest. Taken apart: the brass, and the helmet's valve.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/OfferedHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BookOfNames</defName>
+    <label>book of names</label>
+    <description>A tall oak lectern at the mouth of an avenue with a great book open on it under a glass lid, its pages crowded with names in many hands, the ink run but legible. The book is open at the last page, and the last page is half empty, with a pen laid in the gutter. Taken apart: the oak, the book's vellum, and the gilt of its clasps.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BookOfNames</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.4</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MasonsBench</defName>
+    <label>mason's bench</label>
+    <description>Out in a quarter of the hall, a block of marble on a trestle with a stone diver coming out of it: the boots, the weighted belt, the knees, and above that still the rough block with the lines of the helmet chalked on it. The chisels and the mallet are laid out on a cloth beside it in order, and the chips round it are fresh. Whoever is cutting it has stepped away. Taken apart: the marble, and the mason's tools.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MasonsBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+</Defs>

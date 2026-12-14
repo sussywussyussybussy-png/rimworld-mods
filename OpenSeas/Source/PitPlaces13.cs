@@ -139,6 +139,84 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+
+            // (round 595) what the living leave. At the feet of the stone divers in the rings, on the side towards the
+            // hole, votive lamps: a tin cup of oil with a wick, and coins round it. At the foot of the tablets of names, a
+            // brass helmet set down on the flags by a family, a dried wreath through its window. At the mouth of each
+            // avenue, a lectern with the book of names open on it, the last page not yet full. And out in a quarter, a
+            // mason's bench where a stone diver is still being cut, roughed out to the knees, the chisels laid by.
+            // Never near the middle, never crowding what is up, never closing a way
+            {
+                ThingDef lampD = F("VotiveLamps"), helmD = F("OfferedHelmet"), bookD = F("BookOfNames"), benchD = F("MasonsBench");
+                ThingDef tablet = F("NameTablet");
+                Func<IntVec3, ThingDef, int, bool> fits595 = delegate(IntVec3 c, ThingDef d, int m)
+                {
+                    return d != null && c.InBounds(p.map) && G_Open(p, c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 7 && !c.InHorDistOf(p.mid, p.keep + 4f) && c.GetEdifice(p.map) == null && G_Room(p, d, c, m) && G_Joined(p, c, 60);
+                };
+                // the votive lamps, a cell or two in from a stone diver of the rings
+                foreach (int R in rings)
+                {
+                    int n = Mathf.RoundToInt(2f * Mathf.PI * R / 3f);
+                    for (int k = 0; k < n; k++)
+                    {
+                        float a = k * 360f / n;
+                        Vector3 dir = Vector3Utility.FromAngleFlat(a);
+                        IntVec3 s = (mid + dir * R).ToIntVec3();
+                        if (!s.InBounds(p.map) || s.GetEdifice(p.map) == null || s.GetEdifice(p.map).def != statue) continue;
+                        if (!Chance(0.14f)) continue;
+                        IntVec3 c = (mid + dir * (R - 1.6f)).ToIntVec3();
+                        if (c == s || !fits595(c, lampD, 0)) continue;
+                        Put(p, lampD, c.x, c.z);
+                    }
+                }
+                // the helmets, in the cell before a tablet, a few tablets in every court of them and along the avenues
+                if (tablet != null && helmD != null)
+                {
+                    List<IntVec3> tablets = new List<IntVec3>();
+                    foreach (IntVec3 c in p.map.AllCells)
+                    {
+                        Building e = c.GetEdifice(p.map);
+                        if (e != null && e.def == tablet) tablets.Add(c);
+                    }
+                    List<IntVec3> helms = new List<IntVec3>();
+                    foreach (IntVec3 t in tablets)
+                    {
+                        if (!Chance(0.07f)) continue;
+                        IntVec3 c = t + IntVec3.South;
+                        bool alone = true;
+                        foreach (IntVec3 o in helms) if (o.InHorDistOf(c, 9f)) { alone = false; break; }
+                        if (!alone || !fits595(c, helmD, 0)) continue;
+                        Put(p, helmD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) helms.Add(c);
+                    }
+                }
+                // the books of names, at the mouth of each avenue, to one side of the way
+                foreach (IntVec3 dir in new[] { IntVec3.North, IntVec3.South, IntVec3.East, IntVec3.West })
+                {
+                    if (bookD == null || !Chance(0.85f)) continue;
+                    IntVec3 side = new IntVec3(dir.z, 0, dir.x);
+                    for (int t = a0 + 1; t <= a0 + 3; t++)
+                    {
+                        IntVec3 c = p.mid + dir * t + side * (Rand.Bool ? 2 : -2);
+                        if (!fits595(c, bookD, 1)) continue;
+                        Put(p, bookD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) break;
+                    }
+                }
+                // the mason's bench, out in a quarter between the rings and the courts, one or two
+                int benches = Chance(0.4f) ? 2 : 1;
+                IntVec3 firstBench = IntVec3.Invalid;
+                for (int t = 0; t < 400 && benches > 0 && benchD != null; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.RangeInclusive(10, p.W - 10), 0, Rand.RangeInclusive(10, p.H - 10));
+                    float dd = D(c);
+                    if (dd < a0 + 2 || dd > a0 + 40 || InAvenue(c) || Mathf.Abs(c.x - mx) <= 8 || Mathf.Abs(c.z - mz) <= 8) continue;
+                    if (firstBench.IsValid && firstBench.InHorDistOf(c, 40f)) continue;
+                    if (!fits595(c, benchD, 2)) continue;
+                    Put(p, benchD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) { firstBench = c; benches--; }
+                }
+            }
         }
 
         static void HallCourt(PitPlan p, CellRect r, int kind, Func<IntVec3, bool> Fallen)
