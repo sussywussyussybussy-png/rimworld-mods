@@ -9616,4 +9616,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheSpaceFilled</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the space filled</label>
+        <description>Years ago we left a space at the end of the row of cards at the bar, for one who used to ask to see them. Tonight their grandchild came in with a trader, and saw it, and asked, and wrote a card for it. The space is filled.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -154,6 +154,16 @@
 // (QuietHours). That year's card is about the one who used to ask, and the youngest cook leaves a space at the end of
 // the row where it is laid (drawerSpaces, one for each asker gone). Saved on the jaw (osDrawerAskerId,
 // osDrawerAskerName, osDrawerQuiet, osDrawerFor, osDrawerSpaces).
+//
+// The space filled (backlog 422, SpaceFilled, SpaceNight, in DrawerShut, CardList and DrawerLine): each space left in the
+// row now remembers whose it is and the year it was left (spaceNames, spaceYears). SpaceYears winters or more after,
+// on a winter evening (5 to 7pm, a check in 3 an evening, at most one a winter, not on the night the cards are out), a
+// grandchild of the one who used to ask comes in with a trader, sees the space at the end of the row, and asks why it
+// is there. The host tells them and gives them a blank card and the pen; what they write goes into the space (one of
+// SpaceWords, in turn) and the bar's name rises by SpaceFame. For SpaceHours every diner served reads that card first
+// (SpaceStars), and every colonist on the map remembers it (OS_TheSpaceFilled, +3, two days). The pane counts the
+// spaces filled. Saved on the jaw (osSpaceNames, osSpaceYears, osSpaceFilled, osSpaceUntil, osSpaceYear, osSpaceTried,
+// osSpaceLast, osSpaceLastFor). ErrorOnce 81241720.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -241,6 +251,14 @@ namespace OpenSeas
         public int drawerQuiet = -1;    // the winter nobody asked at six
         public string drawerFor;        // this year's card is to be about them
         public int drawerSpaces;        // spaces left at the end of the row, one for each who used to ask
+        public List<string> spaceNames; // THE SPACE FILLED: whose each space is, and the year it was left
+        public List<int> spaceYears;
+        public int spaceFilled;         // spaces a grandchild has filled, from the first
+        public int spaceUntil;          // tonight the new card is read first, until then
+        public int spaceYear = -1;      // the winter one was filled
+        public int spaceTried = -1;     // the last evening it was checked
+        public string spaceLast;        // what the last one wrote
+        public string spaceLastFor;     // and for whom
         public override void ExposeData()
         {
             base.ExposeData();
@@ -331,6 +349,14 @@ namespace OpenSeas
             Scribe_Values.Look(ref drawerQuiet, "osDrawerQuiet", -1);
             Scribe_Values.Look(ref drawerFor, "osDrawerFor");
             Scribe_Values.Look(ref drawerSpaces, "osDrawerSpaces", 0);
+            Scribe_Collections.Look(ref spaceNames, "osSpaceNames", LookMode.Value);
+            Scribe_Collections.Look(ref spaceYears, "osSpaceYears", LookMode.Value);
+            Scribe_Values.Look(ref spaceFilled, "osSpaceFilled", 0);
+            Scribe_Values.Look(ref spaceUntil, "osSpaceUntil", 0);
+            Scribe_Values.Look(ref spaceYear, "osSpaceYear", -1);
+            Scribe_Values.Look(ref spaceTried, "osSpaceTried", -1);
+            Scribe_Values.Look(ref spaceLast, "osSpaceLast");
+            Scribe_Values.Look(ref spaceLastFor, "osSpaceLastFor");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -432,6 +458,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the name taken down: " + e, 81241669); }
             try { stars += DrawerNight(bar, j, ref why); }          // THE DRAWER UNDER THE COUNTER (backlog 417)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the drawer under the counter: " + e, 81241678); }
+            try { stars += SpaceNight(bar, j, ref why); }           // THE SPACE FILLED (backlog 422)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the space filled: " + e, 81241720); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -522,6 +550,8 @@ namespace OpenSeas
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the name taken down: " + e, 81241669); }
                 try { Drawer(bar, j); }      // THE DRAWER UNDER THE COUNTER (backlog 417)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the drawer under the counter: " + e, 81241678); }
+                try { SpaceFilled(bar, j); }      // THE SPACE FILLED (backlog 422)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the space filled: " + e, 81241720); }
                 if (j.retired) return;      // THE KNIVES GO TO THE APPRENTICES (backlog 406): the old man has stopped coming
                 try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
@@ -1502,7 +1532,9 @@ namespace OpenSeas
             if (j.slabLeft) s += ", the name of the old man's slab";
             if (j.girlYear >= 0) s += ", the weight of the girl's first fish on his scales";
             if (j.drawerCards > 0) s += ", and " + j.drawerCards + " year" + (j.drawerCards == 1 ? "'s card" : "s' cards") + " in the cooks' hands";
-            if (j.drawerSpaces > 0) s += (j.drawerSpaces == 1 ? ", with a space left in the row a card wide" : ", with " + j.drawerSpaces + " spaces left in the row, each a card wide");
+            int open = j.drawerSpaces - j.spaceFilled;
+            if (open > 0) s += (open == 1 ? ", with a space left in the row a card wide" : ", with " + open + " spaces left in the row, each a card wide");
+            if (j.spaceFilled > 0) s += (j.spaceFilled == 1 ? ", and the card a grandchild wrote into the space left for " + SpaceFor(j, 0) : ", and the " + j.spaceFilled + " cards grandchildren wrote into the spaces left for those who used to ask");
             return s;
         }
 
@@ -1605,6 +1637,12 @@ namespace OpenSeas
             if (space)
             {
                 story = "the winter " + j.drawerFor + " stopped coming, who asked to see these cards every winter, and nobody else liked to";
+                if (j.spaceNames == null) j.spaceNames = new List<string>();
+                if (j.spaceYears == null) j.spaceYears = new List<int>();
+                while (j.spaceNames.Count < j.drawerSpaces) j.spaceNames.Add(null);      // spaces left before their names were kept
+                while (j.spaceYears.Count < j.drawerSpaces) j.spaceYears.Add(-1);
+                j.spaceNames.Add(j.drawerFor);
+                j.spaceYears.Add(GenLocalDate.Year(bar.Map));
                 j.drawerSpaces++;
                 j.drawerFor = null;
             }
@@ -1616,10 +1654,76 @@ namespace OpenSeas
                 new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
         }
 
+        // THE SPACE FILLED (backlog 422): years after a space was left for one who used to ask, their grandchild fills it
+        public const int SpaceYears = 2, SpaceHours = 5, SpaceOdds = 3;
+        public const float SpaceStars = 0.2f, SpaceFame = 1f;
+        public const string SpaceThought = "OS_TheSpaceFilled";
+        static readonly string[] SpaceWho = {
+            "a girl of about twelve, with {0}'s ears and {0}'s way of leaning on a counter",
+            "a tall young man who stood in the door the way {0} used to, as if waiting to be asked in",
+            "a boy of nine or so, holding the trader's hand, who had been told all about this bar on the road",
+            "a young woman with {0}'s laugh, who had come the long way round on purpose",
+        };
+        static readonly string[] SpaceWords = {
+            "{0} used to tell us about these cards. I didn't believe there were so many. There are.",
+            "{0} asked to see them every winter. This one is for asking.",
+            "I came a long way to sit where {0} sat. The fish was as good as they said.",
+            "For {0}, who would have read this one first.",
+            "{0} never told us about the space. I think they would have liked it filled.",
+        };
+
+        static string SpaceFor(Building_GrudgeJaw j, int k)
+        {
+            if (j.spaceNames != null && k < j.spaceNames.Count && !j.spaceNames[k].NullOrEmpty()) return j.spaceNames[k];
+            return "the one who used to ask";
+        }
+
+        // from the bar's tick: a winter evening, a grandchild comes in with a trader and sees the space
+        static void SpaceFilled(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Map map = bar.Map;
+            int now = Find.TickManager.TicksGame;
+            if (j.spaceUntil > 0 && now >= j.spaceUntil) j.spaceUntil = 0;
+            if (j.drawerSpaces <= j.spaceFilled || j.spaceUntil > 0 || j.drawerUntil > 0) return;
+            if (BarProgress.SeasonIndex(map) != 3) return;
+            int year = GenLocalDate.Year(map);
+            if (j.spaceYear >= year) return;
+            int left = j.spaceYears != null && j.spaceFilled < j.spaceYears.Count ? j.spaceYears[j.spaceFilled] : -1;
+            if (left >= 0 && year < left + SpaceYears) return;
+            int h = GenLocalDate.HourOfDay(map);
+            if (h < 17 || h > 18) return;
+            int day = GenDate.DaysPassed;
+            if (j.spaceTried == day) return;
+            j.spaceTried = day;
+            if (!Rand.Chance(1f / SpaceOdds)) return;
+            string name = SpaceFor(j, j.spaceFilled);
+            string who = string.Format(SpaceWho[j.spaceFilled % SpaceWho.Length], name);
+            string words = string.Format(SpaceWords[j.spaceFilled % SpaceWords.Length], name);
+            j.spaceLast = words;
+            j.spaceLastFor = name;
+            j.spaceFilled++;
+            j.spaceYear = year;
+            j.spaceUntil = now + SpaceHours * GenDate.TicksPerHour;
+            bar.reputation = Mathf.Min(100f, bar.reputation + SpaceFame);
+            List<Pawn> col = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < col.Count; i++) Remember(col[i], SpaceThought);
+            Messages.Message("A trader's party came in out of the cold at " + bar.LabelCap + " this evening, and with them " + who + ". The cards were not out, but the host had them out for a moment to show the trader, and " + name + "'s grandchild saw the space at the end of the row, a card wide, and asked why it was there. The host told them. Then the host gave them a blank card and the pen, and they sat a long time over it, and wrote: \"" + words + "\" It went into the space, and the space is filled. Every diner tonight is reading that card first. The bar's name has risen.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw, the night a space is filled
+        static float SpaceNight(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.spaceUntil <= 0 || Find.TickManager.TicksGame >= j.spaceUntil) return 0f;
+            why += ", and read first, before anything else on the counter, the card a grandchild of " + (j.spaceLastFor ?? "the one who used to ask") + " had just written into the space left for them: \"" + j.spaceLast + "\"";
+            return SpaceStars;
+        }
+
         static string DrawerLine(Building_GrudgeJaw j)
         {
+            if (j.spaceUntil > 0 && Find.TickManager.TicksGame < j.spaceUntil) return "; tonight a grandchild of " + (j.spaceLastFor ?? "the one who used to ask") + " filled the space left in the row for them, and every diner is reading that card first (+" + SpaceStars.ToString("0.0#") + " stars)";
             if (j.drawerUntil > 0 && Find.TickManager.TicksGame < j.drawerUntil) return "; tonight the cards are out of it and laid along the counter, " + Cards(j) + " of them, and every diner is reading them (+" + DrawerStars.ToString("0.0#") + " stars and more for each card)";
-            if (j.drawerCards > 0) return "; every winter " + (j.drawerAskerName.NullOrEmpty() ? "the oldest regular" : j.drawerAskerName) + " asks to see the cards, and the youngest cook writes the year's (" + Cards(j) + " in the drawer now" + (j.drawerWriter.NullOrEmpty() ? "" : ", the last in " + j.drawerWriter + "'s hand") + (j.drawerSpaces > 0 ? ", and a space in the row for each one who used to ask" : "") + ")";
+            if (j.drawerCards > 0) return "; every winter " + (j.drawerAskerName.NullOrEmpty() ? "the oldest regular" : j.drawerAskerName) + " asks to see the cards, and the youngest cook writes the year's (" + Cards(j) + " in the drawer now" + (j.drawerWriter.NullOrEmpty() ? "" : ", the last in " + j.drawerWriter + "'s hand") + (j.drawerSpaces > j.spaceFilled ? ", and a space in the row for each one who used to ask" : "") + (j.spaceFilled > 0 ? "; " + (j.spaceFilled == 1 ? "one space has" : j.spaceFilled + " spaces have") + " been filled by a grandchild, the last for " + (j.spaceLastFor ?? "the one who used to ask") : "") + ")";
             return "; every winter after, the cards are to come out of it one evening and be read down the counter";
         }
 
