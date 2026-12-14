@@ -216,6 +216,7 @@ namespace OpenSeas
             Scribe_Values.Look(ref jarChildDay, "osJarChildDay", -1);
             Scribe_Values.Look(ref jarChildCups, "osJarChildCups", 0);
             Scribe_Values.Look(ref hedgeJarNames, "osHedgeJarNames");
+            LettersExpose();      // THE TWO HOUSES' CHILDREN WRITE (BarChildrensLetters.cs, backlog 412)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (birthdayGiven == null) birthdayGiven = new List<string>();
@@ -268,6 +269,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cutting goes back with them: " + e, 81241609); }
             try { JarGoesBack(); }      // THE JAR GOES BACK FULL (backlog 410)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar goes back full: " + e, 81241628); }
+            try { LettersTick(); }      // THE TWO HOUSES' CHILDREN WRITE (BarChildrensLetters.cs, backlog 412)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two houses' children write: " + e, 81241694); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -360,6 +363,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the traveller's note answered: " + e, 81241606); }
             try { s += JarChildBerry(diner, ref stars); }      // THE JAR GOES BACK FULL (backlog 410)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jar goes back full: " + e, 81241628); }
+            try { s += LetterReadOut(diner, ref stars); }      // THE TWO HOUSES' CHILDREN WRITE (backlog 412)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two houses' children write: " + e, 81241694); }
             return s;
         }
 
@@ -893,6 +898,8 @@ namespace OpenSeas
                             : jarSentYear >= 0 ? " The little jar has gone back to " + travelFrom + " full of syrup, with " + (hedgeJarNames ?? "the children") + " written round it."
                             : hedgeYear >= 0 ? " On the shelf, washed, the little jar with " + travelFrom + "'s name on it that the hedge's first berries came in." : "")
                     : "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry waits in a saucer for " + (secondFor ?? "the next child") + ".");
+            try { LettersPane(sb); }      // THE TWO HOUSES' CHILDREN WRITE (backlog 412)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two houses' children write: " + e, 81241694); }
         }
     }
 }

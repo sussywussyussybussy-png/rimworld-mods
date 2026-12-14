@@ -9511,6 +9511,19 @@
   </ThoughtDef>
 
   <ThoughtDef>
+    <defName>OS_TheLetterReadOut</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter read out at the bar</label>
+        <description>A child stood on the rung of their stool and read out a letter from the children of the far house, with a pressed thing off their hedge in it. The whole bar went quiet to listen. Somewhere a long way off there are children who write to ours.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
     <defName>OS_TheTravellersChild</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
