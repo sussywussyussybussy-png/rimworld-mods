@@ -80,6 +80,7 @@ namespace OpenSeas
             "Fish_Pit_Opah", "Fish_Pit_CarrierShell", "Fish_Pit_Lionfish", "Fish_Pit_Pipefish",
             "Fish_Pit_BubbleEye", "Fish_Pit_PyjamaShark", "Fish_Pit_Seamoth", "Fish_Pit_BiscuitStar",
             "Fish_Pit_Croaker", "Fish_Pit_ConeSnail", "Fish_Pit_SeaHare", "Fish_Pit_Firefish",
+            "Fish_Pit_SleeperSkate", "Fish_Pit_VioletSnail", "Fish_Pit_Schoolmaster", "Fish_Pit_SeaGooseberry",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -549,6 +550,10 @@ namespace OpenSeas
                 case "Fish_Pit_ConeSnail": return i == 0 ? "venom harpoon" : "shell lip";
                 case "Fish_Pit_SeaHare": return i == 0 ? "soft mouth" : "ink";
                 case "Fish_Pit_Firefish": return i == 0 ? "small mouth" : "pole spine";
+                case "Fish_Pit_SleeperSkate": return i == 0 ? "flat mouth" : "wing";
+                case "Fish_Pit_VioletSnail": return i == 0 ? "soft foot" : "bubble raft";
+                case "Fish_Pit_Schoolmaster": return i == 0 ? "stern jaw" : "tail";
+                case "Fish_Pit_SeaGooseberry": return i == 0 ? "sticky thread" : "comb row";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";

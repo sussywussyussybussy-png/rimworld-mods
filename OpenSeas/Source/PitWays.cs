@@ -567,6 +567,10 @@ namespace OpenSeas
             { "Fish_Pit_ConeSnail", Shy },                   // it draws in its harpoon and slides off under the counter
             { "Fish_Pit_SeaHare", Shy },                     // it lets out its ink and is gone in the cloud
             { "Fish_Pit_Firefish", Shy },                    // it drops down the nearest hole, spine first
+            { "Fish_Pit_SleeperSkate", Shy },                // it lifts off the rails and slides away down the line
+            { "Fish_Pit_VioletSnail", Shy },                 // it lets go its dye and drifts off under its raft
+            { "Fish_Pit_Schoolmaster", Curious },            // it comes to see who is out of their seat
+            { "Fish_Pit_SeaGooseberry", Shy },               // it draws in its threads and sinks away among the vines
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
