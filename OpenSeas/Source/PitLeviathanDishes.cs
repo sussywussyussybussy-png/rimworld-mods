@@ -64,6 +64,17 @@
 //    one of sea salt). Whoever eats the somen is hushed for a day (OS_PitHushed: a Listener cannot hear them make a
 //    sound, Listener.Noise, and their hands are steadier, aim +0.03); whoever eats the crisp is a good listener for a day
 //    (OS_PitGoodListener: social impact +0.15, trade prices +0.06).
+//  - THE ZODIAC RAY (14 Dec, the first summoned): zodiac hoshi-zukuri (OS_Dish_Signature_ZodiacRay, raw: her flesh in
+//    slices so thin they are dark glass, laid on a round black slate in the shape of her own constellation, a fleck of
+//    gold leaf at each of the four great stars) and comet kushiyaki (OS_Dish_Signature_CometSkewer, cooked, also on a
+//    stove: her wing edge on one long skewer, glazed and grilled, laid across a plate with a streak of salt behind it
+//    for the comet's tail). Taken before her fight the way a potion is before a boss: whoever eats the hoshi-zukuri
+//    reads the stars for a day (OS_PitStarRead: her stars do StarReadHurt as much to them and stun them half as long,
+//    ZodiacRay.EveryTick; research +0.15); whoever eats the skewer is fleet as a comet for a day (OS_PitCometFoot: move
+//    speed +0.4).
+//  - THE ZODIAC RAY'S CHART AT A BAR (Chart, in the review chain): her back stretched on driftwood, the star chart of a
+//    sky that never was. By night the diners pick out its constellations and argue over them: ChartNight stars better;
+//    by day ChartDay. (14 Dec)
 //  - THE OLD JAW'S HELMET AT A BAR (Helm, in the review chain): people stand in front of it and go quiet, critics too.
 //    With the helmet (OS_PitOldJawHelm) in a bar's reach every diner thinks HelmStars better of the place; a critic or
 //    a reviewer from the papers, who came to find fault, cannot bring themselves to give less than HelmFloor stars,
@@ -113,6 +124,8 @@ namespace OpenSeas
         public const string JawHelmDef = "OS_PitOldJawHelm", ListenerEarDef = "OS_PitListenerEar";
         public const float HelmStars = 0.2f, HelmFloor = 3f, EarMusic = 1.5f, EarQuiet = 0.3f;
         public const string JawRawDef = "OS_Dish_Signature_OldJaw", PlateRoastDef = "OS_Dish_Signature_PlateRoast", DeepTimeDef = "OS_PitDeepTime", BoneHideDef = "OS_PitBoneHide";
+        public const string HoshiDef = "OS_Dish_Signature_ZodiacRay", CometSkewerDef = "OS_Dish_Signature_CometSkewer", StarReadDef = "OS_PitStarRead", CometFootDef = "OS_PitCometFoot", ZodiacChartDef = "OS_PitZodiacChart";
+        public const float StarReadHurt = 0.5f, ChartNight = 0.4f, ChartDay = 0.15f;
         public const string SomenDef = "OS_Dish_Signature_Listener", EarCrispDef = "OS_Dish_Signature_EarCrisp", HushedDef = "OS_PitHushed", GoodListenerDef = "OS_PitGoodListener";
         static readonly Dictionary<string, string> owner = new Dictionary<string, string>
         {
@@ -134,6 +147,8 @@ namespace OpenSeas
             { "OS_Dish_Signature_PlateRoast", "OldJaw" },
             { "OS_Dish_Signature_Listener", "Listener" },
             { "OS_Dish_Signature_EarCrisp", "Listener" },
+            { "OS_Dish_Signature_ZodiacRay", "ZodiacRay" },
+            { "OS_Dish_Signature_CometSkewer", "ZodiacRay" },
         };
 
         public static PitLeviathan Of(ThingDef dish)
@@ -208,6 +223,7 @@ namespace OpenSeas
             if (dn == CrabNigiriDef || dn == BellClawDef) { CrabAte(p, dn == CrabNigiriDef); return; }
             if (dn == JawRawDef || dn == PlateRoastDef) { JawAte(p, dn == JawRawDef); return; }
             if (dn == SomenDef || dn == EarCrispDef) { ListenerAte(p, dn == SomenDef); return; }
+            if (dn == HoshiDef || dn == CometSkewerDef) { RayAte(p, dn == HoshiDef); return; }
             if (dn != BrothDef) return;
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(ThiefsEyesDef);
             if (h == null) return;
@@ -342,6 +358,45 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Listener's dishes: " + e, 81241134); }
         }
 
+        // the Zodiac Ray's dishes: the hoshi-zukuri's star-reading, the skewer's comet feet
+        static void RayAte(Pawn p, bool raw)
+        {
+            try
+            {
+                HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(raw ? StarReadDef : CometFootDef);
+                if (h == null) return;
+                Hediff had = p.health.hediffSet.GetFirstHediffOfDef(h);
+                if (had != null) p.health.RemoveHediff(had);
+                p.health.AddHediff(h);
+                if (!p.Spawned || quiet) return;
+                if (raw) Messages.Message(p.LabelShort + " has eaten zodiac hoshi-zukuri, her flesh laid out on black slate in the shape of her own constellation, and for a day they read the stars: they see where a star will fall before it falls, and the Zodiac Ray's stars hurt them half as much.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                else Messages.Message(p.LabelShort + " has eaten comet kushiyaki, her wing edge glazed and grilled on one long skewer, and for a day they are fleet as a comet.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Zodiac Ray's dishes: " + e, 81241310); }
+        }
+
+        // whoever has eaten the hoshi-zukuri today: the Zodiac Ray's stars hurt them less (ZodiacRay.EveryTick)
+        static HediffDef starRead;
+        public static bool StarRead(Pawn p)
+        {
+            if (starRead == null) starRead = DefDatabase<HediffDef>.GetNamedSilentFail(StarReadDef);
+            return starRead != null && p != null && p.health != null && p.health.hediffSet.HasHediff(starRead);
+        }
+
+        // the Zodiac Ray's chart on the wall: by night the diners pick out its constellations and argue over them
+        public static float Chart(Building_SushiBar bar, float stars, ref string why)
+        {
+            if (bar == null || !bar.Spawned || bar.InReach(ZodiacChartDef) == null) return stars;
+            int h = GenLocalDate.HourOfDay(bar.Map);
+            if (h >= 20 || h < 5)
+            {
+                why += ", under the Zodiac Ray's star chart, picking out the constellations of a sky that never was and arguing over their names";
+                return stars + ChartNight;
+            }
+            why += ", and the Zodiac Ray's star chart on the wall";
+            return stars + ChartDay;
+        }
+
         // whoever has eaten the somen today: a Listener cannot hear them (Listener.Noise)
         static HediffDef hushed;
         public static bool Hushed(Pawn p)
@@ -470,7 +525,7 @@ namespace OpenSeas
         {
             { "LanternThief", BrothDef }, { "GrottoBull", StewDef }, { "Ironfoot", EscargotDef }, { "AmberSleeper", AmberSashimiDef },
             { "WreckBorer", BorerSashimiDef }, { "LashViper", ViperSashimiDef }, { "SteepleCrab", CrabNigiriDef }, { "OldJaw", JawRawDef },
-            { "Listener", SomenDef }
+            { "Listener", SomenDef }, { "ZodiacRay", HoshiDef }
         };
         static readonly Dictionary<int, List<PitLeviathan>> platterFor = new Dictionary<int, List<PitLeviathan>>();     // diner id -> the leviathans on the board served them
 

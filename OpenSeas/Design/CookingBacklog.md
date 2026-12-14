@@ -6547,6 +6547,10 @@ Backlog 358 (PitDeepBowl.Pot; PitLeviathans.masterStock, saved). Whenever a bowl
 
 Backlog 356 (PitPatientsBowl.cs: a MapComponent every 2500 ticks, and JobDriver_CarryDeepBowl; OS_CarryDeepBowl, OS_PitPatientsBowl, OS_PitThought_PatientsBowl in CesspitLeviathans.xml; PitDeepBowl.Remembers). A bowl of the deep within 16 cells of a sickbed is carried to a colonist lying in it who needs medical rest, by a free colonist who does doctoring, the way the fish stock is (Broth.cs). They hold it while the patient drinks (300 ticks). For a day the patient's injuries heal faster (x1.25), with a social memory of who brought it (+5 mood, +8 opinion) and Medicine 80 for the carrier. If the bowl remembers three leviathans (the master stock counts), the patient has the warmth of the bowl of the deep too. Once a day each (not while the healing lasts); nobody to carry it, nothing happens. The first time, a message. ErrorOnce 81241305/06. Not tested in game.
 
+### Cloud bar round (14 Dec), the Zodiac Ray's dishes
+
+The first summoned leviathan's dishes, made to be eaten before her fight the way a potion is before a boss (PitLeviathanDishes.RayAte, StarRead, Chart; CesspitLeviathans.xml). Zodiac hoshi-zukuri (raw, at either sushi counter): slices laid out on black slate in her constellation. It gives OS_PitStarRead for a day: her stars do half as much damage and stun half as long (in ZodiacRay.EveryTick), and research +0.15. Comet kushiyaki (counter or stove): her wing edge on one long skewer. It gives OS_PitCometFoot for a day, move speed +0.4. Both count as hers, and the hoshi-zukuri is her taste on the moriawase. Her star chart by the counter is worth +0.4 stars after dark, when the diners pick out its constellations, and +0.15 by day. It counts for the hall of the deep (whose texts now give the number of trophies, not "nine") and for the trophy's night. ErrorOnce 81241310/11. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 

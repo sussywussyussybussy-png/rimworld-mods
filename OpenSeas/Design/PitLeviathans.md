@@ -295,7 +295,17 @@ diver who watches the floor and keeps moving takes nothing.
   stars (`OS_PitGlass` 12-24).
 - **Built (14 Dec, cloud):** `ZodiacRay` in `PitZodiacRay.cs`, the notes in `PitLoreNotes.cs`, the notes placed in
   `PlanetariumLayout`. Art: `tools/cesspit-art/art_zodiacray.py`.
-- **Still to do:** her dishes, and what her chart does at a bar.
+- **Dishes (14 Dec):** taken before her fight the way a potion is before a boss.
+  - *Zodiac hoshi-zukuri* (raw): her flesh cut thin as dark glass and laid on a round black slate in the shape of her own
+    constellation, gold leaf at her four great stars. It gives `OS_PitStarRead` for a day: her stars do half as much to
+    the eater and stun them half as long (`PitLeviathanDishes.StarRead`, in `ZodiacRay.EveryTick`); research +0.15.
+  - *Comet kushiyaki* (her wing edge on one long skewer, glazed and grilled, a streak of salt and yuzu behind it for
+    the tail; counter or stove). It gives `OS_PitCometFoot` for a day: move speed +0.4.
+  - Both count as hers in `PitLeviathanDishes`; the hoshi-zukuri is her taste on the moriawase. Art:
+    `tools/cesspit-art/art_zodiacdishes.py`.
+- **Her chart at a bar (14 Dec):** after dark (the 20th hour to the 5th) the diners pick out its constellations and
+  argue over their names: +0.4 stars; +0.15 by day (`PitLeviathanDishes.Chart`). It counts for the hall of the deep
+  and the trophy's night.
 
 ## At the sushi bars
 

@@ -2031,6 +2031,146 @@
   </RecipeDef>
 
 
+  <!-- the Zodiac Ray's dishes, at either sushi counter, and the comet skewer on a stove too: taken before her fight, the way a potion is before a boss -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_ZodiacRay</defName>
+    <label>zodiac hoshi-zukuri</label>
+    <description>The Zodiac Ray's flesh, black at the skin and clear as dark glass within, cut so thin the slate shows through it, and laid out on a round black slate in the shape of her own constellation: a slice for every star of it, the lines between them drawn in a thread of soy, and a fleck of gold leaf at each of her four great stars, wingtip, wingtip, head and tail. It is meant to be eaten at night. Whoever eats it reads the stars for a day: they see where a star will fall before it falls, and the Zodiac Ray's stars hurt them half as much.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureZodiacRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.85</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_CometSkewer</defName>
+    <label>comet kushiyaki</label>
+    <description>The Zodiac Ray's wing edge, the meat that drives her, cut in a long strip and woven onto one long skewer, glazed with sweet tare and grilled until it blisters and blackens at the edges, and laid diagonally across a long white plate with a streak of coarse sea salt and grated yuzu behind it for the comet's tail. Whoever eats it is fleet as a comet for a day.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureCometSkewer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>0.85</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitStarRead</defName>
+    <label>reading the stars</label>
+    <description>A plate of zodiac hoshi-zukuri, and for a day the eater reads the stars: they see where a star will fall before it falls. The Zodiac Ray's stars hurt them half as much and stun them half as long, and they think a little further ahead at a research bench.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.85, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ResearchSpeed>0.15</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitCometFoot</defName>
+    <label>fleet as a comet</label>
+    <description>A skewer of comet kushiyaki, and for a day the eater is fleet as a comet: quick on their feet, and quicker out of the way of whatever is falling.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_ZodiacRay</defName>
+    <label>make zodiac hoshi-zukuri</label>
+    <description>Cut the Zodiac Ray's flesh as thin as dark glass and lay it on black slate in the shape of her constellation, with gold leaf for her four great stars. Only her meat will do, and only a practised cook should try.</description>
+    <jobString>Laying out zodiac hoshi-zukuri.</jobString>
+    <workAmount>1700</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_ZodiacRay</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_ZodiacRay</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_ZodiacRay>1</OS_Dish_Signature_ZodiacRay>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_CometSkewer</defName>
+    <label>make comet kushiyaki</label>
+    <description>Weave a strip of the Zodiac Ray's wing edge onto one long skewer, glaze it and grill it, and lay it across a plate with a streak of salt behind it for the tail. Only her meat will do, and only a practised cook should try.</description>
+    <jobString>Grilling comet kushiyaki.</jobString>
+    <workAmount>1700</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_ZodiacRay</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>OS_SeaSalt</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_ZodiacRay</li><li>OS_SeaSalt</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_CometSkewer>1</OS_Dish_Signature_CometSkewer>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- THE LEVIATHAN MORIAWASE (PitLeviathanDishes.cs, cloud bar round 13 Dec): a board of three leviathans, at either sushi counter -->
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_Moriawase</defName>
