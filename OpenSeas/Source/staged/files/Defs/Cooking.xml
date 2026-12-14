@@ -9026,4 +9026,31 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308): a regular with their own cup is gone for good, and their cup is set out. -->
+  <ThoughtDef>
+    <defName>OS_CupLeftOut</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>a cup left out</label>
+        <description>The host set a regular's own cup out on the counter, full, by the stool they used to sit on. They won't be coming in again.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_CupLeftOutTogether</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>drank to an old regular together</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

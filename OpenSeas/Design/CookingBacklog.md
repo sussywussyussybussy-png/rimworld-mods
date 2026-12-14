@@ -6589,6 +6589,10 @@ Backlog 302. A crate of fireworks reached by fire or a blast goes off where it l
 
 Backlog 360. A grudge jaw clacks shut in a night thunderstorm, scares whoever is nearest, and reminds the cook it hunted, if they have gone on cooking its kind. ErrorOnce 81241345.
 
+### Cloud bar round (14 Dec), a cup left out
+
+Backlog 308 (BarCupLeftOut.cs): the honoured regular's own cup is set out on the counter the evening after they are gone for good, and the regulars who see it drink to them together. Idea 364 added.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6991,7 +6995,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 305. **The cup on its hook.** The honoured regulars' own cups hang on a little rack drawn beside the jade set, one hook each; a regular who lapses has their cup turned down on its hook until they come back.
 306. **A cup for the friend.** A regular with their own cup who brings the friend of a gold card has the friend poured tea from the same set, a quarter star more for both.
 307. **The apprentice pours.** An apprentice who has had tea before opening ten days running may pour the ceremony themselves on a night the host is away: the same as the host's, less a quarter star, and a good deal of Social for them.
-308. **A cup left out.** On the night after a regular with their own cup dies or leaves for good, the host sets their cup out on the counter, full, by their empty stool: every regular who sees it that evening takes a small sad memory together, and the bar's regulars are a little closer.
+308. ~~**A cup left out.**~~ Done 14 Dec (cloud): BarCupLeftOut.cs. A regular with their own cup who dies or is struck off for good (not by joining) leaves their cup in BarWorld.cupsOut; from the next evening (17-23) a bar with the jade set and a regular within 14 cells sets it out: OS_CupLeftOut (-2, 3 days) for every regular there, and each thinks better of the others (OS_CupLeftOutTogether, +6 opinion, 15 days). Forgotten after 15 days if nobody came.
 309. **The syrup of the season.** Other fruits make other syrups: citron in spring (yellow, a quarter star for a diner who likes it sour), agave in the desert (amber, keeps a whole year), and a pit-berry syrup from the glow gardens that makes the cup glow faintly at night, sold to the curious at triple.
 310. **The child's red cup.** A visiting child given shaved ice red with syrup remembers it as the best thing of the visit, and the party comes back in the next summer asking for it.
 311. ~~**The pot for a guest.**~~ Done 13 Dec (cloud).
@@ -7047,6 +7051,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 361. **The finale remembered.** A child who watched a finale asks every festival after whether there will be another; the first festival night of the next year with two crates in stock, a colonist who was a child at the first finale lights the first rocket, and the bar's name rises a point more.
 362. **The crate that did not go up.** A crate of fireworks pulled out of a burning store before it caught is cheered at the bar that evening: the colonist who carried it out is stood a drink by every regular there, and takes a good memory for it ("I got the crate out").
 363. **A jaw for the fishmonger.** A grudge jaw that has clacked on three stormy nights is asked after by a passing trader, who offers a good price for it ("a jaw that bites back"): sell it and the bar loses the story, keep it and the regulars like the bar the better for not selling.
+364. **The stool kept.** The stool where a regular's cup was left out is not sat on by strangers for a season: a diner who takes it is told whose it was and moves along, and a regular who sits there on purpose on the anniversary is stood a drink by the house.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.

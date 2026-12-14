@@ -10290,6 +10290,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the festival night: " + e, 81223417); }
             try { BarGrudgeJaw.Storm(this); }      // THE JAW THAT BITES BACK (BarGrudgeJaw.cs, backlog 360)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jaw that bites back: " + e, 81241345); }
+            try { BarCupLeftOut.Tick(this); }      // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out: " + e, 81241351); }
             try { MarketStall(now); }      // STALL ON MARKET DAY
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stall on market day: " + e, 81241041); }
             try { IceBell(now); }          // THE ICE SELLER'S BELL

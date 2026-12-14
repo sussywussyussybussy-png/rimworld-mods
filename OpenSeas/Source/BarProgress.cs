@@ -115,6 +115,8 @@ namespace OpenSeas
         public bool loyalTold;                          // the rival has been laughed at once this feud
         public List<int> teaIds = new List<int>(), teaVisits = new List<int>();   // CEREMONY FOR REGULARS: visits counted, by the regular's id
         public List<int> teaHonoured = new List<int>();            // regulars who have been given the ceremony
+        public List<string> cupsOut = new List<string>();           // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308): the names
+        public List<int> cupsOutDay = new List<int>();              // and the day each was gone
         public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
         public List<string> namedSets = new List<string>();        // QUALITY ON THE TEA SET: legendary sets, as written on the scroll
         public List<string> beatenRivals = new List<string>();     // RIVALS ON THE SCROLL: each rival seen off, with the score
@@ -999,6 +1001,15 @@ namespace OpenSeas
                 if (teaVisits == null) teaVisits = new List<int>();
                 if (teaHonoured == null) teaHonoured = new List<int>();
                 while (teaVisits.Count < teaIds.Count) teaVisits.Add(0);
+            }
+            Scribe_Collections.Look(ref cupsOut, "osCupsOut", LookMode.Value);
+            Scribe_Collections.Look(ref cupsOutDay, "osCupsOutDay", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (cupsOut == null) cupsOut = new List<string>();
+                if (cupsOutDay == null) cupsOutDay = new List<int>();
+                while (cupsOutDay.Count < cupsOut.Count) cupsOutDay.Add(GenDate.DaysPassed);
+                while (cupsOutDay.Count > cupsOut.Count) cupsOutDay.RemoveAt(cupsOutDay.Count - 1);
             }
             Scribe_Collections.Look(ref namedSets, "namedSets", LookMode.Value);
             Scribe_Collections.Look(ref threeHouses, "threeHouses", LookMode.Value);
@@ -1931,6 +1942,8 @@ namespace OpenSeas
                 Pawn p = w.regulars[i];
                 if (p == null || p.Dead || p.Destroyed || p.Faction == null || p.Faction == Faction.OfPlayer || p.Faction.HostileTo(Faction.OfPlayer))
                 {
+                    try { BarCupLeftOut.Gone(w, p); }        // A CUP LEFT OUT (backlog 308)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out (gone): " + e, 81241350); }
                     w.regulars.RemoveAt(i); w.regularSeen.RemoveAt(i); w.regularUsual.RemoveAt(i); w.regularTab.RemoveAt(i);
                 }
             }
