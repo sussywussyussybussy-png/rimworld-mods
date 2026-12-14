@@ -17,6 +17,12 @@
 // bar's reach, is served there too, the same chance: Up of the stars it has at the pit bar (the warmth the same), the
 // review says it was carried up out of the pit, and the first taste of each leviathan in it counts at that bar as well.
 // The first time, a message: the diners there ask where it came from.
+//
+// THE SLAYER'S BOWL (14 Dec, backlog 355). A diner served any bowl of it (of three leviathans or fewer, at any bar) who
+// struck the last blow on one of the leviathans whose bones went into it tastes which fat is theirs: SlayerStars more,
+// whatever else, a line in the review naming it, and a good memory (OS_Bar_SlayersBowl, +4, a day). If they slew more
+// than one that went in, the review names all of them, but the stars are the same. The first time, a message.
+// ErrorOnce 81241290.
 using System;
 using System.Collections.Generic;
 using RimWorld;
@@ -28,9 +34,10 @@ namespace OpenSeas
     public static class PitDeepBowl
     {
         public const string BowlDef = "OS_PitDeepBowl", WarmthDef = "OS_PitDeepBowlWarmth";
-        public const float DeepChance = 0.4f, FullStars = 0.6f, ThinStars = 0.15f, Up = 0.5f;
+        public const float DeepChance = 0.4f, FullStars = 0.6f, ThinStars = 0.15f, Up = 0.5f, SlayerStars = 0.25f;
         public const int Needs = 3;
-        static bool told, upTold;
+        public const string SlayerThought = "OS_Bar_SlayersBowl";
+        static bool told, upTold, slayerTold;
 
         public static float Serve(Building_SushiBar bar, Pawn diner, float stars, ref string why)
         {
@@ -45,6 +52,9 @@ namespace OpenSeas
             try { FirstTaste(bar, on, ref first); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the leviathan stock's first taste: " + e, 81241283); }
             float k = up ? Up : 1f;
+            float mine = 0f;
+            try { mine = Slayer(diner, on, ref first); }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the slayer's bowl: " + e, 81241290); }
             if (up)
             {
                 first = ", carried up out of the pit to be served here" + first;
@@ -57,7 +67,7 @@ namespace OpenSeas
             if (on.Count < Needs)
             {
                 why += ", and a bowl of leviathan stock, of " + (on.Count == 0 ? "bones nobody could name" : "the bones of " + PitLeviathanDishes.Names(on) + " only") + ": good, but not the bowl of the deep, which wants three" + first;
-                return stars + ThinStars * k;
+                return stars + ThinStars * k + mine;
             }
             HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(WarmthDef);
             if (h != null && diner.health != null)
@@ -72,7 +82,31 @@ namespace OpenSeas
                 told = true;
                 Messages.Message(diner.LabelShort + " was brought the bowl of the deep at " + bar.Label + ": a stock of the bones of " + PitLeviathanDishes.Names(on) + ", simmered a day at the pit counter, amber, with three colours of fat on it that would not run together. One bowl, and the cold went out of them, and the aches, and the shake in their hands, all at once. It will last them the day.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
             }
-            return stars + FullStars * k;
+            return stars + FullStars * k + mine;
+        }
+
+        // ---- the slayer's bowl: the diner struck the last blow on one of the leviathans in it
+        static float Slayer(Pawn diner, List<PitLeviathan> on, ref string why)
+        {
+            if (on == null || on.Count == 0) return 0f;
+            List<PitLeviathan> theirs = new List<PitLeviathan>();
+            for (int i = 0; i < on.Count; i++)
+            {
+                PitLeviathanRecord r = PitLeviathans.Rec(on[i].Key);
+                if (r != null && r.slayerId > 0 && r.slayerId == diner.thingIDNumber) theirs.Add(on[i]);
+            }
+            if (theirs.Count == 0) return 0f;
+            string names = PitLeviathanDishes.Names(theirs);
+            why += "; and " + diner.LabelShort + " tasted which fat was " + names + "'s, " + (theirs.Count == 1 ? "the one" : "the ones") + " they slew, and said nothing, and finished the bowl";
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(SlayerThought);
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            if (!slayerTold)
+            {
+                slayerTold = true;
+                Messages.Message(diner.LabelShort + " was brought a bowl of the leviathan stock with the bones of " + names + " in it, which they slew themselves, and the people at the counter saw them stop with the spoon halfway, and taste again, and know it: that fat on the top, that one there, was " + (theirs.Count == 1 ? "its" : "theirs") + ". They finished the bowl and said nothing about it. Everyone else did.",
+                    new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return SlayerStars;
         }
 
         // ---- the leviathan stock: the first taste of each leviathan this bar has given anyone

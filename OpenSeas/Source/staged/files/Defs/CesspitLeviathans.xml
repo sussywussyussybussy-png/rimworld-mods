@@ -2608,6 +2608,19 @@
       </li>
     </stages>
   </ThoughtDef>
+  <!-- The slayer's bowl (PitDeepBowl.cs, backlog 355). -->
+  <ThoughtDef>
+    <defName>OS_Bar_SlayersBowl</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tasted my own leviathan</label>
+        <description>They brought me a bowl of the stock from the pit, and there was a fat on the top of it I knew. It was the one I slew. I did not think I would know it again, but I did, at the first spoonful.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
   <ThoughtDef>
     <defName>OS_Bar_DishNamedForMe</defName>
     <durationDays>2</durationDays>

@@ -6531,6 +6531,10 @@ Backlog 351. The pit bar's leviathan stock (OS_PitDeepBowl, from backlog 348) al
 
 Backlog 353 (PitDeepBowl.cs). A bowl of the pit bar's leviathan stock carried up out of the cesspit and put in reach of any other sushi bar is served there too, with the same chance (0.4) as at the pit bar: half the stars (Up 0.5; 0.3 for the full bowl of the deep, 0.075 for a thin stock), the warmth hediff the same, and the review says it was "carried up out of the pit to be served here". The first taste of each leviathan in it counts at that bar as well (backlog 351). The first time, a message: the diners at that counter want to know where it came from. The pit bar's own first-bowl message is kept for the pit bar. No new ErrorOnce (the call in SushiBar.cs keeps 81241253). Not tested in game.
 
+### Cloud bar round (14 Dec), the slayer's bowl
+
+Backlog 355 (PitDeepBowl.cs). A diner served any bowl of the leviathan stock, at any bar, who struck the last blow on one of the leviathans whose bones went into it (PitLeviathanRecord.slayerId) tastes which fat is theirs: a quarter star more (SlayerStars, not halved off the pit bar, on top of the full or thin stock), a line in the review naming the leviathan, and OS_Bar_SlayersBowl (+4, a day). Slayer of two in one bowl: both named, the same quarter star. The first time, a message. ErrorOnce 81241290. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6954,7 +6958,10 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 352. ~~**Name the dish.**~~ Done 14 Dec (cloud), without the cook's skill or the free meal.
 353. ~~**The stock carried up.**~~ Done 14 Dec (cloud), with the same chance as at the pit bar rather than with the soup course.
 354. **Broth for the sick bay.** A bowl of the deep fed to a colonist in a medical bed by whoever is tending them: the warmth for a day and a little faster healing, once a day; the patient remembers who brought it.
-355. **The slayer's bowl.** When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
+355. ~~**The slayer's bowl.**~~ Done 14 Dec (cloud), not halved when carried up: it is the slayer's tongue, not the bar's. When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
+356. **The patient's bowl.** (Was 354, made smaller.) The bowl of the deep can be carried to a colonist in a medical bed as a meal by whoever is tending them; eaten in bed it gives the warmth and a little faster healing (a day's hediff); once a day.
+357. **The bowl at the graveside.** A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.
+358. **The stock pot that never empties.** The pit counter keeps a master stock going: each time a new leviathan falls and its bones go in, the stock gets one step deeper (a bowl of it remembers every leviathan ever added), up to a cap; after five, the bowl is legendary.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
