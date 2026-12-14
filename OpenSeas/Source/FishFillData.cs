@@ -68,7 +68,7 @@ namespace OpenSeas
             { "Fish_Pit_BlueDragon", new[] { 0.473f, 0.473f, 0.116f, 0.223f, 0.424f } },
             { "Fish_Pit_BlueWhale", new[] { 0.616f, 0.616f, 0.143f, 0.214f, 0.580f } },
             { "Fish_Pit_BobbitWorm", new[] { 0.683f, 0.683f, 0.263f, 0.263f, 0.679f } },
-            { "Fish_Pit_BogeyShark", new[] { 0.790f, 0.790f, 0.536f, 0.732f, 0.754f } },
+            { "Fish_Pit_BogeyShark", new[] { 0.915f, 0.915f, 0.652f, 0.812f, 0.915f } },
             { "Fish_Pit_BoilingBream", new[] { 0.714f, 0.714f, 0.518f, 0.313f, 0.714f } },
             { "Fish_Pit_BoltWhale", new[] { 0.804f, 0.759f, 0.330f, 0.330f, 0.804f } },
             { "Fish_Pit_BoneCarp", new[] { 0.768f, 0.768f, 0.429f, 0.366f, 0.768f } },
