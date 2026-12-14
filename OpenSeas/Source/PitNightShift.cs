@@ -389,6 +389,9 @@ namespace OpenSeas
             new Shift("CrystalShards", "CrystalShardsLit", 0.5f, false, null, null),            // round 479: the shards give back the day's light, pale violet
             new Shift("RakedLeaves", "RakedLeavesLit", 0.5f, false, null, null),                // round 479: foxfire has taken in the heaps, a cold blue-green
             new Shift("WrackLine", "WrackLineLit", 0.5f, false, null, null),                    // round 479: sea-sparkle in the weed, blue specks
+            new Shift("TasteBuds", "TasteBudsLit", 0.5f, false, null, null),                    // round 483: the papillae's pores glow rose, a wake of light
+            new Shift("PickedSkeletons", "PickedSkeletonsLit", 0.5f, false, null, null),        // round 483: the bones phosphoresce, a cold green-white
+            new Shift("NettleBeds", "NettleBedsLit", 0.5f, false, null, null),                  // round 483: glow-worms up the stems, yellow-green
             // the general ones last (round 45, 49): the first shift with pieces on a layer speaks for it at dusk and dawn
             new Shift("IronLamppost", "IronLamppostLit", 1f, false, "Dusk, and the lamps are coming on along the drowned streets, one after another, though nobody came round with the pole to light them.", null),
             new Shift("ReadingDesk", "ReadingDeskLit", 0.6f, false, "Night, and here and there the green lamps on the reading desks have come on, over books open at pages nobody turns.", "Morning, and the reading lamps are out."),

@@ -1025,8 +1025,10 @@ namespace OpenSeas
             { "Molehills",     new[] { Y("Silver", 0, 2) } },                                            // round 480: a coin turned up in the fields
             { "TyreHoops",     new[] { Y("Steel", 2, 5) } },                                             // round 481: iron cart tyres
             { "NettleBeds",    new[] { Y("Cloth", 0, 1), Y("Hay", 1, 2) } },                              // round 481: nettle fibre, docks
+            { "NettleBedsLit", new[] { Y("Cloth", 0, 1), Y("Hay", 1, 2) } },                               // round 483: its night twin
             { "QuoitsPitch",   new[] { Y("Steel", 1, 2) } },                                             // round 481: the pin and the shoes
             { "PickedSkeletons", new[] { Y("Steel", 0, 1) } },                                           // round 482: a hook still in a jaw
+            { "PickedSkeletonsLit", new[] { Y("Steel", 0, 1) } },                                         // round 483: its night twin
             { "SpanglesLit", new[] { Y("Silver", 1, 4), Y("Gold", 0, 1) } },   // round 467: its night twin
             { "BrazierAsh",    new[] { Y("WoodLog", 0, 2) } },
             { "BrazierAshLit", new[] { Y("WoodLog", 0, 2) } }, // round 455: its night twin

@@ -136,4 +136,24 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 483: the NettleBeds's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_NettleBedsLit</defName>
+    <label>nettle beds, glow-worms in them</label>
+    <description>The nettle beds at night: glow-worms have come up the stems, each a little lamp of yellow-green hung under a leaf, dozens of them through the bed, and the docks dark among them. Nobody minds the stings to look closer. Taken apart: some nettle fibre and dock leaves, and the glow-worms go back down into the dark.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/NettleBedsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(200,255,90,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

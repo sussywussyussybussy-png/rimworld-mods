@@ -166,4 +166,44 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 483: the TasteBuds's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_TasteBudsLit</defName>
+    <label>taste buds, glowing</label>
+    <description>The taste buds at night: the pore in the cap of every papilla glows a soft rose, all of them together, brightening and fading as they lean after whatever moves over them, so that a diver crossing the lane leaves a wake of light in the floor behind them. It is still tasting you. Taken apart: nothing. It is the floor.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/TasteBudsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,140,170,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 483: the PickedSkeletons's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_PickedSkeletonsLit</defName>
+    <label>picked skeletons, glowing</label>
+    <description>The picked skeletons at night: the clean bones glow, a cold pale green-white, the way old fish bones do in the dark, every rib of every fan drawn in light on the black floor of the lane, and the scales round them sparkling. Taken apart: now and then a hook, still in a jaw, and the glow comes off on the fingers.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/PickedSkeletonsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(170,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
