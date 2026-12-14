@@ -696,6 +696,10 @@ namespace OpenSeas
             { "Fish_Pit_WickTrimmer", Curious },       // that lamp wants trimming
             { "Fish_Pit_RoundsCardinal", Curious },    // you should be asleep
             { "Fish_Pit_CooperWrasse", Curious },      // that wants tightening
+            { "Fish_Pit_EggCowrie", Curious },         // still warm
+            { "Fish_Pit_NightCookGurnard", Curious },  // taste this
+            { "Fish_Pit_BookmarkPipefish", Curious },  // where were we
+            { "Fish_Pit_BellAirGoby", Curious },       // breathe
             { "Fish_Pit_HopPipefish", Curious },       // shut your eyes
             { "Fish_Pit_SpinnersGunnel", Curious },    // walk it backwards
             { "Fish_Pit_HoneycombMoray", Curious },    // come in out of the cold

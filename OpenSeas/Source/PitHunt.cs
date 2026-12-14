@@ -324,6 +324,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXIII: " + e, 81241630); }
             try { PitStratumLifeLXIV.Tick(map); } // the peel flounder, the wick-trimmer shrimp, the night-rounds cardinalfish, the cooper wrasse (PitStratumLifeLXIV.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXIV: " + e, 81241650); }
+            try { PitStratumLifeLXV.Tick(map); } // the egg cowrie, the night-cook gurnard, the bookmark pipefish, the bell-air goby (PitStratumLifeLXV.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXV: " + e, 81241659); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
