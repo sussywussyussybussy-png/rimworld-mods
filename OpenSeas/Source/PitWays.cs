@@ -217,7 +217,7 @@ namespace OpenSeas
             { "Fish_Pit_DoNotDisturbShark", Numb },          // a cassowary's kick
             // the drowned roller rink (redesign 23)
             { "Fish_Pit_RollerCrab", Curious },              // a stoat comes to look at anybody new
-            { "Fish_Pit_DiscoBallJelly", Dazzle },           // mirror wings flare
+            { "Fish_Pit_DiscoBallJelly", Dazzle },           // mirror scales flare
             { "Fish_Pit_OrganistSnail", Alarm },             // a lyrebird sings everything being frightened
             { "Fish_Pit_CouplesSkateSquid", Mend },          // sugar gliders groom each other
             { "Fish_Pit_SkateKeyCuttle", Shed },             // a cricket leaves you a leg
@@ -388,7 +388,7 @@ namespace OpenSeas
             { "Fish_Pit_SluiceJelly", Alarm },               // a dipper calls zit, zit
             { "Fish_Pit_PuddleSnail", Mend },                // flamingos dab each other's hurts
             { "Fish_Pit_LeggerEel", Dazzle },                // a stick insect flashes hidden red wings
-            { "Fish_Pit_TillerCuttle", Curious },            // a spider monkey comes to look
+            { "Fish_Pit_TillerCuttle", Curious },            // a monkeyfish comes to look
             { "Fish_Pit_PaddleShark", Grip },                // a shoebill's bill holds
             // the drowned pigeon loft (redesign 48)
             { "Fish_Pit_GritCrab", Curious },                // a hawfinch comes to look

@@ -11367,7 +11367,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_DiscoBallJelly</defName>
     <label>disco-ball dragonfly</label>
-    <description>A dragonfly as long as a forearm, its wings scaled all over in tiny silver mirrors, that hovers high over the drowned roller rink, turning slowly on the spot, so that spots of light go round and round the walls.</description>
+    <description>A flying fish as long as a forearm, tiled all over in tiny silver mirrors, with four long clear fins veined like a dragonfly's wings and two great blue eyes, that hovers high over the drowned roller rink on those fins, turning slowly on the spot, so that spots of light go round and round the walls.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_DiscoBallJelly</texPath>
     </graphicData>
@@ -13418,8 +13418,8 @@
 
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_TillerCuttle</defName>
-    <label>tiller spider monkey</label>
-    <description>A spider monkey, lanky and pot-bellied, that hangs at night from the stern of a drowned narrowboat with its tail round the tiller and its hands busy at the little cabin range, steering and cooking at once, the way the boat women did with a hip against the tiller.</description>
+    <label>tiller monkeyfish</label>
+    <description>A handfish with a monkey's pale round face, pot-bellied, black and scaled, with a crest of fin down its back, long thin arm-fins ending in webbed fingers, and a seahorse's ringed tail that grips. At night it hangs from the stern of a drowned narrowboat with its tail round the tiller and its fins busy at the little cabin range, steering and cooking at once, the way the boat women did with a hip against the tiller.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TillerCuttle</texPath>
     </graphicData>

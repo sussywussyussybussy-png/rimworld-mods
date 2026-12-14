@@ -4,7 +4,7 @@
 // sill, a floor of towpath cobbles (OS_PitTowpath), and at the lock gates (OS_PitFeature_LockGate), waiting in the
 // pound above, sixteen narrowboats that were never let through, each with its name painted on the cabin side and its
 // load under a sheet, entered in the ledger and never signed out. By day windlass bilbies, sluice dippers and puddle
-// flamingos; at night legger stick insects, tiller spider monkeys, and the paddle shoebill, which hunts. Very rarely the
+// flamingos; at night legger stick insects, tiller monkeyfish, and the paddle shoebill, which hunts. Very rarely the
 // painted iguanodon.
 // Redesign 47 (9 Dec): these were a crab, a jelly, a snail, an eel, a cuttle, a shark and a whale. The defNames stay.
 //  - LET THROUGH (round 1100). A diver who stands at the lock gates (within Reach) WorkLooks looks, once a dive each
@@ -33,7 +33,7 @@
 //    the wall under their boots goes smooth, as the tunnel walls did under a hundred years of leggers: they come away
 //    with the feel of it, OS_PitLeggedThrough for a good while (SmoothingSpeed +0.4, in the hediff), and any stone they
 //    smooth at home goes quicker. ErrorOnce 81224362.
-//  - A hip on the tiller (round 1105). At night a diver who comes within TillerReach of a tiller spider monkey, once a dive
+//  - A hip on the tiller (round 1105). At night a diver who comes within TillerReach of a tiller monkeyfish, once a dive
 //    each (steeredBy), finds it hanging at the stern of a drowned boat with its tail on the tiller and its hands busy at
 //    the little cabin range, steering and cooking at once, the way the boat women did, with a hip against the tiller
 //    and the pot on the stove and never a bump on the bank: they pick up the trick of doing two things at once in a
@@ -290,7 +290,7 @@ namespace OpenSeas
                 mem.steeredBy.Add(p.thingIDNumber);
                 if (!p.health.hediffSet.HasHediff(hd)) p.health.AddHediff(hd);
                 MoteMaker.ThrowText(c.DrawPos, map, "*steady as she goes*", 4f);
-                Messages.Message(p.LabelShort + " found a tiller spider monkey at the stern of a drowned narrowboat in the canal lock, its tail curled round the tiller and its hands busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(p.LabelShort + " found a tiller monkeyfish at the stern of a drowned narrowboat in the canal lock, its tail curled round the tiller and its webbed fins busy at the little cabin range below, steering and cooking at once, the way the boat women did, a hip against the tiller and the pot on the stove and never a bump on the bank. " + p.LabelShort + " watched until they had the trick of it, and for a good while anything they cook will go quicker.", new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
             }
         }
 
