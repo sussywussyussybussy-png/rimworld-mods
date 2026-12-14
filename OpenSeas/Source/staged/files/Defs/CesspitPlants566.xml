@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 566 (14 Dec): seedpearl grass for the pearl beds, sea acanthus for the drowned hall (both were mirror pearlweed), bellbine for the field of bells (was deep lantern) and cloudcap for the drowned sky (was choir lily), each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Seedpearl</defName>
+    <label>seedpearl grass</label>
+    <description>A tuft of eelgrass that grows on the pearl beds' sand among the oysters, and along every blade, where its seeds should be, it strings little seed pearls, white and pink and rose, so that the whole tuft rattles faintly when a fish goes through it. Nobody knows whether it makes them or steals them from the oysters.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>5</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Seedpearl</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Seedpearl</harvestedThingDef>
+      <harvestYield>6</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Seedpearl</defName>
+    <label>seedpearl grains</label>
+    <description>The seeds of seedpearl grass, stripped off the blades: little hard pearly grains that look exactly like seed pearls and have to be bitten to be told apart. Soaked and boiled they swell and soften like rice, and taste faintly of oyster.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Seedpearl</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_SeaAcanthus</defName>
+    <label>sea acanthus</label>
+    <description>A sea plant with great deep-cut leaves that rise and curl over at their tips exactly like the carved leaves on the drowned hall's capitals, so exactly that divers argue which copied which, and a spike of pale violet hooded flowers out of the middle. It grows out of the cracks in the hall's marble floor.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>9</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/SeaAcanthus</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_SeaAcanthus</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>8</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_SeaAcanthus</defName>
+    <label>acanthus hearts</label>
+    <description>The pale inner hearts of sea acanthus, cut from the middle of the leaf rosettes: tender, a little bitter, like artichoke. Braised in oil they are very good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/SeaAcanthus</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Bellbine</defName>
+    <label>bellbine</label>
+    <description>A bindweed that twines up the old bolts and stays in the field of bells, hung with trumpet flowers the green of verdigris, each with a seed hanging in it like a clapper, so that in a current the whole vine rings, very faintly, like the bells far off.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Bellbine</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Bellbine</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Bellbine</defName>
+    <label>bellbine bells</label>
+    <description>Bellbine flowers, picked: green trumpets, thick and waxy, each with its seed still in it like a clapper. They are eaten whole, raw or fried, and taste of cucumber and very faintly of brass.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Bellbine</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Cloudcap</defName>
+    <label>cloudcap</label>
+    <description>A cluster of puffball mushrooms, soft and white and heaped like cumulus, that grows on the drowned sky's cloud floor so like it that divers only find it by treading on one, when it lets out a breath of spores like steam.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>6</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Cloudcap</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Cloudcap</harvestedThingDef>
+      <harvestYield>5</harvestYield>
+      <growDays>5</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Cloudcap</defName>
+    <label>cloudcap slices</label>
+    <description>Thick slices of cloudcap puffball, white all through like a cut loaf. Fried in butter they go golden and taste of mushrooms and very faintly of rain.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Cloudcap</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
