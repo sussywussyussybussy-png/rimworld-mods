@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXI (PitStratumLifeLXXI.cs, 14 Dec): a fifth creature by night for the bone choir, the ship graveyard, the kraken's garden and the pearl beds. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_HumGrunt</defName>
+    <label>hum grunt</label>
+    <description>A hum grunt of the bone choir: a little silver-blue grunt, deep in the body, with yellow stripes along it, a spiny dorsal fin and a red mouth it holds open to grunt. It grinds the teeth in its throat together to make the sound, low, in time with the choir's hum. At night it grunts tired divers to sleep. Good firm white meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_HumGrunt</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CarpenterWrasse</defName>
+    <label>carpenter wrasse</label>
+    <description>A carpenter wrasse of the ship graveyard: a small red wrasse with a violet head, blue-ringed eyes, pursed pink lips and a long violet sail of a dorsal fin edged in blue. It picks over the joints of the wrecks for what lives in them, tapping every peg and dovetail with its lips. Divers who follow it round a hull learn how the boat was built. Barely a mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CarpenterWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>10.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PigletSquid</defName>
+    <label>piglet squid</label>
+    <description>A piglet squid of the kraken's garden: a round see-through squid the size of a fist, freckled with red, its gut and gills showing through. A tuft of short arms sticks straight up off its head like a bad haircut, its siphon sticks out like a snout, and two light organs under its eyes make it look as if it is grinning. It grins at divers until they grin back. Watery and not worth it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PigletSquid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_NoblePen</defName>
+    <label>noble pen shell</label>
+    <description>A noble pen shell of the pearl beds: a long brown wedge of a clam as tall as a child, standing point-down in the sand with its fluted ribs scaled in little upturned spines, held there by a beard of golden threads as fine as hair. At night it lets a skein of that sea silk go to a diver. The muscle is sweet, like a scallop's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_NoblePen</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>22.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_PigletSquid</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>grinned at by a squid</label>
+        <description>A little see-through squid with its arms sticking up like a bad haircut bobbed up in front of my faceplate and grinned at me until I grinned back. I'm still grinning.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
