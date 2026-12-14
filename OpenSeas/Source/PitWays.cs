@@ -563,6 +563,10 @@ namespace OpenSeas
             { "Fish_Pit_PyjamaShark", Shy },                 // it curls up tighter and puts its tail over its eyes
             { "Fish_Pit_Seamoth", Shy },                     // it folds its wings and walks off on its fins
             { "Fish_Pit_BiscuitStar", Shy },                 // it creeps on, very slowly, into the dark of an oven
+            { "Fish_Pit_Croaker", Curious },                 // it comes croaking up to whoever is on the line
+            { "Fish_Pit_ConeSnail", Shy },                   // it draws in its harpoon and slides off under the counter
+            { "Fish_Pit_SeaHare", Shy },                     // it lets out its ink and is gone in the cloud
+            { "Fish_Pit_Firefish", Shy },                    // it drops down the nearest hole, spine first
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

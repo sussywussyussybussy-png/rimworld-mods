@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XXXI (PitStratumLifeXXXI.cs, 14 Dec): four creatures by day. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Croaker</defName>
+    <label>croaker</label>
+    <description>A croaker of the drowned telephone exchange: a deep-bellied fish, silver going bronze, its back arched and wavy dark lines slanting down its sides, little barbels under its chin. It drums with its swim bladder, a deep slow croak, and it has found that the old receivers on the switchboards carry it down every line in the room.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Croaker</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ConeSnail</defName>
+    <label>cone snail</label>
+    <description>A cone snail of the drowned chemist's: a heavy cone of a shell patterned like cloth, white with a net of little brown tents, its siphon held up like a snorkel. It hunts with a hollow harpoon on a fine pink proboscis, and the venom in it, in a small enough dose, is a medicine.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ConeSnail</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SeaHare</defName>
+    <label>sea hare</label>
+    <description>A sea hare of the drowned printworks: a soft, fat sea slug, brown mottled with lilac, with two rolled tentacles on its head like a hare's ears and two flaps folded over its back like wings. Troubled, it lets out a great cloud of purple ink, and the type beds it lives among are stained with it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SeaHare</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Firefish</defName>
+    <label>firefish</label>
+    <description>A firefish of the drowned fire station: a slim little dart goby, its head lemon-white, its body going to flame orange and then red at the tail, with one long spine stood up on its back. It hangs over a hole, and at a signal no one else hears it drops down it, spine first.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Firefish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>5.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ThePole</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a fish go down the pole</label>
+        <description>In the drowned fire station a little flame-coloured fish was waiting at the top of the brass pole, and at some bell I did not hear it dropped straight down the hole, quick as a fireman. I laughed out loud. I am still laughing.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
