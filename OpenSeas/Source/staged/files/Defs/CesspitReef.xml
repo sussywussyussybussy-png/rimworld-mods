@@ -152,4 +152,46 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 493: black coral whips (PitPlacesG.cs, ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_BlackCoralWhips</defName>
+    <label>black coral whips</label>
+    <description>Black coral whips growing up out of the drop-off where the reef falls away into the deep, each a single bare stem as tall as a diver and as thick as a finger at the foot, curling over at the tip like a shepherd's crook, the living skin of it pale yellow-green and only the skeleton underneath black. They lean out over the dark all one way. Taken apart: a length of black coral, if it is cut close to the foot, and polished it shines like jet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/BlackCoralWhips</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 493: giant clams (PitPlacesG.cs, ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_GiantClams</defName>
+    <label>giant clams</label>
+    <description>Giant clams sat down in the lagoon sand round the hole, each as long as a forearm, the heavy fluted shells open a hand's breadth and the mantle spread between the lips, blue and green and gold in swirls and spotted with little clear windows. A shadow over them and they close, slowly, with a sigh of water out of the gape. Taken apart: nothing. They will not come up out of the sand.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/GiantClams</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <!-- Round 493: cushion stars (PitPlacesG.cs, ReefLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CushionStars</defName>
+    <label>cushion stars</label>
+    <description>Cushion stars lying about on the lagoon sand, fat five-cornered pillows of starfish with their arms hardly showing, orange and red and speckled cream, studded all over the top with little knobs. They move a hand's breadth an hour, and where one has been lying there is a pale star printed in the sand. Taken apart: nothing. Put them back the right way up.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CushionStars</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
 </Defs>
