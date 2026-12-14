@@ -6718,4 +6718,188 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- ============================================================ The Tongue (the black maw, sooner by taking what the maw has had out of its mouth or killing its kind the tongue-biter; PitTongue.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tongue</defName>
+    <label>the Tongue</label>
+    <description>What lies in the throat of the black maw: a tongue-biter isopod the size of a rowing boat, ivory-grey and plated like a woodlouse, pink and wet underneath, with a fringe of legs all down its length and two small dull eyes. The little tongue-biters get into the mouths of fish, eat the tongue away and cling in its place for the rest of the fish's life, being its tongue. This one did it to the maw itself, so long ago that nobody diving remembers the maw any other way, and it takes the first of everything that comes in. Its tail meat is sweet as lobster: eat it raw on rice, or boil it in its own shell for ramen.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tongue</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what it leaves: its shell, curled up -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitTongueHusk</defName>
+    <label>the Tongue's husk</label>
+    <description>The Tongue's shell, cleaned out and kept whole, curled up into a ball the way its kind curl when they die: a plated sphere as big as a barrel, ivory-grey bands overlapping like roof tiles, the fringe of legs folded inside. It sits on a low cradle of dark wood. Rap it and it rings hollow; put your ear to the gap and you can hear something like breathing.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitTongueHusk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>20</Beauty>
+      <Mass>30</Mass>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the Tongue's dishes, at the sushi counter, and the ramen on a stove too -->
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_Tongue</defName>
+    <label>tongue nigiri</label>
+    <description>The Tongue's tail meat, raw, cut in thick pale slices that curl a little at the edges, each laid over a finger of rice and tied to it with a narrow band of nori, five in a row on a long plate with a smear of its own pink coral. Sweet as lobster and firmer. Whoever eats it, for a day their own tongue is silver: whatever they say comes out right.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureTongue</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Nutrition>0.7</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_DishBase">
+    <defName>OS_Dish_Signature_TongueRamen</defName>
+    <label>maw ramen</label>
+    <description>A length of the Tongue split down the middle and boiled in its own half-shell over a hard flame until the broth goes thick and white and rich; noodles in it, a soft egg, spring onion, and a slab of the tail meat standing up out of the bowl like a tooth. Whoever eats it eats like the black maw for a day, everything that comes in going down fast.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cooking/SignatureTongueRamen</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Nutrition>1.0</Nutrition>
+      <WorkToMake>450</WorkToMake>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+    </ingestible>
+    <comps>
+      <li Class="OpenSeas.CompProperties_Dish"><signature>true</signature></li>
+    </comps>
+  </ThingDef>
+  <HediffDef>
+    <defName>OS_PitTongueSilver</defName>
+    <label>a silver tongue</label>
+    <description>Tongue nigiri, and for a day the eater's own tongue is silver: whatever they say comes out right.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.85, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Talking</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>OS_PitTongueAppetite</defName>
+    <label>the maw's appetite</label>
+    <description>Maw ramen, and for a day the eater eats like the black maw, everything that comes in going down fast.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.6, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <EatingSpeed>0.4</EatingSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_Tongue</defName>
+    <label>make tongue nigiri</label>
+    <description>Slice the Tongue's tail meat raw and tie each slice to a finger of rice with a band of nori. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making tongue nigiri.</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Tongue</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Tongue</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_Tongue>1</OS_Dish_Signature_Tongue>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+    </recipeUsers>
+  </RecipeDef>
+  <RecipeDef ParentName="OS_DishRecipeBase">
+    <defName>OS_Dish_Signature_Make_TongueRamen</defName>
+    <label>make maw ramen</label>
+    <description>Split the Tongue and boil it in its own half-shell until the broth goes white, then put noodles in it. Only its flesh will do, and only a practised cook should try.</description>
+    <jobString>Making maw ramen.</jobString>
+    <workAmount>2200</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Fish_Pit_Tongue</li></thingDefs></filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Fish_Pit_Tongue</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OS_Dish_Signature_TongueRamen>1</OS_Dish_Signature_TongueRamen>
+    </products>
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>OS_SushiCounter</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

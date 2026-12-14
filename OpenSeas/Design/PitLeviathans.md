@@ -35,7 +35,7 @@ They follow the same rules as the big bosses up top:
   incoming damage x0.85, and every gap between its moves 0.6 as long). At each turn it roars, a message, and throws out
   a shockwave round itself (a ring of 6.5, 8 at the last stand, warned 150 or 120 ticks: blunt 7-12 or 10-16, stun).
 - **Health:** twelve times a man's (`LeviathanHealth`); the summoned, eighteen (`SummonedHealth`). Summoned leviathans
-  are a minority: two of thirty.
+  are a minority: two of thirty-one.
 - Only one leviathan on a layer at a time, only while a colonist is on that layer, and never during the first hour of
   a visit.
 - **Its brood** (`PitLeviathanMap.Brood`): at each turn, enraged and at its last stand, it calls, and the two biggest
@@ -1059,6 +1059,51 @@ before it. The leviathan's road was not given one, because it already has its ow
     glass, in a kelp basket with lime and salt. Blades glance off its eater for a day (`OS_PitWidowerShell`:
     ArmorRating_Sharp +0.1).
 - **Built (14 Dec, cloud):** `Widower` in `PitWidower.cs`. Art `tools/cesspit-art/art_widower.py`.
+
+### 29. The Tongue — the black maw
+
+- **What it is:** a tongue-biter isopod the size of a rowing boat. It is ivory-grey and plated like a woodlouse, pink and
+  wet underneath, with a fringe of legs all down its length and two small dull eyes. The maw's little tongue-biters get
+  into the mouths of fish, eat the tongue away and cling in its place for the rest of the fish's life. This one did it
+  to the black maw itself, long ago: the maw has had no tongue of its own since, only this, lying in its throat and
+  taking the first of everything that comes in. Divers call it the Tongue.
+- **Why it comes:** a natural leviathan, not summoned. It comes by itself while divers are in the maw, 0.01 a check.
+  It comes sooner when they take what the maw has had out of its mouth (the swallowed skiff, the bitten oars, the
+  picked skeletons: 1). It comes soonest when they kill a tongue-biter, its kind (2). At 6 (4 once it has been driven
+  off), the omen.
+- **Omen:** the maw's warm breathing stops. The water hangs still between the teeth, then begins to pull gently
+  towards the throat, the way water goes before a swallow, and in the throat something long and pale lifts itself.
+- **How it moves, the roll:** it wants divers near. A diver more than 16 off, about one time in two, and it curls into
+  a plated ball and rolls at them down a lane up to 18 long (blunt 9-14, a stun of 40, from 100), then glances off at
+  50 degrees down a second lane 7 long, 30 later. It ends where it stopped. Get off both lines.
+- **Moves:**
+  - *The teeth meet* (a diver within 12, three times in five): rows of the maw's teeth come up on both sides of the
+    diver along its line to them, 12 long, and close in, a row a side each 40 from 110: at 4.8, 3.2 and 1.6 out, then
+    the middle. Bite 7-12, a stun of 25. Run out of the end of the rows. Enraged, a second bite across the first.
+  - *The lick* (a diver within 22): it lashes the water with itself in a sweep, nine lanes 15 long round an arc of
+    140 degrees, one every 18 from 100. Blunt 6-10, a stun of 30. Get behind it, or step over a lane already swept.
+    Enraged, it sweeps back.
+  - *The breath* (otherwise): the maw breathes out hot where the diver is, a puff on them and six round them 4.2 out,
+    then six more 7 out between, 60 later, from 110. Burn 4-8, a stun of 15. Enraged, a third ring close in. Keep
+    moving.
+- **Signature, the maw swallows:** the teeth come up out of the floor in the maw's own curling rows, four arms of nine
+  teeth each from it outwards, a tooth every 22 from 130 (bite 8-13, a stun of 30). Stand between two arms till they
+  have passed. Enraged, the arms come up again turned half the way between: step into the spent rows. At its last stand
+  the teeth meet on the diver as well.
+- **Volley:** a fan, *the teeth it spits*. **Desperation:** a rain, *the roof of the mouth comes down*. **Surge:** *it
+  curls into a ball and rolls straight through you*. **Brood:** it clicks all its legs at once against the floor of the
+  throat, and the things of the black maw come out from between the teeth to it.
+- **Fights to the end:** it is provoked as it comes, so it never leaves.
+- **Leaves:** its husk (`OS_PitTongueHusk`: its shell curled into a plated ball as big as a barrel, on a low wooden
+  cradle; beauty 20; the trophy of its trophy night), and what the maw swallowed and it kept: silver 20-40, steel 10-20
+  (fish-hooks and chain), two or three of the maw's milk teeth.
+- **Dishes (14 Dec):**
+  - *Tongue nigiri* (raw): its tail meat in thick slices over rice, each tied with a band of nori. For a day its
+    eater's tongue is silver (`OS_PitTongueSilver`: Talking +0.15).
+  - *Maw ramen* (cooked, also on a stove): split and boiled in its own half-shell to a white broth, with noodles, a
+    soft egg and a slab of the tail standing up like a tooth. For a day its eater eats like the maw
+    (`OS_PitTongueAppetite`: EatingSpeed +0.4).
+- **Built (14 Dec, cloud):** `Tongue` in `PitTongue.cs`. Art `tools/cesspit-art/art_tongue.py`.
 
 ## The summoned
 

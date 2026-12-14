@@ -289,6 +289,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] Old Fourlegs' kind: " + e, 81241540); }
             try { Widower.Killed(this); }                      // a basket shrimp killed, in the sponge cathedral (PitWidower.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the Widower's kind: " + e, 81241549); }
+            try { Tongue.Killed(this); }                       // a tongue-biter killed, in the black maw (PitTongue.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the Tongue's kind: " + e, 81241558); }
             try { BarGrudgeJaw.Killed(this); }                      // the grudge's jaw, for a bar's wall (BarGrudgeJaw.cs, backlog 296)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the grudge jaw: " + e, 81241329); }
             try { PitGrudge.Killed(this); }                         // the grudge ends with her (PitGrudge.cs)
