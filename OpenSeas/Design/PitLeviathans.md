@@ -62,6 +62,18 @@ They follow the same rules as the big bosses up top:
   ticks (240 enraged, 180 at its last stand): `OS_PitLeviathanSpent` (incoming damage x1.5, move speed x0.5, melee
   x0.6), gold dust round it, "*SPENT: STRIKE NOW*", and it begins no move of its own until it gathers itself. The
   first time in a fight a message tells the divers what it means. The bullet-hell rule: dodge the pattern, then punish.
+- **Its desperation** (`PitLeviathanMap.Desperation`, 14 Dec): when it turns to its last stand, after the roar's
+  shockwave, it throws everything it has once. One pattern of its own fills the water round it, wave after wave, with
+  only gaps to stand in. Then it is spent (the opening), and no signature or move of its own goes over the top. Waves
+  start at 260 ticks, 75 apart; 9-15 damage and a 45-tick stun a hit. Four kinds:
+  - **Spiral**, six lanes out from it, turning 15 degrees each wave: the Lantern Thief (*the lamp swings*, burn), the
+    Lash Viper (*the lashes sweep*, cut), the Other (*the mirror turns*, cut).
+  - **Ripples**, four bands out from it with gaps between, then three back in over the gaps: the Amber Sleeper (*the
+    tide of resin*), the Steeple Crab (*the full peal*), the Listener (*the great ping*).
+  - **Rain**, a checkerboard of discs round each of up to four divers, the squares changing each wave: the Grotto Bull
+    (*the cave comes down*), the Old Jaw (*the bones fall*, bite), the Zodiac Ray (*the sky falls*, burn).
+  - **Cross**, four lanes out from it, square on and then cornerwise, by turns: the Ironfoot (*every vent at once*,
+    burn), the Wreck-Borer (*the hull splits*, cut).
 - The Pit Log lists each leviathan once met: how it was met, driven off and slain.
 
 ## The roster

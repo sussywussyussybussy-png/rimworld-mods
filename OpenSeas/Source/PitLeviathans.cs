@@ -2293,6 +2293,7 @@ namespace OpenSeas
                 r.phase = 3; r.provoked = true;
                 PitLeviathan.Give(p, "OS_PitLeviathanLastStand");
                 Roar(l, r, true);
+                try { Desperation(l, r); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's desperation: " + e, 81241344); }
                 try { Brood(l, r, true); } catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's brood: " + e, 81241323); }
             }
         }
@@ -2402,6 +2403,111 @@ namespace OpenSeas
                 new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
         }
         const int RoarLastWarn = 120;
+
+        // ITS DESPERATION (14 Dec): when it turns to its last stand, after the roar's shockwave, it throws everything it has
+        // once: a pattern of its own that fills the water round it, wave after wave, with only gaps to stand in. Four
+        // kinds: SPIRAL (lanes out from it, turning a step each wave), RIPPLES (bands out from it, then back in over the
+        // gaps), RAIN (a checkerboard of discs round each diver, the squares changing each wave) and CROSS (lanes out
+        // from it, square on and then cornerwise, by turns). DespWaves waves DespStep apart, from DespStart. When the
+        // last has gone in it is spent (THE OPENING), so the divers who lived through it get their chance.
+        public const int DespStart = 260, DespWaves = 4, DespStep = 75, DespDmin = 9, DespDmax = 15, DespStun = 45;
+        public const float DespReach = 26f;
+        const int DespSpiral = 0, DespRipples = 1, DespRain = 2, DespCross = 3;
+
+        static void DespOf(PitLeviathan l, out int kind, out string name, out DamageDef how, out Color col)
+        {
+            switch (l.GetType().Name)
+            {
+                case "LanternThief": kind = DespSpiral; name = "the lamp swings"; how = DamageDefOf.Burn; col = new Color(0.45f, 0.75f, 1f); return;
+                case "GrottoBull": kind = DespRain; name = "the cave comes down"; how = DamageDefOf.Blunt; col = new Color(0.75f, 0.9f, 1f); return;
+                case "Ironfoot": kind = DespCross; name = "every vent at once"; how = DamageDefOf.Burn; col = new Color(1f, 0.5f, 0.2f); return;
+                case "AmberSleeper": kind = DespRipples; name = "the tide of resin"; how = DamageDefOf.Blunt; col = new Color(1f, 0.75f, 0.3f); return;
+                case "WreckBorer": kind = DespCross; name = "the hull splits"; how = DamageDefOf.Cut; col = new Color(0.8f, 0.7f, 0.55f); return;
+                case "LashViper": kind = DespSpiral; name = "the lashes sweep"; how = DamageDefOf.Cut; col = new Color(0.6f, 1f, 0.4f); return;
+                case "SteepleCrab": kind = DespRipples; name = "the full peal"; how = DamageDefOf.Blunt; col = new Color(1f, 0.85f, 0.5f); return;
+                case "OldJaw": kind = DespRain; name = "the bones fall"; how = DamageDefOf.Bite; col = new Color(0.9f, 0.85f, 0.7f); return;
+                case "Listener": kind = DespRipples; name = "the great ping"; how = DamageDefOf.Blunt; col = new Color(0.6f, 0.8f, 1f); return;
+                case "ZodiacRay": kind = DespRain; name = "the sky falls"; how = DamageDefOf.Burn; col = new Color(1f, 0.9f, 0.5f); return;
+                case "TheOther": kind = DespSpiral; name = "the mirror turns"; how = DamageDefOf.Cut; col = new Color(0.85f, 0.8f, 1f); return;
+                default: kind = DespCross; name = "everything at once"; how = DamageDefOf.Blunt; col = new Color(1f, 0.4f, 0.3f); return;
+            }
+        }
+
+        void Desperation(PitLeviathan l, PitLeviathanRecord r)
+        {
+            Pawn p = r.pawn;
+            if (p == null || !p.Spawned || p.Dead) return;
+            int kind; string name; DamageDef how; Color col;
+            DespOf(l, out kind, out name, out how, out col);
+            Vector3 c = p.DrawPos;
+            int last = DespStart;
+            if (kind == DespSpiral)
+            {
+                float a0 = Rand.Range(0f, 360f), turn = Rand.Bool ? 15f : -15f;
+                for (int w = 0; w < DespWaves; w++)
+                {
+                    int warn = DespStart + w * DespStep;
+                    for (int k = 0; k < 6; k++)
+                    {
+                        Vector3 dir = Vector3Utility.FromAngleFlat(a0 + w * turn + k * 60f);
+                        Lane(p, c + dir * 2.5f, c + dir * DespReach, 1.1f, warn, how, DespDmin, DespDmax, DespStun, col);
+                    }
+                    last = warn;
+                }
+            }
+            else if (kind == DespRipples)
+            {
+                int warn = DespStart;
+                for (int w = 0; w < DespWaves; w++) { float inner = 3f + w * 6f; Band(p, c, inner + 3f, inner, warn, how, DespDmin, DespDmax, DespStun, col); last = warn; warn += 50; }
+                warn += 40;
+                for (int w = DespWaves - 2; w >= 0; w--) { float inner = 6f + w * 6f; Band(p, c, inner + 3f, inner, warn, how, DespDmin, DespDmax, DespStun, col); last = warn; warn += 50; }
+            }
+            else if (kind == DespRain)
+            {
+                List<Pawn> ds = Divers(p, 32f);
+                if (ds.Count > 4) ds.RemoveRange(4, ds.Count - 4);
+                if (ds.Count == 0) ds.Add(null);
+                for (int w = 0; w < 3; w++)
+                {
+                    int warn = DespStart + w * (DespStep + 10);
+                    for (int d = 0; d < ds.Count; d++)
+                    {
+                        Vector3 at = ds[d] != null ? ds[d].DrawPos : c;
+                        for (int i = -3; i <= 3; i++)
+                            for (int j = -3; j <= 3; j++)
+                            {
+                                if (((i + j) & 1) != (w & 1) || i * i + j * j > 10) continue;
+                                Vector3 q = at + new Vector3(i * 3.2f, 0f, j * 3.2f);
+                                if (!q.ToIntVec3().InBounds(map)) continue;
+                                Disc(p, q, 1.5f, warn, how, DespDmin, DespDmax, DespStun, col);
+                            }
+                    }
+                    last = warn;
+                }
+            }
+            else
+            {
+                float a0 = Rand.Range(0f, 90f);
+                for (int w = 0; w < DespWaves; w++)
+                {
+                    int warn = DespStart + w * (DespStep + 5);
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector3 dir = Vector3Utility.FromAngleFlat(a0 + (w % 2 == 0 ? 0f : 45f) + k * 90f);
+                        Lane(p, c + dir * 2f, c + dir * (DespReach + 2f), 1.6f, warn, how, DespDmin, DespDmax, DespStun, col);
+                    }
+                    last = warn;
+                }
+            }
+            int now = Find.TickManager.TicksGame;
+            openAt[l.Key] = now + last + 40;      // THE OPENING: spent, once the last wave has gone in
+            int sn;                                // no signature and no move of its own over the top of it
+            if (!sigNext.TryGetValue(l.Key, out sn) || sn < now + last + 40 + PitLeviathan.OpenLast) sigNext[l.Key] = now + last + 40 + PitLeviathan.OpenLast;
+            if (r.nextMove < now + last) r.nextMove = now + last;
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2.6f), map, "*" + name.ToUpper() + "*", col, 5f);
+            Messages.Message(l.Name.CapitalizeFirst() + " throws everything it has left: " + name + ". The marks fill the water round it wave after wave, and there are only gaps to stand in: find them, and stay in them, and when it is over it will be spent.",
+                new LookTargets(p), MessageTypeDefOf.ThreatBig, false);
+        }
 
         public void Warn(int kind, Vector3 a, Vector3 b, float r, int fire, Color color)
         {
