@@ -2165,7 +2165,7 @@ namespace OpenSeas
     }
 
     // Each layer map: runs the leviathans whose layer it is, and draws their warnings and health bars.
-    public class PitLeviathanMap : MapComponent
+    public partial class PitLeviathanMap : MapComponent
     {
         public int visitStart = -1;
         readonly List<PitLeviathanMark> marks = new List<PitLeviathanMark>();
@@ -2638,6 +2638,11 @@ namespace OpenSeas
                 try { TickStrikes(now); }
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's shockwave: " + e, 81241319); strikes.Clear(); }
             }
+            if (surges.Count > 0)
+            {
+                try { TickSurges(now); }      // THE SURGE (PitLeviathanSurge.cs)
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's surge run: " + e, 81241370); surges.Clear(); }
+            }
             if (now % 30 != 7 && !Busy()) return;
             try
             {
@@ -2705,6 +2710,8 @@ namespace OpenSeas
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's opening: " + e, 81241334); }
                     try { Volley(l, r, now); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's volley: " + e, 81241354); }
+                    try { Surge(l, r, now); }      // THE SURGE (PitLeviathanSurge.cs)
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's surge: " + e, 81241369); }
                     continue;
                 }
                 if (r.state != PitLeviathanRecord.Asleep && r.state != PitLeviathanRecord.Omen)

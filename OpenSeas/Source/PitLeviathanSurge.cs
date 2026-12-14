@@ -1,0 +1,123 @@
+// THE SURGE (14 Dec). A leviathan that is fighting is not to be shot at from across the layer. When every diver it can
+// find (within SurgeLook) has kept at least SurgeFar cells off it for SurgeWait ticks (SurgeWaitLast at its last stand),
+// and it is fighting (provoked, or enraged), not spent, not about to be, not in a move of its own and nobody is inside
+// it, it marks a lane from itself through the nearest diver and two cells past, and SurgeWarn ticks later (four fifths
+// of that enraged, SurgeWarnLast at its last stand) it drives down it, a cell a tick, and everyone in the lane is hit
+// (SurgeDmin to SurgeDmax, blunt, a SurgeStun-tick stun). It holds still while it gathers; it stops early at anything it
+// cannot pass. Then not again for SurgeGap ticks. The first surge in a fight is told in a message: keep close, or keep
+// moving. Each leviathan surges its own way (SurgeName). Not saved: a surge under way when the game is saved is lost.
+// ErrorOnce 81241369 (the surge), 81241370 (its run). Not tested in the game. C# 5.
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace OpenSeas
+{
+    public partial class PitLeviathanMap
+    {
+        public const float SurgeFar = 15f, SurgeLook = 60f, SurgeHalf = 1.6f, SurgeMax = 40f;
+        public const int SurgeWait = 300, SurgeWaitLast = 180, SurgeWarn = 120, SurgeWarnLast = 80, SurgeGap = 900;
+        public const int SurgeDmin = 10, SurgeDmax = 16, SurgeStun = 60;
+
+        class SurgeRun { public Pawn by; public Vector3 a, b; public int start; }
+        readonly Dictionary<string, int> farSince = new Dictionary<string, int>();
+        readonly Dictionary<string, int> surgeNext = new Dictionary<string, int>();
+        readonly HashSet<string> surgeTold = new HashSet<string>();
+        readonly List<SurgeRun> surges = new List<SurgeRun>();
+
+        static string SurgeName(PitLeviathan l)
+        {
+            switch (l.GetType().Name)
+            {
+                case "LanternThief": return "it comes through the dark";
+                case "GrottoBull": return "it charges";
+                case "Ironfoot": return "it stamps across";
+                case "AmberSleeper": return "it rolls over you";
+                case "WreckBorer": return "it bores through";
+                case "LashViper": return "it strikes";
+                case "SteepleCrab": return "it scuttles";
+                case "OldJaw": return "it lunges";
+                case "Listener": return "it comes for the sound";
+                case "ZodiacRay": return "it falls on you";
+                case "TheOther": return "it steps through the glass";
+                default: return "it surges";
+            }
+        }
+
+        bool Surging(Pawn p)
+        {
+            for (int i = 0; i < surges.Count; i++) if (surges[i].by == p) return true;
+            return false;
+        }
+
+        void Surge(PitLeviathan l, PitLeviathanRecord r, int now)
+        {
+            Pawn p = r.pawn;
+            string key = l.Key;
+            if (p == null || !p.Spawned || p.Dead || p.Downed || r.state != PitLeviathanRecord.Here || r.inside != null) { farSince.Remove(key); return; }
+            if (!r.provoked && r.phase < 2) { farSince.Remove(key); return; }
+            if (r.move != 0 || openAt.ContainsKey(key) || openEnd.ContainsKey(key) || Surging(p)) return;
+            List<Pawn> ds = Divers(p, SurgeLook);
+            if (ds.Count == 0) { farSince.Remove(key); return; }
+            Pawn t = ds[0];
+            if (t.Position.InHorDistOf(p.Position, SurgeFar)) { farSince.Remove(key); return; }
+            int since;
+            if (!farSince.TryGetValue(key, out since)) { farSince[key] = now; return; }
+            if (now - since < (r.phase >= 3 ? SurgeWaitLast : SurgeWait)) return;
+            int next;
+            if (surgeNext.TryGetValue(key, out next) && now < next) return;
+            Vector3 a = p.DrawPos, b = t.DrawPos; a.y = 0f; b.y = 0f;
+            Vector3 dir = b - a;
+            float len = dir.magnitude;
+            if (len < 0.5f) return;
+            dir /= len;
+            len = Mathf.Min(len + 2f, SurgeMax);
+            b = a + dir * len;
+            int warn = r.phase >= 3 ? SurgeWarnLast : r.phase >= 2 ? SurgeWarn * 4 / 5 : SurgeWarn;
+            Color col = new Color(1f, 0.35f, 0.3f);
+            Blow(PitLeviathanMark.Lane, p, a + dir * 1.5f, b, SurgeHalf, 0f, warn, DamageDefOf.Blunt, SurgeDmin, SurgeDmax, SurgeStun, 0f, col, null);
+            SurgeRun s = new SurgeRun();
+            s.by = p; s.a = a; s.b = b; s.start = now + warn;
+            surges.Add(s);
+            if (r.nextMove < now + warn + 60) r.nextMove = now + warn + 60;
+            if (p.jobs != null)
+            {
+                Job j = JobMaker.MakeJob(JobDefOf.Wait_Combat);
+                j.expiryInterval = warn;
+                p.jobs.StartJob(j, JobCondition.InterruptForced);
+            }
+            p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+            farSince.Remove(key);
+            surgeNext[key] = now + SurgeGap;
+            string name = SurgeName(l);
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2.4f), map, "*" + name + "*", col, 3.5f);
+            if (surgeTold.Contains(key)) return;
+            surgeTold.Add(key);
+            Messages.Message(l.Name.CapitalizeFirst() + " will not be shot at from across the water: " + name + ", straight down the marked lane at " + t.LabelShort + ". Get out of the lane. Keep close to it, or keep moving, and it has less reason to.",
+                new LookTargets(t), MessageTypeDefOf.ThreatBig, false);
+        }
+
+        void TickSurges(int now)
+        {
+            for (int i = surges.Count - 1; i >= 0; i--)
+            {
+                SurgeRun s = surges[i];
+                Pawn p = s.by;
+                if (p == null || p.Dead || !p.Spawned || p.Map != map || p.Downed) { surges.RemoveAt(i); continue; }
+                if (now < s.start) continue;
+                float len = (s.b - s.a).magnitude;
+                float done = now - s.start;
+                if (done > len) { surges.RemoveAt(i); continue; }
+                Vector3 dir = (s.b - s.a) / Mathf.Max(0.01f, len);
+                IntVec3 c = (s.a + dir * done).ToIntVec3();
+                if (!c.InBounds(map) || !c.Walkable(map)) { surges.RemoveAt(i); continue; }
+                if (p.Position != c) { p.Position = c; p.Notify_Teleported(false, false); }
+                p.Rotation = Rot4.FromAngleFlat(dir.AngleFlat());
+                if ((int)done % 3 == 0) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 2.2f, new Color(0.5f, 0.45f, 0.45f));
+            }
+        }
+    }
+}

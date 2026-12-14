@@ -84,6 +84,12 @@ They follow the same rules as the big bosses up top:
   - **Trail**: a disc dropped where the diver stands every 45 ticks, five times (seven at its last stand), so whoever
     stands still is hit. The Lantern Thief (*the light follows you*), the Amber Sleeper (*the resin drips*), the
     Steeple Crab (*the bell follows you*), the Listener (*it has your sound*), the Zodiac Ray (*a star for every step*).
+- **Its surge** (`PitLeviathanSurge.cs`, 14 Dec): it will not be shot at from across the layer. Once it is fighting,
+  if every diver it can find (within 60) has kept 15 cells or more off it for 300 ticks (180 at its last stand), it
+  marks a lane through the nearest diver and two cells past (warned 120 ticks; 96 enraged, 80 at its last stand),
+  holds still, then drives down it a cell a tick: 10-16 blunt and a 60-tick stun to everyone in the lane. Not while
+  it is spent or about to be, or in a move of its own; then not again for 900 ticks. Each has its own words (*it
+  charges*, *it bores through*, *it steps through the glass*...).
 - The Pit Log lists each leviathan once met: how it was met, driven off and slain.
 
 ## The roster
