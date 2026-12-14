@@ -83,6 +83,7 @@ namespace OpenSeas
         public static void Taken(Map map, IntVec3 at, string defName)
         {
             if (!Pits(map) || defName == null) return;
+            if (defName.StartsWith("OS_PitFeature_", StringComparison.Ordinal)) defName = defName.Substring(14);      // the features' defNames carry the prefix: match on the short name
             float add = defName.StartsWith("PitchBarrels", StringComparison.Ordinal) || defName.StartsWith("PitchKettle", StringComparison.Ordinal) ? StoreBuild
                 : (defName.IndexOf("Pitch", StringComparison.Ordinal) >= 0 || defName.IndexOf("Tar", StringComparison.Ordinal) >= 0 || defName.IndexOf("Asphalt", StringComparison.Ordinal) >= 0 || defName.IndexOf("Mired", StringComparison.Ordinal) >= 0) ? TakeBuild : 0f;
             if (add <= 0f) return;

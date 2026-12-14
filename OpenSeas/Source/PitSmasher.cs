@@ -80,6 +80,7 @@ namespace OpenSeas
         public static void Taken(Map map, IntVec3 at, string defName)
         {
             if (!OnReef(map) || defName == null) return;
+            if (defName.StartsWith("OS_PitFeature_", StringComparison.Ordinal)) defName = defName.Substring(14);      // the features' defNames carry the prefix: match on the short name
             float add = defName.StartsWith("GiantClams", StringComparison.Ordinal) || defName.StartsWith("ConchTrails", StringComparison.Ordinal) ? FoodBuild
                 : (defName.IndexOf("Coral", StringComparison.Ordinal) >= 0 || defName.StartsWith("SeaFans", StringComparison.Ordinal)) ? TakeBuild : 0f;
             if (add <= 0f) return;

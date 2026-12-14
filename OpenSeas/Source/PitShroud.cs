@@ -76,6 +76,7 @@ namespace OpenSeas
         public static void Taken(Map map, IntVec3 at, string defName)
         {
             if (!InBloom(map) || defName == null) return;
+            if (defName.StartsWith("OS_PitFeature_", StringComparison.Ordinal)) defName = defName.Substring(14);      // the features' defNames carry the prefix: match on the short name
             float add = defName.StartsWith("PolypBed", StringComparison.Ordinal) ? YoungBuild
                 : (defName.StartsWith("MoonJellies", StringComparison.Ordinal) || defName.StartsWith("SalpChains", StringComparison.Ordinal) || defName.StartsWith("StingerSkeins", StringComparison.Ordinal)) ? TakeBuild : 0f;
             if (add <= 0f) return;
