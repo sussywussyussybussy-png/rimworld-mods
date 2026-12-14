@@ -6511,6 +6511,10 @@ Backlog 311. On a freezing evening (outdoors below 0) with the warming pot lit i
 
 - **347, the night of the deep** (BarNightOfTheDeep.cs; hooks in PitLeviathans.cs at the slaying, ErrorOnce 81241265, in Building_SushiBar.Hours, and in the review after the slayer's toast, ErrorOnce 81241266). At a slaying, every colonist up on that layer is remembered as having been there ("Deep:..." keys in PitLeviathans.barServed, let go after three days). The pit bar keeps its doors open past closing until 03:00 the night after (not saved). One of those divers reviewed at the pit bar within a day gets the best seat and the first plate: +0.5 stars, OS_Bar_NightOfTheDeep +4 for a day, and +0.5 to the bar's name for each diver, once each; a message for the first. The toast and the bar's fame that night were already PitLeviathanDishes.Abroad. Not tested in game.
 
+### Cloud bar round (14 Dec), the hall of the deep
+
+- **349, the hall of the deep** (BarHallOfTheDeep.cs; in the review before the Old Jaw's helmet, ErrorOnce 81241271, and in the bar's text, 81241272). Three or more of the nine leviathans' trophies in one bar's reach make a hall of the deep: +0.3 stars for every diner, +0.1 for each past three (+0.9 with all nine), and the review counts them. The first time a bar shows each new number from three up, its name rises by 1 ("Hall:<bar>:<n>" in PitLeviathans.barServed); all nine, the whole deep, raises it by 3 more, once. A message each time. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6928,6 +6932,10 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 346. ~~**The eye in brine.**~~ Done 13 Dec (cloud).
 347. ~~**The night of the deep.**~~ Done 13 Dec (cloud).
 348. ~~**The bowl of the deep.**~~ Done 13 Dec (cloud).
+349. ~~**The hall of the deep.**~~ Done 14 Dec (cloud). Three or more leviathans' trophies in one bar's reach: a hall of the deep, more stars for each, and the bar's name rises the first time it shows each new number.
+350. **The trophy's night.** On the anniversary of a leviathan's slaying (the same day of the year) the bar with its trophy lays the trophy's leviathan dish at half price, and the slayer, if they come in, is stood a drink by every diner.
+351. **The leviathan stock.** The bones left from a leviathan's butchering, boiled two days on the pit counter's stove, make a stock (a new ingredient): any soup at that bar made with it counts as that leviathan's dish for the first-serving fame, once.
+352. **Name the dish.** A cook of Cooking 15 who makes a leviathan's dish for the first time at a bar names it after the diver who slew it; the bar's menu calls it that afterwards, and that diver eats it there at no charge.
 **The box that is light by morning.** Now and then, if a colonist with a low opinion of the host passes the strongbox in the night, a little silver is missing at closing, and the bar's text names no one, only says "the box was light".
 **Coins that crawl home.** Sea coin left lying on the floor for two days slowly creeps a cell a day toward the nearest water, and is lost if it reaches it.
 **Wearing it to work.** A cook who bought a piece of clothing with their tips and wears it behind the counter is noticed by the regulars: a small tip more from each regular who saw them buy nothing else all season.
