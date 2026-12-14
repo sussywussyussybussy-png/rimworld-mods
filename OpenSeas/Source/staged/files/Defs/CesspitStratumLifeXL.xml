@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XL (PitStratumLifeXL.cs, 14 Dec): a fifth creature by day for four places. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TopiaryPuffer</defName>
+    <label>topiary puffer</label>
+    <description>A topiary puffer of the drowned garden: a pufferfish blown up perfectly round, whose spines have grown over with weed and been clipped by the current into a ball as neat as any box hedge on a terrace. It drifts over the weed beds very slowly, and is round from every side. Like every puffer, its flesh is poison, and it blows up rounder still if struck.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TopiaryPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ContrailSwift</defName>
+    <label>contrail swift</label>
+    <description>A contrail swift of the drowned sky: a slim slate-blue fish with a white belly, its pectoral fins drawn out into long sickles swept back exactly like a swift's wings, and a forked tail. It goes screaming over the cloud-floor faster than anything else down there, and draws two white trails behind it that hang in the blue a long time after it has gone.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ContrailSwift</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_UdderJelly</defName>
+    <label>udder jelly</label>
+    <description>An udder jelly of the drowned dairy: a pale pink bell, soft and warm to the touch, with four teats hanging from under it where the tentacles should be and a bead of milk at the end of each. It hangs between the milk pans on the slate shelves, and comes down over whoever is hungry as gently as a cow lets down her milk.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_UdderJelly</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CatchlightMinnow</defName>
+    <label>catchlight minnow</label>
+    <description>A catchlight minnow of the open eye: a slim silver minnow with a big black eye and one hard white glint on its flank, exactly the point of light that sits in an eye. It never stops in one place, and divers who try to keep their own eye on that glint as it goes come up with a steadier aim.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CatchlightMinnow</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

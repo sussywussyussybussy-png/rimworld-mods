@@ -63,7 +63,7 @@ namespace OpenSeas
         {
             // ---- layer 1
             new PitBiome(1, 0, "Garden", "the drowned garden", "A wide floor of pale silt and weed, walled with rock, very quiet, lit from far above.",
-                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay", "Fish_Pit_LettuceSlug"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_MoonCuttle", "Fish_Pit_FireflySquid", "Fish_Pit_BobtailSquid")),
+                A("Fish_Pit_CoralEyeSnapper", "Fish_Pit_WeedSprite", "Fish_Pit_VelvetRay", "Fish_Pit_LettuceSlug", "Fish_Pit_TopiaryPuffer"), A("Fish_Pit_SleepyGrouper", "Fish_Pit_MoonCuttle", "Fish_Pit_FireflySquid", "Fish_Pit_BobtailSquid")),
             new PitBiome(1, 1, "Reef", "the blazing reef", "Coral in every colour there is, heaped into towers and arches over pink sand, and the water warm and full of movement.",
                 A("Fish_Pit_CoralbackCrab", "Fish_Pit_MimicOctopus", "Fish_Pit_ClownTrigger", "Fish_Pit_HairyFrogfish"), A("Fish_Pit_NightMoray", "Fish_Pit_ReefProwler", "Fish_Pit_BobbitWorm", "Fish_Pit_BasketStar")),
             new PitBiome(1, 2, "Kelp", "the kelp cathedral", "Kelp as tall as towers, gold and brown, in aisles; the light comes down through it in long bars, like through high windows.",
@@ -153,7 +153,7 @@ namespace OpenSeas
             // ---- below the unbottom (round 554): one of these, at random, on every floor past layer 8, all year
             // Fish_Pit_SkyRay is a sky flying snake, Fish_Pit_CloudWhale a cloud ankylosaurus, Fish_Pit_StormEel a storm deinonychus and Fish_Pit_RainJelly a rain pitohui since redesign 70 (9 Dec).
             new PitBiome(9, -1, "DrownedSky", "the drowned sky", "The floor is white and soft as cloud, and the water above it is lit pale blue as if there were a sky up there after all. Things fly here.",
-                A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale", "Fish_Pit_FlyingFish"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish", "Fish_Pit_MurmurSprat")),
+                A("Fish_Pit_SkyRay", "Fish_Pit_Featherfin", "Fish_Pit_CloudWhale", "Fish_Pit_FlyingFish", "Fish_Pit_ContrailSwift"), A("Fish_Pit_StormEel", "Fish_Pit_RainJelly", "Fish_Pit_Owlfish", "Fish_Pit_MurmurSprat")),
             // Fish_Pit_PulseCrab is a pulse flea, Fish_Pit_Corpuscle a corpuscle water penny, Fish_Pit_HeartJelly a bleeding-heart dove and Fish_Pit_VeinEel a vein Gila monster since redesign 71 (9 Dec).
             new PitBiome(9, -1, "Heart", "the beating heart", "The floor is red and warm and gives underfoot, and every few seconds the whole layer swells and settles, like a chest. Nobody wants to know what it belongs to.",
                 A("Fish_Pit_Bloodworm", "Fish_Pit_PulseCrab", "Fish_Pit_Corpuscle", "Fish_Pit_HeartUrchin"), A("Fish_Pit_HeartJelly", "Fish_Pit_VeinEel", "Fish_Pit_WhiteCell", "Fish_Pit_ValveClam")),
@@ -289,7 +289,7 @@ namespace OpenSeas
             new PitBiome(9, -1, "Brewery", "the drowned brewery", "A country brewery sunk whole: the copper cold, the mash tun still full, the cooling trays, a dray in the yard with no horse, and down in the cellar a row of casks on their stillages, laid down for an occasion and never tapped, each chalked on its head with whose it was and what it was for. Somewhere, very faintly, a mallet knocks a tap in.",
                 A("Fish_Pit_CaskCrab", "Fish_Pit_FrothJelly", "Fish_Pit_MaltSnail", "Fish_Pit_Barrelfish"), A("Fish_Pit_BungEel", "Fish_Pit_CopperCuttle", "Fish_Pit_DraymanShark", "Fish_Pit_CellarOlm")),
             new PitBiome(9, -1, "Dairy", "the drowned dairy", "A farm dairy sunk whole: cool slate shelves with the milk pans still on them, the churns and the butter-worker, the separator with its handle, the pails on their hooks, and in the cheese room by the press a row of cheeses wrapped in cloth for somebody and never fetched, each with a name on a paper label. Somewhere, very faintly, a churn is turning.",
-                A("Fish_Pit_ChurnCrab", "Fish_Pit_CreamJelly", "Fish_Pit_CurdSnail", "Fish_Pit_Milkfish"), A("Fish_Pit_WheyEel", "Fish_Pit_ButterCuttle", "Fish_Pit_MilkmaidShark", "Fish_Pit_CreamSkimmer")),
+                A("Fish_Pit_ChurnCrab", "Fish_Pit_CreamJelly", "Fish_Pit_CurdSnail", "Fish_Pit_Milkfish", "Fish_Pit_UdderJelly"), A("Fish_Pit_WheyEel", "Fish_Pit_ButterCuttle", "Fish_Pit_MilkmaidShark", "Fish_Pit_CreamSkimmer")),
             new PitBiome(9, -1, "Ropewalk", "the drowned ropewalk", "A ropewalk sunk whole: the long low shed running away into the dark a quarter of a mile, the big spinning wheel at the top, the hooks of the jack, hemp in hanks, the tar kettle gone cold, and along the wall on wooden pegs a row of coils of new rope made to order and never collected, each with a brown paper tag. Somewhere, very faintly, a wheel is turning and somebody is walking backwards.",
                 A("Fish_Pit_HempCrab", "Fish_Pit_TwineJelly", "Fish_Pit_OakumSnail", "Fish_Pit_Ropefish"), A("Fish_Pit_HawserEel", "Fish_Pit_KnotCuttle", "Fish_Pit_RopemakerShark", "Fish_Pit_SplicingEel")),
             new PitBiome(9, -1, "Apiary", "the drowned apiary", "A cottage apiary sunk whole: a walled garden with lime trees, a row of straw skeps and white wooden hives on their benches, the smoker and the veil on a nail by the door, the honey extractor in the shed, and on the bench by the skeps a row of jars of honey put by for somebody and never fetched, each with a name on its label. Somewhere, very faintly, a hive is humming.",
@@ -302,7 +302,7 @@ namespace OpenSeas
             // cesspit's history (PitEye). Strata() leaves it out of the roll.
             // Fish_Pit_CataractJelly is a cataract slime mould since redesign 84 (9 Dec).
             new PitBiome(9, -1, "Eye", "the open eye", "The floor is wet, warm and ringed brown and gold, and black lashes as tall as a diver stand out of it in fans. In the middle there is a darkness that goes down further than the cesspit does. It is an eye, and it is open, and it is looking at you.",
-                A("Fish_Pit_LashMite", "Fish_Pit_Tearfish", "Fish_Pit_Floater", "Fish_Pit_Pupilfish"), A("Fish_Pit_CataractJelly", "Fish_Pit_LidCrab", "Fish_Pit_Sandmonger", "Fish_Pit_LensSnail")),
+                A("Fish_Pit_LashMite", "Fish_Pit_Tearfish", "Fish_Pit_Floater", "Fish_Pit_Pupilfish", "Fish_Pit_CatchlightMinnow"), A("Fish_Pit_CataractJelly", "Fish_Pit_LidCrab", "Fish_Pit_Sandmonger", "Fish_Pit_LensSnail")),
         };
 
         // ---- now, at the cesspit

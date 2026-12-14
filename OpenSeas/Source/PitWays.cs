@@ -599,6 +599,10 @@ namespace OpenSeas
             { "Fish_Pit_CreamSkimmer", Shy },                // back behind the milk pans
             { "Fish_Pit_SplicingEel", Curious },             // it comes to walk the ropewalk with you
             { "Fish_Pit_SmokerFish", Shy },                  // a puff of smoke and it is gone
+            { "Fish_Pit_TopiaryPuffer", Spines | Venom },    // a puffer: it blows up rounder still, and its flesh is poison
+            { "Fish_Pit_ContrailSwift", Curious },           // it comes screaming round to look at you
+            { "Fish_Pit_UdderJelly", Shy },                  // it drifts back up to the shelf
+            { "Fish_Pit_CatchlightMinnow", Shy },             // the glint is gone, and then it is somewhere else
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
