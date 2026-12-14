@@ -6608,9 +6608,11 @@ Backlog 316. One runner's note in ten (BarRunnerGossip.GossipIn) brings only gos
 370. **The letter answered.** A bar that has had three letters from one regular may write back: the host writes, the next trader of their people takes it, and that regular's next visit comes a few days sooner, and they bring the letter with them to show.
 371. **The slate framed.** A bar whose slate has read PAID UP three times keeps a chalk copy of the words framed over the door: a new visitor's first meal there is a quarter star kinder, and a regular who lets their tab run past the limit under it is quietly asked to step outside and think about it.
 
-372. **The empty stool's plate.** On the anniversary of a cup left out, if no regular comes to sit on the kept stool, the host leaves a small plate of whatever that regular ordered most at it; the dishwasher who clears it at close gets a quiet thought, and a stranger who eats it is put out by the regulars for a week.
+372. ~~**The empty stool's plate.**~~ Done 14 Dec (cloud): BarStoolKept.cs. On the anniversary of a cup left out, if no regular comes to sit on the kept stool, the host leaves a small plate of whatever that regular ordered most at it; the dishwasher who clears it at close gets a quiet thought, and a stranger who eats it is put out by the regulars for a week.
 
 373. **The frame's anniversary.** On the day a year after a gold card was framed, the host takes it down, dusts it and sets it on the counter for the evening; a diner who asks whose it was is told, and a regular who knew them orders their usual in their name.
+
+374. **The plate's recipe kept.** A host who has set the empty stool's plate three years running writes the dish down on a card and pins it by the kept stool: a cook who makes that dish on the anniversary cooks it a quality better, and a new regular who orders it is told whose it was and takes it as their own usual.
 
 ### Cloud bar round (14 Dec), the child's red cup
 
@@ -6635,6 +6637,10 @@ Backlog 364. When a cup is left out (BarCupLeftOut.Tick), the bar keeps its midd
 ### Cloud bar round (14 Dec), the card lost
 
 Backlog 369. When Regulars.Tidy strikes off a dead regular who held a gold card (BarWorld.keptCards) and their body is on one of the colony's home maps (MapHeld.IsPlayerHome), BarCardLost.Gone frames it at the bar on that map, or the colony's first bar: the name goes on the bar's cardsFramed (saved, osCardsFramed; listed on the pane), every living regular with an opinion of them above nothing takes OS_TheCardFramed (-2, five days, stacks to three), and the bar's reputation rises 0.5 for each, up to 2. A cremated body (no MapHeld) is not framed. ErrorOnce 81241386. Idea 373 added.
+
+### Cloud bar round (14 Dec), the empty stool's plate
+
+Backlog 372. When a gone regular's cup goes out, BarCupLeftOut.Gone keeps their usual (BarWorld.goneUsual, saved, osGoneUsual, the last twenty) and StoolKeptStart picks it up for the kept stool (stoolKeptUsual). On an anniversary of the cup, if no regular has sat on the stool by 20:00, StoolPlateTick (from the bar's tick) sets a small plate of that usual at it, with a message and a mote. A stranger the seating puts there eats it: OS_AteTheEmptyPlate (-3, seven days) for them, and OS_AteTheEmptyPlateSocial (-10 opinion, seven days) towards them from every regular within 14 cells. A regular who sits there eats it, which is what it was for. Otherwise whoever closes up clears it untouched and takes OS_ClearedTheEmptyPlate (+1, two days). Saved: osStoolKeptUsual, osStoolPlateDay, osStoolPlateDone. The pane says when the plate is out. ErrorOnce 81241392/93. Idea 374 added.
 
 ## To do, in order
 1. Part 6: backlog rounds, for ever.

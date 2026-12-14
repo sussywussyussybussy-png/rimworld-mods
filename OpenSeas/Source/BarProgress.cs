@@ -117,6 +117,7 @@ namespace OpenSeas
         public List<int> teaHonoured = new List<int>();            // regulars who have been given the ceremony
         public List<string> cupsOut = new List<string>();           // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308): the names
         public List<int> cupsOutDay = new List<int>();              // and the day each was gone
+        public List<string> goneUsual = new List<string>();         // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372): "name\tdish" of each cup set out
         public List<int> redCupFactions = new List<int>(), redCupYears = new List<int>();   // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310)
         public List<int> keptCards = new List<int>();                // THE CARD KEPT BACK (BarKeptCard.cs, backlog 320): by id
         public List<string> threeHouses = new List<string>();      // FAMILY TREE (SushiBar.cs): houses of three generations, as written on the scroll
@@ -1029,6 +1030,8 @@ namespace OpenSeas
                 while (cupsOutDay.Count < cupsOut.Count) cupsOutDay.Add(GenDate.DaysPassed);
                 while (cupsOutDay.Count > cupsOut.Count) cupsOutDay.RemoveAt(cupsOutDay.Count - 1);
             }
+            Scribe_Collections.Look(ref goneUsual, "osGoneUsual", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && goneUsual == null) goneUsual = new List<string>();
             Scribe_Collections.Look(ref namedSets, "namedSets", LookMode.Value);
             Scribe_Collections.Look(ref threeHouses, "threeHouses", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && threeHouses == null) threeHouses = new List<string>();

@@ -8577,6 +8577,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the closing drink: " + e, 81223549); }
             try { if (slicesKept > 0) { int kept = slicesKept; slicesKept = 0; SliceOut(by, kept); } }      // CAKE FOR THE DISHWASHER
             catch (Exception e) { Log.ErrorOnce("[Open Seas] cake for the dishwasher: " + e, 81237990); }
+            try { StoolPlateCleared(by); }      // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty stool's plate, cleared: " + e, 81241393); }
             try { EmptyBox(); }
             catch (Exception e) { Log.ErrorOnce("[Open Seas] emptying the strongbox: " + e, 81223818); }
             try { CalledOut(); }
@@ -10298,6 +10300,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the jaw that bites back: " + e, 81241345); }
             try { BarCupLeftOut.Tick(this); }      // A CUP LEFT OUT (BarCupLeftOut.cs, backlog 308)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] a cup left out: " + e, 81241351); }
+            try { StoolPlateTick(); }      // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the empty stool's plate: " + e, 81241392); }
             try { BarRunnerGossip.Tick(this); }      // THE RUNNER GETS IT WRONG (BarRunnerGossip.cs, backlog 316)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the runner's gossip: " + e, 81241368); }
             try { SettlingLanternsTold(); }      // SETTLING UP LANTERNS (BarSettlingLanterns.cs, backlog 62)

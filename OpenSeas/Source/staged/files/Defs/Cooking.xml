@@ -9122,6 +9122,46 @@
     </stages>
   </ThoughtDef>
 
+  <!-- THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372): the plate set at a gone regular's stool, a year on. -->
+  <ThoughtDef>
+    <defName>OS_ClearedTheEmptyPlate</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cleared the plate nobody ate</label>
+        <description>Closing up, I cleared the plate the host had set at the old regular's stool. Nobody had touched it. I scraped it and washed it and put it away, and it felt like the right thing to have done it carefully.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_AteTheEmptyPlate</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate somebody's plate</label>
+        <description>There was a plate at the stool and I ate it. How was I to know? It was for somebody who died, a year ago. The regulars have not looked at me straight since.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_AteTheEmptyPlateSocial</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate the plate at the empty stool</label>
+        <baseOpinionOffset>-10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- THE CARD LOST (BarCardLost.cs, backlog 369): a regular with a gold card died, and it is framed behind the bar. -->
   <ThoughtDef>
     <defName>OS_TheCardFramed</defName>

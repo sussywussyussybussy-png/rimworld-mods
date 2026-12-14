@@ -31,6 +31,13 @@ namespace OpenSeas
             if (n.NullOrEmpty() || w.cupsOut.Contains(n)) return;
             w.cupsOut.Add(n);
             w.cupsOutDay.Add(GenDate.DaysPassed);
+            ThingDef usual = Regulars.Usual(p);      // THE EMPTY STOOL'S PLATE (BarStoolKept.cs, backlog 372): what they always had
+            if (usual != null)
+            {
+                if (w.goneUsual == null) w.goneUsual = new List<string>();
+                w.goneUsual.Add(n + "\t" + usual.defName);
+                while (w.goneUsual.Count > 20) w.goneUsual.RemoveAt(0);
+            }
             w.teaHonoured.Remove(p.thingIDNumber);
         }
 
