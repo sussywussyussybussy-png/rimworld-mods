@@ -404,6 +404,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events XLIX: " + e, 81241535); }
             try { PitSpeciesEventsL.Tick(map); } // species events L: the running, the leech, the run across, the salt tooth, the pulse, the feathers, the circle (PitSpeciesEventsL.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events L: " + e, 81241545); }
+            try { PitSpeciesEventsLI.Tick(map); } // species events LI: the pair, the rising, the sketch, the open mouth, the sneeze, the tangle, the lean (PitSpeciesEventsLI.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] species events LI: " + e, 81241554); }
             try { PitGaribaldi.Tick(map); }        // the garibaldi's patch (PitGaribaldi.cs, round 1137)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the garibaldi's patch: " + e, 81224393); }
             try { PitWhaleSong.Tick(map); }        // the mourning whale sings (PitWhaleSong.cs, round 1136)

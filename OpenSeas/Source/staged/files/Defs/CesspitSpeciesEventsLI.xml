@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LI (PitSpeciesEventsLI.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_TwinfishPair</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>two twinfish</label>
+        <description>Two silver fish swam either side of me on the mirror floor, each the other's reflection, turning when I turned. All I could think of was the one I love.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_UnderTheGiant</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lay under the biggest fish there has ever been</label>
+        <description>It went over me in the dark with its mouth open as wide as a door, so slowly, and I lay still on the bones and watched it go over and over until it had gone. I have never felt so small, and I did not mind at all.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
