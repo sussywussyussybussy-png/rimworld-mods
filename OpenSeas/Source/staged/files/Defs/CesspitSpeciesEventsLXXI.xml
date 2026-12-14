@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXXI (PitSpeciesEventsLXXI.cs, 14 Dec): the vent shrimps' halo. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ShrimpHalo</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wore a halo of vent shrimp</label>
+        <description>A swarm of little vent shrimp found the warm of my suit and crowded on round my helmet, hundreds of them, their backs all glowing at once. I walked the vents in a halo. It tickled, through the suit, which it can't have done.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
