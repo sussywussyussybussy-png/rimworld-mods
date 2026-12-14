@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Species events XXXVII (PitSpeciesEventsXXXVII.cs): the sponge cathedral. -->
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WroteInLight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wrote my name in light</label>
+        <description>In the dark down among the glass sponges there was a long soft tube drifting, and when I touched it, it lit up blue where my hand was. I wrote my name on it with one finger. It went out a letter at a time.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_AnglerBit</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the light that bit</label>
+        <description>There was a little light in the dark between the pillars, bobbing, and I went after it like a fool and reached for it. There was a fish under it all teeth. Everybody has heard the story. I went after it anyway.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OldRockfish</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the old rockfish</label>
+        <description>A rockfish stayed still for me to look at it, and its scales were ringed like the inside of a tree. I tried to count them. It was here before any of us, and it will be here after.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
