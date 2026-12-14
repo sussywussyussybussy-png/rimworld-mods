@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 570 of the perfect cesspit: the ice grotto's expedition depots, ice axes, light shafts and frost flowers (PitPlacesG.cs, the end of IceLayout; the moonlit shaft in PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_ExpeditionDepot</defName>
+    <label>expedition depot</label>
+    <description>A depot laid down by the expedition that wintered in the ice grotto, for the way out: a cairn of cut ice blocks as high as a man, a bamboo pole stuck in the top with a black pennant frozen stiff on it, and in its lee the tins stacked and lashed under a sheet of canvas, a note in a cocoa tin tied to the pole. Nobody came back for it. Taken apart: the tins of pemmican, and the pole's iron.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/ExpeditionDepot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceAxe</defName>
+    <label>ice axe in the wall</label>
+    <description>An ice axe driven into the foot of the grotto's wall where the expedition climbed, its pick buried to the head in the blue ice and its shaft standing out, a coil of hemp rope hung on it and frozen there. Whoever drove it in never came down to pull it out. Taken apart: the axe's steel, and the rope.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceAxe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <fillPercent>0.1</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceLightShaft</defName>
+    <label>shaft of blue light</label>
+    <description>A shaft of light come down through a thin place in the grotto's roof of ice, blue as the ice itself, lying on the floor in a bright pool. Motes turn slowly in it. Everything that stands in it is blue. Taken apart: there is nothing there to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceLightShaft</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>10</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(140,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_IceLightShaftMoon</defName>
+    <label>shaft of moonlight</label>
+    <description>The same thin place in the grotto's roof at night: the light that comes down through the ice is moonlight now, silver-white and faint, a pale pool on the floor with the shadows of the roof's bubbles in it. Taken apart: there is nothing there to take.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/IceLightShaftMoon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <statBases>
+      <Beauty>10</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.5</glowRadius>
+        <glowColor>(200,210,235,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FrostFlowers</defName>
+    <label>frost flowers</label>
+    <description>A patch of frost flowers on the grotto's bare blue ice: little feathery rosettes of ice crystals, each as big as a thumbnail, grown up out of the brine sweating through the ice, so many and so fine that the floor looks furred with white. They break at a breath. Taken apart: nothing but a little salt water.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FrostFlowers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

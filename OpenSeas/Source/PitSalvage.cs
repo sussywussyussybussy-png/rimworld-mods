@@ -395,6 +395,8 @@ namespace OpenSeas
             { "WrackHeapLit", new[] { Y("OS_PitHarvest_BellKelp", 3, 8), Y("Hay", 6, 14) } }, // round 251: its night twin
             { "FrozenTent",     new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 167: the ice grotto
             { "ManhaulSledge",  new[] { Y("WoodLog", 5, 9), Y("Pemmican", 8, 16) } },
+            { "ExpeditionDepot", new[] { Y("Pemmican", 8, 14), Y("Steel", 1, 3) } },   // round 570: the ice grotto
+            { "IceAxe",         new[] { Y("Steel", 2, 4), Y("Cloth", 2, 4) } },
             { "FrozenTentLit",  new[] { Y("Cloth", 10, 18), Y("WoodLog", 2, 4), Y("Pemmican", 4, 10) } },   // round 168: its night twin
             { "SpireStump",     new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },           // round 169: the glass forest
             { "SpireStumpLit", new[] { Y("OS_PitGlass", 4, 8), Y("Steel", 1, 2) } },        // round 255: its night twin

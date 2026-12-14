@@ -319,6 +319,7 @@ namespace OpenSeas
             new Shift("Quicksilver", "QuicksilverLit", 0.4f, false, null, null),                // round 383: the hole's light lying in every bead of quicksilver
             new Shift("GardenEels", "GardenEelsLit", 0.4f, false, null, null),                  // round 387: the plankton sparking round the swaying eels
             new Shift("AnchorIce", "AnchorIceLit", 0.4f, false, null, null),                    // round 387: the anchor ice lit from within
+            new Shift("IceLightShaft", "IceLightShaftMoon", 1f, false, null, null),             // round 570: moonlight through the grotto's roof
             new Shift("Xenophyophores", "XenophyophoresLit", 0.4f, false, null, null),          // round 387: the brittle stars out of the xenophyophores' holes
             new Shift("Oarweed", "OarweedLit", 0.4f, false, null, null),                        // round 391: sea fireflies sparking in the oarweed
             new Shift("RinkLeavings", "RinkLeavingsLit", 0.4f, false, null, null),              // round 391: the mirrorball's spots sliding over the rink's leavings

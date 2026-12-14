@@ -653,6 +653,7 @@ namespace OpenSeas
             List<Vector3> order = new List<Vector3>(rooms);
             for (int i = order.Count - 1; i > 0; i--) { int j = Rand.Range(0, i + 1); Vector3 tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
             bool camped = false;
+            Vector3 campRoom = new Vector3(-999f, 0f, -999f);
             foreach (Vector3 room in order)
             {
                 if (camped || tent == null) break;
@@ -671,6 +672,7 @@ namespace OpenSeas
                     PutBig(p, tent, c);
                     PutBig(p, sledge, sc);
                     camped = true;
+                    campRoom = room;
                 }
             }
             G_End(p, 4f);
@@ -712,6 +714,73 @@ namespace OpenSeas
                         }
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
+                }
+
+            // (round 570) what the expedition left on its way in, and the light. In two other side grottoes, a depot: a
+            // cairn of cut ice blocks with a flag on a pole and the tins stacked in its lee, laid down for the way out
+            // and never come back for. Along the walls, ice axes driven into the ice where they climbed, a coil of rope
+            // still on one. Out on the floor of the great grotto, shafts of blue light come down through the thin places
+            // in the roof and lie on the ice in pools (moonlight at night, PitNightShift.cs). And on the bare blue ice,
+            // frost flowers. Never near the middle, never against each other, never closing a way
+            ThingDef depotD = F("ExpeditionDepot"), axeD = F("IceAxe"), shaftD = F("IceLightShaft"), frostD = F("FrostFlowers");
+            Func<IntVec3, int, bool> clear = delegate(IntVec3 c, int m)
+            {
+                for (int dx = -m; dx <= m; dx++)
+                    for (int dz = -m; dz <= m; dz++)
+                    {
+                        IntVec3 q = new IntVec3(c.x + dx, 0, c.z + dz);
+                        if (!q.InBounds(p.map)) return false;
+                        if (!p.Solid(q) && q.GetEdifice(p.map) != null) return false;      // a thing already up; the rock itself is no bar
+                    }
+                return true;
+            };
+            int depots = 0;
+            foreach (Vector3 room in order)
+            {
+                if (depotD == null || depots >= 2) break;
+                if ((room - campRoom).magnitude < 14f) continue;
+                for (int t = 0; t < 30; t++)
+                {
+                    IntVec3 c = (room + new Vector3(Rand.Range(-3f, 3f), 0f, Rand.Range(-3f, 3f))).ToIntVec3();
+                    if (c.DistanceToEdge(p.map) < 8 || !G_Room(p, depotD, c, 1) || !clear(c, 2) || !G_Joined(p, c, 80)) continue;
+                    Put(p, depotD, c.x, c.z);
+                    depots++;
+                    break;
+                }
+            }
+            int axes = 0, wantAxes = Rand.RangeInclusive(3, 5);
+            List<IntVec3> axeAt = new List<IntVec3>();
+            for (int t = 0; t < 400 && axeD != null && axes < wantAxes && wallFoot.Count > 0; t++)
+            {
+                IntVec3 c = wallFoot[Rand.Range(0, wallFoot.Count)];
+                if (!G_Open(p, c) || p.Middle(c) || c.DistanceToEdge(p.map) < 7 || !Near(p, c, 1) || !clear(c, 1)) continue;
+                bool far = true;
+                foreach (IntVec3 o in axeAt) if (o.InHorDistOf(c, 16f)) { far = false; break; }
+                if (!far || !G_Room(p, axeD, c, 0)) continue;
+                Put(p, axeD, c.x, c.z);
+                axeAt.Add(c);
+                axes++;
+            }
+            int shafts = 0, wantShafts = Rand.RangeInclusive(4, 6);
+            List<IntVec3> shaftAt = new List<IntVec3>();
+            for (int t = 0; t < 300 && shaftD != null && shafts < wantShafts; t++)
+            {
+                IntVec3 c = (p.MidV + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(p.keep + 8f, rx * 0.9f)).ToIntVec3();
+                if (!G_Open(p, c) || p.Middle(c) || Near(p, c, 2) || !clear(c, 1)) continue;
+                bool far = true;
+                foreach (IntVec3 o in shaftAt) if (o.InHorDistOf(c, 11f)) { far = false; break; }
+                if (!far || !G_Room(p, shaftD, c, 0)) continue;
+                Put(p, shaftD, c.x, c.z);
+                shaftAt.Add(c);
+                shafts++;
+            }
+            for (int z = 11; z < p.H - 8 && frostD != null; z += 6)
+                for (int x = 11; x < p.W - 8; x += 6)
+                {
+                    IntVec3 c = new IntVec3(x + Rand.RangeInclusive(-2, 2), 0, z + Rand.RangeInclusive(-2, 2));
+                    if (!G_Open(p, c) || p.Middle(c) || c.DistanceToEdge(p.map) < 7 || c.InHorDistOf(p.mid, p.keep + 6f)) continue;
+                    if (c.GetTerrain(p.map).defName != "OS_PitIceFloor" || !Chance(0.1f) || !clear(c, 1) || !G_Room(p, frostD, c, 0)) continue;
+                    Put(p, frostD, c.x, c.z);
                 }
         }
 
