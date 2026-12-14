@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plants round 561 (14 Dec): shroudweed for the ship graveyard, chainbloom for the glowing curtain, spinewort for the leviathan's road, each its biome's own plant instead of the plant it shared (Defs/Cesspit.xml's generators). -->
+<Defs>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Shroudweed</defName>
+    <label>shroudweed</label>
+    <description>A brown-olive bladder weed that climbs the standing rigging of the wrecks in the ship graveyard: up the shrouds and over the ratlines to the broken mastheads, in forked straps hung with pairs of little gas bladders that hold it up in the water. Where a mast has rotted away, the shroudweed still stands in its shape.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>2</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Shroudweed</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Shroudweed</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Shroudweed</defName>
+    <label>shroudweed</label>
+    <description>Handfuls of shroudweed bladders picked off the straps, olive and glossy, each the size of a fingertip. Pickled in brine and vinegar they are sharp and salty and pop like capers; sailors used to say the weed was all that was left of the rigging, and ate it anyway.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Shroudweed</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Chainbloom</defName>
+    <label>chainbloom</label>
+    <description>A dark stalk off a black bulb that grows up into the open water of the glowing curtain and bends over at the top like a shepherd's crook, and from the crook it lets down chains of violet light, link after link, that sway though nothing moves the water. Every chain in the curtain may have started as one of these.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>7</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Chainbloom</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Chainbloom</harvestedThingDef>
+      <harvestYield>3</harvestYield>
+      <growDays>9</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Chainbloom</defName>
+    <label>chainbloom</label>
+    <description>Lengths of chainbloom chain broken off the crook, still glowing violet, the links soft and glassy. They taste tart and cold, like currants kept in the snow, and a cook can hang them over a dish to light it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Chainbloom</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>OS_PitPlant_Spinewort</defName>
+    <label>spinewort</label>
+    <description>Pale jointed stalks that stand up among the bones along the leviathan's road like backbones, a rounded knob at every joint and a pair of thin pink rib-fronds curving up off every third one. It grows only where something has died, and it grows fast there.</description>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+      <Beauty>1</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Plants/Spinewort</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>false</dieIfLeafless>
+      <neverBlightable>true</neverBlightable>
+      <maxMeshCount>1</maxMeshCount>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OS_PitHarvest_Spinewort</harvestedThingDef>
+      <harvestYield>4</harvestYield>
+      <growDays>6</growDays>
+      <growMinGlow>0</growMinGlow>
+      <topWindExposure>0</topWindExposure>
+      <visualSizeRange>0.8~1.25</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitHarvestBase">
+    <defName>OS_PitHarvest_Spinewort</defName>
+    <label>spinewort</label>
+    <description>A bundle of spinewort stalks cut at the foot and tied with weed. Snapped at the joints and blanched, they are crisp and sweet and a little salty, like sea asparagus, and the knobs come away clean; the rib-fronds go in a soup.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Harvest/Spinewort</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>20</MarketValue>
+      <Nutrition>0.07</Nutrition>
+    </statBases>
+  </ThingDef>
+
+</Defs>
