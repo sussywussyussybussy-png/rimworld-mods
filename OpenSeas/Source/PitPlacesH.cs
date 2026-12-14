@@ -1971,6 +1971,67 @@ namespace OpenSeas
                     if (!ok || !G_Room(p, what, c, 0) || !G_Joined(p, c, 60)) continue;
                     Put(p, what, c.x, c.z);
                 }
+            // (round 596) In the floor of a crater, a puddle of black impact glass where the floor melted under the star
+            // and set again, smooth and bubbled. At the end of a gouge, where the sledge-men gave up, an iron stone sawn
+            // through on a trestle, its cut face etched to show the crossed lattice of star-iron. Beside the odd tektite, a
+            // collector's little numbered flag. And on the far side of a crater rim, a deckchair tipped back to the sky
+            // with a blanket and a notebook, where someone sat up to watch for the next one.
+            // Never near the middle, never crowding what is up, never closing a way
+            {
+                ThingDef meltD = F("MeltGlass"), sawnD = F("SawnStarIron"), flagD = F("FindFlags"), chairD = F("StarWatchersChair");
+                Func<IntVec3, ThingDef, int, bool> fits596 = delegate(IntVec3 c, ThingDef d, int m)
+                {
+                    return d != null && c.InBounds(p.map) && !p.Solid(c) && !p.Middle(c) && c.DistanceToEdge(p.map) >= 7 && !c.InHorDistOf(p.mid, p.keep + 4f) && c.GetEdifice(p.map) == null && G_Room(p, d, c, m) && G_Joined(p, c, 60);
+                };
+                // the melt glass, one or two puddles in most craters, between the stones in the bowl
+                for (int i = 0; i < craters.Count; i++)
+                {
+                    int want = Chance(0.75f) ? (craterR[i] > 9f ? 2 : 1) : 0;
+                    for (int t = 0; t < 30 && want > 0; t++)
+                    {
+                        IntVec3 c = (craters[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(1.5f, craterR[i] * 0.7f)).ToIntVec3();
+                        if (!fits596(c, meltD, 0)) continue;
+                        Put(p, meltD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) want--;
+                    }
+                }
+                // the sawn star-iron, a little short of the stone at the end of a gouge, beside the way
+                for (int i = 0; i < gouges.Count && sawnD != null; i++)
+                {
+                    if (!Chance(0.7f)) continue;
+                    Vector3 d = gougeDir[i], sd = new Vector3(d.z, 0f, -d.x);
+                    for (int t = 0; t < 20; t++)
+                    {
+                        IntVec3 c = (gouges[i] - d * Rand.Range(3f, 7f) + sd * ((Rand.Bool ? 1f : -1f) * Rand.Range(3.5f, 5f))).ToIntVec3();
+                        if (!fits596(c, sawnD, 1)) continue;
+                        Put(p, sawnD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) break;
+                    }
+                }
+                // the collectors' flags, a cell off one tektite in four
+                foreach (Vector3 v in teks)
+                {
+                    if (flagD == null || !Chance(0.28f)) continue;
+                    IntVec3 b = v.ToIntVec3();
+                    foreach (IntVec3 o in new[] { IntVec3.East, IntVec3.North, IntVec3.West, IntVec3.South })
+                    {
+                        IntVec3 c = b + o;
+                        if (!fits596(c, flagD, 0)) continue;
+                        Put(p, flagD, c.x, c.z);
+                        if (c.GetEdifice(p.map) != null) break;
+                    }
+                }
+                // the star-watcher's chair, out past a rim, facing nothing but the dark above: one, or two
+                int chairs = Chance(0.35f) ? 2 : 1;
+                for (int t = 0; t < 80 && chairs > 0 && chairD != null && craters.Count > 0; t++)
+                {
+                    int i = Rand.Range(0, craters.Count);
+                    IntVec3 c = (craters[i] + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * (craterR[i] + Rand.Range(6f, 9f))).ToIntVec3();
+                    if (!fits596(c, chairD, 1)) continue;
+                    Put(p, chairD, c.x, c.z);
+                    if (c.GetEdifice(p.map) != null) chairs--;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the unbottom

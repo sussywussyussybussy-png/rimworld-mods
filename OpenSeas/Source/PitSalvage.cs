@@ -656,6 +656,10 @@ namespace OpenSeas
             { "StarJelly",      new[] { Y("InsectJelly", 3, 6) } },                              // round 300: the starfall's star jelly
             { "StarJellyLit", new[] { Y("InsectJelly", 3, 6) } },                                 // round 303: its night twin
             { "ProspectHole",   new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 264: the starfall's test holes
+            { "MeltGlass",      new[] { Y("OS_PitGlass", 2, 4) } },                                    // round 596: the starfall's melt glass
+            { "SawnStarIron",   new[] { Y("Steel", 12, 20), Y("Plasteel", 1, 3), Y("WoodLog", 2, 4) } },  // round 596: an iron stone sawn on a trestle
+            { "FindFlags",      new[] { Y("Steel", 1, 2), Y("Cloth", 1, 1) } },                       // round 596: a collector's flag
+            { "StarWatchersChair", new[] { Y("WoodLog", 4, 8), Y("Cloth", 2, 4) } },                  // round 596: the star-watcher's deckchair
             { "ProspectHoleLit", new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 267: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin

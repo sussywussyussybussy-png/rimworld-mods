@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 596 of the perfect cesspit: the fallen stars' melt glass, sawn star-iron, collectors' flags and star-watcher's chairs (PitPlacesH.cs, the end of StarfallLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_MeltGlass</defName>
+    <label>melt glass</label>
+    <description>In the bowl of a crater, a puddle of black glass where the floor melted under the falling star and ran, and set again before it could run far: smooth as a pond, bubbled, with threads of silver dust frozen in it and the faint light of the star still caught somewhere deep inside. It rings underfoot. Taken apart: the glass, in shards.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/MeltGlass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.6</glowRadius>
+        <glowColor>(150,170,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SawnStarIron</defName>
+    <label>sawn star-iron</label>
+    <description>A little short of the stone at the end of a gouge, where the men with the sledge gave up dragging it, a lump of star-iron the size of a hog on a timber trestle, sawn clean through with the saw still in the second cut. The cut face has been polished and etched with acid, and in it shows the lattice that only star-iron has, crossed bands of bright and dull metal like the grain of a strange wood, that took a million years of cooling in the dark to grow. Taken apart: the iron, the hard bands of it, and the trestle.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SawnStarIron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <fillPercent>0.6</fillPercent>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_FindFlags</defName>
+    <label>collector's flag</label>
+    <description>A little wire flag pushed into the dust beside a tektite, red cloth on a steel pin, with a number inked on it and an arrow pointing north, so the find can be drawn where it lay before it is lifted. Nobody lifted this one. The ink has run, but the number is still the next one after the last flag you found. Taken apart: the pin, and the cloth.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/FindFlags</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_StarWatchersChair</defName>
+    <label>star-watcher's chair</label>
+    <description>Out past the rim of a crater, a canvas deckchair tipped right back so that whoever sat in it looked straight up, with a blanket folded over one arm, a flask in the dust beside it, and a notebook open on the seat with columns of times and a little star drawn in the margin by every few. The last entry has a time and no star. Above it there is only the black water. Taken apart: the frame, and the canvas and the blanket.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/StarWatchersChair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <passability>PassThroughOnly</passability>
+  </ThingDef>
+</Defs>
