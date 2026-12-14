@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LXIII (PitSpeciesEventsLXIII.cs, 14 Dec): the cue. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_KnewMyLines</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>knew my lines</label>
+        <description>A grey bird in the prompt box of the drowned theatre sang me a line, and I knew the next one, and the whole speech, and I gave it to two thousand empty seats under the great curtain. I have never been on a stage before. I was good.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
