@@ -5985,7 +5985,8 @@ namespace OpenSeas
             RedCupJarExpose();                                         // THE RED CUP'S OWN JAR (BarRedCupJar.cs, backlog 368)
             GlowCupExpose();                                           // THE GLOW CUP (BarGlowCup.cs, backlog 377)
             JarRunsDryExpose();
-            ThornCutterExpose();                                       // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
+            ThornCutterExpose();
+            BerryKeptBackExpose();                                     // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381)                                       // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)                                        // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (praiseNames == null) praiseNames = new List<string>();
@@ -15978,6 +15979,16 @@ namespace OpenSeas
                 if (fromJar) { syrup = null; syrupKind = SyrupBerry; }
                 Thing ice = fromJar || (summer && (purse <= Diners.Ordinary || syrup != null)) || (spring && syrup != null) ? InReach(IceName) : null;
                 if (ice == null) { syrup = null; syrupKind = 0; fromJar = false; }
+                bool keptBack = false;
+                try
+                {
+                    if (!feast && !rival && KeptBackFor(diner, season))      // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381): grown up, they ask for the berry cup
+                    {
+                        string kept = BerryKeptBack(diner, ref stars);
+                        if (kept.Length > 0) { why += kept; keptBack = true; ice = null; syrup = null; syrupKind = 0; fromJar = false; }
+                    }
+                }
+                catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry kept back: " + e, 81241450); }
                 int cupYear = GenLocalDate.Year(Map);
                 redCupTip = 0f;
                 if (summer && BarRedCup.Asks(diner, cupYear))      // THE CHILD'S RED CUP (BarRedCup.cs, backlog 310): their people come back asking for it
@@ -16013,10 +16024,13 @@ namespace OpenSeas
                         if (syrupKind == SyrupBerry && diner.DevelopmentalStage == DevelopmentalStage.Child) { BarRedCup.Given(diner, cupYear); cup += ", the best thing of the child's visit"; }      // THE CHILD'S RED CUP (backlog 310)
                         if (owed) cup += PaidOwed(diner, ref stars);      // THE JAR RUNS DRY (backlog 378)
                     }
+                    try { cup += DayBerry(diner, ref stars); }      // THE BERRY KEPT BACK (backlog 381): a berry on every child's ice today
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] the day's berries: " + e, 81241451); }
                     float back = waited > 1200 ? 1f : waited > 600 ? 0.5f : 0f;
                     if (back > 0f) { stars = Mathf.Min(5f, stars + back); why += ", and " + cup + ", which cooled their temper over the wait"; }
                     else why += ", and " + cup;
                 }
+                else if (keptBack) { }      // THE BERRY KEPT BACK: they have had their cup
                 else if (!feast && !rival && BerryCupFor(diner, season)) why += BerryCup(diner, ref price, ref stars);      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378): a single berry, in winter
                 else if (!feast && !rival)
                 {
@@ -17084,6 +17098,8 @@ if (BarProgress.FishOfDay != null)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the glow cup line: " + e, 81241428); }
             try { ThornCutterPane(sb); }      // THE THORN-CUTTER'S CUP (BarThornCutter.cs, backlog 380)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the thorn-cutter's pane: " + e, 81241447); }
+            try { BerryKeptBackPane(sb); }      // THE BERRY KEPT BACK (BarBerryKeptBack.cs, backlog 381)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the berry kept back's line: " + e, 81241452); }
             try { JarRunsDryPane(sb); }      // THE JAR RUNS DRY (BarJarRunsDry.cs, backlog 378)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the single berry line: " + e, 81241434); }
             if (Spawned && pourSake && HotSake)
