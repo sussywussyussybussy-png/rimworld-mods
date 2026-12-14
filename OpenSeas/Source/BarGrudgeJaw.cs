@@ -81,6 +81,17 @@
 // (KnivesStars). And whoever gives up the old pruning knife after that cuts their notches in its handle with one of the
 // two, for luck, and for a week (LuckDays) their dishes are cut so clean the review gives them LuckStars more. Saved on
 // the jaw (osKnivesUp) and on BarWorld (osLuckName, osLuckUntil). ErrorOnce 81241594.
+// The knives go to the apprentices (backlog 406, Retire, HeirDish, SecondApprentice): RetireWinters winters after the
+// knives went up, the winter crate comes with only his man, and a message: the old fishmonger has at last stopped
+// coming. His man takes the old knife down from under the jaw and gives it to the youngest cook at the bar (the
+// youngest colonist of HeirAge or over who can cook), and hangs his own alone in its place. No more tastings or
+// rematches; the tally stays on the pane. The young cook's first dish under the jaw after that is served to the man on
+// the house: if its review comes to HeirGood stars or more, the man goes home pleased, and the next winter's crate is
+// carried in by him and a second apprentice, CrateCount / 2 fish bigger from then on, and the bar's name rises
+// (SecondFame); the second apprentice sits under the jaw unasked for her supper (SecondHours), and every diner reviewed
+// meanwhile enjoys it (SecondStars). A poorer review, he eats every bite and says nothing, and the young cook may try
+// again after the next crate. The young cook's dishes are cut with the old knife from then on (HeirStars). Saved on the
+// jaw (osKnivesYear, osRetired, osHeirName, osHeirTried, osHeirGood, osSecondYear, osSecondUntil). ErrorOnce 81241625.
 // Not tested in the game. C# 5.
 using System;
 using System.Collections.Generic;
@@ -133,6 +144,12 @@ namespace OpenSeas
         public int rematchMaster, rematchMan;     // the host's verdicts
         public bool crowdNext, tastingCrowd;      // the next tasting is the best-attended of all; tonight's is
         public bool knivesUp;           // THE TWO KNIVES ON THE WALL: their rematch knives hang crossed under it
+        public int knivesYear = -1;     // THE KNIVES GO TO THE APPRENTICES: the year they went up
+        public bool retired;            // the old fishmonger has stopped coming
+        public string heirName;         // the young cook his knife was given to
+        public bool heirTried, heirGood;        // the young cook's dish has been served to his man; and was good
+        public int secondYear = -1;     // the winter the second apprentice first came with the crate
+        public int secondUntil;         // she is at her supper under the jaw until then
         public override void ExposeData()
         {
             base.ExposeData();
@@ -185,6 +202,13 @@ namespace OpenSeas
             Scribe_Values.Look(ref crowdNext, "osCrowdNext", false);
             Scribe_Values.Look(ref tastingCrowd, "osTastingCrowd", false);
             Scribe_Values.Look(ref knivesUp, "osKnivesUp", false);
+            Scribe_Values.Look(ref knivesYear, "osKnivesYear", -1);
+            Scribe_Values.Look(ref retired, "osRetired", false);
+            Scribe_Values.Look(ref heirName, "osHeirName");
+            Scribe_Values.Look(ref heirTried, "osHeirTried", false);
+            Scribe_Values.Look(ref heirGood, "osHeirGood", false);
+            Scribe_Values.Look(ref secondYear, "osSecondYear", -1);
+            Scribe_Values.Look(ref secondUntil, "osSecondUntil", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && visitLaughed && laughYear < 0) laughYear = visitYear;      // laughed before the year was kept
             if (Scribe.mode == LoadSaveMode.PostLoadInit && kept && turnedDown == 0) { turnedDown = 1; keptAt = Find.TickManager.TicksGame; }     // kept before he could come back
             Scribe_Values.Look(ref fish, "osFish");
@@ -272,6 +296,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the rematch: " + e, 81241566); }
             try { stars += Knives(bar, j, cook, ref why); }         // THE TWO KNIVES ON THE WALL (backlog 403)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the two knives: " + e, 81241594); }
+            try { stars += HeirDish(bar, j, cook, stars, ref why); stars += SecondNight(bar, j, ref why); }      // THE KNIVES GO TO THE APPRENTICES (backlog 406)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the knives go to the apprentices: " + e, 81241625); }
             why += his ? ", cooked by " + cook + " under the jaw of the " + j.fish + " that hunted them" : ", under the jaw of the legendary " + j.fish + (j.cook.NullOrEmpty() ? "" : " that hunted " + j.cook);
             Fame(bar, j);
             return stars;
@@ -354,6 +380,7 @@ namespace OpenSeas
                 WinterCrate(bar, j);
                 try { if (j.sketchGiven) Visit(bar, j); }      // THE FISHMONGER'S VISIT (backlog 385)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's visit: " + e, 81241476); }
+                if (j.retired) return;      // THE KNIVES GO TO THE APPRENTICES (backlog 406): the old man has stopped coming
                 try { Tasting(bar, j); }      // TWO SLABS, ONE JAW (backlog 397)
                 catch (Exception e) { Log.ErrorOnce("[Open Seas] two slabs, one jaw: " + e, 81241539); }
                 try { Rematch(bar, j); }      // THE REMATCH NOBODY ASKED FOR (backlog 400)
@@ -441,6 +468,16 @@ namespace OpenSeas
             int h = GenLocalDate.HourOfDay(map);
             if (h < 7 || h > 11) return;
             j.crateYear = year;
+            bool retiring = false, second = false;      // THE KNIVES GO TO THE APPRENTICES (backlog 406)
+            try
+            {
+                if (j.knivesUp && j.knivesYear < 0) j.knivesYear = year;      // up before the year was kept
+                retiring = j.knivesUp && !j.retired && year - j.knivesYear >= RetireWinters;
+                second = j.retired && j.heirGood && j.secondYear < 0;
+                if (second) j.secondYear = year;
+                if (j.retired && j.heirTried && !j.heirGood) j.heirTried = false;      // the young cook may try again
+            }
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the knives go to the apprentices: " + e, 81241625); }
             try
             {
                 List<ThingDef> fish = new List<ThingDef>();
@@ -451,6 +488,7 @@ namespace OpenSeas
                 ThingDef best = fish[Rand.Range(0, Mathf.Min(CrateBest, fish.Count))];
                 j.masterFish = best.label;      // TWO SLABS, ONE JAW (backlog 397)
                 int count = j.apprenticeSworn ? CrateCount * 3 / 2 : CrateCount;
+                if (j.secondYear >= 0) count += CrateCount / 2;     // THE KNIVES GO TO THE APPRENTICES (backlog 406)
                 bool bringer = j.visitLaughed && !j.apprenticeSworn && GenLocalDate.Year(map) > j.laughYear;     // THE FISHMONGER'S APPRENTICE (backlog 388)
                 int n = count;
                 while (n > 0)
@@ -471,6 +509,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the apprentice's stall: " + e, 81241520); }
             try { if (!j.sketchGiven) Sketch(bar, j); }      // THE FISHMONGER'S SLAB (backlog 382): his drawing, under the ice
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the fishmonger's sketch: " + e, 81241456); }
+            try { if (retiring) Retire(bar, j); else if (second) SecondApprentice(bar, j); }      // THE KNIVES GO TO THE APPRENTICES (backlog 406)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the knives go to the apprentices: " + e, 81241625); }
         }
 
         // THE FISHMONGER'S SLAB (backlog 382)
@@ -866,6 +906,7 @@ namespace OpenSeas
         {
             if (j.knivesUp || j.rematchMaster < 1 || j.rematchMan < 1) return;
             j.knivesUp = true;
+            j.knivesYear = GenLocalDate.Year(bar.Map);      // THE KNIVES GO TO THE APPRENTICES (backlog 406)
             if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.8f), j.Map, "*two knives*", new Color(0.8f, 0.85f, 0.9f), 4f);
             Messages.Message("The host has given a rematch to the old fishmonger once now, and to his man once, and this morning, before the sulking started, the two of them did a thing nobody expected: each took the knife he had cut with at the counter, wiped it, and gave it to the bar. They are hung under the jaw of the " + j.fish + ", crossed, on a strip of driftwood, the old man's long and worn hollow, his man's new and bright. Neither of them will say whose idea it was.",
                 new LookTargets(j), MessageTypeDefOf.PositiveEvent, false);
@@ -882,7 +923,7 @@ namespace OpenSeas
                 add += LuckStars;
                 why += ", cut by " + cook + " so clean you could read through it, the week they cut their notches with one of the two knives off the wall for luck";
             }
-            else why += ", under the two rematch knives crossed beneath the jaw";
+            else why += j.retired ? ", under the fishmonger's man's knife, hanging alone beneath the jaw where two were crossed" : ", under the two rematch knives crossed beneath the jaw";
             return add;
         }
 
@@ -904,7 +945,85 @@ namespace OpenSeas
             if (j == null || w == null) return "";
             w.luckName = from.LabelShort;
             w.luckUntil = Find.TickManager.TicksGame + LuckDays * GenDate.TicksPerDay;
-            return " (at the last moment they put their own knife down and cut them instead with one of the two rematch knives taken down from under the jaw, for luck; all week the cuts at the counter will come out clean)";
+            return j.retired ? " (at the last moment they put their own knife down and cut them instead with the fishmonger's man's knife, taken down from under the jaw, for luck; all week the cuts at the counter will come out clean)"
+                : " (at the last moment they put their own knife down and cut them instead with one of the two rematch knives taken down from under the jaw, for luck; all week the cuts at the counter will come out clean)";
+        }
+
+        // THE KNIVES GO TO THE APPRENTICES (backlog 406)
+        public const int RetireWinters = 2, HeirAge = 13, SecondHours = 6;
+        public const float HeirGood = 4f, HeirStars = 0.08f, HeirFame = 1f, SecondFame = 1.5f, SecondStars = 0.1f;
+
+        // the youngest at the bar who can cook
+        static Pawn Youngest(Map map)
+        {
+            Pawn best = null;
+            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == null || p.Dead || p.skills == null || p.ageTracker == null || p.ageTracker.AgeBiologicalYears < HeirAge) continue;
+                SkillRecord s = p.skills.GetSkill(SkillDefOf.Cooking);
+                if (s == null || s.TotallyDisabled) continue;
+                if (best == null || p.ageTracker.AgeBiologicalTicks < best.ageTracker.AgeBiologicalTicks) best = p;
+            }
+            return best;
+        }
+
+        // the winter crate came with only his man
+        static void Retire(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            Pawn heir = Youngest(bar.Map);
+            if (heir == null) return;      // nobody to give it to: next winter
+            j.retired = true;
+            j.heirName = heir.LabelShort;
+            j.heirTried = false;
+            bar.reputation = Mathf.Min(100f, bar.reputation + HeirFame);
+            if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.8f), j.Map, "*one knife*", new Color(0.8f, 0.85f, 0.9f), 4f);
+            Messages.Message("The crate came to " + bar.LabelCap + " this winter with only the fishmonger's man under it. The old man has stopped coming: his hands have gone stiff, and the road is long, and he has sent his best and says the jaw will know why. His man stood a while under the jaw of the " + j.fish + " without a word, then took the old knife down, the long one worn hollow, and put it in the hands of " + heir.LabelShort + ", the youngest cook at the bar, and hung his own up alone where the two were crossed. He will stay for a supper of " + heir.LabelShort + "'s cutting, on the house, and then go home and tell the old man how it was.",
+                new LookTargets(heir), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw: the young cook's dishes
+        static float HeirDish(Building_SushiBar bar, Building_GrudgeJaw j, string cook, float stars, ref string why)
+        {
+            if (!j.retired || j.heirName.NullOrEmpty() || cook.NullOrEmpty() || cook != j.heirName) return 0f;
+            float add = HeirStars;
+            why += ", cut by " + cook + " with the old fishmonger's knife, worn hollow, that his man gave them off the wall";
+            if (!j.heirTried)
+            {
+                j.heirTried = true;
+                j.heirGood = stars + add >= HeirGood;
+                if (j.heirGood)
+                {
+                    why += ", and served on the house to the fishmonger's man, who cleaned the plate and nodded";
+                    bar.reputation = Mathf.Min(100f, bar.reputation + HeirFame);
+                    Messages.Message("The fishmonger's man ate the first dish " + cook + " cut with the old knife at " + bar.LabelCap + ", on the house, every bite, and then sat back and nodded twice and said the old man would want to hear it. He has gone home with the plate's story. Something will come of it next winter.",
+                        new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+                }
+                else
+                {
+                    why += ", and served on the house to the fishmonger's man, who ate every bite and said nothing";
+                    Messages.Message("The fishmonger's man ate the first dish " + cook + " cut with the old knife at " + bar.LabelCap + ", on the house, every bite, and said nothing at all, and went home. The old knife takes some learning. " + cook + " can try him again after next winter's crate.",
+                        new LookTargets(bar), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
+            return add;
+        }
+
+        // the next winter after a good review: a second apprentice under the crate
+        static void SecondApprentice(Building_SushiBar bar, Building_GrudgeJaw j)
+        {
+            j.secondUntil = Find.TickManager.TicksGame + SecondHours * GenDate.TicksPerHour;
+            bar.reputation = Mathf.Min(100f, bar.reputation + SecondFame);
+            if (j.Spawned) MoteMaker.ThrowText(j.DrawPos + new Vector3(0f, 0f, 1.4f), j.Map, "*a new apprentice*", new Color(0.9f, 1f, 0.8f), 4f);
+            Messages.Message("The crate came to " + bar.LabelCap + " this winter on two backs: the fishmonger's man, and a small fierce girl with salt-cracked hands who carried her end as if it were the whole thing. His second apprentice, he says; the old man sent her, after he heard about " + (j.heirName ?? "the young cook") + "'s plate. The crate is bigger by half again. And when she was shown to a seat she walked past the door, sat down on the stool under the jaw of the legendary " + j.fish + " without being told, and asked what was good.",
+                new LookTargets(bar), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // in the review, with the jaw, while she is at her supper under it
+        static float SecondNight(Building_SushiBar bar, Building_GrudgeJaw j, ref string why)
+        {
+            if (j.secondUntil <= 0 || Find.TickManager.TicksGame >= j.secondUntil) return 0f;
+            why += ", next to the fishmonger's second apprentice, who sat down under the jaw unasked and is telling everyone how she will cut the fish";
+            return SecondStars;
         }
 
         // in the review, with the jaw, while the loser sulks under it
@@ -931,7 +1050,10 @@ namespace OpenSeas
             string rem = re == 0 ? "" : "; the host has judged " + (re == 1 ? "a rematch" : re + " rematches") + " between them, the old man " + j.rematchMaster + ", his man " + j.rematchMan
                 + (j.sulkUntil > 0 && Find.TickManager.TicksGame < j.sulkUntil ? ", and " + (j.sulker == 1 ? "the old man" : "his man") + " is sulking under it now (+" + SulkStars.ToString("0.0#") + " stars a diner)" : "")
                 + (j.crowdNext ? ", and next summer's tasting will be the best-attended of all" : "")
-                + (j.knivesUp ? "; their two rematch knives hang crossed under it (+" + KnivesStars.ToString("0.0#") + " stars)" : "");
+                + (j.knivesUp && !j.retired ? "; their two rematch knives hang crossed under it (+" + KnivesStars.ToString("0.0#") + " stars)" : "");
+            if (j.retired) return "; they held a tasting under it every summer, " + Tally(j) + rem
+                + "; the old man has stopped coming, and his knife has gone to " + (j.heirName ?? "the youngest cook") + " (+" + HeirStars.ToString("0.0#") + " stars on their dishes), his man's hangs alone under it (+" + KnivesStars.ToString("0.0#") + " stars)"
+                + (j.secondYear >= 0 ? "; a second apprentice carries the crate with him now, and it is bigger by half again" : j.heirGood ? "; his man liked " + (j.heirName ?? "the young cook") + "'s plate, and something will come of it next winter" : j.heirTried ? "; his man ate " + (j.heirName ?? "the young cook") + "'s plate and said nothing" : "; his man waits for the first plate cut with it");
             return "; they hold a tasting under it every summer, " + Tally(j) + rem;
         }
 
