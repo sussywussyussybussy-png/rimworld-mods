@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LX (PitStratumLifeLX.cs, 14 Dec): a fifth creature by day for the drowned bowling alley, the drowned cottage hospital, the drowned weather station and the drowned town hall, and the tetra's thought. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BowlingPuffer</defName>
+    <label>bowling puffer</label>
+    <description>A bowling puffer of the drowned bowling alley: a round puffer, glossy black and marbled maroon like a polished bowling ball, with three dark finger-holes in its side that are not holes at all. It likes being bowled, and comes back up the ball return by itself. Its flesh is safe, unlike most puffers'.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BowlingPuffer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MatronWrasse</defName>
+    <label>matron wrasse</label>
+    <description>A matron wrasse of the drowned cottage hospital: a slender cleaner wrasse, starched white with a navy stripe from snout to tail, its dorsal fin a stiff white frill like a nurse's cap with a red cross on the front. It cleans wounds, briskly. A mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MatronWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>8.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ForecastTetra</defName>
+    <label>forecast tetra</label>
+    <description>A forecast tetra of the drowned weather station: a little tetra banded blue, green, yellow and red like the shading on a weather map, with a dorsal fin shaped like a wind-vane's arrow. It tastes the water and points, and it is always right. A mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ForecastTetra</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_AldermanGrouper</defName>
+    <label>alderman grouper</label>
+    <description>An alderman grouper of the drowned town hall: a fat red grouper, freckled darker, with a band of white fin spotted black behind its head like the ermine on an alderman's robe, and heavy jowls. It makes speeches from the council benches. Good eating, a lot of it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_AldermanGrouper</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_FairForecast</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>forecast: fair</label>
+        <description>A little striped fish in the drowned weather station read the water and pointed, and I knew what it meant: fair, set fair. I believe it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

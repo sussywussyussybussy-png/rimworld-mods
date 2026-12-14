@@ -679,6 +679,10 @@ namespace OpenSeas
             { "Fish_Pit_WaxAngelfish", Curious },      // hold still for your likeness
             { "Fish_Pit_FirehouseMolly", Curious },    // the bell!
             { "Fish_Pit_LoupeGoby", Curious },         // what have we here
+            { "Fish_Pit_BowlingPuffer", Curious },     // bowl me
+            { "Fish_Pit_MatronWrasse", Curious },      // let me see that
+            { "Fish_Pit_ForecastTetra", Curious },     // fair, set fair
+            { "Fish_Pit_AldermanGrouper", Curious },   // a few words
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
