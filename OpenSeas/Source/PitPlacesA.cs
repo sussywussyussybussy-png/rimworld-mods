@@ -820,6 +820,17 @@ namespace OpenSeas
             if (sides) plKeep.Add(Span(p.mid.x - Mathf.CeilToInt(R2 + 43f), p.mid.z - 15, p.mid.x + Mathf.CeilToInt(R2 + 43f), p.mid.z + 15));
             tVillas = true;                                                                        // (round 133) the planetarium stands among villas
             T_Around(p, plKeep, new List<CellRect> { Span(cx - 7, 3, cx + 7, foyer.minZ - 15) });
+            // (14 Dec) THE SUMMONED: the lecturer's notes, loose pages blown about the dome, that give away how the Zodiac
+            // Ray is called down (PitLoreNotes, PitZodiacRay.cs): four down the aisles between the seats, one in the foyer
+            ThingDef notes = F("LecturerNotes");
+            float a1 = Rand.Range(0f, 90f);
+            for (int k = 0; k < 4; k++)
+            {
+                IntVec3 c = A_At(p.MidV, aisles[(k + Mathf.FloorToInt(a1 / 90f)) % 4], Rand.Range(14f, R1 - 4f));
+                for (int t = 0; t < 12 && !Free(p, c); t++) c = A_At(p.MidV, aisles[k % 4] + Rand.Range(-2f, 2f), Rand.Range(13f, R1 - 3f));
+                Put(p, notes, c.x, c.z);
+            }
+            { IntVec3 c = new IntVec3(cx + Rand.RangeInclusive(-10, 10), 0, foyer.CenterCell.z - 3); for (int t = 0; t < 12 && !Free(p, c); t++) c = new IntVec3(cx + Rand.RangeInclusive(-12, 12), 0, foyer.CenterCell.z + Rand.RangeInclusive(-5, 5)); Put(p, notes, c.x, c.z); }
             ClearDoors(p);
             Unshut(p);
             p.Rim(4f);

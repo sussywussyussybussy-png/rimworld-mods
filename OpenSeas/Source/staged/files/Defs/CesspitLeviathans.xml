@@ -1687,6 +1687,66 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- ============================================================ the Zodiac Ray (the drowned planetarium, SUMMONED: PitZodiacRay.cs) -->
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_ZodiacRay</defName>
+    <label>Zodiac Ray</label>
+    <description>A manta as wide as the drowned planetarium's aisle is long, black as the dome, and her back is a star chart: pale spots in lines that light one by one, the constellations of a sky that never was, and across her wings the four great stars of her own picture. She is not drawn on the dome, because if her picture is ever made she comes down to look at it. She does not bite; she fights with her stars. Her flesh is dark and fine-grained, like a skate's wing.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_ZodiacRay</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>45.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- what she leaves: her back, a star chart -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OS_PitZodiacChart</defName>
+    <label>Zodiac Ray's star chart</label>
+    <description>The Zodiac Ray's back, come away like a hide and stretched on a round frame to dry: black, and on it in pale spots every constellation of the sky that never was, joined up in fine lines, and across the middle the four great stars of her own picture. Astronomers would give a great deal for it. People who sit under it at night say the spots are not quite where they were the night before.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/PitZodiacChart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,1.9)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>24</Beauty>
+      <Mass>10</Mass>
+      <MarketValue>1500</MarketValue>
+    </statBases>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- the lecturer's notes: loose pages that give her summoning away (PitLoreNotes.cs) -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LecturerNotes</defName>
+    <label>lecturer's notes</label>
+    <description>A loose page of the planetarium lecturer's notes, blown about the dome, the ink run in the water but still readable: something about a tenth constellation that the projector was never given. A diver who comes close enough to pick it up will read it.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LecturerNotes</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(1.4,1.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+
   <!-- the Old Jaw's dishes, at either sushi counter (the pit counter takes the sushi counter's recipes), and the plate roast on a stove too -->
   <ThingDef ParentName="OS_DishBase">
     <defName>OS_Dish_Signature_OldJaw</defName>
