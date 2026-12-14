@@ -188,4 +188,44 @@
     <fillPercent>0.01</fillPercent>
     <passability>Standable</passability>
   </ThingDef>
+  <!-- Round 498: the Kneelers's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_KneelersLit</defName>
+    <label>kneelers, moonlit</label>
+    <description>The kneelers at night: the moon comes in through the salt rose overhead and lies in the crossing, and the gold thread on every hassock catches it, the crosses and the lambs and the salt crystals worked on top all drawn in pale gold on the dark wool. Taken apart: a hassock's embroidered cover.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/KneelersLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,220,150,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- Round 498: the CenserAsh's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CenserAshLit</defName>
+    <label>censer ash, smouldering</label>
+    <description>The censer ash at night: there was more fire in it than anyone thought. The grains of resin glow red in the grey, and a thread of sweet smoke still goes up from the censer where it lies on its chains, as if the office had only just ended. Taken apart: a censer, silver-plated, warm.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CenserAshLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,60,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

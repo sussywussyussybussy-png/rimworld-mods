@@ -234,4 +234,24 @@
       </li>
     </comps>
   </ThingDef>
+  <!-- Round 498: the CushionStars's night twin (PitNightShift.cs). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_CushionStarsLit</defName>
+    <label>cushion stars, knobs lit</label>
+    <description>The cushion stars at night: every cream knob on their backs glows a cold green, so the lagoon's sand is scattered with five-cornered constellations, very slowly walking. Taken apart: nothing worth keeping.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/CushionStarsLit</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(150,255,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>
