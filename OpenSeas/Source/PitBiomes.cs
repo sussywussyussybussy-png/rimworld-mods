@@ -104,7 +104,7 @@ namespace OpenSeas
                 A("Fish_Pit_BrimstoneShrimp", "Fish_Pit_SulphurSlug", "Fish_Pit_VentOctopus", "Fish_Pit_GiantTubeworm"), A("Fish_Pit_SulphurBell", "Fish_Pit_ScalyFoot", "Fish_Pit_Eelpout", "Fish_Pit_TorpedoRay")),
             // ---- the deeper layers (spring; their summer, autumn and winter follow below)
             new PitBiome(5, 0, "Dark", "the pressing dark", "Dark, and heavy: the water presses on the chest and the ears. The rock walls lean in close.",
-                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish", "Fish_Pit_BigfinSquid")),
+                A("Fish_Pit_Inkwing", "Fish_Pit_HushRay", "Fish_Pit_Fangtooth", "Fish_Pit_Daggertooth", "Fish_Pit_Whipnose"), A("Fish_Pit_NeedleAngler", "Fish_Pit_BlindMaw", "Fish_Pit_Dragonfish", "Fish_Pit_BigfinSquid")),
             // Fish_Pit_ChoirSpider is a choir tuatara since redesign 56 (9 Dec): it was a sea spider like the giant sea spider.
             new PitBiome(6, 0, "Bone", "the bone choir", "A floor of pale sand like ground bone, among white stone. Something down here hums, very low, all the time.",
                 A("Fish_Pit_Chorister", "Fish_Pit_BoneCarp", "Fish_Pit_BoneWorm", "Fish_Pit_SandDollar"), A("Fish_Pit_MarrowEel", "Fish_Pit_ChoirSpider", "Fish_Pit_Chimaera", "Fish_Pit_BlackDrum")),
@@ -117,10 +117,10 @@ namespace OpenSeas
             // ---- the deeper layers' summer, autumn and winter (round 539; their own life, rounds 540 and 541)
             // Fish_Pit_VeilJelly is a veil gossamer worm and Fish_Pit_CloakSquid a cloak spectral bat since redesign 59 (9 Dec).
             new PitBiome(5, 1, "Curtain", "the glowing curtain", "Open black water hung with living chains of violet light, let down from somewhere far above and swaying, though nothing moves the water.",
-                A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish", "Fish_Pit_Bristlemouth"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw", "Fish_Pit_Atolla")),
+                A("Fish_Pit_VeilJelly", "Fish_Pit_ChainSiphon", "Fish_Pit_Lanternfish", "Fish_Pit_Bristlemouth", "Fish_Pit_Tubeshoulder"), A("Fish_Pit_CloakSquid", "Fish_Pit_Barreleye", "Fish_Pit_Loosejaw", "Fish_Pit_Atolla")),
             // Fish_Pit_BrineShrimp is a brine fire ant, Fish_Pit_BrineCrab a brine sanderling and Fish_Pit_BrineSkater a brine basilisk since redesign 60 (9 Dec).
             new PitBiome(5, 2, "BrineLake", "the brine lake", "A lake under the sea: heavy brine pooled on the floor with its own shore and its own surface, lying on the bottom like a mirror. What falls in is pickled.",
-                A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab", "Fish_Pit_Coffinfish"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater", "Fish_Pit_SeaToad")),
+                A("Fish_Pit_BrineShrimp", "Fish_Pit_Coelacanth", "Fish_Pit_BrineCrab", "Fish_Pit_Coffinfish", "Fish_Pit_CuskEel"), A("Fish_Pit_BrineLeech", "Fish_Pit_GoblinShark", "Fish_Pit_BrineSkater", "Fish_Pit_SeaToad")),
             // Fish_Pit_LatticeCrab is a lattice carrier shell since redesign 61 (9 Dec).
             new PitBiome(5, 3, "Sponges", "the sponge cathedral", "Glass sponges as tall as a person stand in rows like the pillars of a church, pale and see-through, and the water moving through them hums.",
                 A("Fish_Pit_LatticeCrab", "Fish_Pit_SeaPig", "Fish_Pit_BasketShrimp", "Fish_Pit_SpongeCrab"), A("Fish_Pit_GlassOctopus", "Fish_Pit_DeepAngler", "Fish_Pit_Rockfish", "Fish_Pit_Pyrosome")),
@@ -138,7 +138,7 @@ namespace OpenSeas
                 A("Fish_Pit_MantisShrimp", "Fish_Pit_Parrotfish", "Fish_Pit_Mandarinfish", "Fish_Pit_CleanerWrasse"), A("Fish_Pit_CombJelly", "Fish_Pit_GlassSquid", "Fish_Pit_CrystalJelly", "Fish_Pit_SeaSapphire")),   // MantisShrimp: a prism electric catfish since redesign 87
             // the fossil bed kept all its creatures in the redesign; they got their ways in redesign 66 (9 Dec).
             new PitBiome(7, 2, "Fossil", "the fossil bed", "Slabs of old stone full of shells and bones from the seas before the seas. Some of what is in the stone is also in the water.",
-                A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache", "Fish_Pit_FrilledShark"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys", "Fish_Pit_TullyMonster")),
+                A("Fish_Pit_Trilobite", "Fish_Pit_FeatherStar", "Fish_Pit_Cladoselache", "Fish_Pit_FrilledShark", "Fish_Pit_Eurypterid"), A("Fish_Pit_Mosasaur", "Fish_Pit_Xiphactinus", "Fish_Pit_Leedsichthys", "Fish_Pit_TullyMonster")),
             new PitBiome(7, 3, "Starfall", "the fallen stars", "Stones that fell from the sky long ago lie where they landed, still faintly lit, on a floor of black and silver dust. It is very cold.",
                 A("Fish_Pit_CometCrab", "Fish_Pit_SeaAngel", "Fish_Pit_MeteorSnail", "Fish_Pit_Stargazer", "Fish_Pit_Ratfish"), A("Fish_Pit_StarWhale", "Fish_Pit_NebulaEel", "Fish_Pit_Constellation", "Fish_Pit_SeaFirefly")),
             // Fish_Pit_BoneScorpion is a bone giant petrel since redesign 67 (9 Dec).

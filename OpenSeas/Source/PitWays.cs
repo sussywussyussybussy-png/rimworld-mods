@@ -619,6 +619,10 @@ namespace OpenSeas
             { "Fish_Pit_TripodFish", Shy },                     // it lifts off its legs and drifts away
             { "Fish_Pit_SabretoothFish", Curious },             // it comes to see if you will fit
             { "Fish_Pit_Wolffish", Grip },                      // it does not let go
+            { "Fish_Pit_Whipnose", Curious },                   // it comes to drag its light past you
+            { "Fish_Pit_Tubeshoulder", Dazzle | Shy },          // a cloud of blue light, and it is gone
+            { "Fish_Pit_CuskEel", Shy },                        // head first into the mud
+            { "Fish_Pit_Eurypterid", Grip | Spines },           // the grasping legs, and the tail spike
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison

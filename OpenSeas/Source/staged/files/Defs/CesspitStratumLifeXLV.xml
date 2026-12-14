@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, XLV (PitStratumLifeXLV.cs, 14 Dec): a fifth creature by day for the pressing dark, the curtain, the brine lake and the fossil bed. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Whipnose</defName>
+    <label>whipnose</label>
+    <description>A whipnose of the pressing dark: a dark brown anglerfish no longer than a hand that swims upside down, its belly to the ceiling, trailing a lure four times its own length along the floor with a little blue light bobbing at the end, so that what comes to look at the light is looking the wrong way. It has a long jaw of needle teeth. The flesh is soft and sweetish.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Whipnose</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Tubeshoulder</defName>
+    <label>tubeshoulder</label>
+    <description>A tubeshoulder of the curtain: a little blunt slate-dark fish with a big eye and a pale tube on each shoulder, and behind each tube a sac of blue light. When something comes for it, it squeezes, and a cloud of glittering blue light bursts out between it and the thing, and the thing stops, blind, and the tubeshoulder is somewhere else.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Tubeshoulder</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_CuskEel</defName>
+    <label>cusk eel</label>
+    <description>A cusk eel of the brine lake: a pale, soft, pinkish fish shaped like an eel, with one long fin that runs over its back, round its pointed tail and under it again, and a beard of feelers under its chin that are its belly fins. It lives deeper than any fish there is, and burrows head first into the salt mud. The flesh is white and mild.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_CuskEel</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>13.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_Eurypterid</defName>
+    <label>sea scorpion</label>
+    <description>A sea scorpion of the fossil bed: a eurypterid, as long as a man's arm, older than the fish, the same shape as the ones in the bed's stone. A rounded head shield with two crescent eyes, twelve armoured segments, spiny walking legs in front for holding what it catches, two broad paddles behind to swim and dig with, and a spike of a tail. The meat in the tail is like a lobster's.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_Eurypterid</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>24.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WhipnoseLight</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a light went by upside down</label>
+        <description>A little blue light came bobbing along the floor of the dark on the end of a line, and at the other end of the line, far up, was an anglerfish swimming upside down, towing it like a toy. I laughed out loud.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
