@@ -276,6 +276,11 @@ namespace OpenSeas
         // every SigGap ticks (SigGap2 enraged, SigGap3 at its last stand), through PitLeviathanMap's strikes
         public virtual void Signature(Map map, PitLeviathanRecord r, PitLeviathanMap m, Pawn target, int phase) { }
         public const int SigGap = 900, SigGap2 = 650, SigGap3 = 420;
+        // THE OPENING (14 Dec): OpenDelay ticks after each signature it is spent for OpenTicks (OpenEnraged enraged,
+        // OpenLast at its last stand): OS_PitLeviathanSpent (blows hurt it half as much again, it moves slowly and bites
+        // softly), and it begins no move of its own until it has gathered itself
+        public const string SpentHediff = "OS_PitLeviathanSpent";
+        public const int OpenDelay = 210, OpenTicks = 300, OpenEnraged = 240, OpenLast = 180;
 
         // ITS BROOD (14 Dec): at each turn (enraged, last stand) it calls, and the biggest of its layer's own creatures come
         // out of the water round it to fight beside it, manhunting: BroodCount (BroodLast at its last stand), one more for
@@ -2176,6 +2181,8 @@ namespace OpenSeas
             public Action<Pawn> onHit;
         }
         readonly Dictionary<string, int> sigNext = new Dictionary<string, int>();     // when each leviathan's signature is next (not saved)
+        readonly Dictionary<string, int> openAt = new Dictionary<string, int>(), openEnd = new Dictionary<string, int>();     // THE OPENING (not saved)
+        readonly HashSet<string> openTold = new HashSet<string>();
 
         // a blow of the framework's own: warned on the floor, landing at fire
         public void Blow(int kind, Pawn by, Vector3 at, Vector3 b, float rad, float inner, int warn, DamageDef how, int dmin, int dmax, int stun, float chill, Color col, Action<Pawn> onHit)
@@ -2344,7 +2351,43 @@ namespace OpenSeas
             List<Pawn> ds = Divers(p, 30f);
             if (ds.Count == 0) { sigNext[l.Key] = now + 120; return; }
             l.Signature(map, r, this, ds[0], r.phase);
+            openAt[l.Key] = now + PitLeviathan.OpenDelay;      // THE OPENING: spent, once the blow has gone in
             sigNext[l.Key] = now + (r.phase >= 3 ? PitLeviathan.SigGap3 : r.phase >= 2 ? PitLeviathan.SigGap2 : PitLeviathan.SigGap) + Rand.Range(0, 150);
+        }
+
+        // THE OPENING: after its signature it is spent for a moment, and that is the time to hit it
+        void Opening(PitLeviathan l, PitLeviathanRecord r, int now)
+        {
+            Pawn p = r.pawn;
+            if (p == null || !p.Spawned || p.Dead || p.health == null) return;
+            HediffDef h = DefDatabase<HediffDef>.GetNamedSilentFail(PitLeviathan.SpentHediff);
+            if (h == null) return;
+            Hediff have = p.health.hediffSet.GetFirstHediffOfDef(h);
+            int end;
+            if (have != null)
+            {
+                if (!openEnd.TryGetValue(l.Key, out end) || now >= end)
+                {
+                    p.health.RemoveHediff(have);
+                    openEnd.Remove(l.Key);
+                    MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2f), map, "*it gathers itself*", new Color(1f, 0.55f, 0.4f), 3f);
+                }
+                else if (now % 90 < 30) FleckMaker.ThrowDustPuffThick(p.DrawPos + Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * 1.5f, map, 1.6f, new Color(1f, 0.85f, 0.4f));
+                return;
+            }
+            int at;
+            if (!openAt.TryGetValue(l.Key, out at) || now < at) return;
+            openAt.Remove(l.Key);
+            if (r.state != PitLeviathanRecord.Here || r.inside != null || p.Downed) return;
+            int len = r.phase >= 3 ? PitLeviathan.OpenLast : r.phase >= 2 ? PitLeviathan.OpenEnraged : PitLeviathan.OpenTicks;
+            p.health.AddHediff(h);
+            openEnd[l.Key] = now + len;
+            if (r.nextMove < now + len) r.nextMove = now + len;
+            MoteMaker.ThrowText(p.DrawPos + new Vector3(0f, 0f, 2.2f), map, "*SPENT: STRIKE NOW*", new Color(1f, 0.9f, 0.4f), 4f);
+            if (openTold.Contains(l.Key)) return;
+            openTold.Add(l.Key);
+            Messages.Message("That took everything " + l.Name + " had: for a few seconds after a blow like that it is spent, slow and open, and anything that hits it hurts it more. Learn the moment, and hit it then.",
+                new LookTargets(p), MessageTypeDefOf.PositiveEvent, false);
         }
 
         void Roar(PitLeviathan l, PitLeviathanRecord r, bool last)
@@ -2456,6 +2499,8 @@ namespace OpenSeas
                         r.nextMove = now + Mathf.RoundToInt((r.nextMove - now) * PitLeviathan.LastStandGap);
                     try { Sign(l, r, now); }
                     catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's signature: " + e, 81241320); }
+                    try { Opening(l, r, now); }
+                    catch (Exception e) { Log.ErrorOnce("[Open Seas] a leviathan's opening: " + e, 81241334); }
                     continue;
                 }
                 if (r.state != PitLeviathanRecord.Asleep && r.state != PitLeviathanRecord.Omen)

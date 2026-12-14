@@ -58,6 +58,10 @@ They follow the same rules as the big bosses up top:
   - Listener, **echo sounder**: a disc under every diver it can hear at once; at its last stand a band round each too.
   - Zodiac Ray, **meteor shower**: 5-9 falling stars round each diver, one after another.
   - The Other, **the glass cage**: four lanes boxing the diver in, then the middle shatters; and its mirror across the seam.
+- **The opening** (`PitLeviathanMap.Opening`, 14 Dec): 210 ticks after each signature attack it is **spent** for 300
+  ticks (240 enraged, 180 at its last stand): `OS_PitLeviathanSpent` (incoming damage x1.5, move speed x0.5, melee
+  x0.6), gold dust round it, "*SPENT: STRIKE NOW*", and it begins no move of its own until it gathers itself. The
+  first time in a fight a message tells the divers what it means. The bullet-hell rule: dodge the pattern, then punish.
 - The Pit Log lists each leviathan once met: how it was met, driven off and slain.
 
 ## The roster

@@ -59,6 +59,26 @@
     </stages>
   </HediffDef>
 
+  <!-- THE OPENING (PitLeviathanMap.Opening): for a few seconds after each signature attack, spent. -->
+  <HediffDef>
+    <defName>OS_PitLeviathanSpent</defName>
+    <label>spent</label>
+    <description>That blow took everything it had. For a few seconds it is slow and open, it bites softly, and anything that hits it now hurts it more. Then it gathers itself.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.9, 0.4)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.5</MoveSpeed>
+          <MeleeDamageFactor>0.6</MeleeDamageFactor>
+          <IncomingDamageFactor>1.5</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
   <!-- ============================================================ the Lantern Thief (the pressing dark) -->
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_LanternThief</defName>
