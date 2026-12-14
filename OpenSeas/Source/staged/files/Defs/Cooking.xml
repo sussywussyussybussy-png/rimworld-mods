@@ -9458,4 +9458,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheTravellersBerry</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the traveller's berry</label>
+        <description>Somebody who used to come to the bar when I was little sent a berry back from a bush of their own, far off, grown from the one by the door; and the first berry off the little bush that came up from it was kept for me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

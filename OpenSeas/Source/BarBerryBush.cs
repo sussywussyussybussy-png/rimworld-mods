@@ -51,6 +51,17 @@
 // burns out, the host eats the berries left for the rest at closing (berryEatenFor, "osBerryEatenFor"; a message), and
 // the next time each is served the host tells them so, which they like nearly as well: EatenStars, and a memory
 // (OS_TheBerryEatenForMe, +2, a day). The pane shows the lantern left lit and whose berries wait. ErrorOnce 81241557.
+// THE CUTTING GOES TRAVELLING (14 Dec, backlog 402): a name on a ribbon (not in the drawer) who has not come back for
+// TravelAfter years or more, while the bush stands, may one day (TravelChance a day) send by a passing trader a dried
+// berry off a bush of their own, far off, grown from a berry of this one (travelFrom, "osTravelFrom"; travelLeft, the
+// year they were last seen, "osTravelLeft"; a message). Once a bar. The host plants its seed in a pot on the counter,
+// and SproutDays later it takes or it does not (TakeChance; potDue, "osPotDue"; potTook, "osPotTook"). If it takes,
+// the pot goes by the window, and BearDays later the little second bush bears its first berry (bearDue, "osBearDue"),
+// which the host keeps for one of the children who picked off the big bush while the traveller was still coming,
+// the nearest the bar can say to whoever was a child at the bar the year they left (secondFor, "osSecondFor"; any
+// child at all if none of them is left). The next time they are served it is put on their plate: SecondStars better,
+// and OS_TheTravellersBerry (+3, two days); a message (secondGiven, "osSecondGiven"). The pane shows the pot, and then
+// the second bush by the window. ErrorOnce 81241585.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -85,6 +96,13 @@ namespace OpenSeas
         public const string EatenMemory = "OS_TheBerryEatenForMe";
         public int lanternLeftUntil = -1, lanternLeftYear = -1;
         public List<string> lanternLeftFor = new List<string>(), berryEatenFor = new List<string>();
+        public const int TravelAfter = 2, SproutDays = 6, BearDays = 12;      // THE CUTTING GOES TRAVELLING (backlog 402)
+        public const float TravelChance = 0.08f, TakeChance = 0.75f, SecondStars = 0.35f;
+        public const string SecondMemory = "OS_TheTravellersBerry";
+        public string travelFrom, secondFor;
+        public int travelLeft = -1, potDue = -1, bearDue = -1;
+        public bool potTook, secondGiven;
+        int travelDay = -1;        // the last day the traveller's chance was tried (not saved)
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -124,6 +142,13 @@ namespace OpenSeas
             Scribe_Values.Look(ref lanternLeftYear, "osLanternLeftYear", -1);
             Scribe_Collections.Look(ref lanternLeftFor, "osLanternLeftFor", LookMode.Value);
             Scribe_Collections.Look(ref berryEatenFor, "osBerryEatenFor", LookMode.Value);
+            Scribe_Values.Look(ref travelFrom, "osTravelFrom");      // THE CUTTING GOES TRAVELLING (backlog 402)
+            Scribe_Values.Look(ref travelLeft, "osTravelLeft", -1);
+            Scribe_Values.Look(ref potDue, "osPotDue", -1);
+            Scribe_Values.Look(ref potTook, "osPotTook", false);
+            Scribe_Values.Look(ref bearDue, "osBearDue", -1);
+            Scribe_Values.Look(ref secondFor, "osSecondFor");
+            Scribe_Values.Look(ref secondGiven, "osSecondGiven", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (birthdayGiven == null) birthdayGiven = new List<string>();
@@ -167,6 +192,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the bush's birthday: " + e, 81241536); }
             try { LanternLeft(now); }      // THE LANTERN LEFT LIT (backlog 399)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the lantern left lit: " + e, 81241557); }
+            try { CuttingTravels(); }      // THE CUTTING GOES TRAVELLING (backlog 402)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cutting goes travelling: " + e, 81241585); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -249,8 +276,16 @@ namespace OpenSeas
                 new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
         }
 
-        // a name on a ribbon, served on the bush's birthday night: a berry off it for nothing
+        // a name on a ribbon, served on the bush's birthday night: a berry off it for nothing; and the traveller's berry
         string BirthdayBerry(Pawn diner, ref float stars)
+        {
+            string s = BirthdayBerryOnly(diner, ref stars);
+            try { s += TravellersBerry(diner, ref stars); }      // THE CUTTING GOES TRAVELLING (backlog 402)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the cutting goes travelling: " + e, 81241585); }
+            return s;
+        }
+
+        string BirthdayBerryOnly(Pawn diner, ref float stars)
         {
             string later = "";
             try { later = LeftBerry(diner, ref stars); }      // THE LANTERN LEFT LIT (backlog 399)
@@ -325,6 +360,71 @@ namespace OpenSeas
                 return ", and the host told them, very seriously, that the lantern had burned out before they came, so the berry put by for them had been eaten at closing, on their behalf, and that it had been a good one; and they liked that very nearly as well";
             }
             return "";
+        }
+
+        // THE CUTTING GOES TRAVELLING (backlog 402): a berry from far off, a pot on the counter, a second bush by the window
+        void CuttingTravels()
+        {
+            if (!Spawned) return;
+            int day = GenDate.DaysPassed;
+            Plant b = Bush();
+            if (travelFrom == null)
+            {
+                if (b == null || day == travelDay || bushRibbons.Count == 0) return;
+                travelDay = day;
+                int year = GenLocalDate.Year(Map);
+                List<string> gone = new List<string>();
+                for (int i = 0; i < bushRibbons.Count && i < ribbonSeen.Count; i++)
+                    if (ribbonSeen[i] >= 0 && year - ribbonSeen[i] >= TravelAfter && !ribbonDrawer.Contains(bushRibbons[i])) gone.Add(bushRibbons[i]);
+                if (gone.Count == 0 || !Rand.Chance(TravelChance)) return;
+                travelFrom = gone.RandomElement();
+                travelLeft = ribbonSeen[bushRibbons.IndexOf(travelFrom)];
+                potDue = day + SproutDays;
+                MoteMaker.ThrowText(DrawPos, Map, "*a dried berry*", new Color(0.9f, 0.3f, 0.45f), 4f);
+                Messages.Message("A passing trader left a little packet at " + Label + " from " + travelFrom + ", whose ribbon is on the berry bush by the door and who has not been back for " + (year - travelLeft) + " years. Inside, with a note, was a dried berry: off a bush of their own, far off, that they grew from a berry of this one. The host has planted its seed in a pot on the counter.",
+                    new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (potDue >= 0 && day >= potDue)
+            {
+                potDue = -1;
+                if (!Rand.Chance(TakeChance))
+                {
+                    Messages.Message("The seed from " + travelFrom + "'s berry, in its pot on the counter of " + Label + ", has not come up, and will not now. The host has kept the pot, and the note.",
+                        new LookTargets(this), MessageTypeDefOf.NeutralEvent, false);
+                    return;
+                }
+                potTook = true;
+                bearDue = day + BearDays;
+                MoteMaker.ThrowText(DrawPos, Map, "*a seedling*", new Color(0.5f, 0.85f, 0.4f), 4f);
+                Messages.Message("The seed from " + travelFrom + "'s berry has come up in its pot on the counter of " + Label + ", two leaves and then four, and the host has moved it to the window. A second berry bush, a little one, grown from a bush grown from this bar's.",
+                    new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (potTook && bearDue >= 0 && day >= bearDue)
+            {
+                bearDue = -1;
+                List<string> kids = new List<string>();
+                if (bushPickers != null) foreach (string n in bushPickers) if (n != travelFrom) kids.Add(n);
+                secondFor = kids.Count > 0 ? kids.RandomElement() : null;
+                MoteMaker.ThrowText(DrawPos, Map, "*the first berry*", new Color(0.9f, 0.3f, 0.45f), 4f);
+                Messages.Message("The little berry bush by the window of " + Label + ", grown from " + travelFrom + "'s seed, has its first berry, one, red. The host has put it by in a saucer for " + (secondFor != null ? secondFor + ", who was one of the children picking off the big bush by the door when " + travelFrom + " was still coming to the bar." : "the next child at the bar, there being nobody left who was a child when " + travelFrom + " was still coming."),
+                    new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+        string TravellersBerry(Pawn diner, ref float stars)
+        {
+            if (diner == null || !potTook || bearDue >= 0 || secondGiven || travelFrom == null) return "";
+            if (secondFor != null ? diner.LabelShort != secondFor : diner.DevelopmentalStage != DevelopmentalStage.Child) return "";
+            secondGiven = true;
+            stars = Mathf.Min(5f, stars + SecondStars);
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(SecondMemory);
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            MoteMaker.ThrowText(diner.DrawPos, Map, "*the traveller's berry*", new Color(0.9f, 0.3f, 0.45f), 3f);
+            Messages.Message(diner.LabelShort + " has been given the first berry off the little bush by the window of " + Label + ", the one grown from " + travelFrom + "'s seed, on a saucer of its own, and told whose it was.",
+                new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            return ", and with it, on a saucer of its own, the first berry off the little bush by the window, grown from the seed " + travelFrom + " sent from far off, kept back for them";
         }
 
         // a child picking on the bush's birthday is told whose ribbons those are; the first each year asks for one
@@ -547,6 +647,12 @@ namespace OpenSeas
             if (b != null && bushDay >= 0)      // THE BUSH'S OWN BIRTHDAY (backlog 396)
                 sb.AppendLine((LanternStillLit() ? "The paper lantern is left lit in the bush for " + string.Join(", ", lanternLeftFor.ToArray()) + ", who could not come on its birthday; their berries wait on the counter." : LanternLit() ? "It is the bush's birthday: a paper lantern is lit in it tonight, and every name on a ribbon gets a berry for nothing." : "The bush's birthday is day " + (bushDay + 1) + " of the year; a paper lantern is hung in it after dark.")
                     + (earlyRibbons != null && earlyRibbons.Count > 0 ? " Little ribbons tied on low down, years too early: " + NameList(earlyRibbons) + "." : ""));
+            if (travelFrom != null)      // THE CUTTING GOES TRAVELLING (backlog 402)
+                sb.AppendLine(potDue >= 0 ? "In a pot on the counter, the seed of a berry " + travelFrom + " sent from a bush of their own, far off."
+                    : !potTook ? "On the counter, an empty pot: " + travelFrom + "'s seed did not come up."
+                    : bearDue >= 0 ? "By the window, a little second berry bush grown from " + travelFrom + "'s seed; not bearing yet."
+                    : secondGiven ? "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry has been given."
+                    : "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry waits in a saucer for " + (secondFor ?? "the next child") + ".");
         }
     }
 }
