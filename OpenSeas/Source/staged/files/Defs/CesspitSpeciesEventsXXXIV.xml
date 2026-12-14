@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XXXIV (PitSpeciesEventsXXXIV.cs, 14 Dec). -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WebChart</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>read the weather in a web</label>
+        <description>A spider's web on the boards of the drowned weather station, spun in the long curving lines of a chart. I stood and read it like one. There's a low coming in somewhere, and I know which way it will turn.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_LampJawLure</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>walked toward the little light</label>
+        <description>I don't remember deciding to go and look at the little yellow light. I remember the teeth, a hand from my face. I don't want to think about how many times it has worked.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
