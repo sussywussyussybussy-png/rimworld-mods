@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LVII (PitStratumLifeLVII.cs, 14 Dec): a fifth creature by day for the drowned grand hotel, the drowned roller rink, the drowned ice-cream parlour and the drowned barber's shop, and the wrasse's thought. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_PorterLionfish</defName>
+    <label>porter lionfish</label>
+    <description>A porter lionfish of the drowned grand hotel: a lionfish banded hotel red and cream, with long feathered spines down its back banded the same, two great fans of pectoral fin it spreads like a doorman holding the door, and a little red pillbox cap with a gold band set on its head at an angle. It shows guests to their rooms. Its spines sting; under them it is white and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PorterLionfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RinkHalfbeak</defName>
+    <label>rink halfbeak</label>
+    <description>A rink halfbeak of the drowned roller rink: a long slender silver fish whose lower jaw runs out in a needle, red at the tip, far past the upper, banded pink and teal at the tail like leg-warmers. It skims round and round the rink under the mirrorball and will go round with anyone. Thin, bony and good fried.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RinkHalfbeak</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>7.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_SherbetNudibranch</defName>
+    <label>sherbet nudibranch</label>
+    <description>A sherbet nudibranch of the drowned ice-cream parlour: a soft sea slug as long as a hand, striped pink, lemon and mint like a scoop of sherbet, its back covered in little cerata in every colour like hundreds-and-thousands, a white frill of gills at the back like cream and a pair of cherry-red horns at the front. It knows which tap still works. Nobody eats it; it tastes of soap.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_SherbetNudibranch</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>9.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_BarberPoleWrasse</defName>
+    <label>barber's pole wrasse</label>
+    <description>A barber's pole wrasse of the drowned barber's shop: a slim little cleaner wrasse, white, with red and blue bands wound round it like the pole outside the door, and a neat small mouth made for picking. On the reef its kind clean the big fish; here it cleans up whoever sits in the chair. A mouthful.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_BarberPoleWrasse</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>6.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_WrasseTrim</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>trimmed by a wrasse</label>
+        <description>A little striped wrasse in the drowned barber's shop cleaned me up, beard, eyebrows and all, nip by nip. I look sharp.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

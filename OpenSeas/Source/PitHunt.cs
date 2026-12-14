@@ -308,6 +308,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LV: " + e, 81241556); }
             try { PitStratumLifeLVI.Tick(map); } // the matinee flashlight fish, the clockwork seahorse, the crumb blenny, the daguerreotype hatchetfish (PitStratumLifeLVI.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LVI: " + e, 81241565); }
+            try { PitStratumLifeLVII.Tick(map); } // the porter lionfish, the rink halfbeak, the sherbet nudibranch, the barber's pole wrasse (PitStratumLifeLVII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LVII: " + e, 81241574); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)
