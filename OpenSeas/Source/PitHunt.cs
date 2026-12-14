@@ -350,6 +350,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXXVI: " + e, 81241760); }
             try { PitStratumLifeLXXVII.Tick(map); }  // the starchart cuttle, the swaddle ray, the letter pilot, the toffee urchin (PitStratumLifeLXXVII.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXXVII: " + e, 81241768); }
+            try { PitStratumLifeLXXVIII.Tick(map); }  // the ringmaster lionfish, the tea trolley crab, the midnight swimmer, the till crab (PitStratumLifeLXXVIII.cs)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the stratum's new life, LXXVIII: " + e, 81241778); }
             try { PitSpeciesEvents.Tick(map); }     // species events: the brood, the blanket, the tusking, the chorus (PitSpeciesEvents.cs)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] species events: " + e, 81241156); }
             try { PitSpeciesEventsII.Tick(map); }   // species events II: the punch, the bloom, the carrion herd, the offering, the cloak (PitSpeciesEventsII.cs)

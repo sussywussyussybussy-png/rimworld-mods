@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stratum's new life, LXXVIII (PitStratumLifeLXXVIII.cs, 14 Dec): a fifth creature by night for the drowned menagerie, the drowned railway station, the drowned lido and the drowned department store. -->
+<Defs>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_RingmasterLionfish</defName>
+    <label>ringmaster lionfish</label>
+    <description>A ringmaster lionfish of the drowned menagerie: a lionfish striped red and white like a ringmaster's coat, a gold band round its head like the brim of a top hat, its long spines fanned out behind it like the lash of a whip. It swims the ring of cages at night and cracks its spines once at every shut door, and whatever is inside lies down in the straw. Its spines are venomous; its flesh, once they are off, is white and sweet.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_RingmasterLionfish</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TeaTrolleyCrab</defName>
+    <label>tea trolley crab</label>
+    <description>A tea trolley crab of the drowned railway station: a crab with a round shell like a brass tea urn, a little spout at the front and a vent that steams, that comes clattering along the platforms out of the shuttered tea room at night and stops by any diver who looks low, and there is a cup of tea, hot, in the dry bubble under its shell. Its meat is brown and strong, like stewed tea.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TeaTrolleyCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_MidnightSwimmer</defName>
+    <label>midnight swimmer</label>
+    <description>A midnight swimmer of the drowned lido: a slim dolphinfish, silver down the flanks and blue along the back like the pool's tiles, with a tall dorsal fin like a lane rope's float, that swims lengths over the shining lids of the air-filled pools at night and comes alongside a diver to race them, and lets them win by a nose. Good grilled, if anyone could bear to.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_MidnightSwimmer</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>12.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="OS_PitFishBase">
+    <defName>Fish_Pit_TillCrab</defName>
+    <label>till crab</label>
+    <description>A till crab of the drowned department store: a box crab with a squared shell like a brass cash register, embossed and keyed, its claws folded in front like the drawer, which open with a click, ka-ching. It picks up the coins off the shop floors and at night rings divers up and gives them their change. Its claws are full of sweet meat.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_TillCrab</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>14.0</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_MidnightSwim</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a midnight swim</label>
+        <description>I raced a silver fish down the length of a pool at the drowned lido, in the dark, and it let me win. I haven't had a swim like that since I was a child.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
