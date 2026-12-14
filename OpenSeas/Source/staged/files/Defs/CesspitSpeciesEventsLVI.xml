@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events LVI (PitSpeciesEventsLVI.cs, 14 Dec): the thoughts. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_ToothCleaners</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>picked clean by tooth cleaners</label>
+        <description>A whole line of little striped shrimps came down off the maw's teeth and cleaned my suit, every seam of it. It tickled. I have never been so clean.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_RustOkapi</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>licked by a rust okapi</label>
+        <description>The rust okapi came up to me, the one nobody ever sees, and licked my helmet with its blue tongue. I keep thinking about it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
