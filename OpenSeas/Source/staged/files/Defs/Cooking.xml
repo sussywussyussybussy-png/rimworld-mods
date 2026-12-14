@@ -9484,4 +9484,17 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>OS_TheBushsGrandchild</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the bush has a grandchild</label>
+        <description>When I tied my ribbon on the berry bush by the bar's door, the host showed me a pressed leaf in a frame and told me the bush has a grandchild now: a hedge round a door far off, grown from a cutting of the little bush by the window, grown from a seed of a berry of this one.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

@@ -69,6 +69,14 @@
 // beside the little bush their seed made, and the host stands the bar a round of berry cups from both bushes. Everyone
 // served that night has one: HomeStars better, and OS_TheTravellerHome (+3, a day); homeCups counts them. Once a bar.
 // The pane says so. ErrorOnce 81241606.
+// A CUTTING GOES BACK WITH THEM (14 Dec, backlog 408): the morning after the traveller's night home, before they go,
+// they ask for a cutting off the little bush by the window and take it with them, wrapped in wet moss (cuttingBack,
+// "osCuttingBack"; a message). LeafDays later (a year; leafDue, "osLeafDue") a trader brings a letter from them with a
+// pressed leaf in it: the cutting is a hedge round their door now, far off. The host frames the leaf by the door beside
+// the ribbons (leafFramed, "osLeafFramed"). After that every ribbon tied on the bush, a grown picker's or a child's
+// little one years too early, is told that the bush has a grandchild: OS_TheBushsGrandchild (+2, a day), and a grown
+// picker's ribbon GrandStars better; grandTold ("osGrandTold") counts them. The pane shows the cutting gone and the
+// framed leaf. ErrorOnce 81241609.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -116,6 +124,11 @@ namespace OpenSeas
         public bool noteSent;
         public int homeDay = -1, homeNight = -1, homeCups;
         readonly List<string> homeServed = new List<string>();      // who has had tonight's round (not saved)
+        public const int LeafDays = 60;      // A CUTTING GOES BACK WITH THEM (backlog 408)
+        public const float GrandStars = 0.15f;
+        public const string GrandMemory = "OS_TheBushsGrandchild";
+        public bool cuttingBack, leafFramed;
+        public int leafDue = -1, grandTold;
         public int harvestYear = -1, harvestJar, harvestCups;
         public string harvestNames;
         public List<string> bushPickers = new List<string>();
@@ -166,6 +179,10 @@ namespace OpenSeas
             Scribe_Values.Look(ref homeDay, "osHomeDay", -1);
             Scribe_Values.Look(ref homeNight, "osHomeNight", -1);
             Scribe_Values.Look(ref homeCups, "osHomeCups", 0);
+            Scribe_Values.Look(ref cuttingBack, "osCuttingBack", false);      // A CUTTING GOES BACK WITH THEM (backlog 408)
+            Scribe_Values.Look(ref leafDue, "osLeafDue", -1);
+            Scribe_Values.Look(ref leafFramed, "osLeafFramed", false);
+            Scribe_Values.Look(ref grandTold, "osGrandTold", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (birthdayGiven == null) birthdayGiven = new List<string>();
@@ -213,6 +230,8 @@ namespace OpenSeas
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the cutting goes travelling: " + e, 81241585); }
             try { TravellerHome(); }      // THE TRAVELLER'S NOTE ANSWERED (backlog 405)
             catch (Exception e) { Log.ErrorOnce("[Open Seas] the traveller's note answered: " + e, 81241606); }
+            try { CuttingGoesBack(); }      // A CUTTING GOES BACK WITH THEM (backlog 408)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a cutting goes back with them: " + e, 81241609); }
             if (!Spawned || cuttingDue < 0 || GenDate.DaysPassed < cuttingDue) return;
             cuttingDue = -1;
             string who = cuttingFrom ?? "someone";
@@ -490,6 +509,40 @@ namespace OpenSeas
             return ", and a berry cup on the house, a berry off each bush, because " + travelFrom + " was home for the night and sitting by the window beside the little bush";
         }
 
+        // A CUTTING GOES BACK WITH THEM (backlog 408): a cutting off the little bush goes home with the traveller, and a
+        // year later a pressed leaf comes back from the hedge it has grown into
+        void CuttingGoesBack()
+        {
+            if (!Spawned || homeNight < 0 || travelFrom == null) return;
+            int day = GenDate.DaysPassed;
+            if (!cuttingBack)
+            {
+                if (day < homeNight + 1 || GenLocalDate.HourOfDay(Map) < 6) return;
+                cuttingBack = true;
+                leafDue = day + LeafDays;
+                MoteMaker.ThrowText(DrawPos, Map, "*a cutting, in wet moss*", new Color(0.5f, 0.85f, 0.4f), 4f);
+                Messages.Message("In the morning, before " + travelFrom + " left " + Label + " again, they asked for a cutting off the little berry bush by the window, the one grown from their own bush's seed, to take back with them. The host cut one and wrapped it in wet moss, and " + travelFrom + " has gone with it.",
+                    new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            }
+            if (leafFramed || leafDue < 0 || day < leafDue) return;
+            leafDue = -1;
+            leafFramed = true;
+            MoteMaker.ThrowText(DrawPos, Map, "*a pressed leaf*", new Color(0.5f, 0.85f, 0.4f), 4f);
+            Messages.Message("A trader stopping at " + Label + " brought a letter from " + travelFrom + ", and pressed flat inside it a leaf off the cutting they took home a year ago. It has grown into a hedge all round their door, far off, and bears. The host has framed the leaf and hung it by the door, beside the ribbons on the big bush.",
+                new LookTargets(this), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // after the leaf is framed: whoever ties a ribbon is told the bush has a grandchild
+        string GrandchildTold(Pawn diner)
+        {
+            if (!leafFramed || diner == null) return "";
+            grandTold++;
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(GrandMemory);
+            if (t != null && diner.needs != null && diner.needs.mood != null) diner.needs.mood.thoughts.memories.TryGainMemory(t);
+            return ", and was shown the pressed leaf framed by the door and told that the bush has a grandchild now, a hedge round a door far off";
+        }
+
         // a child picking on the bush's birthday is told whose ribbons those are; the first each year asks for one
         string EarlyRibbon(Pawn diner)
         {
@@ -503,7 +556,10 @@ namespace OpenSeas
             if (b != null) MoteMaker.ThrowText(b.DrawPos, Map, "*a little ribbon*", new Color(0.9f, 0.3f, 0.45f), 3f);
             Messages.Message("It is the berry bush's birthday at " + Label + ", and " + diner.LabelShort + ", picking their berry off it, asked whose ribbons those were, and was told: " + NameList(bushRibbons) + ", who picked from it when they were small. Then they asked for a ribbon of their own, years too early. The host let them tie a little one on, low down, with their name.",
                 new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
-            return ", and asked whose ribbons those were, and then for one of their own, years too early, and was let tie a little one on, low down";
+            string grand = "";
+            try { grand = GrandchildTold(diner); }      // A CUTTING GOES BACK WITH THEM (backlog 408)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a cutting goes back with them: " + e, 81241609); }
+            return ", and asked whose ribbons those were, and then for one of their own, years too early, and was let tie a little one on, low down" + grand;
         }
 
         // One autumn day the children who picked from the bush pick the whole of it, and the berries go into their jar.
@@ -582,7 +638,10 @@ namespace OpenSeas
             Messages.Message(name + " picked berries off the bush by the door of " + Label + " as a child, and was one of the names on the children's jar. They have come back grown, and asked to be shown the bush, and it still stands; they tied a ribbon on it with their name" + (early ? ", beside the little one they tied on low down, years too early, which is still there" : "") + ". " +
                 (bushRibbons.Count == 1 ? "Every autumn from now on a cup of the jar will be kept back for them." : "That is " + bushRibbons.Count + " ribbons on it: " + NameList(bushRibbons) + ", and a cup kept back each autumn for every one."),
                 new LookTargets(b), MessageTypeDefOf.PositiveEvent, false);
-            return ", and afterwards they asked to be shown the berry bush by the door, which they picked from as a child, and tied a ribbon on it with their name";
+            string grand = "";
+            try { grand = GrandchildTold(diner); if (grand.Length > 0) stars = Mathf.Min(5f, stars + GrandStars); }      // A CUTTING GOES BACK WITH THEM (backlog 408)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] a cutting goes back with them: " + e, 81241609); }
+            return ", and afterwards they asked to be shown the berry bush by the door, which they picked from as a child, and tied a ribbon on it with their name" + grand;
         }
 
         // THE RIBBON THAT FADES (backlog 393): at the harvest, the ribbons whose names have not come back are faded white
@@ -715,6 +774,7 @@ namespace OpenSeas
                     : !potTook ? "On the counter, an empty pot: " + travelFrom + "'s seed did not come up."
                     : bearDue >= 0 ? "By the window, a little second berry bush grown from " + travelFrom + "'s seed; not bearing yet."
                     : secondGiven ? "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry has been given." + (homeNight >= 0 ? " " + travelFrom + " came home for a night and sat beside it (" + homeCups + " berry cups stood)." : noteSent ? " A letter has gone to " + travelFrom + " by trader." : "")
+                        + (leafFramed ? " By the door, framed, a pressed leaf off the hedge its cutting grew into round " + travelFrom + "'s door, far off" + (grandTold > 0 ? " (" + grandTold + " told of the grandchild)." : ".") : cuttingBack ? " A cutting off it went home with " + travelFrom + "." : "")
                     : "By the window, the little second berry bush grown from " + travelFrom + "'s seed. Its first berry waits in a saucer for " + (secondFor ?? "the next child") + ".");
         }
     }
