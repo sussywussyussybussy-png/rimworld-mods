@@ -9291,7 +9291,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_WishJelly</defName>
     <label>wish puffin</label>
-    <description>A small round seabird with a huge striped beak, whose kind carry fish home a dozen at a time; these carry coins. At night they fill their beaks on the wishing floor and fly up into the dark where nobody has followed. It is said they are taking the wishes up.</description>
+    <description>A small round seabird with a huge striped beak, whose kind carry fish home a dozen at a time; these carry coins. At night they fill their beaks on the wishing floor and fly up into the dark where nobody has followed. It is said they are taking the wishes up. Under the water it is more fish than bird: its wings are the flipper fins puffins swim with, its tail a forked fish's tail, its orange feet webbed orange fins, and under the white of its belly it is scaled, with gill slits behind its face.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_WishJelly</texPath>
     </graphicData>
@@ -11919,7 +11919,7 @@
   <ThingDef ParentName="OS_PitFishBase">
     <defName>Fish_Pit_PartyLineShark</defName>
     <label>party-line serval</label>
-    <description>A serval, tall and slender, spotted and striped in black like a page of a directory, with the biggest ears of any cat. It hunts the drowned telephone exchange at night by ear, as if it had picked up an extension and were listening in.</description>
+    <description>A serval, tall and slender, spotted and striped in black like a page of a directory, with the biggest ears of any cat. It hunts the drowned telephone exchange at night by ear, as if it had picked up an extension and were listening in. Below the ears it is a fish: a long slender gold body like a catfish's, its great ears two tall rounded fins, its whiskers barbels, its long legs four long-rayed fins it stands on, and a ringed tail running out into a tail fin.</description>
     <graphicData>
       <texPath>OpenSeas/Cesspit/Fish/Fish_Pit_PartyLineShark</texPath>
     </graphicData>
