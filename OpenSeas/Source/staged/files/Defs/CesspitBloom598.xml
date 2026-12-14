@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Round 598 of the perfect cesspit: what the jellyfish bloom feeds. The jelly-catchers' nets sunk full beside their crocks, the shells of the leatherbacks that came to graze it, and the bones of an ocean sunfish or two out on the pink silt (PitPlacesG.cs, the end of BloomLayout). -->
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunkJellyNet</defName>
+    <label>sunk jelly net</label>
+    <description>A jelly-catcher's hoop net, the kind that stands up beside their crocks, lying flat on the silt a few yards off with its mesh so full of jellyfish that it sank: a heap of clear bells and stinging threads gone cloudy inside the cord, the hoop bent where it hit, the pole snapped. Whoever was hauling it let go, or did not. Taken apart: the netting, and a little of the jelly that is still good.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunkJellyNet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0,2.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_LeatherbackShell</defName>
+    <label>leatherback shell</label>
+    <description>The shell of a leatherback turtle, as long as a man, lying on the bloom's pale silt where it sank: not a hard shell but a hide stretched over a lattice of small bones, dark and ridged with seven long keels from end to end, picked clean underneath by the small things of the silt. Leatherbacks eat nothing but jellyfish. This one came down to the bloom to graze and did not go back up. Taken apart: the tough dark hide.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/LeatherbackShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,1.8)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+  <ThingDef ParentName="OS_PitFeatureBase">
+    <defName>OS_PitFeature_SunfishBones</defName>
+    <label>sunfish bones</label>
+    <description>Out on the pink silt past the arms, the bones of an ocean sunfish, the round fish that is all head and fins and eats jellyfish all its life: a disc of chalk-white bone as wide as a cartwheel lying flat on the silt, the stubby jaw with its beak of fused teeth at one side, the two long fin-bones out above and below like the hands of a stopped clock, and the scalloped frill of its odd tail round the back. Taken apart: the bone, which is white and soft as chalk.</description>
+    <graphicData>
+      <texPath>OpenSeas/Cesspit/Features/SunfishBones</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.0,3.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0.01</fillPercent>
+    <passability>Standable</passability>
+  </ThingDef>
+</Defs>

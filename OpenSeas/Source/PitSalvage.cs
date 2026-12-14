@@ -668,6 +668,9 @@ namespace OpenSeas
             { "HandedInTray",   new[] { Y("Silver", 3, 8), Y("Gold", 0, 2), Y("Steel", 1, 2) } },     // round 597: the paybox's tray of things handed in
             { "ShowerRose",     new[] { Y("Steel", 5, 9) } },                                          // round 597: a shower rose on its pipe
             { "SoapCrate",      new[] { Y("WoodLog", 2, 4), Y("Chemfuel", 1, 3) } },                   // round 597: a crate of carbolic soap
+            { "SunkJellyNet",   new[] { Y("Cloth", 3, 6), Y("InsectJelly", 1, 2) } },                 // round 598: the jelly-catchers' net that sank full
+            { "LeatherbackShell", new[] { Y("Leather_Plain", 3, 6) } },                                 // round 598: a leatherback's shell on the bloom's arms
+            { "SunfishBones",   new[] { Y("BlocksLimestone", 5, 9) } },                               // round 598: an ocean sunfish's bones, chalk-white
             { "ProspectHoleLit", new[] { Y("Steel", 1, 3), Y("Silver", 0, 2), Y("WoodLog", 0, 1) } }, // round 267: its night twin
             { "SoundingReel",   new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 192: the unbottom
             { "SoundingReelLit", new[] { Y("WoodLog", 5, 8), Y("Steel", 4, 8), Y("Cloth", 4, 8) } },   // round 205: its night twin

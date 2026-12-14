@@ -2160,6 +2160,52 @@ namespace OpenSeas
                         Put(p, what, c.x, c.z);
                     }
             }
+            // (round 598) what the bloom feeds: the jelly-catchers' nets that filled so full they sank, each lying a few
+            // cells off its crock with the jelly still in its mesh; the shells of the leatherbacks that came to graze the
+            // bloom and stayed, out on the arms' pale silt, picked clean and far apart; and out past the arms on the pink
+            // silt, one or two ocean sunfish that ate jellies all their lives and sank as round as cartwheels, their bones
+            // lying in the silt like a dropped clock face. Flat on the silt, all of it, so the bloom stays open
+            {
+                ThingDef netD = F("SunkJellyNet"), shellD = F("LeatherbackShell"), molaD = F("SunfishBones");
+                foreach (IntVec3 o in crocks)
+                {
+                    if (netD == null || !Chance(0.7f)) continue;
+                    for (int t = 0; t < 30; t++)
+                    {
+                        IntVec3 c = o + (Vector3Utility.FromAngleFlat(Rand.Range(0f, 360f)) * Rand.Range(3f, 6f)).ToIntVec3();
+                        if (!p.In(c) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null || H_Near(p, c, 1) > 0) continue;
+                        if (!G_Room(p, netD, c, 0) || !G_Joined(p, c, 60)) continue;
+                        Put(p, netD, c.x, c.z);
+                        break;
+                    }
+                }
+                List<IntVec3> shells = new List<IntVec3>();
+                int wantShells = Rand.RangeInclusive(4, 7);
+                for (int t = 0; t < 500 && shellD != null && shells.Count < wantShells; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                    TerrainDef under = c.GetTerrain(p.map);
+                    if ((under != p.hi && under != cloud) || p.Middle(c) || p.Solid(c) || c.GetEdifice(p.map) != null) continue;
+                    if ((p.V(c) - p.MidV).magnitude < p.keep + 8f || H_Near(p, c, 2) > 0) continue;
+                    bool near = false;
+                    foreach (IntVec3 o in shells) if (o.InHorDistOf(c, 20f)) near = true;
+                    if (near || !G_Room(p, shellD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, shellD, c.x, c.z);
+                    shells.Add(c);
+                }
+                int wantMola = Chance(0.5f) ? 2 : 1, molas = 0;
+                IntVec3 firstMola = IntVec3.Invalid;
+                for (int t = 0; t < 400 && molaD != null && molas < wantMola; t++)
+                {
+                    IntVec3 c = new IntVec3(Rand.Range(10, p.W - 10), 0, Rand.Range(10, p.H - 10));
+                    if (c.GetTerrain(p.map) != p.main || (p.V(c) - p.MidV).magnitude < 30f || c.DistanceToEdge(p.map) < 9) continue;
+                    if (firstMola.IsValid && firstMola.InHorDistOf(c, 40f)) continue;
+                    if (H_Near(p, c, 3) > 0 || !G_Room(p, molaD, c, 1) || !G_Joined(p, c, 60)) continue;
+                    Put(p, molaD, c.x, c.z);
+                    if (!firstMola.IsValid) firstMola = c;
+                    molas++;
+                }
+            }
         }
 
         // ---------------------------------------------------------------- the amber trench
