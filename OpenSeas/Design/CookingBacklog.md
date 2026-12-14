@@ -6535,6 +6535,10 @@ Backlog 353 (PitDeepBowl.cs). A bowl of the pit bar's leviathan stock carried up
 
 Backlog 355 (PitDeepBowl.cs). A diner served any bowl of the leviathan stock, at any bar, who struck the last blow on one of the leviathans whose bones went into it (PitLeviathanRecord.slayerId) tastes which fat is theirs: a quarter star more (SlayerStars, not halved off the pit bar, on top of the full or thin stock), a line in the review naming the leviathan, and OS_Bar_SlayersBowl (+4, a day). Slayer of two in one bowl: both named, the same quarter star. The first time, a message. ErrorOnce 81241290. Not tested in game.
 
+### Cloud bar round (14 Dec), the two of them together
+
+Backlog 319 (Regulars.Together in BarProgress.cs; BarWorld.toldPairs, saved; the call in SushiBar.cs after the lapsed regulars' return). WORD OF THE LAPSED now remembers who told whom ("told id:teller id"). When the told regular is next served, if the one who told them is on the same map, alive and about, they take the stool beside them: half a star (TogetherStars), "on the stool beside <teller>, who had told them to come"; and the teller, served at any bar the same day, gets the same half star once, "on the stool beside <told>, whom they had told about the place". The pair is forgotten when the told one next eats, together or not. The first time, a message. Not at a feast. ErrorOnce 81241295. Not tested in game.
+
 ## To do, in order
 1. Part 6: backlog rounds, for ever.
 
@@ -6922,7 +6926,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 316. **The runner gets it wrong.** One time in ten the runner's news is only gossip: the board says so the morning after, and the cook who made a pot of it for nobody takes a small bad memory, or a small good one if it sold anyway.
 317. **Rubbed off the slate.** A regular who settles at the bar asks the host to rub their name off the slate there and then: a small good memory for them, and the other names on it look a little longer at their sums.
 318. **The waiver remembered.** A regular let off a season's interest who later becomes a friend of the house brings it up at the toast: the bar's name rises a point, once.
-319. **The two of them together.** A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
+319. ~~**The two of them together.**~~ Done 14 Dec (cloud), the teller's half star at any bar that day. A lapsed regular told by another who comes in with them on the same evening takes the stool beside them: half a star each for the company.
 320. **The card kept back.** A regular whose card shows a hundred visits is given a card of their own to keep, the bar's name stamped on it in gold: they show it at any bar of the colony's and are seated first there too, and a guest who sees it asks how to get one.
 321. ~~**The board in order.**~~ Done 13 Dec (cloud).
 322. ~~**The bones of the board.**~~ Done 13 Dec (cloud), but not the festival stall.
@@ -6957,7 +6961,7 @@ Ranked. Build the top one fully, strike it, add new ones each round.
 351. ~~**The leviathan stock.**~~ Done 14 Dec (cloud), on the bowl of the deep's stock (backlog 348) rather than a new ingredient: any bowl of it, of one leviathan or three, counts as each one's first serving at that bar.
 352. ~~**Name the dish.**~~ Done 14 Dec (cloud), without the cook's skill or the free meal.
 353. ~~**The stock carried up.**~~ Done 14 Dec (cloud), with the same chance as at the pit bar rather than with the soup course.
-354. **Broth for the sick bay.** A bowl of the deep fed to a colonist in a medical bed by whoever is tending them: the warmth for a day and a little faster healing, once a day; the patient remembers who brought it.
+354. ~~**Broth for the sick bay.**~~ Moved to 356, made smaller. A bowl of the deep fed to a colonist in a medical bed by whoever is tending them: the warmth for a day and a little faster healing, once a day; the patient remembers who brought it.
 355. ~~**The slayer's bowl.**~~ Done 14 Dec (cloud), not halved when carried up: it is the slayer's tongue, not the bar's. When a leviathan's slayer is served a bowl of the deep with that leviathan's bones in it, they taste which fat is theirs: a quarter star more, a line in the review, and a good memory.
 356. **The patient's bowl.** (Was 354, made smaller.) The bowl of the deep can be carried to a colonist in a medical bed as a meal by whoever is tending them; eaten in bed it gives the warmth and a little faster healing (a day's hediff); once a day.
 357. **The bowl at the graveside.** A bowl of the stock with the bones of a leviathan in it, set on the grave of the colonist who slew it, at the anniversary: the bar's name rises a little and everyone who sees it remembers them.

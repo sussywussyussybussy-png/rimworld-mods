@@ -122,6 +122,7 @@ namespace OpenSeas
         public int rivalsBeaten;        // feuds won: each new rival starts higher and hides its diners better
         public List<int> carryIds = new List<int>();               // TABS THAT CARRY: regulars whose tab was left running
         public List<int> noteIds = new List<int>();                // LAPSED REGULARS: those a cook has written to, until they next eat
+        public List<string> toldPairs = new List<string>();        // THE TWO OF THEM TOGETHER: "told id:teller id", until the told one next eats
         public int settleTold = -1;                                // SETTLING UP DAY: the day it was last announced
         public List<int> slateIds = new List<int>(), slateTill = new List<int>();    // THE CLEAN SLATE DRINK (round 1627): stood a cup, by id, and until when
         public int interestDay;                                    // the day interest was last added to those
@@ -1040,6 +1041,8 @@ namespace OpenSeas
             }
             Scribe_Collections.Look(ref noteIds, "noteIds", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && noteIds == null) noteIds = new List<int>();
+            Scribe_Collections.Look(ref toldPairs, "toldPairs", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && toldPairs == null) toldPairs = new List<string>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && carryIds == null) carryIds = new List<int>();
             Scribe_Collections.Look(ref remIds, "remIds", LookMode.Value);
             Scribe_Collections.Look(ref remTicks, "remTicks", LookMode.Value);
@@ -2085,8 +2088,54 @@ namespace OpenSeas
             if (w == null || other == null || other == diner) return;
             if (w.noteIds == null) w.noteIds = new List<int>();
             w.noteIds.Add(other.thingIDNumber);
+            if (w.toldPairs == null) w.toldPairs = new List<string>();
+            w.toldPairs.Add(other.thingIDNumber + ":" + diner.thingIDNumber);     // THE TWO OF THEM TOGETHER
             Messages.Message(diner.LabelShort + ", brought back to " + (bar != null ? bar.Label : "the bar") + " by the cook's note, had a good evening of it, and has told " + other.LabelShort + ", who has not been in for a season either. They will come hungry and curious with the next of their people to visit.",
                 bar != null ? new LookTargets(bar) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        // THE TWO OF THEM TOGETHER (backlog 319, cloud bar round, 14 Dec; BarWorld.toldPairs, togetherId, togetherDay;
+        // Together, in the bar's serving after the lapsed regulars' return). A lapsed regular told about the bar by
+        // another (WORD OF THE LAPSED) who is served while the one who told them is on the same map, alive and about,
+        // takes the stool beside them: TogetherStars more, and a line in the review; and the one who told them, served
+        // at any bar that same day, the same, once. The pair is forgotten when the told one next eats, together or not.
+        // The first time, a message.
+        public const float TogetherStars = 0.5f;
+        static int togetherId = -1, togetherDay = -1;
+        static string togetherName;
+        static bool togetherTold;
+
+        public static float Together(Pawn diner, Map map, ref string why)
+        {
+            BarWorld w = BarWorld.Get;
+            if (w == null || diner == null) return 0f;
+            if (diner.thingIDNumber == togetherId && GenDate.DaysPassed == togetherDay)
+            {
+                togetherId = -1;
+                why += ", on the stool beside " + togetherName + ", whom they had told about the place";
+                return TogetherStars;
+            }
+            if (w.toldPairs == null || w.toldPairs.Count == 0) return 0f;
+            string pre = diner.thingIDNumber + ":";
+            int at = -1;
+            for (int i = 0; i < w.toldPairs.Count; i++) if (w.toldPairs[i].StartsWith(pre)) { at = i; break; }
+            if (at < 0) return 0f;
+            int teller;
+            bool ok = int.TryParse(w.toldPairs[at].Substring(pre.Length), out teller);
+            w.toldPairs.RemoveAt(at);
+            if (!ok || map == null) return 0f;
+            Pawn t = null;
+            IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < all.Count; i++) if (all[i].thingIDNumber == teller) { t = all[i]; break; }
+            if (t == null || t.Dead || t.Downed) return 0f;
+            togetherId = t.thingIDNumber; togetherDay = GenDate.DaysPassed; togetherName = diner.LabelShort;
+            why += ", on the stool beside " + t.LabelShort + ", who had told them to come";
+            if (!togetherTold)
+            {
+                togetherTold = true;
+                Messages.Message(diner.LabelShort + " came back to the bar after a season away, because " + t.LabelShort + " had told them to, and " + t.LabelShort + " was there too: the two of them took the stools side by side and talked across the whole meal. The company does a dish no harm.", new LookTargets(diner), MessageTypeDefOf.PositiveEvent, false);
+            }
+            return TogetherStars;
         }
 
         // SETTLING UP DAY (BarWorld.settleTold; SettlingDay, SettleNotice; in Arrive below and in the bar's Finished).

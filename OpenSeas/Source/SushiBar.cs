@@ -1025,6 +1025,10 @@
 // settled). A lapsed regular the cook's note brought back who gives four stars tells another lapsed regular, who comes
 // hungry and curious too.
 //
+// THE TWO OF THEM TOGETHER (backlog 319; Regulars.Together in BarProgress.cs, after the lapsed regulars' return). A
+// lapsed regular told about the bar by another who is served while the one who told them is about takes the stool
+// beside them: half a star each, the teller's at any bar that day. ErrorOnce 81241295.
+//
 // INTEREST WAIVED (backlog 60; Regulars.Waive, Waived, ThankWaived in BarProgress.cs; a button in the ledger under the
 // reminder; the thanks in Finished). Where tabs carry, one regular may be let off a season's interest: they come back
 // sooner that season and say so in their next review.
@@ -15894,6 +15898,8 @@ namespace OpenSeas
             }
             if (chilledFor == diner) { chilledFor = null; if (purse >= Diners.Wealthy && !feast) tip += 0.1f; }      // COLD SAKE IN SUMMER: the well-off know to tip for it
             if (regular && Regulars.CameBack(diner)) { tip += 0.25f; why += ", back after a season away on the strength of the cook's note, hungry and curious"; }      // LAPSED REGULARS
+            try { if (regular && !feast) stars = Mathf.Min(5f, stars + Regulars.Together(diner, Map, ref why)); }      // THE TWO OF THEM TOGETHER (backlog 319)
+            catch (Exception e) { Log.ErrorOnce("[Open Seas] the two of them together: " + e, 81241295); }
             try { if (regular && !feast && Regulars.ThankWaived(diner)) { stars += 0.25f; why += ", grateful to have been let off a season's interest on their tab"; } }      // INTEREST WAIVED
             catch (Exception e) { Log.ErrorOnce("[Open Seas] thanks for the interest waived: " + e, 81241154); }
             try
