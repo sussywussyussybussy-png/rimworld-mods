@@ -78,6 +78,7 @@ namespace OpenSeas
             "Fish_Pit_Lanternshark", "Fish_Pit_Needlefish", "Fish_Pit_WatchmanGoby", "Fish_Pit_Cowfish",
             "Fish_Pit_Butterfish", "Fish_Pit_Cardinalfish", "Fish_Pit_Goldfish", "Fish_Pit_Axolotl",
             "Fish_Pit_Opah", "Fish_Pit_CarrierShell", "Fish_Pit_Lionfish", "Fish_Pit_Pipefish",
+            "Fish_Pit_BubbleEye", "Fish_Pit_PyjamaShark", "Fish_Pit_Seamoth", "Fish_Pit_BiscuitStar",
             "Fish_Pit_Garibaldi", "Fish_Pit_HornShark", "Fish_Pit_Orthocone", "Fish_Pit_Liopleurodon", "Fish_Pit_SpikeSalmon", "Fish_Pit_PitchLamprey",
             "Fish_Pit_HarpSeal", "Fish_Pit_SnowCrab", "Fish_Pit_Icefish", "Fish_Pit_GiantSeaSpider", "Fish_Pit_Bowhead", "Fish_Pit_GlimmerSquid",
             "Fish_Pit_SquatLobster", "Fish_Pit_Rattail", "Fish_Pit_VentOctopus", "Fish_Pit_Eelpout", "Fish_Pit_Lanternfish", "Fish_Pit_Loosejaw",
@@ -539,6 +540,10 @@ namespace OpenSeas
                 case "Fish_Pit_CarrierShell": return i == 0 ? "foot" : "stuck-on shells";
                 case "Fish_Pit_Lionfish": return i == 0 ? "venom spines" : "mouth";
                 case "Fish_Pit_Pipefish": return i == 0 ? "tube snout" : "ringed tail";
+                case "Fish_Pit_BubbleEye": return i == 0 ? "little mouth" : "double tail";
+                case "Fish_Pit_PyjamaShark": return i == 0 ? "small teeth" : "striped tail";
+                case "Fish_Pit_Seamoth": return i == 0 ? "horn snout" : "armoured tail";
+                case "Fish_Pit_BiscuitStar": return i == 0 ? "crusted arm" : "plated edge";
                 case "Fish_Pit_Snailfish": return i == 0 ? "soft mouth" : "tadpole head";
                 case "Fish_Pit_BaskingShark": return i == 0 ? "great mouth" : "tail";
                 case "Fish_Pit_CirclePuffer": return i == 0 ? "beak" : "spines";

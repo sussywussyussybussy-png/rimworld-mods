@@ -559,6 +559,10 @@ namespace OpenSeas
             { "Fish_Pit_CarrierShell", Shy },                // it pulls in under its parcel and waits to be delivered
             { "Fish_Pit_Lionfish", Curious },                // it drifts up to the glass, spines fanned, to be looked at
             { "Fish_Pit_Pipefish", Shy },                    // the pair turn away across the floor, still in step
+            { "Fish_Pit_BubbleEye", Curious },               // it bumps along towards a diver, looking at the ceiling
+            { "Fish_Pit_PyjamaShark", Shy },                 // it curls up tighter and puts its tail over its eyes
+            { "Fish_Pit_Seamoth", Shy },                     // it folds its wings and walks off on its fins
+            { "Fish_Pit_BiscuitStar", Shy },                 // it creeps on, very slowly, into the dark of an oven
             { "Fish_Pit_Snailfish", Shy },                   // layer eight's new life: it drifts off, slowly
             { "Fish_Pit_BaskingShark", Curious },            // it comes along the road towards whatever is on it, mouth open
             { "Fish_Pit_CirclePuffer", Spines | Venom },     // a puffer: it blows up into a ball of spines, and its flesh is poison
