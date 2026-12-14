@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Species events XLIII (PitSpeciesEventsXLIII.cs, 14 Dec): the amber ammonite's old eye and the constellation's arm. -->
+<Defs>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_OldEye</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>looked at by an old eye</label>
+        <description>An ammonite came out of its shell and looked at me. Its eye is only a hole with the sea in it, the oldest eye there is. Something from before anything had a good look at me, and it didn't seem to mind what it saw.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OS_PitThought_SkyArm</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>held a piece of sky</label>
+        <description>A constellation let go of one of its arms and the arm walked over to me by itself and wrapped round my wrist, lit up in a pattern I nearly knew. It stayed a while and then it went home. I can still feel where it was.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
